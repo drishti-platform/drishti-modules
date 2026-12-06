@@ -41,7 +41,6 @@ console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml
 functions:
-  - {word: ENERGY}
   - {word: EHUB}
   - {word: PWR}
   - {word: PLOAD}

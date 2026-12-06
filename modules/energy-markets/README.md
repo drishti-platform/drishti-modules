@@ -29,7 +29,7 @@ forecast (day-ahead load forecast, day-ahead price), that is data like any other
 |---|---|---|
 | Pack and kinds | pack `energy-markets`, domain `energy`: `energy-hub`, `power-price`, `power-load`, `generation-mix`, `gas-price`, `gas-storage`, `outage` | built |
 | Contracts and Sutras | one contract and one record page per kind (`packs/energy-markets/contracts/`, `sutras/`) | built |
-| Mnemonics | `EHUB`, `PWR`, `PLOAD`, `PGEN`, `GASP`, `GSTO`, `OUTG`; `ENERGY` opens the Home | built |
+| Mnemonics | `EHUB`, `PWR`, `PLOAD`, `PGEN`, `GASP`, `GSTO`, `OUTG` | built |
 | Lake | the named lake form `lakes/energy.yaml`; the delta connector `energy-markets-store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/energy/<kind>/`), seeded generator `tools/gen_energy_sample.py` | built |
 | Lens and Home | lens `lenses/energy-markets.yaml`; Home `energy` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the price, load and mix panels are **planned**) |
@@ -44,7 +44,7 @@ forecast (day-ahead load forecast, day-ahead price), that is data like any other
 
 | Surface | What | Example |
 |---|---|---|
-| Command-bar words | `ENERGY`, `EHUB`, `PWR`, `PLOAD`, `PGEN`, `GASP`, `GSTO`, `OUTG` | `EHUB EHUB-ERCOT-HB-NORTH`, `GSTO GST-Lower48-20261203` |
+| Command-bar words | `EHUB`, `PWR`, `PLOAD`, `PGEN`, `GASP`, `GSTO`, `OUTG` | `EHUB EHUB-ERCOT-HB-NORTH`, `GSTO GST-Lower48-20261203` |
 | Pivot words | `ENPRICE`, `ENMIX`, `ENOUT` | `ENPRICE BY HUB_ID, HOUR_ENDING` |
 | CLI group (`cli:` in `module.yaml`) | `energy-markets kinds`, `lookup`, `build`, `verify` | `python tools/drishti.py energy-markets verify` |
 | Rachana | no function of its own; hubs join to geography when installed | `join energy-hub to geography.country on COUNTRY_ISO2` |

@@ -252,14 +252,10 @@ def needs(S: dict) -> str:
 def plugin(S: dict) -> str:
     routes = [{"id": K["mnemonic"].lower(), "path": f"/{S['id']}/{k}/{{id}}", "sutra": f"{S['id']}/{k}", "function": K["mnemonic"],
                "title": K["label"]} for k, K in S["kinds"].items()]
-    home = S["home"]
-    routes.append({"id": "home", "path": f"/{S['id']}", "home": home, "function": S["word"], "title": S["title"]})
     doc = {"format": 2, "module": S["id"], "title": S["title"], "routes": routes,
-           "menus": [{"menu": S["menu"], "label": S["title"], "route": "home", "icon": S["icon"], "desc": S["about"]}] +
-                    [{"menu": S["menu"], "label": K["label"], "route": K["mnemonic"].lower(), "params": {"id": K["example_id"]}, "icon": S["icon"],
+           "menus": [{"menu": S["menu"], "label": K["label"], "route": K["mnemonic"].lower(), "params": {"id": K["example_id"]}, "icon": S["icon"],
                       "desc": K["description"]} for K in S["kinds"].values()],
-           "home": {"cards": [{"title": S["title"], "route": "home", "cmd": S["word"]}] +
-                    [{"title": K["label"], "route": K["mnemonic"].lower(), "params": {"id": K["example_id"]}, "cmd": f"{K['mnemonic']} {K['example_id']}"}
+           "home": {"cards": [{"title": K["label"], "route": K["mnemonic"].lower(), "params": {"id": K["example_id"]}, "cmd": f"{K['mnemonic']} {K['example_id']}"}
                      for K in list(S["kinds"].values())[:3]]},
            "api": {"prefix": "views", "proxy": [f"GET /{k}/{{id}}" for k in S["kinds"]]}}
     return HEADER + dump(doc)
@@ -364,7 +360,7 @@ def module_yaml(S: dict) -> str:
            "provides": {"kinds": {S["pack"]: list(S["kinds"])}}, "packs": {"folder": "packs", "list": [S["pack"]]},
            "data": {"needs": "data/needs.yaml"},
            "console": {"plugin": "console/plugin.yaml", "pivot-presets": "console/pivot-presets.yaml"},
-           "functions": [{"word": S["word"]}] + [{"word": K["mnemonic"]} for K in S["kinds"].values()],
+           "functions": [{"word": K["mnemonic"]} for K in S["kinds"].values()],
            "cli": [f"cli/{S['id'].replace('-', '_')}_cli.py"], "lenses": f"lenses/{S['id']}.yaml",
            "home": {"home": S["home"], "file": f"homes/{S['home']}.home.yaml"},
            "docs": {"readme": "README.md", "help": "docs/help.yaml", "guides": ["docs/GUIDE.md", "docs/DATA_GUIDE.md"], "tutorials": [],

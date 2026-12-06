@@ -68,7 +68,7 @@ Each writes `<out>/geography/<kind>/<YYYY-MM-DD>.jsonl.gz`. The postal-area set 
 
 ## 5. Use it
 
-**In the UI.** Open the Geography Home (module switcher, or `GEO` in the command box): table freshness, recent loads and anything that
+**In the UI.** Open the Geography Home (module switcher, or `module geography` in the command box): table freshness, recent loads and anything that
 needs you. A kind opens as a record page from its command word or from a link in another module. The grid-plus-map **Reference
 browser** is **planned** (0.2.0).
 
@@ -102,7 +102,6 @@ missing. A country without a boundary (a small state not drawn at 110m) shows it
 
 | Word | Opens | Example |
 |---|---|---|
-| `GEO` | the Geography Home | `GEO` |
 | `GEOC <ISO2 or id>` | a country | `GEOC CA` or `GEOC GEO-C-CA` |
 | `GEOA <ISO 3166-2 or id>` | an admin-1 region | `GEOA US-NY` |
 | `GEOT <id>` | a city | `GEOT GEO-T-6167865` |

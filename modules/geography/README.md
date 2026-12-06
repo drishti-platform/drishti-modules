@@ -30,7 +30,7 @@ refer to it instead of carrying their own place names. It shows what the sources
 | Pack and kinds | pack `geography`, domain `geography`: `country`, `admin1`, `city`, `postal-area`, `time-zone`, `boundary` (`packs/geography/`) | built |
 | Contracts | one `contracts/<kind>.contract.yaml` per kind, class `fundamental`, with validation rules | built |
 | Sutras | one record page per kind (`sutras/<kind>.v1.sutra.yaml`) | built |
-| Mnemonics | `GEOC` country, `GEOA` admin-1, `GEOT` city, `GEOP` postal area, `GEOZ` time zone, `GEOB` boundary; `GEO` opens the Home | built |
+| Mnemonics | `GEOC` country, `GEOA` admin-1, `GEOT` city, `GEOP` postal area, `GEOZ` time zone, `GEOB` boundary | built |
 | Lake | the named lake form `lakes/geo.yaml` (tables only, no location); the delta connector `geography-store` | built |
 | Test data | real public data as JSONL.gz in `data/testdata/geography/<kind>/` (below) | built |
 | Refresh scripts | `tools/refresh_natural_earth.py`, `tools/refresh_geonames.py`, `tools/refresh_tzdb.py` (build-time, one per source) | built |
@@ -45,7 +45,7 @@ refer to it instead of carrying their own place names. It shows what the sources
 
 | Surface | What | Example |
 |---|---|---|
-| Command-bar words | `GEO`, `GEOC`, `GEOA`, `GEOT`, `GEOP`, `GEOZ`, `GEOB` | `GEOC CA`, `GEOA US-NY`, `GEOT GEO-T-6167865`, `GEOZ America/Toronto`, `GEOB GEO-B-C-CA` |
+| Command-bar words | `GEOC`, `GEOA`, `GEOT`, `GEOP`, `GEOZ`, `GEOB` | `GEOC CA`, `GEOA US-NY`, `GEOT GEO-T-6167865`, `GEOZ America/Toronto`, `GEOB GEO-B-C-CA` |
 | Pivot words | `GEOPLACES`, `GEOCITIES` | `GEOPLACES BY REGION` |
 | CLI group (`cli:` in `module.yaml`) | `geography kinds`, `lookup`, `build`, `verify` | `python tools/drishti.py geography lookup country GEO-C-CA` |
 | Rachana | no function of its own; a kind joins by key | `join <your-kind> to geography.country on COUNTRY_ISO2` (grammar as the framework allows) |

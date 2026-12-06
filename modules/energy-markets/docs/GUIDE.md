@@ -63,7 +63,7 @@ Real feeds (EIA key `EIA_API_KEY`, ENTSO-E token `ENTSOE_TOKEN`, kept in the sit
 
 ## 5. Use it
 
-**In the UI.** Switch to the Energy lens or type `ENERGY`: the Home shows table freshness, loads and what needs you (**built**); the
+**In the UI.** Switch to the Energy lens or type `module energy-markets`: the Home shows table freshness, loads and what needs you (**built**); the
 price-by-hub, load-against-forecast, generation-mix, storage-band and outage panels and the hub map are **planned**. A kind opens as a record
 page from its command word. **BI:** models "Power market day", "Gas storage review" and "Outage list" (`bi/tables/energy/`); pivot presets
 `ENPRICE`, `ENMIX`, `ENOUT`.
@@ -95,7 +95,6 @@ then `build`, and check the module's data binding in Admin. A negative `PRICE` i
 
 | Word | Opens | Example |
 |---|---|---|
-| `ENERGY` | the Energy Home | `ENERGY` |
 | `EHUB <id>` | a hub, zone or area | `EHUB EHUB-ERCOT-HB-NORTH` |
 | `PWR <id>` | one hourly power price | `PWR PWR-ERCOT-HB-NORTH-20261206-07-DA` |
 | `PLOAD <id>` | one hour of load and forecast | `PLOAD LOAD-ERCOT-20261206-07` |

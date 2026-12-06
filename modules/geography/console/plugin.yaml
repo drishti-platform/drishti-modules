@@ -17,9 +17,7 @@ routes:
   - {id: geop, path: "/geography/postal-area/{id}", sutra: geography/postal-area, function: GEOP, title: Postal area}
   - {id: geoz, path: "/geography/time-zone/{id}", sutra: geography/time-zone, function: GEOZ, title: Time zone}
   - {id: geob, path: "/geography/boundary/{id}", sutra: geography/boundary, function: GEOB, title: Boundary}
-  - {id: home, path: /geography, home: geography-reference, function: GEO, title: Geography}
 menus:
-  - {menu: geography, label: Geography, route: home, icon: globe, desc: "Countries, admin-1 regions, cities, postal areas and time zones: the join keys of every map"}
   - menu: geography
     label: Country
     route: geoc
@@ -64,7 +62,6 @@ menus:
     desc: "A simplified outline of a country or admin-1 region, as a GeoJSON object, for the Elements maps."
 home:
   cards:
-    - {title: Geography, route: home, cmd: GEO}
     - title: Country
       route: geoc
       params:

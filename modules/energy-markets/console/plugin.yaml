@@ -18,9 +18,7 @@ routes:
   - {id: gasp, path: "/energy-markets/gas-price/{id}", sutra: energy-markets/gas-price, function: GASP, title: Gas price}
   - {id: gsto, path: "/energy-markets/gas-storage/{id}", sutra: energy-markets/gas-storage, function: GSTO, title: Gas storage}
   - {id: outg, path: "/energy-markets/outage/{id}", sutra: energy-markets/outage, function: OUTG, title: Outage}
-  - {id: home, path: /energy-markets, home: energy, function: ENERGY, title: Energy markets}
 menus:
-  - {menu: energy, label: Energy markets, route: home, icon: lightning-charge, desc: "Power and gas prices, load, generation mix, storage and outages, as published by market operators and agencies"}
   - menu: energy
     label: Energy hub
     route: ehub
@@ -72,7 +70,6 @@ menus:
     desc: "A plant or unit outage with its capacity, unavailable capacity, type and window; one row per version."
 home:
   cards:
-    - {title: Energy markets, route: home, cmd: ENERGY}
     - title: Energy hub
       route: ehub
       params:
