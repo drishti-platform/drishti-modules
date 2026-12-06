@@ -51,63 +51,52 @@ Every key is a planned setting and will appear in the generated CONFIGURATION do
 ## 5. Load the data
 
 ```
-python tools/drishti.py module data insurance generate --seed 1 --days 30     # synthetic JSONL (seeded, deterministic)
-python tools/drishti.py module data insurance build --lake lake.insurance          # JSONL test data -> Delta
-python tools/drishti.py module data insurance verify                         # contracts: presence, types, patterns, links
+python <module-dir>/tools/generate_insurance.py --out <module-dir>/data/testdata --days 3 --seed 1   # synthetic JSONL (seeded, deterministic)
+python tools/drishti.py insurance build --lake insurance          # JSONL test data -> Delta (one file per kind and business date, loaded with --as-of)
+python tools/drishti.py insurance verify                      # keys, business_date and source
 ```
 
 Public sources have their own `refresh` step (see the DATA_GUIDE); customer data is loaded from the customer's JSONL with the framework loader, mapped onto the kinds' contracts. The loader names every file by table and business date.
 
 ## 6. Use it
 
-**In the UI.** Switch to the `Insurance` lens and open the home (the landing page). Pivot any kind, open the BI model, and use the live tables where listed.
+**In the UI.** Open the module (`module insurance` or the module switcher) and switch to the `Insurance` lens. Pivot any kind, open the BI model `insurance`, and read a record with its command word.
 
-**From the command line (planned mnemonics):**
-
-```
-python tools/drishti.py cmd INPL --filter "business_date=2026-12-01"        # policy
-python tools/drishti.py cmd INEX --filter "business_date=2026-12-01"        # exposure
-python tools/drishti.py cmd INCL --filter "business_date=2026-12-01"        # claim
-```
-
-**From Rachana (planned):**
-
-```
-insurance.policy | group by POLICY_NO | count
-```
+The full list of words, CLI commands, functions, endpoints and tools is in section 8.
 
 ## 7. Screens it adds
 
 | Screen | Purpose |
 |---|---|
-| Insurance home | the landing page: key figures, a map or chart per theme |
+| Insurance home | the landing page: freshness by table, what needs you |
 | Kind browser | grid of each kind with an as-of date picker; sensitive columns masked |
 | Binding map (Admin, shared page) | kind, connector, table path, exists, rows, to confirm the lake is bound |
 
 ## 8. Commands
 
-Every word, group, function and endpoint the module exposes (all planned; declared in `module.yaml`, `console/plugin.yaml` and `cli/insurance_cli.py`).
+Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml`, `docs/genui-tools.yaml` and `cli/insurance_cli.py`; the pinned manifest has no field for calc functions or GenUI tools yet, so those two travel as documents in `docs/`).
 
-**Command-bar words (mnemonics).** Type the word, then an id or a filter, then `<GO>`.
+**Command-bar words (mnemonics).** Type the word, then an id, then `<GO>`. The landing page has no word of its own: open it with `module insurance` or the module switcher.
 
 | Word | Opens | Example |
 |---|---|---|
-| `INSBOOK` | the landing page (the module's home) | `INSBOOK` |
-| `INPL` | the `policy` kind | `INPL --filter "LINE_OF_BUSINESS=PROPERTY"` |
-| `INEX` | the `exposure` kind | `INEX --filter "business_date=2026-12-01"` |
-| `INCL` | the `claim` kind | `INCL --filter "business_date=2026-12-01"` |
-| `INCM` | the `claim-movement` kind | `INCM --filter "business_date=2026-12-01"` |
-| `INTR` | the `treaty` kind | `INTR --filter "business_date=2026-12-01"` |
-| `INLT` | the `loss-triangle` kind | `INLT --filter "business_date=2026-12-01"` |
+| `INPL` | the `policy` record page | `INPL INS-P-P1000000` |
+| `INEX` | the `exposure` record page | `INEX INS-X-P1000000-01` |
+| `INCL` | the `claim` record page | `INCL INS-C-C2000000` |
+| `INCM` | the `claim-movement` record page | `INCM INS-M-C2000000-01` |
+| `INTR` | the `treaty` record page | `INTR INS-T-T01` |
+| `INLT` | the `loss-triangle` record page | `INLT INS-L-HEALTH-2023Q1-0-INCURRED` |
+| `INMOV` | pivot preset: Claim movements by line | `INMOV` |
+| `INTRI` | pivot preset: Loss triangle | `INTRI` |
 
 **Command line** (the `insurance` group, loaded from the installed module's `cli/`):
 
 ```
-python tools/drishti.py insurance generate --seed 1 --days 30   # synthetic JSONL (seeded)
-python tools/drishti.py insurance build --lake lake.insurance          # JSONL -> Delta
-python tools/drishti.py insurance verify                         # contracts
-python tools/drishti.py insurance open                           # the landing page URL
-python tools/drishti.py cmd INPL --filter "LINE_OF_BUSINESS=PROPERTY"
+python tools/drishti.py insurance kinds                       # the kinds, their words and keys
+python tools/drishti.py insurance lookup policy INS-P-P1000000
+python tools/drishti.py insurance build --lake insurance --dry-run   # JSONL test data -> Delta (a lake declared in your .ini)
+python tools/drishti.py insurance verify                      # keys, business_date and source
+python <module-dir>/tools/generate_insurance.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
 ```
 
 **Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model.
@@ -120,7 +109,7 @@ python tools/drishti.py cmd INPL --filter "LINE_OF_BUSINESS=PROPERTY"
 
 Rachana example: `loss-triangle | filter BASIS = "PAID" | pivot ACCIDENT_PERIOD by DEVELOPMENT_PERIOD sum AMOUNT`
 
-Pivot presets: triangle by ACCIDENT_PERIOD and DEVELOPMENT_PERIOD; claims by LINE_OF_BUSINESS and STATUS. BI measures:
+Pivot presets: triangle by ACCIDENT_PERIOD and DEVELOPMENT_PERIOD; claims by LINE_OF_BUSINESS and STATUS. BI measures (model `insurance`):
 
 | Measure | Expression |
 |---|---|
@@ -128,20 +117,23 @@ Pivot presets: triangle by ACCIDENT_PERIOD and DEVELOPMENT_PERIOD; claims by LIN
 | Gross premium | `sum(policy.GROSS_PREMIUM)` |
 | Sum insured | `sum(exposure.INSURED_VALUE)` |
 | Claims | `count(claim)` |
-| Paid | `sum(claim-movement.AMOUNT where MOVEMENT_TYPE in ("PAID_INDEMNITY","PAID_EXPENSE"))` |
-| Triangle amount | `sum(loss-triangle.AMOUNT)` |
+| Movement amount | `sum(claim_movement.AMOUNT)` |
+| Triangle amount | `sum(loss_triangle.AMOUNT)` |
 
-**API endpoints** (`/m/insurance/api/...`, forwarded as the person to `/api/v1/insurance/...`; read only):
+**API endpoints** (`/m/insurance/api/...`, forwarded as the person to `/api/v1/views/...`; read only):
 
 | Method and path | Returns |
 |---|---|
-| `GET /summary` | the landing page's figures |
-| `GET /kind/{kind}` | rows of a kind for a business date (`?date=`, `?filter=`); sensitive columns masked unless entitled |
-| `GET /kind/{kind}/{id}` | one record |
+| `GET /policy/{id}` | one `policy` record (sensitive columns masked unless entitled) |
+| `GET /exposure/{id}` | one `exposure` record (sensitive columns masked unless entitled) |
+| `GET /claim/{id}` | one `claim` record (sensitive columns masked unless entitled) |
+| `GET /claim-movement/{id}` | one `claim-movement` record (sensitive columns masked unless entitled) |
+| `GET /treaty/{id}` | one `treaty` record (sensitive columns masked unless entitled) |
+| `GET /loss-triangle/{id}` | one `loss-triangle` record (sensitive columns masked unless entitled) |
 
-Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/insurance/kind/policy?date=2026-12-01"`
+Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/views/policy/INS-P-P1000000"`
 
-**GenUI and MCP tools** (read only, declared in `genui/tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
+**GenUI and MCP tools** (read only, suggestions in `docs/genui-tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
 
 | Tool | Purpose |
 |---|---|
@@ -152,9 +144,9 @@ Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/insurance/kind/
 
 If a screen says "insurance.policy not found for date ...", the lake is not bound or no data exists on or before that date: run `verify`, then check the binding map. The module never invents data; a missing figure is reported as missing, with the data and attributes that were not found. Figures that would need a model are shown only as supplied.
 
-## Landing page (planned; framework support comes in i9f)
+## Landing page (read from i9f)
 
-`module.yaml` carries `landing: home:insurance-book   # the Insurance book overview`.
+`module.yaml` carries `landing: home:insurance`.
 
 - **UI:** pick `insurance` in the module switcher (it lists only modules you are entitled to and have activated).
 - **Command line or command box:** `module insurance`.

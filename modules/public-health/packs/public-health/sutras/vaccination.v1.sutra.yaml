@@ -1,0 +1,71 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: vaccination
+version: 1
+libraries: ["core@1"]
+description: Vaccination coverage by region and year.
+doc:
+  summary: Vaccination coverage by region and year.
+  description: "Vaccination coverage by region and year. One row per vaccination per business date, keyed by VACCINE_CODE + COUNTRY_ISO2 + ADMIN1_ISO + YEAR."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/vaccination/PH-A-DTP3-US-2019, PHVC PH-A-DTP3-US-2019]
+  category: Health
+  tags: [public-health, vaccination, record]
+  use-when: "You have one vaccination coverage by region and year (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One vaccination record; the page reads VACC_ID, VACCINE_CODE, COUNTRY_ISO2, ADMIN1_ISO, YEAR, COVERAGE_PCT, TARGET_POPULATION, COVERAGE_SOURCE and more."
+    sample-row:
+      VACC_ID: PH-A-DTP3-US-2019
+      VACCINE_CODE: DTP3
+      COUNTRY_ISO2: US
+      ADMIN1_ISO: null
+      YEAR: 2019
+      COVERAGE_PCT: 71.1
+      TARGET_POPULATION: 1780955
+      COVERAGE_SOURCE: ESTIMATE
+      business_date: "2026-11-30"
+  example: PHVC PH-A-DTP3-US-2019
+  see-also: [indicator, indicator-value, surveillance-count]
+  keywords: [public-health, vaccination]
+  since: "0.1.0"
+match:
+  kind: vaccination
+  priority: 10
+title:
+  pill: Health · Vaccination coverage by region and year
+  id: $.VACC_ID
+  with: $.VACC_ID
+strip:
+  - {label: Vacc id, bind: $.VACC_ID, emphasis: true}
+  - {label: Vaccine code, bind: $.VACCINE_CODE}
+  - {label: Country iso2, bind: $.COUNTRY_ISO2}
+  - {label: Admin1 iso, bind: $.ADMIN1_ISO}
+  - {label: Year, bind: $.YEAR}
+  - {label: Coverage pct, bind: $.COVERAGE_PCT}
+panels:
+  - id: detail
+    kind: kv
+    title: Vaccination coverage by region and year
+    columns:
+      - {label: Vacc id, bind: $.VACC_ID}
+      - {label: Vaccine code, bind: $.VACCINE_CODE}
+      - {label: Country iso2, bind: $.COUNTRY_ISO2}
+      - {label: Admin1 iso, bind: $.ADMIN1_ISO}
+      - {label: Year, bind: $.YEAR}
+      - {label: Coverage pct, bind: $.COVERAGE_PCT}
+      - {label: Target population, bind: $.TARGET_POPULATION}
+      - {label: Coverage source, bind: $.COVERAGE_SOURCE}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

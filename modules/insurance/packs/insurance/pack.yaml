@@ -7,56 +7,61 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# The insurance pack.
 pack: insurance
 domain: insurance
-version: 0.1.0
-code: INSBOOK
+version: "0.1.0"
+code: INSR
 title: Insurance
-description: "Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties."
-extends:
-- core
-kinds:
-- policy
-- exposure
-- claim
-- claim-movement
-- treaty
-- loss-triangle
+description: "Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties"
+kinds: [policy, exposure, claim, claim-movement, treaty, loss-triangle]
 sutras: sutras
 mnemonics:
   INPL:
     kind: policy
-    label: "a policy as issued"
+    label: A policy as issued
   INEX:
     kind: exposure
-    label: "a covered risk or location on a policy"
+    label: A covered risk or location on a policy
   INCL:
     kind: claim
-    label: "a claim as reported"
+    label: A claim as reported
   INCM:
     kind: claim-movement
-    label: "a payment or reserve movement on a claim"
+    label: A payment or reserve movement on a claim
   INTR:
     kind: treaty
-    label: "a reinsurance treaty"
+    label: A reinsurance treaty
   INLT:
     kind: loss-triangle
-    label: "a development triangle cell (derived: aggregation of supplied claim movements)"
+    label: "A development triangle cell (derived: aggregation of supplied claim movements)"
+graph:
+  id-patterns:
+    - {pattern: ^INS-P-, kind: policy}
+    - {pattern: ^INS-X-, kind: exposure}
+    - {pattern: ^INS-C-, kind: claim}
+    - {pattern: ^INS-M-, kind: claim-movement}
+    - {pattern: ^INS-T-, kind: treaty}
+    - {pattern: ^INS-L-, kind: loss-triangle}
+  fields:
+    EXPOSURE_ID:
+      kind: exposure
+      label: Exposure id
+    TREATY_ID:
+      kind: treaty
+      label: Treaty id
+  badges:
+    policy: $.POLICY_NO
+    exposure: $.POLICY_NO
+    claim: $.CLAIM_NO
+    claim-movement: $.CLAIM_NO
+    treaty: $.NAME
+    loss-triangle: $.LINE_OF_BUSINESS
 connectors:
   insurance-store:
     plugin: delta
-    enabled: ${DRISHTI_LAKE_ENABLED:true}
-    kinds:
-    - policy
-    - exposure
-    - claim
-    - claim-movement
-    - treaty
-    - loss-triangle
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds: [policy, exposure, claim, claim-movement, treaty, loss-triangle]
     settings:
-      lake: insurance
-      lake-tables: insurance.policy,insurance.exposure,insurance.claim,insurance.claim-movement,insurance.treaty,insurance.loss-triangle
       layout:
         policy:
           search: true
@@ -70,3 +75,103 @@ connectors:
           search: true
         loss-triangle:
           search: true
+      lake: insurance
+      lake-tables: "insurance.policy,insurance.exposure,insurance.claim,insurance.claim-movement,insurance.treaty,insurance.loss-triangle"
+      mode.policy: effective
+      mode.exposure: effective
+      mode.claim: effective
+      mode.claim-movement: effective
+      mode.treaty: effective
+      mode.loss-triangle: effective
+lake:
+  tables:
+    insurance.policy:
+      id: POLICY_ID
+      promote:
+        - POLICY_ID
+        - POLICY_NO
+        - LINE_OF_BUSINESS
+        - BUSINESS_UNIT
+        - CURRENCY_CODE
+        - COUNTRY_ISO2
+        - ADMIN1_ISO
+        - STATUS
+      retention: 400
+    insurance.exposure:
+      id: EXPOSURE_ID
+      promote: [EXPOSURE_ID, POLICY_NO, EXPOSURE_TYPE, DESCRIPTION, COUNTRY_ISO2, ADMIN1_ISO, POSTAL_ID]
+      retention: 400
+    insurance.claim:
+      id: CLAIM_ID
+      promote: [CLAIM_ID, CLAIM_NO, POLICY_NO, EXPOSURE_ID, STATUS, CAT_EVENT]
+      retention: 400
+    insurance.claim-movement:
+      id: MOVEMENT_ID
+      promote: [MOVEMENT_ID, CLAIM_NO, MOVEMENT_TYPE, CURRENCY_CODE, TREATY_ID]
+      retention: 400
+    insurance.treaty:
+      id: TREATY_ID
+      promote: [TREATY_ID, NAME, TREATY_TYPE, REINSURER, LINE_OF_BUSINESS, CURRENCY_CODE]
+      retention: 400
+    insurance.loss-triangle:
+      id: CELL_ID
+      promote: [CELL_ID, LINE_OF_BUSINESS, ACCIDENT_PERIOD, BASIS, CURRENCY_CODE]
+      retention: 400
+routes:
+  policy: insurance-store
+  exposure: insurance-store
+  claim: insurance-store
+  claim-movement: insurance-store
+  treaty: insurance-store
+  loss-triangle: insurance-store
+form:
+  policy:
+    - {path: POLICY_ID, label: Policy id, type: id, group: Identity}
+    - {path: POLICY_NO, label: Policy no, type: text, group: Identity}
+    - {path: LINE_OF_BUSINESS, label: Line of business, type: text, group: Detail}
+    - {path: BUSINESS_UNIT, label: Business unit, type: text, group: Detail}
+    - {path: INCEPTION_DATE, label: Inception date, type: date, group: Detail}
+    - {path: EXPIRY_DATE, label: Expiry date, type: date, group: Detail}
+  exposure:
+    - {path: EXPOSURE_ID, label: Exposure id, type: id, group: Identity}
+    - {path: POLICY_NO, label: Policy no, type: text, group: Identity}
+    - {path: EXPOSURE_TYPE, label: Exposure type, type: text, group: Detail}
+    - {path: DESCRIPTION, label: Description, type: text, group: Detail}
+    - {path: INSURED_VALUE, label: Insured value, type: number, group: Detail}
+    - {path: DEDUCTIBLE, label: Deductible, type: number, group: Detail}
+  claim:
+    - {path: CLAIM_ID, label: Claim id, type: id, group: Identity}
+    - {path: CLAIM_NO, label: Claim no, type: text, group: Identity}
+    - {path: POLICY_NO, label: Policy no, type: text, group: Detail}
+    - {path: EXPOSURE_ID, label: Exposure id, type: id, group: Detail}
+    - {path: LOSS_DATE, label: Loss date, type: date, group: Detail}
+    - {path: REPORTED_DATE, label: Reported date, type: date, group: Detail}
+  claim-movement:
+    - {path: MOVEMENT_ID, label: Movement id, type: id, group: Identity}
+    - {path: CLAIM_NO, label: Claim no, type: text, group: Identity}
+    - {path: MOVEMENT_DATE, label: Movement date, type: date, group: Detail}
+    - {path: MOVEMENT_TYPE, label: Movement type, type: text, group: Detail}
+    - {path: AMOUNT, label: Amount, type: number, group: Detail}
+    - {path: CURRENCY_CODE, label: Currency code, type: text, group: Detail}
+  treaty:
+    - {path: TREATY_ID, label: Treaty id, type: id, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Identity}
+    - {path: TREATY_TYPE, label: Treaty type, type: text, group: Detail}
+    - {path: REINSURER, label: Reinsurer, type: text, group: Detail}
+    - {path: LINE_OF_BUSINESS, label: Line of business, type: text, group: Detail}
+    - {path: INCEPTION_DATE, label: Inception date, type: date, group: Detail}
+  loss-triangle:
+    - {path: CELL_ID, label: Cell id, type: id, group: Identity}
+    - {path: LINE_OF_BUSINESS, label: Line of business, type: text, group: Identity}
+    - {path: ACCIDENT_PERIOD, label: Accident period, type: text, group: Detail}
+    - {path: DEVELOPMENT_PERIOD, label: Development period, type: number, group: Detail}
+    - {path: BASIS, label: Basis, type: text, group: Detail}
+    - {path: AMOUNT, label: Amount, type: number, group: Detail}
+console:
+  examples:
+    - "['INPL INS-P-P1000000', 'One policy: a policy as issued']"
+    - "['INEX INS-X-P1000000-01', 'One exposure: a covered risk or location on a policy']"
+    - "['INCL INS-C-C2000000', 'One claim: a claim as reported']"
+    - "['INCM INS-M-C2000000-01', 'One claim-movement: a payment or reserve movement on a claim']"
+    - "['INTR INS-T-T01', 'One treaty: a reinsurance treaty']"
+    - "['INLT INS-L-HEALTH-2023Q1-0-INCURRED', 'One loss-triangle: a development triangle cell (derived: aggregation of supplied claim movements)']"

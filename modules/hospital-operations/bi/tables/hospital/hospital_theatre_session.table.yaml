@@ -9,22 +9,43 @@
 
 rachana: 3
 table: bi.hospital_theatre_session
-version: 1.0.0
+version: "1.0.0"
 title: "Hospital operations: theatre-session"
-description: "The theatre-session kind of the hospital-operations module (sensitive columns are masked by the pack)."
-endorsement: draft
+description: The theatre-session kind (sensitive columns left out).
 tags: [hospital-operations]
-from: { kind: theatre-session, connector: hospital-operations-store }
+from:
+  kind: theatre-session
 columns:
-  SESSION_ID: { path: "$.SESSION_ID", type: string }
-  FACILITY_ID: { path: "$.FACILITY_ID", type: string }
-  THEATRE: { path: "$.THEATRE", type: string }
-  SESSION_DATE: { path: "$.SESSION_DATE", type: date }
-  SLOT: { path: "$.SLOT", type: string }
-  PLANNED_MIN: { path: "$.PLANNED_MIN", type: integer }
-  USED_MIN: { path: "$.USED_MIN", type: integer }
-  CASES_PLANNED: { path: "$.CASES_PLANNED", type: integer }
-  CASES_DONE: { path: "$.CASES_DONE", type: integer }
-  LATE_START_MIN: { path: "$.LATE_START_MIN", type: integer }
-refresh: { on-load: true }
+  SESSION_ID:
+    path: $.SESSION_ID
+    type: string
+  FACILITY_ID:
+    path: $.FACILITY_ID
+    type: string
+  THEATRE:
+    path: $.THEATRE
+    type: string
+  SESSION_DATE:
+    path: $.SESSION_DATE
+    type: date
+  SLOT:
+    path: $.SLOT
+    type: string
+  PLANNED_MIN:
+    path: $.PLANNED_MIN
+    type: integer
+  USED_MIN:
+    path: $.USED_MIN
+    type: integer
+  CASES_PLANNED:
+    path: $.CASES_PLANNED
+    type: integer
+  CASES_DONE:
+    path: $.CASES_DONE
+    type: integer
+  LATE_START_MIN:
+    path: $.LATE_START_MIN
+    type: integer
+refresh:
+  on-load: true
 materialize: on-load

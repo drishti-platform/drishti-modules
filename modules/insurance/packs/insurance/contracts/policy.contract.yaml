@@ -7,86 +7,62 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Data contract of the policy kind (command INPL): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
 kind: policy
 mnemonic: INPL
 pack: insurance
-version: '1.0'
+version: "1.0"
 class: fundamental
-status: draft
-title: "a policy as issued"
-description: "A policy as issued. Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties."
-source: insurance
-grain: One row per policy per business date, keyed by POLICY_NO.
-key: [POLICY_NO]
+status: active
+title: A policy as issued
+description: A policy as issued.
+source: "Synthetic generator (seeded); Customer policy, claims and treaty extracts"
+grain: "One row per policy per business date, keyed by POLICY_NO."
+key: [POLICY_ID]
 id-pattern: [^INS-P-]
 dated-by: business_date
 cadence:
   frequency: daily
-  due: to be confirmed
+  due: daily snapshot of in-force policies (policy changes are new dated rows; nothing is updated in place)
 binding-hint:
   lake-table: insurance.policy
-  test-data:
-  - data/testdata/insurance/policy
+  partition: [business_date]
+  test-data: [data/testdata/insurance/policy]
 fields:
-- name: POLICY_ID
-  type: id
-  presence: required
-  description: "`INS-P-` + policy number"
-  pattern: ^INS-P-
-- name: POLICY_NO
-  type: code
-  presence: required
-  description: "business key"
-- name: INSURED_NAME
-  type: text
-  presence: required
-  description: "name of the insured"
-  sensitivity: PII
-  mask: "redact"
-- name: LINE_OF_BUSINESS
-  type: code
-  presence: required
-  description: "PROPERTY, MOTOR, LIABILITY, MARINE, HEALTH, LIFE, ..."
-  sensitivity: commercial
-  mask: "row rule"
-- name: BUSINESS_UNIT
-  type: code
-  presence: optional
-  description: "underwriting unit"
-  sensitivity: commercial
-  mask: "row rule"
-- name: INCEPTION_DATE
-  type: date
-  presence: required
-  description: "start of cover"
-- name: EXPIRY_DATE
-  type: date
-  presence: required
-  description: "end of cover"
-- name: CURRENCY_CODE
-  type: code
-  presence: required
-  description: "ISO 4217"
-- name: GROSS_PREMIUM
-  type: amount
-  presence: required
-  description: "written premium as supplied (unit: policy currency)"
-  sensitivity: commercial
-  mask: "row rule"
-- name: SUM_INSURED
-  type: amount
-  presence: optional
-  description: "as supplied"
-- name: COUNTRY_ISO2
-  type: code
-  presence: required
-  description: "link to geography `country`"
-- name: ADMIN1_ISO
-  type: code
-  presence: optional
-  description: "link to geography `admin1`"
-- name: STATUS
-  type: code
-  presence: required
-  description: "IN_FORCE, CANCELLED, EXPIRED, LAPSED"
+  - {name: POLICY_ID, type: id, presence: required, description: INS-P- + policy number, example: INS-P-P1000000, pattern: ^INS-P-}
+  - {name: POLICY_NO, type: text, presence: required, description: business key}
+  - {name: INSURED_NAME, type: text, presence: required, description: name of the insured, sensitivity: PII, mask: redact}
+  - {name: LINE_OF_BUSINESS, type: text, presence: required, description: "PROPERTY, MOTOR, LIABILITY, MARINE, HEALTH, LIFE, ", sensitivity: commercial, mask: row rule}
+  - {name: BUSINESS_UNIT, type: text, presence: optional, description: underwriting unit, sensitivity: commercial, mask: row rule}
+  - {name: INCEPTION_DATE, type: date, presence: required, description: start of cover}
+  - {name: EXPIRY_DATE, type: date, presence: required, description: end of cover}
+  - {name: CURRENCY_CODE, type: text, presence: required, description: ISO 4217}
+  - {name: GROSS_PREMIUM, type: amount, presence: required, description: "written premium as supplied (unit: policy currency)", sensitivity: commercial, mask: row rule}
+  - {name: SUM_INSURED, type: amount, presence: optional, description: as supplied}
+  - {name: COUNTRY_ISO2, type: text, presence: required, description: link to geography country}
+  - {name: ADMIN1_ISO, type: text, presence: optional, description: link to geography admin1}
+  - {name: STATUS, type: text, presence: required, description: "IN_FORCE, CANCELLED, EXPIRED, LAPSED"}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields:
+      - POLICY_ID
+      - POLICY_NO
+      - INSURED_NAME
+      - LINE_OF_BUSINESS
+      - INCEPTION_DATE
+      - EXPIRY_DATE
+      - CURRENCY_CODE
+      - GROSS_PREMIUM
+      - COUNTRY_ISO2
+      - STATUS
+      - business_date
+      - source
+  - rule: unique
+    key: [POLICY_ID]
+    per: business_date
+  - {rule: pattern, field: POLICY_ID, pattern: ^INS-P-}
+notes: []
+review:
+  - sensitive columns are tagged in the DATA_GUIDE; masks are applied by the pack until the framework tag masks exist

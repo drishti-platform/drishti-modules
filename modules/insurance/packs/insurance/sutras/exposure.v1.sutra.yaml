@@ -1,0 +1,77 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: exposure
+version: 1
+libraries: ["core@1"]
+description: A covered risk or location on a policy.
+doc:
+  summary: A covered risk or location on a policy.
+  description: "A covered risk or location on a policy. One row per exposure per business date, keyed by EXPOSURE_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/exposure/INS-X-P1000000-01, INEX INS-X-P1000000-01]
+  category: Insurance
+  tags: [insurance, exposure, record]
+  use-when: "You have one a covered risk or location on a policy (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One exposure record; the page reads EXPOSURE_ID, POLICY_NO, EXPOSURE_TYPE, DESCRIPTION, INSURED_VALUE, DEDUCTIBLE, COUNTRY_ISO2, ADMIN1_ISO and more."
+    sample-row:
+      EXPOSURE_ID: INS-X-P1000000-01
+      POLICY_NO: P1000000
+      EXPOSURE_TYPE: PERSON_GROUP
+      DESCRIPTION: synthetic risk
+      INSURED_VALUE: 866801.0
+      DEDUCTIBLE: 5000
+      COUNTRY_ISO2: US
+      ADMIN1_ISO: US-CA
+      POSTAL_ID: null
+      LAT: null
+      LON: null
+      business_date: "2026-12-01"
+  example: INEX INS-X-P1000000-01
+  see-also: [policy, claim, claim-movement]
+  keywords: [insurance, exposure]
+  since: "0.1.0"
+match:
+  kind: exposure
+  priority: 10
+title:
+  pill: Insurance · A covered risk or location on a policy
+  id: $.EXPOSURE_ID
+  with: $.EXPOSURE_ID
+strip:
+  - {label: Exposure id, bind: $.EXPOSURE_ID, emphasis: true}
+  - {label: Policy no, bind: $.POLICY_NO}
+  - {label: Exposure type, bind: $.EXPOSURE_TYPE}
+  - {label: Description, bind: $.DESCRIPTION}
+  - {label: Insured value, bind: $.INSURED_VALUE}
+  - {label: Deductible, bind: $.DEDUCTIBLE}
+panels:
+  - id: detail
+    kind: kv
+    title: A covered risk or location on a policy
+    columns:
+      - {label: Exposure id, bind: $.EXPOSURE_ID}
+      - {label: Policy no, bind: $.POLICY_NO}
+      - {label: Exposure type, bind: $.EXPOSURE_TYPE}
+      - {label: Description, bind: $.DESCRIPTION}
+      - {label: Insured value, bind: $.INSURED_VALUE}
+      - {label: Deductible, bind: $.DEDUCTIBLE}
+      - {label: Country iso2, bind: $.COUNTRY_ISO2}
+      - {label: Admin1 iso, bind: $.ADMIN1_ISO}
+      - {label: Postal id, bind: $.POSTAL_ID}
+      - {label: Lat, bind: $.LAT}
+      - {label: Lon, bind: $.LON}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

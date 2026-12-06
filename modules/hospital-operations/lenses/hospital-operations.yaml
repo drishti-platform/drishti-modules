@@ -7,15 +7,22 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# A lens is a workspace: it arranges what the distribution has for a role; it never hides anything.
 edition: hospital-operations
 title: Drishti Hospital
-description: "Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables"
+description: "How a hospital or a health system is running: which wards and beds are occupied, how long people wait, how theatres are used, and whether staffing covers demand."
 menus:
-  top: [views, hospital-operations, bi, admin, help]
-  placeholder: "HOSP, HOFA --filter SPECIALTY=ICU ...  then <GO>"
+  top: [hospital-operations, views, bi, admin, help]
+  views: [terminal, search, forms, functions, datamap, data, reports]
+  help: [help-centre, knowledge, about]
+  footer: [help, about, release-notes]
+  placeholder: "HOFA <id>, HOWD <id>  then <GO>"
 home:
   home: hospital-operations
-  sections: { stats: off, grammar: off, pipeline: off, capabilities: off, views: off }
+  sections:
+    stats: off
+    grammar: off
+    pipeline: off
+    capabilities: off
+    views: off
 quality:
-  stale-days: 2
+  stale-days: 3

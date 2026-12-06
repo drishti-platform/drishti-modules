@@ -11,18 +11,56 @@ format: 2
 module: clinical-trials
 title: Clinical trials
 routes:
-- {id: landing, path: /clinical-trials, sutra: clinical-trials/landing, function: TRIALS, title: "Clinical trials"}
-- {id: study, path: "/clinical-trials/study/{id}", sutra: clinical-trials/study, function: CTST, title: "study"}
-- {id: site, path: "/clinical-trials/site/{id}", sutra: clinical-trials/site, function: CTSI, title: "site"}
-- {id: arm, path: "/clinical-trials/arm/{id}", sutra: clinical-trials/arm, function: CTAR, title: "arm"}
-- {id: enrolment, path: "/clinical-trials/enrolment/{id}", sutra: clinical-trials/enrolment, function: CTEN, title: "enrolment"}
+  - {id: ctst, path: "/clinical-trials/study/{id}", sutra: clinical-trials/study, function: CTST, title: The registered study}
+  - {id: ctsi, path: "/clinical-trials/site/{id}", sutra: clinical-trials/site, function: CTSI, title: A study location}
+  - {id: ctar, path: "/clinical-trials/arm/{id}", sutra: clinical-trials/arm, function: CTAR, title: An arm of a study with its interventions}
+  - {id: cten, path: "/clinical-trials/enrolment/{id}", sutra: clinical-trials/enrolment, function: CTEN, title: Enrolment count per site and date (sponsor supplied)}
 menus:
-  - {menu: clinical-trials, label: "Clinical trials", route: landing, icon: grid, desc: "Trial registry (ClinicalTrials.gov public data), sites, arms, and a sponsor's own enrolment as supplied"}
+  - menu: clinical-trials
+    label: The registered study
+    route: ctst
+    params:
+      id: TRL-S-NCT10000000
+    icon: clipboard2-pulse
+    desc: The registered study.
+  - menu: clinical-trials
+    label: A study location
+    route: ctsi
+    params:
+      id: TRL-L-NCT10000000-01
+    icon: clipboard2-pulse
+    desc: A study location.
+  - menu: clinical-trials
+    label: An arm of a study with its interventions
+    route: ctar
+    params:
+      id: TRL-A-NCT10000000-01
+    icon: clipboard2-pulse
+    desc: An arm of a study with its interventions.
+  - menu: clinical-trials
+    label: Enrolment count per site and date (sponsor supplied)
+    route: cten
+    params:
+      id: TRL-E-NCT10000000-01-2026-12-01
+    icon: clipboard2-pulse
+    desc: Enrolment count per site and date (sponsor supplied).
 home:
   cards:
-    - {title: "Clinical trials", route: landing, cmd: "TRIALS"}
-api:                         # forwarded as the person to /api/v1/clinical-trials/...; nothing else passes
-  proxy:
-    - GET /summary
-    - GET /kind/{kind}
-    - GET /kind/{kind}/{id}
+    - title: The registered study
+      route: ctst
+      params:
+        id: TRL-S-NCT10000000
+      cmd: CTST TRL-S-NCT10000000
+    - title: A study location
+      route: ctsi
+      params:
+        id: TRL-L-NCT10000000-01
+      cmd: CTSI TRL-L-NCT10000000-01
+    - title: An arm of a study with its interventions
+      route: ctar
+      params:
+        id: TRL-A-NCT10000000-01
+      cmd: CTAR TRL-A-NCT10000000-01
+api:
+  prefix: views
+  proxy: ["GET /study/{id}", "GET /site/{id}", "GET /arm/{id}", "GET /enrolment/{id}"]

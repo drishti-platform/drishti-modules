@@ -41,13 +41,13 @@ modules:
   - {id: document-intelligence, family: cross-domain, state: planned, about: "Documents as data"}
   - {id: treasury-liquidity, family: finance,     state: planned, about: "Cash positions, funding, liquidity ladder inputs as supplied"}
   - {id: asset-management, family: finance,       state: planned, about: "Holdings, benchmarks, look-through, performance as supplied"}
-  - {id: insurance,        family: insurance,     state: documents, use: shell, data: customer+synthetic, requires: [], optional: [geography], about: "Policies, exposures, claims, loss triangles as aggregations of supplied claims, treaties; never actuarial modelling"}
+  - {id: insurance,        family: insurance,     state: built, version: 0.1.0, use: shell, data: customer+synthetic, requires: [], optional: [geography], about: "Policies, exposures, claims, loss triangles as aggregations of supplied claims, treaties; never actuarial modelling"}
   - {id: cat-exposure,     family: insurance,     state: planned, requires: [insurance, geography], about: "Insured locations by peril zone"}
   - {id: public-finance,   family: public-sector, state: code-written, about: "Budgets, spending, debt, procurement awards"}
-  - {id: public-health,    family: health,        state: documents, use: add-on, data: public+synthetic, requires: [geography], about: "WHO/CDC-style public indicators, surveillance counts, vaccination coverage"}
-  - {id: clinical-trials,  family: health,        state: documents, use: shell, data: public+customer+synthetic, requires: [], optional: [geography], about: "Trial registry (ClinicalTrials.gov), sites, enrolment, arms"}
-  - {id: hospital-operations, family: health,     state: documents, use: shell, data: synthetic, requires: [], optional: [geography], about: "Admissions, beds, waiting times, theatres, staffing (synthetic data only; personal fields masked)"}
-  - {id: lab-operations,   family: health,        state: documents, use: shell, data: customer+synthetic, requires: [], optional: [genomics, clinical-trials], about: "Samples, assays, instruments, runs, QC"}
+  - {id: public-health,    family: health,        state: built, version: 0.1.0, use: add-on, data: public+synthetic, requires: [geography], about: "WHO/CDC-style public indicators, surveillance counts, vaccination coverage"}
+  - {id: clinical-trials,  family: health,        state: built, version: 0.1.0, use: shell, data: public+customer+synthetic, requires: [], optional: [geography], about: "Trial registry (ClinicalTrials.gov), sites, enrolment, arms"}
+  - {id: hospital-operations, family: health,     state: built, version: 0.1.0, use: shell, data: synthetic, requires: [], optional: [geography], about: "Admissions, beds, waiting times, theatres, staffing (synthetic data only; personal fields masked)"}
+  - {id: lab-operations,   family: health,        state: built, version: 0.1.0, use: shell, data: customer+synthetic, requires: [], optional: [genomics, clinical-trials], about: "Samples, assays, instruments, runs, QC"}
   - {id: supply-chain,     family: logistics,     state: code-written, requires: [geography], about: "Orders, shipments, inventory, suppliers, on-time-in-full"}
   - {id: workforce,        family: people,        state: code-written, about: "Headcount, organisation, absence (synthetic only until masks exist)"}
   - {id: watchlists,       family: compliance,    state: planned, requires: [reference-data, identifiers], about: "Sanctions and watch lists, keyed matching only"}

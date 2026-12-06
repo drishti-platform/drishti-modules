@@ -1,0 +1,69 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: instrument
+version: 1
+libraries: ["core@1"]
+description: A lab instrument.
+doc:
+  summary: A lab instrument.
+  description: "A lab instrument. One row per instrument per business date, keyed by INSTRUMENT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/instrument/LAB-I-I01, LBIN LAB-I-I01]
+  category: Health
+  tags: [lab-operations, instrument, record]
+  use-when: "You have one a lab instrument (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One instrument record; the page reads INSTRUMENT_ID, NAME, INSTRUMENT_TYPE, LAB_SITE, COUNTRY_ISO2, COMMISSIONED, NEXT_CALIBRATION and more."
+    sample-row:
+      INSTRUMENT_ID: LAB-I-I01
+      NAME: Synthetic instrument 1
+      INSTRUMENT_TYPE: SEQUENCER
+      LAB_SITE: Lab A
+      COUNTRY_ISO2: CA
+      COMMISSIONED: "2022-01-01"
+      NEXT_CALIBRATION: "2027-01-15"
+      business_date: "2026-12-01"
+  example: LBIN LAB-I-I01
+  see-also: [assay, sample, run]
+  keywords: [lab-operations, instrument]
+  since: "0.1.0"
+match:
+  kind: instrument
+  priority: 10
+title:
+  pill: Health · A lab instrument
+  id: $.INSTRUMENT_ID
+  with: $.NAME
+strip:
+  - {label: Instrument id, bind: $.INSTRUMENT_ID, emphasis: true}
+  - {label: Name, bind: $.NAME}
+  - {label: Instrument type, bind: $.INSTRUMENT_TYPE}
+  - {label: Lab site, bind: $.LAB_SITE}
+  - {label: Country iso2, bind: $.COUNTRY_ISO2}
+  - {label: Commissioned, bind: $.COMMISSIONED}
+panels:
+  - id: detail
+    kind: kv
+    title: A lab instrument
+    columns:
+      - {label: Instrument id, bind: $.INSTRUMENT_ID}
+      - {label: Name, bind: $.NAME}
+      - {label: Instrument type, bind: $.INSTRUMENT_TYPE}
+      - {label: Lab site, bind: $.LAB_SITE}
+      - {label: Country iso2, bind: $.COUNTRY_ISO2}
+      - {label: Commissioned, bind: $.COMMISSIONED}
+      - {label: Next calibration, bind: $.NEXT_CALIBRATION}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

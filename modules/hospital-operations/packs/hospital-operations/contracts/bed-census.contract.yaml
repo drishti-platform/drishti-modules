@@ -7,58 +7,47 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Data contract of the bed-census kind (command HOBC): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
 kind: bed-census
 mnemonic: HOBC
 pack: hospital-operations
-version: '1.0'
+version: "1.0"
 class: fundamental
-status: draft
-title: "occupancy per ward per day (midnight and peak)"
-description: "Occupancy per ward per day (midnight and peak). Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables."
-source: hospital-operations
-grain: One row per bed-census per business date, keyed by WARD_ID + business_date.
-key: [WARD_ID]
+status: active
+title: Occupancy per ward per day (midnight and peak)
+description: Occupancy per ward per day (midnight and peak).
+source: "Synthetic generator (seeded); Public statistics, optional (for example NHS England waiting-time and bed-availability releases, Open Government Licence)"
+grain: "One row per bed-census per business date, keyed by WARD_ID + business_date."
+key: [CENSUS_ID]
 id-pattern: [^HOS-C-]
 dated-by: business_date
 cadence:
   frequency: daily
-  due: to be confirmed
+  due: daily; the live table adds movements during the day
 binding-hint:
   lake-table: hospital.bed-census
-  test-data:
-  - data/testdata/hospital/bed-census
+  partition: [business_date]
+  test-data: [data/testdata/hospital/bed-census]
 fields:
-- name: CENSUS_ID
-  type: id
-  presence: required
-  description: "`HOS-C-` + ward code + date"
-  pattern: ^HOS-C-
-- name: WARD_ID
-  type: id
-  presence: required
-  description: "link to `ward`"
-- name: BEDS_OPEN
-  type: integer
-  presence: required
-  description: "beds staffed and open"
-- name: BEDS_OCCUPIED
-  type: integer
-  presence: required
-  description: "occupied at midnight"
-- name: PEAK_OCCUPIED
-  type: integer
-  presence: optional
-  description: "peak during the day"
-- name: ADMISSIONS
-  type: integer
-  presence: optional
-  description: "admissions that day"
-- name: DISCHARGES
-  type: integer
-  presence: optional
-  description: "discharges that day"
-- name: BLOCKED_BEDS
-  type: integer
-  presence: optional
-  description: "open beds unusable (cleaning, delayed discharge)"
+  - {name: CENSUS_ID, type: id, presence: required, description: HOS-C- + ward code + date, example: HOS-C-H01-W01-2026-12-01, pattern: ^HOS-C-}
+  - {name: WARD_ID, type: id, presence: required, description: link to ward, link: ward}
+  - {name: BEDS_OPEN, type: integer, presence: required, description: beds staffed and open}
+  - {name: BEDS_OCCUPIED, type: integer, presence: required, description: occupied at midnight}
+  - {name: PEAK_OCCUPIED, type: integer, presence: optional, description: peak during the day}
+  - {name: ADMISSIONS, type: integer, presence: optional, description: admissions that day}
+  - {name: DISCHARGES, type: integer, presence: optional, description: discharges that day}
+  - {name: BLOCKED_BEDS, type: integer, presence: optional, description: "open beds unusable (cleaning, delayed discharge)"}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: WARD_ID, kind: ward}
+validation:
+  - rule: required
+    fields: [CENSUS_ID, WARD_ID, BEDS_OPEN, BEDS_OCCUPIED, business_date, source]
+  - rule: unique
+    key: [CENSUS_ID, business_date]
+    per: business_date
+  - {rule: pattern, field: CENSUS_ID, pattern: ^HOS-C-}
+  - {rule: link, field: WARD_ID, kind: ward}
+notes: []
+review: []

@@ -1,0 +1,81 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: policy
+version: 1
+libraries: ["core@1"]
+description: A policy as issued.
+doc:
+  summary: A policy as issued.
+  description: "A policy as issued. One row per policy per business date, keyed by POLICY_NO."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/policy/INS-P-P1000000, INPL INS-P-P1000000]
+  category: Insurance
+  tags: [insurance, policy, record]
+  use-when: "You have one a policy as issued (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One policy record; the page reads POLICY_ID, POLICY_NO, INSURED_NAME, LINE_OF_BUSINESS, BUSINESS_UNIT, INCEPTION_DATE, EXPIRY_DATE, CURRENCY_CODE and more."
+    sample-row:
+      POLICY_ID: INS-P-P1000000
+      POLICY_NO: P1000000
+      INSURED_NAME: Avery Fictional (synthetic)
+      LINE_OF_BUSINESS: HEALTH
+      BUSINESS_UNIT: BU-HEA
+      INCEPTION_DATE: "2023-05-10"
+      EXPIRY_DATE: "2024-05-09"
+      CURRENCY_CODE: USD
+      GROSS_PREMIUM: 5324.86
+      SUM_INSURED: 866801.0
+      COUNTRY_ISO2: US
+      ADMIN1_ISO: US-CA
+      STATUS: IN_FORCE
+      business_date: "2026-12-01"
+  example: INPL INS-P-P1000000
+  see-also: [exposure, claim, claim-movement]
+  keywords: [insurance, policy]
+  since: "0.1.0"
+match:
+  kind: policy
+  priority: 10
+title:
+  pill: Insurance · A policy as issued
+  id: $.POLICY_ID
+  with: $.POLICY_ID
+strip:
+  - {label: Policy id, bind: $.POLICY_ID, emphasis: true}
+  - {label: Policy no, bind: $.POLICY_NO}
+  - {label: Line of business, bind: $.LINE_OF_BUSINESS}
+  - {label: Business unit, bind: $.BUSINESS_UNIT}
+  - {label: Inception date, bind: $.INCEPTION_DATE}
+  - {label: Expiry date, bind: $.EXPIRY_DATE}
+panels:
+  - id: detail
+    kind: kv
+    title: A policy as issued
+    columns:
+      - {label: Policy id, bind: $.POLICY_ID}
+      - {label: Policy no, bind: $.POLICY_NO}
+      - {label: Insured name, bind: $.INSURED_NAME}
+      - {label: Line of business, bind: $.LINE_OF_BUSINESS}
+      - {label: Business unit, bind: $.BUSINESS_UNIT}
+      - {label: Inception date, bind: $.INCEPTION_DATE}
+      - {label: Expiry date, bind: $.EXPIRY_DATE}
+      - {label: Currency code, bind: $.CURRENCY_CODE}
+      - {label: Gross premium, bind: $.GROSS_PREMIUM}
+      - {label: Sum insured, bind: $.SUM_INSURED}
+      - {label: Country iso2, bind: $.COUNTRY_ISO2}
+      - {label: Admin1 iso, bind: $.ADMIN1_ISO}
+      - {label: Status, bind: $.STATUS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

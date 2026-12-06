@@ -7,72 +7,58 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Data contract of the treaty kind (command INTR): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
 kind: treaty
 mnemonic: INTR
 pack: insurance
-version: '1.0'
+version: "1.0"
 class: fundamental
-status: draft
-title: "a reinsurance treaty"
-description: "A reinsurance treaty. Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties."
-source: insurance
-grain: One row per treaty per business date, keyed by TREATY_ID.
+status: active
+title: A reinsurance treaty
+description: A reinsurance treaty.
+source: "Synthetic generator (seeded); Customer policy, claims and treaty extracts"
+grain: "One row per treaty per business date, keyed by TREATY_ID."
 key: [TREATY_ID]
 id-pattern: [^INS-T-]
 dated-by: business_date
 cadence:
-  frequency: on
-  due: to be confirmed
+  frequency: on change
+  due: on change (monthly snapshot)
 binding-hint:
   lake-table: insurance.treaty
-  test-data:
-  - data/testdata/insurance/treaty
+  partition: [business_date]
+  test-data: [data/testdata/insurance/treaty]
 fields:
-- name: TREATY_ID
-  type: id
-  presence: required
-  description: "`INS-T-` + code"
-  pattern: ^INS-T-
-- name: NAME
-  type: text
-  presence: required
-  description: "treaty name"
-- name: TREATY_TYPE
-  type: code
-  presence: required
-  description: "QUOTA_SHARE, SURPLUS, EXCESS_OF_LOSS, STOP_LOSS, FACULTATIVE"
-- name: REINSURER
-  type: text
-  presence: required
-  description: "reinsurer name (a company)"
-- name: LINE_OF_BUSINESS
-  type: code
-  presence: required
-  description: "lines covered"
-  sensitivity: commercial
-  mask: "row rule"
-- name: INCEPTION_DATE
-  type: date
-  presence: required
-  description: "start"
-- name: EXPIRY_DATE
-  type: date
-  presence: required
-  description: "end"
-- name: SHARE_PCT
-  type: amount
-  presence: optional
-  description: "ceded share as supplied (unit: percent)"
-- name: RETENTION
-  type: amount
-  presence: optional
-  description: "retention as supplied"
-- name: LIMIT
-  type: amount
-  presence: optional
-  description: "limit as supplied"
-- name: CURRENCY_CODE
-  type: code
-  presence: required
-  description: "ISO 4217"
+  - {name: TREATY_ID, type: id, presence: required, description: INS-T- + code, example: INS-T-T01, pattern: ^INS-T-}
+  - {name: NAME, type: text, presence: required, description: treaty name}
+  - {name: TREATY_TYPE, type: text, presence: required, description: "QUOTA_SHARE, SURPLUS, EXCESS_OF_LOSS, STOP_LOSS, FACULTATIVE"}
+  - {name: REINSURER, type: text, presence: required, description: reinsurer name (a company)}
+  - {name: LINE_OF_BUSINESS, type: text, presence: required, description: lines covered, sensitivity: commercial, mask: row rule}
+  - {name: INCEPTION_DATE, type: date, presence: required, description: start}
+  - {name: EXPIRY_DATE, type: date, presence: required, description: end}
+  - {name: SHARE_PCT, type: amount, presence: optional, description: "ceded share as supplied (unit: percent)"}
+  - {name: RETENTION, type: amount, presence: optional, description: retention as supplied}
+  - {name: LIMIT, type: amount, presence: optional, description: limit as supplied}
+  - {name: CURRENCY_CODE, type: text, presence: required, description: ISO 4217}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields:
+      - TREATY_ID
+      - NAME
+      - TREATY_TYPE
+      - REINSURER
+      - LINE_OF_BUSINESS
+      - INCEPTION_DATE
+      - EXPIRY_DATE
+      - CURRENCY_CODE
+      - business_date
+      - source
+  - rule: unique
+    key: [TREATY_ID]
+    per: business_date
+  - {rule: pattern, field: TREATY_ID, pattern: ^INS-T-}
+notes: []
+review:
+  - sensitive columns are tagged in the DATA_GUIDE; masks are applied by the pack until the framework tag masks exist

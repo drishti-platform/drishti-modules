@@ -9,20 +9,37 @@
 
 rachana: 3
 table: bi.hospital_bed_census
-version: 1.0.0
+version: "1.0.0"
 title: "Hospital operations: bed-census"
-description: "The bed-census kind of the hospital-operations module (sensitive columns are masked by the pack)."
-endorsement: draft
+description: The bed-census kind (sensitive columns left out).
 tags: [hospital-operations]
-from: { kind: bed-census, connector: hospital-operations-store }
+from:
+  kind: bed-census
 columns:
-  CENSUS_ID: { path: "$.CENSUS_ID", type: string }
-  WARD_ID: { path: "$.WARD_ID", type: string }
-  BEDS_OPEN: { path: "$.BEDS_OPEN", type: integer }
-  BEDS_OCCUPIED: { path: "$.BEDS_OCCUPIED", type: integer }
-  PEAK_OCCUPIED: { path: "$.PEAK_OCCUPIED", type: integer }
-  ADMISSIONS: { path: "$.ADMISSIONS", type: integer }
-  DISCHARGES: { path: "$.DISCHARGES", type: integer }
-  BLOCKED_BEDS: { path: "$.BLOCKED_BEDS", type: integer }
-refresh: { on-load: true }
+  CENSUS_ID:
+    path: $.CENSUS_ID
+    type: string
+  WARD_ID:
+    path: $.WARD_ID
+    type: string
+  BEDS_OPEN:
+    path: $.BEDS_OPEN
+    type: integer
+  BEDS_OCCUPIED:
+    path: $.BEDS_OCCUPIED
+    type: integer
+  PEAK_OCCUPIED:
+    path: $.PEAK_OCCUPIED
+    type: integer
+  ADMISSIONS:
+    path: $.ADMISSIONS
+    type: integer
+  DISCHARGES:
+    path: $.DISCHARGES
+    type: integer
+  BLOCKED_BEDS:
+    path: $.BLOCKED_BEDS
+    type: integer
+refresh:
+  on-load: true
 materialize: on-load

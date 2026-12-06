@@ -9,23 +9,49 @@
 
 rachana: 3
 table: bi.insurance_treaty
-version: 1.0.0
+version: "1.0.0"
 title: "Insurance: treaty"
-description: "The treaty kind of the insurance module (sensitive columns are masked by the pack)."
-endorsement: draft
+description: The treaty kind (sensitive columns left out).
 tags: [insurance]
-from: { kind: treaty, connector: insurance-store }
+from:
+  kind: treaty
 columns:
-  TREATY_ID: { path: "$.TREATY_ID", type: string }
-  NAME: { path: "$.NAME", type: string }
-  TREATY_TYPE: { path: "$.TREATY_TYPE", type: string }
-  REINSURER: { path: "$.REINSURER", type: string }
-  LINE_OF_BUSINESS: { path: "$.LINE_OF_BUSINESS", type: string }
-  INCEPTION_DATE: { path: "$.INCEPTION_DATE", type: date }
-  EXPIRY_DATE: { path: "$.EXPIRY_DATE", type: date }
-  SHARE_PCT: { path: "$.SHARE_PCT", type: decimal, format: amount2 }
-  RETENTION: { path: "$.RETENTION", type: decimal, format: amount2 }
-  LIMIT: { path: "$.LIMIT", type: decimal, format: amount2 }
-  CURRENCY_CODE: { path: "$.CURRENCY_CODE", type: string }
-refresh: { on-load: true }
+  TREATY_ID:
+    path: $.TREATY_ID
+    type: string
+  NAME:
+    path: $.NAME
+    type: string
+  TREATY_TYPE:
+    path: $.TREATY_TYPE
+    type: string
+  REINSURER:
+    path: $.REINSURER
+    type: string
+  LINE_OF_BUSINESS:
+    path: $.LINE_OF_BUSINESS
+    type: string
+  INCEPTION_DATE:
+    path: $.INCEPTION_DATE
+    type: date
+  EXPIRY_DATE:
+    path: $.EXPIRY_DATE
+    type: date
+  SHARE_PCT:
+    path: $.SHARE_PCT
+    type: decimal
+    format: amount2
+  RETENTION:
+    path: $.RETENTION
+    type: decimal
+    format: amount2
+  LIMIT:
+    path: $.LIMIT
+    type: decimal
+    format: amount2
+  CURRENCY_CODE:
+    path: $.CURRENCY_CODE
+    type: string
+refresh:
+  on-load: true
 materialize: on-load

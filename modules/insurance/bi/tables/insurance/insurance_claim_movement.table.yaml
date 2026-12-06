@@ -9,19 +9,35 @@
 
 rachana: 3
 table: bi.insurance_claim_movement
-version: 1.0.0
+version: "1.0.0"
 title: "Insurance: claim-movement"
-description: "The claim-movement kind of the insurance module (sensitive columns are masked by the pack)."
-endorsement: draft
+description: The claim-movement kind (sensitive columns left out).
 tags: [insurance]
-from: { kind: claim-movement, connector: insurance-store }
+from:
+  kind: claim-movement
 columns:
-  MOVEMENT_ID: { path: "$.MOVEMENT_ID", type: string }
-  CLAIM_NO: { path: "$.CLAIM_NO", type: string }
-  MOVEMENT_DATE: { path: "$.MOVEMENT_DATE", type: date }
-  MOVEMENT_TYPE: { path: "$.MOVEMENT_TYPE", type: string }
-  AMOUNT: { path: "$.AMOUNT", type: decimal, format: amount2 }
-  CURRENCY_CODE: { path: "$.CURRENCY_CODE", type: string }
-  TREATY_ID: { path: "$.TREATY_ID", type: string }
-refresh: { on-load: true }
+  MOVEMENT_ID:
+    path: $.MOVEMENT_ID
+    type: string
+  CLAIM_NO:
+    path: $.CLAIM_NO
+    type: string
+  MOVEMENT_DATE:
+    path: $.MOVEMENT_DATE
+    type: date
+  MOVEMENT_TYPE:
+    path: $.MOVEMENT_TYPE
+    type: string
+  AMOUNT:
+    path: $.AMOUNT
+    type: decimal
+    format: amount2
+  CURRENCY_CODE:
+    path: $.CURRENCY_CODE
+    type: string
+  TREATY_ID:
+    path: $.TREATY_ID
+    type: string
+refresh:
+  on-load: true
 materialize: on-load

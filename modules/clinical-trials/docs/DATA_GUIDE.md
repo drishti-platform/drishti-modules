@@ -10,12 +10,12 @@
 -->
 # clinical-trials: data guide
 
-> **Planned design.** Tables, columns and contracts below are the intended shape. General rules (JSONL then Delta then connector, `business_date` partition, as-of history, contract field attributes) are in [../../../docs/DATA_CONVENTIONS.md](../../../docs/DATA_CONVENTIONS.md) and are not repeated here.
+> **Planned design.** Tables, columns and contracts below are the intended shape. General rules (JSONL then Delta then connector, `business_date` partition, as-of history, contract field attributes) are in `docs/DATA_CONVENTIONS.md` of the modules repository (not part of the package) and are not repeated here.
 
 **Domain folder:** `trials`. **Lake tables:** `trials.study`, `trials.site`, `trials.arm`, `trials.enrolment`.
 **Reference snapshots** (full set per refresh date): `study`, `site`, `arm`. **Series** (new rows per business day): `enrolment`. All are partitioned by `business_date`; an as-of query on a snapshot kind picks the latest snapshot on or before the date.
 
-**Shell versus add-on:** shell-capable; works with no other module. **Landing:** `landing: home:trials-portfolio   # the Trials portfolio`.
+**Shell versus add-on:** shell-capable; works with no other module. **Landing:** `landing: home:clinical-trials`.
 
 **Dependencies:** required none; optional geography (declared as `required: false` in the data `needs.yaml`).
 

@@ -7,62 +7,45 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Data contract of the facility kind (command HOFA): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
 kind: facility
 mnemonic: HOFA
 pack: hospital-operations
-version: '1.0'
+version: "1.0"
 class: fundamental
-status: draft
-title: "a hospital or site"
-description: "A hospital or site. Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables."
-source: hospital-operations
-grain: One row per facility per business date, keyed by FACILITY_ID.
+status: active
+title: A hospital or site
+description: A hospital or site.
+source: "Synthetic generator (seeded); Public statistics, optional (for example NHS England waiting-time and bed-availability releases, Open Government Licence)"
+grain: "One row per facility per business date, keyed by FACILITY_ID."
 key: [FACILITY_ID]
 id-pattern: [^HOS-F-]
 dated-by: business_date
 cadence:
-  frequency: on
-  due: to be confirmed
+  frequency: on change
+  due: on change (monthly snapshot)
 binding-hint:
   lake-table: hospital.facility
-  test-data:
-  - data/testdata/hospital/facility
+  partition: [business_date]
+  test-data: [data/testdata/hospital/facility]
 fields:
-- name: FACILITY_ID
-  type: id
-  presence: required
-  description: "`HOS-F-` + code (`^HOS-F-[A-Z0-9]{3,8}$`)"
-  pattern: ^HOS-F-
-- name: NAME
-  type: text
-  presence: required
-  description: "facility name"
-- name: FACILITY_TYPE
-  type: code
-  presence: required
-  description: "ACUTE, SPECIALIST, COMMUNITY, MENTAL_HEALTH"
-- name: COUNTRY_ISO2
-  type: code
-  presence: required
-  description: "link to geography `country`"
-- name: ADMIN1_ISO
-  type: code
-  presence: optional
-  description: "link to geography `admin1`"
-- name: LAT
-  type: amount
-  presence: optional
-  description: "degrees"
-- name: LON
-  type: amount
-  presence: optional
-  description: "degrees"
-- name: LICENSED_BEDS
-  type: integer
-  presence: optional
-  description: "licensed bed count"
-- name: TZ_NAME
-  type: text
-  presence: optional
-  description: "IANA time zone"
+  - {name: FACILITY_ID, type: id, presence: required, description: "HOS-F- + code (^HOS-F-[A-Z0-9]{3,8}$)", example: HOS-F-H01, pattern: ^HOS-F-}
+  - {name: NAME, type: text, presence: required, description: facility name}
+  - {name: FACILITY_TYPE, type: text, presence: required, description: "ACUTE, SPECIALIST, COMMUNITY, MENTAL_HEALTH"}
+  - {name: COUNTRY_ISO2, type: text, presence: required, description: link to geography country}
+  - {name: ADMIN1_ISO, type: text, presence: optional, description: link to geography admin1}
+  - {name: LAT, type: amount, presence: optional, description: degrees}
+  - {name: LON, type: amount, presence: optional, description: degrees}
+  - {name: LICENSED_BEDS, type: integer, presence: optional, description: licensed bed count}
+  - {name: TZ_NAME, type: text, presence: optional, description: IANA time zone}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [FACILITY_ID, NAME, FACILITY_TYPE, COUNTRY_ISO2, business_date, source]
+  - rule: unique
+    key: [FACILITY_ID]
+    per: business_date
+  - {rule: pattern, field: FACILITY_ID, pattern: ^HOS-F-}
+notes: []
+review: []

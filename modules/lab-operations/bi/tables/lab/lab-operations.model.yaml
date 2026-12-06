@@ -9,20 +9,37 @@
 
 rachana: 3
 model: lab-operations
-version: 1.0.0
-title: "Lab operations"
+version: "1.0.0"
+title: Lab operations
 description: "Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional."
-endorsement: draft
 tags: [lab-operations]
 tables:
-  instrument: { table: bi.lab_instrument, role: dimension }
-  assay: { table: bi.lab_assay, role: dimension }
-  sample: { table: bi.lab_sample, role: fact }
-  run: { table: bi.lab_run, role: fact }
-  qc_result: { table: bi.lab_qc_result, role: fact }
+  instrument:
+    table: bi.lab_instrument
+    role: dimension
+  assay:
+    table: bi.lab_assay
+    role: dimension
+  sample:
+    table: bi.lab_sample
+    role: fact
+  run:
+    table: bi.lab_run
+    role: fact
+  qc_result:
+    table: bi.lab_qc_result
+    role: fact
 measures:
-  Samples: { expr: "count(sample)", description: "Supplied figures only: count(sample)" }
-  Runs: { expr: "count(run)", description: "Supplied figures only: count(run)" }
-  Samples in runs: { expr: "sum(run.SAMPLE_COUNT)", description: "Supplied figures only: sum(run.SAMPLE_COUNT)" }
-  QC results: { expr: "count(qc_result)", description: "Supplied figures only: count(qc-result)" }
-  QC fails: { expr: "count(qc_result where RESULT = \"FAIL\")", description: "Supplied figures only: count(qc-result where RESULT = \"FAIL\")" }
+  Samples:
+    expr: count(sample)
+    description: How many samples.
+  Runs:
+    expr: count(run)
+    description: How many runs.
+  Samples in runs:
+    expr: sum(run.SAMPLE_COUNT)
+    format: amount0
+    description: Samples in the runs.
+  QC results:
+    expr: count(qc_result)
+    description: How many QC measurements.

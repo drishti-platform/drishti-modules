@@ -7,10 +7,10 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# The module's Help section.
 sections:
-- id: insurance
-  title: "Insurance"
-  pages:
-  - {title: 'Guide', file: GUIDE.md}
-  - {title: 'Data guide', file: DATA_GUIDE.md}
+  - id: insurance
+    title: Insurance
+    pages:
+      - {title: "insurance: the guide", file: GUIDE.md}
+      - {title: "insurance: the tutorial", file: TUTORIAL.md}
+      - {title: "insurance: the data guide", file: DATA_GUIDE.md}

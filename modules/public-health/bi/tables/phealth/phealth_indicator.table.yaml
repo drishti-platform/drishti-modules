@@ -9,19 +9,34 @@
 
 rachana: 3
 table: bi.phealth_indicator
-version: 1.0.0
+version: "1.0.0"
 title: "Public health: indicator"
-description: "The indicator kind of the public-health module (sensitive columns are masked by the pack)."
-endorsement: draft
+description: The indicator kind (sensitive columns left out).
 tags: [public-health]
-from: { kind: indicator, connector: public-health-store }
+from:
+  kind: indicator
 columns:
-  INDICATOR_ID: { path: "$.INDICATOR_ID", type: string }
-  INDICATOR_CODE: { path: "$.INDICATOR_CODE", type: string }
-  NAME: { path: "$.NAME", type: string }
-  THEME: { path: "$.THEME", type: string }
-  UNIT: { path: "$.UNIT", type: string }
-  DEFINITION: { path: "$.DEFINITION", type: string }
-  SOURCE_URL: { path: "$.SOURCE_URL", type: string }
-refresh: { on-load: true }
+  INDICATOR_ID:
+    path: $.INDICATOR_ID
+    type: string
+  INDICATOR_CODE:
+    path: $.INDICATOR_CODE
+    type: string
+  NAME:
+    path: $.NAME
+    type: string
+  THEME:
+    path: $.THEME
+    type: string
+  UNIT:
+    path: $.UNIT
+    type: string
+  DEFINITION:
+    path: $.DEFINITION
+    type: string
+  SOURCE_URL:
+    path: $.SOURCE_URL
+    type: string
+refresh:
+  on-load: true
 materialize: on-load

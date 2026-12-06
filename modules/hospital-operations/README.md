@@ -1,3 +1,10 @@
+---
+module: hospital-operations
+title: Hospital operations
+domain: hospital
+version: 0.1.0
+summary: Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables
+---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
 
@@ -35,29 +42,30 @@ How a hospital or a health system is running: which wards and beds are occupied,
 
 ## Commands
 
-Every word, group, function and endpoint the module exposes (all planned; declared in `module.yaml`, `console/plugin.yaml` and `cli/hospital_operations_cli.py`).
+Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml`, `docs/genui-tools.yaml` and `cli/hospital_operations_cli.py`; the pinned manifest has no field for calc functions or GenUI tools yet, so those two travel as documents in `docs/`).
 
-**Command-bar words (mnemonics).** Type the word, then an id or a filter, then `<GO>`.
+**Command-bar words (mnemonics).** Type the word, then an id, then `<GO>`. The landing page has no word of its own: open it with `module hospital-operations` or the module switcher.
 
 | Word | Opens | Example |
 |---|---|---|
-| `HOSP` | the landing page (the module's home) | `HOSP` |
-| `HOFA` | the `facility` kind | `HOFA --filter "SPECIALTY=ICU"` |
-| `HOWD` | the `ward` kind | `HOWD --filter "business_date=2026-12-01"` |
-| `HOBC` | the `bed-census` kind | `HOBC --filter "business_date=2026-12-01"` |
-| `HOAD` | the `admission` kind | `HOAD --filter "business_date=2026-12-01"` |
-| `HOWT` | the `waiting-time` kind | `HOWT --filter "business_date=2026-12-01"` |
-| `HOTS` | the `theatre-session` kind | `HOTS --filter "business_date=2026-12-01"` |
-| `HOSF` | the `staffing` kind | `HOSF --filter "business_date=2026-12-01"` |
+| `HOFA` | the `facility` record page | `HOFA HOS-F-H01` |
+| `HOWD` | the `ward` record page | `HOWD HOS-W-H01-W01` |
+| `HOBC` | the `bed-census` record page | `HOBC HOS-C-H01-W01-2026-12-01` |
+| `HOAD` | the `admission` record page | `HOAD HOS-A-0000001` |
+| `HOWT` | the `waiting-time` record page | `HOWT HOS-T-H01-MEDICINE-ELECTIVE-2026-12-01` |
+| `HOTS` | the `theatre-session` record page | `HOTS HOS-S-H01-T1-2026-12-01-AM` |
+| `HOSF` | the `staffing` record page | `HOSF HOS-R-H01-W01-2026-12-01-DAY-NURSE` |
+| `HOOCC` | pivot preset: Occupancy by ward | `HOOCC` |
+| `HOWAIT` | pivot preset: Waiting by specialty | `HOWAIT` |
 
 **Command line** (the `hospital-operations` group, loaded from the installed module's `cli/`):
 
 ```
-python tools/drishti.py hospital-operations generate --seed 1 --days 30   # synthetic JSONL (seeded)
-python tools/drishti.py hospital-operations build --lake lake.hospital          # JSONL -> Delta
-python tools/drishti.py hospital-operations verify                         # contracts
-python tools/drishti.py hospital-operations open                           # the landing page URL
-python tools/drishti.py cmd HOFA --filter "SPECIALTY=ICU"
+python tools/drishti.py hospital-operations kinds                       # the kinds, their words and keys
+python tools/drishti.py hospital-operations lookup facility HOS-F-H01
+python tools/drishti.py hospital-operations build --lake hospital --dry-run   # JSONL test data -> Delta (a lake declared in your .ini)
+python tools/drishti.py hospital-operations verify                      # keys, business_date and source
+python <module-dir>/tools/generate_hospital_operations.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
 ```
 
 **Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model.
@@ -70,28 +78,32 @@ python tools/drishti.py cmd HOFA --filter "SPECIALTY=ICU"
 
 Rachana example: `bed-census | group by WARD_ID | sum BEDS_OCCUPIED, BEDS_OPEN`
 
-Pivot presets: occupancy by facility and ward; waiting by specialty and pathway. BI measures:
+Pivot presets: occupancy by facility and ward; waiting by specialty and pathway. BI measures (model `hospital-operations`):
 
 | Measure | Expression |
 |---|---|
-| Beds open | `sum(bed-census.BEDS_OPEN)` |
-| Beds occupied | `sum(bed-census.BEDS_OCCUPIED)` |
-| Occupancy % | `ratio(sum(bed-census.BEDS_OCCUPIED), sum(bed-census.BEDS_OPEN))` |
-| Waiting | `sum(waiting-time.WAITING_COUNT)` |
+| Beds open | `sum(bed_census.BEDS_OPEN)` |
+| Beds occupied | `sum(bed_census.BEDS_OCCUPIED)` |
+| Occupancy % | `ratio(sum(bed_census.BEDS_OCCUPIED), sum(bed_census.BEDS_OPEN))` |
+| Waiting | `sum(waiting_time.WAITING_COUNT)` |
 | Staffing cover | `ratio(sum(staffing.ACTUAL_FTE), sum(staffing.PLANNED_FTE))` |
-| Theatre use | `ratio(sum(theatre-session.USED_MIN), sum(theatre-session.PLANNED_MIN))` |
+| Theatre use | `ratio(sum(theatre_session.USED_MIN), sum(theatre_session.PLANNED_MIN))` |
 
-**API endpoints** (`/m/hospital-operations/api/...`, forwarded as the person to `/api/v1/hospital-operations/...`; read only):
+**API endpoints** (`/m/hospital-operations/api/...`, forwarded as the person to `/api/v1/views/...`; read only):
 
 | Method and path | Returns |
 |---|---|
-| `GET /summary` | the landing page's figures |
-| `GET /kind/{kind}` | rows of a kind for a business date (`?date=`, `?filter=`); sensitive columns masked unless entitled |
-| `GET /kind/{kind}/{id}` | one record |
+| `GET /facility/{id}` | one `facility` record (sensitive columns masked unless entitled) |
+| `GET /ward/{id}` | one `ward` record (sensitive columns masked unless entitled) |
+| `GET /bed-census/{id}` | one `bed-census` record (sensitive columns masked unless entitled) |
+| `GET /admission/{id}` | one `admission` record (sensitive columns masked unless entitled) |
+| `GET /waiting-time/{id}` | one `waiting-time` record (sensitive columns masked unless entitled) |
+| `GET /theatre-session/{id}` | one `theatre-session` record (sensitive columns masked unless entitled) |
+| `GET /staffing/{id}` | one `staffing` record (sensitive columns masked unless entitled) |
 
-Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/hospital-operations/kind/facility?date=2026-12-01"`
+Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/views/facility/HOS-F-H01"`
 
-**GenUI and MCP tools** (read only, declared in `genui/tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
+**GenUI and MCP tools** (read only, suggestions in `docs/genui-tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
 
 | Tool | Purpose |
 |---|---|
@@ -128,6 +140,6 @@ Administrators install `hospital-operations-<version>.dmod` from a catalogue rel
 | README, GUIDE, DATA_GUIDE | written (planned design) |
 | Manifest, pack, contracts, lake file, BI, lens, home, console parts, CLI, calc functions, GenUI tools, glossary, seeded generator and sample | written; compile-checked only, not run on a server |
 
-## Landing page (planned; framework support comes in i9f)
+## Landing page (read from i9f)
 
-`module.yaml` declares `landing: home:hospital-flow   # the Hospital flow board`. `module hospital-operations` (command line or the console's command box) and the UI module switcher open it, respecting per-user activation and entitlements.
+`module.yaml` declares `landing: home:hospital-operations`. `module hospital-operations` (command line or the console's command box) and the UI module switcher open it, respecting per-user activation and entitlements. The pinned SDK does not read `landing:` yet; the framework reads it from i9f.

@@ -7,61 +7,57 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# The hospital-operations module's manifest (docs/architecture/KERNEL_AND_MODULES.md section 3.3): content only, no server part.
 format: 1
 id: hospital-operations
-version: 0.1.0
+version: "0.1.0"
 title: Hospital operations
 about: "Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables"
 domain: hospital
 origin: first-party
-publisher: {id: drishti, name: Ashutosh Sinha}
-licence: {feature: hospital-operations}
-kernel: '>=0.7 <1.0'
-rachana: '>=1.0'
-contracts: '>=1.0'
-plugin-api: '>=2.0'
-elements: '>=3.6 <4'
+publisher:
+  id: drishti
+  name: Ashutosh Sinha
+licence:
+  feature: hospital-operations
+kernel: ">=0.2 <1.0"
+rachana: ">=1.0"
+contracts: ">=1.0"
+plugin-api: ">=2.0"
+elements: ">=3.6 <4"
+landing: "home:hospital-operations"
+requires:
+  optional:
+    geography: ">=0.1 <1"
 provides:
   kinds:
-    hospital-operations:
-    - facility
-    - ward
-    - bed-census
-    - admission
-    - waiting-time
-    - theatre-session
-    - staffing
+    hospital-operations: [facility, ward, bed-census, admission, waiting-time, theatre-session, staffing]
 packs:
   folder: packs
-  list:
-  - hospital-operations
+  list: [hospital-operations]
 data:
   needs: data/needs.yaml
-landing: home:hospital-flow   # the Hospital flow board
-api:
-  prefix: hospital-operations
 console:
   plugin: console/plugin.yaml
-functions:                      # the command-bar words: the landing word and one mnemonic per kind
-- HOSP
-- HOFA
-- HOWD
-- HOBC
-- HOAD
-- HOWT
-- HOTS
-- HOSF
-calc: calc/functions.yaml    # calc functions (plain arithmetic on supplied figures, never a model)
-cli: [cli/hospital_operations_cli.py]      # the CLI group `hospital-operations` (register(groups, srv, ctx))
-genui: genui/tools.yaml        # read-only GenUI / MCP tool suggestions
+  pivot-presets: console/pivot-presets.yaml
+functions:
+  - {word: HOFA}
+  - {word: HOWD}
+  - {word: HOBC}
+  - {word: HOAD}
+  - {word: HOWT}
+  - {word: HOTS}
+  - {word: HOSF}
+cli: [cli/hospital_operations_cli.py]
 lenses: lenses/hospital-operations.yaml
-homes: homes/hospital-operations
-bi: bi
-lakes: lakes/hospital.yaml
-glossary: docs/glossary.yaml
+home:
+  home: hospital-operations
+  file: homes/hospital-operations.home.yaml
 docs:
   readme: README.md
   help: docs/help.yaml
   guides: [docs/GUIDE.md, docs/DATA_GUIDE.md]
-resources: {memory-mb: 64}
+  tutorials: [docs/TUTORIAL.md]
+  knowledge: docs/knowledge/hospital-operations.md
+  glossary: docs/knowledge/glossary.yaml
+resources:
+  memory-mb: 64

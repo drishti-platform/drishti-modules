@@ -1,0 +1,22 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  insurance:
+    page: insurance.md
+    title: Insurance
+terms:
+  - {term: policy, domain: insurance, meaning: a policy as issued, command: INPL}
+  - {term: exposure, domain: insurance, meaning: a covered risk or location on a policy, command: INEX}
+  - {term: claim, domain: insurance, meaning: a claim as reported, command: INCL}
+  - {term: claim-movement, domain: insurance, meaning: a payment or reserve movement on a claim, command: INCM}
+  - {term: treaty, domain: insurance, meaning: a reinsurance treaty, command: INTR}
+  - {term: loss-triangle, domain: insurance, meaning: "a development triangle cell (derived: aggregation of supplied claim movements)", command: INLT}
+  - {term: Loss triangle, domain: insurance, meaning: "Cumulative paid or incurred amounts by accident period and development period, summed from supplied claim movements; no factors are selected and nothing is projected.", command: INLT}
+  - {term: Treaty, domain: insurance, meaning: A reinsurance contract as supplied., command: INTR}

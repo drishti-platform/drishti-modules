@@ -11,21 +11,87 @@ format: 2
 module: hospital-operations
 title: Hospital operations
 routes:
-- {id: landing, path: /hospital-operations, sutra: hospital-operations/landing, function: HOSP, title: "Hospital operations"}
-- {id: facility, path: "/hospital-operations/facility/{id}", sutra: hospital-operations/facility, function: HOFA, title: "facility"}
-- {id: ward, path: "/hospital-operations/ward/{id}", sutra: hospital-operations/ward, function: HOWD, title: "ward"}
-- {id: bed-census, path: "/hospital-operations/bed-census/{id}", sutra: hospital-operations/bed-census, function: HOBC, title: "bed-census"}
-- {id: admission, path: "/hospital-operations/admission/{id}", sutra: hospital-operations/admission, function: HOAD, title: "admission"}
-- {id: waiting-time, path: "/hospital-operations/waiting-time/{id}", sutra: hospital-operations/waiting-time, function: HOWT, title: "waiting-time"}
-- {id: theatre-session, path: "/hospital-operations/theatre-session/{id}", sutra: hospital-operations/theatre-session, function: HOTS, title: "theatre-session"}
-- {id: staffing, path: "/hospital-operations/staffing/{id}", sutra: hospital-operations/staffing, function: HOSF, title: "staffing"}
+  - {id: hofa, path: "/hospital-operations/facility/{id}", sutra: hospital-operations/facility, function: HOFA, title: A hospital or site}
+  - {id: howd, path: "/hospital-operations/ward/{id}", sutra: hospital-operations/ward, function: HOWD, title: A ward or unit}
+  - {id: hobc, path: "/hospital-operations/bed-census/{id}", sutra: hospital-operations/bed-census, function: HOBC, title: Occupancy per ward per day (midnight and peak)}
+  - {id: hoad, path: "/hospital-operations/admission/{id}", sutra: hospital-operations/admission, function: HOAD, title: One admission (pseudonymous)}
+  - {id: howt, path: "/hospital-operations/waiting-time/{id}", sutra: hospital-operations/waiting-time, function: HOWT, title: Waiting list position summary per specialty}
+  - {id: hots, path: "/hospital-operations/theatre-session/{id}", sutra: hospital-operations/theatre-session, function: HOTS, title: A scheduled theatre session}
+  - {id: hosf, path: "/hospital-operations/staffing/{id}", sutra: hospital-operations/staffing, function: HOSF, title: Staff on duty per ward and shift}
 menus:
-  - {menu: hospital-operations, label: "Hospital operations", route: landing, icon: grid, desc: "Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables"}
+  - menu: hospital-operations
+    label: A hospital or site
+    route: hofa
+    params:
+      id: HOS-F-H01
+    icon: hospital
+    desc: A hospital or site.
+  - menu: hospital-operations
+    label: A ward or unit
+    route: howd
+    params:
+      id: HOS-W-H01-W01
+    icon: hospital
+    desc: A ward or unit.
+  - menu: hospital-operations
+    label: Occupancy per ward per day (midnight and peak)
+    route: hobc
+    params:
+      id: HOS-C-H01-W01-2026-12-01
+    icon: hospital
+    desc: Occupancy per ward per day (midnight and peak).
+  - menu: hospital-operations
+    label: One admission (pseudonymous)
+    route: hoad
+    params:
+      id: HOS-A-0000001
+    icon: hospital
+    desc: One admission (pseudonymous).
+  - menu: hospital-operations
+    label: Waiting list position summary per specialty
+    route: howt
+    params:
+      id: HOS-T-H01-MEDICINE-ELECTIVE-2026-12-01
+    icon: hospital
+    desc: Waiting list position summary per specialty.
+  - menu: hospital-operations
+    label: A scheduled theatre session
+    route: hots
+    params:
+      id: HOS-S-H01-T1-2026-12-01-AM
+    icon: hospital
+    desc: A scheduled theatre session.
+  - menu: hospital-operations
+    label: Staff on duty per ward and shift
+    route: hosf
+    params:
+      id: HOS-R-H01-W01-2026-12-01-DAY-NURSE
+    icon: hospital
+    desc: Staff on duty per ward and shift.
 home:
   cards:
-    - {title: "Hospital operations", route: landing, cmd: "HOSP"}
-api:                         # forwarded as the person to /api/v1/hospital-operations/...; nothing else passes
+    - title: A hospital or site
+      route: hofa
+      params:
+        id: HOS-F-H01
+      cmd: HOFA HOS-F-H01
+    - title: A ward or unit
+      route: howd
+      params:
+        id: HOS-W-H01-W01
+      cmd: HOWD HOS-W-H01-W01
+    - title: Occupancy per ward per day (midnight and peak)
+      route: hobc
+      params:
+        id: HOS-C-H01-W01-2026-12-01
+      cmd: HOBC HOS-C-H01-W01-2026-12-01
+api:
+  prefix: views
   proxy:
-    - GET /summary
-    - GET /kind/{kind}
-    - GET /kind/{kind}/{id}
+    - "GET /facility/{id}"
+    - "GET /ward/{id}"
+    - "GET /bed-census/{id}"
+    - "GET /admission/{id}"
+    - "GET /waiting-time/{id}"
+    - "GET /theatre-session/{id}"
+    - "GET /staffing/{id}"

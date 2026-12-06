@@ -9,24 +9,35 @@
 
 rachana: 3
 table: bi.hospital_admission
-version: 1.0.0
+version: "1.0.0"
 title: "Hospital operations: admission"
-description: "The admission kind of the hospital-operations module (sensitive columns are masked by the pack)."
-endorsement: draft
+description: The admission kind (sensitive columns left out).
 tags: [hospital-operations]
-from: { kind: admission, connector: hospital-operations-store }
+from:
+  kind: admission
 columns:
-  ADMISSION_ID: { path: "$.ADMISSION_ID", type: string }
-  PATIENT_REF: { path: "$.PATIENT_REF", type: string }
-  FACILITY_ID: { path: "$.FACILITY_ID", type: string }
-  WARD_ID: { path: "$.WARD_ID", type: string }
-  ADMIT_TS: { path: "$.ADMIT_TS", type: timestamp }
-  DISCHARGE_TS: { path: "$.DISCHARGE_TS", type: timestamp }
-  ADMIT_TYPE: { path: "$.ADMIT_TYPE", type: string }
-  AGE_BAND: { path: "$.AGE_BAND", type: string }
-  SEX: { path: "$.SEX", type: string }
-  RESIDENCE_REGION: { path: "$.RESIDENCE_REGION", type: string }
-  DIAGNOSIS_GROUP: { path: "$.DIAGNOSIS_GROUP", type: string }
-  LENGTH_OF_STAY_H: { path: "$.LENGTH_OF_STAY_H", type: decimal, format: amount2 }
-refresh: { on-load: true }
+  ADMISSION_ID:
+    path: $.ADMISSION_ID
+    type: string
+  FACILITY_ID:
+    path: $.FACILITY_ID
+    type: string
+  WARD_ID:
+    path: $.WARD_ID
+    type: string
+  ADMIT_TS:
+    path: $.ADMIT_TS
+    type: timestamp
+  DISCHARGE_TS:
+    path: $.DISCHARGE_TS
+    type: timestamp
+  ADMIT_TYPE:
+    path: $.ADMIT_TYPE
+    type: string
+  LENGTH_OF_STAY_H:
+    path: $.LENGTH_OF_STAY_H
+    type: decimal
+    format: amount2
+refresh:
+  on-load: true
 materialize: on-load

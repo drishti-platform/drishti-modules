@@ -7,41 +7,36 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# The trials lake of the clinical-trials module: its tables live in ${lake.root}/<domain>/<kind> (named by the app's [lake.trials] section).
 lake: trials
 format: delta
-root: ${lake.data.dir:${drishti.data.dir}}/delta/trials
-defaults: {load-mode: replace}
+defaults:
+  load-mode: overwrite-dates
 tables:
   trials.study:
     uri: "${lake.root}/trials/study"
     format: delta
-    contract: study@1
+    contract: "study@1"
     id: STUDY_ID
-    partition-by: [business_date]
-    promote: [STUDY_ID, NCT_ID, TITLE, SPONSOR_CLASS, PHASE, STUDY_TYPE, STATUS, CONDITION_MAIN]
+    promote: [STUDY_ID, NCT_ID, TITLE, SPONSOR, SPONSOR_CLASS, PHASE, STUDY_TYPE, STATUS]
     retention: 400
   trials.site:
     uri: "${lake.root}/trials/site"
     format: delta
-    contract: site@1
+    contract: "site@1"
     id: SITE_ID
-    partition-by: [business_date]
     promote: [SITE_ID, NCT_ID, FACILITY, CITY, COUNTRY_ISO2, ADMIN1_ISO, SITE_STATUS, INVESTIGATOR_ROLE]
     retention: 400
   trials.arm:
     uri: "${lake.root}/trials/arm"
     format: delta
-    contract: arm@1
+    contract: "arm@1"
     id: ARM_ID
-    partition-by: [business_date]
     promote: [ARM_ID, NCT_ID, ARM_LABEL, ARM_TYPE]
     retention: 400
   trials.enrolment:
     uri: "${lake.root}/trials/enrolment"
     format: delta
-    contract: enrolment@1
+    contract: "enrolment@1"
     id: ENROLMENT_ID
-    partition-by: [business_date]
     promote: [ENROLMENT_ID, NCT_ID, SITE_ID]
     retention: 400

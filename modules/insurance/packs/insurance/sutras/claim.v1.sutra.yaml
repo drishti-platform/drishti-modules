@@ -1,0 +1,77 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: claim
+version: 1
+libraries: ["core@1"]
+description: A claim as reported.
+doc:
+  summary: A claim as reported.
+  description: "A claim as reported. One row per claim per business date, keyed by CLAIM_NO."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/claim/INS-C-C2000000, INCL INS-C-C2000000]
+  category: Insurance
+  tags: [insurance, claim, record]
+  use-when: "You have one a claim as reported (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One claim record; the page reads CLAIM_ID, CLAIM_NO, POLICY_NO, EXPOSURE_ID, CLAIMANT_REF, LOSS_DATE, REPORTED_DATE, CLAIM_CAUSE and more."
+    sample-row:
+      CLAIM_ID: INS-C-C2000000
+      CLAIM_NO: C2000000
+      POLICY_NO: P1001269
+      EXPOSURE_ID: INS-X-P1001269-01
+      CLAIMANT_REF: K26794744
+      LOSS_DATE: "2026-06-08"
+      REPORTED_DATE: "2026-06-19"
+      CLAIM_CAUSE: WATER
+      STATUS: CLOSED
+      CLOSED_DATE: null
+      CAT_EVENT: null
+      business_date: "2026-12-01"
+  example: INCL INS-C-C2000000
+  see-also: [policy, exposure, claim-movement]
+  keywords: [insurance, claim]
+  since: "0.1.0"
+match:
+  kind: claim
+  priority: 10
+title:
+  pill: Insurance · A claim as reported
+  id: $.CLAIM_ID
+  with: $.CLAIM_ID
+strip:
+  - {label: Claim id, bind: $.CLAIM_ID, emphasis: true}
+  - {label: Claim no, bind: $.CLAIM_NO}
+  - {label: Policy no, bind: $.POLICY_NO}
+  - {label: Exposure id, bind: $.EXPOSURE_ID}
+  - {label: Loss date, bind: $.LOSS_DATE}
+  - {label: Reported date, bind: $.REPORTED_DATE}
+panels:
+  - id: detail
+    kind: kv
+    title: A claim as reported
+    columns:
+      - {label: Claim id, bind: $.CLAIM_ID}
+      - {label: Claim no, bind: $.CLAIM_NO}
+      - {label: Policy no, bind: $.POLICY_NO}
+      - {label: Exposure id, bind: $.EXPOSURE_ID}
+      - {label: Claimant ref, bind: $.CLAIMANT_REF}
+      - {label: Loss date, bind: $.LOSS_DATE}
+      - {label: Reported date, bind: $.REPORTED_DATE}
+      - {label: Claim cause, bind: $.CLAIM_CAUSE}
+      - {label: Status, bind: $.STATUS}
+      - {label: Closed date, bind: $.CLOSED_DATE}
+      - {label: Cat event, bind: $.CAT_EVENT}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

@@ -9,22 +9,49 @@
 
 rachana: 3
 model: insurance
-version: 1.0.0
-title: "Insurance"
+version: "1.0.0"
+title: Insurance
 description: "Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties."
-endorsement: draft
 tags: [insurance]
 tables:
-  policy: { table: bi.insurance_policy, role: dimension }
-  exposure: { table: bi.insurance_exposure, role: dimension }
-  claim: { table: bi.insurance_claim, role: dimension }
-  claim_movement: { table: bi.insurance_claim_movement, role: fact }
-  treaty: { table: bi.insurance_treaty, role: dimension }
-  loss_triangle: { table: bi.insurance_loss_triangle, role: dimension }
+  policy:
+    table: bi.insurance_policy
+    role: dimension
+  exposure:
+    table: bi.insurance_exposure
+    role: dimension
+  claim:
+    table: bi.insurance_claim
+    role: dimension
+  claim_movement:
+    table: bi.insurance_claim_movement
+    role: fact
+  treaty:
+    table: bi.insurance_treaty
+    role: dimension
+  loss_triangle:
+    table: bi.insurance_loss_triangle
+    role: dimension
 measures:
-  Policies: { expr: "count(policy)", description: "Supplied figures only: count(policy)" }
-  Gross premium: { expr: "sum(policy.GROSS_PREMIUM)", description: "Supplied figures only: sum(policy.GROSS_PREMIUM)" }
-  Sum insured: { expr: "sum(exposure.INSURED_VALUE)", description: "Supplied figures only: sum(exposure.INSURED_VALUE)" }
-  Claims: { expr: "count(claim)", description: "Supplied figures only: count(claim)" }
-  Paid: { expr: "sum(claim_movement.AMOUNT where MOVEMENT_TYPE in (\"PAID_INDEMNITY\",\"PAID_EXPENSE\"))", description: "Supplied figures only: sum(claim-movement.AMOUNT where MOVEMENT_TYPE in (\"PAID_INDEMNITY\",\"PAID_EXPENSE\"))" }
-  Triangle amount: { expr: "sum(loss_triangle.AMOUNT)", description: "Supplied figures only: sum(loss-triangle.AMOUNT)" }
+  Policies:
+    expr: count(policy)
+    description: How many policies.
+  Gross premium:
+    expr: sum(policy.GROSS_PREMIUM)
+    format: amount0
+    description: Written premium as supplied.
+  Sum insured:
+    expr: sum(exposure.INSURED_VALUE)
+    format: amount0
+    description: Values covered as supplied.
+  Claims:
+    expr: count(claim)
+    description: How many claims.
+  Movement amount:
+    expr: sum(claim_movement.AMOUNT)
+    format: amount0
+    description: Signed claim movements as supplied.
+  Triangle amount:
+    expr: sum(loss_triangle.AMOUNT)
+    format: amount0
+    description: "Triangle cells: cumulative sums of supplied movements."

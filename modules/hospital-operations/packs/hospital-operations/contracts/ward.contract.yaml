@@ -7,50 +7,45 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Data contract of the ward kind (command HOWD): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
 kind: ward
 mnemonic: HOWD
 pack: hospital-operations
-version: '1.0'
+version: "1.0"
 class: fundamental
-status: draft
-title: "a ward or unit"
-description: "A ward or unit. Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables."
-source: hospital-operations
-grain: One row per ward per business date, keyed by WARD_ID.
+status: active
+title: A ward or unit
+description: A ward or unit.
+source: "Synthetic generator (seeded); Public statistics, optional (for example NHS England waiting-time and bed-availability releases, Open Government Licence)"
+grain: "One row per ward per business date, keyed by WARD_ID."
 key: [WARD_ID]
 id-pattern: [^HOS-W-]
 dated-by: business_date
 cadence:
-  frequency: on
-  due: to be confirmed
+  frequency: on change
+  due: on change (monthly snapshot)
 binding-hint:
   lake-table: hospital.ward
-  test-data:
-  - data/testdata/hospital/ward
+  partition: [business_date]
+  test-data: [data/testdata/hospital/ward]
 fields:
-- name: WARD_ID
-  type: id
-  presence: required
-  description: "`HOS-W-` + facility code + `-` + ward code"
-  pattern: ^HOS-W-
-- name: FACILITY_ID
-  type: id
-  presence: required
-  description: "link to `facility`"
-- name: NAME
-  type: text
-  presence: required
-  description: "ward name"
-- name: SPECIALTY
-  type: code
-  presence: required
-  description: "MEDICINE, SURGERY, ICU, MATERNITY, PAEDIATRICS, EMERGENCY, ..."
-- name: BED_COUNT
-  type: integer
-  presence: required
-  description: "beds in the ward"
-- name: ISOLATION_BEDS
-  type: integer
-  presence: optional
-  description: "of which isolation"
+  - {name: WARD_ID, type: id, presence: required, description: HOS-W- + facility code + - + ward code, example: HOS-W-H01-W01, pattern: ^HOS-W-}
+  - {name: FACILITY_ID, type: id, presence: required, description: link to facility, link: facility}
+  - {name: NAME, type: text, presence: required, description: ward name}
+  - {name: SPECIALTY, type: text, presence: required, description: "MEDICINE, SURGERY, ICU, MATERNITY, PAEDIATRICS, EMERGENCY, "}
+  - {name: BED_COUNT, type: integer, presence: required, description: beds in the ward}
+  - {name: ISOLATION_BEDS, type: integer, presence: optional, description: of which isolation}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: FACILITY_ID, kind: facility}
+validation:
+  - rule: required
+    fields: [WARD_ID, FACILITY_ID, NAME, SPECIALTY, BED_COUNT, business_date, source]
+  - rule: unique
+    key: [WARD_ID]
+    per: business_date
+  - {rule: pattern, field: WARD_ID, pattern: ^HOS-W-}
+  - {rule: link, field: FACILITY_ID, kind: facility}
+notes: []
+review: []

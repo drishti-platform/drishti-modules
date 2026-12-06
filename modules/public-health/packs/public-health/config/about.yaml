@@ -9,9 +9,12 @@
 
 about: 1
 intro:
-  generator: tools/generate_public_health.py
+  refresh: tools/generate_public_health.py; tools/refresh_who_gho.py
   sources:
-  - {name: "WHO Global Health Observatory OData API", gives: "indicator definitions and values by country and year", licence: "CC BY-NC-SA 3.0 IGO: attribution, non-commercial, share-alike. **Internal demos only** until the owner decides; raised before any external or client use", internal-only: true}
-  - {name: "CDC open data (data.cdc.gov)", gives: "US surveillance counts, vaccination coverage", licence: "US government data, generally public domain; each dataset's licence field must be read in the audit", internal-only: false}
-  - {name: "Our World in Data vaccination series, optional", gives: "vaccination coverage", licence: "CC BY 4.0 for most series; attribution; re-check", internal-only: false}
-  - {name: "Synthetic generator (seeded)", gives: "a small stand-in so demos run offline and WHO data stays out of shipped bundles", licence: "generated", internal-only: false}
+    - {name: WHO Global Health Observatory OData API, licence: "CC BY-NC-SA 3.0 IGO: attribution, non-commercial, share-alike. **Internal demos only** until the owner decides; raised before any external or client use", internal-only: true, used-for: indicator definitions and values by country and year}
+    - {name: CDC open data (data.cdc.gov), licence: "US government data, generally public domain; each dataset's licence field must be read in the audit", internal-only: false, used-for: "US surveillance counts, vaccination coverage"}
+    - {name: "Our World in Data vaccination series, optional", licence: CC BY 4.0 for most series; attribution; re-check, internal-only: false, used-for: vaccination coverage}
+    - {name: Synthetic generator (seeded), licence: generated, internal-only: false, used-for: a small stand-in so demos run offline and WHO data stays out of shipped bundles}
+sections:
+  What it is: "Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography"
+  Data sources and licences: "Aggregate public data only; no individual-level data of any kind. Small counts (below 5) in a source are kept as published and flagged in `SUPPRESSED`; the module never tries to reconstruct a suppressed figure. The WHO licence is the only access concern (non-commercial): WHO-sourced rows carry `source=who-gho` so a bundle can exclude them. Licences are the owner's understanding, to be re-checked in the public-data audit."

@@ -7,15 +7,22 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# A lens is a workspace: it arranges what the distribution has for a role; it never hides anything.
 edition: public-health
 title: Drishti Health
-description: "Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography"
+description: "Open public-health data in one shape: indicator definitions and values by country and year, weekly disease counts by region, and vaccination coverage."
 menus:
-  top: [views, public-health, bi, admin, help]
-  placeholder: "PHEALTH, PHIN --filter COUNTRY_ISO2=CA ...  then <GO>"
+  top: [public-health, views, bi, admin, help]
+  views: [terminal, search, forms, functions, datamap, data, reports]
+  help: [help-centre, knowledge, about]
+  footer: [help, about, release-notes]
+  placeholder: "PHIN <id>, PHIV <id>  then <GO>"
 home:
   home: public-health
-  sections: { stats: off, grammar: off, pipeline: off, capabilities: off, views: off }
+  sections:
+    stats: off
+    grammar: off
+    pipeline: off
+    capabilities: off
+    views: off
 quality:
-  stale-days: 2
+  stale-days: 3

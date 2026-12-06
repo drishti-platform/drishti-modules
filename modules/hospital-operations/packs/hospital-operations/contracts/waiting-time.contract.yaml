@@ -7,62 +7,48 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Data contract of the waiting-time kind (command HOWT): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
 kind: waiting-time
 mnemonic: HOWT
 pack: hospital-operations
-version: '1.0'
+version: "1.0"
 class: fundamental
-status: draft
-title: "waiting list position summary per specialty"
-description: "Waiting list position summary per specialty. Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables."
-source: hospital-operations
-grain: One row per waiting-time per business date, keyed by FACILITY_ID + SPECIALTY + business_date.
-key: [FACILITY_ID, SPECIALTY]
+status: active
+title: Waiting list position summary per specialty
+description: Waiting list position summary per specialty.
+source: "Synthetic generator (seeded); Public statistics, optional (for example NHS England waiting-time and bed-availability releases, Open Government Licence)"
+grain: "One row per waiting-time per business date, keyed by FACILITY_ID + SPECIALTY + business_date."
+key: [WAIT_ID]
 id-pattern: [^HOS-T-]
 dated-by: business_date
 cadence:
   frequency: weekly
-  due: to be confirmed
+  due: weekly
 binding-hint:
   lake-table: hospital.waiting-time
-  test-data:
-  - data/testdata/hospital/waiting-time
+  partition: [business_date]
+  test-data: [data/testdata/hospital/waiting-time]
 fields:
-- name: WAIT_ID
-  type: id
-  presence: required
-  description: "`HOS-T-` + facility + specialty + date"
-  pattern: ^HOS-T-
-- name: FACILITY_ID
-  type: id
-  presence: required
-  description: "link to `facility`"
-- name: SPECIALTY
-  type: code
-  presence: required
-  description: "specialty"
-- name: PATHWAY
-  type: code
-  presence: required
-  description: "ELECTIVE, EMERGENCY_DEPT, DIAGNOSTIC, CANCER"
-- name: WAITING_COUNT
-  type: integer
-  presence: required
-  description: "people waiting"
-- name: MEDIAN_WAIT_DAYS
-  type: amount
-  presence: optional
-  description: "as supplied (unit: day)"
-- name: P90_WAIT_DAYS
-  type: amount
-  presence: optional
-  description: "as supplied (unit: day)"
-- name: OVER_TARGET_COUNT
-  type: integer
-  presence: optional
-  description: "waiting longer than target"
-- name: TARGET_DAYS
-  type: integer
-  presence: optional
-  description: "the standard that applies"
+  - {name: WAIT_ID, type: id, presence: required, description: HOS-T- + facility + specialty + date, example: HOS-T-H01-MEDICINE-ELECTIVE-2026-12-01, pattern: ^HOS-T-}
+  - {name: FACILITY_ID, type: id, presence: required, description: link to facility, link: facility}
+  - {name: SPECIALTY, type: text, presence: required, description: specialty}
+  - {name: PATHWAY, type: text, presence: required, description: "ELECTIVE, EMERGENCY_DEPT, DIAGNOSTIC, CANCER"}
+  - {name: WAITING_COUNT, type: integer, presence: required, description: people waiting}
+  - {name: MEDIAN_WAIT_DAYS, type: amount, presence: optional, description: "as supplied (unit: day)"}
+  - {name: P90_WAIT_DAYS, type: amount, presence: optional, description: "as supplied (unit: day)"}
+  - {name: OVER_TARGET_COUNT, type: integer, presence: optional, description: waiting longer than target}
+  - {name: TARGET_DAYS, type: integer, presence: optional, description: the standard that applies}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: FACILITY_ID, kind: facility}
+validation:
+  - rule: required
+    fields: [WAIT_ID, FACILITY_ID, SPECIALTY, PATHWAY, WAITING_COUNT, business_date, source]
+  - rule: unique
+    key: [WAIT_ID, business_date]
+    per: business_date
+  - {rule: pattern, field: WAIT_ID, pattern: ^HOS-T-}
+  - {rule: link, field: FACILITY_ID, kind: facility}
+notes: []
+review: []

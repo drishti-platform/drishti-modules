@@ -1,0 +1,69 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: assay
+version: 1
+libraries: ["core@1"]
+description: An assay or test definition.
+doc:
+  summary: An assay or test definition.
+  description: "An assay or test definition. One row per assay per business date, keyed by ASSAY_CODE."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/assay/LAB-A-GLU, LBAS LAB-A-GLU]
+  category: Health
+  tags: [lab-operations, assay, record]
+  use-when: "You have one an assay or test definition (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One assay record; the page reads ASSAY_ID, ASSAY_CODE, NAME, CATEGORY, SAMPLE_TYPE, TARGET_TAT_H, INSTRUMENT_TYPE and more."
+    sample-row:
+      ASSAY_ID: LAB-A-GLU
+      ASSAY_CODE: GLU
+      NAME: Glucose
+      CATEGORY: CHEMISTRY
+      SAMPLE_TYPE: SERUM
+      TARGET_TAT_H: 8
+      INSTRUMENT_TYPE: SEQUENCER
+      business_date: "2026-12-01"
+  example: LBAS LAB-A-GLU
+  see-also: [instrument, sample, run]
+  keywords: [lab-operations, assay]
+  since: "0.1.0"
+match:
+  kind: assay
+  priority: 10
+title:
+  pill: Health · An assay or test definition
+  id: $.ASSAY_ID
+  with: $.NAME
+strip:
+  - {label: Assay id, bind: $.ASSAY_ID, emphasis: true}
+  - {label: Assay code, bind: $.ASSAY_CODE}
+  - {label: Name, bind: $.NAME}
+  - {label: Category, bind: $.CATEGORY}
+  - {label: Sample type, bind: $.SAMPLE_TYPE}
+  - {label: Target tat h, bind: $.TARGET_TAT_H}
+panels:
+  - id: detail
+    kind: kv
+    title: An assay or test definition
+    columns:
+      - {label: Assay id, bind: $.ASSAY_ID}
+      - {label: Assay code, bind: $.ASSAY_CODE}
+      - {label: Name, bind: $.NAME}
+      - {label: Category, bind: $.CATEGORY}
+      - {label: Sample type, bind: $.SAMPLE_TYPE}
+      - {label: Target tat h, bind: $.TARGET_TAT_H}
+      - {label: Instrument type, bind: $.INSTRUMENT_TYPE}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

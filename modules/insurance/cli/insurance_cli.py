@@ -6,47 +6,133 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
+"""The ``insurance`` command group of the insurance module (module.yaml ``cli:``): the module's kinds and command words, one record, the module's
+test data loaded into a Delta lake, and a check of that data against the module's contracts.
 
-"""The `insurance` command group: generate synthetic data, build the lake tables, verify the contracts, open the landing page.
+    drishti.py insurance kinds
+    drishti.py insurance lookup <kind> <id> [--json]
+    drishti.py insurance build --lake <name or folder> [--only <kind>] [--dry-run]
+    drishti.py insurance verify [--only <kind>]
 
-Loaded from the installed module (never from a source path): register(groups, srv, ctx) adds `insurance` to the CLI. The commands call the
-module's own tools; they never write outside the app's data folder and read every location from the app's .ini.
+Nothing here names a folder: the module's own folder is where this file is installed, the lake is the one you name.
 """
-import argparse, os, subprocess, sys
+import argparse
+import gzip
+import json
+import re
+import subprocess
+import sys
+import urllib.parse
+from pathlib import Path
+
+MODULE = Path(__file__).resolve().parent.parent
+DOMAIN = "insurance"
+KINDS = {
+    "policy": [
+        "INPL",
+        "POLICY_ID",
+        "A policy as issued"
+    ],
+    "exposure": [
+        "INEX",
+        "EXPOSURE_ID",
+        "A covered risk or location on a policy"
+    ],
+    "claim": [
+        "INCL",
+        "CLAIM_ID",
+        "A claim as reported"
+    ],
+    "claim-movement": [
+        "INCM",
+        "MOVEMENT_ID",
+        "A payment or reserve movement on a claim"
+    ],
+    "treaty": [
+        "INTR",
+        "TREATY_ID",
+        "A reinsurance treaty"
+    ],
+    "loss-triangle": [
+        "INLT",
+        "CELL_ID",
+        "A development triangle cell (derived: aggregation of supplied claim movements)"
+    ]
+}
 
 
-def _module_dir(a):
-    return a.module_dir or os.environ.get("DRISHTI_MODULE_DIR_INSURANCE", "")
+def _rows(kind):
+    for f in sorted((MODULE / "data" / "testdata" / DOMAIN / kind).glob("*.jsonl*")):
+        op = gzip.open if f.suffix == ".gz" else open
+        with op(f, "rt", encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip():
+                    yield f, json.loads(line)
 
 
-def register(groups, srv, ctx: dict):
-    Api, CliError = ctx["Api"], ctx["CliError"]
+def register(groups, srv, ctx):
+    Api, CliError, say_json = ctx["Api"], ctx["CliError"], ctx["say_json"]
+    q = lambda s: urllib.parse.quote(s, safe="")   # noqa: E731
 
-    def generate(a, extra) -> int:
-        md = _module_dir(a)
-        if not md:
-            raise CliError("give --module-dir (the installed module folder)", 2)
-        tool = os.path.join(md, "tools", "generate_insurance.py")
-        return subprocess.call([sys.executable, "-I", tool, "--out", a.out, "--days", str(a.days), "--seed", str(a.seed)])
+    def cmd(a, extra):
+        c = a.insurance_cmd
+        if c == "kinds":
+            for k, (word, key, label) in KINDS.items():
+                print(f"{word:8} {k:14} key {key:14} {label}")
+            return 0
+        if c == "lookup":
+            res = Api.from_args(a).json("GET", f"/api/v1/views/{q(a.kind)}/{q(a.id)}")
+            if a.json:
+                say_json(res)
+            else:
+                for k, v in (res.get("record") or res).items():
+                    print(f"{k}: {v}")
+            return 0
+        kinds = [a.only] if a.only else list(KINDS)
+        if c == "verify":
+            bad = 0
+            for k in kinds:
+                n, key, seen = 0, KINDS[k][1].split("+"), set()
+                for f, r in _rows(k):
+                    n += 1
+                    ident = tuple(r.get(x) for x in key)
+                    if None in ident or ident in seen:
+                        bad += 1
+                        print(f"{k}: row {n}: missing or repeated key {key}")
+                    seen.add(ident)
+                    if not r.get("business_date") or not r.get("source"):
+                        bad += 1
+                        print(f"{k}: row {n}: business_date or source missing")
+                print(f"{k}: {n} rows checked")
+            return 1 if bad else 0
+        if c == "build":
+            drishti = Path(ctx["root"]) / "tools" / "drishti.py"
+            for k in kinds:
+                files = sorted((MODULE / "data" / "testdata" / DOMAIN / k).glob("*.jsonl*"))
+                for f in files:
+                    date = re.match(r"(\d{4}-\d{2}-\d{2})", f.name).group(1)
+                    cmd_l = [sys.executable, str(drishti), "lake", "build", "--from", str(f), "--lake", a.lake, "--new-table", "--domain", DOMAIN,
+                             "--kind", k, "--table", k, "--key", KINDS[k][1].split("+")[0], "--as-of", date, "--mode", "overwrite-dates", "-q"]
+                    print(" ".join(cmd_l) if a.dry_run else f"{k} {date}")
+                    if not a.dry_run:
+                        rc = subprocess.run(cmd_l).returncode
+                        if rc not in (0, 2):
+                            raise CliError(f"lake build of {k} {date} failed ({rc})", rc)
+            return 0
+        return 2
 
-    def build(a, extra) -> int:
-        Api.from_args(a).json("POST", "/api/v1/insurance/build", {"lake": a.lake})
-        print("built the insurance tables in lake " + a.lake)
-        return 0
-
-    def verify(a, extra) -> int:
-        r = Api.from_args(a).json("GET", "/api/v1/insurance/verify")
-        print(r)
-        return 0 if r.get("ok", False) else 1
-
-    def open_(a, extra) -> int:
-        print(Api.from_args(a).base + "/m/insurance/insurance")
-        return 0
-
-    g = groups.add_parser("insurance", help="Insurance: synthetic data, lake build, contract check, landing page")
-    sub = g.add_subparsers(dest="cmd", metavar="COMMAND", required=True)
-    p = sub.add_parser("generate", parents=[srv], help="write seeded synthetic JSONL test data"); p.set_defaults(func=generate)
-    p.add_argument("--out", required=True); p.add_argument("--days", type=int, default=30); p.add_argument("--seed", type=int, default=1); p.add_argument("--module-dir", default="")
-    p = sub.add_parser("build", parents=[srv], help="load the JSONL test data into the Delta tables"); p.set_defaults(func=build); p.add_argument("--lake", required=True)
-    p = sub.add_parser("verify", parents=[srv], help="check the contracts: presence, types, patterns, links"); p.set_defaults(func=verify)
-    p = sub.add_parser("open", parents=[srv], help="print the landing page address"); p.set_defaults(func=open_)
+    p = groups.add_parser("insurance", help="Insurance: its kinds and words, one record, load the module's test data into a lake, verify it",
+                          description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="insurance_cmd", required=True)
+    sub.add_parser("kinds", help="the module's kinds, command words and keys")
+    lk = sub.add_parser("lookup", help="one record, as you", parents=[srv])
+    lk.add_argument("kind", choices=list(KINDS))
+    lk.add_argument("id")
+    lk.add_argument("--json", action="store_true")
+    b = sub.add_parser("build", help="load the module's JSONL test data into Delta tables of a lake (drishti.py lake build)")
+    b.add_argument("--lake", required=True, help="the named lake ([lake.<name>] of your .ini) or a lake folder")
+    b.add_argument("--only", choices=list(KINDS))
+    b.add_argument("--dry-run", action="store_true")
+    v = sub.add_parser("verify", help="check the test data: keys present and unique, business_date and source set")
+    v.add_argument("--only", choices=list(KINDS))
+    p.set_defaults(func=cmd, cmd=None)

@@ -11,18 +11,60 @@ format: 2
 module: public-health
 title: Public health
 routes:
-- {id: landing, path: /public-health, sutra: public-health/landing, function: PHEALTH, title: "Public health"}
-- {id: indicator, path: "/public-health/indicator/{id}", sutra: public-health/indicator, function: PHIN, title: "indicator"}
-- {id: indicator-value, path: "/public-health/indicator-value/{id}", sutra: public-health/indicator-value, function: PHIV, title: "indicator-value"}
-- {id: surveillance-count, path: "/public-health/surveillance-count/{id}", sutra: public-health/surveillance-count, function: PHSC, title: "surveillance-count"}
-- {id: vaccination, path: "/public-health/vaccination/{id}", sutra: public-health/vaccination, function: PHVC, title: "vaccination"}
+  - {id: phin, path: "/public-health/indicator/{id}", sutra: public-health/indicator, function: PHIN, title: An indicator definition}
+  - {id: phiv, path: "/public-health/indicator-value/{id}", sutra: public-health/indicator-value, function: PHIV, title: An indicator value for a place and period}
+  - {id: phsc, path: "/public-health/surveillance-count/{id}", sutra: public-health/surveillance-count, function: PHSC, title: Weekly disease counts by region}
+  - {id: phvc, path: "/public-health/vaccination/{id}", sutra: public-health/vaccination, function: PHVC, title: Vaccination coverage by region and year}
 menus:
-  - {menu: public-health, label: "Public health", route: landing, icon: grid, desc: "Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography"}
+  - menu: public-health
+    label: An indicator definition
+    route: phin
+    params:
+      id: PH-I-SYN_LIFE_EXP
+    icon: heart-pulse
+    desc: An indicator definition.
+  - menu: public-health
+    label: An indicator value for a place and period
+    route: phiv
+    params:
+      id: PH-V-SYN_LIFE_EXP-US-2018-ALL
+    icon: heart-pulse
+    desc: An indicator value for a place and period.
+  - menu: public-health
+    label: Weekly disease counts by region
+    route: phsc
+    params:
+      id: PH-C-MEASLES-US-2026-11-30
+    icon: heart-pulse
+    desc: Weekly disease counts by region.
+  - menu: public-health
+    label: Vaccination coverage by region and year
+    route: phvc
+    params:
+      id: PH-A-DTP3-US-2019
+    icon: heart-pulse
+    desc: Vaccination coverage by region and year.
 home:
   cards:
-    - {title: "Public health", route: landing, cmd: "PHEALTH"}
-api:                         # forwarded as the person to /api/v1/public-health/...; nothing else passes
+    - title: An indicator definition
+      route: phin
+      params:
+        id: PH-I-SYN_LIFE_EXP
+      cmd: PHIN PH-I-SYN_LIFE_EXP
+    - title: An indicator value for a place and period
+      route: phiv
+      params:
+        id: PH-V-SYN_LIFE_EXP-US-2018-ALL
+      cmd: PHIV PH-V-SYN_LIFE_EXP-US-2018-ALL
+    - title: Weekly disease counts by region
+      route: phsc
+      params:
+        id: PH-C-MEASLES-US-2026-11-30
+      cmd: PHSC PH-C-MEASLES-US-2026-11-30
+api:
+  prefix: views
   proxy:
-    - GET /summary
-    - GET /kind/{kind}
-    - GET /kind/{kind}/{id}
+    - "GET /indicator/{id}"
+    - "GET /indicator-value/{id}"
+    - "GET /surveillance-count/{id}"
+    - "GET /vaccination/{id}"

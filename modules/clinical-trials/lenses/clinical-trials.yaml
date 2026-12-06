@@ -7,15 +7,22 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# A lens is a workspace: it arranges what the distribution has for a role; it never hides anything.
 edition: clinical-trials
 title: Drishti Trials
-description: "Trial registry (ClinicalTrials.gov public data), sites, arms, and a sponsor's own enrolment as supplied"
+description: "The public registry of clinical studies, their sites and arms, plus the enrolment a sponsor supplies for its own studies."
 menus:
-  top: [views, clinical-trials, bi, admin, help]
-  placeholder: "TRIALS, CTST --filter PHASE=PHASE3 ...  then <GO>"
+  top: [clinical-trials, views, bi, admin, help]
+  views: [terminal, search, forms, functions, datamap, data, reports]
+  help: [help-centre, knowledge, about]
+  footer: [help, about, release-notes]
+  placeholder: "CTST <id>, CTSI <id>  then <GO>"
 home:
   home: clinical-trials
-  sections: { stats: off, grammar: off, pipeline: off, capabilities: off, views: off }
+  sections:
+    stats: off
+    grammar: off
+    pipeline: off
+    capabilities: off
+    views: off
 quality:
-  stale-days: 2
+  stale-days: 3

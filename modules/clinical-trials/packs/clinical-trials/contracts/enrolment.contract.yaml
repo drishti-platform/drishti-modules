@@ -7,64 +7,49 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Data contract of the enrolment kind (command CTEN): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
 kind: enrolment
 mnemonic: CTEN
 pack: clinical-trials
-version: '1.0'
+version: "1.0"
 class: fundamental
-status: draft
-title: "enrolment count per site and date (sponsor supplied)"
-description: "Enrolment count per site and date (sponsor supplied). Trial registry (ClinicalTrials.gov public data), sites, arms, and a sponsor's own enrolment as supplied."
-source: clinical-trials
-grain: One row per enrolment per business date, keyed by NCT_ID + SITE_ID + business_date.
-key: [NCT_ID, SITE_ID]
+status: active
+title: Enrolment count per site and date (sponsor supplied)
+description: Enrolment count per site and date (sponsor supplied).
+source: ClinicalTrials.gov API v2 (US National Library of Medicine); Sponsor enrolment feed (customer)
+grain: "One row per enrolment per business date, keyed by NCT_ID + SITE_ID + business_date."
+key: [ENROLMENT_ID]
 id-pattern: [^TRL-E-]
 dated-by: business_date
 cadence:
   frequency: daily
-  due: to be confirmed
+  due: "daily or weekly, as the sponsor delivers"
 binding-hint:
   lake-table: trials.enrolment
-  test-data:
-  - data/testdata/trials/enrolment
+  partition: [business_date]
+  test-data: [data/testdata/trials/enrolment]
 fields:
-- name: ENROLMENT_ID
-  type: id
-  presence: required
-  description: "`TRL-E-` + site id + `-` + date"
-  pattern: ^TRL-E-
-- name: NCT_ID
-  type: code
-  presence: required
-  description: "link to `study`"
-- name: SITE_ID
-  type: id
-  presence: required
-  description: "link to `site`"
-- name: SCREENED
-  type: integer
-  presence: optional
-  description: "cumulative screened"
-- name: ENROLLED
-  type: integer
-  presence: required
-  description: "cumulative enrolled"
-- name: RANDOMISED
-  type: integer
-  presence: optional
-  description: "cumulative randomised"
-- name: COMPLETED
-  type: integer
-  presence: optional
-  description: "cumulative completed"
-- name: WITHDRAWN
-  type: integer
-  presence: optional
-  description: "cumulative withdrawn"
-- name: SITE_TARGET
-  type: integer
-  presence: optional
-  description: "site target as supplied"
-  sensitivity: commercial
-  mask: "row rule"
+  - {name: ENROLMENT_ID, type: id, presence: required, description: TRL-E- + site id + - + date, example: TRL-E-NCT10000000-01-2026-12-01, pattern: ^TRL-E-}
+  - {name: NCT_ID, type: text, presence: required, description: link to study}
+  - {name: SITE_ID, type: id, presence: required, description: link to site, link: site}
+  - {name: SCREENED, type: integer, presence: optional, description: cumulative screened}
+  - {name: ENROLLED, type: integer, presence: required, description: cumulative enrolled}
+  - {name: RANDOMISED, type: integer, presence: optional, description: cumulative randomised}
+  - {name: COMPLETED, type: integer, presence: optional, description: cumulative completed}
+  - {name: WITHDRAWN, type: integer, presence: optional, description: cumulative withdrawn}
+  - {name: SITE_TARGET, type: integer, presence: optional, description: site target as supplied, sensitivity: commercial, mask: row rule}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: SITE_ID, kind: site}
+validation:
+  - rule: required
+    fields: [ENROLMENT_ID, NCT_ID, SITE_ID, ENROLLED, business_date, source]
+  - rule: unique
+    key: [ENROLMENT_ID, business_date]
+    per: business_date
+  - {rule: pattern, field: ENROLMENT_ID, pattern: ^TRL-E-}
+  - {rule: link, field: SITE_ID, kind: site}
+notes: []
+review:
+  - sensitive columns are tagged in the DATA_GUIDE; masks are applied by the pack until the framework tag masks exist

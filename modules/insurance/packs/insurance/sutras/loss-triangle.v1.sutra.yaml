@@ -1,0 +1,71 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: loss-triangle
+version: 1
+libraries: ["core@1"]
+description: "A development triangle cell (derived: aggregation of supplied claim movements)."
+doc:
+  summary: "A development triangle cell (derived: aggregation of supplied claim movements)."
+  description: "A development triangle cell (derived: aggregation of supplied claim movements). One row per loss-triangle per business date, keyed by LINE_OF_BUSINESS + ACCIDENT_PERIOD + DEVELOPMENT_PERIOD + BASIS."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/loss-triangle/INS-L-HEALTH-2023Q1-0-INCURRED, INLT INS-L-HEALTH-2023Q1-0-INCURRED]
+  category: Insurance
+  tags: [insurance, loss-triangle, record]
+  use-when: "You have one a development triangle cell (derived: aggregation of supplied claim movements) (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One loss-triangle record; the page reads CELL_ID, LINE_OF_BUSINESS, ACCIDENT_PERIOD, DEVELOPMENT_PERIOD, BASIS, AMOUNT, CLAIM_COUNT, CURRENCY_CODE and more."
+    sample-row:
+      CELL_ID: INS-L-HEALTH-2023Q1-0-INCURRED
+      LINE_OF_BUSINESS: HEALTH
+      ACCIDENT_PERIOD: 2023Q1
+      DEVELOPMENT_PERIOD: 0
+      BASIS: INCURRED
+      AMOUNT: -7962.06
+      CLAIM_COUNT: 1
+      CURRENCY_CODE: USD
+      business_date: "2026-12-01"
+  example: INLT INS-L-HEALTH-2023Q1-0-INCURRED
+  see-also: [policy, exposure, claim]
+  keywords: [insurance, loss-triangle]
+  since: "0.1.0"
+match:
+  kind: loss-triangle
+  priority: 10
+title:
+  pill: "Insurance · A development triangle cell (derived: aggregation of supplied claim movements)"
+  id: $.CELL_ID
+  with: $.CELL_ID
+strip:
+  - {label: Cell id, bind: $.CELL_ID, emphasis: true}
+  - {label: Line of business, bind: $.LINE_OF_BUSINESS}
+  - {label: Accident period, bind: $.ACCIDENT_PERIOD}
+  - {label: Development period, bind: $.DEVELOPMENT_PERIOD}
+  - {label: Basis, bind: $.BASIS}
+  - {label: Amount, bind: $.AMOUNT}
+panels:
+  - id: detail
+    kind: kv
+    title: "A development triangle cell (derived: aggregation of supplied claim movements)"
+    columns:
+      - {label: Cell id, bind: $.CELL_ID}
+      - {label: Line of business, bind: $.LINE_OF_BUSINESS}
+      - {label: Accident period, bind: $.ACCIDENT_PERIOD}
+      - {label: Development period, bind: $.DEVELOPMENT_PERIOD}
+      - {label: Basis, bind: $.BASIS}
+      - {label: Amount, bind: $.AMOUNT}
+      - {label: Claim count, bind: $.CLAIM_COUNT}
+      - {label: Currency code, bind: $.CURRENCY_CODE}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

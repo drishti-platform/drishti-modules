@@ -11,19 +11,69 @@ format: 2
 module: lab-operations
 title: Lab operations
 routes:
-- {id: landing, path: /lab-operations, sutra: lab-operations/landing, function: LAB, title: "Lab operations"}
-- {id: instrument, path: "/lab-operations/instrument/{id}", sutra: lab-operations/instrument, function: LBIN, title: "instrument"}
-- {id: assay, path: "/lab-operations/assay/{id}", sutra: lab-operations/assay, function: LBAS, title: "assay"}
-- {id: sample, path: "/lab-operations/sample/{id}", sutra: lab-operations/sample, function: LBSM, title: "sample"}
-- {id: run, path: "/lab-operations/run/{id}", sutra: lab-operations/run, function: LBRN, title: "run"}
-- {id: qc-result, path: "/lab-operations/qc-result/{id}", sutra: lab-operations/qc-result, function: LBQC, title: "qc-result"}
+  - {id: lbin, path: "/lab-operations/instrument/{id}", sutra: lab-operations/instrument, function: LBIN, title: A lab instrument}
+  - {id: lbas, path: "/lab-operations/assay/{id}", sutra: lab-operations/assay, function: LBAS, title: An assay or test definition}
+  - {id: lbsm, path: "/lab-operations/sample/{id}", sutra: lab-operations/sample, function: LBSM, title: A received sample (pseudonymous)}
+  - {id: lbrn, path: "/lab-operations/run/{id}", sutra: lab-operations/run, function: LBRN, title: An assay run on an instrument}
+  - {id: lbqc, path: "/lab-operations/qc-result/{id}", sutra: lab-operations/qc-result, function: LBQC, title: A quality-control measurement on a run}
 menus:
-  - {menu: lab-operations, label: "Lab operations", route: landing, icon: grid, desc: "Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional"}
+  - menu: lab-operations
+    label: A lab instrument
+    route: lbin
+    params:
+      id: LAB-I-I01
+    icon: eyedropper
+    desc: A lab instrument.
+  - menu: lab-operations
+    label: An assay or test definition
+    route: lbas
+    params:
+      id: LAB-A-GLU
+    icon: eyedropper
+    desc: An assay or test definition.
+  - menu: lab-operations
+    label: A received sample (pseudonymous)
+    route: lbsm
+    params:
+      id: LAB-S-0000001
+    icon: eyedropper
+    desc: A received sample (pseudonymous).
+  - menu: lab-operations
+    label: An assay run on an instrument
+    route: lbrn
+    params:
+      id: LAB-R-0000001
+    icon: eyedropper
+    desc: An assay run on an instrument.
+  - menu: lab-operations
+    label: A quality-control measurement on a run
+    route: lbqc
+    params:
+      id: LAB-Q-0000001
+    icon: eyedropper
+    desc: A quality-control measurement on a run.
 home:
   cards:
-    - {title: "Lab operations", route: landing, cmd: "LAB"}
-api:                         # forwarded as the person to /api/v1/lab-operations/...; nothing else passes
+    - title: A lab instrument
+      route: lbin
+      params:
+        id: LAB-I-I01
+      cmd: LBIN LAB-I-I01
+    - title: An assay or test definition
+      route: lbas
+      params:
+        id: LAB-A-GLU
+      cmd: LBAS LAB-A-GLU
+    - title: A received sample (pseudonymous)
+      route: lbsm
+      params:
+        id: LAB-S-0000001
+      cmd: LBSM LAB-S-0000001
+api:
+  prefix: views
   proxy:
-    - GET /summary
-    - GET /kind/{kind}
-    - GET /kind/{kind}/{id}
+    - "GET /instrument/{id}"
+    - "GET /assay/{id}"
+    - "GET /sample/{id}"
+    - "GET /run/{id}"
+    - "GET /qc-result/{id}"

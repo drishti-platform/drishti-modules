@@ -1,0 +1,75 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: surveillance-count
+version: 1
+libraries: ["core@1"]
+description: Weekly disease counts by region.
+doc:
+  summary: Weekly disease counts by region.
+  description: "Weekly disease counts by region. One row per surveillance-count per business date, keyed by DISEASE_CODE + COUNTRY_ISO2 + ADMIN1_ISO + WEEK_START."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/surveillance-count/PH-C-MEASLES-US-2026-11-30, PHSC PH-C-MEASLES-US-2026-11-30]
+  category: Health
+  tags: [public-health, surveillance-count, record]
+  use-when: "You have one weekly disease counts by region (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One surveillance-count record; the page reads COUNT_ID, DISEASE_CODE, DISEASE_NAME, COUNTRY_ISO2, ADMIN1_ISO, WEEK_START, CASES, DEATHS and more."
+    sample-row:
+      COUNT_ID: PH-C-MEASLES-US-2026-11-30
+      DISEASE_CODE: MEASLES
+      DISEASE_NAME: Measles
+      COUNTRY_ISO2: US
+      ADMIN1_ISO: null
+      WEEK_START: "2026-11-30"
+      CASES: 295
+      DEATHS: 5
+      SUPPRESSED: false
+      DATA_STATUS: PROVISIONAL
+      business_date: "2026-11-30"
+  example: PHSC PH-C-MEASLES-US-2026-11-30
+  see-also: [indicator, indicator-value, vaccination]
+  keywords: [public-health, surveillance-count]
+  since: "0.1.0"
+match:
+  kind: surveillance-count
+  priority: 10
+title:
+  pill: Health · Weekly disease counts by region
+  id: $.COUNT_ID
+  with: $.COUNT_ID
+strip:
+  - {label: Count id, bind: $.COUNT_ID, emphasis: true}
+  - {label: Disease code, bind: $.DISEASE_CODE}
+  - {label: Disease name, bind: $.DISEASE_NAME}
+  - {label: Country iso2, bind: $.COUNTRY_ISO2}
+  - {label: Admin1 iso, bind: $.ADMIN1_ISO}
+  - {label: Week start, bind: $.WEEK_START}
+panels:
+  - id: detail
+    kind: kv
+    title: Weekly disease counts by region
+    columns:
+      - {label: Count id, bind: $.COUNT_ID}
+      - {label: Disease code, bind: $.DISEASE_CODE}
+      - {label: Disease name, bind: $.DISEASE_NAME}
+      - {label: Country iso2, bind: $.COUNTRY_ISO2}
+      - {label: Admin1 iso, bind: $.ADMIN1_ISO}
+      - {label: Week start, bind: $.WEEK_START}
+      - {label: Cases, bind: $.CASES}
+      - {label: Deaths, bind: $.DEATHS}
+      - {label: Suppressed, bind: $.SUPPRESSED}
+      - {label: Data status, bind: $.DATA_STATUS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

@@ -9,20 +9,38 @@
 
 rachana: 3
 table: bi.insurance_loss_triangle
-version: 1.0.0
+version: "1.0.0"
 title: "Insurance: loss-triangle"
-description: "The loss-triangle kind of the insurance module (sensitive columns are masked by the pack)."
-endorsement: draft
+description: The loss-triangle kind (sensitive columns left out).
 tags: [insurance]
-from: { kind: loss-triangle, connector: insurance-store }
+from:
+  kind: loss-triangle
 columns:
-  CELL_ID: { path: "$.CELL_ID", type: string }
-  LINE_OF_BUSINESS: { path: "$.LINE_OF_BUSINESS", type: string }
-  ACCIDENT_PERIOD: { path: "$.ACCIDENT_PERIOD", type: string }
-  DEVELOPMENT_PERIOD: { path: "$.DEVELOPMENT_PERIOD", type: integer }
-  BASIS: { path: "$.BASIS", type: string }
-  AMOUNT: { path: "$.AMOUNT", type: decimal, format: amount2 }
-  CLAIM_COUNT: { path: "$.CLAIM_COUNT", type: integer }
-  CURRENCY_CODE: { path: "$.CURRENCY_CODE", type: string }
-refresh: { on-load: true }
+  CELL_ID:
+    path: $.CELL_ID
+    type: string
+  LINE_OF_BUSINESS:
+    path: $.LINE_OF_BUSINESS
+    type: string
+  ACCIDENT_PERIOD:
+    path: $.ACCIDENT_PERIOD
+    type: string
+  DEVELOPMENT_PERIOD:
+    path: $.DEVELOPMENT_PERIOD
+    type: integer
+  BASIS:
+    path: $.BASIS
+    type: string
+  AMOUNT:
+    path: $.AMOUNT
+    type: decimal
+    format: amount2
+  CLAIM_COUNT:
+    path: $.CLAIM_COUNT
+    type: integer
+  CURRENCY_CODE:
+    path: $.CURRENCY_CODE
+    type: string
+refresh:
+  on-load: true
 materialize: on-load

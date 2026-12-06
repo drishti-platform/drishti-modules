@@ -10,12 +10,12 @@
 -->
 # public-health: data guide
 
-> **Planned design.** Tables, columns and contracts below are the intended shape. General rules (JSONL then Delta then connector, `business_date` partition, as-of history, contract field attributes) are in [../../../docs/DATA_CONVENTIONS.md](../../../docs/DATA_CONVENTIONS.md) and are not repeated here.
+> **Planned design.** Tables, columns and contracts below are the intended shape. General rules (JSONL then Delta then connector, `business_date` partition, as-of history, contract field attributes) are in `docs/DATA_CONVENTIONS.md` of the modules repository (not part of the package) and are not repeated here.
 
 **Domain folder:** `phealth`. **Lake tables:** `phealth.indicator`, `phealth.indicator-value`, `phealth.surveillance-count`, `phealth.vaccination`.
 **Reference snapshots** (full set per refresh date): `indicator`, `indicator-value`, `vaccination`. **Series** (new rows per business day): `surveillance-count`. All are partitioned by `business_date`; an as-of query on a snapshot kind picks the latest snapshot on or before the date.
 
-**Shell versus add-on:** add-on; requires geography. **Landing:** `landing: home:phealth-overview   # the Public health overview`.
+**Shell versus add-on:** add-on; requires geography. **Landing:** `landing: home:public-health`.
 
 **Dependencies:** required geography; optional none (declared as `required: false` in the data `needs.yaml`).
 

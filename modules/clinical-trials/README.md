@@ -1,3 +1,10 @@
+---
+module: clinical-trials
+title: Clinical trials
+domain: trials
+version: 0.1.0
+summary: Trial registry (ClinicalTrials.gov public data), sites, arms, and a sponsor's own enrolment as supplied
+---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
 
@@ -35,26 +42,27 @@ The public registry of clinical studies, their sites and arms, plus the enrolmen
 
 ## Commands
 
-Every word, group, function and endpoint the module exposes (all planned; declared in `module.yaml`, `console/plugin.yaml` and `cli/clinical_trials_cli.py`).
+Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml`, `docs/genui-tools.yaml` and `cli/clinical_trials_cli.py`; the pinned manifest has no field for calc functions or GenUI tools yet, so those two travel as documents in `docs/`).
 
-**Command-bar words (mnemonics).** Type the word, then an id or a filter, then `<GO>`.
+**Command-bar words (mnemonics).** Type the word, then an id, then `<GO>`. The landing page has no word of its own: open it with `module clinical-trials` or the module switcher.
 
 | Word | Opens | Example |
 |---|---|---|
-| `TRIALS` | the landing page (the module's home) | `TRIALS` |
-| `CTST` | the `study` kind | `CTST --filter "PHASE=PHASE3"` |
-| `CTSI` | the `site` kind | `CTSI --filter "business_date=2026-12-01"` |
-| `CTAR` | the `arm` kind | `CTAR --filter "business_date=2026-12-01"` |
-| `CTEN` | the `enrolment` kind | `CTEN --filter "business_date=2026-12-01"` |
+| `CTST` | the `study` record page | `CTST TRL-S-NCT10000000` |
+| `CTSI` | the `site` record page | `CTSI TRL-L-NCT10000000-01` |
+| `CTAR` | the `arm` record page | `CTAR TRL-A-NCT10000000-01` |
+| `CTEN` | the `enrolment` record page | `CTEN TRL-E-NCT10000000-01-2026-12-01` |
+| `CTPHASE` | pivot preset: Studies by phase and status | `CTPHASE` |
+| `CTENROL` | pivot preset: Enrolment by study | `CTENROL` |
 
 **Command line** (the `clinical-trials` group, loaded from the installed module's `cli/`):
 
 ```
-python tools/drishti.py clinical-trials generate --seed 1 --days 30   # synthetic JSONL (seeded)
-python tools/drishti.py clinical-trials build --lake lake.trials          # JSONL -> Delta
-python tools/drishti.py clinical-trials verify                         # contracts
-python tools/drishti.py clinical-trials open                           # the landing page URL
-python tools/drishti.py cmd CTST --filter "PHASE=PHASE3"
+python tools/drishti.py clinical-trials kinds                       # the kinds, their words and keys
+python tools/drishti.py clinical-trials lookup study TRL-S-NCT10000000
+python tools/drishti.py clinical-trials build --lake trials --dry-run   # JSONL test data -> Delta (a lake declared in your .ini)
+python tools/drishti.py clinical-trials verify                      # keys, business_date and source
+python <module-dir>/tools/generate_clinical_trials.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
 ```
 
 **Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model.
@@ -66,7 +74,7 @@ python tools/drishti.py cmd CTST --filter "PHASE=PHASE3"
 
 Rachana example: `study | filter STATUS = "RECRUITING" | group by PHASE | count`
 
-Pivot presets: studies by PHASE and STATUS; enrolled against target by COUNTRY_ISO2. BI measures:
+Pivot presets: studies by PHASE and STATUS; enrolled against target by COUNTRY_ISO2. BI measures (model `clinical-trials`):
 
 | Measure | Expression |
 |---|---|
@@ -76,17 +84,18 @@ Pivot presets: studies by PHASE and STATUS; enrolled against target by COUNTRY_I
 | Site target | `sum(enrolment.SITE_TARGET)` |
 | Enrolment % | `ratio(sum(enrolment.ENROLLED), sum(enrolment.SITE_TARGET))` |
 
-**API endpoints** (`/m/clinical-trials/api/...`, forwarded as the person to `/api/v1/clinical-trials/...`; read only):
+**API endpoints** (`/m/clinical-trials/api/...`, forwarded as the person to `/api/v1/views/...`; read only):
 
 | Method and path | Returns |
 |---|---|
-| `GET /summary` | the landing page's figures |
-| `GET /kind/{kind}` | rows of a kind for a business date (`?date=`, `?filter=`); sensitive columns masked unless entitled |
-| `GET /kind/{kind}/{id}` | one record |
+| `GET /study/{id}` | one `study` record (sensitive columns masked unless entitled) |
+| `GET /site/{id}` | one `site` record (sensitive columns masked unless entitled) |
+| `GET /arm/{id}` | one `arm` record (sensitive columns masked unless entitled) |
+| `GET /enrolment/{id}` | one `enrolment` record (sensitive columns masked unless entitled) |
 
-Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/clinical-trials/kind/study?date=2026-12-01"`
+Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/views/study/TRL-S-NCT10000000"`
 
-**GenUI and MCP tools** (read only, declared in `genui/tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
+**GenUI and MCP tools** (read only, suggestions in `docs/genui-tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
 
 | Tool | Purpose |
 |---|---|
@@ -123,6 +132,6 @@ Administrators install `clinical-trials-<version>.dmod` from a catalogue release
 | README, GUIDE, DATA_GUIDE | written (planned design) |
 | Manifest, pack, contracts, lake file, BI, lens, home, console parts, CLI, calc functions, GenUI tools, glossary, seeded generator and sample | written; compile-checked only, not run on a server |
 
-## Landing page (planned; framework support comes in i9f)
+## Landing page (read from i9f)
 
-`module.yaml` declares `landing: home:trials-portfolio   # the Trials portfolio`. `module clinical-trials` (command line or the console's command box) and the UI module switcher open it, respecting per-user activation and entitlements.
+`module.yaml` declares `landing: home:clinical-trials`. `module clinical-trials` (command line or the console's command box) and the UI module switcher open it, respecting per-user activation and entitlements. The pinned SDK does not read `landing:` yet; the framework reads it from i9f.

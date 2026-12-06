@@ -7,70 +7,47 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Data contract of the exposure kind (command INEX): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
 kind: exposure
 mnemonic: INEX
 pack: insurance
-version: '1.0'
+version: "1.0"
 class: fundamental
-status: draft
-title: "a covered risk or location on a policy"
-description: "A covered risk or location on a policy. Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties."
-source: insurance
-grain: One row per exposure per business date, keyed by EXPOSURE_ID.
+status: active
+title: A covered risk or location on a policy
+description: A covered risk or location on a policy.
+source: "Synthetic generator (seeded); Customer policy, claims and treaty extracts"
+grain: "One row per exposure per business date, keyed by EXPOSURE_ID."
 key: [EXPOSURE_ID]
 id-pattern: [^INS-X-]
 dated-by: business_date
 cadence:
   frequency: daily
-  due: to be confirmed
+  due: daily snapshot with the policy
 binding-hint:
   lake-table: insurance.exposure
-  test-data:
-  - data/testdata/insurance/exposure
+  partition: [business_date]
+  test-data: [data/testdata/insurance/exposure]
 fields:
-- name: EXPOSURE_ID
-  type: id
-  presence: required
-  description: "`INS-X-` + policy number + `-` + sequence"
-  pattern: ^INS-X-
-- name: POLICY_NO
-  type: code
-  presence: required
-  description: "link to `policy`"
-- name: EXPOSURE_TYPE
-  type: code
-  presence: required
-  description: "BUILDING, VEHICLE, PERSON_GROUP, VESSEL, CARGO, LIABILITY"
-- name: DESCRIPTION
-  type: text
-  presence: optional
-  description: "short description (no personal data)"
-- name: INSURED_VALUE
-  type: amount
-  presence: required
-  description: "value covered as supplied"
-- name: DEDUCTIBLE
-  type: amount
-  presence: optional
-  description: "as supplied"
-- name: COUNTRY_ISO2
-  type: code
-  presence: required
-  description: "link to geography `country`"
-- name: ADMIN1_ISO
-  type: code
-  presence: optional
-  description: "link to geography `admin1`"
-- name: POSTAL_ID
-  type: id
-  presence: optional
-  description: "link to geography `postal-area`, only when a customer opts in"
-- name: LAT
-  type: amount
-  presence: optional
-  description: "degrees, only when opted in"
-- name: LON
-  type: amount
-  presence: optional
-  description: "degrees, only when opted in"
+  - {name: EXPOSURE_ID, type: id, presence: required, description: INS-X- + policy number + - + sequence, example: INS-X-P1000000-01, pattern: ^INS-X-}
+  - {name: POLICY_NO, type: text, presence: required, description: link to policy}
+  - {name: EXPOSURE_TYPE, type: text, presence: required, description: "BUILDING, VEHICLE, PERSON_GROUP, VESSEL, CARGO, LIABILITY"}
+  - {name: DESCRIPTION, type: text, presence: optional, description: short description (no personal data)}
+  - {name: INSURED_VALUE, type: amount, presence: required, description: value covered as supplied}
+  - {name: DEDUCTIBLE, type: amount, presence: optional, description: as supplied}
+  - {name: COUNTRY_ISO2, type: text, presence: required, description: link to geography country}
+  - {name: ADMIN1_ISO, type: text, presence: optional, description: link to geography admin1}
+  - {name: POSTAL_ID, type: id, presence: optional, description: "link to geography postal-area, only when a customer opts in"}
+  - {name: LAT, type: amount, presence: optional, description: "degrees, only when opted in"}
+  - {name: LON, type: amount, presence: optional, description: "degrees, only when opted in"}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [EXPOSURE_ID, POLICY_NO, EXPOSURE_TYPE, INSURED_VALUE, COUNTRY_ISO2, business_date, source]
+  - rule: unique
+    key: [EXPOSURE_ID]
+    per: business_date
+  - {rule: pattern, field: EXPOSURE_ID, pattern: ^INS-X-}
+notes: []
+review: []

@@ -1,0 +1,14 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Calc functions of this module: plain arithmetic on supplied figures; none is a model, forecast or valuation.
+functions:
+  - {name: occupancy_pct, signature: "occupancy_pct(occupied, open)", about: "occupied beds over open beds, as a fraction", example: "occupancy_pct(BEDS_OCCUPIED, BEDS_OPEN)"}
+  - {name: staffing_cover, signature: "staffing_cover(actual_fte, planned_fte)", about: "actual over planned FTE, as a fraction", example: "staffing_cover(ACTUAL_FTE, PLANNED_FTE)"}
+  - {name: theatre_utilisation, signature: "theatre_utilisation(used_min, planned_min)", about: minutes used over minutes planned, example: "theatre_utilisation(USED_MIN, PLANNED_MIN)"}

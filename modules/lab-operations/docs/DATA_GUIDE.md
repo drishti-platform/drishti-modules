@@ -10,12 +10,12 @@
 -->
 # lab-operations: data guide
 
-> **Planned design.** Tables, columns and contracts below are the intended shape. General rules (JSONL then Delta then connector, `business_date` partition, as-of history, contract field attributes) are in [../../../docs/DATA_CONVENTIONS.md](../../../docs/DATA_CONVENTIONS.md) and are not repeated here.
+> **Planned design.** Tables, columns and contracts below are the intended shape. General rules (JSONL then Delta then connector, `business_date` partition, as-of history, contract field attributes) are in `docs/DATA_CONVENTIONS.md` of the modules repository (not part of the package) and are not repeated here.
 
 **Domain folder:** `lab`. **Lake tables:** `lab.instrument`, `lab.assay`, `lab.sample`, `lab.run`, `lab.qc-result`.
 **Reference snapshots** (full set per refresh date): `instrument`, `assay`. **Series** (new rows per business day): `sample`, `run`, `qc-result`. All are partitioned by `business_date`; an as-of query on a snapshot kind picks the latest snapshot on or before the date.
 
-**Shell versus add-on:** shell-capable; works with no other module. **Landing:** `landing: home:lab-throughput   # the Lab throughput board`.
+**Shell versus add-on:** shell-capable; works with no other module. **Landing:** `landing: home:lab-operations`.
 
 **Dependencies:** required none; optional genomics, clinical-trials (declared as `required: false` in the data `needs.yaml`).
 

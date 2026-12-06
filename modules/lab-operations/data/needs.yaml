@@ -9,10 +9,8 @@
 
 # What the module reads: kinds and contract ranges, never where they live (the site binds them).
 needs:
-  - {kind: instrument, contract: ">=1.0 <2", required: true}
-  - {kind: assay, contract: ">=1.0 <2", required: true}
-  - {kind: sample, contract: ">=1.0 <2", required: true}
-  - {kind: run, contract: ">=1.0 <2", required: true}
-  - {kind: qc-result, contract: ">=1.0 <2", required: true}
-  - {kind: genomics-optional, module: genomics, contract: ">=1.0 <2", required: false}   # optional join; the feature that needs it says which data was not found
-  - {kind: clinical-trials-optional, module: clinical-trials, contract: ">=1.0 <2", required: false}   # optional join; the feature that needs it says which data was not found
+  - {kind: instrument, contract: ">=1.0 <2", required: false}
+  - {kind: assay, contract: ">=1.0 <2", required: false}
+  - {kind: sample, contract: ">=1.0 <2", required: false}
+  - {kind: run, contract: ">=1.0 <2", required: false}
+  - {kind: qc-result, contract: ">=1.0 <2", required: false}

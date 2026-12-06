@@ -9,21 +9,42 @@
 
 rachana: 3
 table: bi.hospital_waiting_time
-version: 1.0.0
+version: "1.0.0"
 title: "Hospital operations: waiting-time"
-description: "The waiting-time kind of the hospital-operations module (sensitive columns are masked by the pack)."
-endorsement: draft
+description: The waiting-time kind (sensitive columns left out).
 tags: [hospital-operations]
-from: { kind: waiting-time, connector: hospital-operations-store }
+from:
+  kind: waiting-time
 columns:
-  WAIT_ID: { path: "$.WAIT_ID", type: string }
-  FACILITY_ID: { path: "$.FACILITY_ID", type: string }
-  SPECIALTY: { path: "$.SPECIALTY", type: string }
-  PATHWAY: { path: "$.PATHWAY", type: string }
-  WAITING_COUNT: { path: "$.WAITING_COUNT", type: integer }
-  MEDIAN_WAIT_DAYS: { path: "$.MEDIAN_WAIT_DAYS", type: decimal, format: amount2 }
-  P90_WAIT_DAYS: { path: "$.P90_WAIT_DAYS", type: decimal, format: amount2 }
-  OVER_TARGET_COUNT: { path: "$.OVER_TARGET_COUNT", type: integer }
-  TARGET_DAYS: { path: "$.TARGET_DAYS", type: integer }
-refresh: { on-load: true }
+  WAIT_ID:
+    path: $.WAIT_ID
+    type: string
+  FACILITY_ID:
+    path: $.FACILITY_ID
+    type: string
+  SPECIALTY:
+    path: $.SPECIALTY
+    type: string
+  PATHWAY:
+    path: $.PATHWAY
+    type: string
+  WAITING_COUNT:
+    path: $.WAITING_COUNT
+    type: integer
+  MEDIAN_WAIT_DAYS:
+    path: $.MEDIAN_WAIT_DAYS
+    type: decimal
+    format: amount2
+  P90_WAIT_DAYS:
+    path: $.P90_WAIT_DAYS
+    type: decimal
+    format: amount2
+  OVER_TARGET_COUNT:
+    path: $.OVER_TARGET_COUNT
+    type: integer
+  TARGET_DAYS:
+    path: $.TARGET_DAYS
+    type: integer
+refresh:
+  on-load: true
 materialize: on-load

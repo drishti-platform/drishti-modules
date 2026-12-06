@@ -9,19 +9,39 @@
 
 rachana: 3
 model: public-health
-version: 1.0.0
-title: "Public health"
+version: "1.0.0"
+title: Public health
 description: "Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography."
-endorsement: draft
 tags: [public-health]
 tables:
-  indicator: { table: bi.phealth_indicator, role: dimension }
-  indicator_value: { table: bi.phealth_indicator_value, role: dimension }
-  surveillance_count: { table: bi.phealth_surveillance_count, role: fact }
-  vaccination: { table: bi.phealth_vaccination, role: dimension }
+  indicator:
+    table: bi.phealth_indicator
+    role: dimension
+  indicator_value:
+    table: bi.phealth_indicator_value
+    role: dimension
+  surveillance_count:
+    table: bi.phealth_surveillance_count
+    role: fact
+  vaccination:
+    table: bi.phealth_vaccination
+    role: dimension
 measures:
-  Indicators: { expr: "count(indicator)", description: "Supplied figures only: count(indicator)" }
-  Indicator values: { expr: "count(indicator_value)", description: "Supplied figures only: count(indicator-value)" }
-  Cases: { expr: "sum(surveillance_count.CASES)", description: "Supplied figures only: sum(surveillance-count.CASES)" }
-  Deaths: { expr: "sum(surveillance_count.DEATHS)", description: "Supplied figures only: sum(surveillance-count.DEATHS)" }
-  Average coverage %: { expr: "avg(vaccination.COVERAGE_PCT)", description: "Supplied figures only: avg(vaccination.COVERAGE_PCT)" }
+  Indicators:
+    expr: count(indicator)
+    description: How many indicators.
+  Indicator values:
+    expr: count(indicator_value)
+    description: How many indicator values.
+  Cases:
+    expr: sum(surveillance_count.CASES)
+    format: amount0
+    description: Reported cases.
+  Deaths:
+    expr: sum(surveillance_count.DEATHS)
+    format: amount0
+    description: Reported deaths.
+  Average coverage %:
+    expr: avg(vaccination.COVERAGE_PCT)
+    format: amount2
+    description: "Average vaccination coverage, percent."

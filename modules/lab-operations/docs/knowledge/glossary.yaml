@@ -1,0 +1,28 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  lab-operations:
+    page: lab-operations.md
+    title: Lab operations
+terms:
+  - {term: instrument, domain: lab-operations, meaning: a lab instrument, command: LBIN}
+  - {term: assay, domain: lab-operations, meaning: an assay or test definition, command: LBAS}
+  - {term: sample, domain: lab-operations, meaning: a received sample (pseudonymous), command: LBSM}
+  - {term: run, domain: lab-operations, meaning: an assay run on an instrument, command: LBRN}
+  - {term: qc-result, domain: lab-operations, meaning: a quality-control measurement on a run, command: LBQC}
+  - term: QC
+    domain: lab-operations
+    meaning: Quality-control measurements of a run against supplied targets.
+    synonyms: [quality control]
+    command: LBQC
+  - term: Turnaround
+    domain: lab-operations
+    meaning: Hours from received to reported.
+    synonyms: [TAT]

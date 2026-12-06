@@ -1,0 +1,37 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  studies-by-phase:
+    title: Studies by phase and status
+    word: CTPHASE
+    source: bi.trials_study
+    view: studies-by-phase-default
+    views:
+      - id: studies-by-phase-default
+        name: Studies by phase and status
+        detail: Studies by phase and status
+        rows: [PHASE]
+        columns: [STATUS]
+        values:
+          - {measure: Studies, as: Studies}
+  enrolment-by-study:
+    title: Enrolment by study
+    word: CTENROL
+    source: bi.trials_enrolment
+    view: enrolment-by-study-default
+    views:
+      - id: enrolment-by-study-default
+        name: Enrolment by study
+        detail: Enrolled and site target by study
+        rows: [NCT_ID]
+        columns: []
+        values:
+          - {measure: Enrolled, as: Enrolled}
+          - {measure: Site target, as: Site target}

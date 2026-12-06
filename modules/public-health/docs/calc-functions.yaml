@@ -1,0 +1,13 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Calc functions of this module: plain arithmetic on supplied figures; none is a model, forecast or valuation.
+functions:
+  - {name: rate_per_100k, signature: "rate_per_100k(cases, population)", about: "cases per 100,000 people (needs a population supplied by the caller or an indicator)", example: "rate_per_100k(CASES, population)"}
+  - {name: change_pct, signature: "change_pct(value, previous)", about: relative change between two supplied values, example: "change_pct(VALUE, previous)"}

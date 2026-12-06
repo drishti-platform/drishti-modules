@@ -7,58 +7,47 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Data contract of the staffing kind (command HOSF): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
 kind: staffing
 mnemonic: HOSF
 pack: hospital-operations
-version: '1.0'
+version: "1.0"
 class: fundamental
-status: draft
-title: "staff on duty per ward and shift"
-description: "Staff on duty per ward and shift. Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables."
-source: hospital-operations
-grain: One row per staffing per business date, keyed by WARD_ID + SHIFT_DATE + SHIFT.
-key: [WARD_ID, SHIFT_DATE, SHIFT]
+status: active
+title: Staff on duty per ward and shift
+description: Staff on duty per ward and shift.
+source: "Synthetic generator (seeded); Public statistics, optional (for example NHS England waiting-time and bed-availability releases, Open Government Licence)"
+grain: "One row per staffing per business date, keyed by WARD_ID + SHIFT_DATE + SHIFT."
+key: [STAFFING_ID]
 id-pattern: [^HOS-R-]
 dated-by: business_date
 cadence:
   frequency: daily
-  due: to be confirmed
+  due: daily
 binding-hint:
   lake-table: hospital.staffing
-  test-data:
-  - data/testdata/hospital/staffing
+  partition: [business_date]
+  test-data: [data/testdata/hospital/staffing]
 fields:
-- name: STAFFING_ID
-  type: id
-  presence: required
-  description: "`HOS-R-` + ward + date + shift"
-  pattern: ^HOS-R-
-- name: WARD_ID
-  type: id
-  presence: required
-  description: "link to `ward`"
-- name: SHIFT_DATE
-  type: date
-  presence: required
-  description: "date"
-- name: SHIFT
-  type: code
-  presence: required
-  description: "DAY, NIGHT"
-- name: ROLE_GROUP
-  type: code
-  presence: required
-  description: "NURSE, DOCTOR, ALLIED, SUPPORT; a group, never a person"
-- name: PLANNED_FTE
-  type: amount
-  presence: required
-  description: "planned (unit: full-time equivalent)"
-- name: ACTUAL_FTE
-  type: amount
-  presence: required
-  description: "on duty (unit: full-time equivalent)"
-- name: AGENCY_FTE
-  type: amount
-  presence: optional
-  description: "of which agency"
+  - {name: STAFFING_ID, type: id, presence: required, description: HOS-R- + ward + date + shift, example: HOS-R-H01-W01-2026-12-01-DAY-NURSE, pattern: ^HOS-R-}
+  - {name: WARD_ID, type: id, presence: required, description: link to ward, link: ward}
+  - {name: SHIFT_DATE, type: date, presence: required, description: date}
+  - {name: SHIFT, type: text, presence: required, description: "DAY, NIGHT"}
+  - {name: ROLE_GROUP, type: text, presence: required, description: "NURSE, DOCTOR, ALLIED, SUPPORT; a group, never a person"}
+  - {name: PLANNED_FTE, type: amount, presence: required, description: "planned (unit: full-time equivalent)"}
+  - {name: ACTUAL_FTE, type: amount, presence: required, description: "on duty (unit: full-time equivalent)"}
+  - {name: AGENCY_FTE, type: amount, presence: optional, description: of which agency}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: WARD_ID, kind: ward}
+validation:
+  - rule: required
+    fields: [STAFFING_ID, WARD_ID, SHIFT_DATE, SHIFT, ROLE_GROUP, PLANNED_FTE, ACTUAL_FTE, business_date, source]
+  - rule: unique
+    key: [STAFFING_ID, business_date]
+    per: business_date
+  - {rule: pattern, field: STAFFING_ID, pattern: ^HOS-R-}
+  - {rule: link, field: WARD_ID, kind: ward}
+notes: []
+review: []

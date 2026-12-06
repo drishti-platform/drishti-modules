@@ -9,8 +9,7 @@
 
 # What the module reads: kinds and contract ranges, never where they live (the site binds them).
 needs:
-  - {kind: indicator, contract: ">=1.0 <2", required: true}
-  - {kind: indicator-value, contract: ">=1.0 <2", required: true}
-  - {kind: surveillance-count, contract: ">=1.0 <2", required: true}
-  - {kind: vaccination, contract: ">=1.0 <2", required: true}
-  - {kind: country, module: geography, contract: ">=1.0 <2", required: true}
+  - {kind: indicator, contract: ">=1.0 <2", required: false}
+  - {kind: indicator-value, contract: ">=1.0 <2", required: false}
+  - {kind: surveillance-count, contract: ">=1.0 <2", required: false}
+  - {kind: vaccination, contract: ">=1.0 <2", required: false}

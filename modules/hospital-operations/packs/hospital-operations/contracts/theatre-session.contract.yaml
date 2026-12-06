@@ -7,66 +7,49 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Data contract of the theatre-session kind (command HOTS): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
 kind: theatre-session
 mnemonic: HOTS
 pack: hospital-operations
-version: '1.0'
+version: "1.0"
 class: fundamental
-status: draft
-title: "a scheduled theatre session"
-description: "A scheduled theatre session. Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables."
-source: hospital-operations
-grain: One row per theatre-session per business date, keyed by SESSION_ID.
+status: active
+title: A scheduled theatre session
+description: A scheduled theatre session.
+source: "Synthetic generator (seeded); Public statistics, optional (for example NHS England waiting-time and bed-availability releases, Open Government Licence)"
+grain: "One row per theatre-session per business date, keyed by SESSION_ID."
 key: [SESSION_ID]
 id-pattern: [^HOS-S-]
 dated-by: business_date
 cadence:
   frequency: daily
-  due: to be confirmed
+  due: daily
 binding-hint:
   lake-table: hospital.theatre-session
-  test-data:
-  - data/testdata/hospital/theatre-session
+  partition: [business_date]
+  test-data: [data/testdata/hospital/theatre-session]
 fields:
-- name: SESSION_ID
-  type: id
-  presence: required
-  description: "`HOS-S-` + facility + theatre + date + slot"
-  pattern: ^HOS-S-
-- name: FACILITY_ID
-  type: id
-  presence: required
-  description: "link to `facility`"
-- name: THEATRE
-  type: code
-  presence: required
-  description: "theatre code"
-- name: SESSION_DATE
-  type: date
-  presence: required
-  description: "date"
-- name: SLOT
-  type: code
-  presence: required
-  description: "AM, PM, EVE"
-- name: PLANNED_MIN
-  type: integer
-  presence: required
-  description: "planned minutes"
-- name: USED_MIN
-  type: integer
-  presence: optional
-  description: "minutes in use (knife to skin to close)"
-- name: CASES_PLANNED
-  type: integer
-  presence: optional
-  description: "cases scheduled"
-- name: CASES_DONE
-  type: integer
-  presence: optional
-  description: "cases done"
-- name: LATE_START_MIN
-  type: integer
-  presence: optional
-  description: "minutes late"
+  - {name: SESSION_ID, type: id, presence: required, description: HOS-S- + facility + theatre + date + slot, example: HOS-S-H01-T1-2026-12-01-AM, pattern: ^HOS-S-}
+  - {name: FACILITY_ID, type: id, presence: required, description: link to facility, link: facility}
+  - {name: THEATRE, type: text, presence: required, description: theatre code}
+  - {name: SESSION_DATE, type: date, presence: required, description: date}
+  - {name: SLOT, type: text, presence: required, description: "AM, PM, EVE"}
+  - {name: PLANNED_MIN, type: integer, presence: required, description: planned minutes}
+  - {name: USED_MIN, type: integer, presence: optional, description: minutes in use (knife to skin to close)}
+  - {name: CASES_PLANNED, type: integer, presence: optional, description: cases scheduled}
+  - {name: CASES_DONE, type: integer, presence: optional, description: cases done}
+  - {name: LATE_START_MIN, type: integer, presence: optional, description: minutes late}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: FACILITY_ID, kind: facility}
+validation:
+  - rule: required
+    fields: [SESSION_ID, FACILITY_ID, THEATRE, SESSION_DATE, SLOT, PLANNED_MIN, business_date, source]
+  - rule: unique
+    key: [SESSION_ID, business_date]
+    per: business_date
+  - {rule: pattern, field: SESSION_ID, pattern: ^HOS-S-}
+  - {rule: link, field: FACILITY_ID, kind: facility}
+notes: []
+review: []

@@ -11,20 +11,78 @@ format: 2
 module: insurance
 title: Insurance
 routes:
-- {id: landing, path: /insurance, sutra: insurance/landing, function: INSBOOK, title: "Insurance"}
-- {id: policy, path: "/insurance/policy/{id}", sutra: insurance/policy, function: INPL, title: "policy"}
-- {id: exposure, path: "/insurance/exposure/{id}", sutra: insurance/exposure, function: INEX, title: "exposure"}
-- {id: claim, path: "/insurance/claim/{id}", sutra: insurance/claim, function: INCL, title: "claim"}
-- {id: claim-movement, path: "/insurance/claim-movement/{id}", sutra: insurance/claim-movement, function: INCM, title: "claim-movement"}
-- {id: treaty, path: "/insurance/treaty/{id}", sutra: insurance/treaty, function: INTR, title: "treaty"}
-- {id: loss-triangle, path: "/insurance/loss-triangle/{id}", sutra: insurance/loss-triangle, function: INLT, title: "loss-triangle"}
+  - {id: inpl, path: "/insurance/policy/{id}", sutra: insurance/policy, function: INPL, title: A policy as issued}
+  - {id: inex, path: "/insurance/exposure/{id}", sutra: insurance/exposure, function: INEX, title: A covered risk or location on a policy}
+  - {id: incl, path: "/insurance/claim/{id}", sutra: insurance/claim, function: INCL, title: A claim as reported}
+  - {id: incm, path: "/insurance/claim-movement/{id}", sutra: insurance/claim-movement, function: INCM, title: A payment or reserve movement on a claim}
+  - {id: intr, path: "/insurance/treaty/{id}", sutra: insurance/treaty, function: INTR, title: A reinsurance treaty}
+  - {id: inlt, path: "/insurance/loss-triangle/{id}", sutra: insurance/loss-triangle, function: INLT, title: "A development triangle cell (derived: aggregation of supplied claim movements)"}
 menus:
-  - {menu: insurance, label: "Insurance", route: landing, icon: grid, desc: "Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties"}
+  - menu: insurance
+    label: A policy as issued
+    route: inpl
+    params:
+      id: INS-P-P1000000
+    icon: shield-check
+    desc: A policy as issued.
+  - menu: insurance
+    label: A covered risk or location on a policy
+    route: inex
+    params:
+      id: INS-X-P1000000-01
+    icon: shield-check
+    desc: A covered risk or location on a policy.
+  - menu: insurance
+    label: A claim as reported
+    route: incl
+    params:
+      id: INS-C-C2000000
+    icon: shield-check
+    desc: A claim as reported.
+  - menu: insurance
+    label: A payment or reserve movement on a claim
+    route: incm
+    params:
+      id: INS-M-C2000000-01
+    icon: shield-check
+    desc: A payment or reserve movement on a claim.
+  - menu: insurance
+    label: A reinsurance treaty
+    route: intr
+    params:
+      id: INS-T-T01
+    icon: shield-check
+    desc: A reinsurance treaty.
+  - menu: insurance
+    label: "A development triangle cell (derived: aggregation of supplied claim movements)"
+    route: inlt
+    params:
+      id: INS-L-HEALTH-2023Q1-0-INCURRED
+    icon: shield-check
+    desc: "A development triangle cell (derived: aggregation of supplied claim movements)."
 home:
   cards:
-    - {title: "Insurance", route: landing, cmd: "INSBOOK"}
-api:                         # forwarded as the person to /api/v1/insurance/...; nothing else passes
+    - title: A policy as issued
+      route: inpl
+      params:
+        id: INS-P-P1000000
+      cmd: INPL INS-P-P1000000
+    - title: A covered risk or location on a policy
+      route: inex
+      params:
+        id: INS-X-P1000000-01
+      cmd: INEX INS-X-P1000000-01
+    - title: A claim as reported
+      route: incl
+      params:
+        id: INS-C-C2000000
+      cmd: INCL INS-C-C2000000
+api:
+  prefix: views
   proxy:
-    - GET /summary
-    - GET /kind/{kind}
-    - GET /kind/{kind}/{id}
+    - "GET /policy/{id}"
+    - "GET /exposure/{id}"
+    - "GET /claim/{id}"
+    - "GET /claim-movement/{id}"
+    - "GET /treaty/{id}"
+    - "GET /loss-triangle/{id}"

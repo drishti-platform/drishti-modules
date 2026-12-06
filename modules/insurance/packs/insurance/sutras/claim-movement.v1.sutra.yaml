@@ -1,0 +1,69 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: claim-movement
+version: 1
+libraries: ["core@1"]
+description: A payment or reserve movement on a claim.
+doc:
+  summary: A payment or reserve movement on a claim.
+  description: "A payment or reserve movement on a claim. One row per claim-movement per business date, keyed by MOVEMENT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/claim-movement/INS-M-C2000000-01, INCM INS-M-C2000000-01]
+  category: Insurance
+  tags: [insurance, claim-movement, record]
+  use-when: "You have one a payment or reserve movement on a claim (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One claim-movement record; the page reads MOVEMENT_ID, CLAIM_NO, MOVEMENT_DATE, MOVEMENT_TYPE, AMOUNT, CURRENCY_CODE, TREATY_ID and more."
+    sample-row:
+      MOVEMENT_ID: INS-M-C2000000-01
+      CLAIM_NO: C2000000
+      MOVEMENT_DATE: "2026-09-08"
+      MOVEMENT_TYPE: RESERVE_CHANGE
+      AMOUNT: -11273.68
+      CURRENCY_CODE: USD
+      TREATY_ID: INS-T-T03
+      business_date: "2026-12-01"
+  example: INCM INS-M-C2000000-01
+  see-also: [policy, exposure, claim]
+  keywords: [insurance, claim-movement]
+  since: "0.1.0"
+match:
+  kind: claim-movement
+  priority: 10
+title:
+  pill: Insurance · A payment or reserve movement on a claim
+  id: $.MOVEMENT_ID
+  with: $.MOVEMENT_ID
+strip:
+  - {label: Movement id, bind: $.MOVEMENT_ID, emphasis: true}
+  - {label: Claim no, bind: $.CLAIM_NO}
+  - {label: Movement date, bind: $.MOVEMENT_DATE}
+  - {label: Movement type, bind: $.MOVEMENT_TYPE}
+  - {label: Amount, bind: $.AMOUNT}
+  - {label: Currency code, bind: $.CURRENCY_CODE}
+panels:
+  - id: detail
+    kind: kv
+    title: A payment or reserve movement on a claim
+    columns:
+      - {label: Movement id, bind: $.MOVEMENT_ID}
+      - {label: Claim no, bind: $.CLAIM_NO}
+      - {label: Movement date, bind: $.MOVEMENT_DATE}
+      - {label: Movement type, bind: $.MOVEMENT_TYPE}
+      - {label: Amount, bind: $.AMOUNT}
+      - {label: Currency code, bind: $.CURRENCY_CODE}
+      - {label: Treaty id, bind: $.TREATY_ID}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

@@ -7,56 +7,47 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Data contract of the claim-movement kind (command INCM): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
 kind: claim-movement
 mnemonic: INCM
 pack: insurance
-version: '1.0'
+version: "1.0"
 class: fundamental
-status: draft
-title: "a payment or reserve movement on a claim"
-description: "A payment or reserve movement on a claim. Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties."
-source: insurance
-grain: One row per claim-movement per business date, keyed by MOVEMENT_ID.
+status: active
+title: A payment or reserve movement on a claim
+description: A payment or reserve movement on a claim.
+source: "Synthetic generator (seeded); Customer policy, claims and treaty extracts"
+grain: "One row per claim-movement per business date, keyed by MOVEMENT_ID."
 key: [MOVEMENT_ID]
 id-pattern: [^INS-M-]
 dated-by: business_date
 cadence:
   frequency: daily
-  due: to be confirmed
+  due: daily
 binding-hint:
   lake-table: insurance.claim-movement
-  test-data:
-  - data/testdata/insurance/claim-movement
+  partition: [business_date]
+  test-data: [data/testdata/insurance/claim-movement]
 fields:
-- name: MOVEMENT_ID
-  type: id
-  presence: required
-  description: "`INS-M-` + sequence"
-  pattern: ^INS-M-
-- name: CLAIM_NO
-  type: code
-  presence: required
-  description: "link to `claim`"
-- name: MOVEMENT_DATE
-  type: date
-  presence: required
-  description: "booking date"
-- name: MOVEMENT_TYPE
-  type: code
-  presence: required
-  description: "PAID_INDEMNITY, PAID_EXPENSE, RESERVE_CHANGE, RECOVERY"
-- name: AMOUNT
-  type: amount
-  presence: required
-  description: "signed movement (unit: policy currency)"
-  sensitivity: commercial
-  mask: "row rule"
-- name: CURRENCY_CODE
-  type: code
-  presence: required
-  description: "ISO 4217"
-- name: TREATY_ID
-  type: id
-  presence: optional
-  description: "link to `treaty` when ceded as supplied"
+  - {name: MOVEMENT_ID, type: id, presence: required, description: INS-M- + sequence, example: INS-M-C2000000-01, pattern: ^INS-M-}
+  - {name: CLAIM_NO, type: text, presence: required, description: link to claim}
+  - {name: MOVEMENT_DATE, type: date, presence: required, description: booking date}
+  - {name: MOVEMENT_TYPE, type: text, presence: required, description: "PAID_INDEMNITY, PAID_EXPENSE, RESERVE_CHANGE, RECOVERY"}
+  - {name: AMOUNT, type: amount, presence: required, description: "signed movement (unit: policy currency)", sensitivity: commercial, mask: row rule}
+  - {name: CURRENCY_CODE, type: text, presence: required, description: ISO 4217}
+  - {name: TREATY_ID, type: id, presence: optional, description: link to treaty when ceded as supplied, link: treaty}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: TREATY_ID, kind: treaty}
+validation:
+  - rule: required
+    fields: [MOVEMENT_ID, CLAIM_NO, MOVEMENT_DATE, MOVEMENT_TYPE, AMOUNT, CURRENCY_CODE, business_date, source]
+  - rule: unique
+    key: [MOVEMENT_ID, business_date]
+    per: business_date
+  - {rule: pattern, field: MOVEMENT_ID, pattern: ^INS-M-}
+  - {rule: link, field: TREATY_ID, kind: treaty}
+notes: []
+review:
+  - sensitive columns are tagged in the DATA_GUIDE; masks are applied by the pack until the framework tag masks exist

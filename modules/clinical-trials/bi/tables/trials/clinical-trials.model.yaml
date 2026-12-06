@@ -9,19 +9,39 @@
 
 rachana: 3
 model: clinical-trials
-version: 1.0.0
-title: "Clinical trials"
+version: "1.0.0"
+title: Clinical trials
 description: "Trial registry (ClinicalTrials.gov public data), sites, arms, and a sponsor's own enrolment as supplied."
-endorsement: draft
 tags: [clinical-trials]
 tables:
-  study: { table: bi.trials_study, role: dimension }
-  site: { table: bi.trials_site, role: dimension }
-  arm: { table: bi.trials_arm, role: dimension }
-  enrolment: { table: bi.trials_enrolment, role: fact }
+  study:
+    table: bi.trials_study
+    role: dimension
+  site:
+    table: bi.trials_site
+    role: dimension
+  arm:
+    table: bi.trials_arm
+    role: dimension
+  enrolment:
+    table: bi.trials_enrolment
+    role: fact
 measures:
-  Studies: { expr: "count(study)", description: "Supplied figures only: count(study)" }
-  Sites: { expr: "count(site)", description: "Supplied figures only: count(site)" }
-  Enrolled: { expr: "sum(enrolment.ENROLLED)", description: "Supplied figures only: sum(enrolment.ENROLLED)" }
-  Site target: { expr: "sum(enrolment.SITE_TARGET)", description: "Supplied figures only: sum(enrolment.SITE_TARGET)" }
-  Enrolment %: { expr: "ratio(sum(enrolment.ENROLLED), sum(enrolment.SITE_TARGET))", description: "Supplied figures only: ratio(sum(enrolment.ENROLLED), sum(enrolment.SITE_TARGET))" }
+  Studies:
+    expr: count(study)
+    description: How many registered studies.
+  Sites:
+    expr: count(site)
+    description: How many study sites.
+  Enrolled:
+    expr: sum(enrolment.ENROLLED)
+    format: amount0
+    description: "Cumulative enrolled, as the sponsor supplied it."
+  Site target:
+    expr: sum(enrolment.SITE_TARGET)
+    format: amount0
+    description: Site targets as supplied.
+  Enrolment %:
+    expr: "ratio(sum(enrolment.ENROLLED), sum(enrolment.SITE_TARGET))"
+    format: pc2
+    description: "Enrolled over target, both as supplied."

@@ -1,3 +1,10 @@
+---
+module: public-health
+title: Public health
+domain: phealth
+version: 0.1.0
+summary: Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography
+---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
 
@@ -35,26 +42,27 @@ Open public-health data in one shape: indicator definitions and values by countr
 
 ## Commands
 
-Every word, group, function and endpoint the module exposes (all planned; declared in `module.yaml`, `console/plugin.yaml` and `cli/public_health_cli.py`).
+Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml`, `docs/genui-tools.yaml` and `cli/public_health_cli.py`; the pinned manifest has no field for calc functions or GenUI tools yet, so those two travel as documents in `docs/`).
 
-**Command-bar words (mnemonics).** Type the word, then an id or a filter, then `<GO>`.
+**Command-bar words (mnemonics).** Type the word, then an id, then `<GO>`. The landing page has no word of its own: open it with `module public-health` or the module switcher.
 
 | Word | Opens | Example |
 |---|---|---|
-| `PHEALTH` | the landing page (the module's home) | `PHEALTH` |
-| `PHIN` | the `indicator` kind | `PHIN --filter "COUNTRY_ISO2=CA"` |
-| `PHIV` | the `indicator-value` kind | `PHIV --filter "business_date=2026-12-01"` |
-| `PHSC` | the `surveillance-count` kind | `PHSC --filter "business_date=2026-12-01"` |
-| `PHVC` | the `vaccination` kind | `PHVC --filter "business_date=2026-12-01"` |
+| `PHIN` | the `indicator` record page | `PHIN PH-I-SYN_LIFE_EXP` |
+| `PHIV` | the `indicator-value` record page | `PHIV PH-V-SYN_LIFE_EXP-US-2018-ALL` |
+| `PHSC` | the `surveillance-count` record page | `PHSC PH-C-MEASLES-US-2026-11-30` |
+| `PHVC` | the `vaccination` record page | `PHVC PH-A-DTP3-US-2019` |
+| `PHCASE` | pivot preset: Cases by country | `PHCASE` |
+| `PHCOV` | pivot preset: Coverage by vaccine | `PHCOV` |
 
 **Command line** (the `public-health` group, loaded from the installed module's `cli/`):
 
 ```
-python tools/drishti.py public-health generate --seed 1 --days 30   # synthetic JSONL (seeded)
-python tools/drishti.py public-health build --lake lake.phealth          # JSONL -> Delta
-python tools/drishti.py public-health verify                         # contracts
-python tools/drishti.py public-health open                           # the landing page URL
-python tools/drishti.py cmd PHIN --filter "COUNTRY_ISO2=CA"
+python tools/drishti.py public-health kinds                       # the kinds, their words and keys
+python tools/drishti.py public-health lookup indicator PH-I-SYN_LIFE_EXP
+python tools/drishti.py public-health build --lake phealth --dry-run   # JSONL test data -> Delta (a lake declared in your .ini)
+python tools/drishti.py public-health verify                      # keys, business_date and source
+python <module-dir>/tools/generate_public_health.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
 ```
 
 **Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model.
@@ -66,27 +74,28 @@ python tools/drishti.py cmd PHIN --filter "COUNTRY_ISO2=CA"
 
 Rachana example: `surveillance-count | filter DISEASE_CODE = "MEASLES" | group by COUNTRY_ISO2 | sum CASES`
 
-Pivot presets: cases by COUNTRY_ISO2 and WEEK_START; coverage by VACCINE_CODE and YEAR. BI measures:
+Pivot presets: cases by COUNTRY_ISO2 and WEEK_START; coverage by VACCINE_CODE and YEAR. BI measures (model `public-health`):
 
 | Measure | Expression |
 |---|---|
 | Indicators | `count(indicator)` |
-| Indicator values | `count(indicator-value)` |
-| Cases | `sum(surveillance-count.CASES)` |
-| Deaths | `sum(surveillance-count.DEATHS)` |
+| Indicator values | `count(indicator_value)` |
+| Cases | `sum(surveillance_count.CASES)` |
+| Deaths | `sum(surveillance_count.DEATHS)` |
 | Average coverage % | `avg(vaccination.COVERAGE_PCT)` |
 
-**API endpoints** (`/m/public-health/api/...`, forwarded as the person to `/api/v1/public-health/...`; read only):
+**API endpoints** (`/m/public-health/api/...`, forwarded as the person to `/api/v1/views/...`; read only):
 
 | Method and path | Returns |
 |---|---|
-| `GET /summary` | the landing page's figures |
-| `GET /kind/{kind}` | rows of a kind for a business date (`?date=`, `?filter=`); sensitive columns masked unless entitled |
-| `GET /kind/{kind}/{id}` | one record |
+| `GET /indicator/{id}` | one `indicator` record (sensitive columns masked unless entitled) |
+| `GET /indicator-value/{id}` | one `indicator-value` record (sensitive columns masked unless entitled) |
+| `GET /surveillance-count/{id}` | one `surveillance-count` record (sensitive columns masked unless entitled) |
+| `GET /vaccination/{id}` | one `vaccination` record (sensitive columns masked unless entitled) |
 
-Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/public-health/kind/indicator?date=2026-12-01"`
+Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/views/indicator/PH-I-SYN_LIFE_EXP"`
 
-**GenUI and MCP tools** (read only, declared in `genui/tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
+**GenUI and MCP tools** (read only, suggestions in `docs/genui-tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
 
 | Tool | Purpose |
 |---|---|
@@ -124,6 +133,6 @@ Administrators install `public-health-<version>.dmod` from a catalogue release; 
 | README, GUIDE, DATA_GUIDE | written (planned design) |
 | Manifest, pack, contracts, lake file, BI, lens, home, console parts, CLI, calc functions, GenUI tools, glossary, seeded generator and sample | written; compile-checked only, not run on a server |
 
-## Landing page (planned; framework support comes in i9f)
+## Landing page (read from i9f)
 
-`module.yaml` declares `landing: home:phealth-overview   # the Public health overview`. `module public-health` (command line or the console's command box) and the UI module switcher open it, respecting per-user activation and entitlements.
+`module.yaml` declares `landing: home:public-health`. `module public-health` (command line or the console's command box) and the UI module switcher open it, respecting per-user activation and entitlements. The pinned SDK does not read `landing:` yet; the framework reads it from i9f.

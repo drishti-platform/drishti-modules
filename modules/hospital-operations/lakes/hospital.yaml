@@ -7,65 +7,57 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# The hospital lake of the hospital-operations module: its tables live in ${lake.root}/<domain>/<kind> (named by the app's [lake.hospital] section).
 lake: hospital
 format: delta
-root: ${lake.data.dir:${drishti.data.dir}}/delta/hospital
-defaults: {load-mode: replace}
+defaults:
+  load-mode: overwrite-dates
 tables:
   hospital.facility:
     uri: "${lake.root}/hospital/facility"
     format: delta
-    contract: facility@1
+    contract: "facility@1"
     id: FACILITY_ID
-    partition-by: [business_date]
     promote: [FACILITY_ID, NAME, FACILITY_TYPE, COUNTRY_ISO2, ADMIN1_ISO, TZ_NAME]
     retention: 400
   hospital.ward:
     uri: "${lake.root}/hospital/ward"
     format: delta
-    contract: ward@1
+    contract: "ward@1"
     id: WARD_ID
-    partition-by: [business_date]
     promote: [WARD_ID, FACILITY_ID, NAME, SPECIALTY]
     retention: 400
   hospital.bed-census:
     uri: "${lake.root}/hospital/bed-census"
     format: delta
-    contract: bed-census@1
+    contract: "bed-census@1"
     id: CENSUS_ID
-    partition-by: [business_date]
     promote: [CENSUS_ID, WARD_ID]
     retention: 400
   hospital.admission:
     uri: "${lake.root}/hospital/admission"
     format: delta
-    contract: admission@1
+    contract: "admission@1"
     id: ADMISSION_ID
-    partition-by: [business_date]
     promote: [ADMISSION_ID, FACILITY_ID, WARD_ID, ADMIT_TYPE]
     retention: 400
   hospital.waiting-time:
     uri: "${lake.root}/hospital/waiting-time"
     format: delta
-    contract: waiting-time@1
+    contract: "waiting-time@1"
     id: WAIT_ID
-    partition-by: [business_date]
     promote: [WAIT_ID, FACILITY_ID, SPECIALTY, PATHWAY]
     retention: 400
   hospital.theatre-session:
     uri: "${lake.root}/hospital/theatre-session"
     format: delta
-    contract: theatre-session@1
+    contract: "theatre-session@1"
     id: SESSION_ID
-    partition-by: [business_date]
     promote: [SESSION_ID, FACILITY_ID, THEATRE, SLOT]
     retention: 400
   hospital.staffing:
     uri: "${lake.root}/hospital/staffing"
     format: delta
-    contract: staffing@1
+    contract: "staffing@1"
     id: STAFFING_ID
-    partition-by: [business_date]
     promote: [STAFFING_ID, WARD_ID, SHIFT, ROLE_GROUP]
     retention: 400

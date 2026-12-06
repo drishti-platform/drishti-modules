@@ -9,19 +9,34 @@
 
 rachana: 3
 table: bi.lab_assay
-version: 1.0.0
+version: "1.0.0"
 title: "Lab operations: assay"
-description: "The assay kind of the lab-operations module (sensitive columns are masked by the pack)."
-endorsement: draft
+description: The assay kind (sensitive columns left out).
 tags: [lab-operations]
-from: { kind: assay, connector: lab-operations-store }
+from:
+  kind: assay
 columns:
-  ASSAY_ID: { path: "$.ASSAY_ID", type: string }
-  ASSAY_CODE: { path: "$.ASSAY_CODE", type: string }
-  NAME: { path: "$.NAME", type: string }
-  CATEGORY: { path: "$.CATEGORY", type: string }
-  SAMPLE_TYPE: { path: "$.SAMPLE_TYPE", type: string }
-  TARGET_TAT_H: { path: "$.TARGET_TAT_H", type: integer }
-  INSTRUMENT_TYPE: { path: "$.INSTRUMENT_TYPE", type: string }
-refresh: { on-load: true }
+  ASSAY_ID:
+    path: $.ASSAY_ID
+    type: string
+  ASSAY_CODE:
+    path: $.ASSAY_CODE
+    type: string
+  NAME:
+    path: $.NAME
+    type: string
+  CATEGORY:
+    path: $.CATEGORY
+    type: string
+  SAMPLE_TYPE:
+    path: $.SAMPLE_TYPE
+    type: string
+  TARGET_TAT_H:
+    path: $.TARGET_TAT_H
+    type: integer
+  INSTRUMENT_TYPE:
+    path: $.INSTRUMENT_TYPE
+    type: string
+refresh:
+  on-load: true
 materialize: on-load

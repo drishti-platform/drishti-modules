@@ -9,20 +9,38 @@
 
 rachana: 3
 table: bi.phealth_vaccination
-version: 1.0.0
+version: "1.0.0"
 title: "Public health: vaccination"
-description: "The vaccination kind of the public-health module (sensitive columns are masked by the pack)."
-endorsement: draft
+description: The vaccination kind (sensitive columns left out).
 tags: [public-health]
-from: { kind: vaccination, connector: public-health-store }
+from:
+  kind: vaccination
 columns:
-  VACC_ID: { path: "$.VACC_ID", type: string }
-  VACCINE_CODE: { path: "$.VACCINE_CODE", type: string }
-  COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
-  ADMIN1_ISO: { path: "$.ADMIN1_ISO", type: string }
-  YEAR: { path: "$.YEAR", type: integer }
-  COVERAGE_PCT: { path: "$.COVERAGE_PCT", type: decimal, format: amount2 }
-  TARGET_POPULATION: { path: "$.TARGET_POPULATION", type: integer }
-  COVERAGE_SOURCE: { path: "$.COVERAGE_SOURCE", type: string }
-refresh: { on-load: true }
+  VACC_ID:
+    path: $.VACC_ID
+    type: string
+  VACCINE_CODE:
+    path: $.VACCINE_CODE
+    type: string
+  COUNTRY_ISO2:
+    path: $.COUNTRY_ISO2
+    type: string
+  ADMIN1_ISO:
+    path: $.ADMIN1_ISO
+    type: string
+  YEAR:
+    path: $.YEAR
+    type: integer
+  COVERAGE_PCT:
+    path: $.COVERAGE_PCT
+    type: decimal
+    format: amount2
+  TARGET_POPULATION:
+    path: $.TARGET_POPULATION
+    type: integer
+  COVERAGE_SOURCE:
+    path: $.COVERAGE_SOURCE
+    type: string
+refresh:
+  on-load: true
 materialize: on-load

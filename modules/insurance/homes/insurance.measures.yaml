@@ -1,0 +1,33 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+home: insurance
+reference:
+  cut-off: "17:00"
+  zone: site
+  day: previous-business-day
+kpis:
+  - {label: Tables tracked, engine: platform, measure: KINDS, fmt: count, open: LOADS}
+  - {label: Tables behind, engine: platform, measure: KINDS_BEHIND, of: KINDS, fmt: count, open: LOADS}
+  - {label: Loads today, engine: platform, measure: LOADS_TODAY, fmt: count, open: LOADS}
+  - {label: Failed today, engine: platform, measure: LOADS_FAILED, fmt: count, open: LOADS}
+follow: []
+events: [load]
+exceptions:
+  - {when: load-failed, severity: high, text: "{subject} failed the load check", open: LOADS}
+  - {when: kind-gap, severity: low, text: "{subject} misses {value} business days", open: "LOADS {subject}"}
+  - {when: kind-behind, severity: low, text: "{subject} is {value} business days behind", open: "LOADS {subject}"}
+mnemonics:
+  - {mnemonic: INPL, about: A policy as issued}
+  - {mnemonic: INEX, about: A covered risk or location on a policy}
+  - {mnemonic: INCL, about: A claim as reported}
+  - {mnemonic: INCM, about: A payment or reserve movement on a claim}
+  - {mnemonic: INTR, about: A reinsurance treaty}
+  - {mnemonic: INLT, about: "A development triangle cell (derived: aggregation of supplied claim movements)"}
+  - {mnemonic: LOADS, about: Data loads and their state}

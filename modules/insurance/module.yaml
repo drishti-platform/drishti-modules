@@ -7,59 +7,56 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# The insurance module's manifest (docs/architecture/KERNEL_AND_MODULES.md section 3.3): content only, no server part.
 format: 1
 id: insurance
-version: 0.1.0
+version: "0.1.0"
 title: Insurance
 about: "Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties"
 domain: insurance
 origin: first-party
-publisher: {id: drishti, name: Ashutosh Sinha}
-licence: {feature: insurance}
-kernel: '>=0.7 <1.0'
-rachana: '>=1.0'
-contracts: '>=1.0'
-plugin-api: '>=2.0'
-elements: '>=3.6 <4'
+publisher:
+  id: drishti
+  name: Ashutosh Sinha
+licence:
+  feature: insurance
+kernel: ">=0.2 <1.0"
+rachana: ">=1.0"
+contracts: ">=1.0"
+plugin-api: ">=2.0"
+elements: ">=3.6 <4"
+landing: "home:insurance"
+requires:
+  optional:
+    geography: ">=0.1 <1"
 provides:
   kinds:
-    insurance:
-    - policy
-    - exposure
-    - claim
-    - claim-movement
-    - treaty
-    - loss-triangle
+    insurance: [policy, exposure, claim, claim-movement, treaty, loss-triangle]
 packs:
   folder: packs
-  list:
-  - insurance
+  list: [insurance]
 data:
   needs: data/needs.yaml
-landing: home:insurance-book   # the Insurance book overview
-api:
-  prefix: insurance
 console:
   plugin: console/plugin.yaml
-functions:                      # the command-bar words: the landing word and one mnemonic per kind
-- INSBOOK
-- INPL
-- INEX
-- INCL
-- INCM
-- INTR
-- INLT
-calc: calc/functions.yaml    # calc functions (plain arithmetic on supplied figures, never a model)
-cli: [cli/insurance_cli.py]      # the CLI group `insurance` (register(groups, srv, ctx))
-genui: genui/tools.yaml        # read-only GenUI / MCP tool suggestions
+  pivot-presets: console/pivot-presets.yaml
+functions:
+  - {word: INPL}
+  - {word: INEX}
+  - {word: INCL}
+  - {word: INCM}
+  - {word: INTR}
+  - {word: INLT}
+cli: [cli/insurance_cli.py]
 lenses: lenses/insurance.yaml
-homes: homes/insurance
-bi: bi
-lakes: lakes/insurance.yaml
-glossary: docs/glossary.yaml
+home:
+  home: insurance
+  file: homes/insurance.home.yaml
 docs:
   readme: README.md
   help: docs/help.yaml
   guides: [docs/GUIDE.md, docs/DATA_GUIDE.md]
-resources: {memory-mb: 64}
+  tutorials: [docs/TUTORIAL.md]
+  knowledge: docs/knowledge/insurance.md
+  glossary: docs/knowledge/glossary.yaml
+resources:
+  memory-mb: 64

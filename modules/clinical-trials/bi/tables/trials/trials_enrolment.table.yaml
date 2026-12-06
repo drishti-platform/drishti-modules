@@ -9,21 +9,40 @@
 
 rachana: 3
 table: bi.trials_enrolment
-version: 1.0.0
+version: "1.0.0"
 title: "Clinical trials: enrolment"
-description: "The enrolment kind of the clinical-trials module (sensitive columns are masked by the pack)."
-endorsement: draft
+description: The enrolment kind (sensitive columns left out).
 tags: [clinical-trials]
-from: { kind: enrolment, connector: clinical-trials-store }
+from:
+  kind: enrolment
 columns:
-  ENROLMENT_ID: { path: "$.ENROLMENT_ID", type: string }
-  NCT_ID: { path: "$.NCT_ID", type: string }
-  SITE_ID: { path: "$.SITE_ID", type: string }
-  SCREENED: { path: "$.SCREENED", type: integer }
-  ENROLLED: { path: "$.ENROLLED", type: integer }
-  RANDOMISED: { path: "$.RANDOMISED", type: integer }
-  COMPLETED: { path: "$.COMPLETED", type: integer }
-  WITHDRAWN: { path: "$.WITHDRAWN", type: integer }
-  SITE_TARGET: { path: "$.SITE_TARGET", type: integer }
-refresh: { on-load: true }
+  ENROLMENT_ID:
+    path: $.ENROLMENT_ID
+    type: string
+  NCT_ID:
+    path: $.NCT_ID
+    type: string
+  SITE_ID:
+    path: $.SITE_ID
+    type: string
+  SCREENED:
+    path: $.SCREENED
+    type: integer
+  ENROLLED:
+    path: $.ENROLLED
+    type: integer
+  RANDOMISED:
+    path: $.RANDOMISED
+    type: integer
+  COMPLETED:
+    path: $.COMPLETED
+    type: integer
+  WITHDRAWN:
+    path: $.WITHDRAWN
+    type: integer
+  SITE_TARGET:
+    path: $.SITE_TARGET
+    type: integer
+refresh:
+  on-load: true
 materialize: on-load

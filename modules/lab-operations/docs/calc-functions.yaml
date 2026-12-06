@@ -1,0 +1,13 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Calc functions of this module: plain arithmetic on supplied figures; none is a model, forecast or valuation.
+functions:
+  - {name: z_score, signature: "z_score(measured, target, sd)", about: how many standard deviations a QC measurement is from its supplied target (arithmetic on supplied figures), example: "z_score(MEASURED, TARGET, SD)"}
+  - {name: tat_hours, signature: "tat_hours(received_ts, reported_ts)", about: hours between two timestamps, example: "tat_hours(RECEIVED_TS, END_TS)"}

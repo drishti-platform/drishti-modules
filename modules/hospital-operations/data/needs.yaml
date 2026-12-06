@@ -8,12 +8,14 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 # What the module reads: kinds and contract ranges, never where they live (the site binds them).
+#   country, admin1: kinds of the geography module (optional: the features that join to them say which data was not found)
 needs:
-  - {kind: facility, contract: ">=1.0 <2", required: true}
-  - {kind: ward, contract: ">=1.0 <2", required: true}
-  - {kind: bed-census, contract: ">=1.0 <2", required: true}
-  - {kind: admission, contract: ">=1.0 <2", required: true}
-  - {kind: waiting-time, contract: ">=1.0 <2", required: true}
-  - {kind: theatre-session, contract: ">=1.0 <2", required: true}
-  - {kind: staffing, contract: ">=1.0 <2", required: true}
-  - {kind: geography-optional, module: geography, contract: ">=1.0 <2", required: false}   # optional join; the feature that needs it says which data was not found
+  - {kind: facility, contract: ">=1.0 <2", required: false}
+  - {kind: ward, contract: ">=1.0 <2", required: false}
+  - {kind: bed-census, contract: ">=1.0 <2", required: false}
+  - {kind: admission, contract: ">=1.0 <2", required: false}
+  - {kind: waiting-time, contract: ">=1.0 <2", required: false}
+  - {kind: theatre-session, contract: ">=1.0 <2", required: false}
+  - {kind: staffing, contract: ">=1.0 <2", required: false}
+  - {kind: country, contract: ">=1.0 <2", required: false}
+  - {kind: admin1, contract: ">=1.0 <2", required: false}

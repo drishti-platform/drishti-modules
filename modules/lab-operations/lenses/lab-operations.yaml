@@ -7,15 +7,22 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# A lens is a workspace: it arranges what the distribution has for a role; it never hides anything.
 edition: lab-operations
 title: Drishti Lab
-description: "Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional"
+description: "How a laboratory is running: which samples came in, which assays and instruments ran them, how long it took, and whether quality control passed."
 menus:
-  top: [views, lab-operations, bi, admin, help]
-  placeholder: "LAB, LBIN --filter STATUS=IN_PROCESS ...  then <GO>"
+  top: [lab-operations, views, bi, admin, help]
+  views: [terminal, search, forms, functions, datamap, data, reports]
+  help: [help-centre, knowledge, about]
+  footer: [help, about, release-notes]
+  placeholder: "LBIN <id>, LBAS <id>  then <GO>"
 home:
   home: lab-operations
-  sections: { stats: off, grammar: off, pipeline: off, capabilities: off, views: off }
+  sections:
+    stats: off
+    grammar: off
+    pipeline: off
+    capabilities: off
+    views: off
 quality:
-  stale-days: 2
+  stale-days: 3

@@ -1,0 +1,36 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  samples-by-type:
+    title: Samples by type and status
+    word: LBSAMP
+    source: bi.lab_sample
+    view: samples-by-type-default
+    views:
+      - id: samples-by-type-default
+        name: Samples by type and status
+        detail: Samples by type and status
+        rows: [SAMPLE_TYPE]
+        columns: [STATUS]
+        values:
+          - {measure: Samples, as: Samples}
+  qc-by-instrument:
+    title: QC results by instrument
+    word: LBQCI
+    source: bi.lab_qc_result
+    view: qc-by-instrument-default
+    views:
+      - id: qc-by-instrument-default
+        name: QC results by instrument
+        detail: QC results by instrument and result
+        rows: [INSTRUMENT_ID]
+        columns: [RESULT]
+        values:
+          - {measure: QC results, as: QC results}

@@ -9,24 +9,51 @@
 
 rachana: 3
 table: bi.insurance_policy
-version: 1.0.0
+version: "1.0.0"
 title: "Insurance: policy"
-description: "The policy kind of the insurance module (sensitive columns are masked by the pack)."
-endorsement: draft
+description: The policy kind (sensitive columns left out).
 tags: [insurance]
-from: { kind: policy, connector: insurance-store }
+from:
+  kind: policy
 columns:
-  POLICY_ID: { path: "$.POLICY_ID", type: string }
-  POLICY_NO: { path: "$.POLICY_NO", type: string }
-  LINE_OF_BUSINESS: { path: "$.LINE_OF_BUSINESS", type: string }
-  BUSINESS_UNIT: { path: "$.BUSINESS_UNIT", type: string }
-  INCEPTION_DATE: { path: "$.INCEPTION_DATE", type: date }
-  EXPIRY_DATE: { path: "$.EXPIRY_DATE", type: date }
-  CURRENCY_CODE: { path: "$.CURRENCY_CODE", type: string }
-  GROSS_PREMIUM: { path: "$.GROSS_PREMIUM", type: decimal, format: amount2 }
-  SUM_INSURED: { path: "$.SUM_INSURED", type: decimal, format: amount2 }
-  COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
-  ADMIN1_ISO: { path: "$.ADMIN1_ISO", type: string }
-  STATUS: { path: "$.STATUS", type: string }
-refresh: { on-load: true }
+  POLICY_ID:
+    path: $.POLICY_ID
+    type: string
+  POLICY_NO:
+    path: $.POLICY_NO
+    type: string
+  LINE_OF_BUSINESS:
+    path: $.LINE_OF_BUSINESS
+    type: string
+  BUSINESS_UNIT:
+    path: $.BUSINESS_UNIT
+    type: string
+  INCEPTION_DATE:
+    path: $.INCEPTION_DATE
+    type: date
+  EXPIRY_DATE:
+    path: $.EXPIRY_DATE
+    type: date
+  CURRENCY_CODE:
+    path: $.CURRENCY_CODE
+    type: string
+  GROSS_PREMIUM:
+    path: $.GROSS_PREMIUM
+    type: decimal
+    format: amount2
+  SUM_INSURED:
+    path: $.SUM_INSURED
+    type: decimal
+    format: amount2
+  COUNTRY_ISO2:
+    path: $.COUNTRY_ISO2
+    type: string
+  ADMIN1_ISO:
+    path: $.ADMIN1_ISO
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+refresh:
+  on-load: true
 materialize: on-load

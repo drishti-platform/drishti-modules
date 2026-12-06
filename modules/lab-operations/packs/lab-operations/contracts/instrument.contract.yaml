@@ -7,54 +7,43 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Data contract of the instrument kind (command LBIN): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
 kind: instrument
 mnemonic: LBIN
 pack: lab-operations
-version: '1.0'
+version: "1.0"
 class: fundamental
-status: draft
-title: "a lab instrument"
-description: "A lab instrument. Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional."
-source: lab-operations
-grain: One row per instrument per business date, keyed by INSTRUMENT_ID.
+status: active
+title: A lab instrument
+description: A lab instrument.
+source: Synthetic generator (seeded); Customer LIMS and instrument exports
+grain: "One row per instrument per business date, keyed by INSTRUMENT_ID."
 key: [INSTRUMENT_ID]
 id-pattern: [^LAB-I-]
 dated-by: business_date
 cadence:
-  frequency: on
-  due: to be confirmed
+  frequency: on change
+  due: on change (monthly snapshot)
 binding-hint:
   lake-table: lab.instrument
-  test-data:
-  - data/testdata/lab/instrument
+  partition: [business_date]
+  test-data: [data/testdata/lab/instrument]
 fields:
-- name: INSTRUMENT_ID
-  type: id
-  presence: required
-  description: "`LAB-I-` + code"
-  pattern: ^LAB-I-
-- name: NAME
-  type: text
-  presence: required
-  description: "instrument name"
-- name: INSTRUMENT_TYPE
-  type: code
-  presence: required
-  description: "SEQUENCER, MASS_SPEC, ANALYSER, PCR, MICROSCOPE, ..."
-- name: LAB_SITE
-  type: text
-  presence: required
-  description: "laboratory or room"
-- name: COUNTRY_ISO2
-  type: code
-  presence: optional
-  description: "link to geography `country`"
-- name: COMMISSIONED
-  type: date
-  presence: optional
-  description: "in service since"
-- name: NEXT_CALIBRATION
-  type: date
-  presence: optional
-  description: "due date"
+  - {name: INSTRUMENT_ID, type: id, presence: required, description: LAB-I- + code, example: LAB-I-I01, pattern: ^LAB-I-}
+  - {name: NAME, type: text, presence: required, description: instrument name}
+  - {name: INSTRUMENT_TYPE, type: text, presence: required, description: "SEQUENCER, MASS_SPEC, ANALYSER, PCR, MICROSCOPE, "}
+  - {name: LAB_SITE, type: text, presence: required, description: laboratory or room}
+  - {name: COUNTRY_ISO2, type: text, presence: optional, description: link to geography country}
+  - {name: COMMISSIONED, type: date, presence: optional, description: in service since}
+  - {name: NEXT_CALIBRATION, type: date, presence: optional, description: due date}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [INSTRUMENT_ID, NAME, INSTRUMENT_TYPE, LAB_SITE, business_date, source]
+  - rule: unique
+    key: [INSTRUMENT_ID]
+    per: business_date
+  - {rule: pattern, field: INSTRUMENT_ID, pattern: ^LAB-I-}
+notes: []
+review: []

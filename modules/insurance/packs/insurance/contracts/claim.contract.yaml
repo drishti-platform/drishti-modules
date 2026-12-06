@@ -7,74 +7,51 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Data contract of the claim kind (command INCL): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
 kind: claim
 mnemonic: INCL
 pack: insurance
-version: '1.0'
+version: "1.0"
 class: fundamental
-status: draft
-title: "a claim as reported"
-description: "A claim as reported. Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties."
-source: insurance
-grain: One row per claim per business date, keyed by CLAIM_NO.
-key: [CLAIM_NO]
+status: active
+title: A claim as reported
+description: A claim as reported.
+source: "Synthetic generator (seeded); Customer policy, claims and treaty extracts"
+grain: "One row per claim per business date, keyed by CLAIM_NO."
+key: [CLAIM_ID]
 id-pattern: [^INS-C-]
 dated-by: business_date
 cadence:
   frequency: daily
-  due: to be confirmed
+  due: daily snapshot of open and recently closed claims
 binding-hint:
   lake-table: insurance.claim
-  test-data:
-  - data/testdata/insurance/claim
+  partition: [business_date]
+  test-data: [data/testdata/insurance/claim]
 fields:
-- name: CLAIM_ID
-  type: id
-  presence: required
-  description: "`INS-C-` + claim number"
-  pattern: ^INS-C-
-- name: CLAIM_NO
-  type: code
-  presence: required
-  description: "business key"
-- name: POLICY_NO
-  type: code
-  presence: required
-  description: "link to `policy`"
-- name: EXPOSURE_ID
-  type: id
-  presence: optional
-  description: "link to `exposure`"
-- name: CLAIMANT_REF
-  type: id
-  presence: optional
-  description: "pseudonymous claimant token"
-  sensitivity: PII-pseudo
-  mask: "hash"
-- name: LOSS_DATE
-  type: date
-  presence: required
-  description: "date of loss (accident date)"
-- name: REPORTED_DATE
-  type: date
-  presence: required
-  description: "date reported"
-- name: CLAIM_CAUSE
-  type: code
-  presence: optional
-  description: "broad cause code"
-  sensitivity: PII-pseudo
-  mask: "redact"
-- name: STATUS
-  type: code
-  presence: required
-  description: "OPEN, CLOSED, REOPENED, DENIED"
-- name: CLOSED_DATE
-  type: date
-  presence: optional
-  description: "when closed"
-- name: CAT_EVENT
-  type: text
-  presence: optional
-  description: "catastrophe event code as supplied"
+  - {name: CLAIM_ID, type: id, presence: required, description: INS-C- + claim number, example: INS-C-C2000000, pattern: ^INS-C-}
+  - {name: CLAIM_NO, type: text, presence: required, description: business key}
+  - {name: POLICY_NO, type: text, presence: required, description: link to policy}
+  - {name: EXPOSURE_ID, type: id, presence: optional, description: link to exposure, link: exposure}
+  - {name: CLAIMANT_REF, type: id, presence: optional, description: pseudonymous claimant token, sensitivity: PII-pseudo, mask: hash}
+  - {name: LOSS_DATE, type: date, presence: required, description: date of loss (accident date)}
+  - {name: REPORTED_DATE, type: date, presence: required, description: date reported}
+  - {name: CLAIM_CAUSE, type: text, presence: optional, description: broad cause code, sensitivity: PII-pseudo, mask: redact}
+  - {name: STATUS, type: text, presence: required, description: "OPEN, CLOSED, REOPENED, DENIED"}
+  - {name: CLOSED_DATE, type: date, presence: optional, description: when closed}
+  - {name: CAT_EVENT, type: text, presence: optional, description: catastrophe event code as supplied}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: EXPOSURE_ID, kind: exposure}
+validation:
+  - rule: required
+    fields: [CLAIM_ID, CLAIM_NO, POLICY_NO, LOSS_DATE, REPORTED_DATE, STATUS, business_date, source]
+  - rule: unique
+    key: [CLAIM_ID]
+    per: business_date
+  - {rule: pattern, field: CLAIM_ID, pattern: ^INS-C-}
+  - {rule: link, field: EXPOSURE_ID, kind: exposure}
+notes: []
+review:
+  - sensitive columns are tagged in the DATA_GUIDE; masks are applied by the pack until the framework tag masks exist

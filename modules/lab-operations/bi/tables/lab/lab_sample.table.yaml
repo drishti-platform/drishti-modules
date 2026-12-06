@@ -9,22 +9,40 @@
 
 rachana: 3
 table: bi.lab_sample
-version: 1.0.0
+version: "1.0.0"
 title: "Lab operations: sample"
-description: "The sample kind of the lab-operations module (sensitive columns are masked by the pack)."
-endorsement: draft
+description: The sample kind (sensitive columns left out).
 tags: [lab-operations]
-from: { kind: sample, connector: lab-operations-store }
+from:
+  kind: sample
 columns:
-  SAMPLE_ID: { path: "$.SAMPLE_ID", type: string }
-  SUBJECT_REF: { path: "$.SUBJECT_REF", type: string }
-  STUDY_REF: { path: "$.STUDY_REF", type: string }
-  SAMPLE_TYPE: { path: "$.SAMPLE_TYPE", type: string }
-  COLLECTED_DATE: { path: "$.COLLECTED_DATE", type: date }
-  RECEIVED_TS: { path: "$.RECEIVED_TS", type: timestamp }
-  PRIORITY: { path: "$.PRIORITY", type: string }
-  STATUS: { path: "$.STATUS", type: string }
-  REJECT_REASON: { path: "$.REJECT_REASON", type: string }
-  GENOMICS_SAMPLE_ID: { path: "$.GENOMICS_SAMPLE_ID", type: string }
-refresh: { on-load: true }
+  SAMPLE_ID:
+    path: $.SAMPLE_ID
+    type: string
+  STUDY_REF:
+    path: $.STUDY_REF
+    type: string
+  SAMPLE_TYPE:
+    path: $.SAMPLE_TYPE
+    type: string
+  COLLECTED_DATE:
+    path: $.COLLECTED_DATE
+    type: date
+  RECEIVED_TS:
+    path: $.RECEIVED_TS
+    type: timestamp
+  PRIORITY:
+    path: $.PRIORITY
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  REJECT_REASON:
+    path: $.REJECT_REASON
+    type: string
+  GENOMICS_SAMPLE_ID:
+    path: $.GENOMICS_SAMPLE_ID
+    type: string
+refresh:
+  on-load: true
 materialize: on-load

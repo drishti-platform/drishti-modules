@@ -9,23 +9,49 @@
 
 rachana: 3
 table: bi.phealth_indicator_value
-version: 1.0.0
+version: "1.0.0"
 title: "Public health: indicator-value"
-description: "The indicator-value kind of the public-health module (sensitive columns are masked by the pack)."
-endorsement: draft
+description: The indicator-value kind (sensitive columns left out).
 tags: [public-health]
-from: { kind: indicator-value, connector: public-health-store }
+from:
+  kind: indicator-value
 columns:
-  VALUE_ID: { path: "$.VALUE_ID", type: string }
-  INDICATOR_CODE: { path: "$.INDICATOR_CODE", type: string }
-  COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
-  ADMIN1_ISO: { path: "$.ADMIN1_ISO", type: string }
-  PERIOD: { path: "$.PERIOD", type: string }
-  PERIOD_START: { path: "$.PERIOD_START", type: date }
-  DIMENSION: { path: "$.DIMENSION", type: string }
-  VALUE: { path: "$.VALUE", type: decimal, format: amount2 }
-  LOW: { path: "$.LOW", type: decimal, format: amount2 }
-  HIGH: { path: "$.HIGH", type: decimal, format: amount2 }
-  SUPPRESSED: { path: "$.SUPPRESSED", type: boolean }
-refresh: { on-load: true }
+  VALUE_ID:
+    path: $.VALUE_ID
+    type: string
+  INDICATOR_CODE:
+    path: $.INDICATOR_CODE
+    type: string
+  COUNTRY_ISO2:
+    path: $.COUNTRY_ISO2
+    type: string
+  ADMIN1_ISO:
+    path: $.ADMIN1_ISO
+    type: string
+  PERIOD:
+    path: $.PERIOD
+    type: string
+  PERIOD_START:
+    path: $.PERIOD_START
+    type: date
+  DIMENSION:
+    path: $.DIMENSION
+    type: string
+  VALUE:
+    path: $.VALUE
+    type: decimal
+    format: amount2
+  LOW:
+    path: $.LOW
+    type: decimal
+    format: amount2
+  HIGH:
+    path: $.HIGH
+    type: decimal
+    format: amount2
+  SUPPRESSED:
+    path: $.SUPPRESSED
+    type: boolean
+refresh:
+  on-load: true
 materialize: on-load

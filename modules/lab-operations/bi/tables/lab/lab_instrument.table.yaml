@@ -9,19 +9,34 @@
 
 rachana: 3
 table: bi.lab_instrument
-version: 1.0.0
+version: "1.0.0"
 title: "Lab operations: instrument"
-description: "The instrument kind of the lab-operations module (sensitive columns are masked by the pack)."
-endorsement: draft
+description: The instrument kind (sensitive columns left out).
 tags: [lab-operations]
-from: { kind: instrument, connector: lab-operations-store }
+from:
+  kind: instrument
 columns:
-  INSTRUMENT_ID: { path: "$.INSTRUMENT_ID", type: string }
-  NAME: { path: "$.NAME", type: string }
-  INSTRUMENT_TYPE: { path: "$.INSTRUMENT_TYPE", type: string }
-  LAB_SITE: { path: "$.LAB_SITE", type: string }
-  COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
-  COMMISSIONED: { path: "$.COMMISSIONED", type: date }
-  NEXT_CALIBRATION: { path: "$.NEXT_CALIBRATION", type: date }
-refresh: { on-load: true }
+  INSTRUMENT_ID:
+    path: $.INSTRUMENT_ID
+    type: string
+  NAME:
+    path: $.NAME
+    type: string
+  INSTRUMENT_TYPE:
+    path: $.INSTRUMENT_TYPE
+    type: string
+  LAB_SITE:
+    path: $.LAB_SITE
+    type: string
+  COUNTRY_ISO2:
+    path: $.COUNTRY_ISO2
+    type: string
+  COMMISSIONED:
+    path: $.COMMISSIONED
+    type: date
+  NEXT_CALIBRATION:
+    path: $.NEXT_CALIBRATION
+    type: date
+refresh:
+  on-load: true
 materialize: on-load

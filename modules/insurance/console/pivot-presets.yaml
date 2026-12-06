@@ -1,0 +1,36 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  claims-by-line:
+    title: Claim movements by line
+    word: INMOV
+    source: bi.insurance_claim_movement
+    view: claims-by-line-default
+    views:
+      - id: claims-by-line-default
+        name: Claim movements by line
+        detail: Movements by type
+        rows: [MOVEMENT_TYPE]
+        columns: []
+        values:
+          - {measure: Movement amount, as: Movement amount}
+  triangle:
+    title: Loss triangle
+    word: INTRI
+    source: bi.insurance_loss_triangle
+    view: triangle-default
+    views:
+      - id: triangle-default
+        name: Loss triangle
+        detail: Triangle cells by accident and development period
+        rows: [ACCIDENT_PERIOD]
+        columns: [DEVELOPMENT_PERIOD]
+        values:
+          - {measure: Triangle amount, as: Triangle amount}

@@ -7,68 +7,47 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Data contract of the sample kind (command LBSM): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
 kind: sample
 mnemonic: LBSM
 pack: lab-operations
-version: '1.0'
+version: "1.0"
 class: fundamental
-status: draft
-title: "a received sample (pseudonymous)"
-description: "A received sample (pseudonymous). Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional."
-source: lab-operations
-grain: One row per sample per business date, keyed by SAMPLE_ID.
+status: active
+title: A received sample (pseudonymous)
+description: A received sample (pseudonymous).
+source: Synthetic generator (seeded); Customer LIMS and instrument exports
+grain: "One row per sample per business date, keyed by SAMPLE_ID."
 key: [SAMPLE_ID]
 id-pattern: [^LAB-S-]
 dated-by: business_date
 cadence:
   frequency: daily
-  due: to be confirmed
+  due: daily (new samples of the business date)
 binding-hint:
   lake-table: lab.sample
-  test-data:
-  - data/testdata/lab/sample
+  partition: [business_date]
+  test-data: [data/testdata/lab/sample]
 fields:
-- name: SAMPLE_ID
-  type: id
-  presence: required
-  description: "`LAB-S-` + sequence"
-  pattern: ^LAB-S-
-- name: SUBJECT_REF
-  type: id
-  presence: optional
-  description: "pseudonymous subject token"
-  sensitivity: PII-pseudo
-  mask: "hash"
-- name: STUDY_REF
-  type: text
-  presence: optional
-  description: "NCT id when the sample belongs to a study (link to clinical-trials `study`)"
-- name: SAMPLE_TYPE
-  type: code
-  presence: required
-  description: "as in assay"
-- name: COLLECTED_DATE
-  type: date
-  presence: optional
-  description: "day precision only"
-- name: RECEIVED_TS
-  type: timestamp
-  presence: required
-  description: "received at the lab"
-- name: PRIORITY
-  type: code
-  presence: optional
-  description: "ROUTINE, URGENT, STAT"
-- name: STATUS
-  type: code
-  presence: required
-  description: "RECEIVED, IN_PROCESS, REPORTED, REJECTED, DISCARDED"
-- name: REJECT_REASON
-  type: code
-  presence: optional
-  description: "when rejected"
-- name: GENOMICS_SAMPLE_ID
-  type: id
-  presence: optional
-  description: "optional link to a genomics module sample"
+  - {name: SAMPLE_ID, type: id, presence: required, description: LAB-S- + sequence, example: LAB-S-0000001, pattern: ^LAB-S-}
+  - {name: SUBJECT_REF, type: id, presence: optional, description: pseudonymous subject token, sensitivity: PII-pseudo, mask: hash}
+  - {name: STUDY_REF, type: text, presence: optional, description: NCT id when the sample belongs to a study (link to clinical-trials study)}
+  - {name: SAMPLE_TYPE, type: text, presence: required, description: as in assay}
+  - {name: COLLECTED_DATE, type: date, presence: optional, description: day precision only}
+  - {name: RECEIVED_TS, type: timestamp, presence: required, description: received at the lab}
+  - {name: PRIORITY, type: text, presence: optional, description: "ROUTINE, URGENT, STAT"}
+  - {name: STATUS, type: text, presence: required, description: "RECEIVED, IN_PROCESS, REPORTED, REJECTED, DISCARDED"}
+  - {name: REJECT_REASON, type: text, presence: optional, description: when rejected}
+  - {name: GENOMICS_SAMPLE_ID, type: id, presence: optional, description: optional link to a genomics module sample}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [SAMPLE_ID, SAMPLE_TYPE, RECEIVED_TS, STATUS, business_date, source]
+  - rule: unique
+    key: [SAMPLE_ID, business_date]
+    per: business_date
+  - {rule: pattern, field: SAMPLE_ID, pattern: ^LAB-S-}
+notes: []
+review:
+  - sensitive columns are tagged in the DATA_GUIDE; masks are applied by the pack until the framework tag masks exist

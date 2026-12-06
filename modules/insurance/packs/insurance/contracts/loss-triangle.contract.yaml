@@ -7,62 +7,54 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Data contract of the loss-triangle kind (command INLT): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
 kind: loss-triangle
 mnemonic: INLT
 pack: insurance
-version: '1.0'
+version: "1.0"
 class: fundamental
-status: draft
-title: "a development triangle cell (derived: aggregation of supplied claim movements)"
-description: "A development triangle cell (derived: aggregation of supplied claim movements). Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties."
-source: insurance
-grain: One row per loss-triangle per business date, keyed by LINE_OF_BUSINESS + ACCIDENT_PERIOD + DEVELOPMENT_PERIOD + BASIS.
-key: [LINE_OF_BUSINESS, ACCIDENT_PERIOD, DEVELOPMENT_PERIOD, BASIS]
+status: active
+title: "A development triangle cell (derived: aggregation of supplied claim movements)"
+description: "A development triangle cell (derived: aggregation of supplied claim movements)."
+source: "Synthetic generator (seeded); Customer policy, claims and treaty extracts"
+grain: "One row per loss-triangle per business date, keyed by LINE_OF_BUSINESS + ACCIDENT_PERIOD + DEVELOPMENT_PERIOD + BASIS."
+key: [CELL_ID]
 id-pattern: [^INS-L-]
 dated-by: business_date
 cadence:
   frequency: daily
-  due: to be confirmed
+  due: "daily or monthly, rebuilt from `claim-movement` by the loader; never hand-supplied"
 binding-hint:
   lake-table: insurance.loss-triangle
-  test-data:
-  - data/testdata/insurance/loss-triangle
+  partition: [business_date]
+  test-data: [data/testdata/insurance/loss-triangle]
 fields:
-- name: CELL_ID
-  type: id
-  presence: required
-  description: "`INS-L-` + line + accident period + development period + basis"
-  pattern: ^INS-L-
-- name: LINE_OF_BUSINESS
-  type: code
-  presence: required
-  description: "line"
-  sensitivity: commercial
-  mask: "row rule"
-- name: ACCIDENT_PERIOD
-  type: code
-  presence: required
-  description: "year or quarter of the loss date"
-- name: DEVELOPMENT_PERIOD
-  type: integer
-  presence: required
-  description: "periods since the accident period start"
-- name: BASIS
-  type: code
-  presence: required
-  description: "PAID or INCURRED (incurred = paid + supplied case reserve); never ULTIMATE"
-- name: AMOUNT
-  type: amount
-  presence: required
-  description: "cumulative sum of supplied movements (unit: reporting currency)"
-  sensitivity: commercial
-  mask: "row rule"
-- name: CLAIM_COUNT
-  type: integer
-  presence: optional
-  description: "claims in the cell"
-- name: CURRENCY_CODE
-  type: code
-  presence: required
-  description: "ISO 4217; no conversion is done unless the movements are in one currency"
+  - {name: CELL_ID, type: id, presence: required, description: INS-L- + line + accident period + development period + basis, example: INS-L-HEALTH-2023Q1-0-INCURRED, pattern: ^INS-L-}
+  - {name: LINE_OF_BUSINESS, type: text, presence: required, description: line, sensitivity: commercial, mask: row rule}
+  - {name: ACCIDENT_PERIOD, type: text, presence: required, description: year or quarter of the loss date}
+  - {name: DEVELOPMENT_PERIOD, type: integer, presence: required, description: periods since the accident period start}
+  - {name: BASIS, type: text, presence: required, description: PAID or INCURRED (incurred = paid + supplied case reserve); never ULTIMATE}
+  - {name: AMOUNT, type: amount, presence: required, description: "cumulative sum of supplied movements (unit: reporting currency)", sensitivity: commercial, mask: row rule}
+  - {name: CLAIM_COUNT, type: integer, presence: optional, description: claims in the cell}
+  - {name: CURRENCY_CODE, type: text, presence: required, description: ISO 4217; no conversion is done unless the movements are in one currency}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields:
+      - CELL_ID
+      - LINE_OF_BUSINESS
+      - ACCIDENT_PERIOD
+      - DEVELOPMENT_PERIOD
+      - BASIS
+      - AMOUNT
+      - CURRENCY_CODE
+      - business_date
+      - source
+  - rule: unique
+    key: [CELL_ID]
+    per: business_date
+  - {rule: pattern, field: CELL_ID, pattern: ^INS-L-}
+notes: []
+review:
+  - sensitive columns are tagged in the DATA_GUIDE; masks are applied by the pack until the framework tag masks exist

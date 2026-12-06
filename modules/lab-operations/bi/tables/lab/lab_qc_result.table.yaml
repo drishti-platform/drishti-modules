@@ -9,23 +9,50 @@
 
 rachana: 3
 table: bi.lab_qc_result
-version: 1.0.0
+version: "1.0.0"
 title: "Lab operations: qc-result"
-description: "The qc-result kind of the lab-operations module (sensitive columns are masked by the pack)."
-endorsement: draft
+description: The qc-result kind (sensitive columns left out).
 tags: [lab-operations]
-from: { kind: qc-result, connector: lab-operations-store }
+from:
+  kind: qc-result
 columns:
-  QC_ID: { path: "$.QC_ID", type: string }
-  RUN_ID: { path: "$.RUN_ID", type: string }
-  INSTRUMENT_ID: { path: "$.INSTRUMENT_ID", type: string }
-  ASSAY_CODE: { path: "$.ASSAY_CODE", type: string }
-  CONTROL_LEVEL: { path: "$.CONTROL_LEVEL", type: string }
-  MEASURED: { path: "$.MEASURED", type: decimal, format: amount2 }
-  TARGET: { path: "$.TARGET", type: decimal, format: amount2 }
-  SD: { path: "$.SD", type: decimal, format: amount2 }
-  UNIT: { path: "$.UNIT", type: string }
-  Z_SCORE: { path: "$.Z_SCORE", type: decimal, format: amount2 }
-  RESULT: { path: "$.RESULT", type: string }
-refresh: { on-load: true }
+  QC_ID:
+    path: $.QC_ID
+    type: string
+  RUN_ID:
+    path: $.RUN_ID
+    type: string
+  INSTRUMENT_ID:
+    path: $.INSTRUMENT_ID
+    type: string
+  ASSAY_CODE:
+    path: $.ASSAY_CODE
+    type: string
+  CONTROL_LEVEL:
+    path: $.CONTROL_LEVEL
+    type: string
+  MEASURED:
+    path: $.MEASURED
+    type: decimal
+    format: amount2
+  TARGET:
+    path: $.TARGET
+    type: decimal
+    format: amount2
+  SD:
+    path: $.SD
+    type: decimal
+    format: amount2
+  UNIT:
+    path: $.UNIT
+    type: string
+  Z_SCORE:
+    path: $.Z_SCORE
+    type: decimal
+    format: amount2
+  RESULT:
+    path: $.RESULT
+    type: string
+refresh:
+  on-load: true
 materialize: on-load

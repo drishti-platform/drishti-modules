@@ -1,3 +1,10 @@
+---
+module: lab-operations
+title: Lab operations
+domain: lab
+version: 0.1.0
+summary: Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional
+---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
 
@@ -35,27 +42,28 @@ How a laboratory is running: which samples came in, which assays and instruments
 
 ## Commands
 
-Every word, group, function and endpoint the module exposes (all planned; declared in `module.yaml`, `console/plugin.yaml` and `cli/lab_operations_cli.py`).
+Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml`, `docs/genui-tools.yaml` and `cli/lab_operations_cli.py`; the pinned manifest has no field for calc functions or GenUI tools yet, so those two travel as documents in `docs/`).
 
-**Command-bar words (mnemonics).** Type the word, then an id or a filter, then `<GO>`.
+**Command-bar words (mnemonics).** Type the word, then an id, then `<GO>`. The landing page has no word of its own: open it with `module lab-operations` or the module switcher.
 
 | Word | Opens | Example |
 |---|---|---|
-| `LAB` | the landing page (the module's home) | `LAB` |
-| `LBIN` | the `instrument` kind | `LBIN --filter "STATUS=IN_PROCESS"` |
-| `LBAS` | the `assay` kind | `LBAS --filter "business_date=2026-12-01"` |
-| `LBSM` | the `sample` kind | `LBSM --filter "business_date=2026-12-01"` |
-| `LBRN` | the `run` kind | `LBRN --filter "business_date=2026-12-01"` |
-| `LBQC` | the `qc-result` kind | `LBQC --filter "business_date=2026-12-01"` |
+| `LBIN` | the `instrument` record page | `LBIN LAB-I-I01` |
+| `LBAS` | the `assay` record page | `LBAS LAB-A-GLU` |
+| `LBSM` | the `sample` record page | `LBSM LAB-S-0000001` |
+| `LBRN` | the `run` record page | `LBRN LAB-R-0000001` |
+| `LBQC` | the `qc-result` record page | `LBQC LAB-Q-0000001` |
+| `LBSAMP` | pivot preset: Samples by type and status | `LBSAMP` |
+| `LBQCI` | pivot preset: QC results by instrument | `LBQCI` |
 
 **Command line** (the `lab-operations` group, loaded from the installed module's `cli/`):
 
 ```
-python tools/drishti.py lab-operations generate --seed 1 --days 30   # synthetic JSONL (seeded)
-python tools/drishti.py lab-operations build --lake lake.lab          # JSONL -> Delta
-python tools/drishti.py lab-operations verify                         # contracts
-python tools/drishti.py lab-operations open                           # the landing page URL
-python tools/drishti.py cmd LBIN --filter "STATUS=IN_PROCESS"
+python tools/drishti.py lab-operations kinds                       # the kinds, their words and keys
+python tools/drishti.py lab-operations lookup instrument LAB-I-I01
+python tools/drishti.py lab-operations build --lake lab --dry-run   # JSONL test data -> Delta (a lake declared in your .ini)
+python tools/drishti.py lab-operations verify                      # keys, business_date and source
+python <module-dir>/tools/generate_lab_operations.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
 ```
 
 **Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model.
@@ -67,27 +75,28 @@ python tools/drishti.py cmd LBIN --filter "STATUS=IN_PROCESS"
 
 Rachana example: `qc-result | filter RESULT = "FAIL" | group by INSTRUMENT_ID | count`
 
-Pivot presets: samples by SAMPLE_TYPE and STATUS; QC results by INSTRUMENT_ID and RESULT. BI measures:
+Pivot presets: samples by SAMPLE_TYPE and STATUS; QC results by INSTRUMENT_ID and RESULT. BI measures (model `lab-operations`):
 
 | Measure | Expression |
 |---|---|
 | Samples | `count(sample)` |
 | Runs | `count(run)` |
 | Samples in runs | `sum(run.SAMPLE_COUNT)` |
-| QC results | `count(qc-result)` |
-| QC fails | `count(qc-result where RESULT = "FAIL")` |
+| QC results | `count(qc_result)` |
 
-**API endpoints** (`/m/lab-operations/api/...`, forwarded as the person to `/api/v1/lab-operations/...`; read only):
+**API endpoints** (`/m/lab-operations/api/...`, forwarded as the person to `/api/v1/views/...`; read only):
 
 | Method and path | Returns |
 |---|---|
-| `GET /summary` | the landing page's figures |
-| `GET /kind/{kind}` | rows of a kind for a business date (`?date=`, `?filter=`); sensitive columns masked unless entitled |
-| `GET /kind/{kind}/{id}` | one record |
+| `GET /instrument/{id}` | one `instrument` record (sensitive columns masked unless entitled) |
+| `GET /assay/{id}` | one `assay` record (sensitive columns masked unless entitled) |
+| `GET /sample/{id}` | one `sample` record (sensitive columns masked unless entitled) |
+| `GET /run/{id}` | one `run` record (sensitive columns masked unless entitled) |
+| `GET /qc-result/{id}` | one `qc-result` record (sensitive columns masked unless entitled) |
 
-Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/lab-operations/kind/instrument?date=2026-12-01"`
+Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/views/instrument/LAB-I-I01"`
 
-**GenUI and MCP tools** (read only, declared in `genui/tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
+**GenUI and MCP tools** (read only, suggestions in `docs/genui-tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
 
 | Tool | Purpose |
 |---|---|
@@ -124,6 +133,6 @@ Administrators install `lab-operations-<version>.dmod` from a catalogue release;
 | README, GUIDE, DATA_GUIDE | written (planned design) |
 | Manifest, pack, contracts, lake file, BI, lens, home, console parts, CLI, calc functions, GenUI tools, glossary, seeded generator and sample | written; compile-checked only, not run on a server |
 
-## Landing page (planned; framework support comes in i9f)
+## Landing page (read from i9f)
 
-`module.yaml` declares `landing: home:lab-throughput   # the Lab throughput board`. `module lab-operations` (command line or the console's command box) and the UI module switcher open it, respecting per-user activation and entitlements.
+`module.yaml` declares `landing: home:lab-operations`. `module lab-operations` (command line or the console's command box) and the UI module switcher open it, respecting per-user activation and entitlements. The pinned SDK does not read `landing:` yet; the framework reads it from i9f.
