@@ -48,7 +48,7 @@ A set of investigation data kinds with a lens, a Home and BI models. Subjects an
 | Pivot presets | `FCUTYP` matters by type and status, `FCULNK` links by type, `FCUREP` reports by type and status | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `fcu` (`cli/fcu_cli.py`) | built |
-| Calc functions | `fcu_days_to_due`, `fcu_open_age_days`, `fcu_hash_matches` (`calc/functions.yaml`, plain arithmetic on supplied figures) | declared |
+| Calc functions | `fcu_days_to_due`, `fcu_open_age_days`, `fcu_hash_matches` (Java `FunctionProvider` in `java/fcu/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
 | GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 

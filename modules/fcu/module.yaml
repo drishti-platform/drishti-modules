@@ -46,6 +46,13 @@ packs:
   list: [fcu]
 data:
   needs: data/needs.yaml
+java:
+  jars:
+  - fcu.jar
+  lib: []
+  entry: com.ash.drishti.modules.fcu.FcuModule
+  spring:
+  - com.ash.drishti.modules.fcu.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml
@@ -76,7 +83,7 @@ commands:                       # documented in README and GUIDE; this SDK pins 
   words: [FCUIN, FCUSB, FCULK, FCUEV, FCUTK, FCUDC, FCURG]       # each a kind's record page and search word
   pivot-words: [FCUTYP, FCULNK, FCUREP]
   cli: fcu                  # drishti.py fcu kinds|lookup|build|verify|tally
-  functions: [fcu_days_to_due, fcu_open_age_days, fcu_hash_matches]       # calc/functions.yaml
+  functions: [fcu_days_to_due, fcu_open_age_days, fcu_hash_matches]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
   api:
     - GET /m/fcu/api/<kind>/{id}
   genui: genui/tools.yaml

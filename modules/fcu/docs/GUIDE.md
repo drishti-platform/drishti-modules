@@ -134,15 +134,19 @@ python tools/drishti.py fcu verify --only fcu-investigation
 python tools/drishti.py fcu tally fcu-investigation --by INVESTIGATION_TYPE --sum ESTIMATED_LOSS_USD
 ```
 
-**Calc functions** (`calc/functions.yaml`; plain arithmetic on supplied figures, never a model; declared now and bound by the framework's calc seam):
+**Calc functions** (the module's Java `FunctionProvider`, `java/fcu/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
 
-| Function | What | Example |
-|---|---|---|
-| `fcu_days_to_due(due_date, as_of_date)` | whole days until a due date (negative when past) | `fcu_days_to_due(DUE_DATE, TODAY)` |
-| `fcu_open_age_days(opened_on, as_of_date)` | whole days a matter has been open | `fcu_open_age_days(OPENED_ON, TODAY)` |
-| `fcu_hash_matches(stored_sha256, supplied_sha256)` | true when two hashes are equal (case-insensitive) | `fcu_hash_matches(SHA256, CHECK_SHA256)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
 
-**Rachana:** no function of its own; subjects join to reference-data parties: `join fcu-subject to reference-data.party on PARTY_REF`.
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `fcu_days_to_due` | `due_date, as_of_date` | whole days until a due date: due date minus as-of date (negative when past); null when either is missing or not a date | `fcu_days_to_due(DUE_DATE, TODAY)` | `fcu_days_to_due('2026-03-31', '2026-03-01') = 30` |
+| `fcu_open_age_days` | `opened_on, as_of_date` | whole days a matter has been open: as-of date minus opening date; null when either is missing or not a date | `fcu_open_age_days(OPENED_ON, TODAY)` | `fcu_open_age_days('2026-01-01', '2026-02-01') = 31` |
+| `fcu_hash_matches` | `stored_sha256, supplied_sha256` | true when two hex digests are equal (case-insensitive, blanks trimmed), compared in constant time; null when either is missing or blank | `fcu_hash_matches(SHA256, CHECK_SHA256)` | `fcu_hash_matches('ABCDEF0123', 'abcdef0123') = true` |
+
+<!-- calc-functions:end -->
+
+**Rachana:** its functions are the calc functions above; subjects join to reference-data parties: `join fcu-subject to reference-data.party on PARTY_REF`.
 
 **API** (console proxy rules in `console/plugin.yaml`; no server part, so they reach the framework's generic record API):
 
