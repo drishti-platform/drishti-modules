@@ -1,0 +1,38 @@
+# energy-analytics-py: the Python part of the module, in the shape the framework reads from i9f (the kernel supervises a Python worker pool).
+# Today the module runs without any framework change: an operator or a schedule starts the worker, which reads the energy-markets Delta tables and
+# loads its own. module.yaml stays the pinned manifest and refuses unknown keys, so this part lives beside it.
+python: 1
+package: energy_analytics
+folder: python
+version: "0.1.0"
+python-requires: ">=3.11"
+requirements: python/requirements.txt
+requires:
+  libraries: {numpy: ">=2.0", pandas: ">=2.2", polars: ">=2.1", pyarrow: ">=26.0", deltalake: ">=1.6", scipy: ">=1.13"}
+  loader: {drishti_lake: ">=0.9.4"}
+entry-points:
+  run:
+    command: "python -m energy_analytics run --lake ${lake.root} --as-of ${business.date}"
+    kind: batch
+    writes: [energy-analytics-py.price-profile, energy-analytics-py.price-volatility, energy-analytics-py.hub-correlation, energy-analytics-py.price-duration, energy-analytics-py.mix-share, energy-analytics-py.load-price-fit, energy-analytics-py.storage-band]
+    reads: [energy.power-price, energy.power-load, energy.generation-mix, energy.gas-storage, energy.energy-hub]
+  check:
+    command: "python -m energy_analytics check"
+    kind: probe
+  explain:
+    command: "python -m energy_analytics explain <kind>"
+    kind: query
+  kinds:
+    command: "python -m energy_analytics kinds"
+    kind: query
+schedule:
+  run: {when: "after the energy-markets load of the business day", cron: "30 6 * * *", zone: site, as-of: previous-business-day}
+limits:
+  memory-mb: 1024
+  timeout-seconds: 600
+  workers: 1
+  threads: 2
+data:
+  writes-only: [energy-analytics-py]
+  reads: [energy]
+  exchange: jsonl-then-lake-loader

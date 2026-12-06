@@ -1,0 +1,85 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: price-profile
+version: 1
+libraries: ["core@1"]
+description: "Per hub, day and price type: average, peak, off-peak, minimum and maximum price and the hours above a threshold."
+doc:
+  summary: "Per hub, day and price type: average, peak, off-peak, minimum and maximum price and the hours above a threshold."
+  description: "Per hub, day and price type: average, peak, off-peak, minimum and maximum price and the hours above a threshold. One row per hub, delivery date and price type."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/price-profile/PPF-ERCOT-HB-NORTH-20261204-DAY_AHEAD, PPROF PPF-ERCOT-HB-NORTH-20261204-DAY_AHEAD]
+  category: Energy
+  tags: [energy-analytics-py, price-profile, record]
+  use-when: "You have one price profile (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One price-profile record; the page reads PROFILE_ID, HUB_ID, DELIVERY_DATE, PRICE_TYPE, HOURS, AVG_PRICE, PEAK_PRICE, OFFPEAK_PRICE and more."
+    sample-row:
+      HUB_ID: EHUB-AESO-POOL
+      DELIVERY_DATE: "2026-12-04"
+      PRICE_TYPE: DAY_AHEAD
+      HOURS: 24
+      AVG_PRICE: 58.846667
+      PEAK_PRICE: 61.41625
+      OFFPEAK_PRICE: 53.7075
+      MIN_PRICE: 52.64
+      MAX_PRICE: 64.71
+      HOURS_ABOVE: 0
+      PRICE_UNIT: $/MWh
+      PROFILE_ID: PPF-AESO-POOL-20261204-DAY_AHEAD
+      THRESHOLD: 100.0
+      METHOD: "polars group-by of the day's hourly prices per hub and price type: AVG_PRICE the mean of all hours; PEAK_PRICE the mean of hours ending 7 to 22 on Monday to Friday (no holiday calendar); OFFPEAK_PRICE the mean of the other hours; MIN_PRICE, MAX_PRICE; HOURS_ABOVE counts hours with price above THRESHOLD (100, in the hub's own price unit)"
+      INPUTS: energy.power-price all price types 2026-12-04 (336 rows); energy.energy-hub 2026-12-06 (9 rows)
+      business_date: "2026-12-04"
+  example: PPROF PPF-ERCOT-HB-NORTH-20261204-DAY_AHEAD
+  see-also: [price-volatility, price-duration]
+  keywords: [energy-analytics-py, price-profile]
+  since: "0.1.0"
+match:
+  kind: price-profile
+  priority: 10
+title:
+  pill: Energy · Price profile
+  id: $.PROFILE_ID
+  with: $.HUB_ID
+strip:
+  - {label: Hub, bind: $.HUB_ID, emphasis: true}
+  - {label: Date, bind: $.DELIVERY_DATE, fmt: date}
+  - {label: Type, bind: $.PRICE_TYPE}
+  - {label: Average, bind: $.AVG_PRICE, fmt: amount2}
+  - {label: Peak, bind: $.PEAK_PRICE, fmt: amount2}
+  - {label: Off-peak, bind: $.OFFPEAK_PRICE, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: Price profile
+    columns:
+      - {label: Profile id, bind: $.PROFILE_ID}
+      - {label: Hub id, bind: $.HUB_ID}
+      - {label: Delivery date, bind: $.DELIVERY_DATE}
+      - {label: Price type, bind: $.PRICE_TYPE}
+      - {label: Hours, bind: $.HOURS}
+      - {label: Avg price, bind: $.AVG_PRICE}
+      - {label: Peak price, bind: $.PEAK_PRICE}
+      - {label: Offpeak price, bind: $.OFFPEAK_PRICE}
+      - {label: Min price, bind: $.MIN_PRICE}
+      - {label: Max price, bind: $.MAX_PRICE}
+      - {label: Hours above, bind: $.HOURS_ABOVE}
+      - {label: Threshold, bind: $.THRESHOLD}
+      - {label: Price unit, bind: $.PRICE_UNIT}
+      - {label: Method, bind: $.METHOD}
+      - {label: Inputs, bind: $.INPUTS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

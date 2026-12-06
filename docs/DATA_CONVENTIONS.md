@@ -38,6 +38,8 @@ Everything here is the **planned design**, following the framework's existing pa
 - **History (as-of):** a query asks for a business date and gets the table as it stood then (the latest snapshot on or before that
   date for reference tables). Reference rows that are valid over a period also carry `VALID_FROM` and `VALID_TO` (null = open).
 
+- **Module ids:** a module whose logic is entirely Python has an id ending in `-py` (e.g. `energy-analytics-py`); its catalogue row carries `language: python`.
+
 ## 3. Contracts
 
 Each kind has a machine-readable `contracts/<kind>.contract.yaml` in the module's pack, with the framework's keys: `kind`,

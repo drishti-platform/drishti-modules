@@ -1,0 +1,84 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: price-profile
+mnemonic: PPROF
+pack: energy-analytics-py
+version: "1.0"
+class: fundamental
+status: active
+title: Price profile
+description: "Per hub, day and price type: average, peak, off-peak, minimum and maximum price and the hours above a threshold."
+source: "computed by the energy-analytics-py worker (python -m energy_analytics run) from the energy-markets tables; statistics on supplied data, nothing priced or forecast"
+grain: "One row per hub, delivery date and price type."
+key: [HUB_ID, DELIVERY_DATE, PRICE_TYPE]
+id-pattern: [^PPF-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: "daily, after the energy-markets load of the business day"
+binding-hint:
+  lake-table: energy-analytics-py.price-profile
+  partition: [business_date]
+  test-data: [data/testdata/energy-analytics-py/price-profile]
+fields:
+  - {name: PROFILE_ID, type: id, presence: required, description: PPF- + hub code + date + price type (^PPF-), example: PPF-ERCOT-HB-NORTH-20261204-DAY_AHEAD, pattern: ^PPF-}
+  - {name: HUB_ID, type: id, presence: required, description: link to energy-markets energy-hub, link: energy-hub}
+  - {name: DELIVERY_DATE, type: date, presence: required, description: the market date of the profile}
+  - name: PRICE_TYPE
+    type: text
+    presence: required
+    description: "DAY_AHEAD, REAL_TIME, SETTLEMENT: the series the hours came from"
+    example: DAY_AHEAD
+    enum: [DAY_AHEAD, REAL_TIME, SETTLEMENT]
+  - {name: HOURS, type: integer, presence: required, description: "hourly prices in the day (23, 24 or 25)"}
+  - {name: AVG_PRICE, type: amount, presence: required, description: "mean of all hours, in the hub's price unit"}
+  - {name: PEAK_PRICE, type: amount, presence: optional, description: mean of hours ending 7 to 22 on Monday to Friday; empty on a weekend (no holiday calendar)}
+  - {name: OFFPEAK_PRICE, type: amount, presence: optional, description: mean of the other hours}
+  - {name: MIN_PRICE, type: amount, presence: required, description: lowest and highest hour}
+  - {name: MAX_PRICE, type: amount, presence: required, description: lowest and highest hour}
+  - {name: HOURS_ABOVE, type: integer, presence: required, description: hours with a price above THRESHOLD}
+  - {name: THRESHOLD, type: amount, presence: required, description: "the threshold used (default 100, in the hub's own unit; --threshold)"}
+  - {name: PRICE_UNIT, type: text, presence: optional, description: "the hub's price unit from energy-hub ($/MWh, EUR/MWh)"}
+  - {name: METHOD, type: text, presence: required, description: the statistic and its constants in words}
+  - {name: INPUTS, type: text, presence: required, description: "the energy-markets tables, price type, dates and row counts the figure was computed from"}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: HUB_ID, kind: energy-hub}
+validation:
+  - rule: required
+    fields:
+      - PROFILE_ID
+      - HUB_ID
+      - DELIVERY_DATE
+      - PRICE_TYPE
+      - HOURS
+      - AVG_PRICE
+      - MIN_PRICE
+      - MAX_PRICE
+      - HOURS_ABOVE
+      - THRESHOLD
+      - METHOD
+      - INPUTS
+      - business_date
+      - source
+  - rule: unique
+    key: [HUB_ID, DELIVERY_DATE, PRICE_TYPE]
+    per: business_date
+  - {rule: pattern, field: PROFILE_ID, pattern: ^PPF-}
+  - rule: enum
+    field: PRICE_TYPE
+    values: [DAY_AHEAD, REAL_TIME, SETTLEMENT]
+  - {rule: link, field: HUB_ID, kind: energy-hub}
+  - {rule: range, field: HOURS, min: 23, max: 25}
+  - {rule: range, field: HOURS_ABOVE, min: 0, max: 25}
+notes: []
+review: [PEAK_PRICE uses hours ending 7 to 22 on Monday to Friday and no holiday calendar]

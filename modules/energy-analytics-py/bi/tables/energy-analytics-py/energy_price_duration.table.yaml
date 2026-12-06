@@ -1,0 +1,38 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.energy_price_duration
+version: "1.0.0"
+title: "Energy analytics: price duration"
+description: Price duration curve by hub and month.
+tags: [energy-analytics-py]
+from:
+  kind: price-duration
+columns:
+  HUB_ID:
+    path: $.HUB_ID
+    type: string
+  MONTH:
+    path: $.MONTH
+    type: string
+  PERCENTILE:
+    path: $.PERCENTILE
+    type: integer
+  EXCEEDED_PCT:
+    path: $.EXCEEDED_PCT
+    type: decimal
+    format: amount0
+  PRICE:
+    path: $.PRICE
+    type: decimal
+    format: price2
+refresh:
+  on-load: true
+materialize: on-load
