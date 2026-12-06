@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Price profile
 description: "Per hub, day and price type: average, peak, off-peak, minimum and maximum price and the hours above a threshold."
-source: "computed by the energy_analytics_py worker (python -m energy_analytics run) from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
+source: "computed by the energy_analytics_py engines from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
 grain: "One row per hub, delivery date and price type."
 key: [HUB_ID, DELIVERY_DATE, PRICE_TYPE]
 id-pattern: [^PPF-]

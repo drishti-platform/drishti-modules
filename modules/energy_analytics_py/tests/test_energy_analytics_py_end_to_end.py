@@ -6,74 +6,63 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""One run over the energy_markets sample into a scratch lake under ~/drishti-bench-scratch/modules-lane (the root is passed explicitly)."""
-import os
-import shutil
+"""The seven kinds computed from the energy_markets sample as frames (what the kernel hands the engines) equal, row for row, what the sidecar worker
+wrote for the same day and what the module ships as its sample: the golden of the move onto the pool (KERNEL_AND_MODULES.md section 4.6.4, step 8).
+The shipped JSONL under data/testdata/energy_analytics_py is that golden: the sidecar run's output, kept as it was."""
+import gzip
+import json
 from datetime import date
 from pathlib import Path
 
-import polars as pl
 import pytest
 
-pytest.importorskip("drishti_lake", reason="the Drishti Lake loader wheel must be on PYTHONPATH")
-from energy_analytics import base
-from energy_analytics.registry import ANALYTICS
-from energy_analytics.run import exit_code, run
-from energy_analytics.sample import build_lake
+pytest.importorskip("polars", reason="the node's Python must have polars (python.host-requires)")
+from energy_analytics.engines import ENGINES, clean
+from energy_analytics.run import compute_all, exit_code
+from energy_analytics.sample import load_frames
 
 MODULE = Path(__file__).resolve().parent.parent
 SAMPLE = MODULE.parent / "energy_markets" / "data" / "testdata" / "energy"
-SCRATCH = Path(os.environ.get("ENERGY_ANALYTICS_SCRATCH", str(Path.home() / "drishti-bench-scratch" / "modules-lane")))
 DAY = date(2026, 12, 6)
 EXPECTED = {"price-profile": 14, "price-volatility": 7, "hub-correlation": 49, "price-duration": 147, "mix-share": 24, "load-price-fit": 7, "storage-band": 6}
 
 
+def shipped(kind: str) -> list[dict]:
+    with gzip.open(MODULE / "data" / "testdata" / "energy_analytics_py" / kind / f"{kind}.2026-12-06.jsonl.gz", "rt", encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
 @pytest.fixture(scope="module")
-def lake():
-    root = SCRATCH / f"pytest-e2e-{os.getpid()}"
-    shutil.rmtree(root, ignore_errors=True)
-    build_lake(SAMPLE, root / "lake")
-    yield root / "lake"
-    shutil.rmtree(root, ignore_errors=True)
+def results():
+    return compute_all(load_frames(SAMPLE), DAY)
 
 
-def energy_files(lake):
-    return sorted(str(p.relative_to(lake)) for p in (lake / "energy").rglob("*") if p.is_file())
+def test_every_kind_is_computed(results):
+    assert exit_code(results) == 0, [(r.kind, r.status, r.note) for r in results]
+    assert {r.kind: len(r.rows) for r in results} == EXPECTED
+    assert all(x["METHOD"] and x["INPUTS"] for r in results for x in r.rows)
 
 
-def test_run_writes_jsonl_and_loads_delta(lake):
-    before = energy_files(lake)
-    res = run(lake, DAY)
-    assert exit_code(res) == 0, [(r.kind, r.status, r.note) for r in res]
-    assert {r.kind: r.rows for r in res} == EXPECTED
-    for r in res:
-        assert Path(r.file) == lake / "energy_analytics_py_results" / r.kind / f"{r.kind}.2026-12-06.jsonl.gz"
-        lines = base.read_jsonl(r.file)
-        assert len(lines) == r.rows and all(x["METHOD"] and x["INPUTS"] for x in lines)
-        t = pl.read_delta(str(lake / "energy_analytics_py" / r.kind))
-        assert t.height == r.rows and set(t["business_date"].cast(str)) == {"2026-12-06"}
-    assert energy_files(lake) == before                               # the energy_markets tables were only read
+def test_the_golden_the_sidecar_run_shipped_equals_the_frames_run(results):
+    for r in results:
+        got = [{k: clean(v) for k, v in row.items()} for row in r.rows]
+        assert got == shipped(r.kind), r.kind
 
 
-def test_rerun_replaces_the_day(lake):
-    run(lake, DAY, only=["price-profile"])
-    assert pl.read_delta(str(lake / "energy_analytics_py" / "price-profile")).height == EXPECTED["price-profile"]
+def test_each_engine_returns_the_rows_of_its_kind(results):
+    from energy_analytics.base import Context
+    ctx = Context(frames=load_frames(SAMPLE), as_of=DAY)
+    for e in ENGINES:
+        assert e.rows(ctx) == shipped(e.kind), e.kind
 
 
-def test_known_figures_of_the_sample(lake):
-    t = pl.read_delta(str(lake / "energy_analytics_py" / "price-profile"))
-    docs = pl.read_ndjson(__import__("io").BytesIO("\n".join(t["doc"].to_list()).encode())).filter((pl.col("HUB_ID") == "EHUB-ERCOT-HB-NORTH") & (pl.col("PRICE_TYPE") == "DAY_AHEAD"))
-    raw = base.read_table(lake, "power-price", DAY, DAY)
-    mine = raw.filter((pl.col("HUB_ID") == "EHUB-ERCOT-HB-NORTH") & (pl.col("PRICE_TYPE") == "DAY_AHEAD"))["PRICE"]
-    assert docs["AVG_PRICE"][0] == pytest.approx(mine.mean(), abs=1e-6) and docs["MAX_PRICE"][0] == mine.max()
-    mix = base.read_jsonl(lake / "energy_analytics_py_results" / "mix-share" / "mix-share.2026-12-06.jsonl.gz")
-    for area in {r["AREA_ID"] for r in mix}:
-        assert sum(r["SHARE_PCT"] for r in mix if r["AREA_ID"] == area) == pytest.approx(100, abs=1e-3)
-    band = base.read_jsonl(lake / "energy_analytics_py_results" / "storage-band" / "storage-band.2026-12-06.jsonl.gz")
-    assert {r["POSITION"] for r in band} == {"NO_BAND"} and all(r["AGENCY_POSITION"] in ("ABOVE", "WITHIN", "BELOW") for r in band)
-
-
-def test_shipped_sample_matches_a_fresh_run(lake, tmp_path):
-    for r in run(lake, DAY, tmp_path / "out", do_load=False):
-        shipped = MODULE / "data" / "testdata" / "energy_analytics_py" / r.kind / f"{r.kind}.2026-12-06.jsonl.gz"
-        assert base.read_jsonl(shipped) == base.read_jsonl(r.file), r.kind
+def test_known_figures_of_the_sample(results):
+    by = {r.kind: r.rows for r in results}
+    frames = load_frames(SAMPLE)
+    import polars as pl
+    raw = frames["power-price"].filter((pl.col("business_date") == DAY.isoformat()) & (pl.col("HUB_ID") == "EHUB-ERCOT-HB-NORTH") & (pl.col("PRICE_TYPE") == "DAY_AHEAD"))["PRICE"]
+    row = next(x for x in by["price-profile"] if x["HUB_ID"] == "EHUB-ERCOT-HB-NORTH" and x["PRICE_TYPE"] == "DAY_AHEAD")
+    assert row["AVG_PRICE"] == pytest.approx(raw.mean(), abs=1e-6) and row["MAX_PRICE"] == raw.max()
+    for area in {r["AREA_ID"] for r in by["mix-share"]}:
+        assert sum(r["SHARE_PCT"] for r in by["mix-share"] if r["AREA_ID"] == area) == pytest.approx(100, abs=1e-3)
+    assert {r["POSITION"] for r in by["storage-band"]} == {"NO_BAND"} and all(r["AGENCY_POSITION"] in ("ABOVE", "WITHIN", "BELOW") for r in by["storage-band"])

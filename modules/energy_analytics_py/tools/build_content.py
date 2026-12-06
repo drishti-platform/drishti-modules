@@ -9,7 +9,7 @@
 """The energy_analytics_py module's specification and its content generator (tools/modgen.py of this repository). Field tables come from
 docs/DATA_GUIDE.md; keys, ids and promoted columns come from the Python package (one source). Run
 ``python modules/energy_analytics_py/tools/build_content.py`` after changing either; hand-written files (the Python package, the CLI group,
-the docs, module-python.yaml) are not touched except cli/ and data/needs.yaml, which this script writes in the module's own shape."""
+the docs, module.yaml) are not touched except cli/ and data/needs.yaml, which this script writes in the module's own shape."""
 from __future__ import annotations
 
 import sys
@@ -22,7 +22,7 @@ sys.path.insert(0, str(MODULE / "python"))
 import modgen  # noqa: E402
 from energy_analytics.registry import ANALYTICS, IDS, PROMOTE, WORDS  # noqa: E402
 
-SRC = "computed by the energy_analytics_py worker (python -m energy_analytics run) from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
+SRC = "computed by the energy_analytics_py engines from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
 FUELS = ["gas", "coal", "nuclear", "hydro", "wind", "solar", "oil", "biomass", "storage", "other"]
 PT = {"PRICE_TYPE": ["DAY_AHEAD", "REAL_TIME", "SETTLEMENT"]}
 

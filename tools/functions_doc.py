@@ -67,6 +67,14 @@ SECTIONS = ("functions", "pivot-words", "cli", "api", "calc", "engines", "tools"
 
 # ----------------------------------------------------------------------------------------------------------- readers
 def py_package(mid: str) -> Path | None:
+    """The module's Python package folder: from the manifest's ``python:`` section (the first engine's package under the first ``path`` folder),
+    else from the sidecar ``python/module-python.yaml`` of a module not yet moved."""
+    manifest = MODULES / mid / "module.yaml"
+    m = (yaml.safe_load(manifest.read_text(encoding="utf-8")) if manifest.is_file() else None) or {}
+    py = m.get("python")
+    if isinstance(py, dict) and py.get("engines"):
+        folder = (py.get("path") or ["python"])[0]
+        return MODULES / mid / folder / str(py["engines"][0]).split(":")[0].split(".")[0]
     cfg = MODULES / mid / "python" / "module-python.yaml"
     if not cfg.is_file():
         return None

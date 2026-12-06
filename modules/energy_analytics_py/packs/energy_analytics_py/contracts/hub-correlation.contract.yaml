@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Hub correlation
 description: "The pairwise correlation of the hubs' daily average prices over a window, as long-form matrix rows."
-source: "computed by the energy_analytics_py worker (python -m energy_analytics run) from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
+source: "computed by the energy_analytics_py engines from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
 grain: One row per ordered pair of hubs and price type for the day the run is for.
 key: [HUB_A, HUB_B, PRICE_TYPE]
 id-pattern: [^HCR-]

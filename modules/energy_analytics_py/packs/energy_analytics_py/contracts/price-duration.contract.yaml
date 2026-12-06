@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Price duration
 description: "A price duration curve per hub and month to date: the price at percentiles 0 to 100 in steps of 5."
-source: "computed by the energy_analytics_py worker (python -m energy_analytics run) from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
+source: "computed by the energy_analytics_py engines from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
 grain: "One row per hub, month, price type and percentile."
 key: [HUB_ID, MONTH, PRICE_TYPE, PERCENTILE]
 id-pattern: [^PDC-]

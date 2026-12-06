@@ -6,32 +6,29 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""What every analytic shares: the parameters, the row envelope (METHOD, INPUTS, business_date, source), the readers of the
-energy_markets tables and the writer of the JSONL results.
+"""What every analytic shares: the parameters, the row envelope (METHOD, INPUTS, business_date, source) and the frames of the
+energy_markets tables the kernel hands the engine (read as the caller, row rules applied). The module opens no lake and writes no file:
+the engine returns its rows and the kernel writes the produced kinds.
 
 Which library does what, in this package: polars for group-bys and joins, numpy for the maths, pandas for calendar work
 (resampling and week alignment) and scipy for statistics. Nothing here prices, forecasts or learns: every figure is a
 statistic of supplied data, and every row says which statistic (METHOD) and which data (INPUTS)."""
 from __future__ import annotations
 
-import gzip
 import io
-import json
 from dataclasses import dataclass, field
 from datetime import date, timedelta
-from pathlib import Path
 
 import polars as pl
 
-VERSION = "0.1.0"
-SOURCE = f"energy_analytics_py {VERSION}"
+from .version import SOURCE, VERSION  # noqa: E402,F401  (the module's version lives apart: check must run without polars)
 IN_DOMAIN = "energy"               # the domain folder of the energy_markets module
 OUT_DOMAIN = "energy_analytics_py"    # this module's own domain folder: the only tables it writes
 LOW_CARBON = ("nuclear", "hydro", "wind", "solar")
 
 
 class MissingInput(Exception):
-    """A table the analytic needs is not in the lake (the message says which, and where it looked)."""
+    """A table the analytic needs was not handed to the engine (the message says which)."""
 
 
 @dataclass(frozen=True)
@@ -76,27 +73,32 @@ def describe(table: str, df: pl.DataFrame, what: str = "", dates: str = "DELIVER
     return f"{table}{' ' + what if what else ''} {span} ({df.height} rows)"
 
 
-# ---------------------------------------------------------------- reading the energy_markets tables
+# ---------------------------------------------------------------- the frames of the energy_markets tables
 
-def table_path(lake: str | Path, domain: str, kind: str) -> Path:
-    return Path(lake) / domain / kind
-
-
-def read_table(lake: str | Path, kind: str, start: date | None = None, end: date | None = None, domain: str = IN_DOMAIN) -> pl.DataFrame:
-    """A Delta table of the lake as a flat frame: the loader's ``doc`` column decoded to its fields, with the partition ``business_date``
-    between start and end (partition pruning). Raises MissingInput, with the path, when the table is not there."""
-    path = table_path(lake, domain, kind)
-    if not (path / "_delta_log").is_dir():
-        raise MissingInput(f"{domain}.{kind}: no Delta table at {path} (load the energy_markets data first)")
-    lf = pl.scan_delta(str(path))
-    if start is not None:
-        lf = lf.filter(pl.col("business_date") >= start)
-    if end is not None:
-        lf = lf.filter(pl.col("business_date") <= end)
-    df = lf.select("doc").collect()
+def flat(df: pl.DataFrame) -> pl.DataFrame:
+    """A frame as the analytics read it: the loader's ``doc`` column (the JSON text of the row) decoded to its fields, or the frame itself when
+    the kernel already handed the fields as columns."""
+    if "doc" not in df.columns:
+        return df
     if df.height == 0:
         return pl.DataFrame()
     return pl.read_ndjson(io.BytesIO("\n".join(df["doc"].to_list()).encode("utf-8")), infer_schema_length=None)
+
+
+def window(df: pl.DataFrame, start: date | None, end: date | None) -> pl.DataFrame:
+    """The rows whose ``business_date`` lies between start and end (both inclusive); a frame without that column is returned as it is."""
+    if df.height == 0 or "business_date" not in df.columns or (start is None and end is None):
+        return df
+    col = pl.col("business_date")
+    if df.schema["business_date"] == pl.String:
+        col = col.str.to_date("%Y-%m-%d")
+    elif df.schema["business_date"] != pl.Date:
+        col = col.cast(pl.Date)
+    if start is not None:
+        df = df.filter(col >= start)
+    if end is not None:
+        df = df.filter(col <= end)
+    return df
 
 
 def dated(df: pl.DataFrame, *cols: str) -> pl.DataFrame:
@@ -106,18 +108,23 @@ def dated(df: pl.DataFrame, *cols: str) -> pl.DataFrame:
 
 @dataclass
 class Context:
-    """One run: the lake, the day and the parameters, with each table read once."""
-    lake: Path
+    """One run: the frames handed in (table kind to frame), the day and the parameters, with each table prepared once."""
+    frames: dict
     as_of: date
     p: Params = field(default_factory=Params)
     _cache: dict = field(default_factory=dict)
+
+    def _read(self, kind: str, start: date | None, end: date | None) -> pl.DataFrame:
+        if kind not in self.frames:
+            raise MissingInput(f"{IN_DOMAIN}.{kind}: the request has no input '{kind}' (load the energy_markets data first)")
+        return window(flat(self.frames[kind]), start, end)
 
     def table(self, kind: str, days_back: int | None = None) -> pl.DataFrame:
         """A table up to as_of; days_back limits it to that many calendar days before (None: all history)."""
         key = (kind, days_back)
         if key not in self._cache:
             start = None if days_back is None else self.as_of - timedelta(days=days_back)
-            df = read_table(self.lake, kind, start, self.as_of)
+            df = self._read(kind, start, self.as_of)
             self._cache[key] = dated(df, "DELIVERY_DATE", "REPORT_DATE") if df.height else df
         return self._cache[key]
 
@@ -127,7 +134,7 @@ class Context:
         hub list is then left out and INPUTS says so), or MissingInput when the analytic cannot run without it (required)."""
         if "hubs" not in self._cache:
             try:
-                df = dated(read_table(self.lake, "energy-hub"), "business_date")
+                df = dated(self._read("energy-hub", None, None), "business_date")
             except MissingInput:
                 if required:
                     raise
@@ -138,32 +145,3 @@ class Context:
                 df = df.sort("business_date").unique("HUB_ID", keep="last")
             self._cache["hubs"] = df
         return self._cache["hubs"]
-
-
-# ---------------------------------------------------------------- writing the JSONL
-
-def jsonl_path(out: str | Path, kind: str, as_of: date) -> Path:
-    return Path(out) / kind / f"{kind}.{as_of.isoformat()}.jsonl.gz"
-
-
-def _clean(v):
-    if isinstance(v, float):
-        return None if v != v or v in (float("inf"), float("-inf")) else round(v, 6)
-    if isinstance(v, date):
-        return v.isoformat()
-    return v
-
-
-def write_jsonl(out: str | Path, kind: str, as_of: date, rows: list[dict]) -> Path:
-    """<out>/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz: one JSON object a line, UTF-8, the JSONL-only rule."""
-    path = jsonl_path(out, kind, as_of)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.GzipFile(path, "wb", mtime=0) as g:         # mtime 0: the same rows give the same bytes
-        for r in rows:
-            g.write((json.dumps({k: _clean(v) for k, v in r.items()}, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8"))
-    return path
-
-
-def read_jsonl(path: str | Path) -> list[dict]:
-    with gzip.open(path, "rt", encoding="utf-8") as f:
-        return [json.loads(line) for line in f if line.strip()]

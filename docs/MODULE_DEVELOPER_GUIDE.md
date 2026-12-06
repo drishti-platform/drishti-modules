@@ -362,13 +362,31 @@ catalogue's sections).
 
 ## 9. Pure-Python modules
 
-### 9.1 Today's worker pattern (`energy_analytics_py`)
+### 9.1 The engine pattern (`energy_analytics_py`)
 
-The module is content plus a Python package, `python/energy_analytics/`, that the operator or a schedule starts: `python -m energy_analytics run|check|explain|kinds`.
-It reads the lake tables of the module it requires (`energy_markets`), computes statistics (polars, numpy, pandas, scipy) and writes its own kinds as JSONL then
-loads them into Delta with the Lake loader. Beside `module.yaml` it keeps `python/module-python.yaml` (package, entry points, requirement floors, limits, schedule)
-in the shape the framework reads from i9f, because the manifest refuses unknown keys. Its libraries are checked, never installed:
-`python -m energy_analytics check` prints what is missing and the pip command to run yourself. Tests are pytest under the module's `tests/` (`tests/test_<id>_<topic>.py`, run from the repository root). Naming: the id ends `_py` and the catalogue row carries `language: python`.
+The module is content plus a Python package, `python/energy_analytics/`, whose engine classes the kernel's worker pool runs (`python.engines` of `module.yaml`).
+An engine is handed the module's declared inputs (`data/needs.yaml`) as Arrow frames, read as the person who asks with the row rules applied, and returns the rows of its kind
+as a frame; the kernel writes the produced kind, only when the engine succeeded. The module opens no lake, loads nothing with the Lake loader and writes no file.
+
+The manifest says what the module needs, in one place:
+
+```yaml
+python:
+  version: "3.11"                          # the least Python on the node
+  path: [python]
+  host-requires: {numpy: ">=2.0", pandas: ">=2.2", polars: ">=2.1", scipy: ">=1.13"}   # the node's own Python must have these
+  engines: [energy_analytics.engines:PriceProfile]
+  pool: {workers: {min: 0, max: 1}, threads: 2, timeout: 600s}
+resources: {memory-mb: 1024}               # the worker's own limit
+```
+
+`host-requires` is a map of distribution name to a condition (`>=`, `>`, `==`, `<`, `<=`, joined by commas); a name may not also be in `requires` (the vendored wheels).
+The kernel probes the node's one Python (`drishti.python`) on every node where the `compute` part is placed, at every start, and refuses the module there (check `PY`) when a library is
+missing or too old, printing the exact `pip install` command, which it never runs. Native-library threads (OpenMP, OpenBLAS, MKL, NumExpr, Polars) are capped at `pool.threads`
+(default 1) in the worker. `drishti.py doctor` and `setup` show each module's host libraries with the version found. Beside the manifest there is no `python/module-python.yaml` and no
+`python/requirements.txt` (the folder guard forbids them); `python -m energy_analytics check` reads `python.host-requires` and prints what is missing and the pip command to run yourself.
+Tests are pytest under the module's `tests/` (`tests/test_<id>_<topic>.py`, run from the repository root); the pool conformance run waits for the SDK pinned in `sdk.pin` to be rebuilt after the
+i9f drill. Naming: the id ends `_py` and the catalogue row carries `language: python`.
 
 ### 9.2 The kernel's existing `python:` section and its limits
 
@@ -767,7 +785,6 @@ Found while reading the framework's documents against its code for this guide (e
    planned Shell model and are not in `CLI_REFERENCE.md`; it documents `module pack|verify|check|inspect|visual|list|run|install DMODS --into` and says nothing deploys to a running server. The example corrects its own text;
    the other modules have not been.
 9. **Runtime command listing.** `module <id> commands` and the command catalogue entry for a module's words, CLI group and tools are promised in the owner's rule and not in the framework's documents.
-10. **Python modules.** `PythonPart` and `KERNEL_AND_MODULES.md` 4.6 document the vendored-wheel limit, but no document tells a numpy or polars module what to do today; `energy_analytics_py` invented
-    the `python/module-python.yaml` sidecar for that (`host-requires:` is an i9f item).
+10. **Python modules.** Answered: section 9.1 and `KERNEL_AND_MODULES.md` 4.6 (`python.host-requires`, the `PY` refusal, the thread caps); `energy_analytics_py` is the worked example.
 11. **Modules repository.** `tools/modules.py new|build|check|affected|catalogue|release` and a `CHANGELOG` are in the plan and not built; the repository guards (a module's `requires` against the kinds its Sutras use,
     no cycle, a changed hash needs a new version) do not exist yet.

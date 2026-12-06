@@ -20,7 +20,7 @@ functions:
   - {word: LPFIT, about: "Load price fit", opens: "kind:load-price-fit"}
   - {word: SBAND, about: "Storage band", opens: "kind:storage-band"}
 pivot-words: [EAMIX, EACORR]
-cli: {group: energy_analytics_py, file: "cli/energy_analytics_py_cli.py", commands: [kinds, explain, check, run]}
+cli: {group: energy_analytics_py, file: "cli/energy_analytics_py_cli.py", commands: [kinds, explain, check]}
 api:
   - "GET /m/energy_analytics_py/api/<kind>/{id}"
 engines:

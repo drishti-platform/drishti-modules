@@ -10,24 +10,117 @@
 
 Each class carries its facts as literals (kind, command word, the energy_markets tables it reads) and its first docstring line is what the
 docs say it does: tools/functions_doc.py reads this file (without importing it) and writes the engines table of the README and GUIDE, and
-tests/test_energy_analytics_py_engines.py proves the literals equal the registry the worker runs. The maths stays in the analytic modules."""
+tests/test_energy_analytics_py_engines.py proves the literals equal the registry. The maths stays in the analytic modules.
+
+The kernel runs these in its Python worker pool (module.yaml ``python:``): ``compute`` is handed the energy_markets tables as Arrow frames (read as the
+caller, row rules applied) and returns the rows of its kind as a frame; the kernel writes the produced kind, only on success. The module opens no lake."""
 from __future__ import annotations
 
+import json
+from dataclasses import fields
+from datetime import date
+
+import polars as pl
+
 from . import correlation, duration, loadfit, mix, price_profile, storage, volatility
-from .base import Context
+from .base import SOURCE, Context, MissingInput, Params
+
+try:                                                   # inside the kernel's worker: the SDK's engine contract
+    from drishti_compute.engine import ComputeError, Engine as _PoolEngine, Result as _PoolResult
+except ImportError:                                    # anywhere else (the tests, the CLI): the same names, nothing to run
+    class ComputeError(Exception):
+        """A refusal in words (the SDK's, when there is one)."""
+
+    class _PoolEngine:
+        kinds: tuple = ()
+        version = "0"
+
+    class _PoolResult:
+        def __init__(self, rows=None, tables=None, meta=None, files=None):
+            self.rows, self.tables, self.meta, self.files = rows or [], tables or {}, meta or {}, files or []
 
 
-class Engine:
-    """A named analytic: ``run(ctx)`` returns the rows of its kind for the context's business date."""
+def params_of(req) -> Params:
+    """The analytics' constants from the request's parameters (``price-type``, ``threshold``, ``vol-window`` ...); the defaults otherwise."""
+    given = {}
+    for f in fields(Params):
+        for name in (f.name.replace("_", "-"), f.name):
+            v = req.param(name)
+            if v is not None:
+                default = getattr(Params, f.name)
+                given[f.name] = tuple(v) if isinstance(default, tuple) else type(default)(v)
+                break
+    return Params(**given)
+
+
+def as_of_of(req) -> date:
+    """The business date asked for (``as-of``); a refusal in words when it is missing or not a date."""
+    v = req.param("as-of")
+    try:
+        return date.fromisoformat(str(v))
+    except ValueError:
+        raise ComputeError(f"the request names no business date: give `as-of` as YYYY-MM-DD (found {v!r})") from None
+
+
+def frames_of(inputs, kinds) -> dict:
+    """The input frames the engine reads, from the Arrow files the kernel wrote (the stream format; polars reads them without pyarrow)."""
+    return {k: pl.read_ipc_stream(inputs.path(k)) for k in kinds if k in inputs.names()}
+
+
+def table_of(rows: list[dict]):
+    """The rows of one kind as the SDK's own Arrow table: a column per key (first-seen order), typed from its values (bool, int, float, else text)."""
+    from drishti_compute import arrow
+    names = list(dict.fromkeys(k for r in rows for k in r))
+    cols = []
+    for n in names:
+        vals = [clean(r.get(n)) for r in rows]
+        seen = [v for v in vals if v is not None]
+        if seen and all(isinstance(v, bool) for v in seen):
+            cols.append(arrow.boolean(n, vals))
+        elif seen and all(isinstance(v, int) and not isinstance(v, bool) for v in seen):
+            cols.append(arrow.int64(n, vals))
+        elif seen and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in seen):
+            cols.append(arrow.float64(n, [None if v is None else float(v) for v in vals]))
+        else:
+            cols.append(arrow.utf8(n, [None if v is None else v if isinstance(v, str) else json.dumps(v, ensure_ascii=False) for v in vals]))
+    return arrow.Table(cols)
+
+
+def clean(v):
+    """A value as the JSONL standard wrote it: dates as ISO text, NaN and infinity as null, floats to six places."""
+    if isinstance(v, float):
+        return None if v != v or v in (float("inf"), float("-inf")) else round(v, 6)
+    if isinstance(v, date):
+        return v.isoformat()
+    return v
+
+
+class Engine(_PoolEngine):
+    """A named analytic: ``rows(ctx)`` returns the rows of its kind for the context's business date; ``compute`` is the pool's entry."""
 
     kind = ""
     word = ""
     reads: list[str] = []
     module = None
+    version = SOURCE
+
+    kinds: tuple = ()
+
+    def __init_subclass__(cls, **kw):                  # the pool reads ``kinds`` from the class
+        super().__init_subclass__(**kw)
+        cls.kinds = (cls.kind,)
 
     @classmethod
-    def run(cls, ctx: Context) -> list[dict]:
-        return cls.module.build(ctx)
+    def rows(cls, ctx: Context) -> list[dict]:
+        return [{k: clean(v) for k, v in r.items()} for r in cls.module.build(ctx)]
+
+    def compute(self, req, inputs, progress):
+        ctx = Context(frames=frames_of(inputs, self.reads), as_of=as_of_of(req), p=params_of(req))
+        try:
+            rows = self.rows(ctx)
+        except MissingInput as e:
+            raise ComputeError(str(e)) from None
+        return _PoolResult(tables={self.kind: table_of(rows)}, meta={"kind": self.kind, "rows": len(rows), "source": SOURCE})
 
 
 class PriceProfile(Engine):

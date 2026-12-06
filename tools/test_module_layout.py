@@ -194,12 +194,10 @@ def check(mid: str) -> list[P]:
                 add("L07", f"python/{pkg}/{n}", "missing")
         for n in Y["forbidden"]:
             if any(f == f"python/{n}" or f.startswith(f"python/{n}/") for f in fl):
-                add("L07", f"python/{n}", "not allowed (tests are in tests/)")
+                add("L07", f"python/{n}", "not allowed (tests are in tests/; a module's Python is declared in the manifest's python: section, not beside it)")
         for f in fl:
             if f.startswith("python/") and re.search(r"\.(so|pyd|dll|dylib)$", f):
                 add("L07", f, "native file")
-        if not rules()["python"].get("until-i9f"):
-            pass
     # L08
     if "pom.xml" in fs:
         want = modlib.module_pom(mid, ver, has_java)

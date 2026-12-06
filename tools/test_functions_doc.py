@@ -46,3 +46,11 @@ def test_python_functions_are_read_from_functions_py(tmp_path, monkeypatch) -> N
     fns = functions_doc.py_functions("demo-py")
     assert fns == [{"name": "demo_half", "args": "x", "about": "Half of x; None when x is missing.", "example": "demo_half(AMOUNT)",
                     "worked": ["demo_half(10) = 5"]}]
+
+
+def test_the_package_is_read_from_the_manifests_python_section(tmp_path, monkeypatch) -> None:
+    mod = tmp_path / "demo_py"
+    (mod / "python" / "demo").mkdir(parents=True)
+    (mod / "module.yaml").write_text('id: demo_py\npython:\n  version: "3.11"\n  path: [python]\n  engines: ["demo.engines:Half"]\n')
+    monkeypatch.setattr(functions_doc, "MODULES", tmp_path)
+    assert functions_doc.py_package("demo_py") == mod / "python" / "demo"

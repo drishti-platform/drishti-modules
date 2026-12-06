@@ -34,8 +34,8 @@ or learn, and each row says how it was computed (`METHOD`) and from what (`INPUT
 
 | Part | Content | State |
 |---|---|---|
-| Python worker | package `python/energy_analytics` (polars, numpy, pandas, scipy); `python -m energy_analytics run\|check\|explain\|kinds` | built |
-| Python manifest part | `python/module-python.yaml` (package, entry points, requirement floors, limits, schedule), `python/requirements.txt`; read by the framework from i9f | built (declared; the framework reads it from i9f) |
+| Python engines | package `python/energy_analytics` (polars, numpy, pandas, scipy), seven engines in the kernel's worker pool; `python -m energy_analytics check\|explain\|kinds` | built |
+| Python manifest part | `python:` of `module.yaml`: version, path, `host-requires` (numpy, pandas, polars, scipy), the seven engines, `pool` (threads 2), `resources.memory-mb` | built (conformance through the pool after the i9f drill) |
 | Pack and kinds | pack `energy_analytics_py`, domain `energy_analytics_py`: `price-profile`, `price-volatility`, `hub-correlation`, `price-duration`, `mix-share`, `load-price-fit`, `storage-band` | built |
 | Contracts and Sutras | one contract and one record page per kind | built |
 | Mnemonics | `PPROF`, `PVOL`, `HCORR`, `PDUR`, `MIXSH`, `LPFIT`, `SBAND` | built |
@@ -45,7 +45,7 @@ or learn, and each row says how it was computed (`METHOD`) and from what (`INPUT
 | BI | seven tables and four models in `bi/tables/energy_analytics_py/`: "Price statistics", "Hub correlation matrix", "Mix and fit", "Storage position" | built |
 | Pivot presets | `EAMIX` mix share by area and fuel, `EACORR` hub correlation matrix | built (pivot source names confirmed at install) |
 | CLI | command group `energy_analytics_py` (`kinds`, `explain`, `check`, `run`) | built |
-| Tests | `tests/` (pytest): hand-worked numbers, envelope, JSONL, one end-to-end run | built |
+| Tests | `tests/` (pytest): hand-worked numbers, envelope, the frames path against the shipped golden | built |
 | Charts (duration curve, correlation heat map, storage band) | | **planned** |
 
 ## Which library does what
@@ -85,9 +85,9 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Dependencies
 
-- **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements; the Drishti Lake Python loader (wheel 0.9.4 or later) to write the Delta tables.
+- **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements; the kernel's Python worker pool, which writes the produced kinds.
 - **Required module:** `energy_markets` (the five tables it reads: `energy-hub`, `power-price`, `power-load`, `generation-mix`, `gas-storage`).
-- **Python libraries:** numpy, pandas, polars, pyarrow, deltalake, scipy, as floors in `python/requirements.txt`. Never installed by the module:
+- **Python libraries:** numpy, pandas, polars, scipy, as `python.host-requires` in `module.yaml`, in the node's own Python. Never installed by the module or the kernel:
   `python -m energy_analytics check` prints what is missing and the command to run yourself.
 
 ## Data sources

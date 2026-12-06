@@ -1,20 +1,13 @@
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-"""Makes the module's shipped sample (build-time): loads the energy_markets sample into a scratch lake, runs the worker for each day and copies the
-JSONL to data/testdata/energy_analytics_py/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz.
+"""Makes the module's shipped sample (build-time): reads the energy_markets sample as frames, computes every kind for each day through the same
+path the engines use, and writes the JSONL to data/testdata/energy_analytics_py/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz. No lake and no loader are used.
 
-    python tools/generate_data.py --scratch <absolute scratch folder> [--days 2026-12-04,2026-12-05,2026-12-06] [--keep]
-
-The scratch folder is created and removed by this script (use --keep to look at it); it is never inside the repository."""
+    python tools/generate_data.py [--days 2026-12-04,2026-12-05,2026-12-06]
+"""
 from __future__ import annotations
 
 import argparse
+import gzip
+import json
 import shutil
 import sys
 from datetime import date
@@ -22,39 +15,31 @@ from pathlib import Path
 
 MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE / "python"))
-from energy_analytics.base import jsonl_path  # noqa: E402
-from energy_analytics.registry import ANALYTICS  # noqa: E402
-from energy_analytics.run import run  # noqa: E402
-from energy_analytics.sample import build_lake  # noqa: E402
+from energy_analytics.engines import clean  # noqa: E402
+from energy_analytics.run import compute_all  # noqa: E402
+from energy_analytics.sample import load_frames  # noqa: E402
+
+
+def write_jsonl(path: Path, rows: list[dict]) -> None:
+    """One JSON object a line, UTF-8, gzip with mtime 0 (the same rows give the same bytes)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.GzipFile(path, "wb", mtime=0) as g:
+        for r in rows:
+            g.write((json.dumps({k: clean(v) for k, v in r.items()}, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8"))
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--scratch", required=True)
     ap.add_argument("--days", default="2026-12-04,2026-12-05,2026-12-06")
-    ap.add_argument("--keep", action="store_true")
     a = ap.parse_args()
-    scratch = Path(a.scratch)
-    if not scratch.is_absolute():
-        ap.error("--scratch must be an absolute folder")
-    lake = scratch / "lake"
-    if lake.exists():
-        shutil.rmtree(lake)
-    build_lake(MODULE.parent / "energy_markets" / "data" / "testdata" / "energy", lake)
+    frames = load_frames(MODULE.parent / "energy_markets" / "data" / "testdata" / "energy")
     dest = MODULE / "data" / "testdata" / "energy_analytics_py"
     shutil.rmtree(dest, ignore_errors=True)
     for d in a.days.split(","):
-        day = date.fromisoformat(d)
-        res = run(lake, day, scratch / "out", do_load=False)
-        for r in res:
-            print(f"{d} {r.kind:17} {r.status:8} {r.rows:5} rows {r.note}")
-        for kind in ANALYTICS:
-            src = jsonl_path(scratch / "out", kind, day)
-            if src.exists():
-                (dest / kind).mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(src, dest / kind / f"{kind}.{d}.jsonl.gz")
-    if not a.keep:
-        shutil.rmtree(scratch, ignore_errors=True)
+        for r in compute_all(frames, date.fromisoformat(d)):
+            print(f"{d} {r.kind:17} {r.status:8} {len(r.rows):5} rows {r.note}")
+            if r.rows:
+                write_jsonl(dest / r.kind / f"{r.kind}.{d}.jsonl.gz", r.rows)
     return 0
 
 

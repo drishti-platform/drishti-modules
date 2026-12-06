@@ -45,5 +45,4 @@ java:
   tests: ['{camel}ModuleTest', '{camel}FunctionsDocsTest']
 python:
   required: ['__init__.py', '__main__.py', engines.py]
-  forbidden: [tests, pytest.ini]
-  until-i9f: [module-python.yaml, requirements.txt]
+  forbidden: [tests, pytest.ini, module-python.yaml, requirements.txt]      # the manifest's python: section replaces the sidecar and the requirements file (i9f)

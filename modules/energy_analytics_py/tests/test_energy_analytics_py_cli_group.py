@@ -38,12 +38,7 @@ def test_kinds_explain_check(capsys):
     assert call(["energy_analytics_py", "check"]) == 0
 
 
-def test_run_through_the_group(tmp_path, capsys):
-    import sys
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from conftest import price_rows, write_table
-    write_table(tmp_path / "lake", "power-price", price_rows("A", "2026-12-02", [1.0] * 24))
-    assert call(["energy_analytics_py", "run", "--lake", str(tmp_path / "lake"), "--as-of", "2026-12-02", "--no-load", "--only", "price-profile"]) == 0
-    assert "price-profile" in capsys.readouterr().out
-    assert call(["energy_analytics_py", "run", "--lake", "bare-name", "--as-of", "2026-12-02"]) == 1
-    assert "absolute" in capsys.readouterr().out
+def test_there_is_no_run_command_any_more():
+    import pytest
+    with pytest.raises(SystemExit):
+        call(["energy_analytics_py", "run", "--lake", "/x", "--as-of", "2026-12-02"])      # the outputs are the engines', in the kernel's pool
