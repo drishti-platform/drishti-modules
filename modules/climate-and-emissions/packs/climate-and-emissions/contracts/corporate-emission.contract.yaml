@@ -10,7 +10,7 @@
 # Data contract of the corporate-emission kind (command CLCO).
 kind: corporate-emission
 mnemonic: CLCO
-pack: climate
+pack: climate-and-emissions
 version: '1.0'
 class: transactional
 status: draft

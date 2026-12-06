@@ -53,7 +53,7 @@ python tools/drishti.py public-finance build --lake <name or folder>           #
 python tools/drishti.py public-finance build --lake <name or folder> --as-of 2026-12-01   # the date when a file name carries none
 ```
 
-The test data is JSONL under `data/testdata/public-finance/<kind>/<YYYY-MM-DD>.jsonl.gz`, written by `tools/generate_*.py` (seeded; the same seed gives the same files).
+The test data is JSONL under `data/testdata/public-finance/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`, written by `tools/generate_data.py` (seeded; the same seed gives the same files).
 `build` writes the Delta tables partitioned by `business_date`. Your own data goes in the same layout (one JSONL file per kind and date). The lake is the
 one you name (declared in your `.ini`, or a folder); the module names no folder.
 
@@ -84,8 +84,7 @@ python tools/drishti.py cmd PFDB --filter "JURISDICTION_ID=US-FED" --date 2026-1
 "No budget lines for jurisdiction X, year Y" means none were loaded: the message names the source that would supply them. Amounts in different
 currencies are never added together silently; the grid groups by currency unless a supplied rate kind is bound (this module has none).
 
-<!-- commands:begin -->
-## Commands
+## COMMANDS
 
 Everything the module exposes. The module has no server part, so it adds no REST endpoints, no Rachana functions and no MCP tools of its own in `0.1.0`; the words, the CLI group and the BI measures below are declared in `module.yaml` and `console/plugin.yaml`.
 
@@ -129,8 +128,12 @@ No endpoint of its own (`api.proxy` is empty in `console/plugin.yaml`; `api.pref
 
 None specific to this module in `0.1.0`. Once installed, its kinds are reachable by the framework's generic Rachana tool pack like any kind; module-specific tools are planned only if a need appears.
 
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
+
+This module has no calc functions and no engines of its own.
+
 <!-- commands:end -->
 
 ## Landing page (planned; framework support comes in i9f)
 
-`landing: home:public-finance-overview`. UI: module switcher. CLI: `module public-finance`. If not installed, not entitled or not activated, the reason is given.
+`landing: home:public-finance`. UI: module switcher. CLI: `module public-finance`. If not installed, not entitled or not activated, the reason is given.

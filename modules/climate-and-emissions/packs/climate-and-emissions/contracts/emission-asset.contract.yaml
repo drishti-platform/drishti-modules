@@ -10,7 +10,7 @@
 # Data contract of the emission-asset kind (command CLEA).
 kind: emission-asset
 mnemonic: CLEA
-pack: climate
+pack: climate-and-emissions
 version: '1.0'
 class: fundamental
 status: draft

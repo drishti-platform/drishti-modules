@@ -24,7 +24,7 @@ top:
   forbidden: [calc, genui, guides, connectors, content.yaml, dmod, lib]
   forbidden-tracked: ['*.jar', '__pycache__', 'target']
 required:
-  files: [module.yaml, README.md, functions.yaml, pom.xml, data/needs.yaml, console/plugin.yaml, console/pivot-presets.yaml, docs/GUIDE.md, docs/DATA_GUIDE.md,
+  files: [module.yaml, README.md, functions.yaml, pom.xml, data/needs.yaml, console/plugin.yaml, docs/GUIDE.md, docs/DATA_GUIDE.md,
           docs/TUTORIAL.md, docs/help.yaml, docs/knowledge/glossary.yaml]
   per-id: ['packs/{id}/pack.yaml', 'packs/{id}/config/about.yaml', 'lenses/{id}.yaml', 'homes/{id}.home.yaml', 'homes/{id}.measures.yaml', 'cli/{code}_cli.py', 'tests/{id}.acceptance.yaml', 'docs/knowledge/{id}.md']
   per-domain: ['lakes/{domain}.yaml']

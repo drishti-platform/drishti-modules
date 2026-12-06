@@ -255,6 +255,8 @@ def block(mid: str, rel: str) -> str:
     parts += [_calc_table(doc), _engines_table(doc)]
     if rel == "README.md":
         parts.append(_tools_table(doc))
+    elif not any(parts):
+        parts.append(["This module has no calc functions and no engines of its own."])
     return BEGIN + "\n\n" + "\n\n".join("\n".join(p) for p in parts if p) + "\n\n" + END
 
 

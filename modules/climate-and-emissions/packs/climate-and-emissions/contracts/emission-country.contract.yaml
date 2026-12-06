@@ -10,7 +10,7 @@
 # Data contract of the emission-country kind (command CLEC).
 kind: emission-country
 mnemonic: CLEC
-pack: climate
+pack: climate-and-emissions
 version: '1.0'
 class: fundamental
 status: draft

@@ -8,7 +8,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 # Climate and emissions pack of the climate-and-emissions module: Emissions by country, sector and facility, hazard indicators by place, and the corporate and financed emissions a customer supplies (shown as supplied; nothing is modelled).
-pack: climate
+pack: climate-and-emissions
 domain: climate
 version: 0.1.0
 code: CLM
@@ -69,7 +69,7 @@ connectors:
         hazard-zone: { search: true }
         corporate-emission: { search: true }
         financed-emission: { search: true }
-      lake: climatelake
+      lake: climate
       lake-tables: climate.emission-country,climate.emission-asset,climate.hazard-zone,climate.corporate-emission,climate.financed-emission
       mode.emission-country: effective
       mode.emission-asset: effective

@@ -35,7 +35,7 @@ data and attributes that were not found.
 |---|---|
 | Pack and kinds | pack `climate`, domain `climate`: `emission-country`, `emission-asset`, `hazard-zone`, `corporate-emission`, `financed-emission` |
 | Mnemonics | `CLEC`, `CLEA`, `CLHZ`, `CLCO`, `CLFE` |
-| Lens and home | lens `Climate`; home `climate-overview` (the landing page): emissions map, top sectors, hazard map, financed-emissions table |
+| Lens and home | lens `Climate`; home `climate-and-emissions` (the landing page): emissions map, top sectors, hazard map, financed-emissions table |
 | BI | model `climate` (country and sector emissions, hazard by region, corporate and financed emissions by sector and portfolio) in `bi/tables/climate/` |
 | Map boards | emissions by country and by admin-1, hazard rating by region, assets as points (maps from `geography` keys) |
 | Console parts | menu `Climate`, landing page, knowledge pages and glossary (scope 1/2/3, CO2e, GWP as supplied, PCAF score, attribution factor) |
@@ -74,56 +74,22 @@ See [docs/GUIDE.md](docs/GUIDE.md).
 | BI tables and model, lens, Home, console plugin, glossary and Knowledge page, CLI group | **built (declared; not run against a server)** |
 | Real public data, refresh scripts | not started |
 
-<!-- commands:begin -->
-## Commands
+## COMMANDS
 
-Everything the module exposes. The module has no server part, so it adds no REST endpoints, no Rachana functions and no MCP tools of its own in `0.1.0`; the words, the CLI group and the BI measures below are declared in `module.yaml` and `console/plugin.yaml`.
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
-### Command-bar words
-
-Type the word in the console's command box, then `<GO>`; with an id it opens that record, with `where` it filters.
-
-| Word | Kind | Opens |
-|---|---|---|
-| `CLEC` | `emission-country` | Country emissions: Emissions of one country, sector, gas and year as published by an inventory. |
-| `CLEA` | `emission-asset` | Facility emissions: Emissions of one facility, month and gas as estimated by the source; shown as supplied. |
-| `CLHZ` | `hazard-zone` | Hazard zone: A hazard rating of a country or region for one peril, scenario and horizon, as published by an index. |
-| `CLCO` | `corporate-emission` | Corporate emissions: Emissions a company reports for one year and scope, as supplied. |
-| `CLFE` | `financed-emission` | Financed emissions: Financed emissions of one exposure at a date; attribution and tonnes are supplied, never computed here. |
-| `CLM` | pack | the pack overview |
-
-Examples: `CLEC`, `CLEA where SECTOR = ...`.
-
-### Command line (`cli:` in `module.yaml`)
-
-```
-python tools/drishti.py climate-and-emissions kinds
-python tools/drishti.py climate-and-emissions lookup emission-country <id>
-python tools/drishti.py climate-and-emissions verify
-python tools/drishti.py climate-and-emissions build --lake <name or folder>
-```
-
-`kinds` lists the words (no server needed); `lookup` reads one record from a running server; `verify` checks the module's test data against its contracts; `build` loads the test data into a Delta lake (`--as-of` sets the date when a file name carries none).
-
-### Rachana, pivot and calc functions
-
-- Rachana: no function of its own. The kinds join to others by their link columns, for example `join emission-country to climate.emission-asset on EC_ID` where a link exists.
-- Pivot: the BI model `climate-and-emissions` (`bi/tables/climate/`) gives sums and counts such as `Country emissions · Emissions kt`, `Facility emissions · Facility emissions t`, `Hazard zone · Max rating`, `Corporate emissions · Reported tCO2e`, `Financed emissions · Financed tCO2e`; pivot any column of its tables.
-- Calc: none; the module only sums, counts and compares supplied figures.
-
-### API
-
-No endpoint of its own (`api.proxy` is empty in `console/plugin.yaml`; `api.prefix` is `climate-and-emissions`). Its data is read through the framework's `GET /api/v1/search?q=CLEC` and `GET /api/v1/views/emission-country/{id}`.
-
-### GenUI and MCP tools
-
-None specific to this module in `0.1.0`. Once installed, its kinds are reachable by the framework's generic Rachana tool pack like any kind; module-specific tools are planned only if a need appears.
+| Surface | What |
+|---|---|
+| Command-bar words | `CLEC`, `CLEA`, `CLHZ`, `CLCO`, `CLFE` |
+| CLI group | `python tools/drishti.py climate-and-emissions <command>`: `kinds`, `lookup`, `build`, `verify` |
 
 <!-- commands:end -->
 
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
+
 ## Landing page (planned; framework support comes in i9f)
 
-`module.yaml` declares `landing: home:climate-overview   # emissions map and hazard map`. `module climate-and-emissions` and the UI module
+`module.yaml` declares `landing: home:climate-and-emissions   # emissions map and hazard map`. `module climate-and-emissions` and the UI module
 switcher open it, respecting per-user activation and entitlements.
 
 The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run or a package build stages a copy of the manifest without it. The conformance harness also stages it without the hard dependency on `geography` (it loads one module at a time), which is why C11, C13 and C14 are run on that copy.

@@ -96,7 +96,7 @@ connectors:
         order-line: { search: true }
         shipment: { search: true }
         stock: { search: true }
-      lake: supplylake
+      lake: supply-chain
       lake-tables: supply-chain.supplier,supply-chain.item,supply-chain.node,supply-chain.order-line,supply-chain.shipment,supply-chain.stock
       mode.supplier: effective
       mode.item: effective

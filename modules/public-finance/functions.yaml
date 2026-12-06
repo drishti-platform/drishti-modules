@@ -1,0 +1,20 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The command catalogue of this module (docs/MODULE_STANDARD.md, section 4). The calc: and engines: sections are GENERATED from the code
+# (python tools/functions_doc.py <id>) and never edited; the other sections are authored.
+
+format: 1
+functions:
+  - {word: PFJU, about: Jurisdiction, opens: "kind:jurisdiction"}
+  - {word: PFBL, about: "Budget line", opens: "kind:budget-line"}
+  - {word: PFSP, about: Spending, opens: "kind:spending"}
+  - {word: PFDB, about: Debt, opens: "kind:debt"}
+  - {word: PFAW, about: Award, opens: "kind:award"}
+cli: {group: public-finance, file: "cli/public_finance_cli.py", commands: [kinds, lookup, build, verify]}

@@ -84,7 +84,7 @@ connectors:
         movement: { search: true }
         absence: { search: true }
         pay-band: { search: true }
-      lake: workforcelake
+      lake: workforce
       lake-tables: workforce.org-unit,workforce.headcount,workforce.movement,workforce.absence,workforce.pay-band
       mode.org-unit: effective
       mode.headcount: effective

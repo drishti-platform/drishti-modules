@@ -122,13 +122,13 @@ the supplied values; the module only sums, groups and compares them.
 | `tools/refresh_edgar.py` | emission-country | annual | attribution (re-check) |
 | `tools/refresh_climate_trace.py` | emission-asset | monthly (selected sectors) | CC BY 4.0 (re-check) |
 | `tools/refresh_hazard_indices.py` | hazard-zone | annual | open with attribution (re-check) |
-| `tools/generate_climate.py` (seeded) | corporate-emission, financed-emission | on demand | synthetic |
+| `tools/generate_data.py` (seeded) | corporate-emission, financed-emission | on demand | synthetic |
 
 One script per source; none is combined. Licences are the owner's understanding and are re-checked before any data is committed.
 
 ## Loading
 
-1. Scripts and the generator write `${module.dir}/data/testdata/climate/<kind>/<YYYY-MM-DD>.jsonl.gz`.
+1. Scripts and the generator write `${module.dir}/data/testdata/climate/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`.
 2. `module data climate-and-emissions build` loads Delta tables `climate.<kind>` under the named lake.
 3. The pack's delta connector (layout `business_date` plus key) serves them; tests run with the demo connector off.
 

@@ -10,7 +10,7 @@
 # Data contract of the hazard-zone kind (command CLHZ).
 kind: hazard-zone
 mnemonic: CLHZ
-pack: climate
+pack: climate-and-emissions
 version: '1.0'
 class: fundamental
 status: draft

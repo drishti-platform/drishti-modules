@@ -1,0 +1,20 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The command catalogue of this module (docs/MODULE_STANDARD.md, section 4). The calc: and engines: sections are GENERATED from the code
+# (python tools/functions_doc.py <id>) and never edited; the other sections are authored.
+
+format: 1
+functions:
+  - {word: CLEC, about: "Country emissions", opens: "kind:emission-country"}
+  - {word: CLEA, about: "Facility emissions", opens: "kind:emission-asset"}
+  - {word: CLHZ, about: "Hazard zone", opens: "kind:hazard-zone"}
+  - {word: CLCO, about: "Corporate emissions", opens: "kind:corporate-emission"}
+  - {word: CLFE, about: "Financed emissions", opens: "kind:financed-emission"}
+cli: {group: climate-and-emissions, file: "cli/climate_and_emissions_cli.py", commands: [kinds, lookup, build, verify]}

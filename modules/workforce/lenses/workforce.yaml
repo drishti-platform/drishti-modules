@@ -20,5 +20,5 @@ menus:
   placeholder: "WFOU <id>, WFHC <id> …  then <GO>"
 
 home:
-  home: workforce-overview
+  home: workforce
   sections: { stats: off, grammar: off, pipeline: off, capabilities: off, views: off }

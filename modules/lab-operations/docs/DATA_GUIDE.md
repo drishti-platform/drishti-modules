@@ -127,7 +127,7 @@ Each public source has one standalone refresh script (`tools/refresh_<source>.py
 
 ## Loading
 
-1. A generator or refresh script writes `${module.dir}/data/testdata/lab/<kind>/<YYYY-MM-DD>.jsonl.gz` (one file per business date).
+1. A generator or refresh script writes `${module.dir}/data/testdata/lab/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz` (one file per business date).
 2. `module data lab-operations build` loads them into Delta tables `lab.<kind>` under the named lake.
 3. The pack's delta connector (declared in `pack.yaml`, enabled by the lake switch, `layout` columns `business_date` plus the key) serves the tables; tests run with the demo connector off.
 

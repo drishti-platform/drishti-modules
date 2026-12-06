@@ -110,13 +110,13 @@ debt is a daily series. Presence: R required, O optional. Common columns: `busin
 | `tools/refresh_fiscal_data.py` | debt, budget-line (US) | daily (debt), annual | open (re-check) |
 | `tools/refresh_open_canada.py` | award (Canada) | quarterly | OGL Canada (re-check) |
 | `tools/refresh_ted.py` | award (EU) | weekly | attribution (re-check) |
-| `tools/generate_public_finance.py` (seeded) | all kinds, synthetic | on demand | synthetic |
+| `tools/generate_data.py` (seeded) | all kinds, synthetic | on demand | synthetic |
 
 One script per source, never combined. Terms are the owner's understanding, re-checked before data is committed. IMF data is excluded.
 
 ## Loading
 
-JSONL at `${module.dir}/data/testdata/public-finance/<kind>/<YYYY-MM-DD>.jsonl.gz`, `module data public-finance build` into Delta
+JSONL at `${module.dir}/data/testdata/public-finance/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`, `module data public-finance build` into Delta
 `public-finance.<kind>`, then the pack's delta connector; tests run with the demo connector off.
 
 Example line (`award`):

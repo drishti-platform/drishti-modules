@@ -8,13 +8,13 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 # The module's landing Home (module.yaml landing), made from the generic Home template (docs/architecture/ROLE_HOME_SUTRAS.md 7).
-home: supply-chain-overview
+home: supply-chain
 title: Supply chain overview
 description: "OTIF, late lines, stock below cover and the network, from supplied data"
 modules: [ supply-chain ]
 template: home@1
 arrange: allow
-measures: supply-chain-overview.measures.yaml
+measures: supply-chain.measures.yaml
 layout: cockpit
 layouts:
   cockpit:

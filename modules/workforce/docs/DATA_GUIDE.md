@@ -103,13 +103,13 @@ business day. Presence: R required, O optional. Common columns: `business_date`,
 
 | Script | Output | Cadence | Terms |
 |---|---|---|---|
-| `tools/generate_workforce.py` (seeded, planned) | all five kinds | on demand | synthetic |
+| `tools/generate_data.py` (seeded, planned) | all five kinds | on demand | synthetic |
 
 No public source, no refresh script.
 
 ## Loading
 
-JSONL at `${module.dir}/data/testdata/workforce/<kind>/<YYYY-MM-DD>.jsonl.gz`, `module data workforce build` into Delta `workforce.<kind>`, then the
+JSONL at `${module.dir}/data/testdata/workforce/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`, `module data workforce build` into Delta `workforce.<kind>`, then the
 pack's delta connector; tests run with the demo connector off.
 
 Example line (`headcount`):

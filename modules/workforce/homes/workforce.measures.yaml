@@ -8,7 +8,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 # What the Home follows: the freshness of this module's tables (the platform's own counts).
-home: climate-overview
+home: workforce
 reference: { cut-off: "17:00", zone: site, day: previous-business-day }
 kpis:
   - { label: Tables tracked, engine: platform, measure: KINDS, fmt: count, open: "LOADS" }
@@ -21,8 +21,8 @@ exceptions:
   - { when: load-failed, severity: medium, text: "{subject} failed the load check", open: "LOADS" }
   - { when: kind-behind, severity: low, text: "{subject} is {value} business days behind", open: "LOADS {subject}" }
 mnemonics:
-  - { mnemonic: "CLEC", about: "Country emissions" }
-  - { mnemonic: "CLEA", about: "Facility emissions" }
-  - { mnemonic: "CLHZ", about: "Hazard zone" }
-  - { mnemonic: "CLCO", about: "Corporate emissions" }
-  - { mnemonic: "CLFE", about: "Financed emissions" }
+  - { mnemonic: "WFOU", about: "Organisation unit" }
+  - { mnemonic: "WFHC", about: "Headcount" }
+  - { mnemonic: "WFMV", about: "Movement" }
+  - { mnemonic: "WFAB", about: "Absence" }
+  - { mnemonic: "WFPB", about: "Pay band" }

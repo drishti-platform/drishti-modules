@@ -35,7 +35,7 @@ and are organisations; the module does not match them to other parties by fuzzy 
 |---|---|
 | Pack and kinds | pack `public-finance`, domain `public-finance`: `jurisdiction`, `budget-line`, `spending`, `debt`, `award` |
 | Mnemonics | `PFJU`, `PFBL`, `PFSP`, `PFDB`, `PFAW` |
-| Lens and home | lens `Public finance`; home `public-finance-overview` (landing): budget by function, spending trend, debt, awards map |
+| Lens and home | lens `Public finance`; home `public-finance` (landing): budget by function, spending trend, debt, awards map |
 | BI | model `public-finance` in `bi/tables/public-finance/` |
 | Map boards | awards and spending by country, state or province (admin-1) |
 | Refresh scripts | one per source (see the DATA_GUIDE) |
@@ -73,55 +73,21 @@ Administrators install `public-finance-<version>.dmod`; users activate it. See [
 | BI tables and model, lens, Home, console plugin, glossary and Knowledge page, CLI group | **built (declared; not run against a server)** |
 | Real refresh scripts | not started (audit first) |
 
-<!-- commands:begin -->
-## Commands
+## COMMANDS
 
-Everything the module exposes. The module has no server part, so it adds no REST endpoints, no Rachana functions and no MCP tools of its own in `0.1.0`; the words, the CLI group and the BI measures below are declared in `module.yaml` and `console/plugin.yaml`.
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
-### Command-bar words
-
-Type the word in the console's command box, then `<GO>`; with an id it opens that record, with `where` it filters.
-
-| Word | Kind | Opens |
-|---|---|---|
-| `PFJU` | `jurisdiction` | Jurisdiction: A government whose finances are shown. |
-| `PFBL` | `budget-line` | Budget line: A budget amount by function, year and type, as published. |
-| `PFSP` | `spending` | Spending: Spending of an agency in a month, as published. |
-| `PFDB` | `debt` | Debt: Debt outstanding of a jurisdiction by instrument at a date. |
-| `PFAW` | `award` | Award: A procurement or grant award, one row per original and per modification. |
-| `PFN` | pack | the pack overview |
-
-Examples: `PFJU`, `PFBL where FISCAL_YEAR = ...`.
-
-### Command line (`cli:` in `module.yaml`)
-
-```
-python tools/drishti.py public-finance kinds
-python tools/drishti.py public-finance lookup jurisdiction <id>
-python tools/drishti.py public-finance verify
-python tools/drishti.py public-finance build --lake <name or folder>
-```
-
-`kinds` lists the words (no server needed); `lookup` reads one record from a running server; `verify` checks the module's test data against its contracts; `build` loads the test data into a Delta lake (`--as-of` sets the date when a file name carries none).
-
-### Rachana, pivot and calc functions
-
-- Rachana: no function of its own. The kinds join to others by their link columns, for example `join jurisdiction to public-finance.budget-line on JURISDICTION_ID` where a link exists.
-- Pivot: the BI model `public-finance` (`bi/tables/public-finance/`) gives sums and counts such as `Jurisdiction · Jurisdictions`, `Budget line · Budget amount`, `Spending · Obligated`, `Debt · Outstanding`, `Award · Awarded`; pivot any column of its tables.
-- Calc: none; the module only sums, counts and compares supplied figures.
-
-### API
-
-No endpoint of its own (`api.proxy` is empty in `console/plugin.yaml`; `api.prefix` is `public-finance`). Its data is read through the framework's `GET /api/v1/search?q=PFJU` and `GET /api/v1/views/jurisdiction/{id}`.
-
-### GenUI and MCP tools
-
-None specific to this module in `0.1.0`. Once installed, its kinds are reachable by the framework's generic Rachana tool pack like any kind; module-specific tools are planned only if a need appears.
+| Surface | What |
+|---|---|
+| Command-bar words | `PFJU`, `PFBL`, `PFSP`, `PFDB`, `PFAW` |
+| CLI group | `python tools/drishti.py public-finance <command>`: `kinds`, `lookup`, `build`, `verify` |
 
 <!-- commands:end -->
 
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
+
 ## Landing page (planned; framework support comes in i9f)
 
-`landing: home:public-finance-overview   # budget, spending, debt, awards map`. `module public-finance` and the UI switcher open it, respecting activation and entitlements.
+`landing: home:public-finance   # budget, spending, debt, awards map`. `module public-finance` and the UI switcher open it, respecting activation and entitlements.
 
 The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run or a package build stages a copy of the manifest without it.

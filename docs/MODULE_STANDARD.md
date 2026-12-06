@@ -38,7 +38,7 @@ modules/<id>/
   bi/tables/<domain>/    *.table.yaml, *.model.yaml        (bi/reports/*.report.yaml optional)
   lenses/<id>.yaml       its lens
   homes/<id>.home.yaml, <id>.measures.yaml                 (<id>.panels.yaml optional); flat; the Home id is the module id
-  console/plugin.yaml, pivot-presets.yaml                  (templates/, static/ optional; statics named drishti_<id>_*)
+  console/plugin.yaml, pivot-presets.yaml                  (pivot-presets.yaml when it has pivot words; templates/, static/ optional; statics named drishti_<id>_*)
   cli/<id>_cli.py        the one CLI group; group name = id
   docs/                  GUIDE.md DATA_GUIDE.md TUTORIAL.md help.yaml knowledge/<id>.md knowledge/glossary.yaml  (img/ optional)
   tests/                 <id>.acceptance.yaml, test_<id>_<topic>.py, conftest.py

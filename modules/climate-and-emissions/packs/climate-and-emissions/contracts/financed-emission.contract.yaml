@@ -10,7 +10,7 @@
 # Data contract of the financed-emission kind (command CLFE).
 kind: financed-emission
 mnemonic: CLFE
-pack: climate
+pack: climate-and-emissions
 version: '1.0'
 class: transactional
 status: draft

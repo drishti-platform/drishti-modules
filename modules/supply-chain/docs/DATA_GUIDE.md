@@ -124,14 +124,14 @@ in the BI model from the supplied columns and are not stored.
 
 | Script | Output | Cadence |
 |---|---|---|
-| `tools/generate_supply_chain.py` (seeded, planned) | all six kinds | on demand |
+| `tools/generate_data.py` (seeded, planned) | all six kinds | on demand |
 | customer export loader (`module data ... load`) | order-line, shipment, stock, reference kinds | daily |
 
 No public-data refresh script in version 0.1.0.
 
 ## Loading
 
-JSONL at `${module.dir}/data/testdata/supply-chain/<kind>/<YYYY-MM-DD>.jsonl.gz`, then `module data supply-chain build` into Delta
+JSONL at `${module.dir}/data/testdata/supply-chain/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`, then `module data supply-chain build` into Delta
 `supply-chain.<kind>`, then the pack's delta connector (layout `business_date` plus key); tests run with the demo connector off.
 
 Example line (`order-line`):

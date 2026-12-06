@@ -25,7 +25,7 @@ rachana: '>=1.0'
 contracts: '>=1.0'
 plugin-api: '>=2.0'
 elements: '>=3.6 <4'
-landing: home:climate-overview   # the Home that opens first for `module climate-and-emissions` and in the module switcher (framework support comes in i9f)
+landing: home:climate-and-emissions   # the Home that opens first for `module climate-and-emissions` and in the module switcher (framework support comes in i9f)
 requires:
   geography: ">=0.1 <1"
   optional:
@@ -33,7 +33,7 @@ requires:
     reference-data: ">=1.0 <2"
 provides:
   kinds:
-    climate:
+    climate-and-emissions:
     - emission-country
     - emission-asset
     - hazard-zone
@@ -42,7 +42,7 @@ provides:
 packs:
   folder: packs
   list:
-  - climate
+  - climate-and-emissions
 data:
   needs: data/needs.yaml
 cli:

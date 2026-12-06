@@ -55,7 +55,7 @@ python tools/drishti.py workforce build --lake <name or folder>           # the 
 python tools/drishti.py workforce build --lake <name or folder> --as-of 2026-12-01   # the date when a file name carries none
 ```
 
-The test data is JSONL under `data/testdata/workforce/<kind>/<YYYY-MM-DD>.jsonl.gz`, written by `tools/generate_*.py` (seeded; the same seed gives the same files).
+The test data is JSONL under `data/testdata/workforce/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`, written by `tools/generate_data.py` (seeded; the same seed gives the same files).
 `build` writes the Delta tables partitioned by `business_date`. Your own data goes in the same layout (one JSONL file per kind and date). The lake is the
 one you name (declared in your `.ini`, or a folder); the module names no folder.
 
@@ -86,8 +86,7 @@ python tools/drishti.py cmd WFMV --filter "MOVEMENT_TYPE=leave,YEAR=2026"
 An empty unit means no snapshot on or before the date: the message names the date and kind. Groups under the minimum size are suppressed
 (planned). The module never ranks, scores or predicts individuals.
 
-<!-- commands:begin -->
-## Commands
+## COMMANDS
 
 Everything the module exposes. The module has no server part, so it adds no REST endpoints, no Rachana functions and no MCP tools of its own in `0.1.0`; the words, the CLI group and the BI measures below are declared in `module.yaml` and `console/plugin.yaml`.
 
@@ -131,8 +130,12 @@ No endpoint of its own (`api.proxy` is empty in `console/plugin.yaml`; `api.pref
 
 None specific to this module in `0.1.0`. Once installed, its kinds are reachable by the framework's generic Rachana tool pack like any kind; module-specific tools are planned only if a need appears.
 
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
+
+This module has no calc functions and no engines of its own.
+
 <!-- commands:end -->
 
 ## Landing page (planned; framework support comes in i9f)
 
-`landing: home:workforce-overview`. UI: module switcher. CLI: `module workforce`. If not installed, not entitled or not activated, the reason is given.
+`landing: home:workforce`. UI: module switcher. CLI: `module workforce`. If not installed, not entitled or not activated, the reason is given.

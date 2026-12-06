@@ -72,7 +72,7 @@ connectors:
         spending: { search: true }
         debt: { search: true }
         award: { search: true }
-      lake: pubfinlake
+      lake: public-finance
       lake-tables: public-finance.jurisdiction,public-finance.budget-line,public-finance.spending,public-finance.debt,public-finance.award
       mode.jurisdiction: effective
       mode.budget-line: effective

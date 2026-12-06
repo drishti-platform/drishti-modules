@@ -7,11 +7,11 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# The supplylake lake of the supply-chain module: Delta tables <domain>/<kind> under the lake root, partitioned by business_date (docs/DATA_GUIDE.md).
+# The supply-chain lake of the supply-chain module: Delta tables <domain>/<kind> under the lake root, partitioned by business_date (docs/DATA_GUIDE.md).
 # The root comes from the app's .ini ([lake.*] root) or the data folder; nothing loaded here is committed.
-lake: supplylake
+lake: supply-chain
 format: delta
-root: ${lake.data.dir:${drishti.data.dir}}/delta/supplylake
+root: ${lake.data.dir:${drishti.data.dir}}/delta/supply-chain
 defaults: {load-mode: replace}
 tables:
   supply-chain.supplier:

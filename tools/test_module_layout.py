@@ -136,6 +136,9 @@ def check(mid: str) -> list[P]:
     for n in need:
         if n not in fs:
             add("L04", n, "required file is missing")
+    pp = (man.get("console") or {}).get("pivot-presets")
+    if pp and pp not in fs:
+        add("L04", pp, "named by module.yaml console.pivot-presets but missing")
     # L05
     if has_java and has_py:
         add("L05", "", "both java/ and python/")

@@ -1,5 +1,5 @@
 ---
-pack: climate
+pack: climate-and-emissions
 module: climate-and-emissions
 domain: climate
 version: 0.1.0

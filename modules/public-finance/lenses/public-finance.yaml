@@ -20,5 +20,5 @@ menus:
   placeholder: "PFJU <id>, PFBL <id> …  then <GO>"
 
 home:
-  home: public-finance-overview
+  home: public-finance
   sections: { stats: off, grammar: off, pipeline: off, capabilities: off, views: off }

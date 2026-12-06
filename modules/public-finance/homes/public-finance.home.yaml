@@ -8,13 +8,13 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 # The module's landing Home (module.yaml landing), made from the generic Home template (docs/architecture/ROLE_HOME_SUTRAS.md 7).
-home: workforce-overview
-title: Workforce overview
-description: "Headcount, joiners and leavers, absence and band mix; synthetic data only"
-modules: [ workforce ]
+home: public-finance
+title: Public finance overview
+description: "Budget by function, spending, debt and awards on the map"
+modules: [ public-finance ]
 template: home@1
 arrange: allow
-measures: workforce-overview.measures.yaml
+measures: public-finance.measures.yaml
 layout: cockpit
 layouts:
   cockpit:

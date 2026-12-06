@@ -20,5 +20,5 @@ menus:
   placeholder: "SCSU <id>, SCIT <id> …  then <GO>"
 
 home:
-  home: supply-chain-overview
+  home: supply-chain
   sections: { stats: off, grammar: off, pipeline: off, capabilities: off, views: off }

@@ -14,27 +14,27 @@ title: Climate and emissions
 routes:
 - id: clec
   path: /climate-and-emissions/emission-country/{id}
-  sutra: climate/emission-country
+  sutra: climate-and-emissions/emission-country
   function: CLEC
   title: Country emissions
 - id: clea
   path: /climate-and-emissions/emission-asset/{id}
-  sutra: climate/emission-asset
+  sutra: climate-and-emissions/emission-asset
   function: CLEA
   title: Facility emissions
 - id: clhz
   path: /climate-and-emissions/hazard-zone/{id}
-  sutra: climate/hazard-zone
+  sutra: climate-and-emissions/hazard-zone
   function: CLHZ
   title: Hazard zone
 - id: clco
   path: /climate-and-emissions/corporate-emission/{id}
-  sutra: climate/corporate-emission
+  sutra: climate-and-emissions/corporate-emission
   function: CLCO
   title: Corporate emissions
 - id: clfe
   path: /climate-and-emissions/financed-emission/{id}
-  sutra: climate/financed-emission
+  sutra: climate-and-emissions/financed-emission
   function: CLFE
   title: Financed emissions
 home:

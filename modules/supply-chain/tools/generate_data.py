@@ -27,11 +27,11 @@ MAX_ROWS = 10000   # the committed sample never exceeds this per kind
 
 
 def write_kind(out, domain, kind, day, rows, source="synthetic"):
-    """Writes <out>/<domain>/<kind>/<day>.jsonl.gz: one JSON object per line, UTF-8 (the data conventions' test-data layout)."""
+    """Writes <out>/<domain>/<kind>/<kind>.<day>.jsonl.gz: one JSON object per line, UTF-8 (the data conventions' test-data layout)."""
     rows = rows[:MAX_ROWS]
     folder = os.path.join(out, domain, kind)
     os.makedirs(folder, exist_ok=True)
-    with gzip.open(os.path.join(folder, day + ".jsonl.gz"), "wt", encoding="utf-8", newline="\n") as f:
+    with gzip.open(os.path.join(folder, kind + "." + day + ".jsonl.gz"), "wt", encoding="utf-8", newline="\n") as f:
         for r in rows:
             r = dict(r)
             r["business_date"] = day

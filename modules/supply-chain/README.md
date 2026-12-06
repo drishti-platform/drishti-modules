@@ -35,7 +35,7 @@ supplied, the line is reported as "not measurable" with the missing attribute na
 |---|---|
 | Pack and kinds | pack `supply-chain`, domain `supply-chain`: `supplier`, `item`, `node`, `order-line`, `shipment`, `stock` |
 | Mnemonics | `SCSU`, `SCIT`, `SCND`, `SCOL`, `SCSH`, `SCST` |
-| Lens and home | lens `Supply chain`; home `supply-chain-overview` (landing): OTIF trend, late lines, stock below cover, map of nodes and lanes |
+| Lens and home | lens `Supply chain`; home `supply-chain` (landing): OTIF trend, late lines, stock below cover, map of nodes and lanes |
 | BI | model `supply-chain` in `bi/tables/supply-chain/`: OTIF by supplier, item group and lane; lead time (supplied dates, aggregated); stock by node |
 | Map boards | nodes by country and admin-1, shipment lanes (origin to destination) |
 | Live tables | open shipments and late order lines (planned, on the framework's live result-set engine) |
@@ -71,56 +71,21 @@ Administrators install `supply-chain-<version>.dmod`; users activate it. See [do
 | BI tables and model, lens, Home, console plugin, glossary and Knowledge page, CLI group | **built (declared; not run against a server)** |
 | Live tables | planned later |
 
-<!-- commands:begin -->
-## Commands
+## COMMANDS
 
-Everything the module exposes. The module has no server part, so it adds no REST endpoints, no Rachana functions and no MCP tools of its own in `0.1.0`; the words, the CLI group and the BI measures below are declared in `module.yaml` and `console/plugin.yaml`.
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
-### Command-bar words
-
-Type the word in the console's command box, then `<GO>`; with an id it opens that record, with `where` it filters.
-
-| Word | Kind | Opens |
-|---|---|---|
-| `SCSU` | `supplier` | Supplier: A supplier of the customer. |
-| `SCIT` | `item` | Item: A stock item. |
-| `SCND` | `node` | Network node: A plant, warehouse, store, port or site of the network. |
-| `SCOL` | `order-line` | Order line: One line of an order with its promised and delivered dates and quantities. |
-| `SCSH` | `shipment` | Shipment: One shipment (or the part of it for one order line). |
-| `SCST` | `stock` | Stock position: Stock of one item at one node on one day. |
-| `SCH` | pack | the pack overview |
-
-Examples: `SCSU`, `SCIT where ITEM_GROUP = ...`.
-
-### Command line (`cli:` in `module.yaml`)
-
-```
-python tools/drishti.py supply-chain kinds
-python tools/drishti.py supply-chain lookup supplier <id>
-python tools/drishti.py supply-chain verify
-python tools/drishti.py supply-chain build --lake <name or folder>
-```
-
-`kinds` lists the words (no server needed); `lookup` reads one record from a running server; `verify` checks the module's test data against its contracts; `build` loads the test data into a Delta lake (`--as-of` sets the date when a file name carries none).
-
-### Rachana, pivot and calc functions
-
-- Rachana: no function of its own. The kinds join to others by their link columns, for example `join supplier to supply-chain.item on SUPPLIER_ID` where a link exists.
-- Pivot: the BI model `supply-chain` (`bi/tables/supply-chain/`) gives sums and counts such as `Supplier · Suppliers`, `Item · Items`, `Network node · Nodes`, `Order line · Ordered qty`, `Shipment · Shipped qty`, `Stock position · On hand`; pivot any column of its tables.
-- Calc: none; the module only sums, counts and compares supplied figures.
-
-### API
-
-No endpoint of its own (`api.proxy` is empty in `console/plugin.yaml`; `api.prefix` is `supply-chain`). Its data is read through the framework's `GET /api/v1/search?q=SCSU` and `GET /api/v1/views/supplier/{id}`.
-
-### GenUI and MCP tools
-
-None specific to this module in `0.1.0`. Once installed, its kinds are reachable by the framework's generic Rachana tool pack like any kind; module-specific tools are planned only if a need appears.
+| Surface | What |
+|---|---|
+| Command-bar words | `SCSU`, `SCIT`, `SCND`, `SCOL`, `SCSH`, `SCST` |
+| CLI group | `python tools/drishti.py supply-chain <command>`: `kinds`, `lookup`, `build`, `verify` |
 
 <!-- commands:end -->
 
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
+
 ## Landing page (planned; framework support comes in i9f)
 
-`landing: home:supply-chain-overview   # OTIF and the network map`. `module supply-chain` and the UI switcher open it, respecting activation and entitlements.
+`landing: home:supply-chain   # OTIF and the network map`. `module supply-chain` and the UI switcher open it, respecting activation and entitlements.
 
 The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run or a package build stages a copy of the manifest without it. The conformance harness also stages it without the hard dependency on `geography` (it loads one module at a time), which is why C11, C13 and C14 are run on that copy.

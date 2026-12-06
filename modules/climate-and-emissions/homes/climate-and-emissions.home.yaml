@@ -8,13 +8,13 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 # The module's landing Home (module.yaml landing), made from the generic Home template (docs/architecture/ROLE_HOME_SUTRAS.md 7).
-home: climate-overview
+home: climate-and-emissions
 title: Climate overview
 description: "Emissions and hazard by place, financed emissions by sector; every figure as supplied"
 modules: [ climate-and-emissions ]
 template: home@1
 arrange: allow
-measures: climate-overview.measures.yaml
+measures: climate-and-emissions.measures.yaml
 layout: cockpit
 layouts:
   cockpit:

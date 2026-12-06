@@ -25,7 +25,7 @@ rachana: '>=1.0'
 contracts: '>=1.0'
 plugin-api: '>=2.0'
 elements: '>=3.6 <4'
-landing: home:workforce-overview   # the Home that opens first for `module workforce` and in the module switcher (framework support comes in i9f)
+landing: home:workforce   # the Home that opens first for `module workforce` and in the module switcher (framework support comes in i9f)
 requires:
   optional:
     geography: ">=0.1 <1"
