@@ -12,7 +12,7 @@
 
 > **Built in 0.1.0** (contracts, synthetic test data and its generator, lake form, connector); the **real-source refresh scripts are
 > planned**. The tables below are the shipped contracts (`packs/energy-markets/contracts/`), generated from them. General rules (JSONL then
-> Delta then connector, `business_date`, as-of, contract attributes) are in [../../../docs/DATA_CONVENTIONS.md](../../../docs/DATA_CONVENTIONS.md).
+> Delta then connector, `business_date`, as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
 **Domain folder:** `energy`. **Lake tables:** `energy.energy-hub`, `energy.power-price`, `energy.power-load`,
 `energy.generation-mix`, `energy.gas-price`, `energy.gas-storage`, `energy.outage`.

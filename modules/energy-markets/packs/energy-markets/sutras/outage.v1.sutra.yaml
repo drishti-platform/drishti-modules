@@ -74,10 +74,6 @@ panels:
       - {label: Start ts utc, bind: $.START_TS_UTC}
       - {label: End ts utc, bind: $.END_TS_UTC}
       - {label: Version, bind: $.VERSION}
-      - {label: Source, bind: $.Source}
-      - {label: Synthetic generator, bind: $.Synthetic generator}
-      - {label: Eia open data, bind: $.EIA Open Data}
-      - {label: Entso-e, bind: $.ENTSO-E}
   - {use: "source-footer@1"}
 keys:
   F9: raw

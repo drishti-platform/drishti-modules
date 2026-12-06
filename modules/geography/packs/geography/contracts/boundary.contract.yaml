@@ -44,11 +44,6 @@ fields:
     enum: [110m, 50m, 10m]
   - {name: GEOJSON, type: record, presence: required, description: "simplified geometry as a GeoJSON object (one row per region, so the table is kept small enough for the map layer)"}
   - {name: POINT_COUNT, type: integer, presence: required, description: "vertices after simplification, for size checks"}
-  - {name: Source script (built, type: text, presence: optional, description: Terms}
-  - {name: "tools/`)", type: text, presence: optional, description: Terms}
-  - {name: refresh_natural_earth.py, type: text, presence: optional, description: "Natural Earth public domain; GeoNames CC BY 4.0, attribute"}
-  - {name: refresh_geonames.py, type: text, presence: optional, description: "CC BY 4.0, attribute"}
-  - {name: refresh_tzdb.py, type: text, presence: optional, description: public domain}
   - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
   - {name: source, type: text, presence: required, description: Where the row came from}
   - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}

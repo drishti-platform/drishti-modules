@@ -15,7 +15,6 @@ description: "Countries with region, population and area."
 tags: [geography]
 from:
   kind: country
-  connector: geography-store
 columns:
   NAME:
     path: $.NAME

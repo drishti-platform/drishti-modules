@@ -24,7 +24,7 @@ doc:
   use-when: "You have one boundary (its id, or a link from another screen) and want to read it in full."
   avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
   data:
-    in-words: "One boundary record; the page reads BOUNDARY_ID, LEVEL, REF_ID, DETAIL, GEOJSON, POINT_COUNT, Source script (built, tools/`) and more."
+    in-words: "One boundary record; the page reads BOUNDARY_ID, LEVEL, REF_ID, DETAIL, GEOJSON, POINT_COUNT and more."
     sample-row:
       BOUNDARY_ID: GEO-B-C-AE
       LEVEL: country
@@ -58,11 +58,6 @@ panels:
       - {label: Ref id, bind: $.REF_ID}
       - {label: Detail, bind: $.DETAIL}
       - {label: Point count, bind: $.POINT_COUNT}
-      - {label: Source script (built, bind: $.Source script (built}
-      - {label: "Tools/`)", bind: "$.tools/`)"}
-      - {label: Refresh natural earth.py, bind: $.refresh_natural_earth.py}
-      - {label: Refresh geonames.py, bind: $.refresh_geonames.py}
-      - {label: Refresh tzdb.py, bind: $.refresh_tzdb.py}
   - {use: "source-footer@1"}
 keys:
   F9: raw

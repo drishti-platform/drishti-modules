@@ -42,6 +42,25 @@ graph:
     - {pattern: ^GEO-P-, kind: postal-area}
     - {pattern: "^[A-Z][A-Za-z_]+/", kind: time-zone}
     - {pattern: ^GEO-B-, kind: boundary}
+  fields:
+    CAPITAL_CITY_ID:
+      kind: city
+      label: Capital city id
+    TZ_PRIMARY:
+      kind: time-zone
+      label: Tz primary
+    BOUNDARY_ID:
+      kind: boundary
+      label: Boundary id
+    COUNTRY_ISO2:
+      kind: country
+      label: Country iso2
+    ADMIN1_ISO:
+      kind: admin1
+      label: Admin1 iso
+    TIME_ZONE:
+      kind: time-zone
+      label: Time zone
   badges:
     country: "$.COUNTRY_ISO3 + ' · ' + $.REGION"
     admin1: $.ADMIN1_ISO

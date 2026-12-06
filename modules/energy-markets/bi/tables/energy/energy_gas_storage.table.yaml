@@ -15,7 +15,6 @@ description: Weekly working gas by region against the five-year band.
 tags: [energy-markets]
 from:
   kind: gas-storage
-  connector: energy-markets-store
 columns:
   REGION:
     path: $.REGION

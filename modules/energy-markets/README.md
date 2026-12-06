@@ -1,3 +1,10 @@
+---
+module: energy-markets
+title: energy-markets
+domain: energy
+version: 0.1.0
+summary: Power and gas prices, load, generation mix, storage and outages, as operators and agencies publish them
+---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
 

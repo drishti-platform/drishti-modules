@@ -15,7 +15,6 @@ description: Hourly generation by area and fuel.
 tags: [energy-markets]
 from:
   kind: generation-mix
-  connector: energy-markets-store
 columns:
   AREA_ID:
     path: $.AREA_ID

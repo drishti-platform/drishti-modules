@@ -57,7 +57,7 @@ docs:
   readme: README.md
   help: docs/help.yaml
   guides: [docs/GUIDE.md, docs/DATA_GUIDE.md]
-  tutorials: []
+  tutorials: [docs/TUTORIAL.md]
   knowledge: docs/knowledge/energy-markets.md
   glossary: docs/knowledge/glossary.yaml
 resources:

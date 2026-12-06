@@ -46,6 +46,10 @@ graph:
     - {pattern: ^GAS-, kind: gas-price}
     - {pattern: ^GST-, kind: gas-storage}
     - {pattern: ^OUT-, kind: outage}
+  fields:
+    HUB_ID:
+      kind: energy-hub
+      label: Hub id
   badges:
     energy-hub: "$.MARKET + ' · ' + $.PRICE_UNIT"
     power-price: "fmt($.PRICE, 'amount2') + ' ' + $.PRICE_TYPE"

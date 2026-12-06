@@ -49,7 +49,7 @@ def parse_guide(path: Path, kinds: list[str]) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = {}
     cur = None
     for line in path.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"^## ([a-z0-9-]+)( |$)", line)
+        m = re.match(r"^## (\S+)( |$)", line)
         if m:
             cur = m.group(1) if m.group(1) in kinds else None
             if cur:
@@ -220,6 +220,7 @@ def pack(S: dict) -> str:
            "description": S["about"], "kinds": kinds, "sutras": "sutras",
            "mnemonics": {K["mnemonic"]: {"kind": k, "label": K["label"]} for k, K in S["kinds"].items()},
            "graph": {"id-patterns": [{"pattern": K["id_pattern"][0], "kind": k} for k, K in S["kinds"].items()],
+                     "fields": {f: {"kind": kd, "label": f.replace("_", " ").capitalize()} for K in S["kinds"].values() for f, kd in K.get("links", {}).items()},
                      "badges": {k: K["badge"] for k, K in S["kinds"].items() if K.get("badge")}},
            "connectors": {conn: {"plugin": "delta", "enabled": "${DRISHTI_LAKE_ENABLED:true}", "kinds": kinds,
                                  "settings": {"layout": {k: {"search": True} for k in kinds}, "lake": S["lake"],
@@ -308,7 +309,7 @@ def bi(S: dict) -> dict[str, str]:
         cols = {c: {"path": f"$.{c}", "type": ty, **({"format": fm} if fm else {})} for c, ty, fm in t["columns"]}
         out[f"{t['name']}.table.yaml"] = HEADER + dump({"rachana": 3, "table": f"bi.{t['name']}", "version": "1.0.0", "title": t["title"],
                                                          "description": t["description"], "tags": [S["id"]],
-                                                         "from": {"kind": t["kind"], "connector": f"{S['id']}-store"}, "columns": cols,
+                                                         "from": {"kind": t["kind"]}, "columns": cols,
                                                          "refresh": {"on-load": True}, "materialize": "on-load"})
     for m in S["bi"]["models"]:
         out[f"{m['name']}.model.yaml"] = HEADER + dump({"rachana": 3, "model": m["name"], "version": "1.0.0", "title": m["title"],
@@ -348,7 +349,7 @@ def acceptance(S: dict) -> str:
 
 def help_yaml(S: dict) -> str:
     return HEADER + dump({"sections": [{"id": S["id"], "title": S["title"],
-                                        "pages": [{"title": f"{S['id']}: the guide", "file": "GUIDE.md"}, {"title": f"{S['id']}: the data guide", "file": "DATA_GUIDE.md"}]}]})
+                                        "pages": [{"title": f"{S['id']}: the guide", "file": "GUIDE.md"}, {"title": f"{S['id']}: the tutorial", "file": "TUTORIAL.md"}, {"title": f"{S['id']}: the data guide", "file": "DATA_GUIDE.md"}]}]})
 
 
 def module_yaml(S: dict) -> str:
@@ -363,7 +364,7 @@ def module_yaml(S: dict) -> str:
            "functions": [{"word": K["mnemonic"]} for K in S["kinds"].values()],
            "cli": [f"cli/{S['id'].replace('-', '_')}_cli.py"], "lenses": f"lenses/{S['id']}.yaml",
            "home": {"home": S["home"], "file": f"homes/{S['home']}.home.yaml"},
-           "docs": {"readme": "README.md", "help": "docs/help.yaml", "guides": ["docs/GUIDE.md", "docs/DATA_GUIDE.md"], "tutorials": [],
+           "docs": {"readme": "README.md", "help": "docs/help.yaml", "guides": ["docs/GUIDE.md", "docs/DATA_GUIDE.md"], "tutorials": ["docs/TUTORIAL.md"],
                     "knowledge": f"docs/knowledge/{S['id']}.md", "glossary": "docs/knowledge/glossary.yaml"},
            "resources": {"memory-mb": 64}}
     return HEADER + dump(doc)
@@ -395,6 +396,7 @@ def pom(S: dict, sdk_pin: str) -> str:
   <groupId>com.ash.drishti.modules</groupId>
   <artifactId>{S['id']}</artifactId>
   <version>{S['version']}</version>
+  <packaging>pom</packaging>
   <name>{S['id']}</name>
   <properties>
     <!-- a content-only module: its .dmod content is this folder itself (the parent's default is two folders up, for java/<project>) -->
@@ -405,6 +407,18 @@ def pom(S: dict, sdk_pin: str) -> str:
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
+        <executions>
+          <!-- no java/ part, so no --jar: the packer packs this folder alone -->
+          <execution>
+            <id>drishti-assemble</id>
+            <configuration>
+              <arguments>
+                <argument>-jar</argument><argument>${{drishti.server.jar}}</argument><argument>module</argument><argument>pack</argument>
+                <argument>${{drishti.dmod.source}}</argument><argument>--out</argument><argument>${{project.build.directory}}/dmod</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
   </build>

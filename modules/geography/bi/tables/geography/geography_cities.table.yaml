@@ -15,7 +15,6 @@ description: "Cities with country, region and population."
 tags: [geography]
 from:
   kind: city
-  connector: geography-store
 columns:
   NAME:
     path: $.NAME

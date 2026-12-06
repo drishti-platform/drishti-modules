@@ -12,7 +12,7 @@
 
 > **Built in 0.1.0** (contracts, test data, refresh scripts, lake form, connector). The tables and columns below are the shipped contracts
 > (`packs/geography/contracts/`), generated from these tables. General rules (JSONL then Delta then connector, `business_date` partition,
-> as-of history, contract field attributes) are in [../../../docs/DATA_CONVENTIONS.md](../../../docs/DATA_CONVENTIONS.md) and are not repeated here.
+> as-of history, contract field attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository and are not repeated here.
 
 **Domain folder:** `geography`. **Lake tables:** `geography.country`, `geography.admin1`, `geography.city`, `geography.postal-area`,
 `geography.time-zone`, `geography.boundary`. All are **reference snapshots** (full set per refresh date), partitioned by `business_date`.

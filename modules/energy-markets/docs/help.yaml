@@ -12,4 +12,5 @@ sections:
     title: Energy markets
     pages:
       - {title: "energy-markets: the guide", file: GUIDE.md}
+      - {title: "energy-markets: the tutorial", file: TUTORIAL.md}
       - {title: "energy-markets: the data guide", file: DATA_GUIDE.md}

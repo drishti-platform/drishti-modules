@@ -15,7 +15,6 @@ description: "Hourly load and the operator's forecast by area."
 tags: [energy-markets]
 from:
   kind: power-load
-  connector: energy-markets-store
 columns:
   AREA_ID:
     path: $.AREA_ID

@@ -1,3 +1,10 @@
+---
+module: geography
+title: geography
+domain: geography
+version: 0.1.0
+summary: Countries, admin-1 regions, cities, postal areas and time zones: the join keys of every map
+---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
 

@@ -12,4 +12,5 @@ sections:
     title: Geography
     pages:
       - {title: "geography: the guide", file: GUIDE.md}
+      - {title: "geography: the tutorial", file: TUTORIAL.md}
       - {title: "geography: the data guide", file: DATA_GUIDE.md}
