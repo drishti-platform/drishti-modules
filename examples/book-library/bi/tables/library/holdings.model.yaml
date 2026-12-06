@@ -1,0 +1,26 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: holdings
+version: "1.0.0"
+title: Holdings
+description: Titles and copies by genre.
+tags: [book-library]
+tables:
+  books:
+    table: bi.library_book
+    role: fact
+measures:
+  Titles:
+    expr: count(books)
+    description: How many titles.
+  Copies:
+    expr: sum(books.COPIES)
+    description: Copies held.

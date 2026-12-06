@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: book-library
+title: Book library
+routes:
+  - {id: libbk, path: "/book-library/book/{id}", sutra: book-library/book, function: LIBBK, title: Book}
+  - {id: libln, path: "/book-library/loan/{id}", sutra: book-library/loan, function: LIBLN, title: Loan}
+menus:
+  - menu: library
+    label: Book
+    route: libbk
+    params:
+      id: BK-00001
+    icon: book
+    desc: "A title the library holds, with its author, genre and number of copies."
+  - menu: library
+    label: Loan
+    route: libln
+    params:
+      id: LN-000001
+    icon: book
+    desc: "One loan of a book to a borrower, with its due date and, once returned, its return date and late fee."
+home:
+  cards:
+    - title: Book
+      route: libbk
+      params:
+        id: BK-00001
+      cmd: LIBBK BK-00001
+    - title: Loan
+      route: libln
+      params:
+        id: LN-000001
+      cmd: LIBLN LN-000001
+api:
+  prefix: views
+  proxy: ["GET /book/{id}", "GET /loan/{id}"]

@@ -1,0 +1,37 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  loans-by-branch:
+    title: Loans by branch
+    word: LIBBRN
+    source: bi.library_loan
+    view: loans-by-branch-default
+    views:
+      - id: loans-by-branch-default
+        name: Loans by branch
+        detail: Loans and late fees by branch
+        rows: [BRANCH]
+        columns: []
+        values:
+          - {measure: Loans, as: Loans}
+  books-by-genre:
+    title: Books by genre
+    word: LIBGEN
+    source: bi.library_book
+    view: books-by-genre-default
+    views:
+      - id: books-by-genre-default
+        name: Books by genre
+        detail: Titles and copies by genre
+        rows: [GENRE]
+        columns: []
+        values:
+          - {measure: Titles, as: Titles}
+          - {measure: Copies, as: Copies}
