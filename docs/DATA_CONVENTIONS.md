@@ -17,7 +17,7 @@ Everything here is the **planned design**, following the framework's existing pa
 
 1. **Generators and refresh scripts write JSONL only** (`.jsonl`, committed test data as `.jsonl.gz`): one JSON object per line,
    UTF-8, no CSV, no Parquet, no JSON arrays. Generating and loading are separate steps: generator -> JSONL -> loader -> Delta.
-2. **Test data** lives in the module at `${module.dir}/data/testdata/<domain>/<kind>/<YYYY-MM-DD>.jsonl.gz`, one small file per
+2. **Test data** lives in the module at `${module.dir}/data/testdata/<domain>/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz` (the loader reads the business date from `<kind>.<YYYY-MM-DD>`, or `--as-of`; timestamps carry a UTC offset or `Z`), one small file per
    business date.
 3. **The loader** (the framework's `build_demo_lakes` step, or the module's own loader tool) builds **Delta** tables under the lake root
    `${lake.root}` (a named `[lake.<name>]` section of the app's `.ini`). Iceberg is a parity alternative; nothing here is Delta-only.
