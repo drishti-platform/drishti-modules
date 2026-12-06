@@ -169,43 +169,8 @@ The **domain** (`domain:`) is separate from the id: `book-library` has domain `l
 
 ### 4.2 The module layout
 
-> **To be aligned with the module folder standard (in design).** The owner has asked for a module folder standard covering Java, Python and content
-> modules. This section follows the kernel's `module-layout.yaml` as it is today and will be revised when the standard is approved.
-
-The one standard layout is the kernel's `module-layout.yaml` (`kernel/drishti-api/.../resolution/module-layout.yaml`): the packer, the overrides view,
-`tools/test_module_layout.py` and `drishti.py setup` all read that one file. A name at the top of a module folder is either **content** (packed as it
-is), **build** (allowed, never packed) or not part of the module at all (the packer leaves it out and says so).
-
-**Content names** (packed):
-
-| Name | Holds | Required |
-|---|---|---|
-| `module.yaml` | the manifest (section 4.3) | **yes** |
-| `README.md` | what the module is (front matter first) | yes (C7) |
-| `docs/` | `help.yaml`, guides, tutorials, `knowledge/` pages and `glossary.yaml`, images; the GenUI tool suggestions `docs/genui-tools.yaml` | yes: Help, one guide, one tutorial (C7) |
-| `packs/<pack>/` | the pack: `pack.yaml`, `contracts/`, `sutras/`, `config/about.yaml`, samples, `connectors:` templates | yes when the module owns kinds (C8) |
-| `data/` | `needs.yaml` (the kinds it needs), `testdata/<domain>/<kind>/<kind>.<date>.jsonl.gz` | `needs.yaml` when `data.needs` is named |
-| `lakes/` | its lake forms: tables only, no location | no |
-| `bi/` | `tables/<domain>/*.table.yaml` and `*.model.yaml`; reports, boards, notebooks, themes under `bi/` | no |
-| `lenses/` | lens files (menus, Home, Help of a lens) | no |
-| `homes/` | `*.home.yaml`, `*.measures.yaml`, `*.panels.yaml` | no |
-| `console/` | `plugin.yaml` (format 2), `pivot-presets.yaml`, `templates/`, `pages/`, `static/` (`drishti_*` files), `java/` | when the module has pages or words |
-| `cli/` | its command group file(s) for `drishti.py <group>` | no |
-| `tests/` | `<id>.acceptance.yaml` and conformance tests (never loaded by the server) | no (recommended) |
-| `java/` | the module's jars (only jars directly in it are packed); the Maven projects are `java/<project>/` | only for a Java module |
-| `lib/` | third-party jars the module needs (declared `java.lib`) | no |
-| `python/` | Python packages for the kernel's worker pool; `wheels/` | only for a Python part |
-| `engines/`, `feeds/`, `reports/`, `settings/`, `tokens/`, `i18n/`, `elements/`, `guides/`, `connectors/`, `mappings/`, `blotters/` | engine entries, feed definitions and scripts, report definitions, settings schema and defaults, API token scopes, message bundles, the module's own Elements library, guide files, connector templates, source mappings, blotter declarations | no |
-| `functions.yaml`, `dataload.yaml` | words and their APIs; the module's inbox rules | no |
-| `NOTICES/` | `LICENSE`, `THIRD-PARTY-NOTICES.md` | no |
-
-**Build names** (allowed at the top, never packed): `pom.xml` (the Maven project), `tools/` (generators and refresh scripts; build-only), `content.yaml`
-(read by the packer, then dropped), `target/`.
-
-**Not in the layout:** `calc/` and `genui/` folders do not exist. A module's functions belong in `java/` or `python/`; its GenUI tool suggestions
-are one file, `docs/genui-tools.yaml`.
-
-Keep the folder names exact: a `homes/` file in a folder called `home/` is simply not read.
+The folder standard is [MODULE_STANDARD.md](MODULE_STANDARD.md): the tree for content, Java and Python modules, the naming, `functions.yaml`, the poms,
+the tools and the layout guard rules. This guide does not repeat it. Keep the folder names exact: a `homes/` file in a folder called `home/` is simply not read.
 
 ### 4.3 `module.yaml`
 

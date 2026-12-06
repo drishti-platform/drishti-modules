@@ -20,6 +20,23 @@ or the Drishti Shell alone, can use.
 > modules are documents only. Each module's README says what is built and what is planned; statements below about behaviour not built
 > in a module are the planned design.
 
+## Module standard
+
+Every module has the same shape ([full standard](docs/MODULE_STANDARD.md), enforced by [`tools/test_module_layout.py`](tools/test_module_layout.py)):
+
+```
+modules/<id>/
+  module.yaml  README.md  functions.yaml  pom.xml     manifest, readme, the one command catalogue, the pom
+  packs/ data/ lakes/ bi/ lenses/ homes/ console/ cli/ docs/ tests/ tools/
+  java/<id>/        Java modules only        python/<pkg>/   Python modules only (id ends in _py)
+```
+
+- One language per module: `java/` or `python/`, never both; a Python module's id ends in `_py`.
+- Ids are `[a-z0-9_]` with at least one letter; module things are named by the id, data things by the domain.
+- `functions.yaml` is the one command catalogue; code is its source and the COMMANDS docs are generated from it.
+- Tests are in `tests/` (`test_<id>_<topic>.py`); tools are `build_content.py`, `generate_data.py`, `refresh_<source>.py`.
+- Poms are templates: one root parent, three-line module poms.
+
 ## The dependency rule (one way)
 
 > Module projects can include and refer to core Drishti, but not the other way round. (Owner, 2026-12-06)
