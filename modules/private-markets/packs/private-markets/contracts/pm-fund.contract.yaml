@@ -1,0 +1,77 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: pm-fund
+mnemonic: PMKFD
+pack: private-markets
+version: "1.0"
+class: fundamental
+status: active
+title: Private fund
+description: "A private-markets fund with its strategy, vintage, general partner and size."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per private fund per business date, keyed by FUND_ID."
+key: [FUND_ID]
+id-pattern: [^PFD-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: pmarkets.pm-fund
+  partition: [business_date]
+  test-data: [data/testdata/pmarkets/pm-fund]
+fields:
+  - {name: FUND_ID, type: id, presence: required, description: "Fund id: PFD- and a number", example: PFD-0001, pattern: ^PFD-}
+  - {name: NAME, type: text, presence: required, description: Fund name (invented in the sample), example: Thornbury Capital I (invented)}
+  - name: STRATEGY
+    type: text
+    presence: required
+    description: "BUYOUT, VENTURE, GROWTH, REAL_ESTATE, INFRASTRUCTURE or PRIVATE_CREDIT (one of BUYOUT, VENTURE, GROWTH, REAL_ESTATE, INFRASTRUCTURE, PRIVATE_CREDIT)"
+    example: BUYOUT
+    enum: [BUYOUT, VENTURE, GROWTH, REAL_ESTATE, INFRASTRUCTURE, PRIVATE_CREDIT]
+  - {name: VINTAGE_YEAR, type: integer, presence: required, description: Year of the first close, example: 2019}
+  - {name: CURRENCY, type: text, presence: required, description: ISO 4217 currency of the fund, example: USD}
+  - {name: GP_NAME, type: text, presence: required, description: The general partner (invented in the sample), example: Synthetic GP 3}
+  - {name: FUND_SIZE_USD, type: amount, presence: required, unit: USD, description: Total commitments to the fund as reported, example: 1792910000.0}
+  - name: STATUS
+    type: text
+    presence: required
+    description: "FUNDRAISING, INVESTING, HARVESTING or CLOSED (one of FUNDRAISING, INVESTING, HARVESTING, CLOSED)"
+    example: HARVESTING
+    enum: [FUNDRAISING, INVESTING, HARVESTING, CLOSED]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields:
+      - FUND_ID
+      - NAME
+      - STRATEGY
+      - VINTAGE_YEAR
+      - CURRENCY
+      - GP_NAME
+      - FUND_SIZE_USD
+      - STATUS
+      - business_date
+      - source
+  - rule: unique
+    key: [FUND_ID]
+    per: business_date
+  - {rule: pattern, field: FUND_ID, pattern: ^PFD-}
+  - rule: enum
+    field: STRATEGY
+    values: [BUYOUT, VENTURE, GROWTH, REAL_ESTATE, INFRASTRUCTURE, PRIVATE_CREDIT]
+  - rule: enum
+    field: STATUS
+    values: [FUNDRAISING, INVESTING, HARVESTING, CLOSED]
+  - {rule: range, field: VINTAGE_YEAR, min: 1980, max: 2100}
+notes: []
+review: []

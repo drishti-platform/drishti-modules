@@ -1,0 +1,68 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: pm-capital-call
+version: 1
+libraries: ["core@1"]
+description: "A notice that calls part of a commitment, with its due date, purpose and funding status."
+doc:
+  summary: "A notice that calls part of a commitment, with its due date, purpose and funding status."
+  description: "A notice that calls part of a commitment, with its due date, purpose and funding status. One row per capital call per business date, keyed by CALL_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/pm-capital-call/PCC-00009, PMKCC PCC-00009]
+  category: Private markets
+  tags: [private-markets, pm-capital-call, record]
+  use-when: "You have one capital call (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One pm-capital-call record; the page reads CALL_ID, COMMITMENT_ID, NOTICE_DATE, DUE_DATE, CALL_AMOUNT_USD, PURPOSE, STATUS and more."
+    sample-row:
+      CALL_ID: PCC-00009
+      COMMITMENT_ID: PCM-00003
+      NOTICE_DATE: "2026-11-23"
+      DUE_DATE: "2026-12-03"
+      CALL_AMOUNT_USD: 360630.09
+      PURPOSE: EXPENSES
+      STATUS: FUNDED
+      business_date: "2026-11-23"
+  example: PMKCC PCC-00009
+  see-also: [pm-commitment]
+  keywords: [private-markets, pm-capital-call]
+  since: "0.1.0"
+match:
+  kind: pm-capital-call
+  priority: 10
+title:
+  pill: Private markets · Capital call
+  id: $.CALL_ID
+  with: $.PURPOSE
+strip:
+  - {label: Notice date, bind: $.NOTICE_DATE, fmt: date, emphasis: true}
+  - {label: Due date, bind: $.DUE_DATE, fmt: date}
+  - {label: Call amount usd, bind: $.CALL_AMOUNT_USD, fmt: amount2}
+  - {label: Purpose, bind: $.PURPOSE}
+  - {label: Status, bind: $.STATUS}
+panels:
+  - id: detail
+    kind: kv
+    title: Capital call
+    columns:
+      - {label: Call id, bind: $.CALL_ID}
+      - {label: Commitment id, bind: $.COMMITMENT_ID}
+      - {label: Notice date, bind: $.NOTICE_DATE}
+      - {label: Due date, bind: $.DUE_DATE}
+      - {label: Call amount usd, bind: $.CALL_AMOUNT_USD}
+      - {label: Purpose, bind: $.PURPOSE}
+      - {label: Status, bind: $.STATUS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

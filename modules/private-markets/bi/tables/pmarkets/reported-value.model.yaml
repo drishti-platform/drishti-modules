@@ -1,0 +1,37 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: reported-value
+version: "1.0.0"
+title: Reported value
+description: "Reported NAVs, fair values and multiples."
+tags: [private-markets]
+tables:
+  nav:
+    table: bi.pmarkets_pm_nav_report
+    role: fact
+  co:
+    table: bi.pmarkets_pm_portfolio_company
+    role: fact
+  perf:
+    table: bi.pmarkets_pm_performance
+    role: fact
+measures:
+  Reported NAV (USD):
+    expr: sum(nav.REPORTED_NAV_USD)
+    format: amount0
+    description: Reported NAV.
+  Fair value (USD):
+    expr: sum(co.FAIR_VALUE_USD)
+    format: amount0
+    description: Reported fair value.
+  Average TVPI:
+    expr: avg(perf.TVPI)
+    description: Simple average of the reported TVPI.

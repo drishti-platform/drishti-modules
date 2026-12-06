@@ -1,0 +1,37 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.pmarkets_pm_fund
+version: "1.0.0"
+title: "Private markets: Private fund"
+description: "Private fund: A private-markets fund with its strategy, vintage, general partner and size."
+tags: [private-markets]
+from:
+  kind: pm-fund
+columns:
+  STRATEGY:
+    path: $.STRATEGY
+    type: string
+  VINTAGE_YEAR:
+    path: $.VINTAGE_YEAR
+    type: integer
+  GP_NAME:
+    path: $.GP_NAME
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  FUND_SIZE_USD:
+    path: $.FUND_SIZE_USD
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

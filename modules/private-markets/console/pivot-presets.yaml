@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  calls-by-status:
+    title: Calls by purpose and status
+    word: PMKCCP
+    source: bi.pmarkets_pm_capital_call
+    view: calls-by-status-default
+    views:
+      - id: calls-by-status-default
+        name: Calls by purpose and status
+        detail: Called amount by purpose and status
+        rows: [PURPOSE]
+        columns: [STATUS]
+        values:
+          - {measure: Called (USD), as: Called (USD)}
+  companies-by-sector:
+    title: Companies by sector and status
+    word: PMKPCP
+    source: bi.pmarkets_pm_portfolio_company
+    view: companies-by-sector-default
+    views:
+      - id: companies-by-sector-default
+        name: Companies by sector and status
+        detail: Reported fair value by sector and status
+        rows: [SECTOR]
+        columns: [STATUS]
+        values:
+          - {measure: Fair value (USD), as: Fair value (USD)}
+  navs-by-status:
+    title: Reported NAVs by status
+    word: PMKNVP
+    source: bi.pmarkets_pm_nav_report
+    view: navs-by-status-default
+    views:
+      - id: navs-by-status-default
+        name: Reported NAVs by status
+        detail: Reported NAV by status
+        rows: [REPORT_STATUS]
+        columns: []
+        values:
+          - {measure: Reported NAV (USD), as: Reported NAV (USD)}

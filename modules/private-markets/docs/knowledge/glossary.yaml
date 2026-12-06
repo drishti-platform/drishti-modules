@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  private-markets:
+    page: private-markets.md
+    title: Private markets
+terms:
+  - {term: Commitment, domain: private-markets, meaning: "An investor's promise to put capital into a fund when called.", command: PMKCM}
+  - term: Capital call
+    domain: private-markets
+    meaning: A notice requiring part of a commitment to be paid in.
+    synonyms: [drawdown]
+    command: PMKCC
+  - {term: Unfunded, domain: private-markets, meaning: The part of a commitment not yet called.}
+  - {term: TVPI, domain: private-markets, meaning: "Total value to paid-in: distributions plus remaining value over paid-in capital, as reported.", command: PMKPF}
+  - {term: DPI, domain: private-markets, meaning: "Distributions to paid-in, as reported.", command: PMKPF}
+  - {term: RVPI, domain: private-markets, meaning: "Residual value to paid-in, as reported.", command: PMKPF}
+  - term: GP
+    domain: private-markets
+    meaning: "General partner: the manager of a private fund."
+    synonyms: [general partner]
+  - {term: NAV, domain: private-markets, meaning: Net asset value as the general partner reports it., command: PMKNV}

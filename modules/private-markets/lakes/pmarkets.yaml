@@ -1,0 +1,63 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: pmarkets
+format: delta
+defaults:
+  load-mode: overwrite-dates
+tables:
+  pmarkets.pm-fund:
+    uri: "${lake.root}/pmarkets/pm-fund"
+    format: delta
+    contract: "pm-fund@1"
+    id: FUND_ID
+    promote: [FUND_ID, NAME, STRATEGY, VINTAGE_YEAR, CURRENCY, GP_NAME, FUND_SIZE_USD, STATUS]
+    retention: 40
+  pmarkets.pm-commitment:
+    uri: "${lake.root}/pmarkets/pm-commitment"
+    format: delta
+    contract: "pm-commitment@1"
+    id: COMMITMENT_ID
+    promote: [COMMITMENT_ID, FUND_ID, INVESTOR_NAME, COMMITTED_USD, COMMITMENT_DATE, UNFUNDED_USD, STATUS]
+    retention: 40
+  pmarkets.pm-capital-call:
+    uri: "${lake.root}/pmarkets/pm-capital-call"
+    format: delta
+    contract: "pm-capital-call@1"
+    id: CALL_ID
+    promote: [CALL_ID, COMMITMENT_ID, NOTICE_DATE, DUE_DATE, CALL_AMOUNT_USD, PURPOSE, STATUS]
+    retention: 400
+  pmarkets.pm-distribution:
+    uri: "${lake.root}/pmarkets/pm-distribution"
+    format: delta
+    contract: "pm-distribution@1"
+    id: DISTRIBUTION_ID
+    promote: [DISTRIBUTION_ID, COMMITMENT_ID, PAYMENT_DATE, AMOUNT_USD, DISTRIBUTION_TYPE]
+    retention: 400
+  pmarkets.pm-nav-report:
+    uri: "${lake.root}/pmarkets/pm-nav-report"
+    format: delta
+    contract: "pm-nav-report@1"
+    id: NAV_REPORT_ID
+    promote: [NAV_REPORT_ID, COMMITMENT_ID, REPORT_DATE, RECEIVED_ON, REPORTED_NAV_USD, REPORT_STATUS, STALE_DAYS]
+    retention: 400
+  pmarkets.pm-portfolio-company:
+    uri: "${lake.root}/pmarkets/pm-portfolio-company"
+    format: delta
+    contract: "pm-portfolio-company@1"
+    id: COMPANY_ID
+    promote: [COMPANY_ID, FUND_ID, NAME, SECTOR, COUNTRY_ISO2, INVESTMENT_DATE, INVESTED_USD, FAIR_VALUE_USD]
+    retention: 40
+  pmarkets.pm-performance:
+    uri: "${lake.root}/pmarkets/pm-performance"
+    format: delta
+    contract: "pm-performance@1"
+    id: PERFORMANCE_ID
+    promote: [PERFORMANCE_ID, FUND_ID, AS_OF_DATE, TVPI, DPI, RVPI, NET_IRR_PCT, SOURCE]
+    retention: 400

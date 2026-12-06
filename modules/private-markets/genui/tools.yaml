@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# GenUI / MCP tool suggestions of the private-markets module (read only; offered as sajhamcpserver plugin tools; the reader's own roles, row rules and masks apply).
+tools:
+  - name: pm_commitment_view
+    about: "a commitment with its calls, distributions and reported NAVs"
+    access: read
+    calls: "GET /api/v1/views/{kind}/{id}"
+    kinds: [pm-commitment, pm-capital-call, pm-distribution, pm-nav-report]
+    mask-sensitive: true
+  - name: pm_fund_view
+    about: a fund with its companies and reported multiples
+    access: read
+    calls: "GET /api/v1/views/{kind}/{id}"
+    kinds: [pm-fund, pm-portfolio-company, pm-performance]
+    mask-sensitive: true
+  - name: pm_calls_due
+    about: capital calls due or overdue
+    access: read
+    calls: "GET /api/v1/views/{kind}/{id}"
+    kinds: [pm-capital-call]
+    mask-sensitive: true

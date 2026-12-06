@@ -1,0 +1,38 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.pmarkets_pm_portfolio_company
+version: "1.0.0"
+title: "Private markets: Portfolio company"
+description: "Portfolio company: A company a fund invested in, with the cost and the fair value the general partner reported."
+tags: [private-markets]
+from:
+  kind: pm-portfolio-company
+columns:
+  SECTOR:
+    path: $.SECTOR
+    type: string
+  COUNTRY_ISO2:
+    path: $.COUNTRY_ISO2
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  INVESTED_USD:
+    path: $.INVESTED_USD
+    type: decimal
+    format: amount0
+  FAIR_VALUE_USD:
+    path: $.FAIR_VALUE_USD
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

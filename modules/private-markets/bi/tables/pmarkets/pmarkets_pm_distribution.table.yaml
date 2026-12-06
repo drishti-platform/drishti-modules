@@ -1,0 +1,28 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.pmarkets_pm_distribution
+version: "1.0.0"
+title: "Private markets: Distribution"
+description: "Distribution: A distribution paid to an investor from a commitment, with its type."
+tags: [private-markets]
+from:
+  kind: pm-distribution
+columns:
+  DISTRIBUTION_TYPE:
+    path: $.DISTRIBUTION_TYPE
+    type: string
+  AMOUNT_USD:
+    path: $.AMOUNT_USD
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load
