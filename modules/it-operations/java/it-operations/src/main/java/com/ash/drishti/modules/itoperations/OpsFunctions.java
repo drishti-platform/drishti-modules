@@ -12,12 +12,25 @@ package com.ash.drishti.modules.itoperations;
 
 import com.ash.drishti.kernel.api.function.FunctionProvider;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The Rachana functions of the it-operations module. They only do arithmetic on figures the caller passes in (supplied data): nothing is
  * priced or forecast here.
  */
 public class OpsFunctions implements FunctionProvider {
+
+    /** Each function with an expression over the module's columns, for the docs. */
+    public static final Map<String, String> EXAMPLES = Map.of(
+        "ops_availability", "ops_availability(GOOD_EVENTS, TOTAL_EVENTS)",
+        "ops_error_budget_left", "ops_error_budget_left(TARGET, ATTAINMENT)",
+        "ops_cost_per_unit", "ops_cost_per_unit(COST, UNITS)");
+
+    /** Worked values, "name(arguments) = result": shown in the docs and evaluated by the module's test. */
+    public static final List<String> WORKED = List.of(
+        "ops_availability(9992100, 10000000) = 0.99921",
+        "ops_error_budget_left(0.999, 0.9995) = 0.5",
+        "ops_cost_per_unit(212.4, 24) = 8.85");
 
     @Override
     public String source() {

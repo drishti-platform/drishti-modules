@@ -132,6 +132,16 @@ Everything else is the framework's generic API: `GET /api/v1/search?q=RSAL where
 
 **GenUI and MCP.** No tools in 0.1.0 (planned).
 
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `retail_growth` | `current, prior` | growth of current over prior as a fraction ((current - prior) / prior); null when prior is zero or missing | `retail_growth(NET_AMOUNT, prior)` | `retail_growth(1100, 1000) = 0.1` |
+| `retail_lfl_flag` | `saleDate, comparableFrom` | true when a sale date falls on or after the store's comparable-from date (ISO dates) | `retail_lfl_flag(SALE_DATE, COMPARABLE_FROM)` | `retail_lfl_flag('2026-11-28', '2025-05-01') = true` |
+| `retail_basket_value` | `netAmount, baskets` | average basket value: net amount over the number of baskets; null when no baskets | `retail_basket_value(NET_AMOUNT, BASKETS)` | `retail_basket_value(7180, 410) = 17.51219512195122` |
+
+<!-- calc-functions:end -->
+
 ## 8. Screens it adds
 
 Retail home, a page for each kind (Store, Product, Promotion, Customer, Sales line, Stock position, Calendar day), the three BI reports and the three

@@ -38,17 +38,11 @@ import calcjava  # noqa: E402
 MODULES = Path(__file__).resolve().parent.parent / "modules"
 
 # ----------------------------------------------------------------------------------------------------------- the xfail list
-# 2026-12-06: the 17 modules whose missing functions two lanes are implementing now. EMPTY THIS when those lanes land.
-IN_PROGRESS = {
-    # batch 4 (Java calc providers, CLI, API)
-    "aml": "batch-4 lane", "fraud": "batch-4 lane", "fcu": "batch-4 lane", "watchlists": "batch-4 lane", "limits": "batch-4 lane",
-    "treasury-liquidity": "batch-4 lane", "credit-portfolio": "batch-4 lane", "payments": "batch-4 lane",
-    "asset-management": "batch-4 lane", "private-markets": "batch-4 lane", "compliance-controls": "batch-4 lane",
-    "cat-exposure": "batch-4 lane",
-    # batch 3
-    "clinical-trials": "batch-3 lane", "hospital-operations": "batch-3 lane", "lab-operations": "batch-3 lane",
-    "public-health": "batch-3 lane", "insurance": "batch-3 lane",
-}
+# 2026-12-06: the 12 batch-4 modules are clean. The 5 batch-3 modules have their functions, but their README and GUIDE still call the built module a
+# "planned design" (banner, status row, mnemonics "planned"); the guard flags it and the doc fix belongs to the owner of those modules (not edited by the
+# guard lane). EMPTY THIS when the docs are fixed: each module then runs as a plain test. Run as xfail (never skipped); XPASS means remove it.
+IN_PROGRESS: dict[str, str] = {m: "docs still say 'planned design' (2026-12-06)" for m in
+                               ("clinical-trials", "hospital-operations", "lab-operations", "public-health", "insurance")}
 
 # ------------------------------------------------------------------------------------------------------------- small helpers
 PROVIDED = re.compile(r'new Provided\("(\w+)"')
@@ -483,7 +477,7 @@ ALL_KINDS |= _all_kinds()
 # -------------------------------------------------------------------------------------------------------------------- tests
 def _params():
     for m in module_dirs():
-        marks = [pytest.mark.xfail(reason=f"2026-12-06 in progress ({IN_PROGRESS[m.name]}); remove from IN_PROGRESS when it lands", strict=False)] \
+        marks = [pytest.mark.xfail(reason=f"{IN_PROGRESS[m.name]}; remove from IN_PROGRESS when fixed", strict=False)] \
             if m.name in IN_PROGRESS else []
         yield pytest.param(m, id=m.name, marks=marks)
 
@@ -504,7 +498,6 @@ def test_the_guard_sees_the_modules() -> None:
 def test_every_in_progress_module_exists() -> None:
     names = {m.name for m in module_dirs()}
     assert set(IN_PROGRESS) <= names, set(IN_PROGRESS) - names
-    assert len(IN_PROGRESS) == 17
 
 
 def test_the_guard_finds_a_planted_gap(tmp_path) -> None:

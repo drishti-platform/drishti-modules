@@ -12,12 +12,25 @@ package com.ash.drishti.modules.retailsales;
 
 import com.ash.drishti.kernel.api.function.FunctionProvider;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The Rachana functions of the retail-sales module. They only do arithmetic on figures the caller passes in (supplied data): nothing is
  * priced or forecast here.
  */
 public class RetailFunctions implements FunctionProvider {
+
+    /** Each function with an expression over the module's columns, for the docs. */
+    public static final Map<String, String> EXAMPLES = Map.of(
+        "retail_growth", "retail_growth(NET_AMOUNT, prior)",
+        "retail_lfl_flag", "retail_lfl_flag(SALE_DATE, COMPARABLE_FROM)",
+        "retail_basket_value", "retail_basket_value(NET_AMOUNT, BASKETS)");
+
+    /** Worked values, "name(arguments) = result": shown in the docs and evaluated by the module's test. */
+    public static final List<String> WORKED = List.of(
+        "retail_growth(1100, 1000) = 0.1",
+        "retail_lfl_flag('2026-11-28', '2025-05-01') = true",
+        "retail_basket_value(7180, 410) = 17.51219512195122");
 
     @Override
     public String source() {

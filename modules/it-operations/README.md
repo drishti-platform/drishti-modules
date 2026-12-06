@@ -88,11 +88,15 @@ Data tools in `tools/` (never packed): `gen_ops_sample.py`, `verify_data.py`, `b
 
 **Rachana functions** (the module's server part; arithmetic on figures passed in):
 
-| Function | Meaning | Example |
-|---|---|---|
-| `ops_availability(good, total)` | good over total as a fraction | `ops_availability(9992100, 10000000)` is 0.99921 |
-| `ops_error_budget_left(target, attainment)` | 1 - (1 - attainment) / (1 - target) | `ops_error_budget_left(0.999, 0.9995)` is 0.5 |
-| `ops_cost_per_unit(cost, units)` | cost over units | `ops_cost_per_unit(212.4, 24)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `ops_availability` | `good, total` | good events over total events as a fraction; null when total is zero or missing | `ops_availability(GOOD_EVENTS, TOTAL_EVENTS)` | `ops_availability(9992100, 10000000) = 0.99921` |
+| `ops_error_budget_left` | `target, attainment` | share of the error budget left: 1 - (1 - attainment) / (1 - target); null when target is 1 or a value is missing | `ops_error_budget_left(TARGET, ATTAINMENT)` | `ops_error_budget_left(0.999, 0.9995) = 0.5` |
+| `ops_cost_per_unit` | `cost, units` | cost divided by units used; null when units are zero or missing | `ops_cost_per_unit(COST, UNITS)` | `ops_cost_per_unit(212.4, 24) = 8.85` |
+
+<!-- calc-functions:end -->
 
 **BI and pivot functions** used by the models: `distinct`, `avg`, `max`, `ratio`, `calc(..., where = ...)`, `mtd`, `prior_period`, `avg_over`. Pivot presets:
 `ops-incidents-by-service-severity-month`, `ops-cost-by-service-account` (`/pivot?preset=<name>`).
