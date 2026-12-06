@@ -1,0 +1,56 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The catalogue of Drishti first-party modules. Hand-kept while this repository holds documents only;
+# generated from the released module.yaml files (and external.yaml for modules built in other repositories) once code exists.
+# state: documents (README, GUIDE, DATA_GUIDE written; nothing built) | planned | exists-elsewhere
+# repository: drishti-modules unless said otherwise. use: shell (useful alone) | add-on (needs another module).
+format: 1
+catalogue-release: none
+modules:
+  # First four: documents written in this repository
+  - {id: geography,        family: cross-domain,  state: documents, use: add-on, data: public,           requires: [],                      about: "Countries, admin-1 regions, cities, postal areas, time zones: the join keys of every map"}
+  - {id: energy-markets,   family: energy,        state: documents, use: shell,  data: public,           requires: [],                      optional: [geography, market-data], about: "Power and gas prices, load, generation mix, storage, outages"}
+  - {id: it-operations,    family: operations,    state: documents, use: shell,  data: customer+synthetic, requires: [],                    optional: [geography], about: "Services, hosts, incidents, changes, service levels, cloud cost, capacity of a Drishti install"}
+  - {id: retail-sales,     family: retail,        state: documents, use: shell,  data: customer+synthetic, requires: [geography],          about: "Sales, baskets, stores, products, promotions, stock; like-for-like"}
+  # Moves from the framework after i9f (pure move)
+  - {id: reference-data,   family: foundation,    state: exists-elsewhere, where: framework modules/, about: "Parties and organisation; GLEIF legal entities"}
+  - {id: market-data,      family: foundation,    state: exists-elsewhere, where: framework modules/, about: "Curves, surfaces, FX, equities, credit, inflation, commodities, fixings, bonds"}
+  - {id: economics,        family: foundation,    state: planned, where: split of external-data, about: "Economies, forecasts, development, national statistics, central banks; World lens"}
+  - {id: listed-companies, family: foundation,    state: planned, where: split of external-data, about: "US listed companies, filings, facts, funds and ETFs; Markets lens"}
+  - {id: news-and-events,  family: foundation,    state: exists-elsewhere, where: framework modules/, about: "Official press releases, news, GDELT world events"}
+  - {id: trades,           family: finance,       state: planned, where: banking trading-systems, about: "The one trade kind and the live trade blotter"}
+  - {id: source-endur,     family: finance,       state: planned, requires: [trades], about: "Endur export mapped onto the trade kind"}
+  - {id: source-calypso,   family: finance,       state: planned, requires: [trades], about: "Calypso export mapped onto the trade kind"}
+  - {id: source-murex,     family: finance,       state: planned, requires: [trades], about: "Murex export mapped onto the trade kind"}
+  - {id: source-wss,       family: finance,       state: planned, requires: [trades], about: "WSS export mapped onto the trade kind"}
+  - {id: source-swapone,   family: finance,       state: planned, requires: [trades], about: "SwapOne export mapped onto the trade kind"}
+  - {id: source-ici,       family: finance,       state: planned, requires: [trades], about: "ICI export mapped onto the trade kind"}
+  # New, after the first four
+  - {id: climate-and-emissions, family: climate,  state: planned, requires: [geography], about: "Emissions by country and sector, hazard zones"}
+  - {id: identifiers,      family: cross-domain,  state: planned, after: "framework D3 identity map", about: "Cross-references as supplied data"}
+  - {id: data-quality-rules, family: cross-domain, state: planned, after: "framework D1", about: "Ready check sets per kind family"}
+  - {id: reconciliation,   family: cross-domain,  state: planned, after: "framework D2", about: "Ready comparisons and the break board"}
+  - {id: limits,           family: cross-domain,  state: planned, about: "A limit on any measure at any scope"}
+  - {id: document-intelligence, family: cross-domain, state: planned, about: "Documents as data"}
+  - {id: treasury-liquidity, family: finance,     state: planned, about: "Cash positions, funding, liquidity ladder inputs as supplied"}
+  - {id: asset-management, family: finance,       state: planned, about: "Holdings, benchmarks, look-through, performance as supplied"}
+  - {id: insurance,        family: insurance,     state: planned, about: "Policies, claims, exposures, loss triangles, treaties"}
+  - {id: cat-exposure,     family: insurance,     state: planned, requires: [insurance, geography], about: "Insured locations by peril zone"}
+  - {id: public-finance,   family: public-sector, state: planned, about: "Budgets, spending, debt, procurement awards"}
+  - {id: clinical-trials,  family: health,        state: planned, about: "Trial registry, sites, enrolment, arms"}
+  - {id: hospital-operations, family: health,     state: planned, about: "Admissions, beds, waiting times (synthetic data only until tag masks exist)"}
+  - {id: lab-operations,   family: health,        state: planned, about: "Samples, assays, instruments, runs"}
+  - {id: supply-chain,     family: logistics,     state: planned, requires: [geography], about: "Orders, shipments, inventory, suppliers, on-time-in-full"}
+  - {id: workforce,        family: people,        state: planned, about: "Headcount, organisation, absence (synthetic only until masks exist)"}
+  - {id: watchlists,       family: compliance,    state: planned, requires: [reference-data, identifiers], about: "Sanctions and watch lists, keyed matching only"}
+  - {id: compliance-controls, family: compliance, state: planned, about: "Obligations, controls, tests, findings, evidence"}
+stays-in-application-repositories:
+  - {id: banking,   repository: drishti-banking,  about: "Market and counterparty risk on the Drishti Risk engine"}
+  - {id: genomics,  repository: drishti-genomics, about: "Variants, genes, cohorts; the outside-publisher sample"}

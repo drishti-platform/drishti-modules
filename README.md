@@ -1,0 +1,76 @@
+<!--
+  Project Drishti · Any data. Any domain. One grammar.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL.
+
+  See the LICENSE file in the root of this repository for the full terms.
+-->
+# drishti-modules
+
+The first-party **modules** (`.dmod`) of the Drishti platform: content for a domain (data kinds and contracts, source mappings,
+lenses, homes, BI models and reports, glossary, console parts, and where needed a thin server part) that more than one application,
+or the Drishti Shell alone, can use.
+
+> **Status: planned.** This repository holds design documents only (README, GUIDE, DATA_GUIDE per module). No module code, no data
+> and no build exist yet. Every statement below about behaviour is the planned design, not a shipped feature.
+
+## The dependency rule (one way)
+
+> Module projects can include and refer to core Drishti, but not the other way round. (Owner, 2026-12-06)
+
+- A module depends on the framework's **published SDK artefacts, pinned** (`sdk.pin`), may link the framework's docs and may run its tools.
+- The framework never depends on, reads, names or links a module or this repository. A framework test that needs a module uses the
+  framework's own neutral fixture module.
+- A module never writes into the framework or into an application: it is installed into its own, app-owned module folder.
+- Paths in module files are explicit: anchored to named roots (`${module.dir}`, `${lake.root}`, `${site.dir}`), never bare relative
+  paths and never fixed folders; locations come from the app's `.ini` or environment variables (`DRISHTI_HOME`, ...).
+
+## What a module is (and is not)
+
+- A **capability** (pivot, BI, live tables, quality, compare, alerts) is framework machinery and stays in the framework.
+- A **module** is *content* for a domain over those capabilities. It aggregates and compares data that a customer or a public
+  source supplies. **Drishti is not a valuation or forecasting engine:** a figure that needs a model is shown as supplied, and a
+  missing figure says exactly which data and attributes were not found.
+- An **engine** (compute) lives in `drishti-engines` or `drishti-risk`; a module may ship a built engine and pin its version.
+
+## Layout (planned)
+
+```
+drishti-modules/
+  README.md  LICENSE  catalogue.yaml       the index of planned and released modules
+  docs/DATA_CONVENTIONS.md                 the data rules every DATA_GUIDE builds on (one home, no repetition)
+  modules/<id>/
+    README.md                              what it is, contributes, depends on, data sources, install, status
+    docs/GUIDE.md                          hands-on: install, enable, configure, use (UI and CLI)
+    docs/DATA_GUIDE.md                     the Delta lake data it needs: tables, columns, keys, partitions, sources, loading
+    module.yaml  pom.xml  packs/ lenses/ homes/ feeds/ bi/ reports/ lakes/ engines/ console/ data/ tests/ tools/   (later)
+  pom.xml  sdk.pin  tools/modules.py  tests/                                                                        (later)
+```
+
+Documents come first: a module's three documents are written and reviewed before its code.
+
+## Versioning
+
+- **Each module has its own semantic version** (`module.yaml` is the one source; a kind removed or renamed is a major change).
+  Tag `<id>/<version>`; the release asset is `<id>-<version>.dmod` with its SHA-256.
+- **No release train.** A **catalogue release** (for example `catalogue-2027.01`) is the set of module versions proven together on
+  one framework version. Applications and the Shell pin a catalogue release, or exact versions in a lock file.
+- `catalogue.yaml` lists every module. It is hand-kept while the repository is documents only and generated from the released
+  `module.yaml` files afterwards.
+
+## How applications and the Shell use it
+
+- **A concrete application** (Banking, Genomics) keeps only its own core modules in its repository and names the modules it pulls
+  from here, by version, in its distribution file; its build fetches the `.dmod` files into the application's own module folder.
+- **The Shell** is the framework's empty distribution. An administrator installs modules from a catalogue release into the running
+  server (no restart); each user then activates the modules they are entitled to. Activating a module activates what it requires.
+- Both kinds use the same `.dmod` and the same install, enable and entitlement model.
+
+## Modules in this repository
+
+First four (documents written, nothing built): [geography](modules/geography/README.md), [energy-markets](modules/energy-markets/README.md),
+[it-operations](modules/it-operations/README.md) (with `capacity`), [retail-sales](modules/retail-sales/README.md).
+The full catalogue of planned modules is in [catalogue.yaml](catalogue.yaml). Pace is deliberately slow: one module at a time.
