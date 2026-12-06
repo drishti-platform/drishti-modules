@@ -1,0 +1,26 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# What the module reads: kinds and contract ranges, never where they live (the site binds them).
+#   aml-case: kinds of the aml module (optional: the features that join to them say which data was not found)
+#   fraud-alert: kinds of the fraud module (optional: the features that join to them say which data was not found)
+#   party: kinds of the reference-data module (optional: the features that join to them say which data was not found)
+#   watchlist-entry: kinds of the watchlists module (optional: the features that join to them say which data was not found)
+needs:
+  - {kind: fcu-investigation, contract: ">=1.0 <2", required: false}
+  - {kind: fcu-subject, contract: ">=1.0 <2", required: false}
+  - {kind: fcu-entity-link, contract: ">=1.0 <2", required: false}
+  - {kind: fcu-evidence, contract: ">=1.0 <2", required: false}
+  - {kind: fcu-task, contract: ">=1.0 <2", required: false}
+  - {kind: fcu-decision, contract: ">=1.0 <2", required: false}
+  - {kind: fcu-regulator-report, contract: ">=1.0 <2", required: false}
+  - {kind: aml-case, contract: ">=1.0 <2", required: false}
+  - {kind: fraud-alert, contract: ">=1.0 <2", required: false}
+  - {kind: party, contract: ">=1.0 <2", required: false}
+  - {kind: watchlist-entry, contract: ">=1.0 <2", required: false}

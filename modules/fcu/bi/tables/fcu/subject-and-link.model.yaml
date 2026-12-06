@@ -1,0 +1,32 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: subject-and-link
+version: "1.0.0"
+title: Subjects and links
+description: Subjects by type and role; links by type.
+tags: [fcu]
+tables:
+  subjects:
+    table: bi.fcu_fcu_subject
+    role: fact
+  links:
+    table: bi.fcu_fcu_entity_link
+    role: fact
+measures:
+  Subjects:
+    expr: count(subjects)
+    description: How many subjects.
+  Links:
+    expr: count(links)
+    description: How many links.
+  Average link strength:
+    expr: avg(links.STRENGTH)
+    description: Simple average of the strengths as supplied.

@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.fcu_fcu_evidence
+version: "1.0.0"
+title: "Financial crime unit: Evidence item"
+description: "Evidence item: An item of evidence with its hash, custodian and storage reference (the item itself is not in the lake)."
+tags: [fcu]
+from:
+  kind: fcu-evidence
+columns:
+  EVIDENCE_TYPE:
+    path: $.EVIDENCE_TYPE
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  CUSTODIAN:
+    path: $.CUSTODIAN
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

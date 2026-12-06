@@ -1,0 +1,28 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+edition: fcu
+title: Drishti FCU
+description: "Investigations, subjects, links, evidence and reports as the unit records them. Nothing is scored or concluded here; personal data is masked and every view is audited"
+menus:
+  top: [fcu, views, bi, admin, help]
+  views: [terminal, search, forms, functions, datamap, data, reports]
+  help: [help-centre, knowledge, about]
+  footer: [help, about, release-notes]
+  placeholder: "FCUIN <investigation id>, FCUSB <subject id>, FCURG <report id>  then <GO>"
+home:
+  home: fcu
+  sections:
+    stats: off
+    grammar: off
+    pipeline: off
+    capabilities: off
+    views: off
+quality:
+  stale-days: 3

@@ -1,0 +1,41 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: workflow
+version: "1.0.0"
+title: Workflow
+description: "Tasks, evidence, decisions and reports."
+tags: [fcu]
+tables:
+  tasks:
+    table: bi.fcu_fcu_task
+    role: fact
+  evidence:
+    table: bi.fcu_fcu_evidence
+    role: fact
+  decisions:
+    table: bi.fcu_fcu_decision
+    role: fact
+  reports:
+    table: bi.fcu_fcu_regulator_report
+    role: fact
+measures:
+  Tasks:
+    expr: count(tasks)
+    description: How many tasks.
+  Evidence items:
+    expr: count(evidence)
+    description: How many evidence items.
+  Decisions:
+    expr: count(decisions)
+    description: How many decisions.
+  Reports:
+    expr: count(reports)
+    description: How many reports.

@@ -1,0 +1,74 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: fcu-evidence
+version: 1
+libraries: ["core@1"]
+description: "An item of evidence with its hash, custodian and storage reference (the item itself is not in the lake)."
+doc:
+  summary: "An item of evidence with its hash, custodian and storage reference (the item itself is not in the lake)."
+  description: "An item of evidence with its hash, custodian and storage reference (the item itself is not in the lake). One row per evidence item per business date, keyed by EVIDENCE_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/fcu-evidence/FEX-000040, FCUEV FEX-000040]
+  category: Financial crime unit
+  tags: [fcu, fcu-evidence, record]
+  use-when: "You have one evidence item (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One fcu-evidence record; the page reads EVIDENCE_ID, INVESTIGATION_ID, EVIDENCE_TYPE, DESCRIPTION, COLLECTED_AT, COLLECTED_BY, CUSTODIAN, SHA256 and more."
+    sample-row:
+      EVIDENCE_ID: FEX-000040
+      INVESTIGATION_ID: FIV-00016
+      EVIDENCE_TYPE: SCREENSHOT
+      DESCRIPTION: Synthetic item 40
+      COLLECTED_AT: "2026-11-23T18:46:00Z"
+      COLLECTED_BY: FCU-INV-03
+      CUSTODIAN: FCU-INV-06
+      SHA256: b5c5e6fe2501ab841c4d5433ee3c56f1687654629dba6bfef160c30a03f1f99f
+      STORAGE_REF: "vault://synthetic/FIV-00016/40"
+      STATUS: SEALED
+      business_date: "2026-11-23"
+  example: FCUEV FEX-000040
+  see-also: [fcu-investigation]
+  keywords: [fcu, fcu-evidence]
+  since: "0.1.0"
+match:
+  kind: fcu-evidence
+  priority: 10
+title:
+  pill: Financial crime unit · Evidence item
+  id: $.EVIDENCE_ID
+  with: $.EVIDENCE_TYPE
+strip:
+  - {label: Evidence type, bind: $.EVIDENCE_TYPE, emphasis: true}
+  - {label: Description, bind: $.DESCRIPTION}
+  - {label: Collected by, bind: $.COLLECTED_BY}
+  - {label: Custodian, bind: $.CUSTODIAN}
+  - {label: Sha256, bind: $.SHA256}
+panels:
+  - id: detail
+    kind: kv
+    title: Evidence item
+    columns:
+      - {label: Evidence id, bind: $.EVIDENCE_ID}
+      - {label: Investigation id, bind: $.INVESTIGATION_ID}
+      - {label: Evidence type, bind: $.EVIDENCE_TYPE}
+      - {label: Description, bind: $.DESCRIPTION}
+      - {label: Collected at, bind: $.COLLECTED_AT}
+      - {label: Collected by, bind: $.COLLECTED_BY}
+      - {label: Custodian, bind: $.CUSTODIAN}
+      - {label: Sha256, bind: $.SHA256}
+      - {label: Storage ref, bind: $.STORAGE_REF}
+      - {label: Status, bind: $.STATUS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

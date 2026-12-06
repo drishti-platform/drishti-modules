@@ -1,0 +1,59 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: fcu-task
+mnemonic: FCUTK
+pack: fcu
+version: "1.0"
+class: fundamental
+status: active
+title: Investigation task
+description: A work item of an investigation with its assignee and due date.
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per investigation task per business date, keyed by TASK_ID."
+key: [TASK_ID]
+id-pattern: [^FTK-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: fcu.fcu-task
+  partition: [business_date]
+  test-data: [data/testdata/fcu/fcu-task]
+fields:
+  - {name: TASK_ID, type: id, presence: required, description: "Task id: FTK- and a number", example: FTK-000034, pattern: ^FTK-}
+  - {name: INVESTIGATION_ID, type: id, presence: required, description: The investigation (link to fcu-investigation), example: FIV-00016, link: fcu-investigation}
+  - {name: TITLE, type: text, presence: required, description: What is to be done, example: Interview subject}
+  - {name: ASSIGNEE_ID, type: text, presence: required, description: Who does it, example: FCU-INV-02}
+  - {name: DUE_DATE, type: date, presence: required, description: Due date, example: "2026-12-01"}
+  - name: STATUS
+    type: text
+    presence: required
+    description: "TODO, DOING or DONE (one of TODO, DOING, DONE)"
+    example: DONE
+    enum: [TODO, DOING, DONE]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: INVESTIGATION_ID, kind: fcu-investigation}
+validation:
+  - rule: required
+    fields: [TASK_ID, INVESTIGATION_ID, TITLE, ASSIGNEE_ID, DUE_DATE, STATUS, business_date, source]
+  - rule: unique
+    key: [TASK_ID]
+    per: business_date
+  - {rule: pattern, field: TASK_ID, pattern: ^FTK-}
+  - rule: enum
+    field: STATUS
+    values: [TODO, DOING, DONE]
+  - {rule: link, field: INVESTIGATION_ID, kind: fcu-investigation}
+notes: []
+review: []

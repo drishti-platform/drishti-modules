@@ -1,0 +1,105 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: fcu-investigation
+mnemonic: FCUIN
+pack: fcu
+version: "1.0"
+class: fundamental
+status: active
+title: Investigation
+description: "A financial-crime investigation with its type, lead, priority and outcome; it may start from an AML case or a fraud alert."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per investigation per business date, keyed by INVESTIGATION_ID."
+key: [INVESTIGATION_ID]
+id-pattern: [^FIV-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: fcu.fcu-investigation
+  partition: [business_date]
+  test-data: [data/testdata/fcu/fcu-investigation]
+audit: every-view
+fields:
+  - {name: INVESTIGATION_ID, type: id, presence: required, description: "Investigation id: FIV- and a number", example: FIV-00016, pattern: ^FIV-}
+  - {name: TITLE, type: text, presence: required, description: Short title of the matter, example: Synthetic matter 016}
+  - name: INVESTIGATION_TYPE
+    type: text
+    presence: required
+    description: "FRAUD, MONEY_LAUNDERING, SANCTIONS_EVASION, BRIBERY, INSIDER or CYBER_ENABLED (one of FRAUD, MONEY_LAUNDERING, SANCTIONS_EVASION, BRIBERY, INSIDER, CYBER_ENABLED)"
+    example: INSIDER
+    enum: [FRAUD, MONEY_LAUNDERING, SANCTIONS_EVASION, BRIBERY, INSIDER, CYBER_ENABLED]
+  - name: STATUS
+    type: text
+    presence: required
+    description: "INTAKE, ACTIVE, ON_HOLD or CLOSED (one of INTAKE, ACTIVE, ON_HOLD, CLOSED)"
+    example: ACTIVE
+    enum: [INTAKE, ACTIVE, ON_HOLD, CLOSED]
+  - name: PRIORITY
+    type: text
+    presence: required
+    description: "LOW, MEDIUM, HIGH or URGENT (one of LOW, MEDIUM, HIGH, URGENT)"
+    example: MEDIUM
+    enum: [LOW, MEDIUM, HIGH, URGENT]
+  - name: REGION
+    type: text
+    presence: required
+    description: "Region of the matter (the row-rule field) (one of NA, EMEA, APAC, LATAM)"
+    example: NA
+    enum: [NA, EMEA, APAC, LATAM]
+  - {name: OPENED_ON, type: date, presence: required, description: Date opened, example: "2026-11-23"}
+  - {name: LEAD_ID, type: text, presence: required, description: The lead investigator, example: FCU-INV-06}
+  - {name: SOURCE_REF, type: text, presence: optional, description: The AML case or fraud alert the matter came from (a supplied id), example: ACS-000022}
+  - {name: ESTIMATED_LOSS_USD, type: amount, presence: optional, unit: USD, description: Estimated loss in US dollars as the investigator supplied it; never modelled here}
+  - {name: CLOSED_ON, type: date, presence: optional, description: Date closed}
+  - name: OUTCOME
+    type: text
+    presence: optional
+    description: "NO_FURTHER_ACTION, REFERRED_TO_AUTHORITY, CUSTOMER_EXITED or CONTROL_IMPROVED (one of NO_FURTHER_ACTION, REFERRED_TO_AUTHORITY, CUSTOMER_EXITED, CONTROL_IMPROVED)"
+    enum: [NO_FURTHER_ACTION, REFERRED_TO_AUTHORITY, CUSTOMER_EXITED, CONTROL_IMPROVED]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields:
+      - INVESTIGATION_ID
+      - TITLE
+      - INVESTIGATION_TYPE
+      - STATUS
+      - PRIORITY
+      - REGION
+      - OPENED_ON
+      - LEAD_ID
+      - business_date
+      - source
+  - rule: unique
+    key: [INVESTIGATION_ID]
+    per: business_date
+  - {rule: pattern, field: INVESTIGATION_ID, pattern: ^FIV-}
+  - rule: enum
+    field: INVESTIGATION_TYPE
+    values: [FRAUD, MONEY_LAUNDERING, SANCTIONS_EVASION, BRIBERY, INSIDER, CYBER_ENABLED]
+  - rule: enum
+    field: STATUS
+    values: [INTAKE, ACTIVE, ON_HOLD, CLOSED]
+  - rule: enum
+    field: PRIORITY
+    values: [LOW, MEDIUM, HIGH, URGENT]
+  - rule: enum
+    field: REGION
+    values: [NA, EMEA, APAC, LATAM]
+  - rule: enum
+    field: OUTCOME
+    values: [NO_FURTHER_ACTION, REFERRED_TO_AUTHORITY, CUSTOMER_EXITED, CONTROL_IMPROVED]
+  - {rule: range, field: ESTIMATED_LOSS_USD, min: 0}
+notes: []
+review: []

@@ -1,0 +1,99 @@
+---
+module: fcu
+title: Financial crime unit
+domain: fcu
+version: 0.1.0
+summary: Investigations, subjects, evidence, link analysis, decisions and regulator reporting of a financial crime unit
+---
+<!--
+  Project Drishti · Any data. Any domain. One grammar.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL.
+
+  See the LICENSE file in the root of this repository for the full terms.
+-->
+# fcu
+
+The case-management view of a financial crime unit: investigations that may start from an AML case or a fraud alert, their subjects, the supplied links between them (the link graph), evidence with hashes and custody, tasks, four-eyes decisions and regulator reports. **Drishti shows, explains and routes; it never scores or concludes.**
+
+> **Status: built, first version `0.1.0` (coding done; full testing comes later).** **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. Nothing here has run on a server yet; the committed data is **synthetic**. The domain panels and the maps or charts of the lens are **planned**.
+
+## What it is
+
+A set of investigation data kinds with a lens, a Home and BI models. Subjects and the links between them form a graph the framework's entity-link view draws: each link is a row an analyst or a source supplied, with its type and strength as supplied. Evidence rows hold a hash and a storage reference, never the item. Decisions and reports carry maker and checker. A matter can point at an `aml` case or a `fraud` alert by id; subjects can point at a reference-data party or a watch-list entry (all optional).
+
+## Safety rules
+
+- **Links, strengths and loss estimates are as supplied.** The module shows the graph; it does not infer, score or conclude.
+- **Decisions use four eyes** and **reports have a preparer and a different approver** (checked by `verify`).
+- **Personal data is masked by default** and row rules limit a reader to their region.
+- **Every view is audited** (`audit: every-view` on every contract of the unit's matters).
+- **Evidence is a reference**: hash, custodian and storage reference; never the item.
+- **Synthetic data only** is committed.
+
+## What it contributes
+
+| Part | Content | State |
+|---|---|---|
+| Pack and kinds | pack `fcu`, domain `fcu`: `fcu-investigation`, `fcu-subject`, `fcu-entity-link`, `fcu-evidence`, `fcu-task`, `fcu-decision`, `fcu-regulator-report` | built |
+| Contracts and Sutras | one contract and one record page per kind (`packs/fcu/contracts/`, `sutras/`); personal fields carry `mask:`; audited kinds carry `audit: every-view` | built |
+| Mnemonics | `FCUIN`, `FCUSB`, `FCULK`, `FCUEV`, `FCUTK`, `FCUDC`, `FCURG` | built |
+| Lake | the named lake form `lakes/fcu.yaml`; the delta connector `fcu-store` | built |
+| Test data | synthetic JSONL.gz (`data/testdata/fcu/<kind>/<kind>.<date>.jsonl.gz`), 279 rows, seeded generator `tools/gen_fcu_sample.py` | built |
+| Lens and Home | lens `lenses/fcu.yaml`; Home `fcu` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
+| BI | tables in `bi/tables/fcu/`; models "Matter board", "Subjects and links", "Workflow" | built |
+| Pivot presets | `FCUTYP` matters by type and status, `FCULNK` links by type, `FCUREP` reports by type and status | built (pivot source names confirmed at install) |
+| Console | routes, menu, Home cards; knowledge page and glossary | built |
+| CLI | command group `fcu` (`cli/fcu_cli.py`) | built |
+| Calc functions | `fcu_days_to_due`, `fcu_open_age_days`, `fcu_hash_matches` (`calc/functions.yaml`, plain arithmetic on supplied figures) | declared |
+| GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
+| Domain panels and charts on the Home and lens (Elements) | | **planned** |
+
+## Commands and functions
+
+| Surface | What | Example |
+|---|---|---|
+| Command-bar words | `FCUIN`, `FCUSB`, `FCULK`, `FCUEV`, `FCUTK`, `FCUDC`, `FCURG` | `FCUIN FIV-00016` |
+| Pivot words | `FCUTYP`, `FCULNK`, `FCUREP` | `FCUTYP BY INVESTIGATION_TYPE` |
+| CLI group (`cli:` in `module.yaml`) | `fcu kinds`, `lookup`, `build`, `verify`, `tally` | `python tools/drishti.py fcu verify` |
+| Calc functions | `fcu_days_to_due`, `fcu_open_age_days`, `fcu_hash_matches` | `fcu_days_to_due(DUE_DATE, TODAY)` |
+| API (console proxy) | `GET /m/fcu/api/<kind>/{id}` to the framework's `/api/v1/views/<kind>/{id}`; no server part | `/m/fcu/api/fcu-investigation/FIV-00016` |
+| GenUI / MCP tools | `fcu_matter_view`, `fcu_link_graph`, `fcu_report_status` (read only, masked) | see the GUIDE, section 9 |
+
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
+
+## Dependencies
+
+- **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.
+- **Required modules:** none.
+- **Optional modules:** `aml` (the case a matter came from), `fraud` (the alert), `reference-data` (a subject's party), `watchlists` (listed identifiers); without them those joins are off and say which data was not found.
+
+## Data sources
+
+| Source | Gives | Terms |
+|---|---|---|
+| Synthetic generator (`tools/gen_fcu_sample.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
+| The unit's case-management and evidence systems, and the regulator-filing log (exports as JSONL) | the real data of a site | the site's own |
+
+No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): fcu-investigation 18; fcu-subject 62; fcu-entity-link 57; fcu-evidence 47; fcu-task 38; fcu-decision 42; fcu-regulator-report 15. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
+
+## Install and build
+
+Installed by administrators from a catalogue release; activated per user. See [docs/GUIDE.md](docs/GUIDE.md). Build: `mvn -s <home>/sdk/settings.xml verify -Ddrishti.home=<home>`; generated content: `python modules/fcu/tools/build_content.py`.
+
+## Status
+
+| Item | State |
+|---|---|
+| README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |
+| Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
+| Conformance C1 to C15 | passed on the package (manifest staged without `landing:` and `commands:`); a Delta load of one table proven |
+| Domain panels and charts (Elements) | planned |
+| Install and run on a server, browser tests | not yet run (testing phase) |
+
+## Landing page
+
+`module.yaml` declares `landing: home:fcu` (the Financial crime unit Home). `module fcu` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it (and without `commands:`).

@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: matter-board
+version: "1.0.0"
+title: Matter board
+description: "Matters by type, status, priority, region and lead."
+tags: [fcu]
+tables:
+  matters:
+    table: bi.fcu_fcu_investigation
+    role: fact
+measures:
+  Matters:
+    expr: count(matters)
+    description: How many matters.
+  Estimated loss (USD):
+    expr: sum(matters.ESTIMATED_LOSS_USD)
+    format: amount0
+    description: Sum of the losses as supplied.

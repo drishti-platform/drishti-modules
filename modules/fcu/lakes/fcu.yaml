@@ -1,0 +1,79 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: fcu
+format: delta
+defaults:
+  load-mode: overwrite-dates
+tables:
+  fcu.fcu-investigation:
+    uri: "${lake.root}/fcu/fcu-investigation"
+    format: delta
+    contract: "fcu-investigation@1"
+    id: INVESTIGATION_ID
+    promote: [INVESTIGATION_ID, TITLE, INVESTIGATION_TYPE, STATUS, PRIORITY, REGION, OPENED_ON, LEAD_ID]
+    retention: 400
+  fcu.fcu-subject:
+    uri: "${lake.root}/fcu/fcu-subject"
+    format: delta
+    contract: "fcu-subject@1"
+    id: SUBJECT_ID
+    promote:
+      - SUBJECT_ID
+      - INVESTIGATION_ID
+      - SUBJECT_TYPE
+      - DISPLAY_NAME
+      - ROLE
+      - IDENTIFIER_TYPE
+      - IDENTIFIER_VALUE
+      - PARTY_REF
+    retention: 400
+  fcu.fcu-entity-link:
+    uri: "${lake.root}/fcu/fcu-entity-link"
+    format: delta
+    contract: "fcu-entity-link@1"
+    id: LINK_ID
+    promote: [LINK_ID, INVESTIGATION_ID, FROM_SUBJECT_ID, TO_SUBJECT_ID, LINK_TYPE, STRENGTH, BASIS]
+    retention: 400
+  fcu.fcu-evidence:
+    uri: "${lake.root}/fcu/fcu-evidence"
+    format: delta
+    contract: "fcu-evidence@1"
+    id: EVIDENCE_ID
+    promote:
+      - EVIDENCE_ID
+      - INVESTIGATION_ID
+      - EVIDENCE_TYPE
+      - DESCRIPTION
+      - COLLECTED_BY
+      - CUSTODIAN
+      - SHA256
+      - STORAGE_REF
+    retention: 400
+  fcu.fcu-task:
+    uri: "${lake.root}/fcu/fcu-task"
+    format: delta
+    contract: "fcu-task@1"
+    id: TASK_ID
+    promote: [TASK_ID, INVESTIGATION_ID, TITLE, ASSIGNEE_ID, DUE_DATE, STATUS]
+    retention: 400
+  fcu.fcu-decision:
+    uri: "${lake.root}/fcu/fcu-decision"
+    format: delta
+    contract: "fcu-decision@1"
+    id: DECISION_ID
+    promote: [DECISION_ID, INVESTIGATION_ID, DECISION_TYPE, MAKER_ID, CHECKER_ID, DECISION_STATUS, RATIONALE]
+    retention: 400
+  fcu.fcu-regulator-report:
+    uri: "${lake.root}/fcu/fcu-regulator-report"
+    format: delta
+    contract: "fcu-regulator-report@1"
+    id: REPORT_ID
+    promote: [REPORT_ID, INVESTIGATION_ID, REGULATOR, REPORT_TYPE, JURISDICTION, DUE_DATE, FILED_ON, STATUS]
+    retention: 400

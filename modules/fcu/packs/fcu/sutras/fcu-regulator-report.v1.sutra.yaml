@@ -1,0 +1,75 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: fcu-regulator-report
+version: 1
+libraries: ["core@1"]
+description: "A report to a regulator or authority with its due date, filing state and the reference returned."
+doc:
+  summary: "A report to a regulator or authority with its due date, filing state and the reference returned."
+  description: "A report to a regulator or authority with its due date, filing state and the reference returned. One row per regulator report per business date, keyed by REPORT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/fcu-regulator-report/FRG-000013, FCURG FRG-000013]
+  category: Financial crime unit
+  tags: [fcu, fcu-regulator-report, record]
+  use-when: "You have one regulator report (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One fcu-regulator-report record; the page reads REPORT_ID, INVESTIGATION_ID, REGULATOR, REPORT_TYPE, JURISDICTION, DUE_DATE, FILED_ON, STATUS and more."
+    sample-row:
+      REPORT_ID: FRG-000013
+      INVESTIGATION_ID: FIV-00016
+      REGULATOR: Synthetic financial intelligence unit
+      REPORT_TYPE: SANCTIONS_BREACH
+      JURISDICTION: US
+      DUE_DATE: "2026-12-25"
+      FILED_ON: "2026-11-25"
+      STATUS: FILED
+      PREPARER_ID: FCU-INV-01
+      APPROVER_ID: FCU-SUP-02
+      business_date: "2026-11-25"
+  example: FCURG FRG-000013
+  see-also: [fcu-investigation]
+  keywords: [fcu, fcu-regulator-report]
+  since: "0.1.0"
+match:
+  kind: fcu-regulator-report
+  priority: 10
+title:
+  pill: Financial crime unit · Regulator report
+  id: $.REPORT_ID
+  with: $.REGULATOR
+strip:
+  - {label: Regulator, bind: $.REGULATOR, emphasis: true}
+  - {label: Report type, bind: $.REPORT_TYPE}
+  - {label: Jurisdiction, bind: $.JURISDICTION}
+  - {label: Due date, bind: $.DUE_DATE, fmt: date}
+  - {label: Filed on, bind: $.FILED_ON, fmt: date}
+panels:
+  - id: detail
+    kind: kv
+    title: Regulator report
+    columns:
+      - {label: Report id, bind: $.REPORT_ID}
+      - {label: Investigation id, bind: $.INVESTIGATION_ID}
+      - {label: Regulator, bind: $.REGULATOR}
+      - {label: Report type, bind: $.REPORT_TYPE}
+      - {label: Jurisdiction, bind: $.JURISDICTION}
+      - {label: Due date, bind: $.DUE_DATE}
+      - {label: Filed on, bind: $.FILED_ON}
+      - {label: Status, bind: $.STATUS}
+      - {label: Preparer id, bind: $.PREPARER_ID}
+      - {label: Approver id, bind: $.APPROVER_ID}
+      - {label: Regulator ref, bind: $.REGULATOR_REF}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

@@ -1,0 +1,86 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: fcu-decision
+mnemonic: FCUDC
+pack: fcu
+version: "1.0"
+class: fundamental
+status: active
+title: Investigation decision
+description: A decision on an investigation made by one person and checked by another (four eyes).
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per investigation decision per business date, keyed by DECISION_ID."
+key: [DECISION_ID]
+id-pattern: [^FDC-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: fcu.fcu-decision
+  partition: [business_date]
+  test-data: [data/testdata/fcu/fcu-decision]
+audit: every-view
+masking: "personal fields are masked by default; the site's roles and row rules decide who sees them"
+fields:
+  - {name: DECISION_ID, type: id, presence: required, description: "Decision id: FDC- and a number", example: FDC-000036, pattern: ^FDC-}
+  - {name: INVESTIGATION_ID, type: id, presence: required, description: The investigation (link to fcu-investigation), example: FIV-00016, link: fcu-investigation}
+  - name: DECISION_TYPE
+    type: text
+    presence: required
+    description: "ESCALATE, FILE_REGULATOR_REPORT or CLOSE (one of ESCALATE, FILE_REGULATOR_REPORT, CLOSE)"
+    example: ESCALATE
+    enum: [ESCALATE, FILE_REGULATOR_REPORT, CLOSE]
+  - {name: MAKER_ID, type: text, presence: required, description: Who made the decision, example: FCU-INV-03}
+  - {name: MADE_AT, type: timestamp, presence: required, description: When (UTC), example: "2026-11-24T20:19:00Z"}
+  - {name: CHECKER_ID, type: text, presence: optional, description: The second person who checked it, example: FCU-SUP-02}
+  - {name: CHECKED_AT, type: timestamp, presence: optional, description: When it was checked (UTC), example: "2026-11-24T21:17:00Z"}
+  - name: DECISION_STATUS
+    type: text
+    presence: required
+    description: "PENDING_CHECK, APPROVED or REJECTED (one of PENDING_CHECK, APPROVED, REJECTED)"
+    example: APPROVED
+    enum: [PENDING_CHECK, APPROVED, REJECTED]
+  - name: RATIONALE
+    type: text
+    presence: optional
+    mask: redact
+    sensitivity: personal
+    description: "Free-text reason (invented in the sample) (personal, masked by default (redact))"
+    example: Synthetic rationale 36
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: INVESTIGATION_ID, kind: fcu-investigation}
+validation:
+  - rule: required
+    fields:
+      - DECISION_ID
+      - INVESTIGATION_ID
+      - DECISION_TYPE
+      - MAKER_ID
+      - MADE_AT
+      - DECISION_STATUS
+      - business_date
+      - source
+  - rule: unique
+    key: [DECISION_ID]
+    per: business_date
+  - {rule: pattern, field: DECISION_ID, pattern: ^FDC-}
+  - rule: enum
+    field: DECISION_TYPE
+    values: [ESCALATE, FILE_REGULATOR_REPORT, CLOSE]
+  - rule: enum
+    field: DECISION_STATUS
+    values: [PENDING_CHECK, APPROVED, REJECTED]
+  - {rule: link, field: INVESTIGATION_ID, kind: fcu-investigation}
+notes: []
+review: []

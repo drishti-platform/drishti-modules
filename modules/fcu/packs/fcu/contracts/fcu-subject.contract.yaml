@@ -1,0 +1,100 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: fcu-subject
+mnemonic: FCUSB
+pack: fcu
+version: "1.0"
+class: fundamental
+status: active
+title: Subject
+description: "A person, entity, account or device involved in an investigation, with its role."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per subject per business date, keyed by SUBJECT_ID."
+key: [SUBJECT_ID]
+id-pattern: [^FSB-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: fcu.fcu-subject
+  partition: [business_date]
+  test-data: [data/testdata/fcu/fcu-subject]
+audit: every-view
+masking: "personal fields are masked by default; the site's roles and row rules decide who sees them"
+fields:
+  - {name: SUBJECT_ID, type: id, presence: required, description: "Subject id: FSB- and a number", example: FSB-000050, pattern: ^FSB-}
+  - {name: INVESTIGATION_ID, type: id, presence: required, description: The investigation (link to fcu-investigation), example: FIV-00016, link: fcu-investigation}
+  - name: SUBJECT_TYPE
+    type: text
+    presence: required
+    description: "PERSON, ENTITY, ACCOUNT or DEVICE (one of PERSON, ENTITY, ACCOUNT, DEVICE)"
+    example: PERSON
+    enum: [PERSON, ENTITY, ACCOUNT, DEVICE]
+  - name: DISPLAY_NAME
+    type: text
+    presence: required
+    mask: redact
+    sensitivity: personal
+    description: "Name or label (invented in the sample) (personal, masked by default (redact))"
+    example: Oakhaven Inglewood
+  - name: ROLE
+    type: text
+    presence: required
+    description: "SUBJECT, WITNESS, VICTIM or ASSOCIATE (one of SUBJECT, WITNESS, VICTIM, ASSOCIATE)"
+    example: WITNESS
+    enum: [SUBJECT, WITNESS, VICTIM, ASSOCIATE]
+  - name: IDENTIFIER_TYPE
+    type: text
+    presence: required
+    description: "NATIONAL_ID, LEI, ACCOUNT or DEVICE_ID (one of NATIONAL_ID, LEI, ACCOUNT, DEVICE_ID)"
+    example: NATIONAL_ID
+    enum: [NATIONAL_ID, LEI, ACCOUNT, DEVICE_ID]
+  - name: IDENTIFIER_VALUE
+    type: text
+    presence: required
+    mask: hash
+    sensitivity: personal
+    description: "The identifier (hashed in the sample; masked for readers) (personal, masked by default (hash))"
+    example: 15c13c2d328676
+  - {name: PARTY_REF, type: id, presence: optional, description: Link to the reference-data party (optional module), example: PARTY-SYN-00024}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: INVESTIGATION_ID, kind: fcu-investigation}
+validation:
+  - rule: required
+    fields:
+      - SUBJECT_ID
+      - INVESTIGATION_ID
+      - SUBJECT_TYPE
+      - DISPLAY_NAME
+      - ROLE
+      - IDENTIFIER_TYPE
+      - IDENTIFIER_VALUE
+      - business_date
+      - source
+  - rule: unique
+    key: [SUBJECT_ID]
+    per: business_date
+  - {rule: pattern, field: SUBJECT_ID, pattern: ^FSB-}
+  - rule: enum
+    field: SUBJECT_TYPE
+    values: [PERSON, ENTITY, ACCOUNT, DEVICE]
+  - rule: enum
+    field: ROLE
+    values: [SUBJECT, WITNESS, VICTIM, ASSOCIATE]
+  - rule: enum
+    field: IDENTIFIER_TYPE
+    values: [NATIONAL_ID, LEI, ACCOUNT, DEVICE_ID]
+  - {rule: link, field: INVESTIGATION_ID, kind: fcu-investigation}
+notes: []
+review: []

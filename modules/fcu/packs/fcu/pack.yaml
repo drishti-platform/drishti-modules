@@ -1,0 +1,216 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+pack: fcu
+domain: fcu
+version: "0.1.0"
+code: FCU
+title: Financial crime unit
+description: "Investigations, subjects, evidence, link analysis, decisions and regulator reporting of a financial crime unit"
+kinds:
+  - fcu-investigation
+  - fcu-subject
+  - fcu-entity-link
+  - fcu-evidence
+  - fcu-task
+  - fcu-decision
+  - fcu-regulator-report
+sutras: sutras
+mnemonics:
+  FCUIN:
+    kind: fcu-investigation
+    label: Investigation
+  FCUSB:
+    kind: fcu-subject
+    label: Subject
+  FCULK:
+    kind: fcu-entity-link
+    label: Entity link
+  FCUEV:
+    kind: fcu-evidence
+    label: Evidence item
+  FCUTK:
+    kind: fcu-task
+    label: Investigation task
+  FCUDC:
+    kind: fcu-decision
+    label: Investigation decision
+  FCURG:
+    kind: fcu-regulator-report
+    label: Regulator report
+graph:
+  id-patterns:
+    - {pattern: ^FIV-, kind: fcu-investigation}
+    - {pattern: ^FSB-, kind: fcu-subject}
+    - {pattern: ^FLK-, kind: fcu-entity-link}
+    - {pattern: ^FEX-, kind: fcu-evidence}
+    - {pattern: ^FTK-, kind: fcu-task}
+    - {pattern: ^FDC-, kind: fcu-decision}
+    - {pattern: ^FRG-, kind: fcu-regulator-report}
+  fields:
+    INVESTIGATION_ID:
+      kind: fcu-investigation
+      label: Investigation id
+    FROM_SUBJECT_ID:
+      kind: fcu-subject
+      label: From subject id
+    TO_SUBJECT_ID:
+      kind: fcu-subject
+      label: To subject id
+  badges: {}
+connectors:
+  fcu-store:
+    plugin: delta
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds:
+      - fcu-investigation
+      - fcu-subject
+      - fcu-entity-link
+      - fcu-evidence
+      - fcu-task
+      - fcu-decision
+      - fcu-regulator-report
+    settings:
+      layout:
+        fcu-investigation:
+          search: true
+        fcu-subject:
+          search: true
+        fcu-entity-link:
+          search: true
+        fcu-evidence:
+          search: true
+        fcu-task:
+          search: true
+        fcu-decision:
+          search: true
+        fcu-regulator-report:
+          search: true
+      lake: fcu
+      lake-tables: "fcu.fcu-investigation,fcu.fcu-subject,fcu.fcu-entity-link,fcu.fcu-evidence,fcu.fcu-task,fcu.fcu-decision,fcu.fcu-regulator-report"
+      mode.fcu-investigation: effective
+      mode.fcu-subject: effective
+      mode.fcu-entity-link: effective
+      mode.fcu-evidence: effective
+      mode.fcu-task: effective
+      mode.fcu-decision: effective
+      mode.fcu-regulator-report: effective
+lake:
+  tables:
+    fcu.fcu-investigation:
+      id: INVESTIGATION_ID
+      promote: [INVESTIGATION_ID, TITLE, INVESTIGATION_TYPE, STATUS, PRIORITY, REGION, OPENED_ON, LEAD_ID]
+      retention: 400
+    fcu.fcu-subject:
+      id: SUBJECT_ID
+      promote:
+        - SUBJECT_ID
+        - INVESTIGATION_ID
+        - SUBJECT_TYPE
+        - DISPLAY_NAME
+        - ROLE
+        - IDENTIFIER_TYPE
+        - IDENTIFIER_VALUE
+        - PARTY_REF
+      retention: 400
+    fcu.fcu-entity-link:
+      id: LINK_ID
+      promote: [LINK_ID, INVESTIGATION_ID, FROM_SUBJECT_ID, TO_SUBJECT_ID, LINK_TYPE, STRENGTH, BASIS]
+      retention: 400
+    fcu.fcu-evidence:
+      id: EVIDENCE_ID
+      promote:
+        - EVIDENCE_ID
+        - INVESTIGATION_ID
+        - EVIDENCE_TYPE
+        - DESCRIPTION
+        - COLLECTED_BY
+        - CUSTODIAN
+        - SHA256
+        - STORAGE_REF
+      retention: 400
+    fcu.fcu-task:
+      id: TASK_ID
+      promote: [TASK_ID, INVESTIGATION_ID, TITLE, ASSIGNEE_ID, DUE_DATE, STATUS]
+      retention: 400
+    fcu.fcu-decision:
+      id: DECISION_ID
+      promote: [DECISION_ID, INVESTIGATION_ID, DECISION_TYPE, MAKER_ID, CHECKER_ID, DECISION_STATUS, RATIONALE]
+      retention: 400
+    fcu.fcu-regulator-report:
+      id: REPORT_ID
+      promote: [REPORT_ID, INVESTIGATION_ID, REGULATOR, REPORT_TYPE, JURISDICTION, DUE_DATE, FILED_ON, STATUS]
+      retention: 400
+routes:
+  fcu-investigation: fcu-store
+  fcu-subject: fcu-store
+  fcu-entity-link: fcu-store
+  fcu-evidence: fcu-store
+  fcu-task: fcu-store
+  fcu-decision: fcu-store
+  fcu-regulator-report: fcu-store
+form:
+  fcu-investigation:
+    - {path: INVESTIGATION_ID, label: Investigation id, type: id, group: Identity}
+    - {path: TITLE, label: Title, type: text, group: Identity}
+    - {path: INVESTIGATION_TYPE, label: Investigation type, type: enum, group: Identity}
+    - {path: STATUS, label: Status, type: enum, group: Detail}
+    - {path: PRIORITY, label: Priority, type: enum, group: Detail}
+    - {path: REGION, label: Region, type: enum, group: Detail}
+  fcu-subject:
+    - {path: SUBJECT_ID, label: Subject id, type: id, group: Identity}
+    - {path: INVESTIGATION_ID, label: Investigation id, type: id, group: Identity}
+    - {path: SUBJECT_TYPE, label: Subject type, type: enum, group: Identity}
+    - {path: DISPLAY_NAME, label: Display name, type: text, group: Detail}
+    - {path: ROLE, label: Role, type: enum, group: Detail}
+    - {path: IDENTIFIER_TYPE, label: Identifier type, type: enum, group: Detail}
+  fcu-entity-link:
+    - {path: LINK_ID, label: Link id, type: id, group: Identity}
+    - {path: INVESTIGATION_ID, label: Investigation id, type: id, group: Identity}
+    - {path: FROM_SUBJECT_ID, label: From subject id, type: id, group: Identity}
+    - {path: TO_SUBJECT_ID, label: To subject id, type: id, group: Detail}
+    - {path: LINK_TYPE, label: Link type, type: enum, group: Detail}
+    - {path: STRENGTH, label: Strength, type: number, group: Detail}
+  fcu-evidence:
+    - {path: EVIDENCE_ID, label: Evidence id, type: id, group: Identity}
+    - {path: INVESTIGATION_ID, label: Investigation id, type: id, group: Identity}
+    - {path: EVIDENCE_TYPE, label: Evidence type, type: enum, group: Identity}
+    - {path: DESCRIPTION, label: Description, type: text, group: Detail}
+    - {path: COLLECTED_AT, label: Collected at, type: text, group: Detail}
+    - {path: COLLECTED_BY, label: Collected by, type: text, group: Detail}
+  fcu-task:
+    - {path: TASK_ID, label: Task id, type: id, group: Identity}
+    - {path: INVESTIGATION_ID, label: Investigation id, type: id, group: Identity}
+    - {path: TITLE, label: Title, type: text, group: Identity}
+    - {path: ASSIGNEE_ID, label: Assignee id, type: text, group: Detail}
+    - {path: DUE_DATE, label: Due date, type: date, group: Detail}
+    - {path: STATUS, label: Status, type: enum, group: Detail}
+  fcu-decision:
+    - {path: DECISION_ID, label: Decision id, type: id, group: Identity}
+    - {path: INVESTIGATION_ID, label: Investigation id, type: id, group: Identity}
+    - {path: DECISION_TYPE, label: Decision type, type: enum, group: Identity}
+    - {path: MAKER_ID, label: Maker id, type: text, group: Detail}
+    - {path: MADE_AT, label: Made at, type: text, group: Detail}
+    - {path: CHECKER_ID, label: Checker id, type: text, group: Detail}
+  fcu-regulator-report:
+    - {path: REPORT_ID, label: Report id, type: id, group: Identity}
+    - {path: INVESTIGATION_ID, label: Investigation id, type: id, group: Identity}
+    - {path: REGULATOR, label: Regulator, type: text, group: Identity}
+    - {path: REPORT_TYPE, label: Report type, type: enum, group: Detail}
+    - {path: JURISDICTION, label: Jurisdiction, type: text, group: Detail}
+    - {path: DUE_DATE, label: Due date, type: date, group: Detail}
+console:
+  examples:
+    - "['FCUIN FIV-00016', 'Investigation FIV-00016 (Synthetic matter 016)']"
+    - "['FCUSB FSB-000050', 'Subject FSB-000050']"
+    - "['FCULK FLK-000047', 'Entity link FLK-000047 (RELATED_TO)']"
+    - "['FCUEV FEX-000040', 'Evidence item FEX-000040 (SCREENSHOT)']"
+    - "['FCUTK FTK-000034', 'Investigation task FTK-000034 (Interview subject)']"
+    - "['FCUDC FDC-000036', 'Investigation decision FDC-000036 (ESCALATE)']"
+    - "['FCURG FRG-000013', 'Regulator report FRG-000013 (Synthetic financial intelligence unit)']"

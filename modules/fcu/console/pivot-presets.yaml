@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  matters-by-type:
+    title: Matters by type and status
+    word: FCUTYP
+    source: bi.fcu_fcu_investigation
+    view: matters-by-type-default
+    views:
+      - id: matters-by-type-default
+        name: Matters by type and status
+        detail: Matters by type and status
+        rows: [INVESTIGATION_TYPE]
+        columns: [STATUS]
+        values:
+          - {measure: Matters, as: Matters}
+  links-by-type:
+    title: Links by type
+    word: FCULNK
+    source: bi.fcu_fcu_entity_link
+    view: links-by-type-default
+    views:
+      - id: links-by-type-default
+        name: Links by type
+        detail: Links by type
+        rows: [LINK_TYPE]
+        columns: []
+        values:
+          - {measure: Links, as: Links}
+  reports-by-status:
+    title: Reports by type and status
+    word: FCUREP
+    source: bi.fcu_fcu_regulator_report
+    view: reports-by-status-default
+    views:
+      - id: reports-by-status-default
+        name: Reports by type and status
+        detail: Regulator reports by type and status
+        rows: [REPORT_TYPE]
+        columns: [STATUS]
+        values:
+          - {measure: Reports, as: Reports}

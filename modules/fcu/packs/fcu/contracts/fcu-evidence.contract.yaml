@@ -1,0 +1,92 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: fcu-evidence
+mnemonic: FCUEV
+pack: fcu
+version: "1.0"
+class: fundamental
+status: active
+title: Evidence item
+description: "An item of evidence with its hash, custodian and storage reference (the item itself is not in the lake)."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per evidence item per business date, keyed by EVIDENCE_ID."
+key: [EVIDENCE_ID]
+id-pattern: [^FEX-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: fcu.fcu-evidence
+  partition: [business_date]
+  test-data: [data/testdata/fcu/fcu-evidence]
+audit: every-view
+masking: "personal fields are masked by default; the site's roles and row rules decide who sees them"
+fields:
+  - {name: EVIDENCE_ID, type: id, presence: required, description: "Evidence id: FEX- and a number", example: FEX-000040, pattern: ^FEX-}
+  - {name: INVESTIGATION_ID, type: id, presence: required, description: The investigation (link to fcu-investigation), example: FIV-00016, link: fcu-investigation}
+  - name: EVIDENCE_TYPE
+    type: text
+    presence: required
+    description: "DOCUMENT, STATEMENT, TRANSACTION_EXTRACT, SCREENSHOT or DEVICE_IMAGE (one of DOCUMENT, STATEMENT, TRANSACTION_EXTRACT, SCREENSHOT, DEVICE_IMAGE)"
+    example: SCREENSHOT
+    enum: [DOCUMENT, STATEMENT, TRANSACTION_EXTRACT, SCREENSHOT, DEVICE_IMAGE]
+  - name: DESCRIPTION
+    type: text
+    presence: required
+    mask: redact
+    sensitivity: personal
+    description: "What the item is (invented in the sample) (personal, masked by default (redact))"
+    example: Synthetic item 40
+  - {name: COLLECTED_AT, type: timestamp, presence: required, description: When it was collected (UTC), example: "2026-11-23T18:46:00Z"}
+  - {name: COLLECTED_BY, type: text, presence: required, description: Who collected it, example: FCU-INV-03}
+  - {name: CUSTODIAN, type: text, presence: required, description: Who holds it now, example: FCU-INV-06}
+  - {name: SHA256, type: text, presence: required, description: "SHA-256 of the item, so tampering shows", example: b5c5e6fe2501ab841c4d5433ee3c56f1687654629dba6bfef160c30a03f1f99f, pattern: "^[0-9a-f]{64}$"}
+  - {name: STORAGE_REF, type: text, presence: required, description: "Where the item is kept (a reference, never the content)", example: "vault://synthetic/FIV-00016/40"}
+  - name: STATUS
+    type: text
+    presence: required
+    description: "COLLECTED, SEALED or RELEASED (one of COLLECTED, SEALED, RELEASED)"
+    example: SEALED
+    enum: [COLLECTED, SEALED, RELEASED]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: INVESTIGATION_ID, kind: fcu-investigation}
+validation:
+  - rule: required
+    fields:
+      - EVIDENCE_ID
+      - INVESTIGATION_ID
+      - EVIDENCE_TYPE
+      - DESCRIPTION
+      - COLLECTED_AT
+      - COLLECTED_BY
+      - CUSTODIAN
+      - SHA256
+      - STORAGE_REF
+      - STATUS
+      - business_date
+      - source
+  - rule: unique
+    key: [EVIDENCE_ID]
+    per: business_date
+  - {rule: pattern, field: EVIDENCE_ID, pattern: ^FEX-}
+  - {rule: pattern, field: SHA256, pattern: "^[0-9a-f]{64}$"}
+  - rule: enum
+    field: EVIDENCE_TYPE
+    values: [DOCUMENT, STATEMENT, TRANSACTION_EXTRACT, SCREENSHOT, DEVICE_IMAGE]
+  - rule: enum
+    field: STATUS
+    values: [COLLECTED, SEALED, RELEASED]
+  - {rule: link, field: INVESTIGATION_ID, kind: fcu-investigation}
+notes: []
+review: []

@@ -1,0 +1,82 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 1
+id: fcu
+version: "0.1.0"
+title: Financial crime unit
+about: "Investigations, subjects, evidence, link analysis, decisions and regulator reporting of a financial crime unit"
+domain: fcu
+origin: first-party
+publisher:
+  id: drishti
+  name: Ashutosh Sinha
+licence:
+  feature: fcu
+kernel: ">=0.2 <1.0"
+rachana: ">=1.0"
+contracts: ">=1.0"
+plugin-api: ">=2.0"
+elements: ">=3.6 <4"
+landing: "home:fcu"
+requires:
+  optional:
+    aml: ">=0.1 <1"
+    fraud: ">=0.1 <1"
+    reference-data: ">=1.0 <2"
+    watchlists: ">=0.1 <1"
+provides:
+  kinds:
+    fcu:
+      - fcu-investigation
+      - fcu-subject
+      - fcu-entity-link
+      - fcu-evidence
+      - fcu-task
+      - fcu-decision
+      - fcu-regulator-report
+packs:
+  folder: packs
+  list: [fcu]
+data:
+  needs: data/needs.yaml
+console:
+  plugin: console/plugin.yaml
+  pivot-presets: console/pivot-presets.yaml
+functions:
+  - {word: FCUIN}
+  - {word: FCUSB}
+  - {word: FCULK}
+  - {word: FCUEV}
+  - {word: FCUTK}
+  - {word: FCUDC}
+  - {word: FCURG}
+cli: [cli/fcu_cli.py]
+lenses: lenses/fcu.yaml
+home:
+  home: fcu
+  file: homes/fcu.home.yaml
+docs:
+  readme: README.md
+  help: docs/help.yaml
+  guides: [docs/GUIDE.md, docs/DATA_GUIDE.md]
+  tutorials: [docs/TUTORIAL.md]
+  knowledge: docs/knowledge/fcu.md
+  glossary: docs/knowledge/glossary.yaml
+resources:
+  memory-mb: 64
+
+commands:                       # documented in README and GUIDE; this SDK pins no schema for it, so a conformance run stages a copy without it
+  words: [FCUIN, FCUSB, FCULK, FCUEV, FCUTK, FCUDC, FCURG]       # each a kind's record page and search word
+  pivot-words: [FCUTYP, FCULNK, FCUREP]
+  cli: fcu                  # drishti.py fcu kinds|lookup|build|verify|tally
+  functions: [fcu_days_to_due, fcu_open_age_days, fcu_hash_matches]       # calc/functions.yaml
+  api:
+    - GET /m/fcu/api/<kind>/{id}
+  genui: genui/tools.yaml

@@ -1,0 +1,97 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: fcu
+title: Financial crime unit
+routes:
+  - {id: fcuin, path: "/fcu/fcu-investigation/{id}", sutra: fcu/fcu-investigation, function: FCUIN, title: Investigation}
+  - {id: fcusb, path: "/fcu/fcu-subject/{id}", sutra: fcu/fcu-subject, function: FCUSB, title: Subject}
+  - {id: fculk, path: "/fcu/fcu-entity-link/{id}", sutra: fcu/fcu-entity-link, function: FCULK, title: Entity link}
+  - {id: fcuev, path: "/fcu/fcu-evidence/{id}", sutra: fcu/fcu-evidence, function: FCUEV, title: Evidence item}
+  - {id: fcutk, path: "/fcu/fcu-task/{id}", sutra: fcu/fcu-task, function: FCUTK, title: Investigation task}
+  - {id: fcudc, path: "/fcu/fcu-decision/{id}", sutra: fcu/fcu-decision, function: FCUDC, title: Investigation decision}
+  - {id: fcurg, path: "/fcu/fcu-regulator-report/{id}", sutra: fcu/fcu-regulator-report, function: FCURG, title: Regulator report}
+menus:
+  - menu: fcu
+    label: Investigation
+    route: fcuin
+    params:
+      id: FIV-00016
+    icon: briefcase
+    desc: "A financial-crime investigation with its type, lead, priority and outcome; it may start from an AML case or a fraud alert."
+  - menu: fcu
+    label: Subject
+    route: fcusb
+    params:
+      id: FSB-000050
+    icon: briefcase
+    desc: "A person, entity, account or device involved in an investigation, with its role."
+  - menu: fcu
+    label: Entity link
+    route: fculk
+    params:
+      id: FLK-000047
+    icon: briefcase
+    desc: "A supplied link between two subjects (owns, pays, shares a device ...), the edge of the link graph."
+  - menu: fcu
+    label: Evidence item
+    route: fcuev
+    params:
+      id: FEX-000040
+    icon: briefcase
+    desc: "An item of evidence with its hash, custodian and storage reference (the item itself is not in the lake)."
+  - menu: fcu
+    label: Investigation task
+    route: fcutk
+    params:
+      id: FTK-000034
+    icon: briefcase
+    desc: A work item of an investigation with its assignee and due date.
+  - menu: fcu
+    label: Investigation decision
+    route: fcudc
+    params:
+      id: FDC-000036
+    icon: briefcase
+    desc: A decision on an investigation made by one person and checked by another (four eyes).
+  - menu: fcu
+    label: Regulator report
+    route: fcurg
+    params:
+      id: FRG-000013
+    icon: briefcase
+    desc: "A report to a regulator or authority with its due date, filing state and the reference returned."
+home:
+  cards:
+    - title: Investigation
+      route: fcuin
+      params:
+        id: FIV-00016
+      cmd: FCUIN FIV-00016
+    - title: Subject
+      route: fcusb
+      params:
+        id: FSB-000050
+      cmd: FCUSB FSB-000050
+    - title: Entity link
+      route: fculk
+      params:
+        id: FLK-000047
+      cmd: FCULK FLK-000047
+api:
+  prefix: views
+  proxy:
+    - "GET /fcu-investigation/{id}"
+    - "GET /fcu-subject/{id}"
+    - "GET /fcu-entity-link/{id}"
+    - "GET /fcu-evidence/{id}"
+    - "GET /fcu-task/{id}"
+    - "GET /fcu-decision/{id}"
+    - "GET /fcu-regulator-report/{id}"

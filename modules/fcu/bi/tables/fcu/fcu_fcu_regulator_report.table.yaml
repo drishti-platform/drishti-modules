@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.fcu_fcu_regulator_report
+version: "1.0.0"
+title: "Financial crime unit: Regulator report"
+description: "Regulator report: A report to a regulator or authority with its due date, filing state and the reference returned."
+tags: [fcu]
+from:
+  kind: fcu-regulator-report
+columns:
+  REPORT_TYPE:
+    path: $.REPORT_TYPE
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  JURISDICTION:
+    path: $.JURISDICTION
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

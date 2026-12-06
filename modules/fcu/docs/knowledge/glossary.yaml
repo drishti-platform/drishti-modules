@@ -1,0 +1,37 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  fcu:
+    page: fcu.md
+    title: Financial crime unit
+terms:
+  - term: Matter
+    domain: fcu
+    meaning: An investigation of the unit.
+    synonyms: [investigation]
+    command: FCUIN
+  - {term: Subject, domain: fcu, meaning: "A person, entity, account or device in a matter.", command: FCUSB}
+  - term: Link
+    domain: fcu
+    meaning: "A supplied edge between two subjects, with a type and a strength."
+    synonyms: [edge]
+    command: FCULK
+  - {term: Evidence, domain: fcu, meaning: "An item with a hash and a custodian; the register holds a reference, not the item.", command: FCUEV}
+  - term: Four eyes
+    domain: fcu
+    meaning: A decision made by one person and checked by a different one.
+    synonyms: [maker-checker]
+    command: FCUDC
+  - term: Regulator report
+    domain: fcu
+    meaning: A report filed with a regulator or authority.
+    synonyms: [SAR, STR]
+    command: FCURG
+  - {term: Chain of custody, domain: fcu, meaning: The record of who held an evidence item and when.}

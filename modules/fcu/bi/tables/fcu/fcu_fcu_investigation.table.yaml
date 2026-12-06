@@ -1,0 +1,43 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.fcu_fcu_investigation
+version: "1.0.0"
+title: "Financial crime unit: Investigation"
+description: "Investigation: A financial-crime investigation with its type, lead, priority and outcome; it may start from an AML case or a fraud alert."
+tags: [fcu]
+from:
+  kind: fcu-investigation
+columns:
+  INVESTIGATION_TYPE:
+    path: $.INVESTIGATION_TYPE
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  PRIORITY:
+    path: $.PRIORITY
+    type: string
+  REGION:
+    path: $.REGION
+    type: string
+  LEAD_ID:
+    path: $.LEAD_ID
+    type: string
+  OUTCOME:
+    path: $.OUTCOME
+    type: string
+  ESTIMATED_LOSS_USD:
+    path: $.ESTIMATED_LOSS_USD
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

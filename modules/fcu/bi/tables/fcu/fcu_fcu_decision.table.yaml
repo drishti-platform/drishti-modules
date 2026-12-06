@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.fcu_fcu_decision
+version: "1.0.0"
+title: "Financial crime unit: Investigation decision"
+description: "Investigation decision: A decision on an investigation made by one person and checked by another (four eyes)."
+tags: [fcu]
+from:
+  kind: fcu-decision
+columns:
+  DECISION_TYPE:
+    path: $.DECISION_TYPE
+    type: string
+  DECISION_STATUS:
+    path: $.DECISION_STATUS
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

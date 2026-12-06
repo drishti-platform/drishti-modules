@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: fcu-subject
+version: 1
+libraries: ["core@1"]
+description: "A person, entity, account or device involved in an investigation, with its role."
+doc:
+  summary: "A person, entity, account or device involved in an investigation, with its role."
+  description: "A person, entity, account or device involved in an investigation, with its role. One row per subject per business date, keyed by SUBJECT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/fcu-subject/FSB-000050, FCUSB FSB-000050]
+  category: Financial crime unit
+  tags: [fcu, fcu-subject, record]
+  use-when: "You have one subject (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One fcu-subject record; the page reads SUBJECT_ID, INVESTIGATION_ID, SUBJECT_TYPE, DISPLAY_NAME, ROLE, IDENTIFIER_TYPE, IDENTIFIER_VALUE, PARTY_REF and more."
+    sample-row:
+      SUBJECT_ID: FSB-000050
+      INVESTIGATION_ID: FIV-00016
+      SUBJECT_TYPE: PERSON
+      DISPLAY_NAME: Oakhaven Inglewood
+      ROLE: WITNESS
+      IDENTIFIER_TYPE: NATIONAL_ID
+      IDENTIFIER_VALUE: 15c13c2d328676
+      PARTY_REF: PARTY-SYN-00024
+      business_date: "2026-11-23"
+  example: FCUSB FSB-000050
+  see-also: [fcu-investigation, fcu-entity-link]
+  keywords: [fcu, fcu-subject]
+  since: "0.1.0"
+match:
+  kind: fcu-subject
+  priority: 10
+title:
+  pill: Financial crime unit · Subject
+  id: $.SUBJECT_ID
+  with: $.DISPLAY_NAME
+strip:
+  - {label: Subject type, bind: $.SUBJECT_TYPE, emphasis: true}
+  - {label: Display name, bind: $.DISPLAY_NAME}
+  - {label: Role, bind: $.ROLE}
+  - {label: Identifier type, bind: $.IDENTIFIER_TYPE}
+  - {label: Identifier value, bind: $.IDENTIFIER_VALUE}
+panels:
+  - id: detail
+    kind: kv
+    title: Subject
+    columns:
+      - {label: Subject id, bind: $.SUBJECT_ID}
+      - {label: Investigation id, bind: $.INVESTIGATION_ID}
+      - {label: Subject type, bind: $.SUBJECT_TYPE}
+      - {label: Display name, bind: $.DISPLAY_NAME}
+      - {label: Role, bind: $.ROLE}
+      - {label: Identifier type, bind: $.IDENTIFIER_TYPE}
+      - {label: Identifier value, bind: $.IDENTIFIER_VALUE}
+      - {label: Party ref, bind: $.PARTY_REF}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

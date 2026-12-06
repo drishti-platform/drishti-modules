@@ -1,0 +1,75 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: fcu-entity-link
+mnemonic: FCULK
+pack: fcu
+version: "1.0"
+class: fundamental
+status: active
+title: Entity link
+description: "A supplied link between two subjects (owns, pays, shares a device ...), the edge of the link graph."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per entity link per business date, keyed by LINK_ID."
+key: [LINK_ID]
+id-pattern: [^FLK-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: fcu.fcu-entity-link
+  partition: [business_date]
+  test-data: [data/testdata/fcu/fcu-entity-link]
+audit: every-view
+fields:
+  - {name: LINK_ID, type: id, presence: required, description: "Link id: FLK- and a number", example: FLK-000047, pattern: ^FLK-}
+  - {name: INVESTIGATION_ID, type: id, presence: required, description: The investigation the link was drawn in (link to fcu-investigation), example: FIV-00016, link: fcu-investigation}
+  - {name: FROM_SUBJECT_ID, type: id, presence: required, description: The subject the link starts at (link to fcu-subject), example: FSB-000050, link: fcu-subject}
+  - {name: TO_SUBJECT_ID, type: id, presence: required, description: The subject the link ends at (link to fcu-subject), example: FSB-000051, link: fcu-subject}
+  - name: LINK_TYPE
+    type: text
+    presence: required
+    description: "OWNS, DIRECTOR_OF, PAID, SHARES_DEVICE, SHARES_ADDRESS or RELATED_TO (one of OWNS, DIRECTOR_OF, PAID, SHARES_DEVICE, SHARES_ADDRESS, RELATED_TO)"
+    example: RELATED_TO
+    enum: [OWNS, DIRECTOR_OF, PAID, SHARES_DEVICE, SHARES_ADDRESS, RELATED_TO]
+  - {name: STRENGTH, type: amount, presence: required, description: Strength 0 to 1 as the analyst or the source supplied it; never computed here, example: 0.23}
+  - {name: BASIS, type: text, presence: required, description: Where the link comes from, example: supplied by the analyst}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: INVESTIGATION_ID, kind: fcu-investigation}
+  - {field: FROM_SUBJECT_ID, kind: fcu-subject}
+  - {field: TO_SUBJECT_ID, kind: fcu-subject}
+validation:
+  - rule: required
+    fields:
+      - LINK_ID
+      - INVESTIGATION_ID
+      - FROM_SUBJECT_ID
+      - TO_SUBJECT_ID
+      - LINK_TYPE
+      - STRENGTH
+      - BASIS
+      - business_date
+      - source
+  - rule: unique
+    key: [LINK_ID]
+    per: business_date
+  - {rule: pattern, field: LINK_ID, pattern: ^FLK-}
+  - rule: enum
+    field: LINK_TYPE
+    values: [OWNS, DIRECTOR_OF, PAID, SHARES_DEVICE, SHARES_ADDRESS, RELATED_TO]
+  - {rule: link, field: INVESTIGATION_ID, kind: fcu-investigation}
+  - {rule: link, field: FROM_SUBJECT_ID, kind: fcu-subject}
+  - {rule: link, field: TO_SUBJECT_ID, kind: fcu-subject}
+  - {rule: range, field: STRENGTH, min: 0, max: 1}
+notes: []
+review: []

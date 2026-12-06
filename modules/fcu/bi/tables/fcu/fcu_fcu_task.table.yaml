@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.fcu_fcu_task
+version: "1.0.0"
+title: "Financial crime unit: Investigation task"
+description: "Investigation task: A work item of an investigation with its assignee and due date."
+tags: [fcu]
+from:
+  kind: fcu-task
+columns:
+  STATUS:
+    path: $.STATUS
+    type: string
+  ASSIGNEE_ID:
+    path: $.ASSIGNEE_ID
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

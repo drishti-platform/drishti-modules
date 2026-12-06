@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.fcu_fcu_subject
+version: "1.0.0"
+title: "Financial crime unit: Subject"
+description: "Subject: A person, entity, account or device involved in an investigation, with its role."
+tags: [fcu]
+from:
+  kind: fcu-subject
+columns:
+  SUBJECT_TYPE:
+    path: $.SUBJECT_TYPE
+    type: string
+  ROLE:
+    path: $.ROLE
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

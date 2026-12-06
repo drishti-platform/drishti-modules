@@ -1,0 +1,66 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: fcu-entity-link
+version: 1
+libraries: ["core@1"]
+description: "A supplied link between two subjects (owns, pays, shares a device ...), the edge of the link graph."
+doc:
+  summary: "A supplied link between two subjects (owns, pays, shares a device ...), the edge of the link graph."
+  description: "A supplied link between two subjects (owns, pays, shares a device ...), the edge of the link graph. One row per entity link per business date, keyed by LINK_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/fcu-entity-link/FLK-000047, FCULK FLK-000047]
+  category: Financial crime unit
+  tags: [fcu, fcu-entity-link, record]
+  use-when: "You have one entity link (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One fcu-entity-link record; the page reads LINK_ID, INVESTIGATION_ID, FROM_SUBJECT_ID, TO_SUBJECT_ID, LINK_TYPE, STRENGTH, BASIS and more."
+    sample-row:
+      LINK_ID: FLK-000047
+      INVESTIGATION_ID: FIV-00016
+      FROM_SUBJECT_ID: FSB-000050
+      TO_SUBJECT_ID: FSB-000051
+      LINK_TYPE: RELATED_TO
+      STRENGTH: 0.23
+      BASIS: supplied by the analyst
+      business_date: "2026-11-23"
+  example: FCULK FLK-000047
+  see-also: [fcu-subject]
+  keywords: [fcu, fcu-entity-link]
+  since: "0.1.0"
+match:
+  kind: fcu-entity-link
+  priority: 10
+title:
+  pill: Financial crime unit · Entity link
+  id: $.LINK_ID
+  with: $.LINK_TYPE
+strip:
+  - {label: Link type, bind: $.LINK_TYPE, emphasis: true}
+  - {label: Strength, bind: $.STRENGTH, fmt: amount2}
+  - {label: Basis, bind: $.BASIS}
+panels:
+  - id: detail
+    kind: kv
+    title: Entity link
+    columns:
+      - {label: Link id, bind: $.LINK_ID}
+      - {label: Investigation id, bind: $.INVESTIGATION_ID}
+      - {label: From subject id, bind: $.FROM_SUBJECT_ID}
+      - {label: To subject id, bind: $.TO_SUBJECT_ID}
+      - {label: Link type, bind: $.LINK_TYPE}
+      - {label: Strength, bind: $.STRENGTH}
+      - {label: Basis, bind: $.BASIS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw
