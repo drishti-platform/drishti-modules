@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.limits_limit_request
+version: "1.0.0"
+title: "Limits: Limit request"
+description: "Limit request: A request to raise, lower or temporarily exceed a limit, made by one person and approved by another (four eyes)."
+tags: [limits]
+from:
+  kind: limit-request
+columns:
+  REQUEST_TYPE:
+    path: $.REQUEST_TYPE
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

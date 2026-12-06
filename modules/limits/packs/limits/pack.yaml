@@ -1,0 +1,152 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+pack: limits
+domain: limits
+version: "0.1.0"
+code: LMT
+title: Limits
+description: "A limit on any measure at any scope: utilisation, headroom and breaches, with four-eyes limit requests"
+kinds: [limit-scope, limit-definition, limit-utilisation, limit-breach, limit-request]
+sutras: sutras
+mnemonics:
+  LMTSC:
+    kind: limit-scope
+    label: Limit scope
+  LMTDF:
+    kind: limit-definition
+    label: Limit
+  LMTUT:
+    kind: limit-utilisation
+    label: Limit utilisation
+  LMTBR:
+    kind: limit-breach
+    label: Limit breach
+  LMTRQ:
+    kind: limit-request
+    label: Limit request
+graph:
+  id-patterns:
+    - {pattern: ^LSC-, kind: limit-scope}
+    - {pattern: ^LDF-, kind: limit-definition}
+    - {pattern: ^LUT-, kind: limit-utilisation}
+    - {pattern: ^LBR-, kind: limit-breach}
+    - {pattern: ^LAP-, kind: limit-request}
+  fields:
+    PARENT_SCOPE_ID:
+      kind: limit-scope
+      label: Parent scope id
+    SCOPE_ID:
+      kind: limit-scope
+      label: Scope id
+    LIMIT_ID:
+      kind: limit-definition
+      label: Limit id
+  badges: {}
+connectors:
+  limits-store:
+    plugin: delta
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds: [limit-scope, limit-definition, limit-utilisation, limit-breach, limit-request]
+    settings:
+      layout:
+        limit-scope:
+          search: true
+        limit-definition:
+          search: true
+        limit-utilisation:
+          search: true
+        limit-breach:
+          search: true
+        limit-request:
+          search: true
+      lake: limits
+      lake-tables: "limits.limit-scope,limits.limit-definition,limits.limit-utilisation,limits.limit-breach,limits.limit-request"
+      mode.limit-scope: effective
+      mode.limit-definition: effective
+      mode.limit-utilisation: effective
+      mode.limit-breach: effective
+      mode.limit-request: effective
+lake:
+  tables:
+    limits.limit-scope:
+      id: SCOPE_ID
+      promote: [SCOPE_ID, SCOPE_TYPE, NAME, PARENT_SCOPE_ID]
+      retention: 40
+    limits.limit-definition:
+      id: LIMIT_ID
+      promote: [LIMIT_ID, NAME, MEASURE, SCOPE_ID, SCOPE_TYPE, LIMIT_VALUE, UNIT, LIMIT_TYPE]
+      retention: 40
+    limits.limit-utilisation:
+      id: UTIL_ID
+      promote: [UTIL_ID, LIMIT_ID, AS_OF_DATE, MEASURE_VALUE, LIMIT_VALUE, UTILISATION_PCT, HEADROOM, STATUS]
+      retention: 400
+    limits.limit-breach:
+      id: BREACH_ID
+      promote: [BREACH_ID, LIMIT_ID, DETECTED_ON, BREACH_AMOUNT, PERCENT_OVER, SEVERITY, STATUS, OWNER_ID]
+      retention: 400
+    limits.limit-request:
+      id: REQUEST_ID
+      promote:
+        - REQUEST_ID
+        - LIMIT_ID
+        - REQUEST_TYPE
+        - REQUESTED_VALUE
+        - REQUESTER_ID
+        - REQUESTED_ON
+        - APPROVER_ID
+        - STATUS
+      retention: 400
+routes:
+  limit-scope: limits-store
+  limit-definition: limits-store
+  limit-utilisation: limits-store
+  limit-breach: limits-store
+  limit-request: limits-store
+form:
+  limit-scope:
+    - {path: SCOPE_ID, label: Scope id, type: id, group: Identity}
+    - {path: SCOPE_TYPE, label: Scope type, type: enum, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Identity}
+    - {path: PARENT_SCOPE_ID, label: Parent scope id, type: id, group: Detail}
+  limit-definition:
+    - {path: LIMIT_ID, label: Limit id, type: id, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Identity}
+    - {path: MEASURE, label: Measure, type: text, group: Identity}
+    - {path: SCOPE_ID, label: Scope id, type: id, group: Detail}
+    - {path: SCOPE_TYPE, label: Scope type, type: enum, group: Detail}
+    - {path: LIMIT_VALUE, label: Limit value, type: number, group: Detail}
+  limit-utilisation:
+    - {path: UTIL_ID, label: Util id, type: id, group: Identity}
+    - {path: LIMIT_ID, label: Limit id, type: id, group: Identity}
+    - {path: AS_OF_DATE, label: As of date, type: date, group: Identity}
+    - {path: MEASURE_VALUE, label: Measure value, type: number, group: Detail}
+    - {path: LIMIT_VALUE, label: Limit value, type: number, group: Detail}
+    - {path: UTILISATION_PCT, label: Utilisation pct, type: number, group: Detail}
+  limit-breach:
+    - {path: BREACH_ID, label: Breach id, type: id, group: Identity}
+    - {path: LIMIT_ID, label: Limit id, type: id, group: Identity}
+    - {path: DETECTED_ON, label: Detected on, type: date, group: Identity}
+    - {path: BREACH_AMOUNT, label: Breach amount, type: number, group: Detail}
+    - {path: PERCENT_OVER, label: Percent over, type: number, group: Detail}
+    - {path: SEVERITY, label: Severity, type: enum, group: Detail}
+  limit-request:
+    - {path: REQUEST_ID, label: Request id, type: id, group: Identity}
+    - {path: LIMIT_ID, label: Limit id, type: id, group: Identity}
+    - {path: REQUEST_TYPE, label: Request type, type: enum, group: Identity}
+    - {path: REQUESTED_VALUE, label: Requested value, type: number, group: Detail}
+    - {path: REQUESTER_ID, label: Requester id, type: text, group: Detail}
+    - {path: REQUESTED_ON, label: Requested on, type: date, group: Detail}
+console:
+  examples:
+    - "['LMTSC LSC-FIRM-ALL', 'Limit scope LSC-FIRM-ALL (Firm)']"
+    - "['LMTDF LDF-00001', 'Limit LDF-00001 (India exposure: Value at risk, 99%, 1 day)']"
+    - "['LMTUT LUT-00001-20261123', 'Limit utilisation LUT-00001-20261123 (LDF-00001)']"
+    - "['LMTBR LBR-000001', 'Limit breach LBR-000001 (LIM-OWN-02)']"
+    - "['LMTRQ LAP-000001', 'Limit request LAP-000001 (INCREASE)']"

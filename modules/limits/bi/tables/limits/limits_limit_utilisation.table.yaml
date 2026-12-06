@@ -1,0 +1,43 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.limits_limit_utilisation
+version: "1.0.0"
+title: "Limits: Limit utilisation"
+description: "Limit utilisation: A limit's daily usage: the measured value as supplied by the measuring system, the limit, the utilisation and the headroom."
+tags: [limits]
+from:
+  kind: limit-utilisation
+columns:
+  LIMIT_ID:
+    path: $.LIMIT_ID
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  MEASURE_VALUE:
+    path: $.MEASURE_VALUE
+    type: decimal
+    format: amount0
+  LIMIT_VALUE:
+    path: $.LIMIT_VALUE
+    type: decimal
+    format: amount0
+  UTILISATION_PCT:
+    path: $.UTILISATION_PCT
+    type: decimal
+    format: amount0
+  HEADROOM:
+    path: $.HEADROOM
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

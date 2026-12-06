@@ -1,0 +1,24 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.limits_limit_scope
+version: "1.0.0"
+title: "Limits: Limit scope"
+description: "Limit scope: A place a limit applies to (firm, desk, book, counterparty, country, sector) with its parent, so scopes form a tree."
+tags: [limits]
+from:
+  kind: limit-scope
+columns:
+  SCOPE_TYPE:
+    path: $.SCOPE_TYPE
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

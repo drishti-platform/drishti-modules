@@ -1,0 +1,72 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: limit-request
+version: 1
+libraries: ["core@1"]
+description: "A request to raise, lower or temporarily exceed a limit, made by one person and approved by another (four eyes)."
+doc:
+  summary: "A request to raise, lower or temporarily exceed a limit, made by one person and approved by another (four eyes)."
+  description: "A request to raise, lower or temporarily exceed a limit, made by one person and approved by another (four eyes). One row per limit request per business date, keyed by REQUEST_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/limit-request/LAP-000001, LMTRQ LAP-000001]
+  category: Limits
+  tags: [limits, limit-request, record]
+  use-when: "You have one limit request (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One limit-request record; the page reads REQUEST_ID, LIMIT_ID, REQUEST_TYPE, REQUESTED_VALUE, REQUESTER_ID, REQUESTED_ON, APPROVER_ID, STATUS and more."
+    sample-row:
+      REQUEST_ID: LAP-000001
+      LIMIT_ID: LDF-00015
+      REQUEST_TYPE: INCREASE
+      REQUESTED_VALUE: 2518760.26
+      REQUESTER_ID: LIM-OWN-02
+      REQUESTED_ON: "2026-11-23"
+      APPROVER_ID: LIM-APP-03
+      STATUS: APPROVED
+      EXPIRES_ON: "2026-12-11"
+      business_date: "2026-11-23"
+  example: LMTRQ LAP-000001
+  see-also: [limit-definition]
+  keywords: [limits, limit-request]
+  since: "0.1.0"
+match:
+  kind: limit-request
+  priority: 10
+title:
+  pill: Limits · Limit request
+  id: $.REQUEST_ID
+  with: $.REQUEST_TYPE
+strip:
+  - {label: Request type, bind: $.REQUEST_TYPE, emphasis: true}
+  - {label: Requested value, bind: $.REQUESTED_VALUE, fmt: amount2}
+  - {label: Requester id, bind: $.REQUESTER_ID}
+  - {label: Requested on, bind: $.REQUESTED_ON, fmt: date}
+  - {label: Approver id, bind: $.APPROVER_ID}
+panels:
+  - id: detail
+    kind: kv
+    title: Limit request
+    columns:
+      - {label: Request id, bind: $.REQUEST_ID}
+      - {label: Limit id, bind: $.LIMIT_ID}
+      - {label: Request type, bind: $.REQUEST_TYPE}
+      - {label: Requested value, bind: $.REQUESTED_VALUE}
+      - {label: Requester id, bind: $.REQUESTER_ID}
+      - {label: Requested on, bind: $.REQUESTED_ON}
+      - {label: Approver id, bind: $.APPROVER_ID}
+      - {label: Status, bind: $.STATUS}
+      - {label: Expires on, bind: $.EXPIRES_ON}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

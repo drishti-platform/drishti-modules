@@ -1,0 +1,79 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: limits
+title: Limits
+routes:
+  - {id: lmtsc, path: "/limits/limit-scope/{id}", sutra: limits/limit-scope, function: LMTSC, title: Limit scope}
+  - {id: lmtdf, path: "/limits/limit-definition/{id}", sutra: limits/limit-definition, function: LMTDF, title: Limit}
+  - {id: lmtut, path: "/limits/limit-utilisation/{id}", sutra: limits/limit-utilisation, function: LMTUT, title: Limit utilisation}
+  - {id: lmtbr, path: "/limits/limit-breach/{id}", sutra: limits/limit-breach, function: LMTBR, title: Limit breach}
+  - {id: lmtrq, path: "/limits/limit-request/{id}", sutra: limits/limit-request, function: LMTRQ, title: Limit request}
+menus:
+  - menu: limits
+    label: Limit scope
+    route: lmtsc
+    params:
+      id: LSC-FIRM-ALL
+    icon: speedometer2
+    desc: "A place a limit applies to (firm, desk, book, counterparty, country, sector) with its parent, so scopes form a tree."
+  - menu: limits
+    label: Limit
+    route: lmtdf
+    params:
+      id: LDF-00001
+    icon: speedometer2
+    desc: "A limit on a named measure at a scope: its value, type, owner and validity."
+  - menu: limits
+    label: Limit utilisation
+    route: lmtut
+    params:
+      id: LUT-00001-20261123
+    icon: speedometer2
+    desc: "A limit's daily usage: the measured value as supplied by the measuring system, the limit, the utilisation and the headroom."
+  - menu: limits
+    label: Limit breach
+    route: lmtbr
+    params:
+      id: LBR-000001
+    icon: speedometer2
+    desc: "A day on which a limit was exceeded, with the excess, its owner and the state of the follow-up."
+  - menu: limits
+    label: Limit request
+    route: lmtrq
+    params:
+      id: LAP-000001
+    icon: speedometer2
+    desc: "A request to raise, lower or temporarily exceed a limit, made by one person and approved by another (four eyes)."
+home:
+  cards:
+    - title: Limit scope
+      route: lmtsc
+      params:
+        id: LSC-FIRM-ALL
+      cmd: LMTSC LSC-FIRM-ALL
+    - title: Limit
+      route: lmtdf
+      params:
+        id: LDF-00001
+      cmd: LMTDF LDF-00001
+    - title: Limit utilisation
+      route: lmtut
+      params:
+        id: LUT-00001-20261123
+      cmd: LMTUT LUT-00001-20261123
+api:
+  prefix: views
+  proxy:
+    - "GET /limit-scope/{id}"
+    - "GET /limit-definition/{id}"
+    - "GET /limit-utilisation/{id}"
+    - "GET /limit-breach/{id}"
+    - "GET /limit-request/{id}"

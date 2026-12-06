@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: limit-utilisation
+version: 1
+libraries: ["core@1"]
+description: "A limit's daily usage: the measured value as supplied by the measuring system, the limit, the utilisation and the headroom."
+doc:
+  summary: "A limit's daily usage: the measured value as supplied by the measuring system, the limit, the utilisation and the headroom."
+  description: "A limit's daily usage: the measured value as supplied by the measuring system, the limit, the utilisation and the headroom. One row per limit utilisation per business date, keyed by UTIL_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/limit-utilisation/LUT-00001-20261123, LMTUT LUT-00001-20261123]
+  category: Limits
+  tags: [limits, limit-utilisation, record]
+  use-when: "You have one limit utilisation (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One limit-utilisation record; the page reads UTIL_ID, LIMIT_ID, AS_OF_DATE, MEASURE_VALUE, LIMIT_VALUE, UTILISATION_PCT, HEADROOM, STATUS and more."
+    sample-row:
+      UTIL_ID: LUT-00001-20261123
+      LIMIT_ID: LDF-00001
+      AS_OF_DATE: "2026-11-23"
+      MEASURE_VALUE: 60145207.03
+      LIMIT_VALUE: 78100000.0
+      UTILISATION_PCT: 77.01
+      HEADROOM: 17954792.97
+      STATUS: OK
+      business_date: "2026-11-23"
+  example: LMTUT LUT-00001-20261123
+  see-also: [limit-definition, limit-breach]
+  keywords: [limits, limit-utilisation]
+  since: "0.1.0"
+match:
+  kind: limit-utilisation
+  priority: 10
+title:
+  pill: Limits · Limit utilisation
+  id: $.UTIL_ID
+  with: $.LIMIT_ID
+strip:
+  - {label: As of date, bind: $.AS_OF_DATE, fmt: date, emphasis: true}
+  - {label: Measure value, bind: $.MEASURE_VALUE, fmt: amount2}
+  - {label: Limit value, bind: $.LIMIT_VALUE, fmt: amount2}
+  - {label: Utilisation pct, bind: $.UTILISATION_PCT, fmt: amount2}
+  - {label: Headroom, bind: $.HEADROOM, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: Limit utilisation
+    columns:
+      - {label: Util id, bind: $.UTIL_ID}
+      - {label: Limit id, bind: $.LIMIT_ID}
+      - {label: As of date, bind: $.AS_OF_DATE}
+      - {label: Measure value, bind: $.MEASURE_VALUE}
+      - {label: Limit value, bind: $.LIMIT_VALUE}
+      - {label: Utilisation pct, bind: $.UTILISATION_PCT}
+      - {label: Headroom, bind: $.HEADROOM}
+      - {label: Status, bind: $.STATUS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

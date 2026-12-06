@@ -1,0 +1,103 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: limit-definition
+mnemonic: LMTDF
+pack: limits
+version: "1.0"
+class: fundamental
+status: active
+title: Limit
+description: "A limit on a named measure at a scope: its value, type, owner and validity."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per limit per business date, keyed by LIMIT_ID."
+key: [LIMIT_ID]
+id-pattern: [^LDF-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: limits.limit-definition
+  partition: [business_date]
+  test-data: [data/testdata/limits/limit-definition]
+fields:
+  - {name: LIMIT_ID, type: id, presence: required, description: "Limit id: LDF- and a number", example: LDF-00001, pattern: ^LDF-}
+  - {name: NAME, type: text, presence: required, description: Limit name, example: "India exposure: Value at risk, 99%, 1 day"}
+  - {name: MEASURE, type: text, presence: required, description: "The measure the limit constrains, named as the measuring system names it", example: "Value at risk, 99%, 1 day"}
+  - {name: SCOPE_ID, type: id, presence: required, description: The scope it applies to (link to limit-scope), example: LSC-CTRY-IN, link: limit-scope}
+  - name: SCOPE_TYPE
+    type: text
+    presence: required
+    description: "The scope's type (one of FIRM, DESK, BOOK, COUNTERPARTY, COUNTRY, SECTOR, PORTFOLIO)"
+    example: COUNTRY
+    enum: [FIRM, DESK, BOOK, COUNTERPARTY, COUNTRY, SECTOR, PORTFOLIO]
+  - {name: LIMIT_VALUE, type: amount, presence: required, description: "The limit, in the measure's unit", example: 78100000.0}
+  - name: UNIT
+    type: text
+    presence: required
+    description: "USD, EUR or PERCENT (one of USD, EUR, PERCENT)"
+    example: USD
+    enum: [USD, EUR, PERCENT]
+  - name: LIMIT_TYPE
+    type: text
+    presence: required
+    description: "HARD, SOFT or EARLY_WARNING (one of HARD, SOFT, EARLY_WARNING)"
+    example: HARD
+    enum: [HARD, SOFT, EARLY_WARNING]
+  - {name: OWNER_ID, type: text, presence: required, description: The person who owns the limit, example: LIM-OWN-03}
+  - {name: EFFECTIVE_FROM, type: date, presence: required, description: First day it applies, example: "2026-05-01"}
+  - {name: EFFECTIVE_TO, type: date, presence: optional, description: Last day it applies}
+  - name: STATUS
+    type: text
+    presence: required
+    description: "ACTIVE or SUSPENDED (one of ACTIVE, SUSPENDED)"
+    example: ACTIVE
+    enum: [ACTIVE, SUSPENDED]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: SCOPE_ID, kind: limit-scope}
+validation:
+  - rule: required
+    fields:
+      - LIMIT_ID
+      - NAME
+      - MEASURE
+      - SCOPE_ID
+      - SCOPE_TYPE
+      - LIMIT_VALUE
+      - UNIT
+      - LIMIT_TYPE
+      - OWNER_ID
+      - EFFECTIVE_FROM
+      - STATUS
+      - business_date
+      - source
+  - rule: unique
+    key: [LIMIT_ID]
+    per: business_date
+  - {rule: pattern, field: LIMIT_ID, pattern: ^LDF-}
+  - rule: enum
+    field: SCOPE_TYPE
+    values: [FIRM, DESK, BOOK, COUNTERPARTY, COUNTRY, SECTOR, PORTFOLIO]
+  - rule: enum
+    field: UNIT
+    values: [USD, EUR, PERCENT]
+  - rule: enum
+    field: LIMIT_TYPE
+    values: [HARD, SOFT, EARLY_WARNING]
+  - rule: enum
+    field: STATUS
+    values: [ACTIVE, SUSPENDED]
+  - {rule: link, field: SCOPE_ID, kind: limit-scope}
+  - {rule: range, field: LIMIT_VALUE, min: 0}
+notes: []
+review: []

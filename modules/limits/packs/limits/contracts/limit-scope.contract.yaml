@@ -1,0 +1,57 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: limit-scope
+mnemonic: LMTSC
+pack: limits
+version: "1.0"
+class: fundamental
+status: active
+title: Limit scope
+description: "A place a limit applies to (firm, desk, book, counterparty, country, sector) with its parent, so scopes form a tree."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per limit scope per business date, keyed by SCOPE_ID."
+key: [SCOPE_ID]
+id-pattern: [^LSC-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: limits.limit-scope
+  partition: [business_date]
+  test-data: [data/testdata/limits/limit-scope]
+fields:
+  - {name: SCOPE_ID, type: id, presence: required, description: "Scope id: LSC- and a code", example: LSC-FIRM-ALL, pattern: ^LSC-}
+  - name: SCOPE_TYPE
+    type: text
+    presence: required
+    description: "FIRM, DESK, BOOK, COUNTERPARTY, COUNTRY, SECTOR or PORTFOLIO (one of FIRM, DESK, BOOK, COUNTERPARTY, COUNTRY, SECTOR, PORTFOLIO)"
+    example: FIRM
+    enum: [FIRM, DESK, BOOK, COUNTERPARTY, COUNTRY, SECTOR, PORTFOLIO]
+  - {name: NAME, type: text, presence: required, description: Scope name, example: Firm}
+  - {name: PARENT_SCOPE_ID, type: id, presence: optional, description: The scope above it in the tree (link to limit-scope), link: limit-scope}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: PARENT_SCOPE_ID, kind: limit-scope}
+validation:
+  - rule: required
+    fields: [SCOPE_ID, SCOPE_TYPE, NAME, business_date, source]
+  - rule: unique
+    key: [SCOPE_ID]
+    per: business_date
+  - {rule: pattern, field: SCOPE_ID, pattern: ^LSC-}
+  - rule: enum
+    field: SCOPE_TYPE
+    values: [FIRM, DESK, BOOK, COUNTERPARTY, COUNTRY, SECTOR, PORTFOLIO]
+  - {rule: link, field: PARENT_SCOPE_ID, kind: limit-scope}
+notes: []
+review: []

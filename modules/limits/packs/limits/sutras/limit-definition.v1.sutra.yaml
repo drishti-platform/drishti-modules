@@ -1,0 +1,77 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: limit-definition
+version: 1
+libraries: ["core@1"]
+description: "A limit on a named measure at a scope: its value, type, owner and validity."
+doc:
+  summary: "A limit on a named measure at a scope: its value, type, owner and validity."
+  description: "A limit on a named measure at a scope: its value, type, owner and validity. One row per limit per business date, keyed by LIMIT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/limit-definition/LDF-00001, LMTDF LDF-00001]
+  category: Limits
+  tags: [limits, limit-definition, record]
+  use-when: "You have one limit (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One limit-definition record; the page reads LIMIT_ID, NAME, MEASURE, SCOPE_ID, SCOPE_TYPE, LIMIT_VALUE, UNIT, LIMIT_TYPE and more."
+    sample-row:
+      LIMIT_ID: LDF-00001
+      NAME: "India exposure: Value at risk, 99%, 1 day"
+      MEASURE: "Value at risk, 99%, 1 day"
+      SCOPE_ID: LSC-CTRY-IN
+      SCOPE_TYPE: COUNTRY
+      LIMIT_VALUE: 78100000.0
+      UNIT: USD
+      LIMIT_TYPE: HARD
+      OWNER_ID: LIM-OWN-03
+      EFFECTIVE_FROM: "2026-05-01"
+      STATUS: ACTIVE
+      business_date: "2026-11-23"
+  example: LMTDF LDF-00001
+  see-also: [limit-utilisation, limit-breach]
+  keywords: [limits, limit-definition]
+  since: "0.1.0"
+match:
+  kind: limit-definition
+  priority: 10
+title:
+  pill: Limits · Limit
+  id: $.LIMIT_ID
+  with: $.NAME
+strip:
+  - {label: Name, bind: $.NAME, emphasis: true}
+  - {label: Measure, bind: $.MEASURE}
+  - {label: Scope type, bind: $.SCOPE_TYPE}
+  - {label: Limit value, bind: $.LIMIT_VALUE, fmt: amount2}
+  - {label: Unit, bind: $.UNIT}
+panels:
+  - id: detail
+    kind: kv
+    title: Limit
+    columns:
+      - {label: Limit id, bind: $.LIMIT_ID}
+      - {label: Name, bind: $.NAME}
+      - {label: Measure, bind: $.MEASURE}
+      - {label: Scope id, bind: $.SCOPE_ID}
+      - {label: Scope type, bind: $.SCOPE_TYPE}
+      - {label: Limit value, bind: $.LIMIT_VALUE}
+      - {label: Unit, bind: $.UNIT}
+      - {label: Limit type, bind: $.LIMIT_TYPE}
+      - {label: Owner id, bind: $.OWNER_ID}
+      - {label: Effective from, bind: $.EFFECTIVE_FROM}
+      - {label: Effective to, bind: $.EFFECTIVE_TO}
+      - {label: Status, bind: $.STATUS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

@@ -1,0 +1,58 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: limit-scope
+version: 1
+libraries: ["core@1"]
+description: "A place a limit applies to (firm, desk, book, counterparty, country, sector) with its parent, so scopes form a tree."
+doc:
+  summary: "A place a limit applies to (firm, desk, book, counterparty, country, sector) with its parent, so scopes form a tree."
+  description: "A place a limit applies to (firm, desk, book, counterparty, country, sector) with its parent, so scopes form a tree. One row per limit scope per business date, keyed by SCOPE_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/limit-scope/LSC-FIRM-ALL, LMTSC LSC-FIRM-ALL]
+  category: Limits
+  tags: [limits, limit-scope, record]
+  use-when: "You have one limit scope (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One limit-scope record; the page reads SCOPE_ID, SCOPE_TYPE, NAME, PARENT_SCOPE_ID and more."
+    sample-row:
+      SCOPE_ID: LSC-FIRM-ALL
+      SCOPE_TYPE: FIRM
+      NAME: Firm
+      business_date: "2026-11-23"
+  example: LMTSC LSC-FIRM-ALL
+  see-also: [limit-definition]
+  keywords: [limits, limit-scope]
+  since: "0.1.0"
+match:
+  kind: limit-scope
+  priority: 10
+title:
+  pill: Limits · Limit scope
+  id: $.SCOPE_ID
+  with: $.NAME
+strip:
+  - {label: Scope type, bind: $.SCOPE_TYPE, emphasis: true}
+  - {label: Name, bind: $.NAME}
+panels:
+  - id: detail
+    kind: kv
+    title: Limit scope
+    columns:
+      - {label: Scope id, bind: $.SCOPE_ID}
+      - {label: Scope type, bind: $.SCOPE_TYPE}
+      - {label: Name, bind: $.NAME}
+      - {label: Parent scope id, bind: $.PARENT_SCOPE_ID}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

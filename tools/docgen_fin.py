@@ -132,7 +132,7 @@ def readme(S, module) -> str:
          "loads; **planned** means designed and not built. Nothing here has run on a server yet; the committed data is **synthetic**. "
          + S["planned_note"], "",
          "## What it is", "", S["what"], ""]
-    if S.get("fincrime") or S.get("personal"):
+    if S.get("safety") or S.get("roles"):
         L += ["## Safety rules", ""]
         L += [f"- {x}" for x in S["safety"]]
         L.append("")
@@ -240,7 +240,7 @@ def guide(S, module) -> str:
          f"**In the UI.** Switch to the {S['lens_title']} lens or type `module {S['id']}`: the Home shows table freshness, loads and what needs you (**built**); "
          f"the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models " + ", ".join(f"\"{m['title']}\"" for m in S["bi"]["models"])
          + f" (`bi/tables/{S['domain']}/`); pivot presets " + ", ".join(f"`{p['word']}`" for p in S["presets"]) + ".", "", S["use_text"], ""]
-    if S.get("fincrime") or S.get("personal"):
+    if S.get("safety") or S.get("roles"):
         L += _roles_block(S)
     else:
         L += ["## 6. Configure", "", "This version has no module settings beyond the lake section of your `.ini` and the generator's arguments.", ""]

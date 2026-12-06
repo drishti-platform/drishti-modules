@@ -1,0 +1,79 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: limit-request
+mnemonic: LMTRQ
+pack: limits
+version: "1.0"
+class: fundamental
+status: active
+title: Limit request
+description: "A request to raise, lower or temporarily exceed a limit, made by one person and approved by another (four eyes)."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per limit request per business date, keyed by REQUEST_ID."
+key: [REQUEST_ID]
+id-pattern: [^LAP-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: limits.limit-request
+  partition: [business_date]
+  test-data: [data/testdata/limits/limit-request]
+fields:
+  - {name: REQUEST_ID, type: id, presence: required, description: "Request id: LAP- and a number", example: LAP-000001, pattern: ^LAP-}
+  - {name: LIMIT_ID, type: id, presence: required, description: The limit (link to limit-definition), example: LDF-00015, link: limit-definition}
+  - name: REQUEST_TYPE
+    type: text
+    presence: required
+    description: "TEMPORARY_EXCESS, INCREASE or DECREASE (one of TEMPORARY_EXCESS, INCREASE, DECREASE)"
+    example: INCREASE
+    enum: [TEMPORARY_EXCESS, INCREASE, DECREASE]
+  - {name: REQUESTED_VALUE, type: amount, presence: required, description: The value asked for, example: 2518760.26}
+  - {name: REQUESTER_ID, type: text, presence: required, description: Who asked, example: LIM-OWN-02}
+  - {name: REQUESTED_ON, type: date, presence: required, description: Date asked, example: "2026-11-23"}
+  - {name: APPROVER_ID, type: text, presence: optional, description: The second person who decided, example: LIM-APP-03}
+  - name: STATUS
+    type: text
+    presence: required
+    description: "PENDING, APPROVED or REJECTED (one of PENDING, APPROVED, REJECTED)"
+    example: APPROVED
+    enum: [PENDING, APPROVED, REJECTED]
+  - {name: EXPIRES_ON, type: date, presence: optional, description: When a temporary change ends, example: "2026-12-11"}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: LIMIT_ID, kind: limit-definition}
+validation:
+  - rule: required
+    fields:
+      - REQUEST_ID
+      - LIMIT_ID
+      - REQUEST_TYPE
+      - REQUESTED_VALUE
+      - REQUESTER_ID
+      - REQUESTED_ON
+      - STATUS
+      - business_date
+      - source
+  - rule: unique
+    key: [REQUEST_ID]
+    per: business_date
+  - {rule: pattern, field: REQUEST_ID, pattern: ^LAP-}
+  - rule: enum
+    field: REQUEST_TYPE
+    values: [TEMPORARY_EXCESS, INCREASE, DECREASE]
+  - rule: enum
+    field: STATUS
+    values: [PENDING, APPROVED, REJECTED]
+  - {rule: link, field: LIMIT_ID, kind: limit-definition}
+notes: []
+review: []

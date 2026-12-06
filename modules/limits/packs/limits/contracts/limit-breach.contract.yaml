@@ -1,0 +1,83 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: limit-breach
+mnemonic: LMTBR
+pack: limits
+version: "1.0"
+class: fundamental
+status: active
+title: Limit breach
+description: "A day on which a limit was exceeded, with the excess, its owner and the state of the follow-up."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per limit breach per business date, keyed by BREACH_ID."
+key: [BREACH_ID]
+id-pattern: [^LBR-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: limits.limit-breach
+  partition: [business_date]
+  test-data: [data/testdata/limits/limit-breach]
+fields:
+  - {name: BREACH_ID, type: id, presence: required, description: "Breach id: LBR- and a number", example: LBR-000001, pattern: ^LBR-}
+  - {name: LIMIT_ID, type: id, presence: required, description: The limit (link to limit-definition), example: LDF-00024, link: limit-definition}
+  - {name: DETECTED_ON, type: date, presence: required, description: The business date of the excess, example: "2026-11-25"}
+  - {name: BREACH_AMOUNT, type: amount, presence: required, description: "Excess over the limit, as supplied", example: 89093.57}
+  - {name: PERCENT_OVER, type: amount, presence: required, description: "Excess in percent of the limit, as supplied", example: 2.47}
+  - name: SEVERITY
+    type: text
+    presence: required
+    description: "MEDIUM or HIGH, as the limit system classes it (one of MEDIUM, HIGH)"
+    example: MEDIUM
+    enum: [MEDIUM, HIGH]
+  - name: STATUS
+    type: text
+    presence: required
+    description: "OPEN, ACKNOWLEDGED, EXCUSED or RESOLVED (one of OPEN, ACKNOWLEDGED, EXCUSED, RESOLVED)"
+    example: EXCUSED
+    enum: [OPEN, ACKNOWLEDGED, EXCUSED, RESOLVED]
+  - {name: OWNER_ID, type: text, presence: required, description: Who follows it up, example: LIM-OWN-02}
+  - {name: DUE_DATE, type: date, presence: required, description: Date by which it is to be resolved, example: "2026-11-30"}
+  - {name: RESOLVED_ON, type: date, presence: optional, description: Date resolved}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: LIMIT_ID, kind: limit-definition}
+validation:
+  - rule: required
+    fields:
+      - BREACH_ID
+      - LIMIT_ID
+      - DETECTED_ON
+      - BREACH_AMOUNT
+      - PERCENT_OVER
+      - SEVERITY
+      - STATUS
+      - OWNER_ID
+      - DUE_DATE
+      - business_date
+      - source
+  - rule: unique
+    key: [BREACH_ID]
+    per: business_date
+  - {rule: pattern, field: BREACH_ID, pattern: ^LBR-}
+  - rule: enum
+    field: SEVERITY
+    values: [MEDIUM, HIGH]
+  - rule: enum
+    field: STATUS
+    values: [OPEN, ACKNOWLEDGED, EXCUSED, RESOLVED]
+  - {rule: link, field: LIMIT_ID, kind: limit-definition}
+  - {rule: range, field: BREACH_AMOUNT, min: 0}
+notes: []
+review: []

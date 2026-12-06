@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: limit-set
+version: "1.0.0"
+title: Limit set
+description: "Limits by scope, measure and type; requests by type and status."
+tags: [limits]
+tables:
+  limits:
+    table: bi.limits_limit_definition
+    role: fact
+  requests:
+    table: bi.limits_limit_request
+    role: fact
+measures:
+  Limits:
+    expr: count(limits)
+    description: How many limits.
+  Requests:
+    expr: count(requests)
+    description: How many requests.

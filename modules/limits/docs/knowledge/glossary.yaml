@@ -1,0 +1,31 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  limits:
+    page: limits.md
+    title: Limits
+terms:
+  - {term: Limit, domain: limits, meaning: A bound on a measure at a scope., command: LMTDF}
+  - {term: Utilisation, domain: limits, meaning: "The measure as a share of its limit, as the measuring system supplies it.", command: LMTUT}
+  - term: Headroom
+    domain: limits
+    meaning: What is left under the limit.
+    synonyms: [room]
+  - term: Breach
+    domain: limits
+    meaning: A day on which the measure exceeded the limit.
+    synonyms: [excess]
+    command: LMTBR
+  - term: Hard limit
+    domain: limits
+    meaning: "A limit that must not be exceeded; a soft limit may be, with approval."
+    synonyms: [soft limit]
+  - {term: Early warning, domain: limits, meaning: A trigger below the limit that asks for attention.}
+  - {term: Scope, domain: limits, meaning: "Where a limit applies: firm, desk, book, counterparty, country, sector.", command: LMTSC}

@@ -1,0 +1,72 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: limit-utilisation
+mnemonic: LMTUT
+pack: limits
+version: "1.0"
+class: fundamental
+status: active
+title: Limit utilisation
+description: "A limit's daily usage: the measured value as supplied by the measuring system, the limit, the utilisation and the headroom."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per limit utilisation per business date, keyed by UTIL_ID."
+key: [UTIL_ID]
+id-pattern: [^LUT-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: limits.limit-utilisation
+  partition: [business_date]
+  test-data: [data/testdata/limits/limit-utilisation]
+fields:
+  - {name: UTIL_ID, type: id, presence: required, description: "Utilisation id: LUT-, the limit number and the date", example: LUT-00001-20261123, pattern: ^LUT-}
+  - {name: LIMIT_ID, type: id, presence: required, description: The limit (link to limit-definition), example: LDF-00001, link: limit-definition}
+  - {name: AS_OF_DATE, type: date, presence: required, description: The business date measured, example: "2026-11-23"}
+  - {name: MEASURE_VALUE, type: amount, presence: required, description: The measured value as supplied by the measuring system; never computed here, example: 60145207.03}
+  - {name: LIMIT_VALUE, type: amount, presence: required, description: The limit in force that day, example: 78100000.0}
+  - {name: UTILISATION_PCT, type: amount, presence: required, description: "Measure over limit in percent, as the limit system supplied it", example: 77.01}
+  - {name: HEADROOM, type: amount, presence: required, description: "Limit minus measure, as supplied (negative in a breach)", example: 17954792.97}
+  - name: STATUS
+    type: text
+    presence: required
+    description: "OK, WARNING or BREACH, as supplied (one of OK, WARNING, BREACH)"
+    example: OK
+    enum: [OK, WARNING, BREACH]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: LIMIT_ID, kind: limit-definition}
+validation:
+  - rule: required
+    fields:
+      - UTIL_ID
+      - LIMIT_ID
+      - AS_OF_DATE
+      - MEASURE_VALUE
+      - LIMIT_VALUE
+      - UTILISATION_PCT
+      - HEADROOM
+      - STATUS
+      - business_date
+      - source
+  - rule: unique
+    key: [UTIL_ID]
+    per: business_date
+  - {rule: pattern, field: UTIL_ID, pattern: ^LUT-}
+  - rule: enum
+    field: STATUS
+    values: [OK, WARNING, BREACH]
+  - {rule: link, field: LIMIT_ID, kind: limit-definition}
+  - {rule: range, field: UTILISATION_PCT, min: 0}
+notes: []
+review: []

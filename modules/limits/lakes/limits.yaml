@@ -1,0 +1,57 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: limits
+format: delta
+defaults:
+  load-mode: overwrite-dates
+tables:
+  limits.limit-scope:
+    uri: "${lake.root}/limits/limit-scope"
+    format: delta
+    contract: "limit-scope@1"
+    id: SCOPE_ID
+    promote: [SCOPE_ID, SCOPE_TYPE, NAME, PARENT_SCOPE_ID]
+    retention: 40
+  limits.limit-definition:
+    uri: "${lake.root}/limits/limit-definition"
+    format: delta
+    contract: "limit-definition@1"
+    id: LIMIT_ID
+    promote: [LIMIT_ID, NAME, MEASURE, SCOPE_ID, SCOPE_TYPE, LIMIT_VALUE, UNIT, LIMIT_TYPE]
+    retention: 40
+  limits.limit-utilisation:
+    uri: "${lake.root}/limits/limit-utilisation"
+    format: delta
+    contract: "limit-utilisation@1"
+    id: UTIL_ID
+    promote: [UTIL_ID, LIMIT_ID, AS_OF_DATE, MEASURE_VALUE, LIMIT_VALUE, UTILISATION_PCT, HEADROOM, STATUS]
+    retention: 400
+  limits.limit-breach:
+    uri: "${lake.root}/limits/limit-breach"
+    format: delta
+    contract: "limit-breach@1"
+    id: BREACH_ID
+    promote: [BREACH_ID, LIMIT_ID, DETECTED_ON, BREACH_AMOUNT, PERCENT_OVER, SEVERITY, STATUS, OWNER_ID]
+    retention: 400
+  limits.limit-request:
+    uri: "${lake.root}/limits/limit-request"
+    format: delta
+    contract: "limit-request@1"
+    id: REQUEST_ID
+    promote:
+      - REQUEST_ID
+      - LIMIT_ID
+      - REQUEST_TYPE
+      - REQUESTED_VALUE
+      - REQUESTER_ID
+      - REQUESTED_ON
+      - APPROVER_ID
+      - STATUS
+    retention: 400

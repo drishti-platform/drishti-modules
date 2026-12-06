@@ -1,0 +1,73 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: limit-breach
+version: 1
+libraries: ["core@1"]
+description: "A day on which a limit was exceeded, with the excess, its owner and the state of the follow-up."
+doc:
+  summary: "A day on which a limit was exceeded, with the excess, its owner and the state of the follow-up."
+  description: "A day on which a limit was exceeded, with the excess, its owner and the state of the follow-up. One row per limit breach per business date, keyed by BREACH_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/limit-breach/LBR-000001, LMTBR LBR-000001]
+  category: Limits
+  tags: [limits, limit-breach, record]
+  use-when: "You have one limit breach (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One limit-breach record; the page reads BREACH_ID, LIMIT_ID, DETECTED_ON, BREACH_AMOUNT, PERCENT_OVER, SEVERITY, STATUS, OWNER_ID and more."
+    sample-row:
+      BREACH_ID: LBR-000001
+      LIMIT_ID: LDF-00024
+      DETECTED_ON: "2026-11-25"
+      BREACH_AMOUNT: 89093.57
+      PERCENT_OVER: 2.47
+      SEVERITY: MEDIUM
+      STATUS: EXCUSED
+      OWNER_ID: LIM-OWN-02
+      DUE_DATE: "2026-11-30"
+      business_date: "2026-11-25"
+  example: LMTBR LBR-000001
+  see-also: [limit-definition, limit-utilisation]
+  keywords: [limits, limit-breach]
+  since: "0.1.0"
+match:
+  kind: limit-breach
+  priority: 10
+title:
+  pill: Limits · Limit breach
+  id: $.BREACH_ID
+  with: $.OWNER_ID
+strip:
+  - {label: Detected on, bind: $.DETECTED_ON, fmt: date, emphasis: true}
+  - {label: Breach amount, bind: $.BREACH_AMOUNT, fmt: amount2}
+  - {label: Percent over, bind: $.PERCENT_OVER, fmt: amount2}
+  - {label: Severity, bind: $.SEVERITY}
+  - {label: Status, bind: $.STATUS}
+panels:
+  - id: detail
+    kind: kv
+    title: Limit breach
+    columns:
+      - {label: Breach id, bind: $.BREACH_ID}
+      - {label: Limit id, bind: $.LIMIT_ID}
+      - {label: Detected on, bind: $.DETECTED_ON}
+      - {label: Breach amount, bind: $.BREACH_AMOUNT}
+      - {label: Percent over, bind: $.PERCENT_OVER}
+      - {label: Severity, bind: $.SEVERITY}
+      - {label: Status, bind: $.STATUS}
+      - {label: Owner id, bind: $.OWNER_ID}
+      - {label: Due date, bind: $.DUE_DATE}
+      - {label: Resolved on, bind: $.RESOLVED_ON}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

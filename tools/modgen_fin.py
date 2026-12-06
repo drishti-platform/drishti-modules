@@ -119,6 +119,8 @@ class Gen:
         return [d for d in self.days if d.weekday() < 5]
 
     def write(self, kind: str, day, rows: list[dict], source: str = "synthetic") -> None:
+        if not rows:
+            return
         d = self.out / self.domain / kind
         d.mkdir(parents=True, exist_ok=True)
         day = day.isoformat() if hasattr(day, "isoformat") else day

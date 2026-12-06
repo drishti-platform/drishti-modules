@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# GenUI / MCP tool suggestions of the limits module (read only; offered as sajhamcpserver plugin tools; the reader's own roles, row rules and masks apply).
+tools:
+  - name: limit_status
+    about: a limit with its latest utilisation and headroom as supplied
+    access: read
+    calls: "GET /api/v1/views/{kind}/{id}"
+    kinds: [limit-definition, limit-utilisation]
+    mask-sensitive: true
+  - name: limit_breaches
+    about: open breaches and their owners
+    access: read
+    calls: "GET /api/v1/views/{kind}/{id}"
+    kinds: [limit-breach]
+    mask-sensitive: true
+  - name: limit_requests
+    about: pending limit requests
+    access: read
+    calls: "GET /api/v1/views/{kind}/{id}"
+    kinds: [limit-request]
+    mask-sensitive: true

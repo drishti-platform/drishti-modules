@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  utilisation-by-status:
+    title: Utilisation by limit and status
+    word: LMTUTP
+    source: bi.limits_limit_utilisation
+    view: utilisation-by-status-default
+    views:
+      - id: utilisation-by-status-default
+        name: Utilisation by limit and status
+        detail: Utilisation records by status
+        rows: [LIMIT_ID]
+        columns: [STATUS]
+        values:
+          - {measure: Utilisation records, as: Utilisation records}
+  breaches-by-owner:
+    title: Breaches by owner and status
+    word: LMTBRP
+    source: bi.limits_limit_breach
+    view: breaches-by-owner-default
+    views:
+      - id: breaches-by-owner-default
+        name: Breaches by owner and status
+        detail: Breaches and excess by owner
+        rows: [OWNER_ID]
+        columns: [STATUS]
+        values:
+          - {measure: Breaches, as: Breaches}
+  limits-by-scope:
+    title: Limits by scope type
+    word: LMTDFP
+    source: bi.limits_limit_definition
+    view: limits-by-scope-default
+    views:
+      - id: limits-by-scope-default
+        name: Limits by scope type
+        detail: Limits by scope type and measure
+        rows: [SCOPE_TYPE]
+        columns: [LIMIT_TYPE]
+        values:
+          - {measure: Limits, as: Limits}
