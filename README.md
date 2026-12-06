@@ -76,6 +76,6 @@ Documents come first: a module's three documents are written and reviewed before
 
 First four ([geography] and [energy-markets] built at 0.1.0, coded and not yet tested on a server; the other two documents only): [geography](modules/geography/README.md), [energy-markets](modules/energy-markets/README.md),
 [it-operations](modules/it-operations/README.md) (with `capacity`), [retail-sales](modules/retail-sales/README.md).
-**Naming rule:** a module whose logic is entirely Python has an id ending in `-py` (e.g. `energy-analytics-py`); its catalogue row carries `language: python`.
+**Naming rule:** module ids use only lower-case letters, digits and `_`, with at least one letter; a module whose logic is entirely Python has an id ending in `_py` (e.g. `energy_analytics_py`) and its catalogue row carries `language: python`. Existing ids still carry hyphens until the one-pass rename (`tools/rename_ids.py`).
 The full catalogue of planned modules is in [catalogue.yaml](catalogue.yaml). Pace is deliberately slow: one module at a time.
 **Id rename waits for i9f:** module ids will become lower case with only `[a-z0-9_]` (for example `energy_markets`; pure-Python modules end in `_py`); `tools/rename_ids.py` and `tools/id-renames.yaml` prepare the one-pass rename and are not applied until the framework accepts underscores.

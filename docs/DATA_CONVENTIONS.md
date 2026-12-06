@@ -38,7 +38,7 @@ Everything here is the **planned design**, following the framework's existing pa
 - **History (as-of):** a query asks for a business date and gets the table as it stood then (the latest snapshot on or before that
   date for reference tables). Reference rows that are valid over a period also carry `VALID_FROM` and `VALID_TO` (null = open).
 
-- **Module ids:** a module whose logic is entirely Python has an id ending in `-py` (e.g. `energy-analytics-py`); its catalogue row carries `language: python`.
+- **Module ids:** module ids use only lower-case letters, digits and `_`, with at least one letter; a module whose logic is entirely Python has an id ending in `_py` (e.g. `energy_analytics_py`) and its catalogue row carries `language: python`. Existing ids still carry hyphens until the one-pass rename (`tools/rename_ids.py`).
 
 ## 3. Contracts
 
