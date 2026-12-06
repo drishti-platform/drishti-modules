@@ -1,3 +1,10 @@
+---
+module: retail-sales
+title: retail-sales
+domain: retail
+version: 0.1.0
+summary: Sales, baskets, stores, products, promotions and stock, with like-for-like; synthetic data and a full BI model
+---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
 
@@ -13,8 +20,8 @@
 Sales, baskets, stores, products, promotions and stock, with like-for-like. The showcase everyone understands, and the proof that
 "BI-like on any domain" works: a full model, map boards, a lens and a home, from synthetic data.
 
-> **Status: version 0.1.0, coded (first build).** The module's content, commands and synthetic data are written and its static checks
-> pass; the Maven project compiles against the framework's pinned SDK (see Status for the exact results). Full testing on a running
+> **Status: version 0.1.0, built (first build; conformance C1 to C15 pass).** The module's content, commands and synthetic data are written and its static checks
+> pass; the Java part compiles against the pinned SDK's kernel API, the package builds and the packaged conformance checks pass (see Status). Full testing on a running
 > server comes later, so items marked *planned* below are not built.
 
 ## What it is
@@ -34,7 +41,7 @@ module that exercises the framework's BI, pivot and maps most fully. No forecast
 | BI reports | weekly trading, promotion review, stock-out list (`bi/reports/`) | built |
 | Console parts | pages for every kind, menu entries, Home card, pivot presets (`console/`), Knowledge page and glossary (`docs/knowledge/`) | built |
 | Console parts, richer | store map page, basket explorer and like-for-like waterfall as module pages | *planned* (the maps and charts are in the reports today) |
-| Server part | `RetailController` (`/api/v1/retail-sales/about`, `/commands`) and three Rachana functions; no engine | built |
+| Server part | `RetailController` (`/api/v1/retail-sales/about`, `/surface`) and three Rachana functions; no engine | built |
 | Data | seeded generator, loader wrapper, verifier, committed sample (`data/testdata/retail/`, 236 KB) | built |
 
 ## COMMANDS
@@ -86,7 +93,7 @@ Data tools (not part of the CLI group; they live in `tools/` and are never packe
 | Call | Answer |
 |---|---|
 | `GET /api/v1/retail-sales/about` | `{id, version, landing, kinds, status}` |
-| `GET /api/v1/retail-sales/commands` | `{words, cli, functions, api}`: this section as data |
+| `GET /api/v1/retail-sales/surface` | `{words, cli, functions, api}`: this section as data |
 
 The module's data is read through the framework's generic calls, not module endpoints: `GET /api/v1/search?q=RSAL where STORE_ID == 'RSTO-0002'`,
 `GET /api/v1/entities/store/RSTO-0002/raw`, and the BI calls (`/api/v1/bi/models`, model `retail-sales`).
@@ -133,10 +140,13 @@ data/testdata/retail/  committed sample (JSONL, gzip)       tools/  generator, l
 | CLI group, functions, API | built; not yet run on a server |
 | Like-for-like prior period | the measure `Sales last year` shifts one calendar year (`same_period_last_year`); the weekday-aligned 364-day comparator (`SAME_DAY_LAST_YEAR`) is in the data and *planned* for the measure |
 | Module pages (store map, basket explorer, waterfall), KPI tiles, MCP tools | *planned* |
+| Compile, package, conformance | the Java part compiled with `javac --release 21` against the pinned SDK's kernel API; `module pack` (with `landing:` staged out, see Landing page) and `module verify --conformance`: all 15 checks pass (with the `geography` package beside it). The Maven build through `drishti-module-parent` was not run |
 | Full testing on a server, acceptance run, row rules | later |
 
-## Landing page (framework support comes in i9f)
+## Landing page ((read from i9f)
 
 `module.yaml` declares `landing: home:retail`, the Home that opens first for this module. `module retail-sales` (command line or the console's
 command box) and the UI module switcher open it. Both respect per-user activation and entitlements: a user who has not activated the module, or
 is not entitled to it, is told so and nothing opens.
+
+The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run or a package build stages a copy of the manifest without it.

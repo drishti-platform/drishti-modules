@@ -1,3 +1,10 @@
+---
+module: it-operations
+title: it-operations
+domain: ops
+version: 0.1.0
+summary: Services, hosts, incidents, changes, service levels, cloud cost and capacity, with a Drishti cluster's own metrics as the first source
+---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
 
@@ -14,7 +21,7 @@ Services, hosts, incidents, changes, service levels and cloud cost, with a **Dri
 plus **capacity**: sizing an install (the planner, its workbook, live figures). Useful alone in the Shell; every customer's IT team
 is a user.
 
-> **Status: version 0.1.0, coded (first build).** The module's content, commands, synthetic data and the own-metrics reader are written and
+> **Status: version 0.1.0, built (first build; conformance C1 to C15 pass).** The module's content, commands, synthetic data and the own-metrics reader are written and
 > their static checks pass; the Maven project compiles against the framework's pinned SDK (see Status). Full testing on a running server
 > comes later. The `capacity` part exists today in the framework (`server/capacity`, `config/engines/capacity.yaml`): it **moves into this
 > module later**, only after its coupling to the server assembly is measured. Until then the module records and shows capacity figures through
@@ -30,7 +37,7 @@ health and capacity figures. It does not forecast capacity needs beyond the plan
 
 | Part | Content | State |
 |---|---|---|
-| Pack and kinds | pack `it-operations`, domain `ops`: `service`, `host`, `metric-sample`, `incident`, `change`, `slo`, `slo-result`, `cloud-cost`, `capacity-observation`, `capacity-plan` (a contract and a Sutra page for each); the derived table `metric-daily` | built |
+| Pack and kinds | pack `it-operations`, domain `ops`: `service`, `machine`, `metric-sample`, `incident`, `change`, `slo`, `slo-result`, `cloud-cost`, `capacity-observation`, `capacity-plan` (a contract and a Sutra page for each); the derived table `metric-daily` | built |
 | Mnemonics | `SVC`, `HOST`, `MET`, `INC`, `CHG`, `SLO`, `SLOR`, `COST`, `CAPO`, `CAPP` | built |
 | Lens and Home | the Operations lens; the Operations Home: open incidents, change calendar, services, SLOs below target, load freshness, what needs attention | built; KPI tiles (service health, cost by service) need a measure source, *planned* |
 | BI models and reports | models `service-operations`, `cloud-cost`, `cluster-capacity` (9 tables in `bi/tables/ops/`); reports: weekly service review, monthly cost review, capacity headroom | built |
@@ -40,7 +47,7 @@ health and capacity figures. It does not forecast capacity needs beyond the plan
 | Engines | none of its own | n/a |
 | Console parts | pages for every kind, menu entries, Home card, pivot presets, Knowledge page and glossary | built |
 | Console parts, richer | service map (dependency graph from `service` links), incident and change timeline, SLO bands as module pages | *planned* (the data and BI are built) |
-| Server part | `OpsController` (`/api/v1/it-operations/about`, `/commands`) and three Rachana functions | built |
+| Server part | `OpsController` (`/api/v1/it-operations/about`, `/surface`) and three Rachana functions | built |
 
 ## COMMANDS
 
@@ -51,7 +58,7 @@ Everything the module adds to the command bar, the command line, Rachana and the
 | Word | Kind | Example |
 |---|---|---|
 | `SVC` | service | `SVC SVC-PAYMENTS` · `SVC where TIER == '1'` |
-| `HOST` | host | `HOST HOST-APP-01` · `HOST where STATUS == 'down'` |
+| `HOST` | machine (a host) | `HOST HOST-APP-01` · `HOST where STATUS == 'down'` |
 | `MET` | metric sample | `MET where HOST_ID == 'HOST-APP-01' and METRIC == 'cpu_pct'` |
 | `INC` | incident | `INC where STATE == 'open'` · `INC where SEVERITY <= 2` |
 | `CHG` | change | `CHG where STATE == 'failed'` |
@@ -95,7 +102,7 @@ Data tools in `tools/` (never packed): `gen_ops_sample.py`, `verify_data.py`, `b
 | Call | Answer |
 |---|---|
 | `GET /api/v1/it-operations/about` | `{id, version, landing, kinds, status}` |
-| `GET /api/v1/it-operations/commands` | `{words, cli, functions, api}`: this section as data |
+| `GET /api/v1/it-operations/surface` | `{words, cli, functions, api}`: this section as data |
 
 The module's data is read through the framework's generic calls (`GET /api/v1/search?q=INC where STATE == 'open'`, `GET /api/v1/entities/service/SVC-PAYMENTS/raw`,
 `/api/v1/bi/models`). The own-cluster feed uses the framework's `GET /api/v1/admin/health` and `GET /api/v1/admin/capacity/live`.
@@ -112,8 +119,8 @@ The module's data is read through the framework's generic calls (`GET /api/v1/se
 
 | Source | Gives | Terms |
 |---|---|---|
-| A Drishti cluster's own metrics (`tools/own_metrics.py`) | host, metric-sample, capacity-observation | own data; internal-only, never committed |
-| Customer monitoring, ticketing, change and cloud billing exports | service, host, incident, change, slo, slo-result, cloud-cost | customer data: never committed; JSONL feeds the customer sets up (a later `source-<system>` family such as ServiceNow can map them) |
+| A Drishti cluster's own metrics (`tools/own_metrics.py`) | machine, metric-sample, capacity-observation | own data; internal-only, never committed |
+| Customer monitoring, ticketing, change and cloud billing exports | service, machine, incident, change, slo, slo-result, cloud-cost | customer data: never committed; JSONL feeds the customer sets up (a later `source-<system>` family such as ServiceNow can map them) |
 | Synthetic generator (`tools/gen_ops_sample.py`) | all kinds, for tests and demos | ours; seeded |
 
 No public data. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
@@ -145,10 +152,13 @@ data/testdata/ops/     committed sample (JSONL, gzip)     tools/  generator, loa
 | MTTR | measured in whole days (`days_between`); hours and minutes wait for `hour()` and `minute()` in table expressions |
 | Live tables, alert presets, service map and timeline pages, KPI tiles, MCP tools | *planned* |
 | Capacity move (planner, workbook, Admin page) | *planned*: waits for the measured coupling of `server/capacity` to the assembly |
+| Compile, package, conformance | the Java part compiled with `javac --release 21` against the pinned SDK's kernel API; `module pack` (with `landing:` staged out, see Landing page) and `module verify --conformance`: all 15 checks pass. The Maven build through `drishti-module-parent` was not run |
 | Full testing on a server | later |
 
-## Landing page (framework support comes in i9f)
+## Landing page ((read from i9f)
 
 `module.yaml` declares `landing: home:operations`, the Operations Home that opens first for this module. `module it-operations` (command line or the console's
 command box) and the UI module switcher open it. Both respect per-user activation and entitlements: a user who has not activated the module, or is not entitled to it,
 is told so and nothing opens.
+
+The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run or a package build stages a copy of the manifest without it.

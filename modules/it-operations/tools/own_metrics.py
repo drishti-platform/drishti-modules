@@ -55,9 +55,9 @@ def rows_for(install: str, node: str, health: dict, live: dict, now: datetime) -
     sysf = {"business_date": day, "source": "own-cluster"}
     cores = srv.get("cpus") or lsrv.get("cpus")
     ram_mb = lsrv.get("ramMb")
-    out = {"host": [], "metric-sample": [], "capacity-observation": []}
+    out = {"machine": [], "metric-sample": [], "capacity-observation": []}
     if cores:
-        out["host"].append({"HOST_ID": host_id, "SERVICE_ID": None, "OS": "Linux", "CPU_CORES": int(cores), "MEMORY_GB": round((ram_mb or 0) / 1024.0, 1),
+        out["machine"].append({"HOST_ID": host_id, "SERVICE_ID": None, "OS": "Linux", "CPU_CORES": int(cores), "MEMORY_GB": round((ram_mb or 0) / 1024.0, 1),
                             "DISK_GB": round(disk["totalBytes"] / 1e9, 1) if disk.get("totalBytes") else None, "ROLE": "server", "STATUS": status, **sysf})
 
     def metric(name, unit, value):

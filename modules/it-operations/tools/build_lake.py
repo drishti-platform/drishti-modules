@@ -26,7 +26,7 @@ import sys
 
 DOMAIN = "ops"
 # kind -> (id column, latest-by column or None)
-KINDS = {"service": ("SERVICE_ID", None), "host": ("HOST_ID", None), "slo": ("SLO_ID", None), "metric-sample": ("ROW_ID", None), "incident": ("INCIDENT_ID", "VERSION"),
+KINDS = {"service": ("SERVICE_ID", None), "machine": ("HOST_ID", None), "slo": ("SLO_ID", None), "metric-sample": ("ROW_ID", None), "incident": ("INCIDENT_ID", "VERSION"),
          "change": ("CHANGE_ID", "VERSION"), "slo-result": ("ROW_ID", None), "cloud-cost": ("ROW_ID", None), "capacity-observation": ("ROW_ID", None),
          "capacity-plan": ("PLAN_ID", None), "metric-daily": ("ROW_ID", None)}
 

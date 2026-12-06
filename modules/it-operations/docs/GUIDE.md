@@ -73,7 +73,7 @@ The committed sample is in `modules/it-operations/data/testdata`. The planned fr
 ```
 export DRISHTI_API_TOKEN=<an administrator's personal API token>
 python modules/it-operations/tools/own_metrics.py --install prod --node n1=http://host-a:18480 --node n2=http://host-b:18791 --out <folder outside any repository>
-python modules/it-operations/tools/build_lake.py --data <that folder> --lake-root <the [lake.ops] root> --kinds host,metric-sample,capacity-observation
+python modules/it-operations/tools/build_lake.py --data <that folder> --lake-root <the [lake.ops] root> --kinds machine,metric-sample,capacity-observation
 ```
 
 Run `own_metrics.py` every minute or hour from the site's scheduler. It reads only `GET /api/v1/admin/health` and `GET /api/v1/admin/capacity/live`.
@@ -140,7 +140,7 @@ ops_cost_per_unit(212.4, 24)                      8.85
 
 ```
 GET /api/v1/it-operations/about        {id, version, landing, kinds, status}
-GET /api/v1/it-operations/commands     {words, cli, functions, api}
+GET /api/v1/it-operations/surface     {words, cli, functions, api}
 ```
 
 Generic framework calls: `GET /api/v1/search?q=INC where STATE == 'open'`, `GET /api/v1/entities/service/SVC-PAYMENTS/raw`, `GET /api/v1/bi/models`.
@@ -154,10 +154,10 @@ alert and issue lifecycle; this module only supplies the definitions. The BI tab
 
 ## 9. Screens it adds
 
-Operations home, a page for each kind (Service, Host, Metric sample, Incident, Change, SLO, SLO result, Cloud cost, Capacity observation, Capacity plan), the
+Operations home, a page for each kind (Service, Machine (host), Metric sample, Incident, Change, SLO, SLO result, Cloud cost, Capacity observation, Capacity plan), the
 three BI reports and two pivot presets. *Planned:* service map, incident and change timeline, SLO bands, Capacity (Admin).
 
-## Landing page (framework support comes in i9f)
+## Landing page (read from i9f)
 
 `module.yaml` carries `landing: home:operations` (a Sutra, route or Home). To open it:
 

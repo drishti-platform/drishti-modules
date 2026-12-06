@@ -19,7 +19,7 @@ extends:
 - core
 kinds: &id001
 - service
-- host
+- machine
 - metric-sample
 - incident
 - change
@@ -35,7 +35,7 @@ mnemonics:
     kind: service
     label: Service
   HOST:
-    kind: host
+    kind: machine
     label: Host
   MET:
     kind: metric-sample
@@ -66,7 +66,7 @@ graph:
   - pattern: ^SVC-
     kind: service
   - pattern: ^HOST-
-    kind: host
+    kind: machine
   - pattern: ^MET-
     kind: metric-sample
   - pattern: ^INC-
@@ -88,7 +88,7 @@ graph:
       kind: service
       label: Service
     HOST_ID:
-      kind: host
+      kind: machine
       label: Host
     CHANGE_ID:
       kind: change
@@ -96,6 +96,9 @@ graph:
     SLO_ID:
       kind: slo
       label: Service level objective
+    COUNTRY_ISO2:
+      kind: country
+      label: Country
 connectors:
   it-operations-store:
     plugin: delta
@@ -103,12 +106,12 @@ connectors:
     kinds: *id001
     settings:
       lake: ops
-      lake-tables: ops.service,ops.host,ops.metric-sample,ops.incident,ops.change,ops.slo,ops.slo-result,ops.cloud-cost,ops.capacity-observation,ops.capacity-plan
+      lake-tables: ops.service,ops.machine,ops.metric-sample,ops.incident,ops.change,ops.slo,ops.slo-result,ops.cloud-cost,ops.capacity-observation,ops.capacity-plan
       layout:
         service:
           type-ahead:
           - NAME
-        host:
+        machine:
           search: true
         metric-sample:
           search: true
@@ -128,7 +131,7 @@ connectors:
         capacity-plan:
           search: true
       mode.service: effective
-      mode.host: effective
+      mode.machine: effective
       mode.metric-sample: effective
       mode.incident: effective
       mode.change: effective
@@ -147,7 +150,7 @@ lake:
       - TIER
       - ENVIRONMENT
       retention: 30
-    ops.host:
+    ops.machine:
       id: HOST_ID
       promote:
       - SERVICE_ID
@@ -230,7 +233,7 @@ lake:
       retention: 800
 routes:
   service: it-operations-store
-  host: it-operations-store
+  machine: it-operations-store
   metric-sample: it-operations-store
   incident: it-operations-store
   change: it-operations-store
@@ -262,7 +265,7 @@ form:
   - path: VALID_TO
     type: date
     group: Details
-  host:
+  machine:
   - path: HOST_ID
     type: id
     group: Identity

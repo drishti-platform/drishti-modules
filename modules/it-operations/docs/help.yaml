@@ -14,5 +14,7 @@ sections:
   pages:
   - title: 'IT operations: the guide'
     file: GUIDE.md
+  - title: 'IT operations: the tutorial'
+    file: TUTORIAL.md
   - title: 'IT operations: the data guide'
     file: DATA_GUIDE.md

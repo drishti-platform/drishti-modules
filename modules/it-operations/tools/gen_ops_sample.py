@@ -264,7 +264,7 @@ def main(argv=None) -> int:
     def w(kind, d, rows):
         counts[kind] = counts.get(kind, 0) + dump(os.path.join(out, kind, f"{kind}.{d.isoformat()}.jsonl.gz"), rows)
 
-    for kind, rows in (("service", g.services), ("host", g.hosts), ("slo", g.slos)):
+    for kind, rows in (("service", g.services), ("machine", g.hosts), ("slo", g.slos)):
         for snap in (g.start, g.end):
             w(kind, snap, (stamp(snap, x) for x in rows))
     for k in range(g.p["metric_days"]):

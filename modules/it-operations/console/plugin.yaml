@@ -18,8 +18,8 @@ routes:
   function: SVC
   title: Service
 - id: host
-  path: /it-operations/host/{id}
-  sutra: it-operations/host
+  path: /it-operations/machine/{id}
+  sutra: it-operations/machine
   function: HOST
   title: Host
 - id: met
@@ -101,9 +101,9 @@ home:
 api:
   proxy:
   - GET /about
-  - GET /commands
+  - GET /surface
 in-context:
-  /m/it-operations/host/{id}: a host link from an operations page
+  /m/it-operations/machine/{id}: a host link from an operations page
   /m/it-operations/metric-sample/{id}: a metric sample link from an operations page
   /m/it-operations/slo-result/{id}: a slo result link from an operations page
   /m/it-operations/cloud-cost/{id}: a cloud cost link from an operations page

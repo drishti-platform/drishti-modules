@@ -25,10 +25,10 @@ tables:
     - TIER
     - ENVIRONMENT
     retention: 30
-  ops.host:
-    uri: ${lake.root}/ops/host
+  ops.machine:
+    uri: ${lake.root}/ops/machine
     format: delta
-    contract: host@1
+    contract: machine@1
     id: HOST_ID
     promote:
     - SERVICE_ID

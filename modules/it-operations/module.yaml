@@ -8,7 +8,6 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 # The it-operations module's manifest (docs/architecture/KERNEL_AND_MODULES.md section 3.3 of the framework). Version 0.1.0 is the first build; see README.md for what is built and what is planned.
-# commands: documents the command words, CLI group, functions and API endpoints (README and GUIDE, COMMANDS).
 format: 1
 id: it-operations
 version: 0.1.0
@@ -35,7 +34,7 @@ provides:
   kinds:
     it-operations:
     - service
-    - host
+    - machine
     - metric-sample
     - incident
     - change
@@ -84,17 +83,9 @@ docs:
   guides:
   - docs/GUIDE.md
   - docs/DATA_GUIDE.md
+  tutorials:
+  - docs/TUTORIAL.md
+  knowledge: docs/knowledge/ops.md
   glossary: docs/knowledge/glossary.yaml
-commands:
-  words: SVC HOST MET INC CHG SLO SLOR COST CAPO CAPP (each a kind's page and search word)
-  cli: ops
-  functions:
-  - ops_availability
-  - ops_error_budget_left
-  - ops_cost_per_unit
-  api:
-  - GET /api/v1/it-operations/about
-  - GET /api/v1/it-operations/commands
-  mcp: none in 0.1.0
 resources:
   memory-mb: 64

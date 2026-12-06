@@ -42,7 +42,7 @@ fields:
   type: id
   presence: required
   description: The host.
-  link: host
+  link: machine
   example: HOST-APP-01
 - name: METRIC
   type: text
@@ -90,7 +90,7 @@ fields:
   example: synthetic
 links:
 - field: HOST_ID
-  kind: host
+  kind: machine
 validation:
 - rule: required
   fields:
@@ -110,7 +110,7 @@ validation:
   pattern: ^MET-
 - rule: link
   field: HOST_ID
-  kind: host
+  kind: machine
 - rule: enum
   field: METRIC
   values: *id001

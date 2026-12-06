@@ -25,7 +25,7 @@ public class RetailController {
     static final List<String> WORDS = List.of("RSTO", "RPRD", "RCUS", "RSAL", "RPRM", "RSTK", "RCAL");
     static final List<String> KINDS = List.of("store", "product", "customer", "sales-line", "promotion", "stock-position", "retail-calendar");
     static final List<String> FUNCTIONS = List.of("retail_growth", "retail_lfl_flag", "retail_basket_value");
-    static final List<String> CALLS = List.of("GET /about", "GET /commands");
+    static final List<String> CALLS = List.of("GET /about", "GET /surface");
 
     @GetMapping("/about")
     public Map<String, Object> about() {
@@ -38,8 +38,8 @@ public class RetailController {
         return m;
     }
 
-    @GetMapping("/commands")
-    public Map<String, Object> commands() {
+    @GetMapping("/surface")
+    public Map<String, Object> surface() {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("words", WORDS);
         m.put("cli", "retail");

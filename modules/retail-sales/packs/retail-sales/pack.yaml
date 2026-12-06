@@ -79,6 +79,15 @@ graph:
     HOME_STORE_ID:
       kind: store
       label: Home store
+    COUNTRY_ISO2:
+      kind: country
+      label: Country
+    ADMIN1_ISO:
+      kind: admin1
+      label: Region
+    CITY_ID:
+      kind: city
+      label: City
 connectors:
   retail-sales-store:
     plugin: delta

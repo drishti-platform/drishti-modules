@@ -12,14 +12,14 @@ rachana: 3
 table: ops.host_dim
 version: 1.0.0
 title: Hosts
-description: 'Hosts: the it-operations module''s host as a BI table.'
+description: 'Hosts: the it-operations module''s machine as a BI table.'
 sample: true
 endorsement: promoted
 tags:
 - operations
 - it-operations
 from:
-  kind: host
+  kind: machine
 keys:
 - HOST_ID
 columns:

@@ -79,7 +79,7 @@ home:
 api:
   proxy:
   - GET /about
-  - GET /commands
+  - GET /surface
 in-context:
   /m/retail-sales/customer/{id}: a customer link from a sales page
   /m/retail-sales/sales-line/{id}: a sales line link from a sales page

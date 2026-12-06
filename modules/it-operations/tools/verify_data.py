@@ -28,9 +28,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONTRACTS = os.path.join(HERE, "..", "packs", "it-operations", "contracts")
-KINDS = ["service", "host", "slo", "metric-sample", "incident", "change", "slo-result", "cloud-cost", "capacity-observation", "capacity-plan"]
+KINDS = ["service", "machine", "slo", "metric-sample", "incident", "change", "slo-result", "cloud-cost", "capacity-observation", "capacity-plan"]
 UNIQ = {"incident": ("INCIDENT_ID", "VERSION"), "change": ("CHANGE_ID", "VERSION")}
-REFS = {"host": [("SERVICE_ID", "service")], "metric-sample": [("HOST_ID", "host")], "incident": [("SERVICE_ID", "service")], "change": [("SERVICE_ID", "service")],
+REFS = {"machine": [("SERVICE_ID", "service")], "metric-sample": [("HOST_ID", "machine")], "incident": [("SERVICE_ID", "service")], "change": [("SERVICE_ID", "service")],
         "slo": [("SERVICE_ID", "service")], "slo-result": [("SLO_ID", "slo")], "cloud-cost": [("SERVICE_ID", "service")]}
 
 
@@ -50,8 +50,8 @@ def main(argv=None) -> int:
         return 2
     from drishti_lake import contracts
     bad = 0
-    ids = {"service": set(), "host": set(), "slo": set()}
-    key_of = {"service": "SERVICE_ID", "host": "HOST_ID", "slo": "SLO_ID"}
+    ids = {"service": set(), "machine": set(), "slo": set()}
+    key_of = {"service": "SERVICE_ID", "machine": "HOST_ID", "slo": "SLO_ID"}
     for kind in KINDS:
         c = contracts.load(os.path.join(CONTRACTS, f"{kind}.contract.yaml"))
         con = contracts.reader.Contract(c) if hasattr(contracts.reader, "Contract") else c

@@ -11,7 +11,7 @@
 # retail-sales: data guide
 
 > **Built in version 0.1.0** (contracts, generator, loader wrapper, sample, BI tables). General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in
-> [../../../docs/DATA_CONVENTIONS.md](../../../docs/DATA_CONVENTIONS.md).
+> the modules repository's `docs/DATA_CONVENTIONS.md` (not packaged with the module).
 
 **Domain folder:** `retail`. File names follow the framework's loader rule: `<kind>.<YYYY-MM-DD>.jsonl.gz` (the table name, then the business date). **Lake tables:** `retail.store`, `retail.product`, `retail.customer`, `retail.sales-line`,
 `retail.promotion`, `retail.stock-position`, `retail.retail-calendar`.

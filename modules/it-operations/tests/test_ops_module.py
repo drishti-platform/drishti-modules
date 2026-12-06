@@ -22,7 +22,7 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.normpath(os.path.join(HERE, ".."))
-KINDS = ["service", "host", "slo", "metric-sample", "incident", "change", "slo-result", "cloud-cost", "capacity-observation", "capacity-plan"]
+KINDS = ["service", "machine", "slo", "metric-sample", "incident", "change", "slo-result", "cloud-cost", "capacity-observation", "capacity-plan"]
 
 
 def load(rel):
@@ -91,7 +91,7 @@ def test_own_metrics_rows_from_the_public_api_answers():
     health = {"status": "UP", "server": {"heapUsedMb": 300, "heapMaxMb": 4096, "rssMb": 1500, "cpus": 8}}
     live = {"server": {"ramMb": 32768, "cpus": 8}, "disk": {"totalBytes": 1e12, "freeBytes": 4e11, "foldersUsedBytes": 5e10}, "load": {"usersActive": 7, "requestsPerSecond": 12.5}}
     rows = own_metrics.rows_for("demo", "n1", health, live, datetime(2026, 11, 30, 12, 0, 0, tzinfo=timezone.utc))
-    assert rows["host"][0]["HOST_ID"] == "HOST-N1" and rows["host"][0]["STATUS"] == "up"
+    assert rows["machine"][0]["HOST_ID"] == "HOST-N1" and rows["machine"][0]["STATUS"] == "up"
     assert {r["METRIC"] for r in rows["metric-sample"]} == {"heap_used_mb", "mem_used_mb", "disk_used_gb", "requests_per_s"}
     assert {r["RESOURCE"] for r in rows["capacity-observation"]} == {"heap", "disk", "connections", "lake_bytes"}
     from drishti_lake import contracts

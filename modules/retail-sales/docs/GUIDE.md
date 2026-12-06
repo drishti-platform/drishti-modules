@@ -124,7 +124,7 @@ retail_basket_value(7180, 410)                    17.51
 
 ```
 GET /api/v1/retail-sales/about        {id, version, landing, kinds, status}
-GET /api/v1/retail-sales/commands     {words, cli, functions, api}
+GET /api/v1/retail-sales/surface     {words, cli, functions, api}
 ```
 
 Everything else is the framework's generic API: `GET /api/v1/search?q=RSAL where STORE_ID == 'RSTO-0002'`,
@@ -137,7 +137,7 @@ Everything else is the framework's generic API: `GET /api/v1/search?q=RSAL where
 Retail home, a page for each kind (Store, Product, Promotion, Customer, Sales line, Stock position, Calendar day), the three BI reports and the three
 pivot presets. *Planned:* a store map page, a basket explorer and a like-for-like waterfall as module pages.
 
-## Landing page (framework support comes in i9f)
+## Landing page (read from i9f)
 
 `module.yaml` carries `landing: home:retail` (a Sutra, route or Home). To open it:
 

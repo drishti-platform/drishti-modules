@@ -14,5 +14,7 @@ sections:
   pages:
   - title: 'Retail sales: the guide'
     file: GUIDE.md
+  - title: 'Retail sales: the tutorial'
+    file: TUTORIAL.md
   - title: 'Retail sales: the data guide'
     file: DATA_GUIDE.md

@@ -23,9 +23,9 @@ import org.springframework.web.bind.annotation.RestController;
 public class OpsController {
 
     static final List<String> WORDS = List.of("SVC", "HOST", "MET", "INC", "CHG", "SLO", "SLOR", "COST", "CAPO", "CAPP");
-    static final List<String> KINDS = List.of("service", "host", "metric-sample", "incident", "change", "slo", "slo-result", "cloud-cost", "capacity-observation", "capacity-plan");
+    static final List<String> KINDS = List.of("service", "machine", "metric-sample", "incident", "change", "slo", "slo-result", "cloud-cost", "capacity-observation", "capacity-plan");
     static final List<String> FUNCTIONS = List.of("ops_availability", "ops_error_budget_left", "ops_cost_per_unit");
-    static final List<String> CALLS = List.of("GET /about", "GET /commands");
+    static final List<String> CALLS = List.of("GET /about", "GET /surface");
 
     @GetMapping("/about")
     public Map<String, Object> about() {
@@ -38,8 +38,8 @@ public class OpsController {
         return m;
     }
 
-    @GetMapping("/commands")
-    public Map<String, Object> commands() {
+    @GetMapping("/surface")
+    public Map<String, Object> surface() {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("words", WORDS);
         m.put("cli", "ops");

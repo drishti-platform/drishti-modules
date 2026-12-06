@@ -19,7 +19,7 @@ acceptance:
     - field: landing
   - name: api-commands
     via: server
-    get: /api/v1/it-operations/commands
+    get: /api/v1/it-operations/surface
     expect:
     - field: words
     - field: functions

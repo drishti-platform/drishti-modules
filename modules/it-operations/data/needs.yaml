@@ -12,7 +12,7 @@ needs:
 - kind: service
   contract: '>=1.0 <2'
   required: true
-- kind: host
+- kind: machine
   contract: '>=1.0 <2'
   required: false
 - kind: metric-sample
