@@ -145,4 +145,4 @@ tables:
     - AVG
     - P95
     retention: 800
-    note: 'derived by the loader tool (tools/build_lake.py) from metric-sample: min, max, average and 95th percentile per host, metric and day'
+    note: 'derived by the build command (drishti.py it_operations build) from metric-sample: min, max, average and 95th percentile per host, metric and day'

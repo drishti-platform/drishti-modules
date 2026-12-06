@@ -62,8 +62,8 @@ Folders come from the command line or the environment, never from fixed paths:
 ```
 export DRISHTI_OPS_OUT=<folder for generated JSONL>
 python modules/it_operations/tools/generate_data.py --profile sample          # seeded JSONL (sample, small, standard)
-python modules/it_operations/tools/verify_data.py --data $DRISHTI_OPS_OUT        # contracts plus relationship checks
-python modules/it_operations/tools/build_lake.py --data $DRISHTI_OPS_OUT --lake-root <the [lake.ops] root>      # derives metric-daily, then JSONL -> Delta
+python tools/drishti.py it_operations verify --data $DRISHTI_OPS_OUT        # contracts plus relationship checks
+python tools/drishti.py it_operations build --data $DRISHTI_OPS_OUT --lake <the [lake.ops] root>      # derives metric-daily, then JSONL -> Delta
 ```
 
 The committed sample is in `modules/it_operations/data/testdata`. The planned framework form is `module data it_operations generate|build|verify`.
@@ -73,7 +73,7 @@ The committed sample is in `modules/it_operations/data/testdata`. The planned fr
 ```
 export DRISHTI_API_TOKEN=<an administrator's personal API token>
 python modules/it_operations/tools/refresh_own_metrics.py --install prod --node n1=http://host-a:18480 --node n2=http://host-b:18791 --out <folder outside any repository>
-python modules/it_operations/tools/build_lake.py --data <that folder> --lake-root <the [lake.ops] root> --kinds machine,metric-sample,capacity-observation
+python tools/drishti.py it_operations build --data <that folder> --lake <the [lake.ops] root> --only machine --only metric-sample --only capacity-observation
 ```
 
 Run `refresh_own_metrics.py` every minute or hour from the site's scheduler. It reads only `GET /api/v1/admin/health` and `GET /api/v1/admin/capacity/live`.

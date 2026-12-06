@@ -16,11 +16,11 @@ A hands-on walk from a loaded sample to a service review. About 20 minutes. Each
 
 ```
 export DRISHTI_OPS_DATA=<module>/data/testdata
-python tools/verify_data.py --data $DRISHTI_OPS_DATA
-python tools/build_lake.py --data $DRISHTI_OPS_DATA --lake-root <the [lake.ops] root>
+python tools/drishti.py it_operations verify --data $DRISHTI_OPS_DATA
+python tools/drishti.py it_operations build --data $DRISHTI_OPS_DATA --lake <the [lake.ops] root>
 ```
 
-`build_lake.py` first derives `metric-daily` (min, max, average and 95th percentile per host, metric and day) from the samples, then loads the eleven `ops.*` tables.
+`build` first derives `metric-daily` (min, max, average and 95th percentile per host, metric and day) from the samples, then loads the eleven `ops.*` tables.
 
 **UI:** Admin, Lakes lists them. **YAML:** `lakes/ops.yaml`, and the connector in `packs/it_operations/pack.yaml`.
 
@@ -55,7 +55,7 @@ The module shows attainment as monitoring supplied it and its gap to target. The
 ```
 export DRISHTI_API_TOKEN=<an administrator's personal API token>
 python tools/refresh_own_metrics.py --install prod --node n1=http://<host>:<port> --out <folder outside any repository>
-python tools/build_lake.py --data <that folder> --lake-root <the [lake.ops] root> --kinds machine,metric-sample,capacity-observation
+python tools/drishti.py it_operations build --data <that folder> --lake <the [lake.ops] root> --only machine --only metric-sample --only capacity-observation
 ```
 
 Open the **Capacity headroom** report: the peak share of each limit by node. These figures are internal-only: never commit them.

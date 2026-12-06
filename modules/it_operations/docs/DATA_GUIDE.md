@@ -56,7 +56,7 @@ The kind for a host, server or node is named `machine`, because the packaging ru
 | UNIT | code | R | `pct`, `mb`, `gb`, `count`, `ms` |
 
 Partitioned by `business_date`; raw samples kept `metric-retention-days`; a daily roll-up (min, max, avg, p95 per host and metric)
-is a Delta table derived by the loader tool (`ops.metric-daily`: ROW_ID `MTD-...`, HOST_ID, METRIC, UNIT, MIN, MAX, AVG, P95, `source` = `derived`; `build_lake.py` writes it as JSONL beside the samples, then loads it). It has no contract: it is derived, never supplied.
+is a Delta table derived by the build command (`ops.metric-daily`: ROW_ID `MTD-...`, HOST_ID, METRIC, UNIT, MIN, MAX, AVG, P95, `source` = `derived`; `drishti.py it_operations build` writes it as JSONL into a temporary folder that is removed afterwards, then loads it; no file of it is committed). It has no contract and no test-data folder: it is derived, never supplied.
 
 ## incident (key INCIDENT_ID; one row per version)
 
@@ -137,11 +137,11 @@ onto `incident` and `change` the way `source-<system>` modules map trading syste
 |---|---|---|
 | Own cluster | machine, metric-sample, capacity-observation | `tools/refresh_own_metrics.py` (reads `GET /api/v1/admin/health` and `/admin/capacity/live` through the public API with an administrator's token in `DRISHTI_API_TOKEN`; appends JSONL to `<out>/ops/<kind>/<kind>.<date>.jsonl`; internal-only) |
 | Customer exports | service, machine, incident, change, slo-result, cloud-cost | the customer's job drops JSONL in the connector's landing folder (set in the `.ini`, anchored path) |
-| Generator | all | `tools/generate_data.py` (seeded; `--out` or `DRISHTI_OPS_OUT`), checked by `tools/verify_data.py`, loaded by `tools/build_lake.py` |
+| Generator | all | `tools/generate_data.py` (seeded; `--out` or `DRISHTI_OPS_OUT`), checked by `drishti.py it_operations verify`, loaded by `drishti.py it_operations build` |
 
 ## Loading
 
-JSONL under `${module.dir}/data/testdata/ops/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`, then `tools/build_lake.py` (planned framework form: `module data it_operations build`) into Delta
+JSONL under `${module.dir}/data/testdata/ops/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`, then `drishti.py it_operations build --lake <the [lake.ops] root>` into Delta
 `ops.<kind>`, then the pack's delta connector. Example (`incident`):
 
 ```json

@@ -59,8 +59,8 @@ The three data tools are in the module's `tools/`; folders come from the command
 ```
 export DRISHTI_RETAIL_OUT=<folder for generated JSONL>
 python modules/retail_sales/tools/generate_data.py --profile sample      # seeded JSONL (sample, small, standard, large)
-python modules/retail_sales/tools/verify_data.py --data $DRISHTI_RETAIL_OUT   # every row against the contracts, plus the relationship checks
-python modules/retail_sales/tools/build_lake.py --data $DRISHTI_RETAIL_OUT --lake-root <the [lake.retail] root>     # JSONL -> Delta
+python tools/drishti.py retail_sales verify --data $DRISHTI_RETAIL_OUT   # every row against the contracts, plus the relationship checks
+python tools/drishti.py retail_sales build --data $DRISHTI_RETAIL_OUT --lake <the [lake.retail] root>     # JSONL -> Delta
 ```
 
 The committed sample is in `modules/retail_sales/data/testdata` (use it as `--data`). The planned framework form is

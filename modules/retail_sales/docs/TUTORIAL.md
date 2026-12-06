@@ -18,8 +18,8 @@ A hands-on walk from an empty lake to a like-for-like number. About 20 minutes w
 
 ```
 export DRISHTI_RETAIL_DATA=<module>/data/testdata
-python tools/verify_data.py --data $DRISHTI_RETAIL_DATA
-python tools/build_lake.py --data $DRISHTI_RETAIL_DATA --lake-root <the [lake.retail] root>
+python tools/drishti.py retail_sales verify --data $DRISHTI_RETAIL_DATA
+python tools/drishti.py retail_sales build --data $DRISHTI_RETAIL_DATA --lake <the [lake.retail] root>
 ```
 
 **UI:** Admin, Lakes shows the seven `retail.*` tables with their row counts (stores 12 rows over two snapshot dates, sales lines 3,996, stock positions 1,920).

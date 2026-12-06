@@ -139,12 +139,12 @@ A **basket** is the set of lines sharing TXN_ID (a model grouping, not a stored 
 
 ## Sources and refresh
 
-Synthetic only: `tools/generate_data.py` (seeded, JSONL out; profiles below; the output folder is `--out` or `DRISHTI_RETAIL_OUT`), checked by `tools/verify_data.py` and loaded by `tools/build_lake.py`. A customer who loads real data supplies JSONL
+Synthetic only: `tools/generate_data.py` (seeded, JSONL out; profiles below; the output folder is `--out` or `DRISHTI_RETAIL_OUT`), checked by `drishti.py retail_sales verify` and loaded by `drishti.py retail_sales build`. A customer who loads real data supplies JSONL
 for the same kinds from their own systems; CSV is accepted on its deprecation path and converted to JSONL.
 
 ## Loading
 
-Generator writes `${module.dir}/data/testdata/retail/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; `tools/build_lake.py` (planned framework form: `module data retail_sales build`) loads Delta
+Generator writes `${module.dir}/data/testdata/retail/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; `drishti.py retail_sales build --lake <the [lake.retail] root>` loads Delta
 `retail.<kind>` under the named lake (document rows with the promoted columns of `lakes/retail.yaml`); the pack's delta connector (layout columns `business_date`, `STORE_ID`) serves them; tested
 with the demo connector off. Example (`sales-line`):
 

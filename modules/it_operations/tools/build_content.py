@@ -710,8 +710,8 @@ SPEC = {"id": "it_operations", "files": {
                                  'id': 'ROW_ID',
                                  'promote': ['HOST_ID', 'METRIC', 'MIN', 'MAX', 'AVG', 'P95'],
                                  'retention': 800,
-                                 'note': 'derived by the loader tool (tools/build_lake.py) from metric-sample: min, max, average and 95th percentile per host, metric '
-                                         'and day'}}}, 138),
+                                 'note': 'derived by the build command (drishti.py it_operations build) from metric-sample: min, max, average and 95th percentile per '
+                                         'host, metric and day'}}}, 151),
     'lenses/it_operations.yaml': Dump('# The Drishti Operations lens: a workspace that arranges what the distribution has for a role (it hides nothing).\n', {'edition': 'it_operations',
  'title': 'Drishti Operations',
  'description': 'Service health, incidents, changes, service levels, cloud cost and capacity in one place',

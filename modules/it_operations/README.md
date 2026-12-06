@@ -57,7 +57,7 @@ health and capacity figures. It does not forecast capacity needs beyond the plan
 |---|---|
 | Command-bar words | `SVC`, `HOST`, `MET`, `INC`, `CHG`, `SLO`, `SLOR`, `COST`, `CAPO`, `CAPP` |
 | Pivot words | `INC`, `COST` |
-| CLI group | `python tools/drishti.py it_operations <command>`: `about`, `show` |
+| CLI group | `python tools/drishti.py it_operations <command>`: `about`, `show`, `build`, `verify` |
 | Calc functions | `ops_availability`, `ops_error_budget_left`, `ops_cost_per_unit` |
 
 | Function | Arguments | What it does | Example | Worked value |

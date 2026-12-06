@@ -25,6 +25,19 @@ MOD = os.path.normpath(os.path.join(HERE, ".."))
 KINDS = ["service", "machine", "slo", "metric-sample", "incident", "change", "slo-result", "cloud-cost", "capacity-observation", "capacity-plan"]
 
 
+def _run_cli(mid, *argv):
+    """Registers the module's CLI group the way drishti.py does and runs one command; returns its exit code."""
+    import argparse
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(f"{mid}_cli", os.path.join(MOD, "cli", f"{mid}_cli.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    top = argparse.ArgumentParser()
+    mod.register(top.add_subparsers(), argparse.ArgumentParser(add_help=False), {"Api": None, "CliError": RuntimeError, "say_json": print})
+    a = top.parse_args([mid, *argv])
+    return a.func(a, [])
+
+
 def load(rel):
     with open(os.path.join(MOD, rel), encoding="utf-8") as f:
         return yaml.safe_load(f)
@@ -65,9 +78,7 @@ def test_contracts_pass_the_checker():
 
 
 def test_sample_is_valid_and_small():
-    r = subprocess.run([sys.executable, os.path.join(MOD, "tools/verify_data.py"), "--data", os.path.join(MOD, "data/testdata")], capture_output=True, text=True,
-                       env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
-    assert r.returncode == 0, r.stdout + r.stderr
+    assert _run_cli("it_operations", "verify", "--data", os.path.join(MOD, "data/testdata")) == 0
     for k in KINDS:
         n = 0
         for p in glob.glob(os.path.join(MOD, "data/testdata/ops", k, "*.jsonl.gz")):

@@ -20,7 +20,7 @@ functions:
   - {word: RSTK, about: "Stock position", opens: "kind:stock-position"}
   - {word: RCAL, about: "Retail calendar", opens: "kind:retail-calendar"}
 pivot-words: [RSAL, RPRM, RSTK]
-cli: {group: retail_sales, file: "cli/retail_sales_cli.py", commands: [about, show]}
+cli: {group: retail_sales, file: "cli/retail_sales_cli.py", commands: [about, show, build, verify]}
 calc:
   - {name: retail_growth, signature: "retail_growth(current, prior)", about: "growth of current over prior as a fraction ((current - prior) / prior); null when prior is zero or missing", example: "retail_growth(NET_AMOUNT, prior)", worked: "retail_growth(1100, 1000) = 0.1", implemented-by: "java:com.ash.drishti.modules.retail_sales.RetailSalesFunctions"}
   - {name: retail_lfl_flag, signature: "retail_lfl_flag(saleDate, comparableFrom)", about: "true when a sale date falls on or after the store's comparable-from date (ISO dates)", example: "retail_lfl_flag(SALE_DATE, COMPARABLE_FROM)", worked: "retail_lfl_flag('2026-11-28', '2025-05-01') = true", implemented-by: "java:com.ash.drishti.modules.retail_sales.RetailSalesFunctions"}

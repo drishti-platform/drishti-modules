@@ -13,7 +13,7 @@ For each node named, one call to ``GET /api/v1/admin/health`` and one to ``GET /
 is read from the server's internals) become one ``host`` row, ``metric-sample`` rows (heap_used_mb, mem_used_mb, disk_used_gb, requests_per_s,
 load_1m) and ``capacity-observation`` rows (cpu is not measured by the API and is skipped; heap, disk, lake_bytes when given, connections). Rows are
 appended to ``<out>/ops/<kind>/<kind>.<UTC date>.jsonl`` (the loader reads plain ``.jsonl`` too); run it every minute or hour from the site's scheduler,
-then load with ``build_lake.py``.
+then load with ``drishti.py it_operations build``.
 
 **Internal-only.** The figures belong to the cluster's owner: the output is never committed and must stay outside any repository.
 
