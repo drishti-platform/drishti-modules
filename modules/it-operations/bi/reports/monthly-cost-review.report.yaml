@@ -1,0 +1,119 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Report monthly-cost-review.
+rachana: 2
+report: monthly-cost-review
+version: 1
+title: Monthly cost review
+description: Cloud cost by account, provider service and service, against the prior period.
+sample: true
+endorsement: promoted
+tags:
+- operations
+model: cloud-cost@1
+theme:
+  palette: default
+pages:
+- id: cost
+  title: Monthly cost review
+  visuals:
+  - id: c
+    type: card
+    title: Cost
+    at:
+      x: 0
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Cost
+  - id: mtd
+    type: card
+    title: Cost MTD
+    at:
+      x: 2
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Cost MTD
+  - id: chg
+    type: card
+    title: Cost change
+    at:
+      x: 4
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Cost change
+  - id: unt
+    type: card
+    title: Untagged cost
+    at:
+      x: 6
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Untagged cost
+  - id: acct
+    type: bar
+    title: Cost by account
+    at:
+      x: 0
+      y: 2
+      w: 6
+      h: 8
+    wells:
+      axis:
+      - cost.ACCOUNT_ID
+      values:
+      - Cost
+      - Cost prior period
+    alt: Bars of cost and prior-period cost by account
+  - id: svc
+    type: bar
+    title: Cost by provider service
+    at:
+      x: 6
+      y: 2
+      w: 6
+      h: 8
+    wells:
+      axis:
+      - cost.PROVIDER_SERVICE
+      values:
+      - Cost
+    alt: Bars of cost by provider service
+  - id: tab
+    type: table
+    title: Cost by service
+    at:
+      x: 0
+      y: 10
+      w: 12
+      h: 8
+    wells:
+      columns:
+      - services.NAME
+      - services.OWNER_TEAM
+      - Cost
+      - Cost prior period
+      - Cost change
+      - Cost per unit
+    sort:
+      by: Cost
+      desc: true
+    limit: 250

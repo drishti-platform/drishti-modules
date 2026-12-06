@@ -1,0 +1,74 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's glossary, in the kernel's format (term, name, synonyms, domain, meaning, command). WHAT <term> opens an entry.
+domains:
+  ops:
+    page: ops.md
+    title: IT operations
+terms:
+- term: incident
+  synonyms:
+  - outage
+  - ticket
+  meaning: An unplanned interruption or degradation of a service, as supplied by a ticketing system. One row per version; the latest version as
+    of a date is current.
+  command: INC
+  domain: ops
+- term: change
+  synonyms:
+  - change request
+  - rfc
+  meaning: A planned or emergency alteration of a service. A change that failed or rolled back, or caused an incident, is linked to it by CHANGE_ID.
+  command: CHG
+  domain: ops
+- term: SLO
+  name: service level objective
+  synonyms:
+  - service level objective
+  - target
+  meaning: A target for a service, for example 99.9 percent availability over a rolling 28 days.
+  command: SLO
+  domain: ops
+- term: SLI
+  name: service level indicator
+  synonyms:
+  - service level indicator
+  meaning: The measured good-over-total behind an SLO. The module shows it as supplied by monitoring and does not remeasure.
+  command: SLOR
+  domain: ops
+- term: error budget
+  synonyms:
+  - budget
+  - burn
+  meaning: 'What an SLO allows to fail: one minus the target. The share left is 1 - (1 - attainment) / (1 - target); the function ops_error_budget_left
+    computes it.'
+  command: SLOR
+  domain: ops
+- term: MTTR
+  name: mean time to resolve
+  synonyms:
+  - mean time to resolve
+  - time to resolve
+  meaning: The average time from an incident's opening to its resolution, over the incidents selected.
+  command: INC
+  domain: ops
+- term: tier
+  synonyms:
+  - criticality
+  meaning: A service's criticality from 1 (most critical) to 4. Alerts and reviews use it to rank services.
+  command: SVC
+  domain: ops
+- term: capacity
+  synonyms:
+  - headroom
+  meaning: What an install uses of each resource against its limit. The planner's arithmetic stays in the framework; the module records inputs,
+    outputs and live figures.
+  command: CAPO
+  domain: ops

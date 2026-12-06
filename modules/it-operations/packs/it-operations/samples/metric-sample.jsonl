@@ -1,0 +1,5 @@
+{"ROW_ID":"MET-APP-01-cpu_pct-20261130T000000Z","HOST_ID":"HOST-APP-01","METRIC":"cpu_pct","TS_UTC":"2026-11-30T00:00:00Z","VALUE":32.03,"UNIT":"pct","business_date":"2026-11-30","source":"synthetic"}
+{"ROW_ID":"MET-APP-01-cpu_pct-20261130T001500Z","HOST_ID":"HOST-APP-01","METRIC":"cpu_pct","TS_UTC":"2026-11-30T00:15:00Z","VALUE":33.13,"UNIT":"pct","business_date":"2026-11-30","source":"synthetic"}
+{"ROW_ID":"MET-APP-01-cpu_pct-20261130T003000Z","HOST_ID":"HOST-APP-01","METRIC":"cpu_pct","TS_UTC":"2026-11-30T00:30:00Z","VALUE":32.08,"UNIT":"pct","business_date":"2026-11-30","source":"synthetic"}
+{"ROW_ID":"MET-APP-01-cpu_pct-20261130T004500Z","HOST_ID":"HOST-APP-01","METRIC":"cpu_pct","TS_UTC":"2026-11-30T00:45:00Z","VALUE":31.29,"UNIT":"pct","business_date":"2026-11-30","source":"synthetic"}
+{"ROW_ID":"MET-APP-01-cpu_pct-20261130T010000Z","HOST_ID":"HOST-APP-01","METRIC":"cpu_pct","TS_UTC":"2026-11-30T01:00:00Z","VALUE":33.49,"UNIT":"pct","business_date":"2026-11-30","source":"synthetic"}

@@ -1,0 +1,71 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# One page per record of this kind; edit here (hand-written, not generated).
+rachana: 1.3
+sutra: slo-result
+version: 1
+description: The attainment of an SLO on a day, as supplied by monitoring.
+doc:
+  summary: The attainment of an SLO on a day, as supplied by monitoring.
+  description: 'The attainment of an SLO on a day, as supplied by monitoring. One page per record of the slo result kind: a strip of its main
+    fields, every field, where it came from and the entities it links to.'
+  params: {}
+  emits: []
+  expects: []
+  examples:
+  - /v/slo-result/SLOR-PAYMENTS-AVAIL-20261130
+  - SLOR SLOR-PAYMENTS-AVAIL-20261130
+  category: IT operations
+  tags:
+  - slo-result
+  - it-operations
+  use-when: You have one slo result (its id, or a link from another screen) and want to read it in full.
+  avoid-when: 'You want many records side by side: use the BI model or the pivot; this page shows one.'
+  data:
+    in-words: One slo result record (kind slo-result).
+    sample-row: {}
+  example: SLOR SLOR-PAYMENTS-AVAIL-20261130
+  see-also: []
+  keywords:
+  - slo-result
+  - slo result
+  - it-operations
+  since: 0.1.0
+match:
+  kind: slo-result
+  priority: 10
+title:
+  pill: IT operations · SLO result
+  id: $.ROW_ID
+strip:
+- label: Slo id
+  bind: $.SLO_ID
+- label: Result date
+  bind: $.RESULT_DATE
+  fmt: date
+- label: Good events
+  bind: $.GOOD_EVENTS
+- label: Total events
+  bind: $.TOTAL_EVENTS
+- label: Attainment
+  bind: $.ATTAINMENT
+  fmt: amount2
+panels:
+- use: field-list@1
+  with:
+    id: fields
+    title: Fields
+    key: F2
+    rows: $
+- use: data-provenance@1
+- use: linked-entities@1
+keys:
+  F8: impact
+  F9: raw

@@ -1,0 +1,73 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Cluster capacity model (the capacity part, read-only: the planner stays in the framework).
+rachana: 3
+model: cluster-capacity
+version: 1.0.0
+title: Cluster capacity
+description: A Drishti install's measured resource use against its limits, and the daily host metrics. Internal-only data when it comes from a
+  real cluster.
+sample: true
+endorsement: promoted
+tags:
+- operations
+- capacity
+tables:
+  obs:
+    table: ops.capacity_fact
+    role: fact
+  daily:
+    table: ops.metric_daily_fact
+    role: fact
+  hosts:
+    table: ops.host_dim
+    role: dimension
+relationships:
+- from: daily.HOST_ID
+  to: hosts.HOST_ID
+measures:
+  Resource used:
+    expr: avg(obs.USED)
+    format: amount0
+    folder: Capacity
+  Peak used:
+    expr: max(obs.USED)
+    format: amount0
+    folder: Capacity
+  Limit:
+    expr: max(obs.LIMIT)
+    format: amount0
+    folder: Capacity
+  Peak share of limit:
+    expr: max(obs.USED_SHARE)
+    format: pct2
+    description: Highest used over limit; empty when no limit is known.
+    folder: Capacity
+  Daily average:
+    expr: avg(daily.AVG)
+    format: price2
+    folder: Host metrics
+  Daily peak:
+    expr: max(daily.MAX)
+    format: price2
+    folder: Host metrics
+  Daily p95:
+    expr: avg(daily.P95)
+    format: price2
+    folder: Host metrics
+hierarchies:
+  Install:
+  - obs.INSTALL_ID
+  - obs.NODE_ID
+  - obs.RESOURCE
+  Placement:
+  - hosts.CLOUD_PROVIDER
+  - hosts.REGION
+  - hosts.HOST_ID

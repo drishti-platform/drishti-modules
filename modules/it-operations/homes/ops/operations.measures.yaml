@@ -1,0 +1,51 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# KPI tiles need a MeasureSource (an engine); this module ships none yet, so kpis is empty and the Home's panels read the module's tables. Planned: KPI tiles from the BI model's measures.
+home: operations
+reference:
+  cut-off: '17:00'
+  zone: site
+  day: previous-business-day
+kpis: []
+follow: []
+events:
+- load
+exceptions:
+- when: load-failed
+  severity: medium
+  text: '{subject} failed the load check'
+  open: LOADS
+- when: kind-behind
+  severity: low
+  text: '{subject} is {value} business days behind'
+  open: LOADS {subject}
+mnemonics:
+- mnemonic: SVC
+  about: Service
+- mnemonic: HOST
+  about: Host
+- mnemonic: MET
+  about: Metric sample
+- mnemonic: INC
+  about: Incident
+- mnemonic: CHG
+  about: Change
+- mnemonic: SLO
+  about: Service level objective
+- mnemonic: SLOR
+  about: SLO result
+- mnemonic: COST
+  about: Cloud cost
+- mnemonic: CAPO
+  about: Capacity observation
+- mnemonic: CAPP
+  about: Capacity plan
+- mnemonic: LOADS
+  about: Data loads and their state

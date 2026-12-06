@@ -1,0 +1,75 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# One page per record of this kind; edit here (hand-written, not generated).
+rachana: 1.3
+sutra: cloud-cost
+version: 1
+description: A day's cost of one cloud service in one account.
+doc:
+  summary: A day's cost of one cloud service in one account.
+  description: 'A day''s cost of one cloud service in one account. One page per record of the cloud cost kind: a strip of its main fields, every
+    field, where it came from and the entities it links to.'
+  params: {}
+  emits: []
+  expects: []
+  examples:
+  - /v/cloud-cost/COST-acct-prod-20261130-ec2-m5-large
+  - COST COST-acct-prod-20261130-ec2-m5-large
+  category: IT operations
+  tags:
+  - cloud-cost
+  - it-operations
+  use-when: You have one cloud cost (its id, or a link from another screen) and want to read it in full.
+  avoid-when: 'You want many records side by side: use the BI model or the pivot; this page shows one.'
+  data:
+    in-words: One cloud cost record (kind cloud-cost).
+    sample-row: {}
+  example: COST COST-acct-prod-20261130-ec2-m5-large
+  see-also: []
+  keywords:
+  - cloud-cost
+  - cloud cost
+  - it-operations
+  since: 0.1.0
+match:
+  kind: cloud-cost
+  priority: 10
+title:
+  pill: IT operations · Cloud cost
+  id: $.ROW_ID
+strip:
+- label: Account id
+  bind: $.ACCOUNT_ID
+- label: Usage date
+  bind: $.USAGE_DATE
+  fmt: date
+- label: Service id
+  bind: $.SERVICE_ID
+- label: Provider service
+  bind: $.PROVIDER_SERVICE
+- label: Sku
+  bind: $.SKU
+- label: Cost
+  bind: $.COST
+  fmt: amount2
+- label: Currency
+  bind: $.CURRENCY
+panels:
+- use: field-list@1
+  with:
+    id: fields
+    title: Fields
+    key: F2
+    rows: $
+- use: data-provenance@1
+- use: linked-entities@1
+keys:
+  F8: impact
+  F9: raw

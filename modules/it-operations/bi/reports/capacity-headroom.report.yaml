@@ -1,0 +1,102 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Report capacity-headroom.
+rachana: 2
+report: capacity-headroom
+version: 1
+title: Capacity headroom
+description: An install's measured use against its limits, and daily host metrics.
+sample: true
+endorsement: promoted
+tags:
+- operations
+model: cluster-capacity@1
+theme:
+  palette: default
+pages:
+- id: capacity
+  title: Capacity headroom
+  visuals:
+  - id: peak
+    type: card
+    title: Peak share of limit
+    at:
+      x: 0
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Peak share of limit
+  - id: used
+    type: card
+    title: Resource used
+    at:
+      x: 2
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Resource used
+  - id: lim
+    type: card
+    title: Limit
+    at:
+      x: 4
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Limit
+  - id: res
+    type: slicer
+    title: Resource
+    at:
+      x: 0
+      y: 2
+      w: 6
+      h: 2
+    wells:
+      field:
+      - obs.RESOURCE
+    format:
+      mode: dropdown
+      scope: report
+  - id: node
+    type: bar
+    title: Peak share of limit by node
+    at:
+      x: 0
+      y: 4
+      w: 6
+      h: 8
+    wells:
+      axis:
+      - obs.NODE_ID
+      values:
+      - Peak share of limit
+    alt: Bars of the highest used-over-limit share by node
+  - id: host
+    type: table
+    title: Host metrics by day
+    at:
+      x: 6
+      y: 4
+      w: 6
+      h: 8
+    wells:
+      columns:
+      - hosts.HOST_ID
+      - Daily average
+      - Daily p95
+      - Daily peak
+    limit: 250

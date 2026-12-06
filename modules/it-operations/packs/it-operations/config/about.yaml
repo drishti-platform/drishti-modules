@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+about: 1
+intro:
+  generator: tools/gen_ops_sample.py (seeded; JSONL out)
+  refresh: python tools/own_metrics.py (own cluster, internal-only)
+  sources:
+  - name: A Drishti cluster's own metrics and capacity figures (tools/own_metrics.py)
+    licence: 'Own data; internal-only: never committed'
+    internal-only: true
+    used-for: host, metric-sample, capacity-observation
+  - name: Customer monitoring, ticketing, change and cloud billing exports
+    licence: 'Customer data: never committed'
+    internal-only: true
+    used-for: service, host, incident, change, slo-result, cloud-cost
+  - name: Synthetic data (tools/gen_ops_sample.py)
+    licence: Proprietary (part of Drishti); fictitious services and figures
+    internal-only: false
+    used-for: every kind, for tests and demos
+fields: {}

@@ -1,0 +1,491 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# IT operations pack of the it-operations module (docs/DATA_GUIDE.md): kinds, mnemonics, the delta connector over the module's lake, and the lake tables it recommends.
+pack: it-operations
+domain: ops
+version: 0.1.0
+code: OPS
+title: IT operations
+description: Services, hosts, metrics, incidents, changes, service levels, cloud cost and the capacity of an install, with a Drishti cluster's
+  own metrics as the first source. It shows what monitoring, ticketing and billing systems supply; it monitors and forecasts nothing itself.
+extends:
+- core
+kinds: &id001
+- service
+- host
+- metric-sample
+- incident
+- change
+- slo
+- slo-result
+- cloud-cost
+- capacity-observation
+- capacity-plan
+sutras: sutras
+formats: config/formats.yaml
+mnemonics:
+  SVC:
+    kind: service
+    label: Service
+  HOST:
+    kind: host
+    label: Host
+  MET:
+    kind: metric-sample
+    label: Metric sample
+  INC:
+    kind: incident
+    label: Incident
+  CHG:
+    kind: change
+    label: Change
+  SLO:
+    kind: slo
+    label: Service level objective
+  SLOR:
+    kind: slo-result
+    label: SLO result
+  COST:
+    kind: cloud-cost
+    label: Cloud cost
+  CAPO:
+    kind: capacity-observation
+    label: Capacity observation
+  CAPP:
+    kind: capacity-plan
+    label: Capacity plan
+graph:
+  id-patterns:
+  - pattern: ^SVC-
+    kind: service
+  - pattern: ^HOST-
+    kind: host
+  - pattern: ^MET-
+    kind: metric-sample
+  - pattern: ^INC-
+    kind: incident
+  - pattern: ^CHG-
+    kind: change
+  - pattern: ^SLO-
+    kind: slo
+  - pattern: ^SLOR-
+    kind: slo-result
+  - pattern: ^COST-
+    kind: cloud-cost
+  - pattern: ^CAPO-
+    kind: capacity-observation
+  - pattern: ^CAP-
+    kind: capacity-plan
+  fields:
+    SERVICE_ID:
+      kind: service
+      label: Service
+    HOST_ID:
+      kind: host
+      label: Host
+    CHANGE_ID:
+      kind: change
+      label: Change
+    SLO_ID:
+      kind: slo
+      label: Service level objective
+connectors:
+  it-operations-store:
+    plugin: delta
+    enabled: ${DRISHTI_LAKE_ENABLED:true}
+    kinds: *id001
+    settings:
+      lake: ops
+      lake-tables: ops.service,ops.host,ops.metric-sample,ops.incident,ops.change,ops.slo,ops.slo-result,ops.cloud-cost,ops.capacity-observation,ops.capacity-plan
+      layout:
+        service:
+          type-ahead:
+          - NAME
+        host:
+          search: true
+        metric-sample:
+          search: true
+        incident:
+          search: true
+        change:
+          search: true
+        slo:
+          type-ahead:
+          - NAME
+        slo-result:
+          search: true
+        cloud-cost:
+          search: true
+        capacity-observation:
+          search: true
+        capacity-plan:
+          search: true
+      mode.service: effective
+      mode.host: effective
+      mode.metric-sample: effective
+      mode.incident: effective
+      mode.change: effective
+      mode.slo: effective
+      mode.slo-result: effective
+      mode.cloud-cost: effective
+      mode.capacity-observation: effective
+      mode.capacity-plan: effective
+lake:
+  tables:
+    ops.service:
+      id: SERVICE_ID
+      promote:
+      - NAME
+      - OWNER_TEAM
+      - TIER
+      - ENVIRONMENT
+      retention: 30
+    ops.host:
+      id: HOST_ID
+      promote:
+      - SERVICE_ID
+      - OS
+      - CLOUD_PROVIDER
+      - REGION
+      - ROLE
+      - STATUS
+      retention: 30
+    ops.metric-sample:
+      id: ROW_ID
+      promote:
+      - HOST_ID
+      - METRIC
+      - TS_UTC
+      - VALUE
+      - UNIT
+      retention: 30
+    ops.incident:
+      id: INCIDENT_ID
+      latest-by: VERSION
+      promote:
+      - SERVICE_ID
+      - SEVERITY
+      - STATE
+      - OPENED_AT
+      - RESOLVED_AT
+      - VERSION
+      retention: 800
+    ops.change:
+      id: CHANGE_ID
+      latest-by: VERSION
+      promote:
+      - SERVICE_ID
+      - TYPE
+      - STATE
+      - PLANNED_START
+      - ACTUAL_START
+      - VERSION
+      retention: 800
+    ops.slo:
+      id: SLO_ID
+      promote:
+      - SERVICE_ID
+      - NAME
+      - TARGET
+      - WINDOW_DAYS
+      retention: 30
+    ops.slo-result:
+      id: ROW_ID
+      promote:
+      - SLO_ID
+      - RESULT_DATE
+      - ATTAINMENT
+      retention: 800
+    ops.cloud-cost:
+      id: ROW_ID
+      promote:
+      - ACCOUNT_ID
+      - USAGE_DATE
+      - SERVICE_ID
+      - PROVIDER_SERVICE
+      - COST
+      - CURRENCY
+      retention: 800
+    ops.capacity-observation:
+      id: ROW_ID
+      promote:
+      - INSTALL_ID
+      - NODE_ID
+      - RESOURCE
+      - TS_UTC
+      - USED
+      - LIMIT
+      retention: 90
+    ops.capacity-plan:
+      id: PLAN_ID
+      promote:
+      - CREATED_AT
+      retention: 800
+routes:
+  service: it-operations-store
+  host: it-operations-store
+  metric-sample: it-operations-store
+  incident: it-operations-store
+  change: it-operations-store
+  slo: it-operations-store
+  slo-result: it-operations-store
+  cloud-cost: it-operations-store
+  capacity-observation: it-operations-store
+  capacity-plan: it-operations-store
+form:
+  service:
+  - path: SERVICE_ID
+    type: id
+    group: Identity
+  - path: NAME
+    type: text
+    group: Identity
+  - path: OWNER_TEAM
+    type: text
+    group: Identity
+  - path: TIER
+    type: enum
+    group: Details
+  - path: ENVIRONMENT
+    type: enum
+    group: Details
+  - path: VALID_FROM
+    type: date
+    group: Details
+  - path: VALID_TO
+    type: date
+    group: Details
+  host:
+  - path: HOST_ID
+    type: id
+    group: Identity
+  - path: SERVICE_ID
+    type: id
+    group: Identity
+  - path: OS
+    type: text
+    group: Identity
+  - path: CPU_CORES
+    type: number
+    group: Details
+  - path: MEMORY_GB
+    type: number
+    group: Details
+  - path: DISK_GB
+    type: number
+    group: Details
+  - path: CLOUD_PROVIDER
+    type: text
+    group: Details
+  - path: REGION
+    type: text
+    group: Details
+  - path: ZONE
+    type: text
+    group: Details
+  - path: COUNTRY_ISO2
+    type: text
+    group: Details
+  - path: ROLE
+    type: enum
+    group: Details
+  - path: STATUS
+    type: enum
+    group: Details
+  metric-sample:
+  - path: ROW_ID
+    type: id
+    group: Identity
+  - path: HOST_ID
+    type: id
+    group: Identity
+  - path: METRIC
+    type: enum
+    group: Identity
+  - path: TS_UTC
+    type: date
+    group: Details
+  - path: VALUE
+    type: number
+    group: Details
+  - path: UNIT
+    type: enum
+    group: Details
+  incident:
+  - path: INCIDENT_ID
+    type: id
+    group: Identity
+  - path: SERVICE_ID
+    type: id
+    group: Identity
+  - path: SEVERITY
+    type: number
+    group: Identity
+  - path: STATE
+    type: enum
+    group: Details
+  - path: OPENED_AT
+    type: date
+    group: Details
+  - path: RESOLVED_AT
+    type: date
+    group: Details
+  - path: TITLE
+    type: text
+    group: Details
+  - path: ROOT_CAUSE_CODE
+    type: text
+    group: Details
+  - path: CHANGE_ID
+    type: id
+    group: Details
+  - path: VERSION
+    type: number
+    group: Details
+  change:
+  - path: CHANGE_ID
+    type: id
+    group: Identity
+  - path: SERVICE_ID
+    type: id
+    group: Identity
+  - path: TYPE
+    type: enum
+    group: Identity
+  - path: STATE
+    type: enum
+    group: Details
+  - path: PLANNED_START
+    type: date
+    group: Details
+  - path: PLANNED_END
+    type: date
+    group: Details
+  - path: ACTUAL_START
+    type: date
+    group: Details
+  - path: ACTUAL_END
+    type: date
+    group: Details
+  - path: RISK
+    type: text
+    group: Details
+  - path: VERSION
+    type: number
+    group: Details
+  slo:
+  - path: SLO_ID
+    type: id
+    group: Identity
+  - path: SERVICE_ID
+    type: id
+    group: Identity
+  - path: NAME
+    type: text
+    group: Identity
+  - path: TARGET
+    type: number
+    group: Details
+  - path: WINDOW_DAYS
+    type: number
+    group: Details
+  slo-result:
+  - path: ROW_ID
+    type: id
+    group: Identity
+  - path: SLO_ID
+    type: id
+    group: Identity
+  - path: RESULT_DATE
+    type: date
+    group: Identity
+  - path: GOOD_EVENTS
+    type: number
+    group: Details
+  - path: TOTAL_EVENTS
+    type: number
+    group: Details
+  - path: ATTAINMENT
+    type: number
+    group: Details
+  cloud-cost:
+  - path: ROW_ID
+    type: id
+    group: Identity
+  - path: ACCOUNT_ID
+    type: text
+    group: Identity
+  - path: USAGE_DATE
+    type: date
+    group: Identity
+  - path: SERVICE_ID
+    type: id
+    group: Details
+  - path: PROVIDER_SERVICE
+    type: text
+    group: Details
+  - path: SKU
+    type: text
+    group: Details
+  - path: COST
+    type: number
+    group: Details
+  - path: CURRENCY
+    type: text
+    group: Details
+  - path: USAGE_QTY
+    type: number
+    group: Details
+  - path: USAGE_UNIT
+    type: text
+    group: Details
+  capacity-observation:
+  - path: ROW_ID
+    type: id
+    group: Identity
+  - path: INSTALL_ID
+    type: text
+    group: Identity
+  - path: NODE_ID
+    type: text
+    group: Identity
+  - path: RESOURCE
+    type: enum
+    group: Details
+  - path: TS_UTC
+    type: date
+    group: Details
+  - path: USED
+    type: number
+    group: Details
+  - path: LIMIT
+    type: number
+    group: Details
+  - path: UNIT
+    type: enum
+    group: Details
+  capacity-plan:
+  - path: PLAN_ID
+    type: id
+    group: Identity
+  - path: CREATED_AT
+    type: date
+    group: Identity
+  - path: WORKBOOK_REF
+    type: text
+    group: Identity
+console:
+  examples:
+  - - SVC SVC-PAYMENTS
+    - 'A service: owner, tier, environment and what it depends on'
+  - - INC where STATE == 'open'
+    - Open incidents
+  - - SLO SLO-PAYMENTS-AVAIL
+    - A service level objective and its target

@@ -1,0 +1,75 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# One page per record of this kind; edit here (hand-written, not generated).
+rachana: 1.3
+sutra: host
+version: 1
+description: A server, node or container host.
+doc:
+  summary: A server, node or container host.
+  description: 'A server, node or container host. One page per record of the host kind: a strip of its main fields, every field, where it came
+    from and the entities it links to.'
+  params: {}
+  emits: []
+  expects: []
+  examples:
+  - /v/host/HOST-APP-01
+  - HOST HOST-APP-01
+  category: IT operations
+  tags:
+  - host
+  - it-operations
+  use-when: You have one host (its id, or a link from another screen) and want to read it in full.
+  avoid-when: 'You want many records side by side: use the BI model or the pivot; this page shows one.'
+  data:
+    in-words: One host record (kind host).
+    sample-row: {}
+  example: HOST HOST-APP-01
+  see-also: []
+  keywords:
+  - host
+  - host
+  - it-operations
+  since: 0.1.0
+match:
+  kind: host
+  priority: 10
+title:
+  pill: IT operations · Host
+  id: $.HOST_ID
+strip:
+- label: Host id
+  bind: $.HOST_ID
+- label: Service id
+  bind: $.SERVICE_ID
+- label: Os
+  bind: $.OS
+- label: Cpu cores
+  bind: $.CPU_CORES
+- label: Memory gb
+  bind: $.MEMORY_GB
+  fmt: amount2
+- label: Disk gb
+  bind: $.DISK_GB
+  fmt: amount2
+- label: Cloud provider
+  bind: $.CLOUD_PROVIDER
+panels:
+- use: field-list@1
+  with:
+    id: fields
+    title: Fields
+    key: F2
+    rows: $
+- use: data-provenance@1
+- use: linked-entities@1
+keys:
+  F8: impact
+  F9: raw

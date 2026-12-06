@@ -1,0 +1,98 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's Home panels: each a table over a BI table of the module, read as the person (docs/architecture/ROLE_HOME_SUTRAS.md section 7 of the framework).
+panels:
+  ops-open-incidents:
+    place:
+      rows: 8
+      live: true
+    sutra:
+      kind: table
+      title: Open incidents
+      search: false
+      source:
+        table: ops.incident_fact
+        limit: 50
+        where: '@.STATE == ''open'''
+      empty: No incident is open
+      columns:
+      - label: Incident
+        bind: '@.INCIDENT_ID'
+      - label: Service
+        bind: '@.SERVICE_ID'
+      - label: Severity
+        bind: '@.SEVERITY'
+      - label: State
+        bind: '@.STATE'
+      - label: Opened
+        bind: '@.OPENED_AT'
+  ops-changes:
+    place:
+      rows: 8
+    sutra:
+      kind: table
+      title: Change calendar
+      search: false
+      source:
+        table: ops.change_fact
+        limit: 50
+      empty: No change is planned
+      columns:
+      - label: Change
+        bind: '@.CHANGE_ID'
+      - label: Service
+        bind: '@.SERVICE_ID'
+      - label: Type
+        bind: '@.TYPE'
+      - label: State
+        bind: '@.STATE'
+      - label: Planned start
+        bind: '@.PLANNED_START'
+  ops-services:
+    place:
+      rows: 8
+    sutra:
+      kind: table
+      title: Services
+      search: false
+      source:
+        table: ops.service_dim
+        limit: 50
+      empty: No services are loaded
+      columns:
+      - label: Service
+        bind: '@.SERVICE_ID'
+      - label: Owner
+        bind: '@.OWNER_TEAM'
+      - label: Tier
+        bind: '@.TIER'
+      - label: Environment
+        bind: '@.ENVIRONMENT'
+  ops-slo-results:
+    place:
+      rows: 8
+    sutra:
+      kind: table
+      title: SLOs below target
+      search: false
+      source:
+        table: ops.slo_result_fact
+        limit: 50
+        where: '@.BELOW_TARGET == true'
+      empty: Every SLO is meeting its target
+      columns:
+      - label: SLO
+        bind: '@.SLO_ID'
+      - label: Date
+        bind: '@.RESULT_DATE'
+      - label: Attainment
+        bind: '@.ATTAINMENT'
+      - label: Error budget left
+        bind: '@.ERROR_BUDGET_LEFT'

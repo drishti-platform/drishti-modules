@@ -1,0 +1,115 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Service operations model: incidents, changes and SLO results by service, team and tier.
+rachana: 3
+model: service-operations
+version: 1.0.0
+title: Service operations
+description: Incidents, changes and service-level results by service, team and tier. Everything is what monitoring and ticketing supplied; nothing
+  is remeasured.
+sample: true
+endorsement: promoted
+tags:
+- operations
+- incidents
+- slo
+tables:
+  incidents:
+    table: ops.incident_fact
+    role: fact
+  changes:
+    table: ops.change_fact
+    role: fact
+  results:
+    table: ops.slo_result_fact
+    role: fact
+  services:
+    table: ops.service_dim
+    role: dimension
+  slos:
+    table: ops.slo_dim
+    role: dimension
+relationships:
+- from: incidents.SERVICE_ID
+  to: services.SERVICE_ID
+- from: changes.SERVICE_ID
+  to: services.SERVICE_ID
+- from: results.SLO_ID
+  to: slos.SLO_ID
+- from: slos.SERVICE_ID
+  to: services.SERVICE_ID
+measures:
+  Incidents:
+    expr: distinct(incidents.INCIDENT_ID)
+    format: amount0
+    folder: Incidents
+  Open incidents:
+    expr: calc(distinct(incidents.INCIDENT_ID), where = incidents.IS_OPEN)
+    format: amount0
+    folder: Incidents
+  Severe incidents:
+    expr: calc(distinct(incidents.INCIDENT_ID), where = incidents.IS_SEVERE)
+    format: amount0
+    description: Severity 1 and 2.
+    folder: Incidents
+  MTTR (days):
+    expr: avg(incidents.RESOLVE_DAYS)
+    format: price2
+    description: Mean time to resolve in whole days, over resolved incidents.
+    folder: Incidents
+  Changes:
+    expr: distinct(changes.CHANGE_ID)
+    format: amount0
+    folder: Changes
+  Failed changes:
+    expr: calc(distinct(changes.CHANGE_ID), where = changes.IS_FAILED)
+    format: amount0
+    description: Failed or rolled back.
+    folder: Changes
+  Change failure rate:
+    expr: ratio(calc(distinct(changes.CHANGE_ID), where = changes.IS_FAILED), distinct(changes.CHANGE_ID))
+    format: pct2
+    folder: Changes
+  Emergency changes:
+    expr: calc(distinct(changes.CHANGE_ID), where = changes.IS_EMERGENCY)
+    format: amount0
+    folder: Changes
+  SLO attainment:
+    expr: avg(results.ATTAINMENT)
+    format: pct2
+    description: Average attainment of the results selected, as supplied by monitoring.
+    folder: Service levels
+  SLO target:
+    expr: avg(slos.TARGET)
+    format: pct2
+    folder: Service levels
+  Gap to target:
+    expr: avg(results.ATTAINMENT) - avg(slos.TARGET)
+    format: pct2
+    description: Attainment less target; negative means under target.
+    folder: Service levels
+  Results below target:
+    expr: calc(count(results), where = results.BELOW_TARGET)
+    format: amount0
+    folder: Service levels
+  Error budget left:
+    expr: avg(results.ERROR_BUDGET_LEFT)
+    format: pct2
+    folder: Service levels
+hierarchies:
+  Ownership:
+  - services.OWNER_TEAM
+  - services.NAME
+  Tier:
+  - services.TIER
+  - services.NAME
+  Incident severity:
+  - incidents.SEVERITY
+  - incidents.STATE

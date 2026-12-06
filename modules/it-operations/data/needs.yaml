@@ -1,0 +1,44 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The kinds the module reads; the site binds each to its own connectors (config/bindings.yaml). required: false kinds may stay unbound: the feature that needs one says which data was not found.
+needs:
+- kind: service
+  contract: '>=1.0 <2'
+  required: true
+- kind: host
+  contract: '>=1.0 <2'
+  required: false
+- kind: metric-sample
+  contract: '>=1.0 <2'
+  required: false
+- kind: incident
+  contract: '>=1.0 <2'
+  required: true
+- kind: change
+  contract: '>=1.0 <2'
+  required: true
+- kind: slo
+  contract: '>=1.0 <2'
+  required: false
+- kind: slo-result
+  contract: '>=1.0 <2'
+  required: false
+- kind: cloud-cost
+  contract: '>=1.0 <2'
+  required: false
+- kind: capacity-observation
+  contract: '>=1.0 <2'
+  required: false
+- kind: capacity-plan
+  contract: '>=1.0 <2'
+  required: false
+- kind: country
+  contract: '>=1.0 <2'
+  required: false

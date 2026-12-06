@@ -10,12 +10,13 @@
 -->
 # it-operations: data guide
 
-> **Planned design.** General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in
+> **Built in version 0.1.0** (contracts, generator, own-metrics reader, loader wrapper, sample, BI tables). General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in
 > [../../../docs/DATA_CONVENTIONS.md](../../../docs/DATA_CONVENTIONS.md).
 
-**Domain folder:** `ops`. **Lake tables:** `ops.service`, `ops.host`, `ops.metric-sample`, `ops.incident`, `ops.change`, `ops.slo`,
+**Domain folder:** `ops`. File names follow the framework's loader rule: `<kind>.<YYYY-MM-DD>.jsonl.gz` (the table name, then the business date). **Lake tables:** `ops.service`, `ops.host`, `ops.metric-sample`, `ops.incident`, `ops.change`, `ops.slo`,
 `ops.slo-result`, `ops.cloud-cost`, `ops.capacity-observation`, `ops.capacity-plan`.
-Presence: R required, O optional. System columns on every table: `business_date`, `source`, `loaded_at`.
+Presence: R required, O optional. System columns on every table: `business_date`, `source`, `loaded_at` (the loader writes `loaded_at`). In the contract files a flag is `boolean`, a code is `text` with its `enum`, and the unit-less `TIER` is the text `1` to `4`.
+**Row id.** The loader keeps one row per id, so a kind whose key has several columns (`metric-sample`, `slo-result`, `cloud-cost`, `capacity-observation`) carries `ROW_ID`, the key columns joined with hyphens, as its lake id. Incident and change rows keep their business id and the loader keeps the highest `VERSION` of an id within a load (`latest-by: VERSION`).
 
 ## service (reference, dated snapshot; key SERVICE_ID; id `SVC-<name>`)
 
@@ -45,6 +46,7 @@ Presence: R required, O optional. System columns on every table: `business_date`
 
 | Column | Type | Presence | Meaning |
 |---|---|---|---|
+| ROW_ID | id | R | the loader's row id: `MET-`, host, metric and timestamp |
 | HOST_ID | id | R | link |
 | METRIC | code | R | `cpu_pct`, `heap_used_mb`, `mem_used_mb`, `disk_used_gb`, `load_1m`, `requests_per_s`, `p95_latency_ms` (extensible) |
 | TS_UTC | timestamp | R | |
@@ -52,7 +54,7 @@ Presence: R required, O optional. System columns on every table: `business_date`
 | UNIT | code | R | `pct`, `mb`, `gb`, `count`, `ms` |
 
 Partitioned by `business_date`; raw samples kept `metric-retention-days`; a daily roll-up (min, max, avg, p95 per host and metric)
-is a Delta table derived by the loader (`ops.metric-daily`, same columns plus MIN, MAX, AVG, P95).
+is a Delta table derived by the loader tool (`ops.metric-daily`: ROW_ID `MTD-...`, HOST_ID, METRIC, UNIT, MIN, MAX, AVG, P95, `source` = `derived`; `build_lake.py` writes it as JSONL beside the samples, then loads it). It has no contract: it is derived, never supplied.
 
 ## incident (key INCIDENT_ID; one row per version)
 
@@ -86,6 +88,7 @@ is a Delta table derived by the loader (`ops.metric-daily`, same columns plus MI
 | slo.SLO_ID, SERVICE_ID, NAME | id, id, text | R | e.g. availability, latency |
 | slo.TARGET | amount | R | fraction (0.999) |
 | slo.WINDOW_DAYS | integer | R | rolling window |
+| slo-result.ROW_ID | id | R | the loader's row id: `SLOR-`, SLO name and date |
 | slo-result.RESULT_DATE | date | R | |
 | slo-result.GOOD_EVENTS, TOTAL_EVENTS | integer | R | as supplied by monitoring |
 | slo-result.ATTAINMENT | amount | R | GOOD/TOTAL over the window, as supplied; the module shows it and its gap to target, it does not remeasure |
@@ -94,6 +97,7 @@ is a Delta table derived by the loader (`ops.metric-daily`, same columns plus MI
 
 | Column | Type | Presence | Meaning |
 |---|---|---|---|
+| ROW_ID | id | R | the loader's row id: `COST-`, account, date and SKU |
 | ACCOUNT_ID | text | R | cloud account or subscription |
 | USAGE_DATE | date | R | |
 | SERVICE_ID | id | O | link to `service` (via tags) |
@@ -107,7 +111,7 @@ is a Delta table derived by the loader (`ops.metric-daily`, same columns plus MI
 
 | Table | Columns |
 |---|---|
-| `capacity-observation` (series; key INSTALL_ID + NODE_ID + RESOURCE + TS_UTC) | INSTALL_ID text R; NODE_ID text R; RESOURCE code R (`cpu`, `heap`, `disk`, `lake_bytes`, `connections`); TS_UTC timestamp R; USED amount R; LIMIT amount O; UNIT code R |
+| `capacity-observation` (series; key INSTALL_ID + NODE_ID + RESOURCE + TS_UTC; ROW_ID `CAPO-...` is the loader id) | ROW_ID id R; INSTALL_ID text R; NODE_ID text R; RESOURCE code R (`cpu`, `heap`, `disk`, `lake_bytes`, `connections`); TS_UTC timestamp R; USED amount R; LIMIT amount O; UNIT code R |
 | `capacity-plan` (key PLAN_ID; the planner's inputs and outputs, saved) | PLAN_ID id R (`CAP-`); CREATED_AT timestamp R; INPUTS record R (users, positions, history days, engines on); OUTPUTS record R (cores, heap, disk, nodes as the planner returns them); WORKBOOK_REF text O |
 
 The planner's arithmetic stays in the framework's capacity engine; these tables only record inputs, its outputs and live figures.
@@ -129,13 +133,13 @@ onto `incident` and `change` the way `source-<system>` modules map trading syste
 
 | Source | Kinds | Script (planned) |
 |---|---|---|
-| Own cluster | host, metric-sample, capacity-observation | `tools/own_metrics.py` (reads the server's metrics; JSONL out) |
+| Own cluster | host, metric-sample, capacity-observation | `tools/own_metrics.py` (reads `GET /api/v1/admin/health` and `/admin/capacity/live` through the public API with an administrator's token in `DRISHTI_API_TOKEN`; appends JSONL to `<out>/ops/<kind>/<kind>.<date>.jsonl`; internal-only) |
 | Customer exports | service, host, incident, change, slo-result, cloud-cost | the customer's job drops JSONL in the connector's landing folder (set in the `.ini`, anchored path) |
-| Generator | all | `tools/gen_ops_sample.py` (seeded) |
+| Generator | all | `tools/gen_ops_sample.py` (seeded; `--out` or `DRISHTI_OPS_OUT`), checked by `tools/verify_data.py`, loaded by `tools/build_lake.py` |
 
 ## Loading
 
-JSONL under `${module.dir}/data/testdata/ops/<kind>/<YYYY-MM-DD>.jsonl.gz`, then `module data it-operations build` into Delta
+JSONL under `${module.dir}/data/testdata/ops/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`, then `tools/build_lake.py` (planned framework form: `module data it-operations build`) into Delta
 `ops.<kind>`, then the pack's delta connector. Example (`incident`):
 
 ```json
@@ -144,6 +148,12 @@ JSONL under `${module.dir}/data/testdata/ops/<kind>/<YYYY-MM-DD>.jsonl.gz`, then
 
 ## Sample data plan, public versus internal
 
-All **synthetic** (or the owner's own cluster), nothing public. Small profile: 40 services, 300 hosts, 7 days of metrics at 5-minute
-steps for 20 hosts (about 600K samples), 400 incidents, 300 changes, 60 SLOs with 90 days of results, 90 days of cost for 6 accounts
-(about 50K lines); under 15 MB compressed. Own-cluster metrics and drill figures are **internal-only** (never committed).
+All **synthetic** (or the owner's own cluster), nothing public. Profiles (the window ends 2026-11-30):
+
+| Profile | Services | Hosts | Metrics | Incidents | Changes | SLOs and results | Cost | Committed |
+|---|---|---|---|---|---|---|---|---|
+| sample | 12 | 24 | 6 hosts x 5 metrics, 3 days, 15-minute steps (8,640 samples); capacity 3 nodes x 5 resources (4,320) | 60 (211 versions) | 50 (150 versions) | 24 SLOs, 30 days (720) | 3 accounts, 30 days (720) | yes: every table under 10,000 rows |
+| small | 40 | 300 | 20 hosts, 7 days, 5-minute steps (about 600K) | 400 | 300 | 80 SLOs, 90 days | 6 accounts, 90 days (about 50K lines) | no, generated on demand |
+| standard | 120 | 900 | 60 hosts, 14 days, 5-minute steps | 1,500 | 1,200 | 240 SLOs, 180 days | 10 accounts, 180 days | no, generated on demand |
+
+Own-cluster metrics and drill figures are **internal-only** (never committed). The committed sample holds only generated data.

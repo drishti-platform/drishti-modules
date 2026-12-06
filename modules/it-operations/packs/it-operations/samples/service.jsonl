@@ -1,0 +1,5 @@
+{"SERVICE_ID":"SVC-PAYMENTS","NAME":"Payments","OWNER_TEAM":"Platform","TIER":"1","ENVIRONMENT":"uat","DEPENDS_ON":[],"VALID_FROM":"2026-01-01","VALID_TO":null,"business_date":"2026-11-30","source":"synthetic"}
+{"SERVICE_ID":"SVC-LEDGER","NAME":"Ledger","OWNER_TEAM":"Payments","TIER":"4","ENVIRONMENT":"prod","DEPENDS_ON":[{"SERVICE_ID":"SVC-PAYMENTS"}],"VALID_FROM":"2026-01-01","VALID_TO":null,"business_date":"2026-11-30","source":"synthetic"}
+{"SERVICE_ID":"SVC-RISK-ENGINE","NAME":"Risk Engine","OWNER_TEAM":"Data","TIER":"3","ENVIRONMENT":"prod","DEPENDS_ON":[{"SERVICE_ID":"SVC-LEDGER"},{"SERVICE_ID":"SVC-PAYMENTS"}],"VALID_FROM":"2026-01-01","VALID_TO":null,"business_date":"2026-11-30","source":"synthetic"}
+{"SERVICE_ID":"SVC-PRICING","NAME":"Pricing","OWNER_TEAM":"Risk","TIER":"2","ENVIRONMENT":"prod","DEPENDS_ON":[],"VALID_FROM":"2026-01-01","VALID_TO":null,"business_date":"2026-11-30","source":"synthetic"}
+{"SERVICE_ID":"SVC-CUSTOMER-API","NAME":"Customer Api","OWNER_TEAM":"Edge","TIER":"1","ENVIRONMENT":"prod","DEPENDS_ON":[{"SERVICE_ID":"SVC-RISK-ENGINE"}],"VALID_FROM":"2026-01-01","VALID_TO":null,"business_date":"2026-11-30","source":"synthetic"}

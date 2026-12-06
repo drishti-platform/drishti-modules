@@ -1,0 +1,5 @@
+{"SLO_ID":"SLO-PAYMENTS-AVAIL","SERVICE_ID":"SVC-PAYMENTS","NAME":"availability","TARGET":0.999,"WINDOW_DAYS":28,"business_date":"2026-11-30","source":"synthetic"}
+{"SLO_ID":"SLO-PAYMENTS-LATENCY","SERVICE_ID":"SVC-PAYMENTS","NAME":"latency","TARGET":0.99,"WINDOW_DAYS":28,"business_date":"2026-11-30","source":"synthetic"}
+{"SLO_ID":"SLO-LEDGER-AVAIL","SERVICE_ID":"SVC-LEDGER","NAME":"availability","TARGET":0.995,"WINDOW_DAYS":28,"business_date":"2026-11-30","source":"synthetic"}
+{"SLO_ID":"SLO-LEDGER-LATENCY","SERVICE_ID":"SVC-LEDGER","NAME":"latency","TARGET":0.99,"WINDOW_DAYS":28,"business_date":"2026-11-30","source":"synthetic"}
+{"SLO_ID":"SLO-RISK-ENGINE-AVAIL","SERVICE_ID":"SVC-RISK-ENGINE","NAME":"availability","TARGET":0.995,"WINDOW_DAYS":28,"business_date":"2026-11-30","source":"synthetic"}

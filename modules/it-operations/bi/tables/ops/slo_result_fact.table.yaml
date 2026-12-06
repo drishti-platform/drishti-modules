@@ -1,0 +1,54 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# BI table ops.slo_result_fact. Edit here; `drishti.py tables check` verifies it.
+rachana: 3
+table: ops.slo_result_fact
+version: 1.0.0
+title: SLO results
+description: 'SLO results: the it-operations module''s slo-result as a BI table.'
+sample: true
+endorsement: promoted
+tags:
+- operations
+- it-operations
+from:
+  kind: slo-result
+keys:
+- ROW_ID
+columns:
+  ROW_ID:
+    path: $.ROW_ID
+    type: string
+  SLO_ID:
+    path: $.SLO_ID
+    type: string
+  RESULT_DATE:
+    path: $.RESULT_DATE
+    type: date
+  GOOD_EVENTS:
+    path: $.GOOD_EVENTS
+    type: integer
+  TOTAL_EVENTS:
+    path: $.TOTAL_EVENTS
+    type: integer
+  ATTAINMENT:
+    path: $.ATTAINMENT
+    type: decimal
+    format: pct2
+  BELOW_TARGET:
+    expr: $.ATTAINMENT < related(ops.slo_dim.TARGET, on = $.SLO_ID)
+    type: boolean
+    meaning: Attainment is under the SLO's target.
+  ERROR_BUDGET_LEFT:
+    expr: 1 - (1 - $.ATTAINMENT) / (1 - related(ops.slo_dim.TARGET, on = $.SLO_ID))
+    type: decimal
+    format: pct2
+    meaning: 'Share of the error budget left (negative: overspent).'
+materialize: none

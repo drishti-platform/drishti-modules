@@ -1,0 +1,174 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Report weekly-service-review.
+rachana: 2
+report: weekly-service-review
+version: 1
+title: Weekly service review
+description: Incidents, changes and SLOs by service and team.
+sample: true
+endorsement: promoted
+tags:
+- operations
+model: service-operations@1
+theme:
+  palette: default
+pages:
+- id: review
+  title: Weekly service review
+  visuals:
+  - id: inc
+    type: card
+    title: Incidents
+    at:
+      x: 0
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Incidents
+  - id: open
+    type: card
+    title: Open incidents
+    at:
+      x: 2
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Open incidents
+  - id: sev
+    type: card
+    title: Severe incidents
+    at:
+      x: 4
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Severe incidents
+  - id: mttr
+    type: card
+    title: MTTR (days)
+    at:
+      x: 6
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - MTTR (days)
+  - id: chg
+    type: card
+    title: Changes
+    at:
+      x: 8
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Changes
+  - id: cfr
+    type: card
+    title: Change failure rate
+    at:
+      x: 10
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Change failure rate
+  - id: team
+    type: slicer
+    title: Team
+    at:
+      x: 0
+      y: 2
+      w: 6
+      h: 2
+    wells:
+      field:
+      - services.OWNER_TEAM
+    format:
+      mode: dropdown
+      scope: report
+  - id: tier
+    type: slicer
+    title: Tier
+    at:
+      x: 6
+      y: 2
+      w: 6
+      h: 2
+    wells:
+      field:
+      - services.TIER
+    format:
+      mode: dropdown
+      scope: report
+  - id: bysvc
+    type: bar
+    title: Incidents by service
+    at:
+      x: 0
+      y: 4
+      w: 6
+      h: 8
+    wells:
+      axis:
+      - services.NAME
+      values:
+      - Incidents
+      - Severe incidents
+    alt: Bars of incidents and severe incidents by service
+  - id: slo
+    type: bar
+    title: SLO attainment against target by service
+    at:
+      x: 6
+      y: 4
+      w: 6
+      h: 8
+    wells:
+      axis:
+      - services.NAME
+      values:
+      - SLO attainment
+      - SLO target
+    alt: Bars of attainment and target by service
+  - id: tab
+    type: table
+    title: Services
+    at:
+      x: 0
+      y: 12
+      w: 12
+      h: 8
+    wells:
+      columns:
+      - services.NAME
+      - services.OWNER_TEAM
+      - services.TIER
+      - Incidents
+      - Open incidents
+      - MTTR (days)
+      - Changes
+      - Failed changes
+      - SLO attainment
+      - Gap to target
+    sort:
+      by: Incidents
+      desc: true
+    limit: 250

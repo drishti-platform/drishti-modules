@@ -10,7 +10,8 @@
 -->
 # it-operations: guide
 
-> **Planned design.** Commands, settings and screens are the intended shape; the module is not built.
+> **Version 0.1.0 (coded).** What is described exists in the module's files. Steps that need a running server have not been run end to end yet
+> (full testing comes later); *planned* items are marked.
 
 ## 1. Prepare your environment
 
@@ -21,6 +22,8 @@ A Drishti install (`DRISHTI_HOME`), a running server and a lake section:
 root = ${site.dir}/lakes/ops
 ```
 
+The data tools use the install's own Python with the Drishti Lake wheel on its path; nothing is installed by the module.
+
 ## 2. Install
 
 **UI:** Admin, Modules, Available, `it-operations`, Install. **CLI:**
@@ -30,10 +33,12 @@ python tools/drishti.py module install --file it-operations-0.1.0.dmod
 python tools/drishti.py module list
 ```
 
+To build the `.dmod` from source: `mvn verify -Ddrishti.home=<install>` in `modules/it-operations`.
+
 ## 3. Enable per user
 
-Entitle the IT roles (Admin, Modules, it-operations, Roles); each entitled user activates it. The Capacity page is shown only to
-roles that also hold the Admin entitlement.
+Entitle the IT roles (Admin, Modules, it-operations, Roles); each entitled user activates it. The framework's Capacity page stays an Admin page; the module's
+own Capacity page is *planned* with the capacity move.
 
 ## 4. Configure through the app's `.ini`
 
@@ -41,53 +46,120 @@ roles that also hold the Admin entitlement.
 [module.it-operations]
 enabled        = true
 lake           = lake.ops
-own-metrics    = true            # feed this cluster's own metrics into metric-sample
-own-metrics-interval-s = 60      # sampling interval
-metric-retention-days  = 30      # raw samples; daily roll-ups are kept longer
+own-metrics    = true            # feed this cluster's own metrics into metric-sample (run tools/own_metrics.py on a schedule)
+own-metrics-interval-s = 60      # sampling interval the scheduler uses
+metric-retention-days  = 30      # raw samples; daily roll-ups (metric-daily) are kept longer
 cost-currency  = USD
 
 [module.it-operations.capacity]
-workbook-dir   = ${site.dir}/capacity   # where the planner's workbook is written
+workbook-dir   = ${site.dir}/capacity   # where the planner's workbook is written (used once the capacity move is done)
 ```
 
 ## 5. Load the data
 
+Folders come from the command line or the environment, never from fixed paths:
+
 ```
-python tools/drishti.py module data it-operations generate --profile small      # seeded synthetic JSONL
-python tools/drishti.py module data it-operations build --lake lake.ops          # JSONL -> Delta
-python tools/drishti.py module data it-operations verify
+export DRISHTI_OPS_OUT=<folder for generated JSONL>
+python modules/it-operations/tools/gen_ops_sample.py --profile sample          # seeded JSONL (sample, small, standard)
+python modules/it-operations/tools/verify_data.py --data $DRISHTI_OPS_OUT        # contracts plus relationship checks
+python modules/it-operations/tools/build_lake.py --data $DRISHTI_OPS_OUT --lake-root <the [lake.ops] root>      # derives metric-daily, then JSONL -> Delta
 ```
 
-For real data, point the customer's export jobs at the landing folder named in the DATA_GUIDE (JSONL; CSV is on the deprecation path).
+The committed sample is in `modules/it-operations/data/testdata`. The planned framework form is `module data it-operations generate|build|verify`.
+
+**Your own cluster's metrics** (internal-only; never commit the output):
+
+```
+export DRISHTI_API_TOKEN=<an administrator's personal API token>
+python modules/it-operations/tools/own_metrics.py --install prod --node n1=http://host-a:18480 --node n2=http://host-b:18791 --out <folder outside any repository>
+python modules/it-operations/tools/build_lake.py --data <that folder> --lake-root <the [lake.ops] root> --kinds host,metric-sample,capacity-observation
+```
+
+Run `own_metrics.py` every minute or hour from the site's scheduler. It reads only `GET /api/v1/admin/health` and `GET /api/v1/admin/capacity/live`.
+
+For customer data, point the export jobs at the landing folder (JSONL, files named `<kind>.<YYYY-MM-DD>.jsonl.gz`).
 
 ## 6. Use it
 
-**In the UI.** Operations home: services by tier and health, open incidents (live), the change calendar, SLO attainment against target
-and the cloud cost by service for the month. Click a service for its hosts, incidents, changes and SLO history. **Capacity** (Admin):
-enter the expected users, positions and history, read the planner's figures, download the workbook, compare against the live
-observations of this cluster.
+**In the UI.** The Operations home shows open incidents (live), the change calendar, services, SLO results below target, load freshness and what needs
+attention. Open the **service operations**, **cloud cost** and **cluster capacity** models in BI; the reports (weekly service review, monthly cost review,
+capacity headroom) are ready to open. Click a service for its page; pivot presets give incidents by service, severity and month and cost by service and account.
 
-**From the command line (planned):**
+**Capacity.** The framework's Capacity page (Admin) lets you enter expected users, positions and history, read the planner's figures and download the workbook;
+this module records the observations of your cluster (`CAPO`) and saved plans (`CAPP`) and shows them against limits in the capacity headroom report. Moving the
+planner into the module is *planned*.
+
+## 7. COMMANDS
+
+**Command bar.** Type the word, then `<GO>`.
 
 ```
-python tools/drishti.py cmd INC  --filter "STATE=open,SEVERITY<=2"
-python tools/drishti.py cmd SLOR --filter "SERVICE_ID=SVC-PAYMENTS" --last 30
-python tools/drishti.py cmd COST --filter "MONTH=2026-11" --by SERVICE_ID
-python tools/drishti.py capacity plan --users 200 --out workbook      # existing framework capacity command, shown here for context
+SVC SVC-PAYMENTS                                 a service
+SVC where TIER == '1'                            tier-1 services
+HOST where STATUS == 'down'                      hosts that are down
+INC where STATE == 'open'                        open incidents
+INC where SEVERITY <= 2                          severe incidents
+CHG where STATE == 'failed'                      failed changes
+SLOR where SLO_ID == 'SLO-PAYMENTS-AVAIL'        results of an SLO
+COST where ACCOUNT_ID == 'acct-prod' and USAGE_DATE == '2026-11-30'
+CAPO where NODE_ID == 'n1' and RESOURCE == 'heap'
 ```
 
-## 7. Alerts
+**Command line.** The `ops` group (`cli/opscli.py`), reading the server as you:
 
-Presets, off until enabled: SLO below target, incident open beyond age, cost above a supplied budget. They use the framework's alert
-and issue lifecycle; this module only supplies the definitions.
+```
+python tools/drishti.py ops about
+python tools/drishti.py ops services --tier 1 --team Platform
+python tools/drishti.py ops hosts --status down
+python tools/drishti.py ops incidents --state open --max-severity 2
+python tools/drishti.py ops changes --state failed --service SVC-PAYMENTS
+python tools/drishti.py ops slos --service SVC-PAYMENTS
+python tools/drishti.py ops slo-results --slo SLO-PAYMENTS-AVAIL --date 2026-11-30
+python tools/drishti.py ops cost --account acct-prod --date 2026-11-30
+python tools/drishti.py ops capacity --node n1 --resource heap
+python tools/drishti.py ops show service SVC-PAYMENTS
+python tools/drishti.py capacity plan --users 200 --out workbook        # the framework's capacity command, for context
+```
 
-## 8. Screens it adds
+All list commands take `--limit N` and `--json`.
 
-Operations home, Services (with map), Incidents, Changes, SLOs, Cloud cost, Capacity (Admin).
+**Rachana functions:** `ops_availability(good, total)`, `ops_error_budget_left(target, attainment)`, `ops_cost_per_unit(cost, units)`.
 
-## Landing page (planned; framework support comes in i9f)
+```
+ops_availability(9992100, 10000000)               0.99921
+ops_error_budget_left(0.999, 0.9995)              0.5
+ops_cost_per_unit(212.4, 24)                      8.85
+```
 
-`module.yaml` carries `landing: home:operations   # the Operations home` (a Sutra, route or Home). To open it:
+**BI and pivot.** Measures by name in reports and pivots: `Incidents`, `Open incidents`, `Severe incidents`, `MTTR (days)`, `Change failure rate`, `SLO attainment`,
+`Gap to target`, `Error budget left`, `Cost`, `Cost MTD`, `Cost change`, `Peak share of limit`. Pivot presets: `/pivot?preset=ops-incidents-by-service-severity-month`,
+`ops-cost-by-service-account`. Typed in a pivot's Values: `calc(distinct(INCIDENT_ID), where = SEVERITY <= 2)`.
+
+**API.**
+
+```
+GET /api/v1/it-operations/about        {id, version, landing, kinds, status}
+GET /api/v1/it-operations/commands     {words, cli, functions, api}
+```
+
+Generic framework calls: `GET /api/v1/search?q=INC where STATE == 'open'`, `GET /api/v1/entities/service/SVC-PAYMENTS/raw`, `GET /api/v1/bi/models`.
+
+**GenUI and MCP.** No tools in 0.1.0 (planned).
+
+## 8. Alerts
+
+*Planned.* Presets (off until enabled): SLO below target, incident open beyond its severity's age, cost above a supplied budget. They will use the framework's
+alert and issue lifecycle; this module only supplies the definitions. The BI tables they read (`ops.slo_result_fact`, `ops.incident_fact`, `ops.cost_fact`) are built.
+
+## 9. Screens it adds
+
+Operations home, a page for each kind (Service, Host, Metric sample, Incident, Change, SLO, SLO result, Cloud cost, Capacity observation, Capacity plan), the
+three BI reports and two pivot presets. *Planned:* service map, incident and change timeline, SLO bands, Capacity (Admin).
+
+## Landing page (framework support comes in i9f)
+
+`module.yaml` carries `landing: home:operations` (a Sutra, route or Home). To open it:
 
 - **UI:** pick `it-operations` in the module switcher (it lists only modules you are entitled to and have activated).
 - **Command line or command box:** `module it-operations`.

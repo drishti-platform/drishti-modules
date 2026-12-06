@@ -1,0 +1,73 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Cloud cost model.
+rachana: 3
+model: cloud-cost
+version: 1.0.0
+title: Cloud cost
+description: Cloud cost lines by account, provider service, SKU and service, as billed. Nothing is forecast or allocated beyond the supplied tags.
+sample: true
+endorsement: promoted
+tags:
+- operations
+- cost
+tables:
+  cost:
+    table: ops.cost_fact
+    role: fact
+  services:
+    table: ops.service_dim
+    role: dimension
+relationships:
+- from: cost.SERVICE_ID
+  to: services.SERVICE_ID
+measures:
+  Cost:
+    expr: sum(cost.COST)
+    format: amount2
+    description: Billed cost in the lines' currency (one currency per selection).
+    folder: Cost
+  Cost MTD:
+    expr: mtd(sum(cost.COST), cost.USAGE_DATE)
+    format: amount2
+    folder: Cost
+  Cost prior period:
+    expr: prior_period(sum(cost.COST), cost.USAGE_DATE)
+    format: amount2
+    folder: Cost
+  Cost change:
+    expr: ratio(sum(cost.COST), prior_period(sum(cost.COST), cost.USAGE_DATE)) - 1
+    format: pct2
+    folder: Cost
+  Average daily cost:
+    expr: avg_over(sum(cost.COST), cost.USAGE_DATE)
+    format: amount2
+    folder: Cost
+  Usage:
+    expr: sum(cost.USAGE_QTY)
+    format: amount0
+    folder: Usage
+  Cost per unit:
+    expr: ratio(sum(cost.COST), sum(cost.USAGE_QTY))
+    format: price2
+    folder: Usage
+  Untagged cost:
+    expr: calc(sum(cost.COST), where = cost.SERVICE_ID == null)
+    format: amount2
+    description: Cost with no service allocation tag.
+    folder: Cost
+hierarchies:
+  Account:
+  - cost.ACCOUNT_ID
+  - cost.PROVIDER_SERVICE
+  - cost.SKU
+  Ownership:
+  - services.OWNER_TEAM
+  - services.NAME
