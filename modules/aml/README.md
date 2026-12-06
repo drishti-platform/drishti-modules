@@ -47,7 +47,7 @@ A set of AML data kinds with a lens, a Home and BI models: customers and account
 | Pivot presets | `AMLSCN` alerts by scenario and severity, `AMLBRD` cases by status and region, `AMLFLW` transaction value by type and channel | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `aml` (`cli/aml_cli.py`) | built |
-| Calc functions | `aml_alert_conversion`, `aml_case_age_days`, `aml_amount_usd` (`calc/functions.yaml`, plain arithmetic on supplied figures) | declared |
+| Calc functions | `aml_alert_conversion`, `aml_case_age_days`, `aml_amount_usd` (Java `FunctionProvider` in `java/aml/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
 | GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 

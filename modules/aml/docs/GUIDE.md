@@ -137,15 +137,19 @@ python tools/drishti.py aml verify --only aml-customer
 python tools/drishti.py aml tally aml-alert --by SCENARIO --sum TOTAL_AMOUNT_USD
 ```
 
-**Calc functions** (`calc/functions.yaml`; plain arithmetic on supplied figures, never a model; declared now and bound by the framework's calc seam):
+**Calc functions** (the module's Java `FunctionProvider`, `java/aml/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
 
-| Function | What | Example |
-|---|---|---|
-| `aml_alert_conversion(alerts_to_case, alerts)` | the share of alerts that became a case, as a fraction | `aml_alert_conversion(CASES_FROM_ALERTS, ALERTS)` |
-| `aml_case_age_days(opened_date, as_of_date)` | whole days a case has been open | `aml_case_age_days(OPENED_AT, TODAY)` |
-| `aml_amount_usd(amount, rate)` | an amount at a supplied rate | `aml_amount_usd(AMOUNT, RATE)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
 
-**Rachana:** no function of its own; alerts join to watch-list entries when `watchlists` is installed: `join aml-alert to watchlists.watchlist-entry on LIST_ENTRY_REF`.
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `aml_alert_conversion` | `alerts_to_case, alerts` | the share of alerts that became a case, as a fraction (alerts_to_case / alerts); null when alerts is zero or either is missing | `aml_alert_conversion(CASES_FROM_ALERTS, ALERTS)` | `aml_alert_conversion(25, 100) = 0.25` |
+| `aml_case_age_days` | `opened_date, as_of_date` | whole days a case has been open: as-of date minus opening date (negative when the as-of date is earlier); ISO dates or timestamps; null when either is missing or not a date | `aml_case_age_days(OPENED_AT, TODAY)` | `aml_case_age_days('2026-01-01', '2026-01-31') = 30` |
+| `aml_amount_usd` | `amount, rate` | an amount at a supplied rate: amount times rate; null when either is missing | `aml_amount_usd(AMOUNT, RATE)` | `aml_amount_usd(1000, 1.25) = 1250` |
+
+<!-- calc-functions:end -->
+
+**Rachana:** its functions are the calc functions above; alerts join to watch-list entries when `watchlists` is installed: `join aml-alert to watchlists.watchlist-entry on LIST_ENTRY_REF`.
 
 **API** (console proxy rules in `console/plugin.yaml`; no server part, so they reach the framework's generic record API):
 

@@ -38,6 +38,13 @@ packs:
   list: [aml]
 data:
   needs: data/needs.yaml
+java:
+  jars:
+  - aml.jar
+  lib: []
+  entry: com.ash.drishti.modules.aml.AmlModule
+  spring:
+  - com.ash.drishti.modules.aml.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml
@@ -68,7 +75,7 @@ commands:                       # documented in README and GUIDE; this SDK pins 
   words: [AMLCU, AMLAC, AMLTX, AMLAL, AMLCS, AMLDC, AMLRP]       # each a kind's record page and search word
   pivot-words: [AMLSCN, AMLBRD, AMLFLW]
   cli: aml                  # drishti.py aml kinds|lookup|build|verify|tally
-  functions: [aml_alert_conversion, aml_case_age_days, aml_amount_usd]       # calc/functions.yaml
+  functions: [aml_alert_conversion, aml_case_age_days, aml_amount_usd]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
   api:
     - GET /m/aml/api/<kind>/{id}
   genui: genui/tools.yaml
