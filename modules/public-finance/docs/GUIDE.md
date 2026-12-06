@@ -10,7 +10,7 @@
 -->
 # public-finance: guide
 
-> **Planned design.** Commands and screens are the intended shape. Locations come from your app's `.ini` or environment variables.
+> **Status.** The command words, the CLI group and the data tools are built and run against the module's test data; screens and settings marked planned below are not built yet. Locations come from your app's `.ini` or environment variables.
 
 ## 1. Prepare your environment
 
@@ -62,7 +62,7 @@ one you name (declared in your `.ini`, or a folder); the module names no folder.
 **UI.** Open the Public finance home: pick a jurisdiction and fiscal year; see the budget by function, the spending trend, debt by instrument and
 the awards on the map (by admin-1). Click an agency or an awardee for its records.
 
-**CLI (planned):**
+**CLI:**
 
 ```
 python tools/drishti.py cmd PFAW --filter "JURISDICTION_ID=US-FED,AWARD_YEAR=2025,AMOUNT>10000000"

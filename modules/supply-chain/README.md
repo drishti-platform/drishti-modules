@@ -34,7 +34,7 @@ supplied, the line is reported as "not measurable" with the missing attribute na
 | Part | Content |
 |---|---|
 | Pack and kinds | pack `supply-chain`, domain `supply-chain`: `supplier`, `item`, `node`, `order-line`, `shipment`, `stock` |
-| Mnemonics | `SCSU`, `SCIT`, `SCND`, `SCOL`, `SCSH`, `SCST` (planned) |
+| Mnemonics | `SCSU`, `SCIT`, `SCND`, `SCOL`, `SCSH`, `SCST` |
 | Lens and home | lens `Supply chain`; home `supply-chain-overview` (landing): OTIF trend, late lines, stock below cover, map of nodes and lanes |
 | BI | model `supply-chain` in `bi/tables/supply-chain/`: OTIF by supplier, item group and lane; lead time (supplied dates, aggregated); stock by node |
 | Map boards | nodes by country and admin-1, shipment lanes (origin to destination) |
@@ -66,7 +66,7 @@ Administrators install `supply-chain-<version>.dmod`; users activate it. See [do
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE | written (planned design) |
+| README, GUIDE, DATA_GUIDE | written |
 | Maven project, `module.yaml` (landing, commands), pack, contracts, Sutras, generator, sample JSONL, lake file | **built (packs into a .dmod; conformance C1-C15 pass)** |
 | BI tables and model, lens, Home, console plugin, glossary and Knowledge page, CLI group | **built (declared; not run against a server)** |
 | Live tables | planned later |

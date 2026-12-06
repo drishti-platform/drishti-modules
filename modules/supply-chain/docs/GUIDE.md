@@ -10,7 +10,7 @@
 -->
 # supply-chain: guide
 
-> **Planned design.** Commands and screens are the intended shape. Locations come from your app's `.ini` or environment variables.
+> **Status.** The command words, the CLI group and the data tools are built and run against the module's test data; screens and settings marked planned below are not built yet. Locations come from your app's `.ini` or environment variables.
 
 ## 1. Prepare your environment
 
@@ -65,7 +65,7 @@ one you name (declared in your `.ini`, or a folder); the module names no folder.
 **UI.** Open the Supply chain home: the OTIF trend by week, the suppliers with the lowest OTIF, the lines late today, nodes below the stock-cover
 threshold, and the map of nodes with shipment lanes. Click a supplier to see its lines. A line with no promised date appears under "not measurable".
 
-**CLI (planned):**
+**CLI:**
 
 ```
 python tools/drishti.py cmd SCOL --filter "SUPPLIER_ID=SUP-0007,STATUS=late"

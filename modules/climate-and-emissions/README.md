@@ -34,7 +34,7 @@ data and attributes that were not found.
 | Part | Content |
 |---|---|
 | Pack and kinds | pack `climate`, domain `climate`: `emission-country`, `emission-asset`, `hazard-zone`, `corporate-emission`, `financed-emission` |
-| Mnemonics | `CLEC`, `CLEA`, `CLHZ`, `CLCO`, `CLFE` (planned, to be confirmed against the pack-code rules) |
+| Mnemonics | `CLEC`, `CLEA`, `CLHZ`, `CLCO`, `CLFE` |
 | Lens and home | lens `Climate`; home `climate-overview` (the landing page): emissions map, top sectors, hazard map, financed-emissions table |
 | BI | model `climate` (country and sector emissions, hazard by region, corporate and financed emissions by sector and portfolio) in `bi/tables/climate/` |
 | Map boards | emissions by country and by admin-1, hazard rating by region, assets as points (maps from `geography` keys) |
@@ -69,7 +69,7 @@ See [docs/GUIDE.md](docs/GUIDE.md).
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE | written (planned design) |
+| README, GUIDE, DATA_GUIDE | written |
 | Maven project, `module.yaml` (landing, commands), pack, contracts, Sutras, generator, sample JSONL, lake file | **built (packs into a .dmod; conformance C1-C15 pass)** |
 | BI tables and model, lens, Home, console plugin, glossary and Knowledge page, CLI group | **built (declared; not run against a server)** |
 | Real public data, refresh scripts | not started |

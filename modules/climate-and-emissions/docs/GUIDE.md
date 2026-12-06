@@ -10,7 +10,7 @@
 -->
 # climate-and-emissions: guide
 
-> **Planned design.** Commands, settings and screens are the intended shape and will be corrected when the module is coded.
+> **Status.** The command words, the CLI group and the data tools are built and run against the module's test data; screens and settings marked planned below are not built yet.
 > Locations come from your app's `.ini` or environment variables, never from fixed folders.
 
 ## 1. Prepare your environment
@@ -65,7 +65,7 @@ one you name (declared in your `.ini`, or a folder); the module names no folder.
 click a country for its sector split. The hazard map shows the supplied rating per peril and scenario. The financed-emissions table
 groups by sector, asset class and portfolio and sums what was supplied; the data-quality score is shown beside the sum.
 
-**CLI (planned mnemonics):**
+**CLI:**
 
 ```
 python tools/drishti.py cmd CLEC --filter "COUNTRY_ISO2=CA,GAS=CO2E,YEAR=2023"

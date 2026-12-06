@@ -71,6 +71,20 @@ or learn, and each row says how it was computed (`METHOD`) and from what (`INPUT
 
 Details and examples are in [docs/GUIDE.md](docs/GUIDE.md), section 9.
 
+<!-- engines:begin (generated from the module's python/<package>/engines.py by tools/functions_doc.py; do not edit by hand) -->
+
+| Engine | Word | Kind it writes | Reads (energy-markets tables) | What it does |
+|---|---|---|---|---|
+| `PriceProfile` | `PPROF` | `price-profile` | `power-price`, `energy-hub` | Per hub, day and price type: average, peak, off-peak, minimum and maximum price and the hours above a threshold. |
+| `PriceVolatility` | `PVOL` | `price-volatility` | `power-price` | Per hub: the rolling annualised volatility of the daily log changes of the daily average price. |
+| `HubCorrelation` | `HCORR` | `hub-correlation` | `power-price` | The pairwise Pearson correlation of the hubs' daily average prices over a window. |
+| `PriceDuration` | `PDUR` | `price-duration` | `power-price` | Per hub and month: the price duration curve at percentiles 0 to 100 and the share of hours at or above each level. |
+| `MixShare` | `MIXSH` | `mix-share` | `generation-mix`, `energy-hub` | Per operator area and day: each fuel's share of the generation and the area's low-carbon share. |
+| `LoadPriceFit` | `LPFIT` | `load-price-fit` | `power-price`, `power-load`, `energy-hub` | Per hub and month: the straight-line fit of the hourly price on the hourly load of the hub's area. |
+| `StorageBand` | `SBAND` | `storage-band` | `gas-storage` | The latest weekly gas storage of each region against the min, max and average of earlier years for the same week. |
+
+<!-- engines:end -->
+
 ## Dependencies
 
 - **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements; the Drishti Lake Python loader (wheel 0.9.4 or later) to write the Delta tables.

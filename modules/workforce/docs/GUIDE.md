@@ -10,7 +10,7 @@
 -->
 # workforce: guide
 
-> **Planned design.** Commands and screens are the intended shape. Locations come from your app's `.ini` or environment variables.
+> **Status.** The command words, the CLI group and the data tools are built and run against the module's test data; screens and settings marked planned below are not built yet. Locations come from your app's `.ini` or environment variables.
 > **Synthetic data only.** Do not load real employee data until the framework's tag masks are in place.
 
 ## 1. Prepare your environment
@@ -64,7 +64,7 @@ one you name (declared in your `.ini`, or a folder); the module names no folder.
 **UI.** Open the Workforce home: headcount and FTE by unit (drill down the tree), joiners and leavers by month, attrition, absence days per head,
 pay-band mix. Pick the as-of month in the date picker.
 
-**CLI (planned):**
+**CLI:**
 
 ```
 python tools/drishti.py cmd WFHC --filter "ORG_UNIT_ID=OU-ENG" --date 2026-11-30

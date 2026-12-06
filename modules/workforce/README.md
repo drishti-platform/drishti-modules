@@ -37,7 +37,7 @@ the repository and the demos contain only synthetic data and real data must not 
 | Part | Content |
 |---|---|
 | Pack and kinds | pack `workforce`, domain `workforce`: `org-unit`, `headcount`, `movement`, `absence`, `pay-band` |
-| Mnemonics | `WFOU`, `WFHC`, `WFMV`, `WFAB`, `WFPB` (planned) |
+| Mnemonics | `WFOU`, `WFHC`, `WFMV`, `WFAB`, `WFPB` |
 | Hierarchy | the organisation tree (`org-unit.PARENT_UNIT_ID`) as the drill path of every table; level names from config |
 | Row rules | planned: a manager sees only the units below their own (`ORG_UNIT_ID` rule) |
 | Lens and home | lens `Workforce`; home `workforce-overview` (landing): headcount by unit, joiners and leavers, absence, band mix |
@@ -69,7 +69,7 @@ Administrators install `workforce-<version>.dmod`; users activate it. See [docs/
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE | written (planned design) |
+| README, GUIDE, DATA_GUIDE | written |
 | Maven project, `module.yaml` (landing, commands), pack, contracts, Sutras, generator, sample JSONL, lake file | **built (packs into a .dmod; conformance C1-C15 pass)** |
 | BI tables and model, lens, Home, console plugin, glossary and Knowledge page, CLI group | **built (declared; not run against a server)** |
 | Row rules and tag masks | wait for the framework (declared, not enforced) |

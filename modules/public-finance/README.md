@@ -34,7 +34,7 @@ and are organisations; the module does not match them to other parties by fuzzy 
 | Part | Content |
 |---|---|
 | Pack and kinds | pack `public-finance`, domain `public-finance`: `jurisdiction`, `budget-line`, `spending`, `debt`, `award` |
-| Mnemonics | `PFJU`, `PFBL`, `PFSP`, `PFDB`, `PFAW` (planned) |
+| Mnemonics | `PFJU`, `PFBL`, `PFSP`, `PFDB`, `PFAW` |
 | Lens and home | lens `Public finance`; home `public-finance-overview` (landing): budget by function, spending trend, debt, awards map |
 | BI | model `public-finance` in `bi/tables/public-finance/` |
 | Map boards | awards and spending by country, state or province (admin-1) |
@@ -68,7 +68,7 @@ Administrators install `public-finance-<version>.dmod`; users activate it. See [
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE | written (planned design) |
+| README, GUIDE, DATA_GUIDE | written |
 | Maven project, `module.yaml` (landing, commands), pack, contracts, Sutras, generator, sample JSONL, lake file | **built (packs into a .dmod; conformance C1-C15 pass)** |
 | BI tables and model, lens, Home, console plugin, glossary and Knowledge page, CLI group | **built (declared; not run against a server)** |
 | Real refresh scripts | not started (audit first) |
