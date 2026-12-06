@@ -9,5 +9,5 @@
 
 # Calc functions of this module: plain arithmetic on supplied figures; none is a model, forecast or valuation.
 functions:
-  - {name: rate_per_100k, signature: "rate_per_100k(cases, population)", about: "cases per 100,000 people (needs a population supplied by the caller or an indicator)", example: "rate_per_100k(CASES, population)"}
-  - {name: change_pct, signature: "change_pct(value, previous)", about: relative change between two supplied values, example: "change_pct(VALUE, previous)"}
+  - {name: rate_per_100k, signature: "rate_per_100k(cases, population)", about: "cases per 100,000 people: cases / population * 100000; the population comes from the caller or an indicator; null when it is zero or either is missing", example: "rate_per_100k(CASES, population)"}
+  - {name: change_pct, signature: "change_pct(value, previous)", about: "relative change between two supplied values, in percent: (value - previous) / previous * 100; null when previous is zero or either is missing", example: "change_pct(VALUE, previous)"}

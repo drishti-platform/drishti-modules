@@ -17,6 +17,7 @@ from pathlib import Path
 MODULE = Path(__file__).resolve().parent.parent
 REPO = MODULE.parent.parent
 sys.path.insert(0, str(REPO / "tools"))
+import calcjava  # noqa: E402
 import modgen  # noqa: E402
 
 S = {'id': 'public-health',
@@ -295,20 +296,15 @@ S = {'id': 'public-health',
                                  ('Average coverage %', 'avg(vaccination.COVERAGE_PCT)', 'amount2', 'Average vaccination coverage, percent.')]}]},
  'requires': {'geography': '>=0.1 <1'}}
 
-# Declared beside the pack by this module only: calc functions (plain arithmetic on supplied figures), GenUI/MCP tool suggestions and the
+# Declared beside the pack by this module only: GenUI/MCP tool suggestions and the
 # sensitivity tags of its columns (kind -> column -> (tag, mask)).
-EXTRAS = {'calc': [('rate_per_100k',
-           'rate_per_100k(cases, population)',
-           'cases per 100,000 people (needs a population supplied by the caller or an indicator)',
-           'rate_per_100k(CASES, population)'),
-          ('change_pct', 'change_pct(value, previous)', 'relative change between two supplied values', 'change_pct(VALUE, previous)')],
- 'tools': [('phealth_indicator', 'an indicator by country and period'), ('phealth_cases', 'weekly counts of a disease by region')],
+EXTRAS = {'tools': [('phealth_indicator', 'an indicator by country and period'), ('phealth_cases', 'weekly counts of a disease by region')],
  'sens': {'indicator': {}, 'indicator-value': {}, 'surveillance-count': {}, 'vaccination': {}}}
 
 def apply_extras() -> None:
     """The module's own files beside the generated ones: calc functions, GenUI tools, the sensitivity tags of the contracts."""
     q = modgen._scalar
-    calc = [{"name": n, "signature": sig, "about": ab, "example": ex} for n, sig, ab, ex in EXTRAS["calc"]]
+    calc = [{"name": n, "signature": sig, "about": ab, "example": ex} for n, sig, ab, ex in calcjava.calc_tuples(MODULE.name)]   # the Java provider is the one home
     modgen.put(MODULE / "docs" / "calc-functions.yaml", "# Calc functions of this module: plain arithmetic on supplied figures; none is a model, forecast or valuation.\n" + modgen.dump({"functions": calc}))
     tools = [{"name": n, "about": ab, "access": "read", "calls": "GET /api/v1/views/{kind}/{id}", "mask-sensitive": True} for n, ab in EXTRAS["tools"]]
     modgen.put(MODULE / "docs" / "genui-tools.yaml", "# GenUI / MCP tool suggestions of this module (read only; offered as sajhamcpserver plugin tools). Personal fields stay masked.\n" + modgen.dump({"tools": tools}))
@@ -330,4 +326,6 @@ if __name__ == "__main__":
     pin = (REPO / "sdk.pin").read_text(encoding="utf-8").strip()
     modgen.generate(S, MODULE, MODULE / "docs" / "DATA_GUIDE.md", pin)
     apply_extras()
+    calcjava.scaffold(MODULE.name)        # java/<id>/ boilerplate, the two poms, the java: section of module.yaml (never the provider or its tests)
+    calcjava.docs([MODULE.name], check=False)
     print("public-health: content written")

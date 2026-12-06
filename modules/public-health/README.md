@@ -42,7 +42,7 @@ Open public-health data in one shape: indicator definitions and values by countr
 
 ## Commands
 
-Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml`, `docs/genui-tools.yaml` and `cli/public_health_cli.py`; the pinned manifest has no field for calc functions or GenUI tools yet, so those two travel as documents in `docs/`).
+Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml` (the same names as the Java provider), `docs/genui-tools.yaml` and `cli/public_health_cli.py`; the calc functions are implemented by the module's Java `FunctionProvider` in `java/public-health/`; the pinned manifest has no field for GenUI tools yet, so those travel as a document in `docs/`).
 
 **Command-bar words (mnemonics).** Type the word, then an id, then `<GO>`. The landing page has no word of its own: open it with `module public-health` or the module switcher.
 
@@ -65,12 +65,16 @@ python tools/drishti.py public-health verify                      # keys, busine
 python <module-dir>/tools/generate_public_health.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
 ```
 
-**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model.
+**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model. They are implemented by the module's Java `FunctionProvider` (`java/public-health/`); a missing argument or a zero denominator gives null. The table is generated from the provider by `tools/calcjava.py`.
 
-| Function | Signature | Does | Example |
-|---|---|---|---|
-| `rate_per_100k` | `rate_per_100k(cases, population)` | cases per 100,000 people (needs a population supplied by the caller or an indicator) | `rate_per_100k(CASES, population)` |
-| `change_pct` | `change_pct(value, previous)` | relative change between two supplied values | `change_pct(VALUE, previous)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `rate_per_100k` | `cases, population` | cases per 100,000 people: cases / population * 100000; the population comes from the caller or an indicator; null when it is zero or either is missing | `rate_per_100k(CASES, population)` | `rate_per_100k(50, 200000) = 25` |
+| `change_pct` | `value, previous` | relative change between two supplied values, in percent: (value - previous) / previous * 100; null when previous is zero or either is missing | `change_pct(VALUE, previous)` | `change_pct(110, 100) = 10` |
+
+<!-- calc-functions:end -->
 
 Rachana example: `surveillance-count | filter DISEASE_CODE = "MEASLES" | group by COUNTRY_ISO2 | sum CASES`
 
