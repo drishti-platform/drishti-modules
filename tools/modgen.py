@@ -408,7 +408,7 @@ def pom(S: dict, sdk_pin: str) -> str:
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
         <executions>
-          <!-- no java/ part, so no --jar: the packer packs this folder alone -->
+          <!-- no java/ part, so no jar option: the packer packs this folder alone -->
           <execution>
             <id>drishti-assemble</id>
             <configuration>
