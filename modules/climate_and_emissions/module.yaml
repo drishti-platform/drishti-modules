@@ -47,7 +47,7 @@ data:
   needs: data/needs.yaml
 cli:
 - cli/climate_and_emissions_cli.py
-lenses: lenses/climate.yaml
+lenses: lenses/climate_and_emissions.yaml
 console:
   plugin: console/plugin.yaml
   menus:
