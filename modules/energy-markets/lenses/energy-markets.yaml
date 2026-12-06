@@ -1,0 +1,28 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+edition: energy-markets
+title: Drishti Energy
+description: "Power and gas markets as the operators publish them: prices, load, mix, storage, outages. Nothing is forecast or priced here"
+menus:
+  top: [energy, views, bi, admin, help]
+  views: [terminal, search, forms, functions, datamap, data, reports]
+  help: [help-centre, knowledge, about]
+  footer: [help, about, release-notes]
+  placeholder: "EHUB EHUB-ERCOT-HB-NORTH, PWR <id>, GSTO GST-Lower48-20261203  then <GO>"
+home:
+  home: energy
+  sections:
+    stats: off
+    grammar: off
+    pipeline: off
+    capabilities: off
+    views: off
+quality:
+  stale-days: 2

@@ -1,0 +1,83 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: outage
+version: 1
+libraries: ["core@1"]
+description: "A plant or unit outage with its capacity, unavailable capacity, type and window; one row per version."
+doc:
+  summary: "A plant or unit outage with its capacity, unavailable capacity, type and window; one row per version."
+  description: "A plant or unit outage with its capacity, unavailable capacity, type and window; one row per version. One row per outage version."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/outage/OUT-PJM-20261206-000, OUTG OUT-PJM-20261206-000]
+  category: Energy
+  tags: [energy-markets, outage, record]
+  use-when: "You have one outage (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One outage record; the page reads OUTAGE_ID, AREA_ID, UNIT_ID, UNIT_NAME, FUEL, CAPACITY_MW, OUTAGE_MW, OUTAGE_TYPE and more."
+    sample-row:
+      OUTAGE_ID: OUT-IESO-20261123-000
+      AREA_ID: IESO
+      UNIT_ID: U9
+      UNIT_NAME: Synthetic Wind unit 31
+      FUEL: wind
+      CAPACITY_MW: 600
+      OUTAGE_MW: 300.0
+      OUTAGE_TYPE: UNKNOWN
+      STATE: ACTIVE
+      START_TS_UTC: "2026-11-23T22:00:00Z"
+      END_TS_UTC: null
+      VERSION: 2
+      business_date: "2026-11-23"
+  example: OUTG OUT-PJM-20261206-000
+  see-also: [generation-mix]
+  keywords: [energy-markets, outage]
+  since: "0.1.0"
+match:
+  kind: outage
+  priority: 10
+title:
+  pill: Energy · Outage
+  id: $.OUTAGE_ID
+  with: $.UNIT_NAME
+strip:
+  - {label: Area, bind: $.AREA_ID, emphasis: true}
+  - {label: Unit, bind: $.UNIT_NAME}
+  - {label: Fuel, bind: $.FUEL}
+  - {label: "Outage, MW", bind: $.OUTAGE_MW, fmt: amount0}
+  - {label: Type, bind: $.OUTAGE_TYPE}
+  - {label: State, bind: $.STATE}
+panels:
+  - id: detail
+    kind: kv
+    title: Outage
+    columns:
+      - {label: Outage id, bind: $.OUTAGE_ID}
+      - {label: Area id, bind: $.AREA_ID}
+      - {label: Unit id, bind: $.UNIT_ID}
+      - {label: Unit name, bind: $.UNIT_NAME}
+      - {label: Fuel, bind: $.FUEL}
+      - {label: Capacity mw, bind: $.CAPACITY_MW}
+      - {label: Outage mw, bind: $.OUTAGE_MW}
+      - {label: Outage type, bind: $.OUTAGE_TYPE}
+      - {label: State, bind: $.STATE}
+      - {label: Start ts utc, bind: $.START_TS_UTC}
+      - {label: End ts utc, bind: $.END_TS_UTC}
+      - {label: Version, bind: $.VERSION}
+      - {label: Source, bind: $.Source}
+      - {label: Synthetic generator, bind: $.Synthetic generator}
+      - {label: Eia open data, bind: $.EIA Open Data}
+      - {label: Entso-e, bind: $.ENTSO-E}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

@@ -1,0 +1,50 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  price-by-hub-by-hour:
+    title: Price by hub by hour
+    word: ENPRICE
+    source: bi.energy_power_price
+    view: price-by-hub-by-hour-default
+    views:
+      - id: price-by-hub-by-hour-default
+        name: Price by hub by hour
+        detail: Average price by hub and hour ending
+        rows: [HUB_ID]
+        columns: [HOUR_ENDING]
+        values:
+          - {measure: Average price, as: Average price}
+  generation-by-fuel:
+    title: Generation by fuel by area
+    word: ENMIX
+    source: bi.energy_generation_mix
+    view: generation-by-fuel-default
+    views:
+      - id: generation-by-fuel-default
+        name: Generation by fuel by area
+        detail: Generation by area and fuel
+        rows: [AREA_ID, FUEL]
+        columns: []
+        values:
+          - {measure: Generation (GWh), as: Generation (GWh)}
+  outages-by-fuel:
+    title: Outages by fuel and type
+    word: ENOUT
+    source: bi.energy_outage
+    view: outages-by-fuel-default
+    views:
+      - id: outages-by-fuel-default
+        name: Outages by fuel and type
+        detail: Unavailable capacity by fuel and outage type
+        rows: [FUEL, OUTAGE_TYPE]
+        columns: []
+        values:
+          - {measure: Outages, as: Outages}
+          - {measure: Outage MW, as: Outage MW}

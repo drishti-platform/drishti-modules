@@ -1,0 +1,38 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.energy_power_price
+version: "1.0.0"
+title: "Energy: power prices"
+description: Hourly power prices by hub.
+tags: [energy-markets]
+from:
+  kind: power-price
+  connector: energy-markets-store
+columns:
+  HUB_ID:
+    path: $.HUB_ID
+    type: string
+  DELIVERY_DATE:
+    path: $.DELIVERY_DATE
+    type: date
+  HOUR_ENDING:
+    path: $.HOUR_ENDING
+    type: integer
+  PRICE_TYPE:
+    path: $.PRICE_TYPE
+    type: string
+  PRICE:
+    path: $.PRICE
+    type: decimal
+    format: price2
+refresh:
+  on-load: true
+materialize: on-load

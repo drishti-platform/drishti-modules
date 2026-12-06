@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: generation-mix
+version: 1
+libraries: ["core@1"]
+description: "Hourly net generation of an area by normalised fuel, with the source's own fuel label kept."
+doc:
+  summary: "Hourly net generation of an area by normalised fuel, with the source's own fuel label kept."
+  description: "Hourly net generation of an area by normalised fuel, with the source's own fuel label kept. One row per area, delivery date, hour ending and fuel."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/generation-mix/GEN-DE-LU-20261206-07-wind, PGEN GEN-DE-LU-20261206-07-wind]
+  category: Energy
+  tags: [energy-markets, generation-mix, record]
+  use-when: "You have one generation mix (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One generation-mix record; the page reads GEN_ID, AREA_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, FUEL, SOURCE_FUEL, GENERATION_MW and more."
+    sample-row:
+      GEN_ID: GEN-ERCOT-20261123-01-gas
+      AREA_ID: ERCOT
+      DELIVERY_DATE: "2026-11-23"
+      HOUR_ENDING: 1
+      TS_UTC: "2026-11-23T06:00:00Z"
+      FUEL: gas
+      SOURCE_FUEL: Natural Gas
+      GENERATION_MW: 14675.0
+      business_date: "2026-11-23"
+  example: PGEN GEN-DE-LU-20261206-07-wind
+  see-also: [power-load, outage]
+  keywords: [energy-markets, generation-mix]
+  since: "0.1.0"
+match:
+  kind: generation-mix
+  priority: 10
+title:
+  pill: Energy · Generation mix
+  id: $.GEN_ID
+  with: $.GEN_ID
+strip:
+  - {label: Area, bind: $.AREA_ID, emphasis: true}
+  - {label: Date, bind: $.DELIVERY_DATE, fmt: date}
+  - {label: Hour ending, bind: $.HOUR_ENDING}
+  - {label: Fuel, bind: $.FUEL}
+  - {label: "Generation, MW", bind: $.GENERATION_MW, fmt: amount0}
+panels:
+  - id: detail
+    kind: kv
+    title: Generation mix
+    columns:
+      - {label: Gen id, bind: $.GEN_ID}
+      - {label: Area id, bind: $.AREA_ID}
+      - {label: Delivery date, bind: $.DELIVERY_DATE}
+      - {label: Hour ending, bind: $.HOUR_ENDING}
+      - {label: Ts utc, bind: $.TS_UTC}
+      - {label: Fuel, bind: $.FUEL}
+      - {label: Source fuel, bind: $.SOURCE_FUEL}
+      - {label: Generation mw, bind: $.GENERATION_MW}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

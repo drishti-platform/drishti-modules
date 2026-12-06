@@ -10,98 +10,127 @@
 -->
 # energy-markets: guide
 
-> **Planned design.** Commands, settings and screens are the intended shape; they will be corrected when the module is coded.
+> **Version 0.1.0, coded and not yet tested on a server.** Sections say **built** or **planned**. The shipped data is synthetic; the
+> real-source feeds are planned. Locations come from your app's `.ini` or environment variables, never from fixed folders.
 
 ## 1. Prepare your environment
 
-A Drishti install (`DRISHTI_HOME`), a running server, a lake section in your `.ini`, and optionally the `geography` module (maps).
-Source keys go in the separate secrets file, never in the `.ini` you share:
+A Drishti install (`DRISHTI_HOME`), the Python interpreter your install names (this module installs nothing into it), and a lake root
+in your `.ini`:
 
 ```ini
 [lake.energy]
 root = ${site.dir}/lakes/energy
 ```
 
-```
-# secrets.env (names only; values are yours, never printed, never committed)
-EIA_API_KEY=...
-ENTSOE_TOKEN=...
-```
-
 ## 2. Install
 
-**UI:** Admin, Modules, Available, `energy-markets`, Install (it offers to install `geography` as an optional companion).
-**CLI:**
+**UI:** Admin, Modules, "Available" tab, pick the catalogue release, select `energy-markets`, Install (nothing restarts).
+
+**Command line:**
 
 ```
 python tools/drishti.py module install --file energy-markets-0.1.0.dmod
 python tools/drishti.py module list
 ```
 
+`geography` and `market-data` are optional: with them installed the hub region joins and the commodity link work; without them those
+features are off and say which data was not found.
+
 ## 3. Enable per user
 
-Entitle the roles that may see energy data (Admin, Modules, energy-markets, Roles); each entitled user activates it. Activation
-adds the Energy lens, the Energy home and the Energy menu to that user only.
+Administrators entitle roles (Admin, Modules, energy-markets, Roles); each entitled user switches the module on. The Energy lens and Home
+then appear.
 
-## 4. Configure through the app's `.ini`
+## 4. Load the data
 
-```ini
-[module.energy-markets]
-enabled   = true
-lake      = lake.energy
-sources   = eia,entsoe,aeso,ieso     # which feeds to run (a missing key turns that feed off with a clear message)
-areas     = US48,CAISO,ERCOT,PJM,DE_LU,FR,CA-AB,CA-ON
-history-days = 30                    # how far back the first refresh loads
-```
-
-## 5. Load the data
+The module ships 14 days of synthetic data. Load it into the lake as Delta:
 
 ```
-python tools/drishti.py module data energy-markets build --lake lake.energy       # test data -> Delta
-python tools/drishti.py module data energy-markets refresh --source eia            # one source, last N days
-python tools/drishti.py module data energy-markets verify
+python tools/drishti.py energy-markets verify
+python tools/drishti.py energy-markets build --lake energy --lake-root <lake folder>
+python tools/drishti.py energy-markets build --lake energy --only power-price --dry-run
 ```
 
-Refresh scripts write JSONL into the test-data layout; `build` loads them into Delta. Each source is one script and one feed.
-
-## 6. Use it
-
-**In the UI.** Switch to the Energy lens, open the Energy home. Pick an area and a date: prices for the day by hour (day-ahead and
-real-time), load against the operator's own forecast, the generation mix stacked by fuel, gas storage against its five-year band,
-and the outage list for the area. Every number is the operator's, with its source and time on hover.
-
-**From the command line (planned mnemonics):**
+`build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):
 
 ```
-python tools/drishti.py cmd PWR  --filter "HUB_ID=ERCOT-HB-NORTH,DELIVERY_DATE=2026-12-01"
-python tools/drishti.py cmd GEN  --filter "AREA_ID=CAISO,DELIVERY_DATE=2026-12-01"
-python tools/drishti.py cmd GST  --filter "REGION=Lower48" --last 12
-python tools/drishti.py cmd OUT  --filter "AREA_ID=PJM,STATE=active"
+python tools/gen_energy_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
-**As Rachana (planned):** `join power-price to energy-hub on HUB_ID` for a price table with the hub's area, zone and time zone.
+Real feeds (EIA key `EIA_API_KEY`, ENTSO-E token `ENTSOE_TOKEN`, kept in the site's `secrets.env`) are **planned**: one script per source,
+`tools/refresh_eia.py`, `refresh_entsoe.py`, `refresh_aeso.py`, `refresh_ieso.py`, each writing the same test-data layout.
+
+## 5. Use it
+
+**In the UI.** Switch to the Energy lens or type `ENERGY`: the Home shows table freshness, loads and what needs you (**built**); the
+price-by-hub, load-against-forecast, generation-mix, storage-band and outage panels and the hub map are **planned**. A kind opens as a record
+page from its command word. **BI:** models "Power market day", "Gas storage review" and "Outage list" (`bi/tables/energy/`); pivot presets
+`ENPRICE`, `ENMIX`, `ENOUT`.
+
+The module shows what operators publish. It does not forecast and it does not price: a day-ahead price or load forecast is data like any
+other, and a missing figure says which data and attributes were not found.
+
+## 6. Configure
+
+0.1.0 has no module settings beyond the lake section of your `.ini` and the generator's arguments. A `[module.energy-markets]` section
+(sources on or off, areas to load) comes with the real feeds and the framework's module settings schema (**planned**).
 
 ## 7. Screens it adds
 
-| Screen | Purpose |
+| Screen | State |
 |---|---|
-| Energy home | the day at a glance for the chosen area |
-| Prices | hourly day-ahead and real-time series, spread between them, as supplied |
-| Load and mix | load against forecast; generation by fuel |
-| Gas and storage | gas hub prices, storage against the historical band |
-| Outages | planned and forced outages by unit, fuel and period |
-| Feeds (Admin) | each source: last run, rows, last error, missing key |
+| Energy Home (`home:energy`) | built (platform panels) |
+| Record page per kind | built |
+| Hub map, price and load time series, mix stack, storage gauge-and-band | planned |
 
-## 8. What it will not do
+## 8. Troubleshooting
 
-It does not forecast, optimise or value. A missing hour is shown missing, with the source and the date that returned nothing.
+"energy.power-price not found for date ...": the lake is not bound or has no snapshot on or before that date: run `energy-markets verify`,
+then `build`, and check the module's data binding in Admin. A negative `PRICE` is valid and is shown as published.
 
-## Landing page (planned; framework support comes in i9f)
+## 9. Commands
 
-`module.yaml` carries `landing: home:energy   # the Energy home` (a Sutra, route or Home). To open it:
+**Command-bar words** (type, then `<GO>`):
 
-- **UI:** pick `energy-markets` in the module switcher (it lists only modules you are entitled to and have activated).
-- **Command line or command box:** `module energy-markets`.
+| Word | Opens | Example |
+|---|---|---|
+| `ENERGY` | the Energy Home | `ENERGY` |
+| `EHUB <id>` | a hub, zone or area | `EHUB EHUB-ERCOT-HB-NORTH` |
+| `PWR <id>` | one hourly power price | `PWR PWR-ERCOT-HB-NORTH-20261206-07-DA` |
+| `PLOAD <id>` | one hour of load and forecast | `PLOAD LOAD-ERCOT-20261206-07` |
+| `PGEN <id>` | one hour of generation of a fuel | `PGEN GEN-DE-LU-20261206-07-wind` |
+| `GASP <id>` | a gas hub's daily price | `GASP GAS-EIA-HENRY-HUB-20261204` |
+| `GSTO <id>` | weekly storage of a region | `GSTO GST-Lower48-20261203` |
+| `OUTG <id>` | an outage | `OUTG OUT-PJM-20261206-000` |
+| `ENPRICE`, `ENMIX`, `ENOUT` | pivot presets | `ENMIX BY AREA_ID, FUEL` |
 
-If the module is not active for you, or you are not entitled, the switcher does not list it and `module energy-markets` answers with the reason
-(not installed, not entitled, or not activated by you) instead of opening anything.
+Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd PWR --filter "HUB_ID=EHUB-ERCOT-HB-NORTH,DELIVERY_DATE=2026-12-06"`,
+`cmd PGEN --filter "AREA_ID=CAISO"`, `cmd GSTO --filter "REGION=Lower48"`, `cmd OUTG --filter "AREA_ID=PJM,STATE=ACTIVE"`.
+
+**CLI group `energy-markets`** (`cli:` in `module.yaml`):
+
+```
+python tools/drishti.py energy-markets kinds
+python tools/drishti.py energy-markets lookup energy-hub EHUB-ERCOT-HB-NORTH --json
+python tools/drishti.py energy-markets build --lake energy --lake-root <folder>
+python tools/drishti.py energy-markets verify --only outage
+```
+
+**Rachana:** hubs join to geography when it is installed: `join energy-hub to geography.country on COUNTRY_ISO2`. No Rachana, pivot or calc
+function of its own.
+
+**API** (console proxy rules in `console/plugin.yaml`; no server part, so they reach the framework's generic record API):
+
+```
+GET /m/energy-markets/api/energy-hub/{id}      ->  /api/v1/views/energy-hub/{id}
+GET /m/energy-markets/api/power-price/{id}     power-load, generation-mix, gas-price, gas-storage, outage likewise
+```
+
+**GenUI and MCP tools:** none of its own; a generic kind-reading tool pack reads these kinds by name.
+
+## Landing page
+
+`module.yaml` carries `landing: home:energy`. UI: pick `energy-markets` in the module switcher (it lists only modules you are entitled to
+and have activated). Command line or command box: `module energy-markets`. If the module is not active for you, or you are not entitled,
+the switcher does not list it and `module energy-markets` says why. The framework reads `landing:` from i9f.

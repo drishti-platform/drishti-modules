@@ -1,0 +1,75 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: power-price
+mnemonic: PWR
+pack: energy-markets
+version: "1.0"
+class: fundamental
+status: active
+title: Power price
+description: "An hourly power price at a hub, day-ahead or real-time, in the hub's price unit."
+source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/gen_energy_sample.py)"
+grain: "One row per hub, delivery date, hour ending and price type."
+key: [HUB_ID, DELIVERY_DATE, HOUR_ENDING, PRICE_TYPE]
+id-pattern: [^PWR-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: "hourly data loaded daily: day-ahead after publication, actuals the next morning"
+binding-hint:
+  lake-table: energy.power-price
+  partition: [business_date]
+  test-data: [data/testdata/energy/power-price]
+fields:
+  - {name: PRICE_ID, type: id, presence: required, description: PWR- + hub code + date + hour + type (^PWR-), example: PWR-ERCOT-HB-NORTH-20261206-07-DA, pattern: ^PWR-}
+  - {name: HUB_ID, type: id, presence: required, description: link to energy-hub, link: energy-hub}
+  - {name: DELIVERY_DATE, type: date, presence: required, description: local market date}
+  - {name: HOUR_ENDING, type: integer, presence: required, description: 1 to 25}
+  - {name: TS_UTC, type: timestamp, presence: required, description: start of the interval in UTC}
+  - name: PRICE_TYPE
+    type: text
+    presence: required
+    description: "DAY_AHEAD, REAL_TIME, SETTLEMENT (as the operator names it)"
+    example: DAY_AHEAD
+    enum: [DAY_AHEAD, REAL_TIME, SETTLEMENT]
+  - {name: PRICE, type: amount, presence: required, description: "in the hub's PRICE_UNIT; may be negative", example: 38.42}
+  - {name: ENERGY_COMPONENT, type: amount, presence: optional, description: where the operator publishes the split}
+  - {name: CONGESTION_COMPONENT, type: amount, presence: optional, description: where the operator publishes the split}
+  - {name: LOSS_COMPONENT, type: amount, presence: optional, description: where the operator publishes the split}
+  - {name: IS_REVISED, type: boolean, presence: required, description: true when the operator replaced an earlier value}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: HUB_ID, kind: energy-hub}
+validation:
+  - rule: required
+    fields:
+      - PRICE_ID
+      - HUB_ID
+      - DELIVERY_DATE
+      - HOUR_ENDING
+      - TS_UTC
+      - PRICE_TYPE
+      - PRICE
+      - IS_REVISED
+      - business_date
+      - source
+  - rule: unique
+    key: [HUB_ID, DELIVERY_DATE, HOUR_ENDING, PRICE_TYPE]
+    per: business_date
+  - {rule: pattern, field: PRICE_ID, pattern: ^PWR-}
+  - rule: enum
+    field: PRICE_TYPE
+    values: [DAY_AHEAD, REAL_TIME, SETTLEMENT]
+  - {rule: link, field: HUB_ID, kind: energy-hub}
+  - {rule: range, field: HOUR_ENDING, min: 1, max: 25}
+notes: []
+review: [a negative PRICE is valid (no lower bound); finite numbers only]

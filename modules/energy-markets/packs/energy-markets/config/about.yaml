@@ -1,0 +1,21 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+about: 1
+intro:
+  refresh: tools/refresh_eia.py; tools/refresh_entsoe.py; tools/refresh_aeso.py; tools/refresh_ieso.py; tools/gen_energy_sample.py
+  sources:
+    - {name: US Energy Information Administration (EIA) Open Data, licence: "US government work, public domain; free API key in EIA_API_KEY (never committed)", internal-only: false, used-for: "US demand, generation by fuel, prices, gas storage, Henry Hub"}
+    - {name: ENTSO-E Transparency Platform, licence: "free reuse with attribution under the platform's terms; free token in ENTSOE_TOKEN; to be confirmed in the public-data audit", internal-only: true, used-for: "European load, generation, day-ahead prices, outages"}
+    - {name: AESO (Alberta), licence: "the AESO's published terms of use; to be confirmed in the public-data audit", internal-only: true, used-for: "pool price, load, generation"}
+    - {name: IESO (Ontario), licence: IESO open data licence; to be confirmed in the public-data audit, internal-only: true, used-for: "price, demand, generation"}
+    - {name: Synthetic generator (tools/gen_energy_sample.py), licence: "Proprietary (part of Drishti); fictitious figures, look-alike zone names", internal-only: false, used-for: every committed test file}
+sections:
+  What it is: "Power and gas prices, load, generation mix, storage and outages, as published by market operators and agencies"
+  Data sources and licences: "The committed test data is synthetic: look-alike zone names with invented figures from a seeded generator, so tests need no key or network. Real data is fetched by the refresh scripts on a site that holds the keys. EIA is public domain; ENTSO-E, AESO and IESO terms are to be confirmed in the public-data audit, and real extracts from those three are internal-only until then."

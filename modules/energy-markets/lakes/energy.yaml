@@ -1,0 +1,63 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: energy
+format: delta
+defaults:
+  load-mode: overwrite-dates
+tables:
+  energy.energy-hub:
+    uri: "${lake.root}/energy/energy-hub"
+    format: delta
+    contract: "energy-hub@1"
+    id: HUB_ID
+    promote: [NAME, KIND, MARKET, AREA_ID, COUNTRY_ISO2, TZ_NAME, CURRENCY, PRICE_UNIT]
+    retention: 40
+  energy.power-price:
+    uri: "${lake.root}/energy/power-price"
+    format: delta
+    contract: "power-price@1"
+    id: PRICE_ID
+    promote: [HUB_ID, DELIVERY_DATE, HOUR_ENDING, PRICE_TYPE, PRICE]
+    retention: 400
+  energy.power-load:
+    uri: "${lake.root}/energy/power-load"
+    format: delta
+    contract: "power-load@1"
+    id: LOAD_ID
+    promote: [AREA_ID, HUB_ID, DELIVERY_DATE, HOUR_ENDING, LOAD_MW, FORECAST_MW]
+    retention: 400
+  energy.generation-mix:
+    uri: "${lake.root}/energy/generation-mix"
+    format: delta
+    contract: "generation-mix@1"
+    id: GEN_ID
+    promote: [AREA_ID, DELIVERY_DATE, HOUR_ENDING, FUEL, GENERATION_MW]
+    retention: 400
+  energy.gas-price:
+    uri: "${lake.root}/energy/gas-price"
+    format: delta
+    contract: "gas-price@1"
+    id: GASP_ID
+    promote: [HUB_ID, DELIVERY_DATE, PRICE_TYPE, PRICE]
+    retention: 400
+  energy.gas-storage:
+    uri: "${lake.root}/energy/gas-storage"
+    format: delta
+    contract: "gas-storage@1"
+    id: GST_ID
+    promote: [REGION, REPORT_DATE, WORKING_GAS_BCF, NET_CHANGE_BCF, FIVE_YEAR_AVG_BCF]
+    retention: 400
+  energy.outage:
+    uri: "${lake.root}/energy/outage"
+    format: delta
+    contract: "outage@1"
+    id: OUTAGE_ID
+    promote: [AREA_ID, UNIT_NAME, FUEL, OUTAGE_MW, OUTAGE_TYPE, STATE]
+    retention: 400

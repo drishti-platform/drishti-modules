@@ -1,0 +1,51 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: gas-storage
+mnemonic: GSTO
+pack: energy-markets
+version: "1.0"
+class: fundamental
+status: active
+title: Gas storage
+description: "Weekly working gas in storage by region, with the agency's own five-year band as published."
+source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/gen_energy_sample.py)"
+grain: One row per region and report date (week ending).
+key: [REGION, REPORT_DATE]
+id-pattern: [^GST-]
+dated-by: business_date
+cadence:
+  frequency: on change
+  due: "weekly, Thursday for the US"
+binding-hint:
+  lake-table: energy.gas-storage
+  partition: [business_date]
+  test-data: [data/testdata/energy/gas-storage]
+fields:
+  - {name: GST_ID, type: id, presence: required, description: GST- + region + report date, example: GST-Lower48-20261203, pattern: ^GST-}
+  - {name: REGION, type: text, presence: required, description: "Lower48, East, Midwest, Mountain, Pacific, SouthCentral; EU countries for ENTSO-E/AGSI-style data if added", example: Lower48}
+  - {name: REPORT_DATE, type: date, presence: required, description: week ending}
+  - {name: WORKING_GAS_BCF, type: amount, presence: required, description: "working gas in storage, Bcf"}
+  - {name: NET_CHANGE_BCF, type: amount, presence: optional, description: change on the week}
+  - {name: FIVE_YEAR_AVG_BCF, type: amount, presence: optional, description: "the agency's own five-year band, as published (not recomputed)"}
+  - {name: FIVE_YEAR_MIN_BCF, type: amount, presence: optional, description: "the agency's own five-year band, as published (not recomputed)"}
+  - {name: FIVE_YEAR_MAX_BCF, type: amount, presence: optional, description: "the agency's own five-year band, as published (not recomputed)"}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [GST_ID, REGION, REPORT_DATE, WORKING_GAS_BCF, business_date, source]
+  - rule: unique
+    key: [REGION, REPORT_DATE]
+    per: business_date
+  - {rule: pattern, field: GST_ID, pattern: ^GST-}
+  - {rule: range, field: WORKING_GAS_BCF, min: 0}
+notes: []
+review: ["the five-year band is the agency's own and is never recomputed here"]

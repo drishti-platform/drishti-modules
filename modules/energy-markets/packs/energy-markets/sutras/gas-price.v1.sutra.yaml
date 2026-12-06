@@ -1,0 +1,63 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: gas-price
+version: 1
+libraries: ["core@1"]
+description: "A gas hub's daily price, spot or day-ahead."
+doc:
+  summary: "A gas hub's daily price, spot or day-ahead."
+  description: "A gas hub's daily price, spot or day-ahead. One row per gas hub and delivery date."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/gas-price/GAS-EIA-HENRY-HUB-20261204, GASP GAS-EIA-HENRY-HUB-20261204]
+  category: Energy
+  tags: [energy-markets, gas-price, record]
+  use-when: "You have one gas price (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One gas-price record; the page reads GASP_ID, HUB_ID, DELIVERY_DATE, PRICE, PRICE_TYPE and more."
+    sample-row:
+      GASP_ID: GAS-EIA-HENRY-HUB-20261123
+      HUB_ID: EHUB-EIA-HENRY-HUB
+      DELIVERY_DATE: "2026-11-23"
+      PRICE: 3.3
+      PRICE_TYPE: SPOT
+      business_date: "2026-11-23"
+  example: GASP GAS-EIA-HENRY-HUB-20261204
+  see-also: [energy-hub, gas-storage]
+  keywords: [energy-markets, gas-price]
+  since: "0.1.0"
+match:
+  kind: gas-price
+  priority: 10
+title:
+  pill: Energy · Gas price
+  id: $.GASP_ID
+  with: $.GASP_ID
+strip:
+  - {label: Hub, bind: $.HUB_ID, emphasis: true}
+  - {label: Date, bind: $.DELIVERY_DATE, fmt: date}
+  - {label: Type, bind: $.PRICE_TYPE}
+  - {label: Price, bind: $.PRICE, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: Gas price
+    columns:
+      - {label: Gasp id, bind: $.GASP_ID}
+      - {label: Hub id, bind: $.HUB_ID}
+      - {label: Delivery date, bind: $.DELIVERY_DATE}
+      - {label: Price, bind: $.PRICE}
+      - {label: Price type, bind: $.PRICE_TYPE}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw
