@@ -1,0 +1,78 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: cat-peril-zone
+mnemonic: CATZN
+pack: cat-exposure
+version: "1.0"
+class: fundamental
+status: active
+title: Peril zone
+description: A zone of one peril with the hazard class the hazard-data provider supplied and a reference to its boundary.
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per peril zone per business date, keyed by ZONE_ID."
+key: [ZONE_ID]
+id-pattern: [^CZN-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: cat.cat-peril-zone
+  partition: [business_date]
+  test-data: [data/testdata/cat/cat-peril-zone]
+fields:
+  - {name: ZONE_ID, type: id, presence: required, description: "Zone id: CZN- and a number", example: CZN-0001, pattern: ^CZN-}
+  - name: PERIL
+    type: text
+    presence: required
+    description: "FLOOD, EARTHQUAKE, WINDSTORM, WILDFIRE or HAIL (one of FLOOD, EARTHQUAKE, WINDSTORM, WILDFIRE, HAIL)"
+    example: FLOOD
+    enum: [FLOOD, EARTHQUAKE, WINDSTORM, WILDFIRE, HAIL]
+  - {name: ZONE_CODE, type: text, presence: required, description: "The provider's zone code", example: US-FL-FLO-1}
+  - {name: ZONE_NAME, type: text, presence: required, description: Zone name (invented in the sample), example: US-FL Flood zone 1 (invented)}
+  - {name: COUNTRY_ISO2, type: text, presence: required, description: Country, example: US}
+  - {name: ADMIN1_ISO, type: text, presence: required, description: ISO 3166-2 region, example: US-FL}
+  - name: HAZARD_CLASS
+    type: text
+    presence: required
+    description: "Hazard class 1 (low) to 5 (high) as the provider supplied it; never modelled here (one of 1, 2, 3, 4, 5)"
+    example: "5"
+    enum: ["1", "2", "3", "4", "5"]
+  - {name: HAZARD_SOURCE, type: text, presence: required, description: The hazard-data provider, example: hazard-provider-a}
+  - {name: BOUNDARY_REF, type: id, presence: required, description: "A reference to the zone's boundary in the geography module (not inline geometry)", example: GEO-B-SYN-00001}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields:
+      - ZONE_ID
+      - PERIL
+      - ZONE_CODE
+      - ZONE_NAME
+      - COUNTRY_ISO2
+      - ADMIN1_ISO
+      - HAZARD_CLASS
+      - HAZARD_SOURCE
+      - BOUNDARY_REF
+      - business_date
+      - source
+  - rule: unique
+    key: [ZONE_ID]
+    per: business_date
+  - {rule: pattern, field: ZONE_ID, pattern: ^CZN-}
+  - rule: enum
+    field: PERIL
+    values: [FLOOD, EARTHQUAKE, WINDSTORM, WILDFIRE, HAIL]
+  - rule: enum
+    field: HAZARD_CLASS
+    values: ["1", "2", "3", "4", "5"]
+notes: []
+review: []

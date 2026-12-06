@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  tiv-by-peril:
+    title: Accumulation by peril
+    word: CATACP
+    source: bi.cat_cat_accumulation
+    view: tiv-by-peril-default
+    views:
+      - id: tiv-by-peril-default
+        name: Accumulation by peril
+        detail: Insured value by peril
+        rows: [PERIL]
+        columns: []
+        values:
+          - {measure: Insured value (USD), as: Insured value (USD)}
+  locations-by-region:
+    title: Locations by region and occupancy
+    word: CATLCP
+    source: bi.cat_cat_location
+    view: locations-by-region-default
+    views:
+      - id: locations-by-region-default
+        name: Locations by region and occupancy
+        detail: Insured value by region and occupancy
+        rows: [ADMIN1_ISO]
+        columns: [OCCUPANCY]
+        values:
+          - {measure: Insured value (USD), as: Insured value (USD)}
+  losses-by-return-period:
+    title: Model loss by peril and return period
+    word: CATMLP
+    source: bi.cat_cat_model_loss
+    view: losses-by-return-period-default
+    views:
+      - id: losses-by-return-period-default
+        name: Model loss by peril and return period
+        detail: Supplied model loss by peril and return period
+        rows: [PERIL]
+        columns: [RETURN_PERIOD_YEARS]
+        values:
+          - {measure: Model loss (USD), as: Model loss (USD)}

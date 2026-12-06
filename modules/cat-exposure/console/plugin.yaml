@@ -1,0 +1,88 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: cat-exposure
+title: Catastrophe exposure
+routes:
+  - {id: catlc, path: "/cat-exposure/cat-location/{id}", sutra: cat-exposure/cat-location, function: CATLC, title: Insured location}
+  - {id: catzn, path: "/cat-exposure/cat-peril-zone/{id}", sutra: cat-exposure/cat-peril-zone, function: CATZN, title: Peril zone}
+  - {id: catlz, path: "/cat-exposure/cat-location-zone/{id}", sutra: cat-exposure/cat-location-zone, function: CATLZ, title: Location zone}
+  - {id: catac, path: "/cat-exposure/cat-accumulation/{id}", sutra: cat-exposure/cat-accumulation, function: CATAC, title: Zone accumulation}
+  - {id: catml, path: "/cat-exposure/cat-model-loss/{id}", sutra: cat-exposure/cat-model-loss, function: CATML, title: Model loss}
+  - {id: catev, path: "/cat-exposure/cat-event/{id}", sutra: cat-exposure/cat-event, function: CATEV, title: Catastrophe event}
+menus:
+  - menu: cat
+    label: Insured location
+    route: catlc
+    params:
+      id: CLC-00001
+    icon: geo-alt
+    desc: "An insured location with its coordinates, occupancy, construction and total insured value as the policy system supplied them."
+  - menu: cat
+    label: Peril zone
+    route: catzn
+    params:
+      id: CZN-0001
+    icon: geo-alt
+    desc: A zone of one peril with the hazard class the hazard-data provider supplied and a reference to its boundary.
+  - menu: cat
+    label: Location zone
+    route: catlz
+    params:
+      id: CLZ-00001
+    icon: geo-alt
+    desc: "The assignment of a location to the zone of a peril, with who geocoded it and how precisely."
+  - menu: cat
+    label: Zone accumulation
+    route: catac
+    params:
+      id: CAC-0001-20261123
+    icon: geo-alt
+    desc: "The sum of the supplied insured values in a zone against its capacity, as the accumulation system supplied it."
+  - menu: cat
+    label: Model loss
+    route: catml
+    params:
+      id: CML-00001
+    icon: geo-alt
+    desc: "A loss at a return period as a catastrophe model produced it elsewhere and supplied it; shown, never modelled here."
+  - menu: cat
+    label: Catastrophe event
+    route: catev
+    params:
+      id: CEV-0001
+    icon: geo-alt
+    desc: "A named catastrophe event with its peril, date and region, for filtering locations and losses."
+home:
+  cards:
+    - title: Insured location
+      route: catlc
+      params:
+        id: CLC-00001
+      cmd: CATLC CLC-00001
+    - title: Peril zone
+      route: catzn
+      params:
+        id: CZN-0001
+      cmd: CATZN CZN-0001
+    - title: Location zone
+      route: catlz
+      params:
+        id: CLZ-00001
+      cmd: CATLZ CLZ-00001
+api:
+  prefix: views
+  proxy:
+    - "GET /cat-location/{id}"
+    - "GET /cat-peril-zone/{id}"
+    - "GET /cat-location-zone/{id}"
+    - "GET /cat-accumulation/{id}"
+    - "GET /cat-model-loss/{id}"
+    - "GET /cat-event/{id}"

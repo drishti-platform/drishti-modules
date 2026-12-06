@@ -1,0 +1,28 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  cat-exposure:
+    page: cat-exposure.md
+    title: Catastrophe exposure
+terms:
+  - {term: Peril, domain: cat-exposure, meaning: "A cause of catastrophe loss: flood, earthquake, windstorm, wildfire, hail."}
+  - {term: Accumulation, domain: cat-exposure, meaning: The sum of insured values exposed to one peril in one zone., command: CATAC}
+  - term: TIV
+    domain: cat-exposure
+    meaning: "Total insured value of a location, as supplied."
+    synonyms: [total insured value]
+    command: CATLC
+  - {term: Hazard class, domain: cat-exposure, meaning: "A provider's rating of how exposed a zone is, as supplied.", command: CATZN}
+  - {term: Return period, domain: cat-exposure, meaning: "The average years between losses of at least a given size, as a model reports it.", command: CATML}
+  - {term: Geocoding, domain: cat-exposure, meaning: Turning an address into coordinates and a zone., command: CATLZ}
+  - term: Capacity
+    domain: cat-exposure
+    meaning: The accumulation underwriting is willing to hold in a zone.
+    synonyms: [appetite]

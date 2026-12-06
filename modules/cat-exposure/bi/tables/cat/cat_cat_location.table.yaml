@@ -1,0 +1,37 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.cat_cat_location
+version: "1.0.0"
+title: "Catastrophe exposure: Insured location"
+description: "Insured location: An insured location with its coordinates, occupancy, construction and total insured value as the policy system supplied them."
+tags: [cat-exposure]
+from:
+  kind: cat-location
+columns:
+  COUNTRY_ISO2:
+    path: $.COUNTRY_ISO2
+    type: string
+  ADMIN1_ISO:
+    path: $.ADMIN1_ISO
+    type: string
+  OCCUPANCY:
+    path: $.OCCUPANCY
+    type: string
+  CONSTRUCTION:
+    path: $.CONSTRUCTION
+    type: string
+  TIV_USD:
+    path: $.TIV_USD
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

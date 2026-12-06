@@ -1,0 +1,34 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.cat_cat_model_loss
+version: "1.0.0"
+title: "Catastrophe exposure: Model loss"
+description: "Model loss: A loss at a return period as a catastrophe model produced it elsewhere and supplied it; shown, never modelled here."
+tags: [cat-exposure]
+from:
+  kind: cat-model-loss
+columns:
+  PERIL:
+    path: $.PERIL
+    type: string
+  MODEL_NAME:
+    path: $.MODEL_NAME
+    type: string
+  RETURN_PERIOD_YEARS:
+    path: $.RETURN_PERIOD_YEARS
+    type: integer
+  LOSS_USD:
+    path: $.LOSS_USD
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

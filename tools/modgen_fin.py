@@ -32,7 +32,7 @@ from modgen import HEADER, dump, put
 
 REPO = Path(__file__).resolve().parent.parent
 FIN_SOURCE = "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
-TYPE_WORDS = {"id", "text", "code", "date", "timestamp", "amount", "integer", "flag"}
+TYPE_WORDS = {"id", "text", "code", "date", "timestamp", "amount", "integer", "flag", "geometry"}
 BI_TYPES = {"id": "string", "text": "string", "code": "string", "date": "date", "amount": "decimal", "integer": "integer"}
 
 

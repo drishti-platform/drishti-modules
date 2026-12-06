@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: location-schedule
+version: "1.0.0"
+title: Location schedule
+description: "Locations by country, region, occupancy and construction with insured values."
+tags: [cat-exposure]
+tables:
+  loc:
+    table: bi.cat_cat_location
+    role: fact
+measures:
+  Locations:
+    expr: count(loc)
+    description: How many locations.
+  Insured value (USD):
+    expr: sum(loc.TIV_USD)
+    format: amount0
+    description: Sum of the supplied total insured values.

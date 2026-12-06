@@ -1,0 +1,56 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: cat
+format: delta
+defaults:
+  load-mode: overwrite-dates
+tables:
+  cat.cat-location:
+    uri: "${lake.root}/cat/cat-location"
+    format: delta
+    contract: "cat-location@1"
+    id: LOCATION_ID
+    promote: [LOCATION_ID, POLICY_ID, LOCATION_NAME, COUNTRY_ISO2, ADMIN1_ISO, LAT, LON, OCCUPANCY]
+    retention: 40
+  cat.cat-peril-zone:
+    uri: "${lake.root}/cat/cat-peril-zone"
+    format: delta
+    contract: "cat-peril-zone@1"
+    id: ZONE_ID
+    promote: [ZONE_ID, PERIL, ZONE_CODE, ZONE_NAME, COUNTRY_ISO2, ADMIN1_ISO, HAZARD_CLASS, HAZARD_SOURCE]
+    retention: 40
+  cat.cat-location-zone:
+    uri: "${lake.root}/cat/cat-location-zone"
+    format: delta
+    contract: "cat-location-zone@1"
+    id: ASSIGNMENT_ID
+    promote: [ASSIGNMENT_ID, LOCATION_ID, ZONE_ID, PERIL, ASSIGNED_BY, GEOCODE_QUALITY]
+    retention: 40
+  cat.cat-accumulation:
+    uri: "${lake.root}/cat/cat-accumulation"
+    format: delta
+    contract: "cat-accumulation@1"
+    id: ACCUMULATION_ID
+    promote: [ACCUMULATION_ID, AS_OF_DATE, ZONE_ID, PERIL, LOCATION_COUNT, TIV_USD, CAPACITY_USD, UTILISATION_PCT]
+    retention: 400
+  cat.cat-model-loss:
+    uri: "${lake.root}/cat/cat-model-loss"
+    format: delta
+    contract: "cat-model-loss@1"
+    id: MODEL_LOSS_ID
+    promote: [MODEL_LOSS_ID, PORTFOLIO, PERIL, MODEL_NAME, RETURN_PERIOD_YEARS, LOSS_USD, RUN_DATE]
+    retention: 400
+  cat.cat-event:
+    uri: "${lake.root}/cat/cat-event"
+    format: delta
+    contract: "cat-event@1"
+    id: EVENT_ID
+    promote: [EVENT_ID, NAME, PERIL, EVENT_DATE, ADMIN1_ISO, STATUS]
+    retention: 400

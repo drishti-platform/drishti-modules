@@ -1,0 +1,88 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: cat-location
+mnemonic: CATLC
+pack: cat-exposure
+version: "1.0"
+class: fundamental
+status: active
+title: Insured location
+description: "An insured location with its coordinates, occupancy, construction and total insured value as the policy system supplied them."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per insured location per business date, keyed by LOCATION_ID."
+key: [LOCATION_ID]
+id-pattern: [^CLC-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: cat.cat-location
+  partition: [business_date]
+  test-data: [data/testdata/cat/cat-location]
+fields:
+  - {name: LOCATION_ID, type: id, presence: required, description: "Location id: CLC- and a number", example: CLC-00001, pattern: ^CLC-}
+  - {name: POLICY_ID, type: text, presence: required, description: "The policy it belongs to (an id of the insurance module, supplied)", example: INS-P-P9000023}
+  - {name: LOCATION_NAME, type: text, presence: required, description: Location name (invented in the sample), example: Kestrel Store (invented)}
+  - {name: COUNTRY_ISO2, type: text, presence: required, description: Country (joins to geography.country), example: US}
+  - {name: ADMIN1_ISO, type: text, presence: required, description: ISO 3166-2 region (joins to geography.admin1), example: US-FL}
+  - {name: LAT, type: amount, presence: required, unit: degrees, description: Latitude, example: 28.0358}
+  - {name: LON, type: amount, presence: required, unit: degrees, description: Longitude, example: -81.6881}
+  - name: OCCUPANCY
+    type: text
+    presence: required
+    description: "RESIDENTIAL, COMMERCIAL, INDUSTRIAL or AGRICULTURAL (one of RESIDENTIAL, COMMERCIAL, INDUSTRIAL, AGRICULTURAL)"
+    example: INDUSTRIAL
+    enum: [RESIDENTIAL, COMMERCIAL, INDUSTRIAL, AGRICULTURAL]
+  - name: CONSTRUCTION
+    type: text
+    presence: required
+    description: "WOOD_FRAME, MASONRY, CONCRETE, STEEL or MOBILE_HOME (one of WOOD_FRAME, MASONRY, CONCRETE, STEEL, MOBILE_HOME)"
+    example: MASONRY
+    enum: [WOOD_FRAME, MASONRY, CONCRETE, STEEL, MOBILE_HOME]
+  - {name: YEAR_BUILT, type: integer, presence: required, description: Year of construction, example: 1995}
+  - {name: STOREYS, type: integer, presence: required, description: Number of storeys, example: 8}
+  - {name: TIV_USD, type: amount, presence: required, unit: USD, description: Total insured value in US dollars as supplied, example: 10780000.0}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields:
+      - LOCATION_ID
+      - POLICY_ID
+      - LOCATION_NAME
+      - COUNTRY_ISO2
+      - ADMIN1_ISO
+      - LAT
+      - LON
+      - OCCUPANCY
+      - CONSTRUCTION
+      - YEAR_BUILT
+      - STOREYS
+      - TIV_USD
+      - business_date
+      - source
+  - rule: unique
+    key: [LOCATION_ID]
+    per: business_date
+  - {rule: pattern, field: LOCATION_ID, pattern: ^CLC-}
+  - rule: enum
+    field: OCCUPANCY
+    values: [RESIDENTIAL, COMMERCIAL, INDUSTRIAL, AGRICULTURAL]
+  - rule: enum
+    field: CONSTRUCTION
+    values: [WOOD_FRAME, MASONRY, CONCRETE, STEEL, MOBILE_HOME]
+  - {rule: range, field: LAT, min: -90, max: 90}
+  - {rule: range, field: LON, min: -180, max: 180}
+  - {rule: range, field: TIV_USD, min: 0}
+  - {rule: range, field: YEAR_BUILT, min: 1500, max: 2100}
+notes: []
+review: []
