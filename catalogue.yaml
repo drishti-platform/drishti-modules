@@ -37,12 +37,12 @@ modules:
   - {id: identifiers,      family: cross-domain,  state: planned, after: "framework D3 identity map", about: "Cross-references as supplied data"}
   - {id: data-quality-rules, family: cross-domain, state: planned, after: "framework D1", about: "Ready check sets per kind family"}
   - {id: reconciliation,   family: cross-domain,  state: planned, after: "framework D2", about: "Ready comparisons and the break board"}
-  - {id: limits,           family: cross-domain,  state: planned, about: "A limit on any measure at any scope"}
+  - {id: limits, family: cross-domain, state: code-written, version: 0.1.0, use: add-on, data: synthetic+customer, requires: [], optional: [geography], about: "A limit on any measure at any scope: utilisation, headroom, breaches; four-eyes limit requests"}
   - {id: document-intelligence, family: cross-domain, state: planned, about: "Documents as data"}
-  - {id: treasury-liquidity, family: finance,     state: planned, about: "Cash positions, funding, liquidity ladder inputs as supplied"}
-  - {id: asset-management, family: finance,       state: planned, about: "Holdings, benchmarks, look-through, performance as supplied"}
+  - {id: treasury-liquidity, family: finance, state: code-written, version: 0.1.0, use: shell, data: synthetic+customer, requires: [], optional: [reference-data, market-data, geography], about: "Cash positions, flows, funding, liquidity ladder, HQLA, LCR and NSFR inputs as supplied"}
+  - {id: asset-management, family: finance, state: code-written, version: 0.1.0, use: shell, data: synthetic+customer, requires: [], optional: [listed-companies, market-data, geography, reference-data], about: "Funds, benchmarks, holdings, exposure breakdowns, look-through, NAV and performance as supplied"}
   - {id: insurance,        family: insurance,     state: built, version: 0.1.0, use: shell, data: customer+synthetic, requires: [], optional: [geography], about: "Policies, exposures, claims, loss triangles as aggregations of supplied claims, treaties; never actuarial modelling"}
-  - {id: cat-exposure,     family: insurance,     state: planned, requires: [insurance, geography], about: "Insured locations by peril zone"}
+  - {id: cat-exposure, family: insurance, state: code-written, version: 0.1.0, use: add-on, data: synthetic+customer, requires: [insurance, geography], optional: [climate-and-emissions], about: "Insured locations by peril zone, accumulation against capacity, model losses shown as supplied"}
   - {id: public-finance,   family: public-sector, state: code-written, about: "Budgets, spending, debt, procurement awards"}
   - {id: public-health,    family: health,        state: built, version: 0.1.0, use: add-on, data: public+synthetic, requires: [geography], about: "WHO/CDC-style public indicators, surveillance counts, vaccination coverage"}
   - {id: clinical-trials,  family: health,        state: built, version: 0.1.0, use: shell, data: public+customer+synthetic, requires: [], optional: [geography], about: "Trial registry (ClinicalTrials.gov), sites, enrolment, arms"}
@@ -50,8 +50,15 @@ modules:
   - {id: lab-operations,   family: health,        state: built, version: 0.1.0, use: shell, data: customer+synthetic, requires: [], optional: [genomics, clinical-trials], about: "Samples, assays, instruments, runs, QC"}
   - {id: supply-chain,     family: logistics,     state: code-written, requires: [geography], about: "Orders, shipments, inventory, suppliers, on-time-in-full"}
   - {id: workforce,        family: people,        state: code-written, about: "Headcount, organisation, absence (synthetic only until masks exist)"}
-  - {id: watchlists,       family: compliance,    state: planned, requires: [reference-data, identifiers], about: "Sanctions and watch lists, keyed matching only"}
-  - {id: compliance-controls, family: compliance, state: planned, about: "Obligations, controls, tests, findings, evidence"}
+  - {id: watchlists, family: compliance, state: code-written, version: 0.1.0, use: add-on, data: synthetic+customer, requires: [], optional: [reference-data, identifiers, geography], about: "Sanctions, PEP and internal watch lists as data, joined to parties by supplied identifier (keyed only; no fuzzy matching)"}
+  - {id: compliance-controls, family: compliance, state: code-written, version: 0.1.0, use: shell, data: synthetic+customer, requires: [], optional: [aml, fcu], about: "Obligations, controls, tests, attestations, findings and evidence references"}
+  # Batch 4: finance and financial crime
+  - {id: aml, family: financial-crime, state: code-written, version: 0.1.0, use: shell, data: synthetic+customer, requires: [], optional: [reference-data, watchlists, geography], about: "Transaction monitoring data, alerts, cases, customer risk ratings, SAR/STR workflow; scores and alerts as supplied; four-eyes decisions; personal data masked; every view audited"}
+  - {id: fraud, family: financial-crime, state: code-written, version: 0.1.0, use: shell, data: synthetic+customer, requires: [], optional: [reference-data, watchlists, geography], about: "Fraud events, alerts, rule hits, investigator queues, chargebacks, losses; scores as supplied; four-eyes closure; masked; audited"}
+  - {id: fcu, family: financial-crime, state: code-written, version: 0.1.0, use: shell, data: synthetic+customer, requires: [], optional: [aml, fraud, reference-data, watchlists], about: "Investigations, subjects, entity links, evidence, tasks, four-eyes decisions, regulator reports; masked; audited"}
+  - {id: credit-portfolio, family: finance, state: code-written, version: 0.1.0, use: shell, data: synthetic+customer, requires: [], optional: [reference-data, geography, market-data], about: "Obligors, facilities, balances, rating events, provisions and ECL inputs as supplied, collateral"}
+  - {id: payments, family: finance, state: code-written, version: 0.1.0, use: shell, data: synthetic+customer, requires: [], optional: [fraud, geography, reference-data], about: "Payments, cut-offs, exceptions, flows, settlement positions and fraud flags as supplied"}
+  - {id: private-markets, family: finance, state: code-written, version: 0.1.0, use: shell, data: synthetic+customer, requires: [], optional: [geography, reference-data, market-data], about: "Private funds, commitments, capital calls, distributions, reported NAV and fair values as supplied"}
 stays-in-application-repositories:
   - {id: banking,   repository: drishti-banking,  about: "Market and counterparty risk on the Drishti Risk engine"}
   - {id: genomics,  repository: drishti-genomics, about: "Variants, genes, cohorts; the outside-publisher sample"}
