@@ -36,6 +36,13 @@ packs:
   list: [hospital-operations]
 data:
   needs: data/needs.yaml
+java:
+  jars:
+  - hospital-operations.jar
+  lib: []
+  entry: com.ash.drishti.modules.hospital_operations.HospitalOperationsModule
+  spring:
+  - com.ash.drishti.modules.hospital_operations.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

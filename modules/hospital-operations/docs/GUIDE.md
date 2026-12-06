@@ -74,7 +74,7 @@ The full list of words, CLI commands, functions, endpoints and tools is in secti
 
 ## 8. Commands
 
-Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml`, `docs/genui-tools.yaml` and `cli/hospital_operations_cli.py`; the pinned manifest has no field for calc functions or GenUI tools yet, so those two travel as documents in `docs/`).
+Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml` (the same names as the Java provider), `docs/genui-tools.yaml` and `cli/hospital_operations_cli.py`; the calc functions are implemented by the module's Java `FunctionProvider` in `java/hospital-operations/`; the pinned manifest has no field for GenUI tools yet, so those travel as a document in `docs/`).
 
 **Command-bar words (mnemonics).** Type the word, then an id, then `<GO>`. The landing page has no word of its own: open it with `module hospital-operations` or the module switcher.
 
@@ -100,13 +100,17 @@ python tools/drishti.py hospital-operations verify                      # keys, 
 python <module-dir>/tools/generate_hospital_operations.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
 ```
 
-**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model.
+**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model. They are implemented by the module's Java `FunctionProvider` (`java/hospital-operations/`); a missing argument or a zero denominator gives null. The table is generated from the provider by `tools/calcjava.py`.
 
-| Function | Signature | Does | Example |
-|---|---|---|---|
-| `occupancy_pct` | `occupancy_pct(occupied, open)` | occupied beds over open beds, as a fraction | `occupancy_pct(BEDS_OCCUPIED, BEDS_OPEN)` |
-| `staffing_cover` | `staffing_cover(actual_fte, planned_fte)` | actual over planned FTE, as a fraction | `staffing_cover(ACTUAL_FTE, PLANNED_FTE)` |
-| `theatre_utilisation` | `theatre_utilisation(used_min, planned_min)` | minutes used over minutes planned | `theatre_utilisation(USED_MIN, PLANNED_MIN)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `occupancy_pct` | `occupied, open` | occupied beds over open beds, as a fraction; null when no beds are open or either is missing | `occupancy_pct(BEDS_OCCUPIED, BEDS_OPEN)` | `occupancy_pct(42, 50) = 0.84` |
+| `staffing_cover` | `actual_fte, planned_fte` | actual over planned FTE, as a fraction; null when planned is zero or either is missing | `staffing_cover(ACTUAL_FTE, PLANNED_FTE)` | `staffing_cover(18, 20) = 0.9` |
+| `theatre_utilisation` | `used_min, planned_min` | minutes used over minutes planned, as a fraction; null when planned is zero or either is missing | `theatre_utilisation(USED_MIN, PLANNED_MIN)` | `theatre_utilisation(420, 480) = 0.875` |
+
+<!-- calc-functions:end -->
 
 Rachana example: `bed-census | group by WARD_ID | sum BEDS_OCCUPIED, BEDS_OPEN`
 
