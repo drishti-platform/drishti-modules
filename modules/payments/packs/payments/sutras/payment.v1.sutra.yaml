@@ -1,0 +1,86 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: payment
+version: 1
+libraries: ["core@1"]
+description: "One payment with its rail, direction, amount, parties, status and cut-off; the fraud score is as the fraud engine supplied it."
+doc:
+  summary: "One payment with its rail, direction, amount, parties, status and cut-off; the fraud score is as the fraud engine supplied it."
+  description: "One payment with its rail, direction, amount, parties, status and cut-off; the fraud score is as the fraud engine supplied it. One row per payment per business date, keyed by PAYMENT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/payment/PMT-20261123-00001, PAYPM PMT-20261123-00001]
+  category: Payments
+  tags: [payments, payment, record]
+  use-when: "You have one payment (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One payment record; the page reads PAYMENT_ID, RAIL, DIRECTION, STATUS, AMOUNT, CURRENCY, AMOUNT_USD, ORIGINATOR_NAME and more."
+    sample-row:
+      PAYMENT_ID: PMT-20261123-00001
+      RAIL: WIRE
+      DIRECTION: IN
+      STATUS: VALIDATED
+      AMOUNT: 843623.37
+      CURRENCY: EUR
+      AMOUNT_USD: 919549.47
+      ORIGINATOR_NAME: Lindqvist Ventures Ltd
+      BENEFICIARY_NAME: Alder Estates Ltd
+      ORIGIN_COUNTRY: FR
+      DEST_COUNTRY: US
+      CHANNEL: BRANCH
+      INITIATED_AT: "2026-11-23T14:41:00Z"
+      CUTOFF_ID: PCT-WIRE-EUR
+      FRAUD_SCORE: 54.4
+      FRAUD_FLAG: false
+      business_date: "2026-11-23"
+  example: PAYPM PMT-20261123-00001
+  see-also: [payment-exception, payment-fraud-flag, payment-cutoff]
+  keywords: [payments, payment]
+  since: "0.1.0"
+match:
+  kind: payment
+  priority: 10
+title:
+  pill: Payments · Payment
+  id: $.PAYMENT_ID
+  with: $.RAIL
+strip:
+  - {label: Rail, bind: $.RAIL, emphasis: true}
+  - {label: Direction, bind: $.DIRECTION}
+  - {label: Status, bind: $.STATUS}
+  - {label: Amount, bind: $.AMOUNT, fmt: amount2}
+  - {label: Currency, bind: $.CURRENCY}
+panels:
+  - id: detail
+    kind: kv
+    title: Payment
+    columns:
+      - {label: Payment id, bind: $.PAYMENT_ID}
+      - {label: Rail, bind: $.RAIL}
+      - {label: Direction, bind: $.DIRECTION}
+      - {label: Status, bind: $.STATUS}
+      - {label: Amount, bind: $.AMOUNT}
+      - {label: Currency, bind: $.CURRENCY}
+      - {label: Amount usd, bind: $.AMOUNT_USD}
+      - {label: Originator name, bind: $.ORIGINATOR_NAME}
+      - {label: Beneficiary name, bind: $.BENEFICIARY_NAME}
+      - {label: Origin country, bind: $.ORIGIN_COUNTRY}
+      - {label: Dest country, bind: $.DEST_COUNTRY}
+      - {label: Channel, bind: $.CHANNEL}
+      - {label: Initiated at, bind: $.INITIATED_AT}
+      - {label: Settled at, bind: $.SETTLED_AT}
+      - {label: Cutoff id, bind: $.CUTOFF_ID}
+      - {label: Fraud score, bind: $.FRAUD_SCORE}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

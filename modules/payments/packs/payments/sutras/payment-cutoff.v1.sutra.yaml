@@ -1,0 +1,68 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: payment-cutoff
+version: 1
+libraries: ["core@1"]
+description: The daily cut-off time of a rail and currency at its settlement system.
+doc:
+  summary: The daily cut-off time of a rail and currency at its settlement system.
+  description: "The daily cut-off time of a rail and currency at its settlement system. One row per payment cut-off per business date, keyed by CUTOFF_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/payment-cutoff/PCT-WIRE-USD, PAYCT PCT-WIRE-USD]
+  category: Payments
+  tags: [payments, payment-cutoff, record]
+  use-when: "You have one payment cut-off (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One payment-cutoff record; the page reads CUTOFF_ID, RAIL, CURRENCY, CUTOFF_TIME, TIME_ZONE, SETTLEMENT_SYSTEM, BUSINESS_DAYS_ONLY and more."
+    sample-row:
+      CUTOFF_ID: PCT-WIRE-USD
+      RAIL: WIRE
+      CURRENCY: USD
+      CUTOFF_TIME: "17:00"
+      TIME_ZONE: America/New_York
+      SETTLEMENT_SYSTEM: synthetic-wire-rtgs
+      BUSINESS_DAYS_ONLY: true
+      business_date: "2026-11-23"
+  example: PAYCT PCT-WIRE-USD
+  see-also: [payment, payment-settlement]
+  keywords: [payments, payment-cutoff]
+  since: "0.1.0"
+match:
+  kind: payment-cutoff
+  priority: 10
+title:
+  pill: Payments · Payment cut-off
+  id: $.CUTOFF_ID
+  with: $.SETTLEMENT_SYSTEM
+strip:
+  - {label: Rail, bind: $.RAIL, emphasis: true}
+  - {label: Currency, bind: $.CURRENCY}
+  - {label: Cutoff time, bind: $.CUTOFF_TIME}
+  - {label: Time zone, bind: $.TIME_ZONE}
+  - {label: Settlement system, bind: $.SETTLEMENT_SYSTEM}
+panels:
+  - id: detail
+    kind: kv
+    title: Payment cut-off
+    columns:
+      - {label: Cutoff id, bind: $.CUTOFF_ID}
+      - {label: Rail, bind: $.RAIL}
+      - {label: Currency, bind: $.CURRENCY}
+      - {label: Cutoff time, bind: $.CUTOFF_TIME}
+      - {label: Time zone, bind: $.TIME_ZONE}
+      - {label: Settlement system, bind: $.SETTLEMENT_SYSTEM}
+      - {label: Business days only, bind: $.BUSINESS_DAYS_ONLY}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

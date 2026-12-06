@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: flow-and-settlement
+version: "1.0.0"
+title: Flow and settlement
+description: Daily flows by rail and the settlement positions.
+tags: [payments]
+tables:
+  flow:
+    table: bi.payments_payment_flow
+    role: fact
+  sett:
+    table: bi.payments_payment_settlement
+    role: fact
+measures:
+  Flow count:
+    expr: sum(flow.PAYMENT_COUNT)
+    description: Payments in the daily flows.
+  Net position (USD):
+    expr: sum(sett.NET_USD)
+    format: amount0
+    description: Net settlement position as supplied.

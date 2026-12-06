@@ -1,0 +1,127 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: payment
+mnemonic: PAYPM
+pack: payments
+version: "1.0"
+class: fundamental
+status: active
+title: Payment
+description: "One payment with its rail, direction, amount, parties, status and cut-off; the fraud score is as the fraud engine supplied it."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per payment per business date, keyed by PAYMENT_ID."
+key: [PAYMENT_ID]
+id-pattern: [^PMT-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: payments.payment
+  partition: [business_date]
+  test-data: [data/testdata/payments/payment]
+audit: every-view
+masking: "personal fields are masked by default; the site's roles and row rules decide who sees them"
+fields:
+  - {name: PAYMENT_ID, type: id, presence: required, description: "Payment id: PMT-, the date and a number", example: PMT-20261123-00001, pattern: ^PMT-}
+  - name: RAIL
+    type: text
+    presence: required
+    description: "WIRE, ACH, SEPA, CHEQUE, INSTANT or CARD (one of WIRE, ACH, SEPA, CHEQUE, INSTANT, CARD)"
+    example: WIRE
+    enum: [WIRE, ACH, SEPA, CHEQUE, INSTANT, CARD]
+  - name: DIRECTION
+    type: text
+    presence: required
+    description: "IN or OUT (one of IN, OUT)"
+    example: IN
+    enum: [IN, OUT]
+  - name: STATUS
+    type: text
+    presence: required
+    description: "INITIATED, VALIDATED, SENT, SETTLED, REJECTED or RETURNED (one of INITIATED, VALIDATED, SENT, SETTLED, REJECTED, RETURNED)"
+    example: VALIDATED
+    enum: [INITIATED, VALIDATED, SENT, SETTLED, REJECTED, RETURNED]
+  - {name: AMOUNT, type: amount, presence: required, description: Amount in the payment currency, example: 843623.37}
+  - {name: CURRENCY, type: text, presence: required, description: ISO 4217 currency, example: EUR}
+  - {name: AMOUNT_USD, type: amount, presence: required, unit: USD, description: Amount in US dollars at the supplied rate, example: 919549.47}
+  - name: ORIGINATOR_NAME
+    type: text
+    presence: required
+    mask: redact
+    sensitivity: personal
+    description: "Name of the originator (invented in the sample) (personal, masked by default (redact))"
+    example: Lindqvist Ventures Ltd
+  - name: BENEFICIARY_NAME
+    type: text
+    presence: required
+    mask: redact
+    sensitivity: personal
+    description: "Name of the beneficiary (invented in the sample) (personal, masked by default (redact))"
+    example: Alder Estates Ltd
+  - {name: ORIGIN_COUNTRY, type: text, presence: required, description: Country of the originator, example: FR}
+  - {name: DEST_COUNTRY, type: text, presence: required, description: Country of the beneficiary, example: US}
+  - name: CHANNEL
+    type: text
+    presence: required
+    description: "ONLINE, BRANCH, HOST_TO_HOST or API (one of ONLINE, BRANCH, HOST_TO_HOST, API)"
+    example: BRANCH
+    enum: [ONLINE, BRANCH, HOST_TO_HOST, API]
+  - {name: INITIATED_AT, type: timestamp, presence: required, description: When it was initiated (UTC), example: "2026-11-23T14:41:00Z"}
+  - {name: SETTLED_AT, type: timestamp, presence: optional, description: When it settled (UTC)}
+  - {name: CUTOFF_ID, type: id, presence: required, description: The cut-off that applies to it (link to payment-cutoff), example: PCT-WIRE-EUR, link: payment-cutoff}
+  - {name: FRAUD_SCORE, type: amount, presence: optional, description: Fraud score as supplied by the fraud engine; never computed here, example: 54.4}
+  - {name: FRAUD_FLAG, type: boolean, presence: required, description: Whether the fraud engine flagged it, example: false}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: CUTOFF_ID, kind: payment-cutoff}
+validation:
+  - rule: required
+    fields:
+      - PAYMENT_ID
+      - RAIL
+      - DIRECTION
+      - STATUS
+      - AMOUNT
+      - CURRENCY
+      - AMOUNT_USD
+      - ORIGINATOR_NAME
+      - BENEFICIARY_NAME
+      - ORIGIN_COUNTRY
+      - DEST_COUNTRY
+      - CHANNEL
+      - INITIATED_AT
+      - CUTOFF_ID
+      - FRAUD_FLAG
+      - business_date
+      - source
+  - rule: unique
+    key: [PAYMENT_ID]
+    per: business_date
+  - {rule: pattern, field: PAYMENT_ID, pattern: ^PMT-}
+  - rule: enum
+    field: RAIL
+    values: [WIRE, ACH, SEPA, CHEQUE, INSTANT, CARD]
+  - rule: enum
+    field: DIRECTION
+    values: [IN, OUT]
+  - rule: enum
+    field: STATUS
+    values: [INITIATED, VALIDATED, SENT, SETTLED, REJECTED, RETURNED]
+  - rule: enum
+    field: CHANNEL
+    values: [ONLINE, BRANCH, HOST_TO_HOST, API]
+  - {rule: link, field: CUTOFF_ID, kind: payment-cutoff}
+  - {rule: range, field: AMOUNT, min: 0}
+  - {rule: range, field: FRAUD_SCORE, min: 0, max: 100}
+notes: []
+review: []

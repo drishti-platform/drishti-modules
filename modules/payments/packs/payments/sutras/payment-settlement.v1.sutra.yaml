@@ -1,0 +1,72 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: payment-settlement
+version: 1
+libraries: ["core@1"]
+description: "A settlement system's gross and net position for a day, in US dollars as supplied."
+doc:
+  summary: "A settlement system's gross and net position for a day, in US dollars as supplied."
+  description: "A settlement system's gross and net position for a day, in US dollars as supplied. One row per payment settlement per business date, keyed by SETTLEMENT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/payment-settlement/PST-ACH-USD-20261123, PAYST PST-ACH-USD-20261123]
+  category: Payments
+  tags: [payments, payment-settlement, record]
+  use-when: "You have one payment settlement (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One payment-settlement record; the page reads SETTLEMENT_ID, SETTLEMENT_DATE, CUTOFF_ID, SYSTEM, CURRENCY, GROSS_IN_USD, GROSS_OUT_USD, NET_USD and more."
+    sample-row:
+      SETTLEMENT_ID: PST-ACH-USD-20261123
+      SETTLEMENT_DATE: "2026-11-23"
+      CUTOFF_ID: PCT-ACH-USD
+      SYSTEM: synthetic-ach
+      CURRENCY: USD
+      GROSS_IN_USD: 5344.31
+      GROSS_OUT_USD: 553639.13
+      NET_USD: -548294.82
+      STATUS: SETTLED
+      business_date: "2026-11-23"
+  example: PAYST PST-ACH-USD-20261123
+  see-also: [payment-cutoff, payment-flow]
+  keywords: [payments, payment-settlement]
+  since: "0.1.0"
+match:
+  kind: payment-settlement
+  priority: 10
+title:
+  pill: Payments · Payment settlement
+  id: $.SETTLEMENT_ID
+  with: $.SYSTEM
+strip:
+  - {label: Settlement date, bind: $.SETTLEMENT_DATE, fmt: date, emphasis: true}
+  - {label: System, bind: $.SYSTEM}
+  - {label: Currency, bind: $.CURRENCY}
+  - {label: Gross in usd, bind: $.GROSS_IN_USD, fmt: amount2}
+  - {label: Gross out usd, bind: $.GROSS_OUT_USD, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: Payment settlement
+    columns:
+      - {label: Settlement id, bind: $.SETTLEMENT_ID}
+      - {label: Settlement date, bind: $.SETTLEMENT_DATE}
+      - {label: Cutoff id, bind: $.CUTOFF_ID}
+      - {label: System, bind: $.SYSTEM}
+      - {label: Currency, bind: $.CURRENCY}
+      - {label: Gross in usd, bind: $.GROSS_IN_USD}
+      - {label: Gross out usd, bind: $.GROSS_OUT_USD}
+      - {label: Net usd, bind: $.NET_USD}
+      - {label: Status, bind: $.STATUS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

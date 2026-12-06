@@ -1,0 +1,31 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.payments_payment_fraud_flag
+version: "1.0.0"
+title: "Payments: Payment fraud flag"
+description: "Payment fraud flag: A flag the fraud engine put on a payment with its score, reason and disposition, all as supplied."
+tags: [payments]
+from:
+  kind: payment-fraud-flag
+columns:
+  REASON:
+    path: $.REASON
+    type: string
+  DISPOSITION:
+    path: $.DISPOSITION
+    type: string
+  SCORE:
+    path: $.SCORE
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

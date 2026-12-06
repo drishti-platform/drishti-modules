@@ -1,0 +1,42 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.payments_payment_settlement
+version: "1.0.0"
+title: "Payments: Payment settlement"
+description: "Payment settlement: A settlement system's gross and net position for a day, in US dollars as supplied."
+tags: [payments]
+from:
+  kind: payment-settlement
+columns:
+  SYSTEM:
+    path: $.SYSTEM
+    type: string
+  CURRENCY:
+    path: $.CURRENCY
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  GROSS_IN_USD:
+    path: $.GROSS_IN_USD
+    type: decimal
+    format: amount0
+  GROSS_OUT_USD:
+    path: $.GROSS_OUT_USD
+    type: decimal
+    format: amount0
+  NET_USD:
+    path: $.NET_USD
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

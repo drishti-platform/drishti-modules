@@ -1,0 +1,73 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: payment-settlement
+mnemonic: PAYST
+pack: payments
+version: "1.0"
+class: fundamental
+status: active
+title: Payment settlement
+description: "A settlement system's gross and net position for a day, in US dollars as supplied."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per payment settlement per business date, keyed by SETTLEMENT_ID."
+key: [SETTLEMENT_ID]
+id-pattern: [^PST-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: payments.payment-settlement
+  partition: [business_date]
+  test-data: [data/testdata/payments/payment-settlement]
+fields:
+  - {name: SETTLEMENT_ID, type: id, presence: required, description: "Settlement id: PST-, the cut-off and the date", example: PST-ACH-USD-20261123, pattern: ^PST-}
+  - {name: SETTLEMENT_DATE, type: date, presence: required, description: The business date, example: "2026-11-23"}
+  - {name: CUTOFF_ID, type: id, presence: required, description: The rail and currency (link to payment-cutoff), example: PCT-ACH-USD, link: payment-cutoff}
+  - {name: SYSTEM, type: text, presence: required, description: The settlement system, example: synthetic-ach}
+  - {name: CURRENCY, type: text, presence: required, description: ISO 4217 currency, example: USD}
+  - {name: GROSS_IN_USD, type: amount, presence: required, unit: USD, description: Gross inflows as supplied, example: 5344.31}
+  - {name: GROSS_OUT_USD, type: amount, presence: required, unit: USD, description: Gross outflows as supplied, example: 553639.13}
+  - {name: NET_USD, type: amount, presence: required, unit: USD, description: Net position as supplied (negative when the bank pays), example: -548294.82}
+  - name: STATUS
+    type: text
+    presence: required
+    description: "PENDING or SETTLED (one of PENDING, SETTLED)"
+    example: SETTLED
+    enum: [PENDING, SETTLED]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: CUTOFF_ID, kind: payment-cutoff}
+validation:
+  - rule: required
+    fields:
+      - SETTLEMENT_ID
+      - SETTLEMENT_DATE
+      - CUTOFF_ID
+      - SYSTEM
+      - CURRENCY
+      - GROSS_IN_USD
+      - GROSS_OUT_USD
+      - NET_USD
+      - STATUS
+      - business_date
+      - source
+  - rule: unique
+    key: [SETTLEMENT_ID]
+    per: business_date
+  - {rule: pattern, field: SETTLEMENT_ID, pattern: ^PST-}
+  - rule: enum
+    field: STATUS
+    values: [PENDING, SETTLED]
+  - {rule: link, field: CUTOFF_ID, kind: payment-cutoff}
+notes: []
+review: []

@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  payments-by-rail:
+    title: Payments by rail and status
+    word: PAYPMP
+    source: bi.payments_payment
+    view: payments-by-rail-default
+    views:
+      - id: payments-by-rail-default
+        name: Payments by rail and status
+        detail: Payment value by rail and status
+        rows: [RAIL]
+        columns: [STATUS]
+        values:
+          - {measure: Payment value (USD), as: Payment value (USD)}
+  exceptions-by-type:
+    title: Exceptions by type and status
+    word: PAYEXP
+    source: bi.payments_payment_exception
+    view: exceptions-by-type-default
+    views:
+      - id: exceptions-by-type-default
+        name: Exceptions by type and status
+        detail: Exceptions by type and status
+        rows: [EXCEPTION_TYPE]
+        columns: [STATUS]
+        values:
+          - {measure: Exceptions, as: Exceptions}
+  settlement-by-system:
+    title: Settlement by system
+    word: PAYSTP
+    source: bi.payments_payment_settlement
+    view: settlement-by-system-default
+    views:
+      - id: settlement-by-system-default
+        name: Settlement by system
+        detail: Net position by settlement system
+        rows: [SYSTEM]
+        columns: [CURRENCY]
+        values:
+          - {measure: Net position (USD), as: Net position (USD)}

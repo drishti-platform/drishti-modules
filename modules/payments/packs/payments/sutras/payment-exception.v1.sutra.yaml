@@ -1,0 +1,69 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: payment-exception
+version: 1
+libraries: ["core@1"]
+description: "A payment that needs attention: missed cut-off, repair, hold, funds, duplicate or format error, with its owner and age."
+doc:
+  summary: "A payment that needs attention: missed cut-off, repair, hold, funds, duplicate or format error, with its owner and age."
+  description: "A payment that needs attention: missed cut-off, repair, hold, funds, duplicate or format error, with its owner and age. One row per payment exception per business date, keyed by EXCEPTION_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/payment-exception/PEX-000001, PAYEX PEX-000001]
+  category: Payments
+  tags: [payments, payment-exception, record]
+  use-when: "You have one payment exception (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One payment-exception record; the page reads EXCEPTION_ID, PAYMENT_ID, EXCEPTION_TYPE, RAISED_AT, STATUS, OWNER_ID, AGE_HOURS, RESOLUTION and more."
+    sample-row:
+      EXCEPTION_ID: PEX-000001
+      PAYMENT_ID: PMT-20261123-00002
+      EXCEPTION_TYPE: MISSED_CUTOFF
+      RAISED_AT: "2026-11-23T23:53:00Z"
+      STATUS: OPEN
+      OWNER_ID: PAY-OPS-04
+      AGE_HOURS: 24
+      business_date: "2026-11-23"
+  example: PAYEX PEX-000001
+  see-also: [payment]
+  keywords: [payments, payment-exception]
+  since: "0.1.0"
+match:
+  kind: payment-exception
+  priority: 10
+title:
+  pill: Payments · Payment exception
+  id: $.EXCEPTION_ID
+  with: $.EXCEPTION_TYPE
+strip:
+  - {label: Exception type, bind: $.EXCEPTION_TYPE, emphasis: true}
+  - {label: Status, bind: $.STATUS}
+  - {label: Owner id, bind: $.OWNER_ID}
+  - {label: Age hours, bind: $.AGE_HOURS}
+  - {label: Resolution, bind: $.RESOLUTION}
+panels:
+  - id: detail
+    kind: kv
+    title: Payment exception
+    columns:
+      - {label: Exception id, bind: $.EXCEPTION_ID}
+      - {label: Payment id, bind: $.PAYMENT_ID}
+      - {label: Exception type, bind: $.EXCEPTION_TYPE}
+      - {label: Raised at, bind: $.RAISED_AT}
+      - {label: Status, bind: $.STATUS}
+      - {label: Owner id, bind: $.OWNER_ID}
+      - {label: Age hours, bind: $.AGE_HOURS}
+      - {label: Resolution, bind: $.RESOLUTION}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

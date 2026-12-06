@@ -1,0 +1,72 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: payment-flow
+version: 1
+libraries: ["core@1"]
+description: "A day's payments of a rail and currency: count, value, rejects, returns and the straight-through rate as supplied."
+doc:
+  summary: "A day's payments of a rail and currency: count, value, rejects, returns and the straight-through rate as supplied."
+  description: "A day's payments of a rail and currency: count, value, rejects, returns and the straight-through rate as supplied. One row per payment flow per business date, keyed by FLOW_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/payment-flow/PFL-ACH-USD-20261123, PAYFL PFL-ACH-USD-20261123]
+  category: Payments
+  tags: [payments, payment-flow, record]
+  use-when: "You have one payment flow (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One payment-flow record; the page reads FLOW_ID, FLOW_DATE, RAIL, CURRENCY, PAYMENT_COUNT, VALUE_USD, REJECT_COUNT, RETURN_COUNT and more."
+    sample-row:
+      FLOW_ID: PFL-ACH-USD-20261123
+      FLOW_DATE: "2026-11-23"
+      RAIL: ACH
+      CURRENCY: USD
+      PAYMENT_COUNT: 8
+      VALUE_USD: 558983.44
+      REJECT_COUNT: 2
+      RETURN_COUNT: 1
+      STP_RATE_PCT: 60.66
+      business_date: "2026-11-23"
+  example: PAYFL PFL-ACH-USD-20261123
+  see-also: [payment]
+  keywords: [payments, payment-flow]
+  since: "0.1.0"
+match:
+  kind: payment-flow
+  priority: 10
+title:
+  pill: Payments · Payment flow
+  id: $.FLOW_ID
+  with: $.RAIL
+strip:
+  - {label: Flow date, bind: $.FLOW_DATE, fmt: date, emphasis: true}
+  - {label: Rail, bind: $.RAIL}
+  - {label: Currency, bind: $.CURRENCY}
+  - {label: Payment count, bind: $.PAYMENT_COUNT}
+  - {label: Value usd, bind: $.VALUE_USD, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: Payment flow
+    columns:
+      - {label: Flow id, bind: $.FLOW_ID}
+      - {label: Flow date, bind: $.FLOW_DATE}
+      - {label: Rail, bind: $.RAIL}
+      - {label: Currency, bind: $.CURRENCY}
+      - {label: Payment count, bind: $.PAYMENT_COUNT}
+      - {label: Value usd, bind: $.VALUE_USD}
+      - {label: Reject count, bind: $.REJECT_COUNT}
+      - {label: Return count, bind: $.RETURN_COUNT}
+      - {label: Stp rate pct, bind: $.STP_RATE_PCT}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

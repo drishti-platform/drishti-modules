@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: payment-activity
+version: "1.0.0"
+title: Payment activity
+description: "Payments by rail, direction, status, channel and country."
+tags: [payments]
+tables:
+  pay:
+    table: bi.payments_payment
+    role: fact
+measures:
+  Payments:
+    expr: count(pay)
+    description: How many payments.
+  Payment value (USD):
+    expr: sum(pay.AMOUNT_USD)
+    format: amount0
+    description: Sum in US dollars at the supplied rate.
+  Average fraud score:
+    expr: avg(pay.FRAUD_SCORE)
+    description: Simple average of the supplied scores; not a new score.

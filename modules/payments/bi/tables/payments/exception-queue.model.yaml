@@ -1,0 +1,32 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: exception-queue
+version: "1.0.0"
+title: Exception queue
+description: "Exceptions by type, status, owner and age; fraud flags by disposition."
+tags: [payments]
+tables:
+  exc:
+    table: bi.payments_payment_exception
+    role: fact
+  flags:
+    table: bi.payments_payment_fraud_flag
+    role: fact
+measures:
+  Exceptions:
+    expr: count(exc)
+    description: How many exceptions.
+  Average age (hours):
+    expr: avg(exc.AGE_HOURS)
+    description: Simple average age as supplied.
+  Fraud flags:
+    expr: count(flags)
+    description: How many flags.

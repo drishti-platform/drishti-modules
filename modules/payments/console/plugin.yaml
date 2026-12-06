@@ -1,0 +1,88 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: payments
+title: Payments
+routes:
+  - {id: payct, path: "/payments/payment-cutoff/{id}", sutra: payments/payment-cutoff, function: PAYCT, title: Payment cut-off}
+  - {id: paypm, path: "/payments/payment/{id}", sutra: payments/payment, function: PAYPM, title: Payment}
+  - {id: payex, path: "/payments/payment-exception/{id}", sutra: payments/payment-exception, function: PAYEX, title: Payment exception}
+  - {id: payfr, path: "/payments/payment-fraud-flag/{id}", sutra: payments/payment-fraud-flag, function: PAYFR, title: Payment fraud flag}
+  - {id: payfl, path: "/payments/payment-flow/{id}", sutra: payments/payment-flow, function: PAYFL, title: Payment flow}
+  - {id: payst, path: "/payments/payment-settlement/{id}", sutra: payments/payment-settlement, function: PAYST, title: Payment settlement}
+menus:
+  - menu: payments
+    label: Payment cut-off
+    route: payct
+    params:
+      id: PCT-WIRE-USD
+    icon: arrow-left-right
+    desc: The daily cut-off time of a rail and currency at its settlement system.
+  - menu: payments
+    label: Payment
+    route: paypm
+    params:
+      id: PMT-20261123-00001
+    icon: arrow-left-right
+    desc: "One payment with its rail, direction, amount, parties, status and cut-off; the fraud score is as the fraud engine supplied it."
+  - menu: payments
+    label: Payment exception
+    route: payex
+    params:
+      id: PEX-000001
+    icon: arrow-left-right
+    desc: "A payment that needs attention: missed cut-off, repair, hold, funds, duplicate or format error, with its owner and age."
+  - menu: payments
+    label: Payment fraud flag
+    route: payfr
+    params:
+      id: PFF-000001
+    icon: arrow-left-right
+    desc: "A flag the fraud engine put on a payment with its score, reason and disposition, all as supplied."
+  - menu: payments
+    label: Payment flow
+    route: payfl
+    params:
+      id: PFL-ACH-USD-20261123
+    icon: arrow-left-right
+    desc: "A day's payments of a rail and currency: count, value, rejects, returns and the straight-through rate as supplied."
+  - menu: payments
+    label: Payment settlement
+    route: payst
+    params:
+      id: PST-ACH-USD-20261123
+    icon: arrow-left-right
+    desc: "A settlement system's gross and net position for a day, in US dollars as supplied."
+home:
+  cards:
+    - title: Payment cut-off
+      route: payct
+      params:
+        id: PCT-WIRE-USD
+      cmd: PAYCT PCT-WIRE-USD
+    - title: Payment
+      route: paypm
+      params:
+        id: PMT-20261123-00001
+      cmd: PAYPM PMT-20261123-00001
+    - title: Payment exception
+      route: payex
+      params:
+        id: PEX-000001
+      cmd: PAYEX PEX-000001
+api:
+  prefix: views
+  proxy:
+    - "GET /payment-cutoff/{id}"
+    - "GET /payment/{id}"
+    - "GET /payment-exception/{id}"
+    - "GET /payment-fraud-flag/{id}"
+    - "GET /payment-flow/{id}"
+    - "GET /payment-settlement/{id}"

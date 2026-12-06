@@ -1,0 +1,43 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.payments_payment_flow
+version: "1.0.0"
+title: "Payments: Payment flow"
+description: "Payment flow: A day's payments of a rail and currency: count, value, rejects, returns and the straight-through rate as supplied."
+tags: [payments]
+from:
+  kind: payment-flow
+columns:
+  RAIL:
+    path: $.RAIL
+    type: string
+  CURRENCY:
+    path: $.CURRENCY
+    type: string
+  FLOW_DATE:
+    path: $.FLOW_DATE
+    type: date
+  PAYMENT_COUNT:
+    path: $.PAYMENT_COUNT
+    type: integer
+  VALUE_USD:
+    path: $.VALUE_USD
+    type: decimal
+    format: amount0
+  REJECT_COUNT:
+    path: $.REJECT_COUNT
+    type: integer
+  RETURN_COUNT:
+    path: $.RETURN_COUNT
+    type: integer
+refresh:
+  on-load: true
+materialize: on-load

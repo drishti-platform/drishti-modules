@@ -1,0 +1,24 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  payments:
+    page: payments.md
+    title: Payments
+terms:
+  - {term: Rail, domain: payments, meaning: "A payment network or scheme: wire, ACH, SEPA, cheque, instant, card.", command: PAYPM}
+  - {term: Cut-off, domain: payments, meaning: The time after which a payment is processed the next business day., command: PAYCT}
+  - term: STP
+    domain: payments
+    meaning: "Straight-through processing: a payment that needs no manual touch."
+    synonyms: [straight-through]
+  - {term: Exception, domain: payments, meaning: A payment that needs repair or a decision., command: PAYEX}
+  - {term: Settlement, domain: payments, meaning: The final exchange of funds between banks., command: PAYST}
+  - {term: Return, domain: payments, meaning: A payment sent back by the receiving bank.}
+  - {term: Fraud flag, domain: payments, meaning: A flag the fraud engine put on a payment., command: PAYFR}

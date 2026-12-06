@@ -1,0 +1,80 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: payment-exception
+mnemonic: PAYEX
+pack: payments
+version: "1.0"
+class: fundamental
+status: active
+title: Payment exception
+description: "A payment that needs attention: missed cut-off, repair, hold, funds, duplicate or format error, with its owner and age."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per payment exception per business date, keyed by EXCEPTION_ID."
+key: [EXCEPTION_ID]
+id-pattern: [^PEX-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: payments.payment-exception
+  partition: [business_date]
+  test-data: [data/testdata/payments/payment-exception]
+audit: every-view
+fields:
+  - {name: EXCEPTION_ID, type: id, presence: required, description: "Exception id: PEX- and a number", example: PEX-000001, pattern: ^PEX-}
+  - {name: PAYMENT_ID, type: id, presence: required, description: The payment (link to payment), example: PMT-20261123-00002, link: payment}
+  - name: EXCEPTION_TYPE
+    type: text
+    presence: required
+    description: "MISSED_CUTOFF, REPAIR_NEEDED, SANCTIONS_HOLD, INSUFFICIENT_FUNDS, DUPLICATE or FORMAT_ERROR (one of MISSED_CUTOFF, REPAIR_NEEDED, SANCTIONS_HOLD, INSUFFICIENT_FUNDS, DUPLICATE, FORMAT_ERROR)"
+    example: MISSED_CUTOFF
+    enum: [MISSED_CUTOFF, REPAIR_NEEDED, SANCTIONS_HOLD, INSUFFICIENT_FUNDS, DUPLICATE, FORMAT_ERROR]
+  - {name: RAISED_AT, type: timestamp, presence: required, description: When it was raised (UTC), example: "2026-11-23T23:53:00Z"}
+  - name: STATUS
+    type: text
+    presence: required
+    description: "OPEN, IN_REPAIR, RESOLVED or WRITTEN_OFF (one of OPEN, IN_REPAIR, RESOLVED, WRITTEN_OFF)"
+    example: OPEN
+    enum: [OPEN, IN_REPAIR, RESOLVED, WRITTEN_OFF]
+  - {name: OWNER_ID, type: text, presence: required, description: Who works it, example: PAY-OPS-04}
+  - {name: AGE_HOURS, type: integer, presence: required, description: "Hours since it was raised, as the operations system supplied it", example: 24}
+  - {name: RESOLUTION, type: text, presence: optional, description: How it was resolved}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: PAYMENT_ID, kind: payment}
+validation:
+  - rule: required
+    fields:
+      - EXCEPTION_ID
+      - PAYMENT_ID
+      - EXCEPTION_TYPE
+      - RAISED_AT
+      - STATUS
+      - OWNER_ID
+      - AGE_HOURS
+      - business_date
+      - source
+  - rule: unique
+    key: [EXCEPTION_ID]
+    per: business_date
+  - {rule: pattern, field: EXCEPTION_ID, pattern: ^PEX-}
+  - rule: enum
+    field: EXCEPTION_TYPE
+    values: [MISSED_CUTOFF, REPAIR_NEEDED, SANCTIONS_HOLD, INSUFFICIENT_FUNDS, DUPLICATE, FORMAT_ERROR]
+  - rule: enum
+    field: STATUS
+    values: [OPEN, IN_REPAIR, RESOLVED, WRITTEN_OFF]
+  - {rule: link, field: PAYMENT_ID, kind: payment}
+  - {rule: range, field: AGE_HOURS, min: 0}
+notes: []
+review: []

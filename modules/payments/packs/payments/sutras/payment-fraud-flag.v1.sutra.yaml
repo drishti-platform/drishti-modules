@@ -1,0 +1,66 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: payment-fraud-flag
+version: 1
+libraries: ["core@1"]
+description: "A flag the fraud engine put on a payment with its score, reason and disposition, all as supplied."
+doc:
+  summary: "A flag the fraud engine put on a payment with its score, reason and disposition, all as supplied."
+  description: "A flag the fraud engine put on a payment with its score, reason and disposition, all as supplied. One row per payment fraud flag per business date, keyed by FLAG_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/payment-fraud-flag/PFF-000001, PAYFR PFF-000001]
+  category: Payments
+  tags: [payments, payment-fraud-flag, record]
+  use-when: "You have one payment fraud flag (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One payment-fraud-flag record; the page reads FLAG_ID, PAYMENT_ID, FLAG_SOURCE, SCORE, REASON, DISPOSITION, FRAUD_ALERT_REF and more."
+    sample-row:
+      FLAG_ID: PFF-000001
+      PAYMENT_ID: PMT-20261123-00015
+      FLAG_SOURCE: fraud-engine-a
+      SCORE: 86.4
+      REASON: VELOCITY
+      DISPOSITION: RELEASED
+      business_date: "2026-11-23"
+  example: PAYFR PFF-000001
+  see-also: [payment]
+  keywords: [payments, payment-fraud-flag]
+  since: "0.1.0"
+match:
+  kind: payment-fraud-flag
+  priority: 10
+title:
+  pill: Payments · Payment fraud flag
+  id: $.FLAG_ID
+  with: $.REASON
+strip:
+  - {label: Flag source, bind: $.FLAG_SOURCE, emphasis: true}
+  - {label: Score, bind: $.SCORE, fmt: amount2}
+  - {label: Reason, bind: $.REASON}
+  - {label: Disposition, bind: $.DISPOSITION}
+panels:
+  - id: detail
+    kind: kv
+    title: Payment fraud flag
+    columns:
+      - {label: Flag id, bind: $.FLAG_ID}
+      - {label: Payment id, bind: $.PAYMENT_ID}
+      - {label: Flag source, bind: $.FLAG_SOURCE}
+      - {label: Score, bind: $.SCORE}
+      - {label: Reason, bind: $.REASON}
+      - {label: Disposition, bind: $.DISPOSITION}
+      - {label: Fraud alert ref, bind: $.FRAUD_ALERT_REF}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

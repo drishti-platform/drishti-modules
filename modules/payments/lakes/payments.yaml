@@ -1,0 +1,56 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: payments
+format: delta
+defaults:
+  load-mode: overwrite-dates
+tables:
+  payments.payment-cutoff:
+    uri: "${lake.root}/payments/payment-cutoff"
+    format: delta
+    contract: "payment-cutoff@1"
+    id: CUTOFF_ID
+    promote: [CUTOFF_ID, RAIL, CURRENCY, CUTOFF_TIME, TIME_ZONE, SETTLEMENT_SYSTEM, BUSINESS_DAYS_ONLY]
+    retention: 40
+  payments.payment:
+    uri: "${lake.root}/payments/payment"
+    format: delta
+    contract: "payment@1"
+    id: PAYMENT_ID
+    promote: [PAYMENT_ID, RAIL, DIRECTION, STATUS, AMOUNT, CURRENCY, AMOUNT_USD, ORIGINATOR_NAME]
+    retention: 400
+  payments.payment-exception:
+    uri: "${lake.root}/payments/payment-exception"
+    format: delta
+    contract: "payment-exception@1"
+    id: EXCEPTION_ID
+    promote: [EXCEPTION_ID, PAYMENT_ID, EXCEPTION_TYPE, STATUS, OWNER_ID, AGE_HOURS, RESOLUTION]
+    retention: 400
+  payments.payment-fraud-flag:
+    uri: "${lake.root}/payments/payment-fraud-flag"
+    format: delta
+    contract: "payment-fraud-flag@1"
+    id: FLAG_ID
+    promote: [FLAG_ID, PAYMENT_ID, FLAG_SOURCE, SCORE, REASON, DISPOSITION, FRAUD_ALERT_REF]
+    retention: 400
+  payments.payment-flow:
+    uri: "${lake.root}/payments/payment-flow"
+    format: delta
+    contract: "payment-flow@1"
+    id: FLOW_ID
+    promote: [FLOW_ID, FLOW_DATE, RAIL, CURRENCY, PAYMENT_COUNT, VALUE_USD, REJECT_COUNT, RETURN_COUNT]
+    retention: 400
+  payments.payment-settlement:
+    uri: "${lake.root}/payments/payment-settlement"
+    format: delta
+    contract: "payment-settlement@1"
+    id: SETTLEMENT_ID
+    promote: [SETTLEMENT_ID, SETTLEMENT_DATE, CUTOFF_ID, SYSTEM, CURRENCY, GROSS_IN_USD, GROSS_OUT_USD, NET_USD]
+    retention: 400

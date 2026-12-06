@@ -1,0 +1,163 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+pack: payments
+domain: payments
+version: "0.1.0"
+code: PAY
+title: Payments
+description: "Payment flows, cut-offs, exceptions, settlement positions and fraud flags as supplied"
+kinds: [payment-cutoff, payment, payment-exception, payment-fraud-flag, payment-flow, payment-settlement]
+sutras: sutras
+mnemonics:
+  PAYCT:
+    kind: payment-cutoff
+    label: Payment cut-off
+  PAYPM:
+    kind: payment
+    label: Payment
+  PAYEX:
+    kind: payment-exception
+    label: Payment exception
+  PAYFR:
+    kind: payment-fraud-flag
+    label: Payment fraud flag
+  PAYFL:
+    kind: payment-flow
+    label: Payment flow
+  PAYST:
+    kind: payment-settlement
+    label: Payment settlement
+graph:
+  id-patterns:
+    - {pattern: ^PCT-, kind: payment-cutoff}
+    - {pattern: ^PMT-, kind: payment}
+    - {pattern: ^PEX-, kind: payment-exception}
+    - {pattern: ^PFF-, kind: payment-fraud-flag}
+    - {pattern: ^PFL-, kind: payment-flow}
+    - {pattern: ^PST-, kind: payment-settlement}
+  fields:
+    CUTOFF_ID:
+      kind: payment-cutoff
+      label: Cutoff id
+    PAYMENT_ID:
+      kind: payment
+      label: Payment id
+  badges: {}
+connectors:
+  payments-store:
+    plugin: delta
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds: [payment-cutoff, payment, payment-exception, payment-fraud-flag, payment-flow, payment-settlement]
+    settings:
+      layout:
+        payment-cutoff:
+          search: true
+        payment:
+          search: true
+        payment-exception:
+          search: true
+        payment-fraud-flag:
+          search: true
+        payment-flow:
+          search: true
+        payment-settlement:
+          search: true
+      lake: payments
+      lake-tables: "payments.payment-cutoff,payments.payment,payments.payment-exception,payments.payment-fraud-flag,payments.payment-flow,payments.payment-settlement"
+      mode.payment-cutoff: effective
+      mode.payment: effective
+      mode.payment-exception: effective
+      mode.payment-fraud-flag: effective
+      mode.payment-flow: effective
+      mode.payment-settlement: effective
+lake:
+  tables:
+    payments.payment-cutoff:
+      id: CUTOFF_ID
+      promote: [CUTOFF_ID, RAIL, CURRENCY, CUTOFF_TIME, TIME_ZONE, SETTLEMENT_SYSTEM, BUSINESS_DAYS_ONLY]
+      retention: 40
+    payments.payment:
+      id: PAYMENT_ID
+      promote: [PAYMENT_ID, RAIL, DIRECTION, STATUS, AMOUNT, CURRENCY, AMOUNT_USD, ORIGINATOR_NAME]
+      retention: 400
+    payments.payment-exception:
+      id: EXCEPTION_ID
+      promote: [EXCEPTION_ID, PAYMENT_ID, EXCEPTION_TYPE, STATUS, OWNER_ID, AGE_HOURS, RESOLUTION]
+      retention: 400
+    payments.payment-fraud-flag:
+      id: FLAG_ID
+      promote: [FLAG_ID, PAYMENT_ID, FLAG_SOURCE, SCORE, REASON, DISPOSITION, FRAUD_ALERT_REF]
+      retention: 400
+    payments.payment-flow:
+      id: FLOW_ID
+      promote: [FLOW_ID, FLOW_DATE, RAIL, CURRENCY, PAYMENT_COUNT, VALUE_USD, REJECT_COUNT, RETURN_COUNT]
+      retention: 400
+    payments.payment-settlement:
+      id: SETTLEMENT_ID
+      promote: [SETTLEMENT_ID, SETTLEMENT_DATE, CUTOFF_ID, SYSTEM, CURRENCY, GROSS_IN_USD, GROSS_OUT_USD, NET_USD]
+      retention: 400
+routes:
+  payment-cutoff: payments-store
+  payment: payments-store
+  payment-exception: payments-store
+  payment-fraud-flag: payments-store
+  payment-flow: payments-store
+  payment-settlement: payments-store
+form:
+  payment-cutoff:
+    - {path: CUTOFF_ID, label: Cutoff id, type: id, group: Identity}
+    - {path: RAIL, label: Rail, type: enum, group: Identity}
+    - {path: CURRENCY, label: Currency, type: text, group: Identity}
+    - {path: CUTOFF_TIME, label: Cutoff time, type: text, group: Detail}
+    - {path: TIME_ZONE, label: Time zone, type: text, group: Detail}
+    - {path: SETTLEMENT_SYSTEM, label: Settlement system, type: text, group: Detail}
+  payment:
+    - {path: PAYMENT_ID, label: Payment id, type: id, group: Identity}
+    - {path: RAIL, label: Rail, type: enum, group: Identity}
+    - {path: DIRECTION, label: Direction, type: enum, group: Identity}
+    - {path: STATUS, label: Status, type: enum, group: Detail}
+    - {path: AMOUNT, label: Amount, type: number, group: Detail}
+    - {path: CURRENCY, label: Currency, type: text, group: Detail}
+  payment-exception:
+    - {path: EXCEPTION_ID, label: Exception id, type: id, group: Identity}
+    - {path: PAYMENT_ID, label: Payment id, type: id, group: Identity}
+    - {path: EXCEPTION_TYPE, label: Exception type, type: enum, group: Identity}
+    - {path: RAISED_AT, label: Raised at, type: text, group: Detail}
+    - {path: STATUS, label: Status, type: enum, group: Detail}
+    - {path: OWNER_ID, label: Owner id, type: text, group: Detail}
+  payment-fraud-flag:
+    - {path: FLAG_ID, label: Flag id, type: id, group: Identity}
+    - {path: PAYMENT_ID, label: Payment id, type: id, group: Identity}
+    - {path: FLAG_SOURCE, label: Flag source, type: text, group: Identity}
+    - {path: SCORE, label: Score, type: number, group: Detail}
+    - {path: REASON, label: Reason, type: enum, group: Detail}
+    - {path: DISPOSITION, label: Disposition, type: enum, group: Detail}
+  payment-flow:
+    - {path: FLOW_ID, label: Flow id, type: id, group: Identity}
+    - {path: FLOW_DATE, label: Flow date, type: date, group: Identity}
+    - {path: RAIL, label: Rail, type: enum, group: Identity}
+    - {path: CURRENCY, label: Currency, type: text, group: Detail}
+    - {path: PAYMENT_COUNT, label: Payment count, type: number, group: Detail}
+    - {path: VALUE_USD, label: Value usd, type: number, group: Detail}
+  payment-settlement:
+    - {path: SETTLEMENT_ID, label: Settlement id, type: id, group: Identity}
+    - {path: SETTLEMENT_DATE, label: Settlement date, type: date, group: Identity}
+    - {path: CUTOFF_ID, label: Cutoff id, type: id, group: Identity}
+    - {path: SYSTEM, label: System, type: text, group: Detail}
+    - {path: CURRENCY, label: Currency, type: text, group: Detail}
+    - {path: GROSS_IN_USD, label: Gross in usd, type: number, group: Detail}
+console:
+  examples:
+    - "['PAYCT PCT-WIRE-USD', 'Payment cut-off PCT-WIRE-USD (synthetic-wire-rtgs)']"
+    - "['PAYPM PMT-20261123-00001', 'Payment PMT-20261123-00001 (WIRE)']"
+    - "['PAYEX PEX-000001', 'Payment exception PEX-000001 (MISSED_CUTOFF)']"
+    - "['PAYFR PFF-000001', 'Payment fraud flag PFF-000001 (VELOCITY)']"
+    - "['PAYFL PFL-ACH-USD-20261123', 'Payment flow PFL-ACH-USD-20261123 (ACH)']"
+    - "['PAYST PST-ACH-USD-20261123', 'Payment settlement PST-ACH-USD-20261123 (synthetic-ach)']"

@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: payment-fraud-flag
+mnemonic: PAYFR
+pack: payments
+version: "1.0"
+class: fundamental
+status: active
+title: Payment fraud flag
+description: "A flag the fraud engine put on a payment with its score, reason and disposition, all as supplied."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per payment fraud flag per business date, keyed by FLAG_ID."
+key: [FLAG_ID]
+id-pattern: [^PFF-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: payments.payment-fraud-flag
+  partition: [business_date]
+  test-data: [data/testdata/payments/payment-fraud-flag]
+audit: every-view
+fields:
+  - {name: FLAG_ID, type: id, presence: required, description: "Flag id: PFF- and a number", example: PFF-000001, pattern: ^PFF-}
+  - {name: PAYMENT_ID, type: id, presence: required, description: The payment (link to payment), example: PMT-20261123-00015, link: payment}
+  - {name: FLAG_SOURCE, type: text, presence: required, description: The fraud engine that flagged it, example: fraud-engine-a}
+  - {name: SCORE, type: amount, presence: required, description: Score as supplied; never computed here, example: 86.4}
+  - name: REASON
+    type: text
+    presence: required
+    description: "NEW_BENEFICIARY, UNUSUAL_AMOUNT, UNUSUAL_COUNTRY or VELOCITY (one of NEW_BENEFICIARY, UNUSUAL_AMOUNT, UNUSUAL_COUNTRY, VELOCITY)"
+    example: VELOCITY
+    enum: [NEW_BENEFICIARY, UNUSUAL_AMOUNT, UNUSUAL_COUNTRY, VELOCITY]
+  - name: DISPOSITION
+    type: text
+    presence: required
+    description: "RELEASED, HELD, REJECTED or UNDER_REVIEW (one of RELEASED, HELD, REJECTED, UNDER_REVIEW)"
+    example: RELEASED
+    enum: [RELEASED, HELD, REJECTED, UNDER_REVIEW]
+  - {name: FRAUD_ALERT_REF, type: id, presence: optional, description: The alert in the fraud module (a supplied key)}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: PAYMENT_ID, kind: payment}
+validation:
+  - rule: required
+    fields: [FLAG_ID, PAYMENT_ID, FLAG_SOURCE, SCORE, REASON, DISPOSITION, business_date, source]
+  - rule: unique
+    key: [FLAG_ID]
+    per: business_date
+  - {rule: pattern, field: FLAG_ID, pattern: ^PFF-}
+  - rule: enum
+    field: REASON
+    values: [NEW_BENEFICIARY, UNUSUAL_AMOUNT, UNUSUAL_COUNTRY, VELOCITY]
+  - rule: enum
+    field: DISPOSITION
+    values: [RELEASED, HELD, REJECTED, UNDER_REVIEW]
+  - {rule: link, field: PAYMENT_ID, kind: payment}
+  - {rule: range, field: SCORE, min: 0, max: 100}
+notes: []
+review: []

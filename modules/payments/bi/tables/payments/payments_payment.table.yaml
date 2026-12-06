@@ -1,0 +1,47 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.payments_payment
+version: "1.0.0"
+title: "Payments: Payment"
+description: "Payment: One payment with its rail, direction, amount, parties, status and cut-off; the fraud score is as the fraud engine supplied it."
+tags: [payments]
+from:
+  kind: payment
+columns:
+  RAIL:
+    path: $.RAIL
+    type: string
+  DIRECTION:
+    path: $.DIRECTION
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  CHANNEL:
+    path: $.CHANNEL
+    type: string
+  ORIGIN_COUNTRY:
+    path: $.ORIGIN_COUNTRY
+    type: string
+  DEST_COUNTRY:
+    path: $.DEST_COUNTRY
+    type: string
+  AMOUNT_USD:
+    path: $.AMOUNT_USD
+    type: decimal
+    format: amount0
+  FRAUD_SCORE:
+    path: $.FRAUD_SCORE
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load
