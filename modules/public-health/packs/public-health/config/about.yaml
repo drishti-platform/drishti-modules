@@ -1,0 +1,17 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+about: 1
+intro:
+  generator: tools/generate_public_health.py
+  sources:
+  - {name: "WHO Global Health Observatory OData API", gives: "indicator definitions and values by country and year", licence: "CC BY-NC-SA 3.0 IGO: attribution, non-commercial, share-alike. **Internal demos only** until the owner decides; raised before any external or client use", internal-only: true}
+  - {name: "CDC open data (data.cdc.gov)", gives: "US surveillance counts, vaccination coverage", licence: "US government data, generally public domain; each dataset's licence field must be read in the audit", internal-only: false}
+  - {name: "Our World in Data vaccination series, optional", gives: "vaccination coverage", licence: "CC BY 4.0 for most series; attribution; re-check", internal-only: false}
+  - {name: "Synthetic generator (seeded)", gives: "a small stand-in so demos run offline and WHO data stays out of shipped bundles", licence: "generated", internal-only: false}

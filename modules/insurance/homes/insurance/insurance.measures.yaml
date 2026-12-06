@@ -1,0 +1,32 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# What the insurance Home follows: figures from the module's own BI model (insurance); a figure the data does not hold is a row with no value, never an invented one.
+home: insurance
+reference: { cut-off: "17:00", zone: site, day: previous-business-day }
+kpis:
+  - { label: "Policies", engine: bi, model: insurance, measure: "Policies", fmt: count, open: "INSBOOK" }
+  - { label: "Gross premium", engine: bi, model: insurance, measure: "Gross premium", fmt: count, open: "INSBOOK" }
+  - { label: "Sum insured", engine: bi, model: insurance, measure: "Sum insured", fmt: count, open: "INSBOOK" }
+  - { label: "Claims", engine: bi, model: insurance, measure: "Claims", fmt: count, open: "INSBOOK" }
+  - { label: "Paid", engine: bi, model: insurance, measure: "Paid", fmt: count, open: "INSBOOK" }
+  - { label: "Triangle amount", engine: bi, model: insurance, measure: "Triangle amount", fmt: count, open: "INSBOOK" }
+follow: [ ]
+events: [ load ]
+exceptions:
+  - { when: load-failed, severity: high, text: "{subject} failed the load check", open: "LOADS" }
+  - { when: kind-behind, severity: low, text: "{subject} is {value} business days behind", open: "LOADS {subject}" }
+mnemonics:
+  - { mnemonic: "INSBOOK", about: "The Insurance landing page" }
+  - { mnemonic: "INPL", about: "The policy kind" }
+  - { mnemonic: "INEX", about: "The exposure kind" }
+  - { mnemonic: "INCL", about: "The claim kind" }
+  - { mnemonic: "INCM", about: "The claim-movement kind" }
+  - { mnemonic: "INTR", about: "The treaty kind" }
+  - { mnemonic: "INLT", about: "The loss-triangle kind" }

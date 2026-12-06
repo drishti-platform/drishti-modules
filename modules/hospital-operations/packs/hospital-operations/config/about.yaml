@@ -1,0 +1,16 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+about: 1
+intro:
+  generator: tools/generate_hospital_operations.py
+  sources:
+  - {name: "Synthetic generator (seeded)", gives: "all kinds", licence: "generated; the committed sample", internal-only: false}
+  - {name: "Public statistics, optional (for example NHS England waiting-time and bed-availability releases, Open Government Licence)", gives: "facility-level aggregates for `waiting-time` and `bed-census`", licence: "Open Government Licence v3.0; attribution; re-check in the audit", internal-only: false}
+  - {name: "Customer extracts (ADT, theatre and rostering systems)", gives: "all kinds", licence: "customer data, never committed; mapped by a source module later", internal-only: false}

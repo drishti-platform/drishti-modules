@@ -1,0 +1,34 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: admission
+version: 1
+description: "One admission (pseudonymous)."
+doc:
+  summary: "one admission (pseudonymous)"
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "HOAD"
+  category: "Hospital operations"
+  tags: ["admission", "hospital-operations"]
+kind: table
+title: "Hospital operations: admission"
+rows: "$.admission"
+empty: "No admission for the business date"
+columns:
+    - { label: "Admission Id", bind: "@.ADMISSION_ID" }
+    - { label: "Facility Id", bind: "@.FACILITY_ID" }
+    - { label: "Ward Id", bind: "@.WARD_ID" }
+    - { label: "Admit Ts", bind: "@.ADMIT_TS" }
+    - { label: "Discharge Ts", bind: "@.DISCHARGE_TS" }
+    - { label: "Admit Type", bind: "@.ADMIT_TYPE" }
+    - { label: "Length Of Stay H", bind: "@.LENGTH_OF_STAY_H" }

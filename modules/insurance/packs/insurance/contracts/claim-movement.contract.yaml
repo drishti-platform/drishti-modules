@@ -1,0 +1,62 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the claim-movement kind (command INCM): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: claim-movement
+mnemonic: INCM
+pack: insurance
+version: '1.0'
+class: fundamental
+status: draft
+title: "a payment or reserve movement on a claim"
+description: "A payment or reserve movement on a claim. Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties."
+source: insurance
+grain: One row per claim-movement per business date, keyed by MOVEMENT_ID.
+key: [MOVEMENT_ID]
+id-pattern: [^INS-M-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: to be confirmed
+binding-hint:
+  lake-table: insurance.claim-movement
+  test-data:
+  - data/testdata/insurance/claim-movement
+fields:
+- name: MOVEMENT_ID
+  type: id
+  presence: required
+  description: "`INS-M-` + sequence"
+  pattern: ^INS-M-
+- name: CLAIM_NO
+  type: code
+  presence: required
+  description: "link to `claim`"
+- name: MOVEMENT_DATE
+  type: date
+  presence: required
+  description: "booking date"
+- name: MOVEMENT_TYPE
+  type: code
+  presence: required
+  description: "PAID_INDEMNITY, PAID_EXPENSE, RESERVE_CHANGE, RECOVERY"
+- name: AMOUNT
+  type: amount
+  presence: required
+  description: "signed movement (unit: policy currency)"
+  sensitivity: commercial
+  mask: "row rule"
+- name: CURRENCY_CODE
+  type: code
+  presence: required
+  description: "ISO 4217"
+- name: TREATY_ID
+  type: id
+  presence: optional
+  description: "link to `treaty` when ceded as supplied"

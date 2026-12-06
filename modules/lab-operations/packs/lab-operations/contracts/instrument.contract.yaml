@@ -1,0 +1,60 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the instrument kind (command LBIN): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: instrument
+mnemonic: LBIN
+pack: lab-operations
+version: '1.0'
+class: fundamental
+status: draft
+title: "a lab instrument"
+description: "A lab instrument. Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional."
+source: lab-operations
+grain: One row per instrument per business date, keyed by INSTRUMENT_ID.
+key: [INSTRUMENT_ID]
+id-pattern: [^LAB-I-]
+dated-by: business_date
+cadence:
+  frequency: on
+  due: to be confirmed
+binding-hint:
+  lake-table: lab.instrument
+  test-data:
+  - data/testdata/lab/instrument
+fields:
+- name: INSTRUMENT_ID
+  type: id
+  presence: required
+  description: "`LAB-I-` + code"
+  pattern: ^LAB-I-
+- name: NAME
+  type: text
+  presence: required
+  description: "instrument name"
+- name: INSTRUMENT_TYPE
+  type: code
+  presence: required
+  description: "SEQUENCER, MASS_SPEC, ANALYSER, PCR, MICROSCOPE, ..."
+- name: LAB_SITE
+  type: text
+  presence: required
+  description: "laboratory or room"
+- name: COUNTRY_ISO2
+  type: code
+  presence: optional
+  description: "link to geography `country`"
+- name: COMMISSIONED
+  type: date
+  presence: optional
+  description: "in service since"
+- name: NEXT_CALIBRATION
+  type: date
+  presence: optional
+  description: "due date"

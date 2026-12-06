@@ -1,0 +1,60 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the assay kind (command LBAS): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: assay
+mnemonic: LBAS
+pack: lab-operations
+version: '1.0'
+class: fundamental
+status: draft
+title: "an assay or test definition"
+description: "An assay or test definition. Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional."
+source: lab-operations
+grain: One row per assay per business date, keyed by ASSAY_CODE.
+key: [ASSAY_CODE]
+id-pattern: [^LAB-A-]
+dated-by: business_date
+cadence:
+  frequency: on
+  due: to be confirmed
+binding-hint:
+  lake-table: lab.assay
+  test-data:
+  - data/testdata/lab/assay
+fields:
+- name: ASSAY_ID
+  type: id
+  presence: required
+  description: "`LAB-A-` + code"
+  pattern: ^LAB-A-
+- name: ASSAY_CODE
+  type: code
+  presence: required
+  description: "local code; business key"
+- name: NAME
+  type: text
+  presence: required
+  description: "assay name"
+- name: CATEGORY
+  type: code
+  presence: required
+  description: "CHEMISTRY, HAEMATOLOGY, MICROBIOLOGY, MOLECULAR, SEQUENCING"
+- name: SAMPLE_TYPE
+  type: code
+  presence: required
+  description: "BLOOD, SERUM, URINE, TISSUE, SWAB, DNA"
+- name: TARGET_TAT_H
+  type: integer
+  presence: optional
+  description: "target turnaround (unit: hour)"
+- name: INSTRUMENT_TYPE
+  type: code
+  presence: optional
+  description: "the type that runs it"

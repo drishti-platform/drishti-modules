@@ -1,0 +1,35 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: theatre-session
+version: 1
+description: "A scheduled theatre session."
+doc:
+  summary: "a scheduled theatre session"
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "HOTS"
+  category: "Hospital operations"
+  tags: ["theatre-session", "hospital-operations"]
+kind: table
+title: "Hospital operations: theatre-session"
+rows: "$.theatre-session"
+empty: "No theatre-session for the business date"
+columns:
+    - { label: "Session Id", bind: "@.SESSION_ID" }
+    - { label: "Facility Id", bind: "@.FACILITY_ID" }
+    - { label: "Theatre", bind: "@.THEATRE" }
+    - { label: "Session Date", bind: "@.SESSION_DATE" }
+    - { label: "Slot", bind: "@.SLOT" }
+    - { label: "Planned Min", bind: "@.PLANNED_MIN" }
+    - { label: "Used Min", bind: "@.USED_MIN" }
+    - { label: "Cases Planned", bind: "@.CASES_PLANNED" }

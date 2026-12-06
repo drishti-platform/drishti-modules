@@ -1,0 +1,79 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The hospital-operations pack.
+pack: hospital-operations
+domain: hospital
+version: 0.1.0
+code: HOSP
+title: Hospital operations
+description: "Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables."
+extends:
+- core
+kinds:
+- facility
+- ward
+- bed-census
+- admission
+- waiting-time
+- theatre-session
+- staffing
+sutras: sutras
+mnemonics:
+  HOFA:
+    kind: facility
+    label: "a hospital or site"
+  HOWD:
+    kind: ward
+    label: "a ward or unit"
+  HOBC:
+    kind: bed-census
+    label: "occupancy per ward per day (midnight and peak)"
+  HOAD:
+    kind: admission
+    label: "one admission (pseudonymous)"
+  HOWT:
+    kind: waiting-time
+    label: "waiting list position summary per specialty"
+  HOTS:
+    kind: theatre-session
+    label: "a scheduled theatre session"
+  HOSF:
+    kind: staffing
+    label: "staff on duty per ward and shift"
+connectors:
+  hospital-operations-store:
+    plugin: delta
+    enabled: ${DRISHTI_LAKE_ENABLED:true}
+    kinds:
+    - facility
+    - ward
+    - bed-census
+    - admission
+    - waiting-time
+    - theatre-session
+    - staffing
+    settings:
+      lake: hospital
+      lake-tables: hospital.facility,hospital.ward,hospital.bed-census,hospital.admission,hospital.waiting-time,hospital.theatre-session,hospital.staffing
+      layout:
+        facility:
+          search: true
+        ward:
+          search: true
+        bed-census:
+          search: true
+        admission:
+          search: true
+        waiting-time:
+          search: true
+        theatre-session:
+          search: true
+        staffing:
+          search: true

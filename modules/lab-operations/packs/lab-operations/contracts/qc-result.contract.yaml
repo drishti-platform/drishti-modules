@@ -1,0 +1,76 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the qc-result kind (command LBQC): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: qc-result
+mnemonic: LBQC
+pack: lab-operations
+version: '1.0'
+class: fundamental
+status: draft
+title: "a quality-control measurement on a run"
+description: "A quality-control measurement on a run. Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional."
+source: lab-operations
+grain: One row per qc-result per business date, keyed by QC_ID.
+key: [QC_ID]
+id-pattern: [^LAB-Q-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: to be confirmed
+binding-hint:
+  lake-table: lab.qc-result
+  test-data:
+  - data/testdata/lab/qc-result
+fields:
+- name: QC_ID
+  type: id
+  presence: required
+  description: "`LAB-Q-` + sequence"
+  pattern: ^LAB-Q-
+- name: RUN_ID
+  type: id
+  presence: required
+  description: "link to `run`"
+- name: INSTRUMENT_ID
+  type: id
+  presence: required
+  description: "link to `instrument`"
+- name: ASSAY_CODE
+  type: code
+  presence: required
+  description: "link to `assay`"
+- name: CONTROL_LEVEL
+  type: code
+  presence: required
+  description: "LOW, MID, HIGH"
+- name: MEASURED
+  type: amount
+  presence: required
+  description: "measured value (unit in `UNIT`)"
+- name: TARGET
+  type: amount
+  presence: required
+  description: "target mean as supplied"
+- name: SD
+  type: amount
+  presence: required
+  description: "target standard deviation as supplied"
+- name: UNIT
+  type: code
+  presence: optional
+  description: "unit of measure"
+- name: Z_SCORE
+  type: amount
+  presence: optional
+  description: "(MEASURED - TARGET) / SD, computed at load only from supplied figures"
+- name: RESULT
+  type: code
+  presence: required
+  description: "PASS, WARN, FAIL (as supplied by the lab's rules; not decided here)"

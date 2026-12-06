@@ -1,0 +1,31 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.insurance_exposure
+version: 1.0.0
+title: "Insurance: exposure"
+description: "The exposure kind of the insurance module (sensitive columns are masked by the pack)."
+endorsement: draft
+tags: [insurance]
+from: { kind: exposure, connector: insurance-store }
+columns:
+  EXPOSURE_ID: { path: "$.EXPOSURE_ID", type: string }
+  POLICY_NO: { path: "$.POLICY_NO", type: string }
+  EXPOSURE_TYPE: { path: "$.EXPOSURE_TYPE", type: string }
+  DESCRIPTION: { path: "$.DESCRIPTION", type: string }
+  INSURED_VALUE: { path: "$.INSURED_VALUE", type: decimal, format: amount2 }
+  DEDUCTIBLE: { path: "$.DEDUCTIBLE", type: decimal, format: amount2 }
+  COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
+  ADMIN1_ISO: { path: "$.ADMIN1_ISO", type: string }
+  POSTAL_ID: { path: "$.POSTAL_ID", type: string }
+  LAT: { path: "$.LAT", type: decimal, format: amount2 }
+  LON: { path: "$.LON", type: decimal, format: amount2 }
+refresh: { on-load: true }
+materialize: on-load

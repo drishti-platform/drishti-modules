@@ -1,0 +1,72 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The insurance pack.
+pack: insurance
+domain: insurance
+version: 0.1.0
+code: INSBOOK
+title: Insurance
+description: "Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties."
+extends:
+- core
+kinds:
+- policy
+- exposure
+- claim
+- claim-movement
+- treaty
+- loss-triangle
+sutras: sutras
+mnemonics:
+  INPL:
+    kind: policy
+    label: "a policy as issued"
+  INEX:
+    kind: exposure
+    label: "a covered risk or location on a policy"
+  INCL:
+    kind: claim
+    label: "a claim as reported"
+  INCM:
+    kind: claim-movement
+    label: "a payment or reserve movement on a claim"
+  INTR:
+    kind: treaty
+    label: "a reinsurance treaty"
+  INLT:
+    kind: loss-triangle
+    label: "a development triangle cell (derived: aggregation of supplied claim movements)"
+connectors:
+  insurance-store:
+    plugin: delta
+    enabled: ${DRISHTI_LAKE_ENABLED:true}
+    kinds:
+    - policy
+    - exposure
+    - claim
+    - claim-movement
+    - treaty
+    - loss-triangle
+    settings:
+      lake: insurance
+      lake-tables: insurance.policy,insurance.exposure,insurance.claim,insurance.claim-movement,insurance.treaty,insurance.loss-triangle
+      layout:
+        policy:
+          search: true
+        exposure:
+          search: true
+        claim:
+          search: true
+        claim-movement:
+          search: true
+        treaty:
+          search: true
+        loss-triangle:
+          search: true

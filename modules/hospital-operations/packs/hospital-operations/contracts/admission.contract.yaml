@@ -1,0 +1,90 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the admission kind (command HOAD): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: admission
+mnemonic: HOAD
+pack: hospital-operations
+version: '1.0'
+class: fundamental
+status: draft
+title: "one admission (pseudonymous)"
+description: "One admission (pseudonymous). Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables."
+source: hospital-operations
+grain: One row per admission per business date, keyed by ADMISSION_ID.
+key: [ADMISSION_ID]
+id-pattern: [^HOS-A-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: to be confirmed
+binding-hint:
+  lake-table: hospital.admission
+  test-data:
+  - data/testdata/hospital/admission
+fields:
+- name: ADMISSION_ID
+  type: id
+  presence: required
+  description: "`HOS-A-` + sequence"
+  pattern: ^HOS-A-
+- name: PATIENT_REF
+  type: id
+  presence: required
+  description: "pseudonymous token, stable per patient within the dataset"
+  sensitivity: PII-pseudo
+  mask: "hash"
+- name: FACILITY_ID
+  type: id
+  presence: required
+  description: "link to `facility`"
+- name: WARD_ID
+  type: id
+  presence: optional
+  description: "link to `ward`"
+- name: ADMIT_TS
+  type: timestamp
+  presence: required
+  description: "admission time"
+- name: DISCHARGE_TS
+  type: timestamp
+  presence: optional
+  description: "discharge time when known"
+- name: ADMIT_TYPE
+  type: code
+  presence: required
+  description: "EMERGENCY, ELECTIVE, TRANSFER, MATERNITY"
+- name: AGE_BAND
+  type: code
+  presence: required
+  description: "0-17, 18-39, 40-64, 65-79, 80+; never an age or birth date"
+  sensitivity: PII-pseudo
+  mask: "band"
+- name: SEX
+  type: code
+  presence: optional
+  description: "F, M, X, U"
+  sensitivity: PII-pseudo
+  mask: "redact"
+- name: RESIDENCE_REGION
+  type: code
+  presence: optional
+  description: "ADMIN1_ISO of residence; never a postcode"
+  sensitivity: PII-pseudo
+  mask: "region only"
+- name: DIAGNOSIS_GROUP
+  type: code
+  presence: optional
+  description: "broad group (for example CIRCULATORY, RESPIRATORY)"
+  sensitivity: PII-pseudo
+  mask: "redact"
+- name: LENGTH_OF_STAY_H
+  type: amount
+  presence: optional
+  description: "hours, derived when discharged (unit: hour)"

@@ -1,0 +1,34 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: indicator
+version: 1
+description: "An indicator definition."
+doc:
+  summary: "an indicator definition"
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "PHIN"
+  category: "Public health"
+  tags: ["indicator", "public-health"]
+kind: table
+title: "Public health: indicator"
+rows: "$.indicator"
+empty: "No indicator for the business date"
+columns:
+    - { label: "Indicator Id", bind: "@.INDICATOR_ID" }
+    - { label: "Indicator Code", bind: "@.INDICATOR_CODE" }
+    - { label: "Name", bind: "@.NAME" }
+    - { label: "Theme", bind: "@.THEME" }
+    - { label: "Unit", bind: "@.UNIT" }
+    - { label: "Definition", bind: "@.DEFINITION" }
+    - { label: "Source Url", bind: "@.SOURCE_URL" }

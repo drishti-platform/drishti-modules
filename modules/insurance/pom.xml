@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Project Drishti · Any data. Any domain. One grammar.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL.
+
+  See the LICENSE file in the root of this repository for the full terms.
+-->
+<!-- The insurance module project: a content module (no Java classes) built against the pinned SDK. The parent is the framework's
+     drishti-module-parent at the SDK version pinned here; `mvn -o -Ddrishti.home=<install> package` packs insurance-0.1.0.dmod. A compile-only
+     check needs no install: `mvn -o -Dexec.skip=true compile`. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.ash.drishti</groupId>
+    <artifactId>drishti-module-parent</artifactId>
+    <version>2.9.11.i9e</version>
+    <relativePath/>
+  </parent>
+  <groupId>com.ash.drishti.modules</groupId>
+  <artifactId>insurance</artifactId>
+  <version>0.1.0</version>
+  <packaging>jar</packaging>
+  <name>insurance</name>
+  <description>Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties</description>
+  <properties>
+    <drishti.dmod.source>${project.basedir}</drishti.dmod.source>
+  </properties>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

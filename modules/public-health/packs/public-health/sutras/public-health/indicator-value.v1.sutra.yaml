@@ -1,0 +1,35 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: indicator-value
+version: 1
+description: "An indicator value for a place and period."
+doc:
+  summary: "an indicator value for a place and period"
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "PHIV"
+  category: "Public health"
+  tags: ["indicator-value", "public-health"]
+kind: table
+title: "Public health: indicator-value"
+rows: "$.indicator-value"
+empty: "No indicator-value for the business date"
+columns:
+    - { label: "Value Id", bind: "@.VALUE_ID" }
+    - { label: "Indicator Code", bind: "@.INDICATOR_CODE" }
+    - { label: "Country Iso2", bind: "@.COUNTRY_ISO2" }
+    - { label: "Admin1 Iso", bind: "@.ADMIN1_ISO" }
+    - { label: "Period", bind: "@.PERIOD" }
+    - { label: "Period Start", bind: "@.PERIOD_START" }
+    - { label: "Dimension", bind: "@.DIMENSION" }
+    - { label: "Value", bind: "@.VALUE" }

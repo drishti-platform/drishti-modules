@@ -1,0 +1,44 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The lab-operations Home's panels: tables over the module's BI tables; sensitive columns are never bound here.
+panels:
+  lab-operations-browse:
+    tables: [ lab_instrument ]
+    place: { rows: 12, open: "LBIN" }
+    sutra:
+      kind: table
+      title: "Lab operations: instrument · ${size($.lab_instrument)}"
+      search: false
+      rows: "$.lab_instrument"
+      empty: "No instrument data for the business date"
+      columns:
+        - { label: "Instrument Id", bind: "@.INSTRUMENT_ID" }
+        - { label: "Name", bind: "@.NAME" }
+        - { label: "Instrument Type", bind: "@.INSTRUMENT_TYPE" }
+        - { label: "Lab Site", bind: "@.LAB_SITE" }
+        - { label: "Country Iso2", bind: "@.COUNTRY_ISO2" }
+        - { label: "Commissioned", bind: "@.COMMISSIONED" }
+
+  lab-operations-latest:
+    tables: [ lab_sample ]
+    place: { rows: 12, open: "LBSM" }
+    sutra:
+      kind: table
+      title: "Lab operations: sample · ${size($.lab_sample)}"
+      search: false
+      rows: "$.lab_sample"
+      empty: "No sample data for the business date"
+      columns:
+        - { label: "Sample Id", bind: "@.SAMPLE_ID" }
+        - { label: "Study Ref", bind: "@.STUDY_REF" }
+        - { label: "Sample Type", bind: "@.SAMPLE_TYPE" }
+        - { label: "Collected Date", bind: "@.COLLECTED_DATE" }
+        - { label: "Priority", bind: "@.PRIORITY" }
+        - { label: "Status", bind: "@.STATUS" }

@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: lab-operations
+title: Lab operations
+routes:
+- {id: landing, path: /lab-operations, sutra: lab-operations/landing, function: LAB, title: "Lab operations"}
+- {id: instrument, path: "/lab-operations/instrument/{id}", sutra: lab-operations/instrument, function: LBIN, title: "instrument"}
+- {id: assay, path: "/lab-operations/assay/{id}", sutra: lab-operations/assay, function: LBAS, title: "assay"}
+- {id: sample, path: "/lab-operations/sample/{id}", sutra: lab-operations/sample, function: LBSM, title: "sample"}
+- {id: run, path: "/lab-operations/run/{id}", sutra: lab-operations/run, function: LBRN, title: "run"}
+- {id: qc-result, path: "/lab-operations/qc-result/{id}", sutra: lab-operations/qc-result, function: LBQC, title: "qc-result"}
+menus:
+  - {menu: lab-operations, label: "Lab operations", route: landing, icon: grid, desc: "Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional"}
+home:
+  cards:
+    - {title: "Lab operations", route: landing, cmd: "LAB"}
+api:                         # forwarded as the person to /api/v1/lab-operations/...; nothing else passes
+  proxy:
+    - GET /summary
+    - GET /kind/{kind}
+    - GET /kind/{kind}/{id}

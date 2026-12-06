@@ -1,0 +1,72 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the site kind (command CTSI): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: site
+mnemonic: CTSI
+pack: clinical-trials
+version: '1.0'
+class: fundamental
+status: draft
+title: "a study location"
+description: "A study location. Trial registry (ClinicalTrials.gov public data), sites, arms, and a sponsor's own enrolment as supplied."
+source: clinical-trials
+grain: One row per site per business date, keyed by SITE_ID.
+key: [SITE_ID]
+id-pattern: [^TRL-L-]
+dated-by: business_date
+cadence:
+  frequency: weekly
+  due: to be confirmed
+binding-hint:
+  lake-table: trials.site
+  test-data:
+  - data/testdata/trials/site
+fields:
+- name: SITE_ID
+  type: id
+  presence: required
+  description: "`TRL-L-` + NCT id + `-` + sequence"
+  pattern: ^TRL-L-
+- name: NCT_ID
+  type: code
+  presence: required
+  description: "link to `study`"
+- name: FACILITY
+  type: text
+  presence: required
+  description: "site name (an institution, not a person)"
+- name: CITY
+  type: text
+  presence: optional
+  description: "city"
+- name: COUNTRY_ISO2
+  type: code
+  presence: required
+  description: "link to geography `country`"
+- name: ADMIN1_ISO
+  type: code
+  presence: optional
+  description: "link to geography `admin1` where mappable"
+- name: LAT
+  type: amount
+  presence: optional
+  description: "degrees, when the registry gives it"
+- name: LON
+  type: amount
+  presence: optional
+  description: "degrees"
+- name: SITE_STATUS
+  type: code
+  presence: optional
+  description: "as registered"
+- name: INVESTIGATOR_ROLE
+  type: text
+  presence: optional
+  description: "role only (for example Principal Investigator); never a name"

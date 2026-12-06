@@ -1,0 +1,34 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: landing
+version: 1
+description: "A lab instrument."
+doc:
+  summary: "a lab instrument"
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "LAB"
+  category: "Lab operations"
+  tags: ["instrument", "lab-operations"]
+kind: table
+title: "Lab operations: instrument"
+rows: "$.instrument"
+empty: "No instrument for the business date"
+columns:
+    - { label: "Instrument Id", bind: "@.INSTRUMENT_ID" }
+    - { label: "Name", bind: "@.NAME" }
+    - { label: "Instrument Type", bind: "@.INSTRUMENT_TYPE" }
+    - { label: "Lab Site", bind: "@.LAB_SITE" }
+    - { label: "Country Iso2", bind: "@.COUNTRY_ISO2" }
+    - { label: "Commissioned", bind: "@.COMMISSIONED" }
+    - { label: "Next Calibration", bind: "@.NEXT_CALIBRATION" }

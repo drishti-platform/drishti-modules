@@ -1,0 +1,18 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# What the module reads: kinds and contract ranges, never where they live (the site binds them).
+needs:
+  - {kind: policy, contract: ">=1.0 <2", required: true}
+  - {kind: exposure, contract: ">=1.0 <2", required: true}
+  - {kind: claim, contract: ">=1.0 <2", required: true}
+  - {kind: claim-movement, contract: ">=1.0 <2", required: true}
+  - {kind: treaty, contract: ">=1.0 <2", required: true}
+  - {kind: loss-triangle, contract: ">=1.0 <2", required: true}
+  - {kind: geography-optional, module: geography, contract: ">=1.0 <2", required: false}   # optional join; the feature that needs it says which data was not found

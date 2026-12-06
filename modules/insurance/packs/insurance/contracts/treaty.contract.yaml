@@ -1,0 +1,78 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the treaty kind (command INTR): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: treaty
+mnemonic: INTR
+pack: insurance
+version: '1.0'
+class: fundamental
+status: draft
+title: "a reinsurance treaty"
+description: "A reinsurance treaty. Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties."
+source: insurance
+grain: One row per treaty per business date, keyed by TREATY_ID.
+key: [TREATY_ID]
+id-pattern: [^INS-T-]
+dated-by: business_date
+cadence:
+  frequency: on
+  due: to be confirmed
+binding-hint:
+  lake-table: insurance.treaty
+  test-data:
+  - data/testdata/insurance/treaty
+fields:
+- name: TREATY_ID
+  type: id
+  presence: required
+  description: "`INS-T-` + code"
+  pattern: ^INS-T-
+- name: NAME
+  type: text
+  presence: required
+  description: "treaty name"
+- name: TREATY_TYPE
+  type: code
+  presence: required
+  description: "QUOTA_SHARE, SURPLUS, EXCESS_OF_LOSS, STOP_LOSS, FACULTATIVE"
+- name: REINSURER
+  type: text
+  presence: required
+  description: "reinsurer name (a company)"
+- name: LINE_OF_BUSINESS
+  type: code
+  presence: required
+  description: "lines covered"
+  sensitivity: commercial
+  mask: "row rule"
+- name: INCEPTION_DATE
+  type: date
+  presence: required
+  description: "start"
+- name: EXPIRY_DATE
+  type: date
+  presence: required
+  description: "end"
+- name: SHARE_PCT
+  type: amount
+  presence: optional
+  description: "ceded share as supplied (unit: percent)"
+- name: RETENTION
+  type: amount
+  presence: optional
+  description: "retention as supplied"
+- name: LIMIT
+  type: amount
+  presence: optional
+  description: "limit as supplied"
+- name: CURRENCY_CODE
+  type: code
+  presence: required
+  description: "ISO 4217"

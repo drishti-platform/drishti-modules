@@ -1,0 +1,80 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the claim kind (command INCL): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: claim
+mnemonic: INCL
+pack: insurance
+version: '1.0'
+class: fundamental
+status: draft
+title: "a claim as reported"
+description: "A claim as reported. Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties."
+source: insurance
+grain: One row per claim per business date, keyed by CLAIM_NO.
+key: [CLAIM_NO]
+id-pattern: [^INS-C-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: to be confirmed
+binding-hint:
+  lake-table: insurance.claim
+  test-data:
+  - data/testdata/insurance/claim
+fields:
+- name: CLAIM_ID
+  type: id
+  presence: required
+  description: "`INS-C-` + claim number"
+  pattern: ^INS-C-
+- name: CLAIM_NO
+  type: code
+  presence: required
+  description: "business key"
+- name: POLICY_NO
+  type: code
+  presence: required
+  description: "link to `policy`"
+- name: EXPOSURE_ID
+  type: id
+  presence: optional
+  description: "link to `exposure`"
+- name: CLAIMANT_REF
+  type: id
+  presence: optional
+  description: "pseudonymous claimant token"
+  sensitivity: PII-pseudo
+  mask: "hash"
+- name: LOSS_DATE
+  type: date
+  presence: required
+  description: "date of loss (accident date)"
+- name: REPORTED_DATE
+  type: date
+  presence: required
+  description: "date reported"
+- name: CLAIM_CAUSE
+  type: code
+  presence: optional
+  description: "broad cause code"
+  sensitivity: PII-pseudo
+  mask: "redact"
+- name: STATUS
+  type: code
+  presence: required
+  description: "OPEN, CLOSED, REOPENED, DENIED"
+- name: CLOSED_DATE
+  type: date
+  presence: optional
+  description: "when closed"
+- name: CAT_EVENT
+  type: text
+  presence: optional
+  description: "catastrophe event code as supplied"

@@ -1,0 +1,58 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The clinical-trials pack.
+pack: clinical-trials
+domain: trials
+version: 0.1.0
+code: TRIALS
+title: Clinical trials
+description: "Trial registry (ClinicalTrials.gov public data), sites, arms, and a sponsor's own enrolment as supplied."
+extends:
+- core
+kinds:
+- study
+- site
+- arm
+- enrolment
+sutras: sutras
+mnemonics:
+  CTST:
+    kind: study
+    label: "the registered study"
+  CTSI:
+    kind: site
+    label: "a study location"
+  CTAR:
+    kind: arm
+    label: "an arm of a study with its interventions"
+  CTEN:
+    kind: enrolment
+    label: "enrolment count per site and date (sponsor supplied)"
+connectors:
+  clinical-trials-store:
+    plugin: delta
+    enabled: ${DRISHTI_LAKE_ENABLED:true}
+    kinds:
+    - study
+    - site
+    - arm
+    - enrolment
+    settings:
+      lake: trials
+      lake-tables: trials.study,trials.site,trials.arm,trials.enrolment
+      layout:
+        study:
+          search: true
+        site:
+          search: true
+        arm:
+          search: true
+        enrolment:
+          search: true

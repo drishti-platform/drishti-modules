@@ -1,0 +1,35 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: enrolment
+version: 1
+description: "Enrolment count per site and date (sponsor supplied)."
+doc:
+  summary: "enrolment count per site and date (sponsor supplied)"
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "CTEN"
+  category: "Clinical trials"
+  tags: ["enrolment", "clinical-trials"]
+kind: table
+title: "Clinical trials: enrolment"
+rows: "$.enrolment"
+empty: "No enrolment for the business date"
+columns:
+    - { label: "Enrolment Id", bind: "@.ENROLMENT_ID" }
+    - { label: "Nct Id", bind: "@.NCT_ID" }
+    - { label: "Site Id", bind: "@.SITE_ID" }
+    - { label: "Screened", bind: "@.SCREENED" }
+    - { label: "Enrolled", bind: "@.ENROLLED" }
+    - { label: "Randomised", bind: "@.RANDOMISED" }
+    - { label: "Completed", bind: "@.COMPLETED" }
+    - { label: "Withdrawn", bind: "@.WITHDRAWN" }

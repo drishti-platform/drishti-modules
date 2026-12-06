@@ -1,0 +1,56 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the arm kind (command CTAR): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: arm
+mnemonic: CTAR
+pack: clinical-trials
+version: '1.0'
+class: fundamental
+status: draft
+title: "an arm of a study with its interventions"
+description: "An arm of a study with its interventions. Trial registry (ClinicalTrials.gov public data), sites, arms, and a sponsor's own enrolment as supplied."
+source: clinical-trials
+grain: One row per arm per business date, keyed by ARM_ID.
+key: [ARM_ID]
+id-pattern: [^TRL-A-]
+dated-by: business_date
+cadence:
+  frequency: weekly
+  due: to be confirmed
+binding-hint:
+  lake-table: trials.arm
+  test-data:
+  - data/testdata/trials/arm
+fields:
+- name: ARM_ID
+  type: id
+  presence: required
+  description: "`TRL-A-` + NCT id + `-` + sequence"
+  pattern: ^TRL-A-
+- name: NCT_ID
+  type: code
+  presence: required
+  description: "link to `study`"
+- name: ARM_LABEL
+  type: text
+  presence: required
+  description: "as registered"
+- name: ARM_TYPE
+  type: code
+  presence: optional
+  description: "EXPERIMENTAL, ACTIVE_COMPARATOR, PLACEBO_COMPARATOR, ..."
+- name: INTERVENTIONS
+  type: record list
+  presence: optional
+  description: "`{type, name}` per intervention"
+- name: ARM_ENROLMENT_TARGET
+  type: integer
+  presence: optional
+  description: "only where the sponsor supplies a per-arm target"

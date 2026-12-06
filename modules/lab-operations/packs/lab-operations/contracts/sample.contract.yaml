@@ -1,0 +1,74 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the sample kind (command LBSM): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: sample
+mnemonic: LBSM
+pack: lab-operations
+version: '1.0'
+class: fundamental
+status: draft
+title: "a received sample (pseudonymous)"
+description: "A received sample (pseudonymous). Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional."
+source: lab-operations
+grain: One row per sample per business date, keyed by SAMPLE_ID.
+key: [SAMPLE_ID]
+id-pattern: [^LAB-S-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: to be confirmed
+binding-hint:
+  lake-table: lab.sample
+  test-data:
+  - data/testdata/lab/sample
+fields:
+- name: SAMPLE_ID
+  type: id
+  presence: required
+  description: "`LAB-S-` + sequence"
+  pattern: ^LAB-S-
+- name: SUBJECT_REF
+  type: id
+  presence: optional
+  description: "pseudonymous subject token"
+  sensitivity: PII-pseudo
+  mask: "hash"
+- name: STUDY_REF
+  type: text
+  presence: optional
+  description: "NCT id when the sample belongs to a study (link to clinical-trials `study`)"
+- name: SAMPLE_TYPE
+  type: code
+  presence: required
+  description: "as in assay"
+- name: COLLECTED_DATE
+  type: date
+  presence: optional
+  description: "day precision only"
+- name: RECEIVED_TS
+  type: timestamp
+  presence: required
+  description: "received at the lab"
+- name: PRIORITY
+  type: code
+  presence: optional
+  description: "ROUTINE, URGENT, STAT"
+- name: STATUS
+  type: code
+  presence: required
+  description: "RECEIVED, IN_PROCESS, REPORTED, REJECTED, DISCARDED"
+- name: REJECT_REASON
+  type: code
+  presence: optional
+  description: "when rejected"
+- name: GENOMICS_SAMPLE_ID
+  type: id
+  presence: optional
+  description: "optional link to a genomics module sample"

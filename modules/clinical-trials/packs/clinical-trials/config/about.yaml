@@ -1,0 +1,16 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+about: 1
+intro:
+  generator: tools/generate_clinical_trials.py
+  sources:
+  - {name: "ClinicalTrials.gov API v2 (US National Library of Medicine)", gives: "studies, sites, arms, interventions, enrolment as registered", licence: "US government work; the site asks that the source and retrieval date are stated. Re-check in the audit.", internal-only: false}
+  - {name: "Sponsor enrolment feed (customer)", gives: "actual enrolment per site per date for the sponsor's own studies", licence: "customer data, never committed; the synthetic generator stands in", internal-only: false}
+  - {name: "WHO ICTRP (optional, later)", gives: "registrations from non-US registries", licence: "terms to be confirmed; internal only until checked", internal-only: true}

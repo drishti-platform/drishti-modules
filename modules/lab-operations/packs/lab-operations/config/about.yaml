@@ -1,0 +1,16 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+about: 1
+intro:
+  generator: tools/generate_lab_operations.py
+  sources:
+  - {name: "Synthetic generator (seeded)", gives: "all kinds", licence: "generated; the committed sample", internal-only: false}
+  - {name: "Customer LIMS and instrument exports", gives: "all kinds", licence: "customer data, never committed", internal-only: false}
+  - {name: "Public assay and ontology code lists (LOINC, optional)", gives: "assay code names", licence: "LOINC licence terms must be read before any use; the module does not ship them until checked", internal-only: false}

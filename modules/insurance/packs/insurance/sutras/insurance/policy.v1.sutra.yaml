@@ -1,0 +1,35 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: policy
+version: 1
+description: "A policy as issued."
+doc:
+  summary: "a policy as issued"
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "INPL"
+  category: "Insurance"
+  tags: ["policy", "insurance"]
+kind: table
+title: "Insurance: policy"
+rows: "$.policy"
+empty: "No policy for the business date"
+columns:
+    - { label: "Policy Id", bind: "@.POLICY_ID" }
+    - { label: "Policy No", bind: "@.POLICY_NO" }
+    - { label: "Inception Date", bind: "@.INCEPTION_DATE" }
+    - { label: "Expiry Date", bind: "@.EXPIRY_DATE" }
+    - { label: "Currency Code", bind: "@.CURRENCY_CODE" }
+    - { label: "Sum Insured", bind: "@.SUM_INSURED" }
+    - { label: "Country Iso2", bind: "@.COUNTRY_ISO2" }
+    - { label: "Admin1 Iso", bind: "@.ADMIN1_ISO" }

@@ -1,0 +1,92 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the policy kind (command INPL): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: policy
+mnemonic: INPL
+pack: insurance
+version: '1.0'
+class: fundamental
+status: draft
+title: "a policy as issued"
+description: "A policy as issued. Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties."
+source: insurance
+grain: One row per policy per business date, keyed by POLICY_NO.
+key: [POLICY_NO]
+id-pattern: [^INS-P-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: to be confirmed
+binding-hint:
+  lake-table: insurance.policy
+  test-data:
+  - data/testdata/insurance/policy
+fields:
+- name: POLICY_ID
+  type: id
+  presence: required
+  description: "`INS-P-` + policy number"
+  pattern: ^INS-P-
+- name: POLICY_NO
+  type: code
+  presence: required
+  description: "business key"
+- name: INSURED_NAME
+  type: text
+  presence: required
+  description: "name of the insured"
+  sensitivity: PII
+  mask: "redact"
+- name: LINE_OF_BUSINESS
+  type: code
+  presence: required
+  description: "PROPERTY, MOTOR, LIABILITY, MARINE, HEALTH, LIFE, ..."
+  sensitivity: commercial
+  mask: "row rule"
+- name: BUSINESS_UNIT
+  type: code
+  presence: optional
+  description: "underwriting unit"
+  sensitivity: commercial
+  mask: "row rule"
+- name: INCEPTION_DATE
+  type: date
+  presence: required
+  description: "start of cover"
+- name: EXPIRY_DATE
+  type: date
+  presence: required
+  description: "end of cover"
+- name: CURRENCY_CODE
+  type: code
+  presence: required
+  description: "ISO 4217"
+- name: GROSS_PREMIUM
+  type: amount
+  presence: required
+  description: "written premium as supplied (unit: policy currency)"
+  sensitivity: commercial
+  mask: "row rule"
+- name: SUM_INSURED
+  type: amount
+  presence: optional
+  description: "as supplied"
+- name: COUNTRY_ISO2
+  type: code
+  presence: required
+  description: "link to geography `country`"
+- name: ADMIN1_ISO
+  type: code
+  presence: optional
+  description: "link to geography `admin1`"
+- name: STATUS
+  type: code
+  presence: required
+  description: "IN_FORCE, CANCELLED, EXPIRED, LAPSED"

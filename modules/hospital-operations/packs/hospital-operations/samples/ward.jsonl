@@ -1,0 +1,5 @@
+{"WARD_ID":"HOS-W-H01-W01","FACILITY_ID":"HOS-F-H01","NAME":"Medicine 1","SPECIALTY":"MEDICINE","BED_COUNT":16,"ISOLATION_BEDS":2,"business_date":"2026-12-01","source":"synthetic","loaded_at":"2026-12-01T06:00:00Z"}
+{"WARD_ID":"HOS-W-H01-W02","FACILITY_ID":"HOS-F-H01","NAME":"Surgery 1","SPECIALTY":"SURGERY","BED_COUNT":30,"ISOLATION_BEDS":3,"business_date":"2026-12-01","source":"synthetic","loaded_at":"2026-12-01T06:00:00Z"}
+{"WARD_ID":"HOS-W-H01-W03","FACILITY_ID":"HOS-F-H01","NAME":"Icu 1","SPECIALTY":"ICU","BED_COUNT":8,"ISOLATION_BEDS":1,"business_date":"2026-12-01","source":"synthetic","loaded_at":"2026-12-01T06:00:00Z"}
+{"WARD_ID":"HOS-W-H01-W04","FACILITY_ID":"HOS-F-H01","NAME":"Maternity 1","SPECIALTY":"MATERNITY","BED_COUNT":20,"ISOLATION_BEDS":2,"business_date":"2026-12-01","source":"synthetic","loaded_at":"2026-12-01T06:00:00Z"}
+{"WARD_ID":"HOS-W-H01-W05","FACILITY_ID":"HOS-F-H01","NAME":"Paediatrics 1","SPECIALTY":"PAEDIATRICS","BED_COUNT":12,"ISOLATION_BEDS":1,"business_date":"2026-12-01","source":"synthetic","loaded_at":"2026-12-01T06:00:00Z"}

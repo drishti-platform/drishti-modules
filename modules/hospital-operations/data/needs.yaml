@@ -1,0 +1,19 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# What the module reads: kinds and contract ranges, never where they live (the site binds them).
+needs:
+  - {kind: facility, contract: ">=1.0 <2", required: true}
+  - {kind: ward, contract: ">=1.0 <2", required: true}
+  - {kind: bed-census, contract: ">=1.0 <2", required: true}
+  - {kind: admission, contract: ">=1.0 <2", required: true}
+  - {kind: waiting-time, contract: ">=1.0 <2", required: true}
+  - {kind: theatre-session, contract: ">=1.0 <2", required: true}
+  - {kind: staffing, contract: ">=1.0 <2", required: true}
+  - {kind: geography-optional, module: geography, contract: ">=1.0 <2", required: false}   # optional join; the feature that needs it says which data was not found

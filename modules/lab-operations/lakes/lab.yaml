@@ -1,0 +1,55 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The lab lake of the lab-operations module: its tables live in ${lake.root}/<domain>/<kind> (named by the app's [lake.lab] section).
+lake: lab
+format: delta
+root: ${lake.data.dir:${drishti.data.dir}}/delta/lab
+defaults: {load-mode: replace}
+tables:
+  lab.instrument:
+    uri: "${lake.root}/lab/instrument"
+    format: delta
+    contract: instrument@1
+    id: INSTRUMENT_ID
+    partition-by: [business_date]
+    promote: [INSTRUMENT_ID, NAME, INSTRUMENT_TYPE, LAB_SITE, COUNTRY_ISO2]
+    retention: 400
+  lab.assay:
+    uri: "${lake.root}/lab/assay"
+    format: delta
+    contract: assay@1
+    id: ASSAY_ID
+    partition-by: [business_date]
+    promote: [ASSAY_ID, ASSAY_CODE, NAME, CATEGORY, SAMPLE_TYPE, INSTRUMENT_TYPE]
+    retention: 400
+  lab.sample:
+    uri: "${lake.root}/lab/sample"
+    format: delta
+    contract: sample@1
+    id: SAMPLE_ID
+    partition-by: [business_date]
+    promote: [SAMPLE_ID, STUDY_REF, SAMPLE_TYPE, PRIORITY, STATUS, REJECT_REASON, GENOMICS_SAMPLE_ID]
+    retention: 400
+  lab.run:
+    uri: "${lake.root}/lab/run"
+    format: delta
+    contract: run@1
+    id: RUN_ID
+    partition-by: [business_date]
+    promote: [RUN_ID, INSTRUMENT_ID, ASSAY_CODE, STATUS, FAIL_REASON]
+    retention: 400
+  lab.qc-result:
+    uri: "${lake.root}/lab/qc-result"
+    format: delta
+    contract: qc-result@1
+    id: QC_ID
+    partition-by: [business_date]
+    promote: [QC_ID, RUN_ID, INSTRUMENT_ID, ASSAY_CODE, CONTROL_LEVEL, UNIT, RESULT]
+    retention: 400

@@ -1,0 +1,35 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: vaccination
+version: 1
+description: "Vaccination coverage by region and year."
+doc:
+  summary: "vaccination coverage by region and year"
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "PHVC"
+  category: "Public health"
+  tags: ["vaccination", "public-health"]
+kind: table
+title: "Public health: vaccination"
+rows: "$.vaccination"
+empty: "No vaccination for the business date"
+columns:
+    - { label: "Vacc Id", bind: "@.VACC_ID" }
+    - { label: "Vaccine Code", bind: "@.VACCINE_CODE" }
+    - { label: "Country Iso2", bind: "@.COUNTRY_ISO2" }
+    - { label: "Admin1 Iso", bind: "@.ADMIN1_ISO" }
+    - { label: "Year", bind: "@.YEAR" }
+    - { label: "Coverage Pct", bind: "@.COVERAGE_PCT" }
+    - { label: "Target Population", bind: "@.TARGET_POPULATION" }
+    - { label: "Coverage Source", bind: "@.COVERAGE_SOURCE" }

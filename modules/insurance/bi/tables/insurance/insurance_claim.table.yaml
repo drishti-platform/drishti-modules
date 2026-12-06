@@ -1,0 +1,31 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.insurance_claim
+version: 1.0.0
+title: "Insurance: claim"
+description: "The claim kind of the insurance module (sensitive columns are masked by the pack)."
+endorsement: draft
+tags: [insurance]
+from: { kind: claim, connector: insurance-store }
+columns:
+  CLAIM_ID: { path: "$.CLAIM_ID", type: string }
+  CLAIM_NO: { path: "$.CLAIM_NO", type: string }
+  POLICY_NO: { path: "$.POLICY_NO", type: string }
+  EXPOSURE_ID: { path: "$.EXPOSURE_ID", type: string }
+  CLAIMANT_REF: { path: "$.CLAIMANT_REF", type: string }
+  LOSS_DATE: { path: "$.LOSS_DATE", type: date }
+  REPORTED_DATE: { path: "$.REPORTED_DATE", type: date }
+  CLAIM_CAUSE: { path: "$.CLAIM_CAUSE", type: string }
+  STATUS: { path: "$.STATUS", type: string }
+  CLOSED_DATE: { path: "$.CLOSED_DATE", type: date }
+  CAT_EVENT: { path: "$.CAT_EVENT", type: string }
+refresh: { on-load: true }
+materialize: on-load

@@ -1,0 +1,28 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.lab_run
+version: 1.0.0
+title: "Lab operations: run"
+description: "The run kind of the lab-operations module (sensitive columns are masked by the pack)."
+endorsement: draft
+tags: [lab-operations]
+from: { kind: run, connector: lab-operations-store }
+columns:
+  RUN_ID: { path: "$.RUN_ID", type: string }
+  INSTRUMENT_ID: { path: "$.INSTRUMENT_ID", type: string }
+  ASSAY_CODE: { path: "$.ASSAY_CODE", type: string }
+  SAMPLE_COUNT: { path: "$.SAMPLE_COUNT", type: integer }
+  START_TS: { path: "$.START_TS", type: timestamp }
+  END_TS: { path: "$.END_TS", type: timestamp }
+  STATUS: { path: "$.STATUS", type: string }
+  FAIL_REASON: { path: "$.FAIL_REASON", type: string }
+refresh: { on-load: true }
+materialize: on-load

@@ -1,0 +1,14 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Calc functions of the insurance module: plain arithmetic on supplied figures; none is a model, forecast or valuation.
+functions:
+  - {name: loss_ratio, signature: "loss_ratio(incurred, premium)", about: "supplied incurred over supplied premium, as a fraction (an observed ratio, not a forecast)", example: "loss_ratio(AMOUNT, GROSS_PREMIUM)"}
+  - {name: age_to_age, signature: "age_to_age(cell, previous_cell)", about: "the observed ratio of a triangle cell to the one before it in the same row; no factor is selected or projected", example: "age_to_age(AMOUNT, previous)"}
+  - {name: cumulate, signature: "cumulate(amount)", about: "running total of supplied movements along a period", example: "cumulate(AMOUNT)"}

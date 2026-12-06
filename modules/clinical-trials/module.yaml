@@ -1,0 +1,61 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The clinical-trials module's manifest (docs/architecture/KERNEL_AND_MODULES.md section 3.3): content only, no server part.
+format: 1
+id: clinical-trials
+version: 0.1.0
+title: Clinical trials
+about: "Trial registry (ClinicalTrials.gov public data), sites, arms, and a sponsor's own enrolment as supplied"
+domain: trials
+origin: first-party
+publisher: {id: drishti, name: Ashutosh Sinha}
+licence: {feature: clinical-trials}
+kernel: '>=0.7 <1.0'
+rachana: '>=1.0'
+contracts: '>=1.0'
+plugin-api: '>=2.0'
+elements: '>=3.6 <4'
+provides:
+  kinds:
+    clinical-trials:
+    - study
+    - site
+    - arm
+    - enrolment
+packs:
+  folder: packs
+  list:
+  - clinical-trials
+data:
+  needs: data/needs.yaml
+landing: home:trials-portfolio   # the Trials portfolio
+api:
+  prefix: clinical-trials
+console:
+  plugin: console/plugin.yaml
+functions:                      # the command-bar words: the landing word and one mnemonic per kind
+- TRIALS
+- CTST
+- CTSI
+- CTAR
+- CTEN
+calc: calc/functions.yaml    # calc functions (plain arithmetic on supplied figures, never a model)
+cli: [cli/clinical_trials_cli.py]      # the CLI group `clinical-trials` (register(groups, srv, ctx))
+genui: genui/tools.yaml        # read-only GenUI / MCP tool suggestions
+lenses: lenses/clinical-trials.yaml
+homes: homes/clinical-trials
+bi: bi
+lakes: lakes/trials.yaml
+glossary: docs/glossary.yaml
+docs:
+  readme: README.md
+  help: docs/help.yaml
+  guides: [docs/GUIDE.md, docs/DATA_GUIDE.md]
+resources: {memory-mb: 64}

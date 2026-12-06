@@ -1,0 +1,31 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: hospital-operations
+version: 1.0.0
+title: "Hospital operations"
+description: "Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables."
+endorsement: draft
+tags: [hospital-operations]
+tables:
+  facility: { table: bi.hospital_facility, role: dimension }
+  ward: { table: bi.hospital_ward, role: dimension }
+  bed_census: { table: bi.hospital_bed_census, role: fact }
+  admission: { table: bi.hospital_admission, role: fact }
+  waiting_time: { table: bi.hospital_waiting_time, role: fact }
+  theatre_session: { table: bi.hospital_theatre_session, role: fact }
+  staffing: { table: bi.hospital_staffing, role: fact }
+measures:
+  Beds open: { expr: "sum(bed_census.BEDS_OPEN)", description: "Supplied figures only: sum(bed-census.BEDS_OPEN)" }
+  Beds occupied: { expr: "sum(bed_census.BEDS_OCCUPIED)", description: "Supplied figures only: sum(bed-census.BEDS_OCCUPIED)" }
+  Occupancy %: { expr: "ratio(sum(bed_census.BEDS_OCCUPIED), sum(bed_census.BEDS_OPEN))", description: "Supplied figures only: ratio(sum(bed-census.BEDS_OCCUPIED), sum(bed-census.BEDS_OPEN))" }
+  Waiting: { expr: "sum(waiting_time.WAITING_COUNT)", description: "Supplied figures only: sum(waiting-time.WAITING_COUNT)" }
+  Staffing cover: { expr: "ratio(sum(staffing.ACTUAL_FTE), sum(staffing.PLANNED_FTE))", description: "Supplied figures only: ratio(sum(staffing.ACTUAL_FTE), sum(staffing.PLANNED_FTE))" }
+  Theatre use: { expr: "ratio(sum(theatre_session.USED_MIN), sum(theatre_session.PLANNED_MIN))", description: "Supplied figures only: ratio(sum(theatre-session.USED_MIN), sum(theatre-session.PLANNED_MIN))" }

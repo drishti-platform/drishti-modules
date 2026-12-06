@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: insurance
+title: Insurance
+routes:
+- {id: landing, path: /insurance, sutra: insurance/landing, function: INSBOOK, title: "Insurance"}
+- {id: policy, path: "/insurance/policy/{id}", sutra: insurance/policy, function: INPL, title: "policy"}
+- {id: exposure, path: "/insurance/exposure/{id}", sutra: insurance/exposure, function: INEX, title: "exposure"}
+- {id: claim, path: "/insurance/claim/{id}", sutra: insurance/claim, function: INCL, title: "claim"}
+- {id: claim-movement, path: "/insurance/claim-movement/{id}", sutra: insurance/claim-movement, function: INCM, title: "claim-movement"}
+- {id: treaty, path: "/insurance/treaty/{id}", sutra: insurance/treaty, function: INTR, title: "treaty"}
+- {id: loss-triangle, path: "/insurance/loss-triangle/{id}", sutra: insurance/loss-triangle, function: INLT, title: "loss-triangle"}
+menus:
+  - {menu: insurance, label: "Insurance", route: landing, icon: grid, desc: "Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties"}
+home:
+  cards:
+    - {title: "Insurance", route: landing, cmd: "INSBOOK"}
+api:                         # forwarded as the person to /api/v1/insurance/...; nothing else passes
+  proxy:
+    - GET /summary
+    - GET /kind/{kind}
+    - GET /kind/{kind}/{id}

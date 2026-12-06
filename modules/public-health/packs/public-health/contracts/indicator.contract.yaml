@@ -1,0 +1,60 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the indicator kind (command PHIN): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: indicator
+mnemonic: PHIN
+pack: public-health
+version: '1.0'
+class: fundamental
+status: draft
+title: "an indicator definition"
+description: "An indicator definition. Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography."
+source: public-health
+grain: One row per indicator per business date, keyed by INDICATOR_CODE.
+key: [INDICATOR_CODE]
+id-pattern: [^PH-I-]
+dated-by: business_date
+cadence:
+  frequency: quarterly
+  due: to be confirmed
+binding-hint:
+  lake-table: phealth.indicator
+  test-data:
+  - data/testdata/phealth/indicator
+fields:
+- name: INDICATOR_ID
+  type: id
+  presence: required
+  description: "`PH-I-` + code"
+  pattern: ^PH-I-
+- name: INDICATOR_CODE
+  type: code
+  presence: required
+  description: "source code (for example WHO `WHOSIS_000001`); business key"
+- name: NAME
+  type: text
+  presence: required
+  description: "indicator name"
+- name: THEME
+  type: code
+  presence: required
+  description: "MORTALITY, DISEASE, IMMUNISATION, RISK_FACTORS, SYSTEMS, ..."
+- name: UNIT
+  type: code
+  presence: required
+  description: "unit as published (per 100,000, percent, years, ...)"
+- name: DEFINITION
+  type: text
+  presence: optional
+  description: "definition text"
+- name: SOURCE_URL
+  type: text
+  presence: optional
+  description: "where the definition is published"

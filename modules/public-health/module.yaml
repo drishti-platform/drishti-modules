@@ -1,0 +1,63 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The public-health module's manifest (docs/architecture/KERNEL_AND_MODULES.md section 3.3): content only, no server part.
+format: 1
+id: public-health
+version: 0.1.0
+title: Public health
+about: "Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography"
+domain: phealth
+origin: first-party
+publisher: {id: drishti, name: Ashutosh Sinha}
+licence: {feature: public-health}
+kernel: '>=0.7 <1.0'
+rachana: '>=1.0'
+contracts: '>=1.0'
+plugin-api: '>=2.0'
+elements: '>=3.6 <4'
+requires:
+  geography: '>=0.1 <1'
+provides:
+  kinds:
+    public-health:
+    - indicator
+    - indicator-value
+    - surveillance-count
+    - vaccination
+packs:
+  folder: packs
+  list:
+  - public-health
+data:
+  needs: data/needs.yaml
+landing: home:phealth-overview   # the Public health overview
+api:
+  prefix: public-health
+console:
+  plugin: console/plugin.yaml
+functions:                      # the command-bar words: the landing word and one mnemonic per kind
+- PHEALTH
+- PHIN
+- PHIV
+- PHSC
+- PHVC
+calc: calc/functions.yaml    # calc functions (plain arithmetic on supplied figures, never a model)
+cli: [cli/public_health_cli.py]      # the CLI group `public-health` (register(groups, srv, ctx))
+genui: genui/tools.yaml        # read-only GenUI / MCP tool suggestions
+lenses: lenses/public-health.yaml
+homes: homes/public-health
+bi: bi
+lakes: lakes/phealth.yaml
+glossary: docs/glossary.yaml
+docs:
+  readme: README.md
+  help: docs/help.yaml
+  guides: [docs/GUIDE.md, docs/DATA_GUIDE.md]
+resources: {memory-mb: 64}

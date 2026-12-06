@@ -1,0 +1,68 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the waiting-time kind (command HOWT): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: waiting-time
+mnemonic: HOWT
+pack: hospital-operations
+version: '1.0'
+class: fundamental
+status: draft
+title: "waiting list position summary per specialty"
+description: "Waiting list position summary per specialty. Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables."
+source: hospital-operations
+grain: One row per waiting-time per business date, keyed by FACILITY_ID + SPECIALTY + business_date.
+key: [FACILITY_ID, SPECIALTY]
+id-pattern: [^HOS-T-]
+dated-by: business_date
+cadence:
+  frequency: weekly
+  due: to be confirmed
+binding-hint:
+  lake-table: hospital.waiting-time
+  test-data:
+  - data/testdata/hospital/waiting-time
+fields:
+- name: WAIT_ID
+  type: id
+  presence: required
+  description: "`HOS-T-` + facility + specialty + date"
+  pattern: ^HOS-T-
+- name: FACILITY_ID
+  type: id
+  presence: required
+  description: "link to `facility`"
+- name: SPECIALTY
+  type: code
+  presence: required
+  description: "specialty"
+- name: PATHWAY
+  type: code
+  presence: required
+  description: "ELECTIVE, EMERGENCY_DEPT, DIAGNOSTIC, CANCER"
+- name: WAITING_COUNT
+  type: integer
+  presence: required
+  description: "people waiting"
+- name: MEDIAN_WAIT_DAYS
+  type: amount
+  presence: optional
+  description: "as supplied (unit: day)"
+- name: P90_WAIT_DAYS
+  type: amount
+  presence: optional
+  description: "as supplied (unit: day)"
+- name: OVER_TARGET_COUNT
+  type: integer
+  presence: optional
+  description: "waiting longer than target"
+- name: TARGET_DAYS
+  type: integer
+  presence: optional
+  description: "the standard that applies"

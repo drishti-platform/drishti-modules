@@ -1,0 +1,35 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: exposure
+version: 1
+description: "A covered risk or location on a policy."
+doc:
+  summary: "a covered risk or location on a policy"
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "INEX"
+  category: "Insurance"
+  tags: ["exposure", "insurance"]
+kind: table
+title: "Insurance: exposure"
+rows: "$.exposure"
+empty: "No exposure for the business date"
+columns:
+    - { label: "Exposure Id", bind: "@.EXPOSURE_ID" }
+    - { label: "Policy No", bind: "@.POLICY_NO" }
+    - { label: "Exposure Type", bind: "@.EXPOSURE_TYPE" }
+    - { label: "Description", bind: "@.DESCRIPTION" }
+    - { label: "Insured Value", bind: "@.INSURED_VALUE" }
+    - { label: "Deductible", bind: "@.DEDUCTIBLE" }
+    - { label: "Country Iso2", bind: "@.COUNTRY_ISO2" }
+    - { label: "Admin1 Iso", bind: "@.ADMIN1_ISO" }

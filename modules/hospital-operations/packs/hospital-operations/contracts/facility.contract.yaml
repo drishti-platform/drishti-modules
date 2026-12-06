@@ -1,0 +1,68 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the facility kind (command HOFA): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: facility
+mnemonic: HOFA
+pack: hospital-operations
+version: '1.0'
+class: fundamental
+status: draft
+title: "a hospital or site"
+description: "A hospital or site. Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables."
+source: hospital-operations
+grain: One row per facility per business date, keyed by FACILITY_ID.
+key: [FACILITY_ID]
+id-pattern: [^HOS-F-]
+dated-by: business_date
+cadence:
+  frequency: on
+  due: to be confirmed
+binding-hint:
+  lake-table: hospital.facility
+  test-data:
+  - data/testdata/hospital/facility
+fields:
+- name: FACILITY_ID
+  type: id
+  presence: required
+  description: "`HOS-F-` + code (`^HOS-F-[A-Z0-9]{3,8}$`)"
+  pattern: ^HOS-F-
+- name: NAME
+  type: text
+  presence: required
+  description: "facility name"
+- name: FACILITY_TYPE
+  type: code
+  presence: required
+  description: "ACUTE, SPECIALIST, COMMUNITY, MENTAL_HEALTH"
+- name: COUNTRY_ISO2
+  type: code
+  presence: required
+  description: "link to geography `country`"
+- name: ADMIN1_ISO
+  type: code
+  presence: optional
+  description: "link to geography `admin1`"
+- name: LAT
+  type: amount
+  presence: optional
+  description: "degrees"
+- name: LON
+  type: amount
+  presence: optional
+  description: "degrees"
+- name: LICENSED_BEDS
+  type: integer
+  presence: optional
+  description: "licensed bed count"
+- name: TZ_NAME
+  type: text
+  presence: optional
+  description: "IANA time zone"

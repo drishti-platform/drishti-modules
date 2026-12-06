@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: public-health
+version: 1.0.0
+title: "Public health"
+description: "Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography."
+endorsement: draft
+tags: [public-health]
+tables:
+  indicator: { table: bi.phealth_indicator, role: dimension }
+  indicator_value: { table: bi.phealth_indicator_value, role: dimension }
+  surveillance_count: { table: bi.phealth_surveillance_count, role: fact }
+  vaccination: { table: bi.phealth_vaccination, role: dimension }
+measures:
+  Indicators: { expr: "count(indicator)", description: "Supplied figures only: count(indicator)" }
+  Indicator values: { expr: "count(indicator_value)", description: "Supplied figures only: count(indicator-value)" }
+  Cases: { expr: "sum(surveillance_count.CASES)", description: "Supplied figures only: sum(surveillance-count.CASES)" }
+  Deaths: { expr: "sum(surveillance_count.DEATHS)", description: "Supplied figures only: sum(surveillance-count.DEATHS)" }
+  Average coverage %: { expr: "avg(vaccination.COVERAGE_PCT)", description: "Supplied figures only: avg(vaccination.COVERAGE_PCT)" }

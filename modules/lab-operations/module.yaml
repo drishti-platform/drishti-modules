@@ -1,0 +1,63 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The lab-operations module's manifest (docs/architecture/KERNEL_AND_MODULES.md section 3.3): content only, no server part.
+format: 1
+id: lab-operations
+version: 0.1.0
+title: Lab operations
+about: "Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional"
+domain: lab
+origin: first-party
+publisher: {id: drishti, name: Ashutosh Sinha}
+licence: {feature: lab-operations}
+kernel: '>=0.7 <1.0'
+rachana: '>=1.0'
+contracts: '>=1.0'
+plugin-api: '>=2.0'
+elements: '>=3.6 <4'
+provides:
+  kinds:
+    lab-operations:
+    - instrument
+    - assay
+    - sample
+    - run
+    - qc-result
+packs:
+  folder: packs
+  list:
+  - lab-operations
+data:
+  needs: data/needs.yaml
+landing: home:lab-throughput   # the Lab throughput board
+api:
+  prefix: lab-operations
+console:
+  plugin: console/plugin.yaml
+functions:                      # the command-bar words: the landing word and one mnemonic per kind
+- LAB
+- LBIN
+- LBAS
+- LBSM
+- LBRN
+- LBQC
+calc: calc/functions.yaml    # calc functions (plain arithmetic on supplied figures, never a model)
+cli: [cli/lab_operations_cli.py]      # the CLI group `lab-operations` (register(groups, srv, ctx))
+genui: genui/tools.yaml        # read-only GenUI / MCP tool suggestions
+lenses: lenses/lab-operations.yaml
+homes: homes/lab-operations
+bi: bi
+lakes: lakes/lab.yaml
+glossary: docs/glossary.yaml
+docs:
+  readme: README.md
+  help: docs/help.yaml
+  guides: [docs/GUIDE.md, docs/DATA_GUIDE.md]
+resources: {memory-mb: 64}

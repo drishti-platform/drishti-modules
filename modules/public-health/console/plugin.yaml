@@ -1,0 +1,28 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: public-health
+title: Public health
+routes:
+- {id: landing, path: /public-health, sutra: public-health/landing, function: PHEALTH, title: "Public health"}
+- {id: indicator, path: "/public-health/indicator/{id}", sutra: public-health/indicator, function: PHIN, title: "indicator"}
+- {id: indicator-value, path: "/public-health/indicator-value/{id}", sutra: public-health/indicator-value, function: PHIV, title: "indicator-value"}
+- {id: surveillance-count, path: "/public-health/surveillance-count/{id}", sutra: public-health/surveillance-count, function: PHSC, title: "surveillance-count"}
+- {id: vaccination, path: "/public-health/vaccination/{id}", sutra: public-health/vaccination, function: PHVC, title: "vaccination"}
+menus:
+  - {menu: public-health, label: "Public health", route: landing, icon: grid, desc: "Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography"}
+home:
+  cards:
+    - {title: "Public health", route: landing, cmd: "PHEALTH"}
+api:                         # forwarded as the person to /api/v1/public-health/...; nothing else passes
+  proxy:
+    - GET /summary
+    - GET /kind/{kind}
+    - GET /kind/{kind}/{id}

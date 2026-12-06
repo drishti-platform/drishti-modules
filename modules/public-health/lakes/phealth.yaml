@@ -1,0 +1,47 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The phealth lake of the public-health module: its tables live in ${lake.root}/<domain>/<kind> (named by the app's [lake.phealth] section).
+lake: phealth
+format: delta
+root: ${lake.data.dir:${drishti.data.dir}}/delta/phealth
+defaults: {load-mode: replace}
+tables:
+  phealth.indicator:
+    uri: "${lake.root}/phealth/indicator"
+    format: delta
+    contract: indicator@1
+    id: INDICATOR_ID
+    partition-by: [business_date]
+    promote: [INDICATOR_ID, INDICATOR_CODE, NAME, THEME, UNIT, DEFINITION, SOURCE_URL]
+    retention: 400
+  phealth.indicator-value:
+    uri: "${lake.root}/phealth/indicator-value"
+    format: delta
+    contract: indicator-value@1
+    id: VALUE_ID
+    partition-by: [business_date]
+    promote: [VALUE_ID, INDICATOR_CODE, COUNTRY_ISO2, ADMIN1_ISO, PERIOD, DIMENSION]
+    retention: 400
+  phealth.surveillance-count:
+    uri: "${lake.root}/phealth/surveillance-count"
+    format: delta
+    contract: surveillance-count@1
+    id: COUNT_ID
+    partition-by: [business_date]
+    promote: [COUNT_ID, DISEASE_CODE, DISEASE_NAME, COUNTRY_ISO2, ADMIN1_ISO, DATA_STATUS]
+    retention: 400
+  phealth.vaccination:
+    uri: "${lake.root}/phealth/vaccination"
+    format: delta
+    contract: vaccination@1
+    id: VACC_ID
+    partition-by: [business_date]
+    promote: [VACC_ID, VACCINE_CODE, COUNTRY_ISO2, ADMIN1_ISO, COVERAGE_SOURCE]
+    retention: 400

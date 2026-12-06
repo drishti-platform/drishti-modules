@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The hospital-operations Home, made from the generic Home template (docs/architecture/ROLE_HOME_SUTRAS.md 7).
+home: hospital-operations
+title: Hospital operations
+description: "Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables"
+modules: [ hospital-operations ]
+template: home@1
+arrange: allow
+measures: hospital-operations.measures.yaml
+layout: board
+layouts:
+  board:
+    columns: [6, 6]
+    areas:
+      - "main side"
+      - "attention freshness"
+    panels:
+      main: [ hospital-operations-browse ]
+      side: [ hospital-operations-latest ]
+      attention: [ exceptions, needs ]
+      freshness: [ health ]

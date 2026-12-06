@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the enrolment kind (command CTEN): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: enrolment
+mnemonic: CTEN
+pack: clinical-trials
+version: '1.0'
+class: fundamental
+status: draft
+title: "enrolment count per site and date (sponsor supplied)"
+description: "Enrolment count per site and date (sponsor supplied). Trial registry (ClinicalTrials.gov public data), sites, arms, and a sponsor's own enrolment as supplied."
+source: clinical-trials
+grain: One row per enrolment per business date, keyed by NCT_ID + SITE_ID + business_date.
+key: [NCT_ID, SITE_ID]
+id-pattern: [^TRL-E-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: to be confirmed
+binding-hint:
+  lake-table: trials.enrolment
+  test-data:
+  - data/testdata/trials/enrolment
+fields:
+- name: ENROLMENT_ID
+  type: id
+  presence: required
+  description: "`TRL-E-` + site id + `-` + date"
+  pattern: ^TRL-E-
+- name: NCT_ID
+  type: code
+  presence: required
+  description: "link to `study`"
+- name: SITE_ID
+  type: id
+  presence: required
+  description: "link to `site`"
+- name: SCREENED
+  type: integer
+  presence: optional
+  description: "cumulative screened"
+- name: ENROLLED
+  type: integer
+  presence: required
+  description: "cumulative enrolled"
+- name: RANDOMISED
+  type: integer
+  presence: optional
+  description: "cumulative randomised"
+- name: COMPLETED
+  type: integer
+  presence: optional
+  description: "cumulative completed"
+- name: WITHDRAWN
+  type: integer
+  presence: optional
+  description: "cumulative withdrawn"
+- name: SITE_TARGET
+  type: integer
+  presence: optional
+  description: "site target as supplied"
+  sensitivity: commercial
+  mask: "row rule"

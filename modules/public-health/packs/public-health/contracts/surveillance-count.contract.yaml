@@ -1,0 +1,72 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the surveillance-count kind (command PHSC): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: surveillance-count
+mnemonic: PHSC
+pack: public-health
+version: '1.0'
+class: fundamental
+status: draft
+title: "weekly disease counts by region"
+description: "Weekly disease counts by region. Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography."
+source: public-health
+grain: One row per surveillance-count per business date, keyed by DISEASE_CODE + COUNTRY_ISO2 + ADMIN1_ISO + WEEK_START.
+key: [DISEASE_CODE, COUNTRY_ISO2, ADMIN1_ISO, WEEK_START]
+id-pattern: [^PH-C-]
+dated-by: business_date
+cadence:
+  frequency: weekly
+  due: to be confirmed
+binding-hint:
+  lake-table: phealth.surveillance-count
+  test-data:
+  - data/testdata/phealth/surveillance-count
+fields:
+- name: COUNT_ID
+  type: id
+  presence: required
+  description: "`PH-C-` + disease + place + week"
+  pattern: ^PH-C-
+- name: DISEASE_CODE
+  type: code
+  presence: required
+  description: "disease code (local list; ICD-10 chapter where known)"
+- name: DISEASE_NAME
+  type: text
+  presence: required
+  description: "disease name"
+- name: COUNTRY_ISO2
+  type: code
+  presence: required
+  description: "link to geography `country`"
+- name: ADMIN1_ISO
+  type: code
+  presence: optional
+  description: "link to geography `admin1`"
+- name: WEEK_START
+  type: date
+  presence: required
+  description: "Monday of the epidemiological week"
+- name: CASES
+  type: integer
+  presence: optional
+  description: "reported cases"
+- name: DEATHS
+  type: integer
+  presence: optional
+  description: "reported deaths"
+- name: SUPPRESSED
+  type: flag
+  presence: optional
+  description: "true when withheld"
+- name: DATA_STATUS
+  type: code
+  presence: optional
+  description: "PROVISIONAL or FINAL as published"

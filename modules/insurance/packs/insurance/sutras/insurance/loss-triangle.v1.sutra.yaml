@@ -1,0 +1,33 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: loss-triangle
+version: 1
+description: "A development triangle cell (derived: aggregation of supplied claim movements)."
+doc:
+  summary: "a development triangle cell (derived: aggregation of supplied claim movements)"
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "INLT"
+  category: "Insurance"
+  tags: ["loss-triangle", "insurance"]
+kind: table
+title: "Insurance: loss-triangle"
+rows: "$.loss-triangle"
+empty: "No loss-triangle for the business date"
+columns:
+    - { label: "Cell Id", bind: "@.CELL_ID" }
+    - { label: "Accident Period", bind: "@.ACCIDENT_PERIOD" }
+    - { label: "Development Period", bind: "@.DEVELOPMENT_PERIOD" }
+    - { label: "Basis", bind: "@.BASIS" }
+    - { label: "Claim Count", bind: "@.CLAIM_COUNT" }
+    - { label: "Currency Code", bind: "@.CURRENCY_CODE" }

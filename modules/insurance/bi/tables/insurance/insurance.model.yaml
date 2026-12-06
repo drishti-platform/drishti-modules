@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: insurance
+version: 1.0.0
+title: "Insurance"
+description: "Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties."
+endorsement: draft
+tags: [insurance]
+tables:
+  policy: { table: bi.insurance_policy, role: dimension }
+  exposure: { table: bi.insurance_exposure, role: dimension }
+  claim: { table: bi.insurance_claim, role: dimension }
+  claim_movement: { table: bi.insurance_claim_movement, role: fact }
+  treaty: { table: bi.insurance_treaty, role: dimension }
+  loss_triangle: { table: bi.insurance_loss_triangle, role: dimension }
+measures:
+  Policies: { expr: "count(policy)", description: "Supplied figures only: count(policy)" }
+  Gross premium: { expr: "sum(policy.GROSS_PREMIUM)", description: "Supplied figures only: sum(policy.GROSS_PREMIUM)" }
+  Sum insured: { expr: "sum(exposure.INSURED_VALUE)", description: "Supplied figures only: sum(exposure.INSURED_VALUE)" }
+  Claims: { expr: "count(claim)", description: "Supplied figures only: count(claim)" }
+  Paid: { expr: "sum(claim_movement.AMOUNT where MOVEMENT_TYPE in (\"PAID_INDEMNITY\",\"PAID_EXPENSE\"))", description: "Supplied figures only: sum(claim-movement.AMOUNT where MOVEMENT_TYPE in (\"PAID_INDEMNITY\",\"PAID_EXPENSE\"))" }
+  Triangle amount: { expr: "sum(loss_triangle.AMOUNT)", description: "Supplied figures only: sum(loss-triangle.AMOUNT)" }

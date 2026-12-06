@@ -1,0 +1,65 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The lab-operations pack.
+pack: lab-operations
+domain: lab
+version: 0.1.0
+code: LAB
+title: Lab operations
+description: "Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional."
+extends:
+- core
+kinds:
+- instrument
+- assay
+- sample
+- run
+- qc-result
+sutras: sutras
+mnemonics:
+  LBIN:
+    kind: instrument
+    label: "a lab instrument"
+  LBAS:
+    kind: assay
+    label: "an assay or test definition"
+  LBSM:
+    kind: sample
+    label: "a received sample (pseudonymous)"
+  LBRN:
+    kind: run
+    label: "an assay run on an instrument"
+  LBQC:
+    kind: qc-result
+    label: "a quality-control measurement on a run"
+connectors:
+  lab-operations-store:
+    plugin: delta
+    enabled: ${DRISHTI_LAKE_ENABLED:true}
+    kinds:
+    - instrument
+    - assay
+    - sample
+    - run
+    - qc-result
+    settings:
+      lake: lab
+      lake-tables: lab.instrument,lab.assay,lab.sample,lab.run,lab.qc-result
+      layout:
+        instrument:
+          search: true
+        assay:
+          search: true
+        sample:
+          search: true
+        run:
+          search: true
+        qc-result:
+          search: true

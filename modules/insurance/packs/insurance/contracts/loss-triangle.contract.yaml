@@ -1,0 +1,68 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the loss-triangle kind (command INLT): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: loss-triangle
+mnemonic: INLT
+pack: insurance
+version: '1.0'
+class: fundamental
+status: draft
+title: "a development triangle cell (derived: aggregation of supplied claim movements)"
+description: "A development triangle cell (derived: aggregation of supplied claim movements). Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties."
+source: insurance
+grain: One row per loss-triangle per business date, keyed by LINE_OF_BUSINESS + ACCIDENT_PERIOD + DEVELOPMENT_PERIOD + BASIS.
+key: [LINE_OF_BUSINESS, ACCIDENT_PERIOD, DEVELOPMENT_PERIOD, BASIS]
+id-pattern: [^INS-L-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: to be confirmed
+binding-hint:
+  lake-table: insurance.loss-triangle
+  test-data:
+  - data/testdata/insurance/loss-triangle
+fields:
+- name: CELL_ID
+  type: id
+  presence: required
+  description: "`INS-L-` + line + accident period + development period + basis"
+  pattern: ^INS-L-
+- name: LINE_OF_BUSINESS
+  type: code
+  presence: required
+  description: "line"
+  sensitivity: commercial
+  mask: "row rule"
+- name: ACCIDENT_PERIOD
+  type: code
+  presence: required
+  description: "year or quarter of the loss date"
+- name: DEVELOPMENT_PERIOD
+  type: integer
+  presence: required
+  description: "periods since the accident period start"
+- name: BASIS
+  type: code
+  presence: required
+  description: "PAID or INCURRED (incurred = paid + supplied case reserve); never ULTIMATE"
+- name: AMOUNT
+  type: amount
+  presence: required
+  description: "cumulative sum of supplied movements (unit: reporting currency)"
+  sensitivity: commercial
+  mask: "row rule"
+- name: CLAIM_COUNT
+  type: integer
+  presence: optional
+  description: "claims in the cell"
+- name: CURRENCY_CODE
+  type: code
+  presence: required
+  description: "ISO 4217; no conversion is done unless the movements are in one currency"

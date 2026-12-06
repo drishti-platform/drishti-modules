@@ -1,0 +1,44 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The clinical-trials Home's panels: tables over the module's BI tables; sensitive columns are never bound here.
+panels:
+  clinical-trials-browse:
+    tables: [ trials_study ]
+    place: { rows: 12, open: "CTST" }
+    sutra:
+      kind: table
+      title: "Clinical trials: study · ${size($.trials_study)}"
+      search: false
+      rows: "$.trials_study"
+      empty: "No study data for the business date"
+      columns:
+        - { label: "Study Id", bind: "@.STUDY_ID" }
+        - { label: "Nct Id", bind: "@.NCT_ID" }
+        - { label: "Title", bind: "@.TITLE" }
+        - { label: "Sponsor Class", bind: "@.SPONSOR_CLASS" }
+        - { label: "Phase", bind: "@.PHASE" }
+        - { label: "Study Type", bind: "@.STUDY_TYPE" }
+
+  clinical-trials-latest:
+    tables: [ trials_enrolment ]
+    place: { rows: 12, open: "CTEN" }
+    sutra:
+      kind: table
+      title: "Clinical trials: enrolment · ${size($.trials_enrolment)}"
+      search: false
+      rows: "$.trials_enrolment"
+      empty: "No enrolment data for the business date"
+      columns:
+        - { label: "Enrolment Id", bind: "@.ENROLMENT_ID" }
+        - { label: "Nct Id", bind: "@.NCT_ID" }
+        - { label: "Site Id", bind: "@.SITE_ID" }
+        - { label: "Screened", bind: "@.SCREENED" }
+        - { label: "Enrolled", bind: "@.ENROLLED" }
+        - { label: "Randomised", bind: "@.RANDOMISED" }

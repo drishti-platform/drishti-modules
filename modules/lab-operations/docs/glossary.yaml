@@ -1,0 +1,16 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Glossary of the lab-operations module.
+glossary:
+  - {term: "instrument", meaning: "a lab instrument", command: LBIN}
+  - {term: "assay", meaning: "an assay or test definition", command: LBAS}
+  - {term: "sample", meaning: "a received sample (pseudonymous)", command: LBSM}
+  - {term: "run", meaning: "an assay run on an instrument", command: LBRN}
+  - {term: "qc-result", meaning: "a quality-control measurement on a run", command: LBQC}

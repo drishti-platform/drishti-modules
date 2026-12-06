@@ -1,0 +1,26 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.hospital_ward
+version: 1.0.0
+title: "Hospital operations: ward"
+description: "The ward kind of the hospital-operations module (sensitive columns are masked by the pack)."
+endorsement: draft
+tags: [hospital-operations]
+from: { kind: ward, connector: hospital-operations-store }
+columns:
+  WARD_ID: { path: "$.WARD_ID", type: string }
+  FACILITY_ID: { path: "$.FACILITY_ID", type: string }
+  NAME: { path: "$.NAME", type: string }
+  SPECIALTY: { path: "$.SPECIALTY", type: string }
+  BED_COUNT: { path: "$.BED_COUNT", type: integer }
+  ISOLATION_BEDS: { path: "$.ISOLATION_BEDS", type: integer }
+refresh: { on-load: true }
+materialize: on-load

@@ -1,0 +1,21 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# A lens is a workspace: it arranges what the distribution has for a role; it never hides anything.
+edition: public-health
+title: Drishti Health
+description: "Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography"
+menus:
+  top: [views, public-health, bi, admin, help]
+  placeholder: "PHEALTH, PHIN --filter COUNTRY_ISO2=CA ...  then <GO>"
+home:
+  home: public-health
+  sections: { stats: off, grammar: off, pipeline: off, capabilities: off, views: off }
+quality:
+  stale-days: 2

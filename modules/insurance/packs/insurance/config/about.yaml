@@ -1,0 +1,16 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+about: 1
+intro:
+  generator: tools/generate_insurance.py
+  sources:
+  - {name: "Synthetic generator (seeded)", gives: "all kinds", licence: "generated; the committed sample", internal-only: false}
+  - {name: "Customer policy, claims and treaty extracts", gives: "all kinds", licence: "customer data, never committed; a source module can map a system later", internal-only: false}
+  - {name: "Public statistics, optional (for example NAIC and EIOPA aggregate releases)", gives: "market aggregates as context", licence: "terms differ by release; read in the audit; none shipped", internal-only: false}

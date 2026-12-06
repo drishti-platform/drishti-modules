@@ -1,0 +1,58 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The public-health pack.
+pack: public-health
+domain: phealth
+version: 0.1.0
+code: PHEALTH
+title: Public health
+description: "Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography."
+extends:
+- core
+kinds:
+- indicator
+- indicator-value
+- surveillance-count
+- vaccination
+sutras: sutras
+mnemonics:
+  PHIN:
+    kind: indicator
+    label: "an indicator definition"
+  PHIV:
+    kind: indicator-value
+    label: "an indicator value for a place and period"
+  PHSC:
+    kind: surveillance-count
+    label: "weekly disease counts by region"
+  PHVC:
+    kind: vaccination
+    label: "vaccination coverage by region and year"
+connectors:
+  public-health-store:
+    plugin: delta
+    enabled: ${DRISHTI_LAKE_ENABLED:true}
+    kinds:
+    - indicator
+    - indicator-value
+    - surveillance-count
+    - vaccination
+    settings:
+      lake: phealth
+      lake-tables: phealth.indicator,phealth.indicator-value,phealth.surveillance-count,phealth.vaccination
+      layout:
+        indicator:
+          search: true
+        indicator-value:
+          search: true
+        surveillance-count:
+          search: true
+        vaccination:
+          search: true

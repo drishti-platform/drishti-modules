@@ -1,0 +1,13 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# GenUI / MCP tool suggestions of the insurance module (read only; offered as sajhamcpserver plugin tools). Personal fields stay masked.
+tools:
+  - {name: insurance_claims, about: "claims and movements by line, period or policy", access: read, calls: "GET /api/v1/insurance/kind/{kind}", mask-sensitive: true}
+  - {name: insurance_triangle, about: "a paid or incurred triangle of supplied movements", access: read, calls: "GET /api/v1/insurance/kind/{kind}", mask-sensitive: true}

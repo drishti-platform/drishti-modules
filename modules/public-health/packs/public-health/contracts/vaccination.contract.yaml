@@ -1,0 +1,64 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the vaccination kind (command PHVC): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: vaccination
+mnemonic: PHVC
+pack: public-health
+version: '1.0'
+class: fundamental
+status: draft
+title: "vaccination coverage by region and year"
+description: "Vaccination coverage by region and year. Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography."
+source: public-health
+grain: One row per vaccination per business date, keyed by VACCINE_CODE + COUNTRY_ISO2 + ADMIN1_ISO + YEAR.
+key: [VACCINE_CODE, COUNTRY_ISO2, ADMIN1_ISO, YEAR]
+id-pattern: [^PH-A-]
+dated-by: business_date
+cadence:
+  frequency: quarterly
+  due: to be confirmed
+binding-hint:
+  lake-table: phealth.vaccination
+  test-data:
+  - data/testdata/phealth/vaccination
+fields:
+- name: VACC_ID
+  type: id
+  presence: required
+  description: "`PH-A-` + vaccine + place + year"
+  pattern: ^PH-A-
+- name: VACCINE_CODE
+  type: code
+  presence: required
+  description: "vaccine antigen code (for example DTP3, MCV1, HPV)"
+- name: COUNTRY_ISO2
+  type: code
+  presence: required
+  description: "link to geography `country`"
+- name: ADMIN1_ISO
+  type: code
+  presence: optional
+  description: "link to geography `admin1`"
+- name: YEAR
+  type: integer
+  presence: required
+  description: "year"
+- name: COVERAGE_PCT
+  type: amount
+  presence: optional
+  description: "as published (unit: percent)"
+- name: TARGET_POPULATION
+  type: integer
+  presence: optional
+  description: "denominator as published"
+- name: COVERAGE_SOURCE
+  type: code
+  presence: optional
+  description: "ADMINISTRATIVE, SURVEY, ESTIMATE"

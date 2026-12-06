@@ -1,0 +1,63 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The insurance lake of the insurance module: its tables live in ${lake.root}/<domain>/<kind> (named by the app's [lake.insurance] section).
+lake: insurance
+format: delta
+root: ${lake.data.dir:${drishti.data.dir}}/delta/insurance
+defaults: {load-mode: replace}
+tables:
+  insurance.policy:
+    uri: "${lake.root}/insurance/policy"
+    format: delta
+    contract: policy@1
+    id: POLICY_ID
+    partition-by: [business_date]
+    promote: [POLICY_ID, POLICY_NO, CURRENCY_CODE, COUNTRY_ISO2, ADMIN1_ISO, STATUS]
+    retention: 400
+  insurance.exposure:
+    uri: "${lake.root}/insurance/exposure"
+    format: delta
+    contract: exposure@1
+    id: EXPOSURE_ID
+    partition-by: [business_date]
+    promote: [EXPOSURE_ID, POLICY_NO, EXPOSURE_TYPE, DESCRIPTION, COUNTRY_ISO2, ADMIN1_ISO, POSTAL_ID]
+    retention: 400
+  insurance.claim:
+    uri: "${lake.root}/insurance/claim"
+    format: delta
+    contract: claim@1
+    id: CLAIM_ID
+    partition-by: [business_date]
+    promote: [CLAIM_ID, CLAIM_NO, POLICY_NO, EXPOSURE_ID, STATUS, CAT_EVENT]
+    retention: 400
+  insurance.claim-movement:
+    uri: "${lake.root}/insurance/claim-movement"
+    format: delta
+    contract: claim-movement@1
+    id: MOVEMENT_ID
+    partition-by: [business_date]
+    promote: [MOVEMENT_ID, CLAIM_NO, MOVEMENT_TYPE, CURRENCY_CODE, TREATY_ID]
+    retention: 400
+  insurance.treaty:
+    uri: "${lake.root}/insurance/treaty"
+    format: delta
+    contract: treaty@1
+    id: TREATY_ID
+    partition-by: [business_date]
+    promote: [TREATY_ID, NAME, TREATY_TYPE, REINSURER, CURRENCY_CODE]
+    retention: 400
+  insurance.loss-triangle:
+    uri: "${lake.root}/insurance/loss-triangle"
+    format: delta
+    contract: loss-triangle@1
+    id: CELL_ID
+    partition-by: [business_date]
+    promote: [CELL_ID, ACCIDENT_PERIOD, BASIS, CURRENCY_CODE]
+    retention: 400

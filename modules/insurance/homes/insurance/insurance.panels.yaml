@@ -1,0 +1,44 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The insurance Home's panels: tables over the module's BI tables; sensitive columns are never bound here.
+panels:
+  insurance-browse:
+    tables: [ insurance_policy ]
+    place: { rows: 12, open: "INPL" }
+    sutra:
+      kind: table
+      title: "Insurance: policy · ${size($.insurance_policy)}"
+      search: false
+      rows: "$.insurance_policy"
+      empty: "No policy data for the business date"
+      columns:
+        - { label: "Policy Id", bind: "@.POLICY_ID" }
+        - { label: "Policy No", bind: "@.POLICY_NO" }
+        - { label: "Inception Date", bind: "@.INCEPTION_DATE" }
+        - { label: "Expiry Date", bind: "@.EXPIRY_DATE" }
+        - { label: "Currency Code", bind: "@.CURRENCY_CODE" }
+        - { label: "Sum Insured", bind: "@.SUM_INSURED" }
+
+  insurance-latest:
+    tables: [ insurance_claim_movement ]
+    place: { rows: 12, open: "INCM" }
+    sutra:
+      kind: table
+      title: "Insurance: claim-movement · ${size($.insurance_claim_movement)}"
+      search: false
+      rows: "$.insurance_claim_movement"
+      empty: "No claim-movement data for the business date"
+      columns:
+        - { label: "Movement Id", bind: "@.MOVEMENT_ID" }
+        - { label: "Claim No", bind: "@.CLAIM_NO" }
+        - { label: "Movement Date", bind: "@.MOVEMENT_DATE" }
+        - { label: "Movement Type", bind: "@.MOVEMENT_TYPE" }
+        - { label: "Currency Code", bind: "@.CURRENCY_CODE" }
+        - { label: "Treaty Id", bind: "@.TREATY_ID" }

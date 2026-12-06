@@ -1,0 +1,68 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the run kind (command LBRN): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: run
+mnemonic: LBRN
+pack: lab-operations
+version: '1.0'
+class: fundamental
+status: draft
+title: "an assay run on an instrument"
+description: "An assay run on an instrument. Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional."
+source: lab-operations
+grain: One row per run per business date, keyed by RUN_ID.
+key: [RUN_ID]
+id-pattern: [^LAB-R-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: to be confirmed
+binding-hint:
+  lake-table: lab.run
+  test-data:
+  - data/testdata/lab/run
+fields:
+- name: RUN_ID
+  type: id
+  presence: required
+  description: "`LAB-R-` + sequence"
+  pattern: ^LAB-R-
+- name: INSTRUMENT_ID
+  type: id
+  presence: required
+  description: "link to `instrument`"
+- name: ASSAY_CODE
+  type: code
+  presence: required
+  description: "link to `assay`"
+- name: SAMPLE_COUNT
+  type: integer
+  presence: required
+  description: "samples in the run"
+- name: START_TS
+  type: timestamp
+  presence: required
+  description: "run start"
+- name: END_TS
+  type: timestamp
+  presence: optional
+  description: "run end when finished"
+- name: STATUS
+  type: code
+  presence: required
+  description: "QUEUED, RUNNING, COMPLETE, FAILED, ABORTED"
+- name: FAIL_REASON
+  type: text
+  presence: optional
+  description: "when failed"
+- name: SAMPLE_IDS
+  type: record list
+  presence: optional
+  description: "sample ids in the run"

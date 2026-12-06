@@ -1,0 +1,35 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: surveillance-count
+version: 1
+description: "Weekly disease counts by region."
+doc:
+  summary: "weekly disease counts by region"
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "PHSC"
+  category: "Public health"
+  tags: ["surveillance-count", "public-health"]
+kind: table
+title: "Public health: surveillance-count"
+rows: "$.surveillance-count"
+empty: "No surveillance-count for the business date"
+columns:
+    - { label: "Count Id", bind: "@.COUNT_ID" }
+    - { label: "Disease Code", bind: "@.DISEASE_CODE" }
+    - { label: "Disease Name", bind: "@.DISEASE_NAME" }
+    - { label: "Country Iso2", bind: "@.COUNTRY_ISO2" }
+    - { label: "Admin1 Iso", bind: "@.ADMIN1_ISO" }
+    - { label: "Week Start", bind: "@.WEEK_START" }
+    - { label: "Cases", bind: "@.CASES" }
+    - { label: "Deaths", bind: "@.DEATHS" }

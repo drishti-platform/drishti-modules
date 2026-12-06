@@ -1,0 +1,94 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the study kind (command CTST): docs/contracts/README.md section 16. Drafted from the module's DATA_GUIDE.
+kind: study
+mnemonic: CTST
+pack: clinical-trials
+version: '1.0'
+class: fundamental
+status: draft
+title: "the registered study"
+description: "The registered study. Trial registry (ClinicalTrials.gov public data), sites, arms, and a sponsor's own enrolment as supplied."
+source: clinical-trials
+grain: One row per study per business date, keyed by NCT_ID.
+key: [NCT_ID]
+id-pattern: [^TRL-S-]
+dated-by: business_date
+cadence:
+  frequency: weekly
+  due: to be confirmed
+binding-hint:
+  lake-table: trials.study
+  test-data:
+  - data/testdata/trials/study
+fields:
+- name: STUDY_ID
+  type: id
+  presence: required
+  description: "`TRL-S-` + NCT id (`^TRL-S-NCT[0-9]{8}$`)"
+  pattern: ^TRL-S-
+- name: NCT_ID
+  type: code
+  presence: required
+  description: "registry number (`^NCT[0-9]{8}$`); the business key"
+- name: TITLE
+  type: text
+  presence: required
+  description: "brief title"
+- name: SPONSOR
+  type: text
+  presence: required
+  description: "lead sponsor as registered"
+  sensitivity: commercial
+  mask: "row rule"
+- name: SPONSOR_CLASS
+  type: code
+  presence: optional
+  description: "INDUSTRY, NIH, OTHER_GOV, OTHER"
+- name: PHASE
+  type: code
+  presence: optional
+  description: "EARLY_PHASE1, PHASE1, PHASE1_PHASE2, PHASE2, PHASE2_PHASE3, PHASE3, PHASE4, NA"
+- name: STUDY_TYPE
+  type: code
+  presence: required
+  description: "INTERVENTIONAL, OBSERVATIONAL, EXPANDED_ACCESS"
+- name: STATUS
+  type: code
+  presence: required
+  description: "RECRUITING, COMPLETED, TERMINATED, ... as registered"
+- name: CONDITION_MAIN
+  type: text
+  presence: optional
+  description: "first listed condition"
+- name: CONDITIONS
+  type: record list
+  presence: optional
+  description: "all listed conditions"
+- name: START_DATE
+  type: date
+  presence: optional
+  description: "start (month precision filled to the first)"
+- name: PRIMARY_COMPLETION_DATE
+  type: date
+  presence: optional
+  description: "as registered"
+- name: ENROLMENT_TARGET
+  type: integer
+  presence: optional
+  description: "planned or actual enrolment as registered"
+- name: ENROLMENT_TARGET_TYPE
+  type: code
+  presence: optional
+  description: "ESTIMATED or ACTUAL"
+- name: LAST_UPDATE_POSTED
+  type: date
+  presence: required
+  description: "registry last update date"

@@ -1,0 +1,18 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Glossary of the hospital-operations module.
+glossary:
+  - {term: "facility", meaning: "a hospital or site", command: HOFA}
+  - {term: "ward", meaning: "a ward or unit", command: HOWD}
+  - {term: "bed-census", meaning: "occupancy per ward per day (midnight and peak)", command: HOBC}
+  - {term: "admission", meaning: "one admission (pseudonymous)", command: HOAD}
+  - {term: "waiting-time", meaning: "waiting list position summary per specialty", command: HOWT}
+  - {term: "theatre-session", meaning: "a scheduled theatre session", command: HOTS}
+  - {term: "staffing", meaning: "staff on duty per ward and shift", command: HOSF}

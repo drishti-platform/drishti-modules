@@ -1,0 +1,15 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Glossary of the clinical-trials module.
+glossary:
+  - {term: "study", meaning: "the registered study", command: CTST}
+  - {term: "site", meaning: "a study location", command: CTSI}
+  - {term: "arm", meaning: "an arm of a study with its interventions", command: CTAR}
+  - {term: "enrolment", meaning: "enrolment count per site and date (sponsor supplied)", command: CTEN}

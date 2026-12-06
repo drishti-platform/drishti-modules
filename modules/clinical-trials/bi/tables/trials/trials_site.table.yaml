@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.trials_site
+version: 1.0.0
+title: "Clinical trials: site"
+description: "The site kind of the clinical-trials module (sensitive columns are masked by the pack)."
+endorsement: draft
+tags: [clinical-trials]
+from: { kind: site, connector: clinical-trials-store }
+columns:
+  SITE_ID: { path: "$.SITE_ID", type: string }
+  NCT_ID: { path: "$.NCT_ID", type: string }
+  FACILITY: { path: "$.FACILITY", type: string }
+  CITY: { path: "$.CITY", type: string }
+  COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
+  ADMIN1_ISO: { path: "$.ADMIN1_ISO", type: string }
+  LAT: { path: "$.LAT", type: decimal, format: amount2 }
+  LON: { path: "$.LON", type: decimal, format: amount2 }
+  SITE_STATUS: { path: "$.SITE_STATUS", type: string }
+  INVESTIGATOR_ROLE: { path: "$.INVESTIGATOR_ROLE", type: string }
+refresh: { on-load: true }
+materialize: on-load

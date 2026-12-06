@@ -1,0 +1,31 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: hospital-operations
+title: Hospital operations
+routes:
+- {id: landing, path: /hospital-operations, sutra: hospital-operations/landing, function: HOSP, title: "Hospital operations"}
+- {id: facility, path: "/hospital-operations/facility/{id}", sutra: hospital-operations/facility, function: HOFA, title: "facility"}
+- {id: ward, path: "/hospital-operations/ward/{id}", sutra: hospital-operations/ward, function: HOWD, title: "ward"}
+- {id: bed-census, path: "/hospital-operations/bed-census/{id}", sutra: hospital-operations/bed-census, function: HOBC, title: "bed-census"}
+- {id: admission, path: "/hospital-operations/admission/{id}", sutra: hospital-operations/admission, function: HOAD, title: "admission"}
+- {id: waiting-time, path: "/hospital-operations/waiting-time/{id}", sutra: hospital-operations/waiting-time, function: HOWT, title: "waiting-time"}
+- {id: theatre-session, path: "/hospital-operations/theatre-session/{id}", sutra: hospital-operations/theatre-session, function: HOTS, title: "theatre-session"}
+- {id: staffing, path: "/hospital-operations/staffing/{id}", sutra: hospital-operations/staffing, function: HOSF, title: "staffing"}
+menus:
+  - {menu: hospital-operations, label: "Hospital operations", route: landing, icon: grid, desc: "Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables"}
+home:
+  cards:
+    - {title: "Hospital operations", route: landing, cmd: "HOSP"}
+api:                         # forwarded as the person to /api/v1/hospital-operations/...; nothing else passes
+  proxy:
+    - GET /summary
+    - GET /kind/{kind}
+    - GET /kind/{kind}/{id}

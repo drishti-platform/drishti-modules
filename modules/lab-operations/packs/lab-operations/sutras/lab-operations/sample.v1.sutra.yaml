@@ -1,0 +1,35 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: sample
+version: 1
+description: "A received sample (pseudonymous)."
+doc:
+  summary: "a received sample (pseudonymous)"
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "LBSM"
+  category: "Lab operations"
+  tags: ["sample", "lab-operations"]
+kind: table
+title: "Lab operations: sample"
+rows: "$.sample"
+empty: "No sample for the business date"
+columns:
+    - { label: "Sample Id", bind: "@.SAMPLE_ID" }
+    - { label: "Study Ref", bind: "@.STUDY_REF" }
+    - { label: "Sample Type", bind: "@.SAMPLE_TYPE" }
+    - { label: "Collected Date", bind: "@.COLLECTED_DATE" }
+    - { label: "Received Ts", bind: "@.RECEIVED_TS" }
+    - { label: "Priority", bind: "@.PRIORITY" }
+    - { label: "Status", bind: "@.STATUS" }
+    - { label: "Reject Reason", bind: "@.REJECT_REASON" }
