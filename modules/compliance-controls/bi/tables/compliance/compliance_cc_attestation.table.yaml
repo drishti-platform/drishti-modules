@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.compliance_cc_attestation
+version: "1.0.0"
+title: "Compliance controls: Attestation"
+description: "Attestation: An owner's statement that a control worked for a period, and whether it was accepted."
+tags: [compliance-controls]
+from:
+  kind: cc-attestation
+columns:
+  STATEMENT:
+    path: $.STATEMENT
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  PERIOD:
+    path: $.PERIOD
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

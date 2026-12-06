@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  tests-by-result:
+    title: Tests by result
+    word: CMPTSP
+    source: bi.compliance_cc_test
+    view: tests-by-result-default
+    views:
+      - id: tests-by-result-default
+        name: Tests by result
+        detail: Tests by result and tester
+        rows: [RESULT]
+        columns: [TESTER_ID]
+        values:
+          - {measure: Tests, as: Tests}
+  findings-by-status:
+    title: Findings by severity and status
+    word: CMPFNP
+    source: bi.compliance_cc_finding
+    view: findings-by-status-default
+    views:
+      - id: findings-by-status-default
+        name: Findings by severity and status
+        detail: Findings by severity and status
+        rows: [SEVERITY]
+        columns: [STATUS]
+        values:
+          - {measure: Findings, as: Findings}
+  controls-by-type:
+    title: Controls by type and risk level
+    word: CMPCTP
+    source: bi.compliance_cc_control
+    view: controls-by-type-default
+    views:
+      - id: controls-by-type-default
+        name: Controls by type and risk level
+        detail: Controls by type and risk
+        rows: [CONTROL_TYPE]
+        columns: [RISK_LEVEL]
+        values:
+          - {measure: Controls, as: Controls}

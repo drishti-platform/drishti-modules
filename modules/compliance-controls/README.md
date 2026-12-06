@@ -1,0 +1,97 @@
+---
+module: compliance-controls
+title: Compliance controls
+domain: compliance
+version: 0.1.0
+summary: Obligations, controls, control tests, attestations, findings and evidence references
+---
+<!--
+  Project Drishti · Any data. Any domain. One grammar.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL.
+
+  See the LICENSE file in the root of this repository for the full terms.
+-->
+# compliance-controls
+
+Obligations and the controls that meet them, the tests of those controls, the owners' attestations, the findings that come out and the evidence they rest on. **The module does not assess compliance.** Test results, risk levels and attestation statements are as the testers and owners supplied them; the module shows, explains and routes.
+
+> **Status: built, first version `0.1.0` (coding done; full testing comes later).** **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. Nothing here has run on a server yet; the committed data is **synthetic**. The domain panels and the maps or charts of the lens are **planned**.
+
+## What it is
+
+A set of six kinds with a lens, a Home and BI models. A reader moves from an obligation to the controls that meet it, from a control to its tests, attestations and findings, and from a test to its evidence reference. Tests and attestations have a second person (reviewer, acceptor). Findings are the rows the framework's issue lifecycle (assign, due date, close) will manage; until that capability lands the module shows their status as supplied. The module works for the financial-crime modules too: an `aml` or `fcu` control can be an obligation's control here.
+
+## Safety rules
+
+- **Results and statements are as supplied.** The module does not assess or conclude.
+- **A test is reviewed, and an attestation accepted, by a second person** (checked by `verify`).
+- **Evidence is a reference:** type, storage reference and hash; never the item.
+- **Synthetic data only** is committed.
+
+## What it contributes
+
+| Part | Content | State |
+|---|---|---|
+| Pack and kinds | pack `compliance-controls`, domain `compliance`: `cc-obligation`, `cc-control`, `cc-test`, `cc-finding`, `cc-attestation`, `cc-evidence` | built |
+| Contracts and Sutras | one contract and one record page per kind (`packs/compliance-controls/contracts/`, `sutras/`); personal fields carry `mask:` | built |
+| Mnemonics | `CMPOB`, `CMPCT`, `CMPTS`, `CMPFN`, `CMPAT`, `CMPEV` | built |
+| Lake | the named lake form `lakes/compliance.yaml`; the delta connector `compliance-controls-store` | built |
+| Test data | synthetic JSONL.gz (`data/testdata/compliance/<kind>/<kind>.<date>.jsonl.gz`), 217 rows, seeded generator `tools/gen_compliance_controls_sample.py` | built |
+| Lens and Home | lens `lenses/compliance-controls.yaml`; Home `compliance` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
+| BI | tables in `bi/tables/compliance/`; models "Control library", "Testing review", "Findings and attestations" | built |
+| Pivot presets | `CMPTSP` tests by result, `CMPFNP` findings by severity and status, `CMPCTP` controls by type and risk level | built (pivot source names confirmed at install) |
+| Console | routes, menu, Home cards; knowledge page and glossary | built |
+| CLI | command group `compliance-controls` (`cli/compliance_controls_cli.py`) | built |
+| Calc functions | `cc_exception_rate`, `cc_days_overdue`, `cc_hash_matches` (`calc/functions.yaml`, plain arithmetic on supplied figures) | declared |
+| GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
+| Domain panels and charts on the Home and lens (Elements) | | **planned** |
+
+## Commands and functions
+
+| Surface | What | Example |
+|---|---|---|
+| Command-bar words | `CMPOB`, `CMPCT`, `CMPTS`, `CMPFN`, `CMPAT`, `CMPEV` | `CMPOB OBG-0001` |
+| Pivot words | `CMPTSP`, `CMPFNP`, `CMPCTP` | `CMPTSP BY RESULT` |
+| CLI group (`cli:` in `module.yaml`) | `compliance-controls kinds`, `lookup`, `build`, `verify`, `tally` | `python tools/drishti.py compliance-controls verify` |
+| Calc functions | `cc_exception_rate`, `cc_days_overdue`, `cc_hash_matches` | `cc_exception_rate(EXCEPTIONS_FOUND, SAMPLE_SIZE)` |
+| API (console proxy) | `GET /m/compliance-controls/api/<kind>/{id}` to the framework's `/api/v1/views/<kind>/{id}`; no server part | `/m/compliance-controls/api/cc-obligation/OBG-0001` |
+| GenUI / MCP tools | `compliance_control_view`, `compliance_obligations`, `compliance_evidence` (read only, masked) | see the GUIDE, section 9 |
+
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
+
+## Dependencies
+
+- **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.
+- **Required modules:** none.
+- **Optional modules:** `aml`, `fcu` (their controls can be listed here as controls of obligations); without them nothing is lost.
+
+## Data sources
+
+| Source | Gives | Terms |
+|---|---|---|
+| Synthetic generator (`tools/gen_compliance_controls_sample.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
+| The GRC (governance, risk and compliance) tool, the testing workbooks and the evidence vault (exports as JSONL) | the real data of a site | the site's own |
+
+No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): cc-obligation 30; cc-control 60; cc-test 53; cc-finding 14; cc-attestation 22; cc-evidence 38. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
+
+## Install and build
+
+Installed by administrators from a catalogue release; activated per user. See [docs/GUIDE.md](docs/GUIDE.md). Build: `mvn -s <home>/sdk/settings.xml verify -Ddrishti.home=<home>`; generated content: `python modules/compliance-controls/tools/build_content.py`.
+
+## Status
+
+| Item | State |
+|---|---|
+| README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |
+| Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
+| Conformance C1 to C15 | passed on the package (manifest staged without `landing:` and `commands:`); a Delta load of one table proven |
+| Domain panels and charts (Elements) | planned |
+| Install and run on a server, browser tests | not yet run (testing phase) |
+
+## Landing page
+
+`module.yaml` declares `landing: home:compliance` (the Compliance controls Home). `module compliance-controls` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it (and without `commands:`).

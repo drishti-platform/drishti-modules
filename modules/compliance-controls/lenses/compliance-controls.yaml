@@ -1,0 +1,28 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+edition: compliance-controls
+title: Drishti Compliance
+description: "Obligations, controls, tests, attestations, findings and evidence as the compliance function records them. Nothing is assessed here"
+menus:
+  top: [compliance, views, bi, admin, help]
+  views: [terminal, search, forms, functions, datamap, data, reports]
+  help: [help-centre, knowledge, about]
+  footer: [help, about, release-notes]
+  placeholder: "CMPCT <control id>, CMPTS <test id>, CMPFN <finding id>  then <GO>"
+home:
+  home: compliance
+  sections:
+    stats: off
+    grammar: off
+    pipeline: off
+    capabilities: off
+    views: off
+quality:
+  stale-days: 3

@@ -1,0 +1,56 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: compliance
+format: delta
+defaults:
+  load-mode: overwrite-dates
+tables:
+  compliance.cc-obligation:
+    uri: "${lake.root}/compliance/cc-obligation"
+    format: delta
+    contract: "cc-obligation@1"
+    id: OBLIGATION_ID
+    promote: [OBLIGATION_ID, TITLE, SOURCE_REGULATION, JURISDICTION, CATEGORY, OWNER_ID, EFFECTIVE_DATE, STATUS]
+    retention: 40
+  compliance.cc-control:
+    uri: "${lake.root}/compliance/cc-control"
+    format: delta
+    contract: "cc-control@1"
+    id: CONTROL_ID
+    promote: [CONTROL_ID, TITLE, OBLIGATION_ID, CONTROL_TYPE, FREQUENCY, OWNER_ID, AUTOMATION, RISK_LEVEL]
+    retention: 40
+  compliance.cc-test:
+    uri: "${lake.root}/compliance/cc-test"
+    format: delta
+    contract: "cc-test@1"
+    id: TEST_ID
+    promote: [TEST_ID, CONTROL_ID, TEST_DATE, TESTER_ID, RESULT, SAMPLE_SIZE, EXCEPTIONS_FOUND, REVIEWER_ID]
+    retention: 400
+  compliance.cc-finding:
+    uri: "${lake.root}/compliance/cc-finding"
+    format: delta
+    contract: "cc-finding@1"
+    id: FINDING_ID
+    promote: [FINDING_ID, CONTROL_ID, TEST_ID, RAISED_ON, SEVERITY, STATUS, OWNER_ID, DUE_DATE]
+    retention: 400
+  compliance.cc-attestation:
+    uri: "${lake.root}/compliance/cc-attestation"
+    format: delta
+    contract: "cc-attestation@1"
+    id: ATTESTATION_ID
+    promote: [ATTESTATION_ID, CONTROL_ID, ATTESTER_ID, PERIOD, ATTESTED_ON, STATEMENT, STATUS, ACCEPTED_BY]
+    retention: 400
+  compliance.cc-evidence:
+    uri: "${lake.root}/compliance/cc-evidence"
+    format: delta
+    contract: "cc-evidence@1"
+    id: EVIDENCE_ID
+    promote: [EVIDENCE_ID, CONTROL_ID, TEST_ID, EVIDENCE_TYPE, STORAGE_REF, SHA256, COLLECTED_ON]
+    retention: 400

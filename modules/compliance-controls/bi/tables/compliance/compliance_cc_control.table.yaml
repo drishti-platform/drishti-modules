@@ -1,0 +1,39 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.compliance_cc_control
+version: "1.0.0"
+title: "Compliance controls: Control"
+description: "Control: A control that meets an obligation, with its type, frequency, owner, automation and the risk level as assessed."
+tags: [compliance-controls]
+from:
+  kind: cc-control
+columns:
+  CONTROL_TYPE:
+    path: $.CONTROL_TYPE
+    type: string
+  FREQUENCY:
+    path: $.FREQUENCY
+    type: string
+  AUTOMATION:
+    path: $.AUTOMATION
+    type: string
+  RISK_LEVEL:
+    path: $.RISK_LEVEL
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  OWNER_ID:
+    path: $.OWNER_ID
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

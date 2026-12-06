@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: findings-and-attestations
+version: "1.0.0"
+title: Findings and attestations
+description: Findings by severity and status; attestations by statement.
+tags: [compliance-controls]
+tables:
+  fnd:
+    table: bi.compliance_cc_finding
+    role: fact
+  att:
+    table: bi.compliance_cc_attestation
+    role: fact
+measures:
+  Findings:
+    expr: count(fnd)
+    description: How many findings.
+  Attestations:
+    expr: count(att)
+    description: How many attestations.
