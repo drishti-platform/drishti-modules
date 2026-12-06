@@ -36,6 +36,13 @@ packs:
   list: [limits]
 data:
   needs: data/needs.yaml
+java:
+  jars:
+  - limits.jar
+  lib: []
+  entry: com.ash.drishti.modules.limits.LimitsModule
+  spring:
+  - com.ash.drishti.modules.limits.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml
@@ -64,7 +71,7 @@ commands:                       # documented in README and GUIDE; this SDK pins 
   words: [LMTSC, LMTDF, LMTUT, LMTBR, LMTRQ]       # each a kind's record page and search word
   pivot-words: [LMTUTP, LMTBRP, LMTDFP]
   cli: limits                  # drishti.py limits kinds|lookup|build|verify|tally
-  functions: [lim_utilisation, lim_headroom, lim_percent_over]       # calc/functions.yaml
+  functions: [lim_utilisation, lim_headroom, lim_percent_over]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
   api:
     - GET /m/limits/api/<kind>/{id}
   genui: genui/tools.yaml

@@ -9,6 +9,6 @@
 
 # Calc functions of the limits module: plain arithmetic on supplied figures; none is a model, a score, a forecast or a valuation.
 functions:
-  - {name: lim_utilisation, signature: "lim_utilisation(measure, limit)", about: "measure over limit, as a fraction", example: "lim_utilisation(MEASURE_VALUE, LIMIT_VALUE)"}
-  - {name: lim_headroom, signature: "lim_headroom(measure, limit)", about: limit minus measure, example: "lim_headroom(MEASURE_VALUE, LIMIT_VALUE)"}
-  - {name: lim_percent_over, signature: "lim_percent_over(measure, limit)", about: excess in percent of the limit (0 when not over), example: "lim_percent_over(MEASURE_VALUE, LIMIT_VALUE)"}
+  - {name: lim_utilisation, signature: "lim_utilisation(measure, limit)", about: "measure over limit, as a fraction; null when the limit is zero or either is missing", example: "lim_utilisation(MEASURE_VALUE, LIMIT_VALUE)"}
+  - {name: lim_headroom, signature: "lim_headroom(measure, limit)", about: limit minus measure (negative when over); null when either is missing, example: "lim_headroom(MEASURE_VALUE, LIMIT_VALUE)"}
+  - {name: lim_percent_over, signature: "lim_percent_over(measure, limit)", about: excess of measure over limit in percent of the limit; 0 when not over; null when the limit is zero or either is missing, example: "lim_percent_over(MEASURE_VALUE, LIMIT_VALUE)"}

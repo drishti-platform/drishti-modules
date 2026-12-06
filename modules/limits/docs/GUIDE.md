@@ -129,15 +129,19 @@ python tools/drishti.py limits verify --only limit-scope
 python tools/drishti.py limits tally limit-utilisation --by STATUS
 ```
 
-**Calc functions** (`calc/functions.yaml`; plain arithmetic on supplied figures, never a model; declared now and bound by the framework's calc seam):
+**Calc functions** (the module's Java `FunctionProvider`, `java/limits/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
 
-| Function | What | Example |
-|---|---|---|
-| `lim_utilisation(measure, limit)` | measure over limit, as a fraction | `lim_utilisation(MEASURE_VALUE, LIMIT_VALUE)` |
-| `lim_headroom(measure, limit)` | limit minus measure | `lim_headroom(MEASURE_VALUE, LIMIT_VALUE)` |
-| `lim_percent_over(measure, limit)` | excess in percent of the limit (0 when not over) | `lim_percent_over(MEASURE_VALUE, LIMIT_VALUE)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
 
-**Rachana:** no function of its own; a limit's utilisation joins to its definition: `join limit-utilisation to limit-definition on LIMIT_ID`.
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `lim_utilisation` | `measure, limit` | measure over limit, as a fraction; null when the limit is zero or either is missing | `lim_utilisation(MEASURE_VALUE, LIMIT_VALUE)` | `lim_utilisation(75, 100) = 0.75` |
+| `lim_headroom` | `measure, limit` | limit minus measure (negative when over); null when either is missing | `lim_headroom(MEASURE_VALUE, LIMIT_VALUE)` | `lim_headroom(75, 100) = 25` |
+| `lim_percent_over` | `measure, limit` | excess of measure over limit in percent of the limit; 0 when not over; null when the limit is zero or either is missing | `lim_percent_over(MEASURE_VALUE, LIMIT_VALUE)` | `lim_percent_over(120, 100) = 20` |
+
+<!-- calc-functions:end -->
+
+**Rachana:** its functions are the calc functions above; a limit's utilisation joins to its definition: `join limit-utilisation to limit-definition on LIMIT_ID`.
 
 **API** (console proxy rules in `console/plugin.yaml`; no server part, so they reach the framework's generic record API):
 
