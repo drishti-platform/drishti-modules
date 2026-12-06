@@ -47,6 +47,13 @@ packs:
   list: [asset-management]
 data:
   needs: data/needs.yaml
+java:
+  jars:
+  - asset-management.jar
+  lib: []
+  entry: com.ash.drishti.modules.asset_management.AssetManagementModule
+  spring:
+  - com.ash.drishti.modules.asset_management.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml
@@ -78,7 +85,7 @@ commands:                       # documented in README and GUIDE; this SDK pins 
   words: [AMGBM, AMGFD, AMGHD, AMGBC, AMGEX, AMGLT, AMGNV, AMGPF]       # each a kind's record page and search word
   pivot-words: [AMGHDP, AMGEXP, AMGPFP]
   cli: asset-management                  # drishti.py asset-management kinds|lookup|build|verify|tally
-  functions: [am_active_weight, am_active_return, am_weight]       # calc/functions.yaml
+  functions: [am_active_weight, am_active_return, am_weight]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
   api:
     - GET /m/asset-management/api/<kind>/{id}
   genui: genui/tools.yaml

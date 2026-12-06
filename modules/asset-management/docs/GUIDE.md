@@ -130,15 +130,19 @@ python tools/drishti.py asset-management verify --only am-benchmark
 python tools/drishti.py asset-management tally am-holding --by SECTOR --sum MARKET_VALUE
 ```
 
-**Calc functions** (`calc/functions.yaml`; plain arithmetic on supplied figures, never a model; declared now and bound by the framework's calc seam):
+**Calc functions** (the module's Java `FunctionProvider`, `java/asset-management/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
 
-| Function | What | Example |
-|---|---|---|
-| `am_active_weight(fund_weight, benchmark_weight)` | fund weight minus benchmark weight, in percentage points | `am_active_weight(WEIGHT_PCT, BENCH_WEIGHT_PCT)` |
-| `am_active_return(fund_return, benchmark_return)` | fund return minus benchmark return | `am_active_return(FUND_RETURN_PCT, BENCHMARK_RETURN_PCT)` |
-| `am_weight(value, total)` | a value as a share of a total, in percent | `am_weight(MARKET_VALUE, FUND_TOTAL)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
 
-**Rachana:** no function of its own; holdings join to funds: `join am-holding to am-fund on FUND_ID`.
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `am_active_weight` | `fund_weight, benchmark_weight` | fund weight minus benchmark weight, in percentage points; null when either is missing | `am_active_weight(WEIGHT_PCT, BENCH_WEIGHT_PCT)` | `am_active_weight(5.5, 4) = 1.5` |
+| `am_active_return` | `fund_return, benchmark_return` | fund return minus benchmark return, in the units supplied; null when either is missing | `am_active_return(FUND_RETURN_PCT, BENCHMARK_RETURN_PCT)` | `am_active_return(7.2, 6.5) = 0.7` |
+| `am_weight` | `value, total` | a value as a share of a total, in percent; null when the total is zero or either is missing | `am_weight(MARKET_VALUE, FUND_TOTAL)` | `am_weight(25, 200) = 12.5` |
+
+<!-- calc-functions:end -->
+
+**Rachana:** its functions are the calc functions above; holdings join to funds: `join am-holding to am-fund on FUND_ID`.
 
 **API** (console proxy rules in `console/plugin.yaml`; no server part, so they reach the framework's generic record API):
 

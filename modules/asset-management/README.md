@@ -44,7 +44,7 @@ A set of eight kinds with a lens, a Home and BI models. A reader moves from a fu
 | Pivot presets | `AMGHDP` holdings by fund and sector, `AMGEXP` exposure by dimension, `AMGPFP` performance by fund and period | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `asset-management` (`cli/asset_management_cli.py`) | built |
-| Calc functions | `am_active_weight`, `am_active_return`, `am_weight` (`calc/functions.yaml`, plain arithmetic on supplied figures) | declared |
+| Calc functions | `am_active_weight`, `am_active_return`, `am_weight` (Java `FunctionProvider` in `java/asset-management/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
 | GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 
