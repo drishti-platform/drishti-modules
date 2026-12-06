@@ -65,6 +65,16 @@ A set of investigation data kinds with a lens, a Home and BI models. Subjects an
 
 Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
 
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `fcu_days_to_due` | `due_date, as_of_date` | whole days until a due date: due date minus as-of date (negative when past); null when either is missing or not a date | `fcu_days_to_due(DUE_DATE, TODAY)` | `fcu_days_to_due('2026-03-31', '2026-03-01') = 30` |
+| `fcu_open_age_days` | `opened_on, as_of_date` | whole days a matter has been open: as-of date minus opening date; null when either is missing or not a date | `fcu_open_age_days(OPENED_ON, TODAY)` | `fcu_open_age_days('2026-01-01', '2026-02-01') = 31` |
+| `fcu_hash_matches` | `stored_sha256, supplied_sha256` | true when two hex digests are equal (case-insensitive, blanks trimmed), compared in constant time; null when either is missing or blank | `fcu_hash_matches(SHA256, CHECK_SHA256)` | `fcu_hash_matches('ABCDEF0123', 'abcdef0123') = true` |
+
+<!-- calc-functions:end -->
+
 ## Dependencies
 
 - **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.

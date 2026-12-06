@@ -61,6 +61,16 @@ A set of seven kinds with a lens, a Home and BI models. Accounts, positions and 
 
 Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
 
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `liq_lcr_pct` | `hqla, net_outflows` | stock of liquid assets over net outflows, in percent (a check on the supplied ratio); null when net outflows is zero or either is missing | `liq_lcr_pct(NUMERATOR_USD, DENOMINATOR_USD)` | `liq_lcr_pct(120, 100) = 120` |
+| `liq_gap` | `inflows, outflows` | inflows minus outflows; null when either is missing | `liq_gap(INFLOWS_USD, OUTFLOWS_USD)` | `liq_gap(80, 120) = -40` |
+| `liq_after_haircut` | `value, haircut_pct` | value after a supplied haircut: value * (1 - haircut_pct / 100); null when either is missing | `liq_after_haircut(MARKET_VALUE_USD, HAIRCUT_PCT)` | `liq_after_haircut(1000, 15) = 850` |
+
+<!-- calc-functions:end -->
+
 ## Dependencies
 
 - **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.

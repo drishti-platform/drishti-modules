@@ -63,6 +63,16 @@ A set of six kinds with a lens, a Home and BI models. A reader moves from an obl
 
 Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
 
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `cc_exception_rate` | `exceptions, sample` | exceptions over sample, as a fraction; null when the sample is zero or either is missing | `cc_exception_rate(EXCEPTIONS_FOUND, SAMPLE_SIZE)` | `cc_exception_rate(3, 60) = 0.05` |
+| `cc_days_overdue` | `due_date, as_of_date` | whole days past a due date: as-of date minus due date, 0 when not yet due; null when either is missing or not a date | `cc_days_overdue(DUE_DATE, TODAY)` | `cc_days_overdue('2026-03-01', '2026-03-11') = 10` |
+| `cc_hash_matches` | `stored_sha256, supplied_sha256` | true when two hex digests are equal (case-insensitive, blanks trimmed), compared in constant time; null when either is missing or blank | `cc_hash_matches(SHA256, CHECK_SHA256)` | `cc_hash_matches('ABCDEF0123', 'abcdef0123') = true` |
+
+<!-- calc-functions:end -->
+
 ## Dependencies
 
 - **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.

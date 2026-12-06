@@ -63,6 +63,16 @@ A set of five kinds with a lens, a Home and BI models: `watchlist`, `watchlist-e
 
 Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
 
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `wl_normalise_key` | `value` | the matching key: trimmed, upper case, letters and digits only (spaces and punctuation removed); null when the value is missing | `wl_normalise_key(ID_VALUE)` | `wl_normalise_key(' Smith, J. #42 ') = 'SMITHJ42'` |
+| `wl_days_since_published` | `published_on, as_of_date` | whole days since a list version was published: as-of date minus publication date; null when either is missing or not a date | `wl_days_since_published(PUBLISHED_ON, TODAY)` | `wl_days_since_published('2026-02-01', '2026-03-01') = 28` |
+| `wl_keys_equal` | `a, b` | true when two identifiers have the same normalised key (see wl_normalise_key); null when either is missing or has an empty key | `wl_keys_equal(ID_VALUE, PARTY_ID_VALUE)` | `wl_keys_equal('ab-12', 'AB 12') = true` |
+
+<!-- calc-functions:end -->
+
 ## Dependencies
 
 - **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.

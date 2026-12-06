@@ -62,6 +62,16 @@ A set of six kinds with a lens, a Home and BI models, an add-on of `insurance` a
 
 Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
 
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `cat_utilisation` | `accumulation, capacity` | accumulation over capacity, in percent; null when capacity is zero or either is missing | `cat_utilisation(TIV_USD, CAPACITY_USD)` | `cat_utilisation(750, 1000) = 75` |
+| `cat_tiv_share` | `zone_tiv, total_tiv` | a zone's share of the total insured value, in percent; null when the total is zero or either is missing | `cat_tiv_share(TIV_USD, TOTAL_TIV_USD)` | `cat_tiv_share(250, 1000) = 25` |
+| `cat_headroom` | `capacity, accumulation` | capacity minus accumulation (negative when over); null when either is missing | `cat_headroom(CAPACITY_USD, TIV_USD)` | `cat_headroom(1000, 750) = 250` |
+
+<!-- calc-functions:end -->
+
 ## Dependencies
 
 - **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.

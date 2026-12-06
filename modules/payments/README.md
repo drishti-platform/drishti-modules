@@ -62,6 +62,16 @@ A set of six kinds with a lens, a Home and BI models. A payment is the centre: i
 
 Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
 
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `pay_stp_rate` | `total, exceptions` | payments without an exception over all payments, in percent: (total - exceptions) / total * 100; null when total is zero or either is missing | `pay_stp_rate(PAYMENT_COUNT, REJECT_COUNT)` | `pay_stp_rate(200, 10) = 95` |
+| `pay_net_position` | `gross_in, gross_out` | inflows minus outflows; null when either is missing | `pay_net_position(GROSS_IN_USD, GROSS_OUT_USD)` | `pay_net_position(500, 650) = -150` |
+| `pay_minutes_to_cutoff` | `now_local, cutoff_time` | minutes left before the cut-off (negative when missed); the cut-off is a time of day ('16:00') or a full timestamp; the clock times are local, no zone is applied; null when either is missing or not a time | `pay_minutes_to_cutoff(NOW, CUTOFF_TIME)` | `pay_minutes_to_cutoff('2026-03-02T14:30:00', '16:00') = 90` |
+
+<!-- calc-functions:end -->
+
 ## Dependencies
 
 - **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.

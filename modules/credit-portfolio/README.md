@@ -62,6 +62,16 @@ A set of six kinds with a lens, a Home and BI models. A reader moves from an obl
 
 Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
 
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `ecl_check` | `ead, pd_pct, lgd_pct` | EAD times PD times LGD (both in percent), to compare with the supplied ECL; null when any is missing | `ecl_check(EAD_USD, PD_PCT, LGD_PCT)` | `ecl_check(1000000, 2, 45) = 9000` |
+| `credit_coverage` | `ecl, exposure` | provision over exposure, as a fraction; null when exposure is zero or either is missing | `credit_coverage(ECL_USD, EAD_USD)` | `credit_coverage(9000, 1000000) = 0.009` |
+| `credit_ltv` | `exposure, collateral_value` | exposure over collateral value, as a fraction; null when the collateral value is zero or either is missing | `credit_ltv(OUTSTANDING_USD, VALUE_USD)` | `credit_ltv(800, 1000) = 0.8` |
+
+<!-- calc-functions:end -->
+
 ## Dependencies
 
 - **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.

@@ -32,7 +32,7 @@ How a hospital or a health system is running: which wards and beds are occupied,
 | Part | Content |
 |---|---|
 | Pack and kinds | pack `hospital-operations`, domain `hospital`: `facility`, `ward`, `bed-census`, `admission`, `waiting-time`, `theatre-session`, `staffing` |
-| Mnemonics | `HOFA`, `HOWD`, `HOBC`, `HOAD`, `HOWT`, `HOTS`, `HOSF` (planned, to be confirmed against the pack-code rules) |
+| Mnemonics | `HOFA`, `HOWD`, `HOBC`, `HOAD`, `HOWT`, `HOTS`, `HOSF` |
 | Lenses and homes | lens `Hospital`; home `hospital-flow` (occupancy by ward, waiting times against target, theatre use, staffing cover) |
 | BI models and reports | model `hospital-flow`; reports "Occupancy and flow", "Theatre utilisation" |
 | Live tables | `bed-state-live`: the current state of every bed from the blotter engine (snapshot from the lake plus live movements by key) |
@@ -141,7 +141,7 @@ Administrators install `hospital-operations-<version>.dmod` from a catalogue rel
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE | written (planned design) |
+| README, GUIDE, DATA_GUIDE | written |
 | Manifest, pack, contracts, lake file, BI, lens, home, console parts, CLI, calc functions, GenUI tools, glossary, seeded generator and sample | written; compile-checked only, not run on a server |
 
 ## Landing page (read from i9f)

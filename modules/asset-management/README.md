@@ -61,6 +61,16 @@ A set of eight kinds with a lens, a Home and BI models. A reader moves from a fu
 
 Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
 
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `am_active_weight` | `fund_weight, benchmark_weight` | fund weight minus benchmark weight, in percentage points; null when either is missing | `am_active_weight(WEIGHT_PCT, BENCH_WEIGHT_PCT)` | `am_active_weight(5.5, 4) = 1.5` |
+| `am_active_return` | `fund_return, benchmark_return` | fund return minus benchmark return, in the units supplied; null when either is missing | `am_active_return(FUND_RETURN_PCT, BENCHMARK_RETURN_PCT)` | `am_active_return(7.2, 6.5) = 0.7` |
+| `am_weight` | `value, total` | a value as a share of a total, in percent; null when the total is zero or either is missing | `am_weight(MARKET_VALUE, FUND_TOTAL)` | `am_weight(25, 200) = 12.5` |
+
+<!-- calc-functions:end -->
+
 ## Dependencies
 
 - **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.

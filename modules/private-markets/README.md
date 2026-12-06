@@ -62,6 +62,16 @@ A set of seven kinds with a lens, a Home and BI models. A reader moves from a fu
 
 Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
 
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `pm_unfunded` | `committed, called` | committed minus called (a check on the reported unfunded amount); null when either is missing | `pm_unfunded(COMMITTED_USD, CALLED_USD)` | `pm_unfunded(100, 60) = 40` |
+| `pm_dpi` | `distributions, paid_in` | distributions over paid-in capital; null when paid-in is zero or either is missing | `pm_dpi(DISTRIBUTED_USD, PAID_IN_USD)` | `pm_dpi(45, 60) = 0.75` |
+| `pm_days_stale` | `report_date, received_on` | days between the quarter-end (report date) and receipt: received date minus report date; null when either is missing or not a date | `pm_days_stale(REPORT_DATE, RECEIVED_ON)` | `pm_days_stale('2025-12-31', '2026-02-14') = 45` |
+
+<!-- calc-functions:end -->
+
 ## Dependencies
 
 - **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.

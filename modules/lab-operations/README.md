@@ -134,7 +134,7 @@ Administrators install `lab-operations-<version>.dmod` from a catalogue release;
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE | written (planned design) |
+| README, GUIDE, DATA_GUIDE | written |
 | Manifest, pack, contracts, lake file, BI, lens, home, console parts, CLI, calc functions, GenUI tools, glossary, seeded generator and sample | written; compile-checked only, not run on a server |
 
 ## Landing page (read from i9f)

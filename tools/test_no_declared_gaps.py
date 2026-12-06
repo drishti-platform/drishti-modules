@@ -38,11 +38,9 @@ import calcjava  # noqa: E402
 MODULES = Path(__file__).resolve().parent.parent / "modules"
 
 # ----------------------------------------------------------------------------------------------------------- the xfail list
-# 2026-12-06: the 12 batch-4 modules are clean. The 5 batch-3 modules have their functions, but their README and GUIDE still call the built module a
-# "planned design" (banner, status row, mnemonics "planned"); the guard flags it and the doc fix belongs to the owner of those modules (not edited by the
-# guard lane). EMPTY THIS when the docs are fixed: each module then runs as a plain test. Run as xfail (never skipped); XPASS means remove it.
-IN_PROGRESS: dict[str, str] = {m: "docs still say 'planned design' (2026-12-06)" for m in
-                               ("clinical-trials", "hospital-operations", "lab-operations", "public-health", "insurance")}
+# EMPTY (2026-12-06): every module passes. A module whose lane is still working may be listed as {"<id>": "<why, dated>"}; it then runs as xfail
+# (never skipped) and shows as XPASS under -rX when it is fixed, which means remove it.
+IN_PROGRESS: dict[str, str] = {}
 
 # ------------------------------------------------------------------------------------------------------------- small helpers
 PROVIDED = re.compile(r'new Provided\("(\w+)"')
