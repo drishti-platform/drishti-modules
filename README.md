@@ -14,8 +14,9 @@ The first-party **modules** (`.dmod`) of the Drishti platform: content for a dom
 lenses, homes, BI models and reports, glossary, console parts, and where needed a thin server part) that more than one application,
 or the Drishti Shell alone, can use.
 
-> **Status: planned.** This repository holds design documents only (README, GUIDE, DATA_GUIDE per module). No module code, no data
-> and no build exist yet. Every statement below about behaviour is the planned design, not a shipped feature.
+> **Status: first modules built, not yet tested on a server.** `geography` and `energy-markets` (0.1.0) are coded with data; the other
+> modules are documents only. Each module's README says what is built and what is planned; statements below about behaviour not built
+> in a module are the planned design.
 
 ## The dependency rule (one way)
 
@@ -73,6 +74,6 @@ Documents come first: a module's three documents are written and reviewed before
 
 ## Modules in this repository
 
-First four (documents written, nothing built): [geography](modules/geography/README.md), [energy-markets](modules/energy-markets/README.md),
+First four ([geography] and [energy-markets] built at 0.1.0, coded and not yet tested on a server; the other two documents only): [geography](modules/geography/README.md), [energy-markets](modules/energy-markets/README.md),
 [it-operations](modules/it-operations/README.md) (with `capacity`), [retail-sales](modules/retail-sales/README.md).
 The full catalogue of planned modules is in [catalogue.yaml](catalogue.yaml). Pace is deliberately slow: one module at a time.

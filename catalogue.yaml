@@ -15,8 +15,8 @@ format: 1
 catalogue-release: none
 modules:
   # First four: documents written in this repository
-  - {id: geography,        family: cross-domain,  state: documents, use: add-on, data: public,           requires: [],                      about: "Countries, admin-1 regions, cities, postal areas, time zones: the join keys of every map"}
-  - {id: energy-markets,   family: energy,        state: documents, use: shell,  data: public,           requires: [],                      optional: [geography, market-data], about: "Power and gas prices, load, generation mix, storage, outages"}
+  - {id: geography,        family: cross-domain,  state: built, version: 0.1.0, use: add-on, data: public,           requires: [],                      about: "Countries, admin-1 regions, cities, postal areas, time zones: the join keys of every map"}
+  - {id: energy-markets,   family: energy,        state: built, version: 0.1.0, use: shell,  data: public,           requires: [],                      optional: [geography, market-data], about: "Power and gas prices, load, generation mix, storage, outages"}
   - {id: it-operations,    family: operations,    state: documents, use: shell,  data: customer+synthetic, requires: [],                    optional: [geography], about: "Services, hosts, incidents, changes, service levels, cloud cost, capacity of a Drishti install"}
   - {id: retail-sales,     family: retail,        state: documents, use: shell,  data: customer+synthetic, requires: [geography],          about: "Sales, baskets, stores, products, promotions, stock; like-for-like"}
   # Moves from the framework after i9f (pure move)

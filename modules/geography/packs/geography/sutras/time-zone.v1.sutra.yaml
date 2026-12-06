@@ -1,0 +1,64 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: time-zone
+version: 1
+libraries: ["core@1"]
+description: "An IANA time zone with the countries that use it, its standard and daylight offsets and the tz database release."
+doc:
+  summary: "An IANA time zone with the countries that use it, its standard and daylight offsets and the tz database release."
+  description: "An IANA time zone with the countries that use it, its standard and daylight offsets and the tz database release. One row per IANA zone per business date (a dated snapshot), keyed by TZ_NAME."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/time-zone/America/Toronto, GEOZ America/Toronto]
+  category: Geography
+  tags: [geography, time-zone, record]
+  use-when: "You have one time zone (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One time-zone record; the page reads TZ_NAME, COUNTRY_ISO2_LIST, STD_OFFSET_MIN, DST_OFFSET_MIN, DST_RULE, TZDB_VERSION and more."
+    sample-row:
+      TZ_NAME: Africa/Abidjan
+      COUNTRY_ISO2_LIST: [CI]
+      STD_OFFSET_MIN: 0
+      DST_OFFSET_MIN: null
+      DST_RULE: null
+      TZDB_VERSION: 2026f
+      business_date: "2026-12-06"
+  example: GEOZ America/Toronto
+  see-also: [country, city]
+  keywords: [geography, time-zone]
+  since: "0.1.0"
+match:
+  kind: time-zone
+  priority: 10
+title:
+  pill: Geography · Time zone
+  id: $.TZ_NAME
+  with: $.TZ_NAME
+strip:
+  - {label: Zone, bind: $.TZ_NAME, emphasis: true}
+  - {label: "Standard offset, min", bind: $.STD_OFFSET_MIN, fmt: signed0}
+  - {label: "Daylight offset, min", bind: $.DST_OFFSET_MIN, fmt: signed0}
+  - {label: tz release, bind: $.TZDB_VERSION}
+panels:
+  - id: detail
+    kind: kv
+    title: Time zone
+    columns:
+      - {label: Tz name, bind: $.TZ_NAME}
+      - {label: Std offset min, bind: $.STD_OFFSET_MIN}
+      - {label: Dst offset min, bind: $.DST_OFFSET_MIN}
+      - {label: Dst rule, bind: $.DST_RULE}
+      - {label: Tzdb version, bind: $.TZDB_VERSION}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

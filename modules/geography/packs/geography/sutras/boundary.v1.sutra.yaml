@@ -1,0 +1,68 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: boundary
+version: 1
+libraries: ["core@1"]
+description: "A simplified outline of a country or admin-1 region, as a GeoJSON object, for the Elements maps."
+doc:
+  summary: "A simplified outline of a country or admin-1 region, as a GeoJSON object, for the Elements maps."
+  description: "A simplified outline of a country or admin-1 region, as a GeoJSON object, for the Elements maps. One row per region outline per business date (a dated snapshot), keyed by BOUNDARY_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/boundary/GEO-B-C-CA, GEOB GEO-B-C-CA]
+  category: Geography
+  tags: [geography, boundary, record]
+  use-when: "You have one boundary (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One boundary record; the page reads BOUNDARY_ID, LEVEL, REF_ID, DETAIL, GEOJSON, POINT_COUNT, Source script (built, tools/`) and more."
+    sample-row:
+      BOUNDARY_ID: GEO-B-C-AE
+      LEVEL: country
+      REF_ID: GEO-C-AE
+      DETAIL: 110m
+      POINT_COUNT: 22
+      business_date: "2026-12-06"
+  example: GEOB GEO-B-C-CA
+  see-also: [country, admin1]
+  keywords: [geography, boundary]
+  since: "0.1.0"
+match:
+  kind: boundary
+  priority: 10
+title:
+  pill: Geography · Boundary
+  id: $.BOUNDARY_ID
+  with: $.REF_ID
+strip:
+  - {label: Boundary, bind: $.BOUNDARY_ID, emphasis: true}
+  - {label: Level, bind: $.LEVEL}
+  - {label: Detail, bind: $.DETAIL}
+  - {label: Points, bind: $.POINT_COUNT, fmt: amount0}
+panels:
+  - id: detail
+    kind: kv
+    title: Boundary
+    columns:
+      - {label: Boundary id, bind: $.BOUNDARY_ID}
+      - {label: Level, bind: $.LEVEL}
+      - {label: Ref id, bind: $.REF_ID}
+      - {label: Detail, bind: $.DETAIL}
+      - {label: Point count, bind: $.POINT_COUNT}
+      - {label: Source script (built, bind: $.Source script (built}
+      - {label: "Tools/`)", bind: "$.tools/`)"}
+      - {label: Refresh natural earth.py, bind: $.refresh_natural_earth.py}
+      - {label: Refresh geonames.py, bind: $.refresh_geonames.py}
+      - {label: Refresh tzdb.py, bind: $.refresh_tzdb.py}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

@@ -1,0 +1,38 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  places-by-country:
+    title: Places by country and region
+    word: GEOPLACES
+    source: geography.country
+    view: places-by-country-default
+    views:
+      - id: places-by-country-default
+        name: Places by country and region
+        detail: "Countries by region and subregion, with population"
+        rows: [REGION, SUBREGION]
+        columns: []
+        values:
+          - {measure: Population (m), as: Population (m)}
+          - {measure: Countries, as: Countries}
+  cities-by-population:
+    title: Cities by population band
+    word: GEOCITIES
+    source: geography.city
+    view: cities-by-population-default
+    views:
+      - id: cities-by-population-default
+        name: Cities by population band
+        detail: "Cities by country, with population"
+        rows: [COUNTRY_ISO2]
+        columns: []
+        values:
+          - {measure: City population (m), as: City population (m)}
+          - {measure: Cities, as: Cities}

@@ -1,0 +1,77 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: admin1
+mnemonic: GEOA
+pack: geography
+version: "1.0"
+class: fundamental
+status: active
+title: Admin-1 region
+description: "A first-level region of a country (state, province, territory) with its ISO 3166-2 code, label point and bounding box."
+source: "public data: Natural Earth (public domain) and GeoNames (CC BY 4.0), pulled by tools/refresh_natural_earth.py"
+grain: "One row per admin-1 region per business date (a dated snapshot), keyed by ADMIN1_ISO."
+key: [ADMIN1_ISO]
+id-pattern: [^GEO-A-]
+dated-by: business_date
+cadence:
+  frequency: static
+  due: quarterly refresh; a snapshot per refresh date
+binding-hint:
+  lake-table: geography.admin1
+  partition: [business_date]
+  test-data: [data/testdata/geography/admin1]
+fields:
+  - {name: ADMIN1_ID, type: id, presence: required, description: "GEO-A- + code (^GEO-A-[A-Z]{2}-[A-Z0-9]{1,3}$)", example: GEO-A-US-NY, pattern: "^GEO-A-[A-Z]{2}-[A-Z0-9]{1,3}$"}
+  - {name: ADMIN1_ISO, type: text, presence: required, description: "ISO 3166-2 (US-NY, CA-ON)", example: US-NY}
+  - {name: COUNTRY_ISO2, type: text, presence: required, description: link to country, link: country}
+  - {name: NAME, type: text, presence: required, description: name, example: New York}
+  - {name: TYPE, type: text, presence: optional, description: "state, province, territory, region, county ... as published"}
+  - {name: CENTROID_LAT, type: amount, presence: required, description: label point}
+  - {name: CENTROID_LON, type: amount, presence: required, description: label point}
+  - {name: BBOX, type: record, presence: required, description: as in country}
+  - {name: BOUNDARY_ID, type: id, presence: required, description: link to boundary, link: boundary}
+  - {name: VALID_FROM, type: date, presence: optional, description: validity; null when the source does not say}
+  - {name: VALID_TO, type: date, presence: optional, description: validity; null when the source does not say}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+nested:
+  BBOX:
+    - {name: west, type: amount, presence: required, unit: degrees, description: The west limit of the box}
+    - {name: south, type: amount, presence: required, unit: degrees, description: The south limit of the box}
+    - {name: east, type: amount, presence: required, unit: degrees, description: The east limit of the box}
+    - {name: north, type: amount, presence: required, unit: degrees, description: The north limit of the box}
+links:
+  - {field: COUNTRY_ISO2, kind: country}
+  - {field: BOUNDARY_ID, kind: boundary}
+validation:
+  - rule: required
+    fields:
+      - ADMIN1_ID
+      - ADMIN1_ISO
+      - COUNTRY_ISO2
+      - NAME
+      - CENTROID_LAT
+      - CENTROID_LON
+      - BBOX
+      - BOUNDARY_ID
+      - business_date
+      - source
+  - rule: unique
+    key: [ADMIN1_ISO]
+    per: business_date
+  - {rule: pattern, field: ADMIN1_ID, pattern: "^GEO-A-[A-Z]{2}-[A-Z0-9]{1,3}$"}
+  - {rule: link, field: COUNTRY_ISO2, kind: country}
+  - {rule: link, field: BOUNDARY_ID, kind: boundary}
+  - {rule: range, field: CENTROID_LAT, min: -90, max: 90}
+  - {rule: range, field: CENTROID_LON, min: -180, max: 180}
+notes: []
+review:
+  - "the committed sample covers the countries of Natural Earth's 50m admin-1 file (nine countries); a fuller 10m set is fetched, not committed"

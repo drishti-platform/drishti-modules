@@ -1,0 +1,31 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: geography-countries
+version: "1.0.0"
+title: Places by country
+description: "Countries by region: count, population and area, as published."
+tags: [geography]
+tables:
+  countries:
+    table: bi.geography_countries
+    role: fact
+measures:
+  Countries:
+    expr: count(countries)
+    description: How many countries.
+  Population (m):
+    expr: sum(countries.POPULATION) / 1000000
+    format: price2
+    description: "Population in millions, as published by GeoNames."
+  Area (km2):
+    expr: sum(countries.AREA_KM2)
+    format: amount0
+    description: "Area in square kilometres, as published."

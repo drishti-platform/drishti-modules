@@ -1,0 +1,56 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: geo
+format: delta
+defaults:
+  load-mode: overwrite-dates
+tables:
+  geography.country:
+    uri: "${lake.root}/geography/country"
+    format: delta
+    contract: "country@1"
+    id: COUNTRY_ID
+    promote: [COUNTRY_ISO2, COUNTRY_ISO3, NAME, REGION, SUBREGION, CAPITAL, CURRENCY_CODE, POPULATION]
+    retention: 260
+  geography.admin1:
+    uri: "${lake.root}/geography/admin1"
+    format: delta
+    contract: "admin1@1"
+    id: ADMIN1_ID
+    promote: [ADMIN1_ISO, COUNTRY_ISO2, NAME, TYPE]
+    retention: 260
+  geography.city:
+    uri: "${lake.root}/geography/city"
+    format: delta
+    contract: "city@1"
+    id: CITY_ID
+    promote: [NAME, ASCII_NAME, COUNTRY_ISO2, ADMIN1_ISO, POPULATION, FEATURE_CODE, TIME_ZONE]
+    retention: 260
+  geography.postal-area:
+    uri: "${lake.root}/geography/postal-area"
+    format: delta
+    contract: "postal-area@1"
+    id: POSTAL_ID
+    promote: [COUNTRY_ISO2, POSTAL_CODE, PLACE_NAME, ADMIN1_ISO]
+    retention: 260
+  geography.time-zone:
+    uri: "${lake.root}/geography/time-zone"
+    format: delta
+    contract: "time-zone@1"
+    id: TZ_NAME
+    promote: [TZ_NAME, STD_OFFSET_MIN, DST_OFFSET_MIN, TZDB_VERSION]
+    retention: 260
+  geography.boundary:
+    uri: "${lake.root}/geography/boundary"
+    format: delta
+    contract: "boundary@1"
+    id: BOUNDARY_ID
+    promote: [BOUNDARY_ID, LEVEL, REF_ID, DETAIL, POINT_COUNT]
+    retention: 260

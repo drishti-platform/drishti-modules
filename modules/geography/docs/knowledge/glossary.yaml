@@ -1,0 +1,35 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  geography:
+    page: geography.md
+    title: Geography
+terms:
+  - term: ISO 3166
+    domain: geography
+    meaning: "The international standard of country and region codes: alpha-2 (CA), alpha-3 (CAN), numeric (124) and, for regions, ISO 3166-2 (CA-ON)."
+    synonyms: [country code]
+    command: GEOC CA
+  - term: Admin-1
+    domain: geography
+    meaning: "The first level below a country: a state, province, territory or region, keyed by its ISO 3166-2 code."
+    synonyms: [state, province]
+    command: GEOA US-NY
+  - term: IANA time zone
+    domain: geography
+    meaning: "A time zone named by the IANA database, for example America/Toronto; it carries the standard and daylight offsets."
+    synonyms: [tz, tzdb]
+    command: GEOZ America/Toronto
+  - {term: Centroid, domain: geography, meaning: "The label point of a place on a map; for a country, Natural Earth's label point rather than a geometric centre."}
+  - term: Bounding box
+    domain: geography
+    meaning: "The west, south, east and north limits of a place in degrees, used to fit a map to it."
+    synonyms: [bbox]
+  - {term: Boundary, domain: geography, meaning: "A simplified GeoJSON outline of a country or admin-1 region at 110m, 50m or 10m detail, kept in its own table so the map layer reads only what it draws.", command: GEOB GEO-B-C-CA}

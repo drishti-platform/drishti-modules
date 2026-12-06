@@ -1,0 +1,57 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: postal-area
+mnemonic: GEOP
+pack: geography
+version: "1.0"
+class: fundamental
+status: active
+title: Postal area
+description: "A postal code of a country with its place, region and representative point (GeoNames)."
+source: "public data: GeoNames (CC BY 4.0), pulled by tools/refresh_geonames.py"
+grain: One row per postal code and place per business date (a dated snapshot).
+key: [COUNTRY_ISO2, POSTAL_CODE, PLACE_NAME]
+id-pattern: [^GEO-P-]
+dated-by: business_date
+cadence:
+  frequency: static
+  due: monthly refresh; only the countries of the postal-countries setting
+binding-hint:
+  lake-table: geography.postal-area
+  partition: [business_date]
+  test-data: [data/testdata/geography/postal-area]
+fields:
+  - {name: POSTAL_ID, type: id, presence: required, description: GEO-P- + COUNTRY_ISO2 + - + code (+ - sequence when a code has several places), example: GEO-P-CA-M5V, pattern: "^GEO-P-[A-Z]{2}-"}
+  - {name: COUNTRY_ISO2, type: text, presence: required, description: link, link: country}
+  - {name: POSTAL_CODE, type: text, presence: required, description: "as written locally (pattern per country, kept in the contract pattern per country)", example: M5V}
+  - {name: PLACE_NAME, type: text, presence: required, description: "", example: Downtown Toronto}
+  - {name: ADMIN1_ISO, type: text, presence: optional, description: link, link: admin1}
+  - {name: LAT, type: amount, presence: optional, description: "representative point, degrees"}
+  - {name: LON, type: amount, presence: optional, description: "representative point, degrees"}
+  - {name: ACCURACY, type: integer, presence: optional, description: GeoNames accuracy class 1 to 6}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: COUNTRY_ISO2, kind: country}
+  - {field: ADMIN1_ISO, kind: admin1}
+validation:
+  - rule: required
+    fields: [POSTAL_ID, COUNTRY_ISO2, POSTAL_CODE, PLACE_NAME, business_date, source]
+  - rule: unique
+    key: [COUNTRY_ISO2, POSTAL_CODE, PLACE_NAME]
+    per: business_date
+  - {rule: pattern, field: POSTAL_ID, pattern: "^GEO-P-[A-Z]{2}-"}
+  - {rule: link, field: COUNTRY_ISO2, kind: country}
+  - {rule: link, field: ADMIN1_ISO, kind: admin1}
+  - {rule: range, field: LAT, min: -90, max: 90}
+  - {rule: range, field: LON, min: -180, max: 180}
+notes: []
+review: ["the committed sample holds the first 2,500 rows each of CA and GB; the full sets are fetched"]

@@ -1,0 +1,91 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: geography
+title: Geography
+routes:
+  - {id: geoc, path: "/geography/country/{id}", sutra: geography/country, function: GEOC, title: Country}
+  - {id: geoa, path: "/geography/admin1/{id}", sutra: geography/admin1, function: GEOA, title: Admin-1 region}
+  - {id: geot, path: "/geography/city/{id}", sutra: geography/city, function: GEOT, title: City}
+  - {id: geop, path: "/geography/postal-area/{id}", sutra: geography/postal-area, function: GEOP, title: Postal area}
+  - {id: geoz, path: "/geography/time-zone/{id}", sutra: geography/time-zone, function: GEOZ, title: Time zone}
+  - {id: geob, path: "/geography/boundary/{id}", sutra: geography/boundary, function: GEOB, title: Boundary}
+  - {id: home, path: /geography, home: geography-reference, function: GEO, title: Geography}
+menus:
+  - {menu: geography, label: Geography, route: home, icon: globe, desc: "Countries, admin-1 regions, cities, postal areas and time zones: the join keys of every map"}
+  - menu: geography
+    label: Country
+    route: geoc
+    params:
+      id: CA
+    icon: globe
+    desc: "A country with its ISO 3166-1 codes, region, capital, currency, label point and bounding box."
+  - menu: geography
+    label: Admin-1 region
+    route: geoa
+    params:
+      id: US-NY
+    icon: globe
+    desc: "A first-level region of a country (state, province, territory) with its ISO 3166-2 code, label point and bounding box."
+  - menu: geography
+    label: City
+    route: geot
+    params:
+      id: GEO-T-6167865
+    icon: globe
+    desc: "A city from GeoNames with its country, admin-1 region, position, population and time zone."
+  - menu: geography
+    label: Postal area
+    route: geop
+    params:
+      id: GEO-P-CA-M5V
+    icon: globe
+    desc: "A postal code of a country with its place, region and representative point (GeoNames)."
+  - menu: geography
+    label: Time zone
+    route: geoz
+    params:
+      id: America/Toronto
+    icon: globe
+    desc: "An IANA time zone with the countries that use it, its standard and daylight offsets and the tz database release."
+  - menu: geography
+    label: Boundary
+    route: geob
+    params:
+      id: GEO-B-C-CA
+    icon: globe
+    desc: "A simplified outline of a country or admin-1 region, as a GeoJSON object, for the Elements maps."
+home:
+  cards:
+    - {title: Geography, route: home, cmd: GEO}
+    - title: Country
+      route: geoc
+      params:
+        id: CA
+      cmd: GEOC CA
+    - title: Admin-1 region
+      route: geoa
+      params:
+        id: US-NY
+      cmd: GEOA US-NY
+    - title: City
+      route: geot
+      params:
+        id: GEO-T-6167865
+      cmd: GEOT GEO-T-6167865
+api:
+  prefix: views
+  proxy:
+    - "GET /country/{id}"
+    - "GET /admin1/{id}"
+    - "GET /city/{id}"
+    - "GET /postal-area/{id}"
+    - "GET /time-zone/{id}"
+    - "GET /boundary/{id}"

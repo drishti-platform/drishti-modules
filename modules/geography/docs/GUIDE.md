@@ -10,13 +10,13 @@
 -->
 # geography: guide
 
-> **Planned design.** Nothing in this guide is built yet; commands and screens are the intended shape and will be corrected when the
-> module is coded. Locations come from your app's `.ini` or environment variables, never from fixed folders: the examples use
-> `$DRISHTI_HOME` and a settings file you name on the command line.
+> **Version 0.1.0, coded and not yet tested on a server.** Sections say **built** or **planned**. Locations come from your app's
+> `.ini` or environment variables, never from fixed folders: the examples use `$DRISHTI_HOME`, and folders you name yourself.
 
 ## 1. Prepare your environment
 
-Same as the framework's guides: a Drishti install (`DRISHTI_HOME`), a running server, and a lake root declared in your `.ini`:
+A Drishti install (`DRISHTI_HOME`), the Python interpreter your install names (never installed into by this module), and a lake root
+declared in your `.ini`:
 
 ```ini
 [lake.geo]
@@ -25,8 +25,8 @@ root = ${site.dir}/lakes/geo
 
 ## 2. Install
 
-**In the UI (Shell or app):** Admin, Modules, "Available" tab, pick the catalogue release, select `geography`, Install. It is
-installed for the whole site (and cluster); nothing restarts.
+**In the UI (Shell or app):** Admin, Modules, "Available" tab, pick the catalogue release, select `geography`, Install. Installed for the
+whole site (and cluster); nothing restarts.
 
 **From the command line:**
 
@@ -39,72 +39,110 @@ An application that always needs it lists `geography` in its distribution file a
 
 ## 3. Enable per user
 
-Administrators entitle roles to the module (Admin, Modules, geography, Roles). Each entitled user then switches it on under their
-module list; it has no menu of its own, so it appears as the Reference browser and as the region source of maps in other modules.
+Administrators entitle roles to the module (Admin, Modules, geography, Roles). Each entitled user then switches it on in their module list.
+It appears as the Geography Home and as the region source of maps in other modules.
 
-## 4. Configure through the app's `.ini`
+## 4. Load the data
 
-```ini
-[module.geography]
-enabled         = true
-lake            = lake.geo            # the named lake section above
-postal-countries = US,CA,GB,DE,FR,AU  # which countries' postal areas to load (postal data is large)
-city-min-population = 15000           # GeoNames cities above this population (cities15000 file)
-boundary-detail = 50m                 # Natural Earth detail: 110m | 50m | 10m
-```
-
-Every key above is a planned setting and will be listed in the generated CONFIGURATION document.
-
-## 5. Load the data
+The module ships its test data (real public data, JSONL.gz). Load it into the named lake as Delta tables:
 
 ```
-python tools/drishti.py module data geography build --lake lake.geo        # JSONL test data -> Delta
-python tools/drishti.py module data geography refresh --source natural-earth
-python tools/drishti.py module data geography verify                       # contracts: presence, types, patterns
+python tools/drishti.py geography verify                                     # keys present and unique, business_date and source set
+python tools/drishti.py geography build --lake geo --lake-root <lake folder>  # JSONL -> Delta, one table per kind
+python tools/drishti.py geography build --lake geo --only country --dry-run   # print the lake build commands only
 ```
 
-`refresh` runs the module's per-source script (planned `refresh_natural_earth.py`, `refresh_geonames.py`, `refresh_tzdb.py`),
-which writes JSONL into the test-data layout; `build` loads it into Delta. See the DATA_GUIDE.
+`build` runs the framework's `drishti.py lake build` once per kind and date (`--new-table --domain geography --mode overwrite-dates`).
+The pack's delta connector `geography-store` then serves the tables; run with the demo connector off.
 
-## 6. Use it
-
-**In the UI.** Open the Reference browser: filter countries by region, click a country to see its admin-1 regions and largest
-cities on the map. In any other module's map (for example retail stores), the region colouring uses the key columns documented
-in the DATA_GUIDE.
-
-**From the command line (planned mnemonics):**
+To refresh from the sources (build-time scripts in the module's `tools/` folder, run from a checkout of this repository):
 
 ```
-python tools/drishti.py cmd GEOC --filter "REGION=Europe"
-python tools/drishti.py cmd GEOA --filter "COUNTRY_ISO2=CA"
-python tools/drishti.py cmd GEOT --filter "COUNTRY_ISO2=US,POPULATION>1000000"
+export DRISHTI_GEO_CACHE=<download folder>        # where downloads are kept; no fixed folder
+python tools/refresh_natural_earth.py --out <test-data folder>                       # country, admin1, boundary
+python tools/refresh_geonames.py --out <test-data folder> --min-population 15000 --postal US,CA,GB,DE,FR,AU   # city, postal-area
+python tools/refresh_tzdb.py --out <test-data folder>                                # time-zone
 ```
 
-**From Rachana (planned):** a join to a country by its ISO2 key:
+Each writes `<out>/geography/<kind>/<YYYY-MM-DD>.jsonl.gz`. The postal-area set is large: name only the countries you need.
 
-```
-join <your-kind> to geography.country on COUNTRY_ISO2
-```
+## 5. Use it
+
+**In the UI.** Open the Geography Home (module switcher, or `GEO` in the command box): table freshness, recent loads and anything that
+needs you. A kind opens as a record page from its command word or from a link in another module. The grid-plus-map **Reference
+browser** is **planned** (0.2.0).
+
+**Command words** (section 9) open one record. **BI:** the models "Places by country" and "Cities by country" (`bi/tables/geography/`)
+and the pivot presets `GEOPLACES` and `GEOCITIES`.
+
+## 6. Configure
+
+Version 0.1.0 has no settings of its own beyond the app's lake section and the refresh scripts' arguments (`--min-population`,
+`--postal`, `--detail-admin1`). A `[module.geography]` section (postal countries, city threshold, boundary detail) is **planned** with
+the framework's module settings schema.
 
 ## 7. Screens it adds
 
-| Screen | Purpose |
+| Screen | State |
 |---|---|
-| Reference browser | grid and map of the five kinds, with as-of date picker |
-| Map bindings (Admin, read only) | which kinds feed which Elements map level, with the resolved absolute paths |
-| Binding map (Admin, shared page) | kind, connector, table path, exists, rows, to confirm the lake is bound |
+| Geography Home (`home:geography-reference`) | built |
+| Record page per kind (`GEOC`, `GEOA`, `GEOT`, `GEOP`, `GEOZ`, `GEOB`) | built |
+| Reference browser (grid and map, as-of date picker) | planned |
+| Map bindings (Admin, read only) | planned |
 
 ## 8. Troubleshooting
 
-If a screen says "geography.country not found for date ...", the lake is not bound or no snapshot exists on or before that date:
-run `verify`, then check the binding map. The module never invents places; a missing region is reported as missing.
+If a page says "geography.country not found for date ...", the lake is not bound or no snapshot exists on or before that date: run
+`geography verify`, then check the data binding of the module in Admin. The module never invents places; a missing region is reported as
+missing. A country without a boundary (a small state not drawn at 110m) shows its label point and no outline.
 
-## Landing page (planned; framework support comes in i9f)
+## 9. Commands
 
-`module.yaml` carries `landing: home:geography-reference   # the Reference browser` (a Sutra, route or Home). To open it:
+**Command-bar words** (type, then `<GO>`):
+
+| Word | Opens | Example |
+|---|---|---|
+| `GEO` | the Geography Home | `GEO` |
+| `GEOC <ISO2 or id>` | a country | `GEOC CA` or `GEOC GEO-C-CA` |
+| `GEOA <ISO 3166-2 or id>` | an admin-1 region | `GEOA US-NY` |
+| `GEOT <id>` | a city | `GEOT GEO-T-6167865` |
+| `GEOP <id>` | a postal area | `GEOP GEO-P-CA-M5V` |
+| `GEOZ <IANA name>` | a time zone | `GEOZ America/Toronto` |
+| `GEOB <id>` | a boundary outline | `GEOB GEO-B-C-CA` |
+| `GEOPLACES`, `GEOCITIES` | the pivot presets | `GEOPLACES BY REGION` |
+
+From the command line the framework's generic reader lists a kind: `python tools/drishti.py cmd GEOC --filter "REGION=Europe"`,
+`cmd GEOA --filter "COUNTRY_ISO2=CA"`, `cmd GEOT --filter "COUNTRY_ISO2=US,POPULATION>1000000"`.
+
+**CLI group `geography`** (declared by `cli:` in `module.yaml`):
+
+```
+python tools/drishti.py geography kinds                                  # kinds, words and keys
+python tools/drishti.py geography lookup country GEO-C-CA --json         # one record, as you (a running server)
+python tools/drishti.py geography build --lake geo --lake-root <folder>  # load the test data
+python tools/drishti.py geography verify --only city                     # check the test data
+```
+
+**Rachana:** a join to a country by its ISO2 key: `join <your-kind> to geography.country on COUNTRY_ISO2`. The module defines no Rachana,
+pivot or calc function of its own.
+
+**API** (the console proxy rules in `console/plugin.yaml`; the module has no server part, so they reach the framework's generic record API):
+
+```
+GET /m/geography/api/country/{id}      ->  /api/v1/views/country/{id}
+GET /m/geography/api/admin1/{id}       GET /m/geography/api/city/{id}       GET /m/geography/api/postal-area/{id}
+GET /m/geography/api/time-zone/{id}    GET /m/geography/api/boundary/{id}
+```
+
+**GenUI and MCP tools:** none of its own. A tool pack that reads kinds generically (the Rachana tool pack) reads these kinds by
+their names (`country`, `admin1`, `city`, `postal-area`, `time-zone`, `boundary`).
+
+## Landing page
+
+`module.yaml` carries `landing: home:geography-reference`. To open it:
 
 - **UI:** pick `geography` in the module switcher (it lists only modules you are entitled to and have activated).
 - **Command line or command box:** `module geography`.
 
 If the module is not active for you, or you are not entitled, the switcher does not list it and `module geography` answers with the reason
-(not installed, not entitled, or not activated by you) instead of opening anything.
+(not installed, not entitled, or not activated by you) instead of opening anything. The framework reads `landing:` from i9f.

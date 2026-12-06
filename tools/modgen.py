@@ -1,0 +1,556 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+"""Content generator of a module of this repository (build-time only; its output is committed).
+
+A module keeps one small specification (``modules/<id>/tools/build_content.py``: a dict) and its DATA_GUIDE. This library reads the
+field tables of the DATA_GUIDE (the documents are the spec: ``## <kind> (...)`` followed by a ``| Column | Type | Presence | Meaning |``
+table) and writes, in the one module layout of the framework (docs/architecture/KERNEL_AND_MODULES.md section 8.10): the pack
+(``pack.yaml``, ``contracts/``, ``sutras/``, ``config/about.yaml``), ``lakes/``, ``data/needs.yaml``, ``console/plugin.yaml``,
+``console/pivot-presets.yaml``, ``lenses/``, ``homes/``, ``bi/tables/``, ``docs/help.yaml``, ``docs/knowledge/``, ``tests/`` and
+``module.yaml`` and ``pom.xml``.
+
+    python modules/<id>/tools/build_content.py        # rewrites the generated files; hand-written files are never touched
+"""
+from __future__ import annotations
+
+import gzip
+import json
+import re
+from pathlib import Path
+
+HEADER = """# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+"""
+
+TYPES = {"id": "id", "text": "text", "code": "text", "date": "date", "timestamp": "timestamp", "amount": "amount", "integer": "integer",
+         "flag": "boolean", "record": "record", "record list": "record list", "geometry-ref": "id", "text list": "text list"}
+SYSTEM_FIELDS = [("business_date", "date", "required", "The business date the row belongs to (the partition column)"),
+                 ("source", "text", "required", "Where the row came from"),
+                 ("loaded_at", "timestamp", "optional", "When the loader wrote the row (set by the loader)")]
+
+
+# ---------------------------------------------------------------- reading the DATA_GUIDE
+
+def parse_guide(path: Path, kinds: list[str]) -> dict[str, list[dict]]:
+    """kind -> [{name, type, presence, description}] from the field tables of the DATA_GUIDE."""
+    out: dict[str, list[dict]] = {}
+    cur = None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^## ([a-z0-9-]+)( |$)", line)
+        if m:
+            cur = m.group(1) if m.group(1) in kinds else None
+            if cur:
+                out[cur] = []
+            continue
+        if cur and line.startswith("|") and not line.startswith("|---"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) < 4 or cells[0] == "Column":
+                continue
+            names = [n.strip().strip("`") for n in cells[0].split(",")]
+            types = [t.strip() for t in re.split(r",\s*", cells[1])]
+            pres = [p.strip() for p in cells[2].split(",")]
+            # a type cell such as "record list" has no comma; "amount (degrees)" keeps its unit apart
+            for i, n in enumerate(names):
+                t = types[i] if i < len(types) else types[-1]
+                unit = None
+                um = re.match(r"^([a-z ]+?)\s*\((.+)\)$", t)
+                if um:
+                    t, unit = um.group(1), um.group(2)
+                p = pres[i] if i < len(pres) else pres[-1]
+                out[cur].append({"name": n, "type": TYPES.get(t, "text"), "presence": "required" if p == "R" else "optional",
+                                 "description": cells[3].replace("`", "").rstrip("."), **({"unit": unit} if unit else {})})
+    return out
+
+
+# ---------------------------------------------------------------- small yaml writer (no PyYAML needed to build)
+
+def _scalar(v) -> str:
+    if v is None:
+        return "null"
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, (int, float)):
+        return repr(v)
+    s = str(v)
+    if s == "" or re.search(r"[:#\[\]{},&*!|>'\"%@`]|^[-?\s]|\s$|^(true|false|null|yes|no|~)$|^[0-9.+-]+$", s, re.I):
+        return json.dumps(s, ensure_ascii=False)
+    return s
+
+
+def dump(v, ind: int = 0) -> str:
+    pad = "  " * ind
+    if isinstance(v, dict):
+        if not v:
+            return "{}"
+        lines = []
+        for k, x in v.items():
+            if isinstance(x, (dict, list)) and x:
+                if isinstance(x, list) and all(not isinstance(i, (dict, list)) for i in x) and len(", ".join(map(_scalar, x))) < 100:
+                    lines.append(f"{pad}{k}: [{', '.join(map(_scalar, x))}]")
+                else:
+                    lines.append(f"{pad}{k}:\n{dump(x, ind + 1)}")
+            else:
+                lines.append(f"{pad}{k}: {'[]' if x == [] else '{}' if x == {} else _scalar(x)}")
+        return "\n".join(lines)
+    if isinstance(v, list):
+        lines = []
+        for x in v:
+            if isinstance(x, dict) and x:
+                flow = all(not isinstance(i, (dict, list)) for i in x.values())
+                if flow and len(x) <= 6:
+                    lines.append(f"{pad}- {{{', '.join(f'{k}: {_scalar(i)}' for k, i in x.items())}}}")
+                else:
+                    body = dump(x, ind + 1).split("\n")
+                    lines.append(f"{pad}- {body[0].lstrip()}")
+                    lines += body[1:]
+            else:
+                lines.append(f"{pad}- {_scalar(x)}")
+        return "\n".join(lines)
+    return pad + _scalar(v)
+
+
+def put(path: Path, text: str, header: bool = True) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text((HEADER if header else "") + text.rstrip("\n") + "\n", encoding="utf-8")
+
+
+def sample_row(module: Path, domain: str, kind: str, skip=("GEOJSON",)) -> dict:
+    d = module / "data" / "testdata" / domain / kind
+    files = sorted(d.glob("*.jsonl.gz")) if d.exists() else []
+    if not files:
+        return {}
+    with gzip.open(files[0], "rt", encoding="utf-8") as f:
+        row = json.loads(f.readline())
+    return {k: v for k, v in row.items() if k not in skip and k not in ("source", "loaded_at")}
+
+
+# ---------------------------------------------------------------- generators
+
+def contract(S: dict, kind: str, K: dict, fields: list[dict]) -> str:
+    fl = []
+    for f in fields:
+        g = {"name": f["name"], "type": f["type"], "presence": f["presence"]}
+        if f.get("unit"):
+            g["unit"] = f["unit"]
+        g["description"] = f["description"]
+        ex = K.get("examples", {}).get(f["name"])
+        if ex is not None:
+            g["example"] = ex
+        if f["name"] in K.get("enums", {}):
+            g["enum"] = K["enums"][f["name"]]
+        if f["name"] in K.get("patterns", {}):
+            g["pattern"] = K["patterns"][f["name"]]
+        if f["name"] in K.get("links", {}):
+            g["link"] = K["links"][f["name"]]
+        fl.append(g)
+    for n, t, p, d in SYSTEM_FIELDS:
+        fl.append({"name": n, "type": t, "presence": p, "description": d})
+    key = K["key"]
+    val = [{"rule": "required", "fields": [f["name"] for f in fields if f["presence"] == "required"] + ["business_date", "source"]},
+           {"rule": "unique", "key": key + (["business_date"] if K["dated_by"] == "business_date" and K.get("series") else []),
+            "per": "business_date" if K["dated_by"] == "business_date" else "snapshot"}]
+    for fld, pat in K.get("patterns", {}).items():
+        val.append({"rule": "pattern", "field": fld, "pattern": pat})
+    for fld, vals in K.get("enums", {}).items():
+        val.append({"rule": "enum", "field": fld, "values": vals})
+    for fld, kd in K.get("links", {}).items():
+        val.append({"rule": "link", "field": fld, "kind": kd})
+    for fld, (lo, hi) in K.get("ranges", {}).items():
+        r = {"rule": "range", "field": fld}
+        if lo is not None:
+            r["min"] = lo
+        if hi is not None:
+            r["max"] = hi
+        val.append(r)
+    doc = {"kind": kind, "mnemonic": K["mnemonic"], "pack": S["pack"], "version": "1.0", "class": "fundamental", "status": "active",
+           "title": K["label"], "description": K["description"], "source": K["source"], "grain": K["grain"], "key": key,
+           "id-pattern": K["id_pattern"], "dated-by": K["dated_by"], "cadence": {"frequency": K["frequency"], "due": K["due"]},
+           "binding-hint": {"lake-table": f"{S['domain']}.{kind}", "partition": ["business_date"],
+                            "test-data": [f"data/testdata/{S['domain']}/{kind}"]},
+           "fields": fl}
+    if K.get("nested"):
+        doc["nested"] = K["nested"]
+    if K.get("links"):
+        doc["links"] = [{"field": f, "kind": k} for f, k in K["links"].items()]
+    doc["validation"] = val
+    doc["notes"] = K.get("notes", [])
+    doc["review"] = K.get("review", [])
+    return HEADER + dump(doc)
+
+
+def sutra(S: dict, kind: str, K: dict, fields: list[dict], sample: dict) -> str:
+    idf = K["id_field"]
+    strip = [{"label": lab, "bind": f"$.{f}", **({"fmt": fm} if fm else {}), **({"emphasis": True} if i == 0 else {})}
+             for i, (lab, f, fm) in enumerate(K["strip"])]
+    cols = [{"label": f["name"].replace("_", " ").capitalize(), "bind": f"$.{f['name']}"}
+            for f in fields if f["type"] not in ("record", "record list", "text list")][:16]
+    doc = {"rachana": 1.3, "sutra": kind, "version": 1, "libraries": ["core@1"], "description": K["description"],
+           "doc": {"summary": K["description"], "description": f"{K['description']} {K['grain']}", "params": {}, "emits": [], "expects": [],
+                   "examples": [f"/v/{kind}/{K['example_id']}", f"{K['mnemonic']} {K['example_id']}"], "category": S["category"],
+                   "tags": [S["id"], kind, "record"], "use-when": f"You have one {K['label'].lower()} (its id, or a link from another screen) and want to read it in full.",
+                   "avoid-when": "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one.",
+                   "data": {"in-words": f"One {kind} record; the page reads {', '.join(f['name'] for f in fields[:8])} and more.",
+                            "sample-row": sample}, "example": f"{K['mnemonic']} {K['example_id']}", "see-also": K.get("see_also", []),
+                   "keywords": [S["id"], kind], "since": "0.1.0"},
+           "match": {"kind": kind, "priority": 10},
+           "title": {"pill": f"{S['category']} · {K['label']}", "id": f"$.{idf}", "with": f"$.{K['name_field']}"},
+           "strip": strip,
+           "panels": [{"id": "detail", "kind": "kv", "title": K["label"], "columns": cols}, {"use": "source-footer@1"}],
+           "keys": {"F9": "raw"}}
+    return HEADER + dump(doc)
+
+
+def pack(S: dict) -> str:
+    kinds = list(S["kinds"])
+    conn = f"{S['id']}-store"
+    doc = {"pack": S["pack"], "domain": S["domain"], "version": S["version"], "code": S["code"], "title": S["title"],
+           "description": S["about"], "kinds": kinds, "sutras": "sutras",
+           "mnemonics": {K["mnemonic"]: {"kind": k, "label": K["label"]} for k, K in S["kinds"].items()},
+           "graph": {"id-patterns": [{"pattern": K["id_pattern"][0], "kind": k} for k, K in S["kinds"].items()],
+                     "badges": {k: K["badge"] for k, K in S["kinds"].items() if K.get("badge")}},
+           "connectors": {conn: {"plugin": "delta", "enabled": "${DRISHTI_LAKE_ENABLED:true}", "kinds": kinds,
+                                 "settings": {"layout": {k: {"search": True} for k in kinds}, "lake": S["lake"],
+                                              "lake-tables": ",".join(f"{S['domain']}.{k}" for k in kinds),
+                                              **{f"mode.{k}": K.get("mode", "effective") for k, K in S["kinds"].items()}}}},
+           "lake": {"tables": {f"{S['domain']}.{k}": {"id": K["id_field"], "promote": K["promote"], "retention": K.get("retention", 260)}
+                               for k, K in S["kinds"].items()}},
+           "routes": {k: conn for k in kinds},
+           "form": {k: [{"path": f, "label": lab, "type": ty, "group": g} for f, lab, ty, g in K["form"]] for k, K in S["kinds"].items()},
+           "console": {"examples": [[f"{K['mnemonic']} {K['example_id']}", K["example_text"]] for K in S["kinds"].values()]}}
+    return HEADER + dump(doc)
+
+
+def lake_file(S: dict) -> str:
+    doc = {"lake": S["lake"], "format": "delta", "defaults": {"load-mode": "overwrite-dates"},
+           "tables": {f"{S['domain']}.{k}": {"uri": f"${{lake.root}}/{S['domain']}/{k}", "format": "delta", "contract": f"{k}@1",
+                                             "id": K["id_field"], "promote": K["promote"], "retention": K.get("retention", 260)}
+                      for k, K in S["kinds"].items()}}
+    return HEADER + dump(doc)
+
+
+def needs(S: dict) -> str:
+    n = [{"kind": k, "contract": ">=1.0 <2", "required": False} for k in S["kinds"]]
+    n += [{"kind": k, "contract": ">=1.0 <2", "required": False} for m, ks in S.get("optional_kinds", {}).items() for k in ks]
+    note = "".join(f"#   {', '.join(ks)}: kinds of the {m} module (optional: the features that join to them say which data was not found)\n"
+                   for m, ks in S.get("optional_kinds", {}).items())
+    return HEADER + "# What the module reads: kinds and contract ranges, never where they live (the site binds them).\n" + note + dump({"needs": n})
+
+
+def plugin(S: dict) -> str:
+    routes = [{"id": K["mnemonic"].lower(), "path": f"/{S['id']}/{k}/{{id}}", "sutra": f"{S['id']}/{k}", "function": K["mnemonic"],
+               "title": K["label"]} for k, K in S["kinds"].items()]
+    home = S["home"]
+    routes.append({"id": "home", "path": f"/{S['id']}", "home": home, "function": S["word"], "title": S["title"]})
+    doc = {"format": 2, "module": S["id"], "title": S["title"], "routes": routes,
+           "menus": [{"menu": S["menu"], "label": S["title"], "route": "home", "icon": S["icon"], "desc": S["about"]}] +
+                    [{"menu": S["menu"], "label": K["label"], "route": K["mnemonic"].lower(), "params": {"id": K["example_id"]}, "icon": S["icon"],
+                      "desc": K["description"]} for K in S["kinds"].values()],
+           "home": {"cards": [{"title": S["title"], "route": "home", "cmd": S["word"]}] +
+                    [{"title": K["label"], "route": K["mnemonic"].lower(), "params": {"id": K["example_id"]}, "cmd": f"{K['mnemonic']} {K['example_id']}"}
+                     for K in list(S["kinds"].values())[:3]]},
+           "api": {"prefix": "views", "proxy": [f"GET /{k}/{{id}}" for k in S["kinds"]]}}
+    return HEADER + dump(doc)
+
+
+def presets(S: dict) -> str:
+    out = {}
+    for p in S.get("presets", []):
+        out[p["id"]] = {"title": p["title"], "word": p["word"], "source": p["source"], "view": p["id"] + "-default",
+                        "views": [{"id": p["id"] + "-default", "name": p["title"], "detail": p["detail"], "rows": p["rows"], "columns": p.get("columns", []),
+                                   "values": [{"measure": m, "as": m} for m in p["values"]]}]}
+    return HEADER + dump({"presets": out})
+
+
+def lens(S: dict) -> str:
+    doc = {"edition": S["id"], "title": S["lens_title"], "description": S["lens_about"],
+           "menus": {"top": [S["menu"], "views", "bi", "admin", "help"], "views": ["terminal", "search", "forms", "functions", "datamap", "data", "reports"],
+                     "help": ["help-centre", "knowledge", "about"], "footer": ["help", "about", "release-notes"],
+                     "placeholder": S["placeholder"]},
+           "home": {"home": S["home"], "sections": {"stats": "off", "grammar": "off", "pipeline": "off", "capabilities": "off", "views": "off"}},
+           "quality": {"stale-days": S.get("stale_days", 3)}}
+    return HEADER + dump(doc)
+
+
+def home(S: dict) -> tuple[str, str]:
+    h = S["home"]
+    doc = {"home": h, "title": S["title"], "description": S["home_about"], "modules": [S["id"]], "template": "home@1", "arrange": "allow",
+           "measures": f"{h}.measures.yaml", "layout": "wall",
+           "layouts": {"wall": {"columns": [5, 4, 3], "areas": ["status status attention", "days days health", "log visit visit"],
+                                "large": {"columns": [5, 4, 3, 4], "areas": ["status status attention visit", "days days health visit", "log log log log"]},
+                                "panels": {"status": ["health", "watchlist"], "attention": ["exceptions", "needs"], "days": ["table-days"],
+                                           "health": ["health"], "log": ["load-log"], "visit": ["activity"]}}}}
+    meas = {"home": h, "reference": {"cut-off": "17:00", "zone": "site", "day": "previous-business-day"},
+            "kpis": [{"label": "Tables tracked", "engine": "platform", "measure": "KINDS", "fmt": "count", "open": "LOADS"},
+                     {"label": "Tables behind", "engine": "platform", "measure": "KINDS_BEHIND", "of": "KINDS", "fmt": "count", "open": "LOADS"},
+                     {"label": "Loads today", "engine": "platform", "measure": "LOADS_TODAY", "fmt": "count", "open": "LOADS"},
+                     {"label": "Failed today", "engine": "platform", "measure": "LOADS_FAILED", "fmt": "count", "open": "LOADS"}],
+            "follow": [], "events": ["load"],
+            "exceptions": [{"when": "load-failed", "severity": "high", "text": "{subject} failed the load check", "open": "LOADS"},
+                           {"when": "kind-gap", "severity": "low", "text": "{subject} misses {value} business days", "open": "LOADS {subject}"},
+                           {"when": "kind-behind", "severity": "low", "text": "{subject} is {value} business days behind", "open": "LOADS {subject}"}],
+            "mnemonics": [{"mnemonic": K["mnemonic"], "about": K["label"]} for K in S["kinds"].values()] + [{"mnemonic": "LOADS", "about": "Data loads and their state"}]}
+    return HEADER + dump(doc), HEADER + dump(meas)
+
+
+def bi(S: dict) -> dict[str, str]:
+    """bi/tables/<domain>/<name>.table.yaml and <model>.model.yaml from S['bi']."""
+    out = {}
+    for t in S["bi"]["tables"]:
+        cols = {c: {"path": f"$.{c}", "type": ty, **({"format": fm} if fm else {})} for c, ty, fm in t["columns"]}
+        out[f"{t['name']}.table.yaml"] = HEADER + dump({"rachana": 3, "table": f"bi.{t['name']}", "version": "1.0.0", "title": t["title"],
+                                                         "description": t["description"], "tags": [S["id"]],
+                                                         "from": {"kind": t["kind"], "connector": f"{S['id']}-store"}, "columns": cols,
+                                                         "refresh": {"on-load": True}, "materialize": "on-load"})
+    for m in S["bi"]["models"]:
+        out[f"{m['name']}.model.yaml"] = HEADER + dump({"rachana": 3, "model": m["name"], "version": "1.0.0", "title": m["title"],
+                                                         "description": m["description"], "tags": [S["id"]],
+                                                         "tables": {a: {"table": f"bi.{n}", "role": r} for a, n, r in m["tables"]},
+                                                         **({"relationships": m["relationships"]} if m.get("relationships") else {}),
+                                                         "measures": {k: {"expr": e, **({"format": f} if f else {}), "description": d} for k, e, f, d in m["measures"]}})
+    return out
+
+
+def glossary(S: dict) -> str:
+    doc = {"domains": {S["id"]: {"page": f"{S['id']}.md", "title": S["title"]}},
+           "terms": [{"term": t, "domain": S["id"], "meaning": m, **({"synonyms": sy} if sy else {}), **({"command": c} if c else {})}
+                     for t, m, sy, c in S["glossary"]]}
+    return HEADER + dump(doc)
+
+
+def knowledge_page(S: dict) -> str:
+    lines = [f"# {S['title']}", "", S["about"], "", "## Kinds", ""]
+    lines += [f"- **{K['label']}** (`{K['mnemonic']}`, kind `{k}`): {K['description']}" for k, K in S["kinds"].items()]
+    lines += ["", "## Glossary", ""]
+    lines += [f"- **{t}**: {m}" for t, m, _, _ in S["glossary"]]
+    return "\n".join(lines) + "\n"
+
+
+def about(S: dict) -> str:
+    doc = {"about": 1, "intro": {"refresh": "; ".join(f"tools/{s}" for s in S["refresh_scripts"]),
+                                 "sources": [{"name": n, "licence": lic, "internal-only": internal, "used-for": used} for n, lic, internal, used in S["sources"]]},
+           "sections": {"What it is": S["about"], "Data sources and licences": S["licences"]}}
+    return HEADER + dump(doc)
+
+
+def acceptance(S: dict) -> str:
+    chk = [{"name": f"{S['id']} is loaded", "get": f"/api/v1/modules/{S['id']}", "via": "server"}]
+    return HEADER + dump({"acceptance": {"checks": chk}})
+
+
+def help_yaml(S: dict) -> str:
+    return HEADER + dump({"sections": [{"id": S["id"], "title": S["title"],
+                                        "pages": [{"title": f"{S['id']}: the guide", "file": "GUIDE.md"}, {"title": f"{S['id']}: the data guide", "file": "DATA_GUIDE.md"}]}]})
+
+
+def module_yaml(S: dict) -> str:
+    doc = {"format": 1, "id": S["id"], "version": S["version"], "title": S["title"], "about": S["about"], "domain": S["domain"],
+           "origin": "first-party", "publisher": {"id": "drishti", "name": "Ashutosh Sinha"}, "licence": {"feature": S["id"]},
+           "kernel": ">=0.2 <1.0", "rachana": ">=1.0", "contracts": ">=1.0", "plugin-api": ">=2.0", "elements": ">=3.6 <4",
+           "landing": S["landing"],
+           **({"requires": {**S.get("requires", {}), "optional": S["optional"]}} if S.get("optional") else {"requires": S["requires"]} if S.get("requires") else {}),
+           "provides": {"kinds": {S["pack"]: list(S["kinds"])}}, "packs": {"folder": "packs", "list": [S["pack"]]},
+           "data": {"needs": "data/needs.yaml"},
+           "console": {"plugin": "console/plugin.yaml", "pivot-presets": "console/pivot-presets.yaml"},
+           "functions": [{"word": S["word"]}] + [{"word": K["mnemonic"]} for K in S["kinds"].values()],
+           "cli": [f"cli/{S['id'].replace('-', '_')}_cli.py"], "lenses": f"lenses/{S['id']}.yaml",
+           "home": {"home": S["home"], "file": f"homes/{S['home']}.home.yaml"},
+           "docs": {"readme": "README.md", "help": "docs/help.yaml", "guides": ["docs/GUIDE.md", "docs/DATA_GUIDE.md"], "tutorials": [],
+                    "knowledge": f"docs/knowledge/{S['id']}.md", "glossary": "docs/knowledge/glossary.yaml"},
+           "resources": {"memory-mb": 64}}
+    return HEADER + dump(doc)
+
+
+def pom(S: dict, sdk_pin: str) -> str:
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Project Drishti · Any data. Any domain. One grammar.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL.
+
+  See the LICENSE file in the root of this repository for the full terms.
+-->
+<!-- The module project of {S['id']}: a content-only module (no java/ part). Its parent is the framework's drishti-module-parent at the version
+     pinned in sdk.pin of this repository (resolved from the SDK's Maven repository: mvn -s <home>/sdk/settings.xml verify -Ddrishti.home=<home>).
+     The parent's executions pack this folder into target/dmod/{S['id']}-{S['version']}.dmod and run the conformance checks C1-C14. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.ash.drishti</groupId>
+    <artifactId>drishti-module-parent</artifactId>
+    <version>{sdk_pin}</version>
+    <relativePath/>
+  </parent>
+  <groupId>com.ash.drishti.modules</groupId>
+  <artifactId>{S['id']}</artifactId>
+  <version>{S['version']}</version>
+  <name>{S['id']}</name>
+  <properties>
+    <!-- a content-only module: its .dmod content is this folder itself (the parent's default is two folders up, for java/<project>) -->
+    <drishti.dmod.source>${{project.basedir}}</drishti.dmod.source>
+  </properties>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>
+"""
+
+
+def generate(S: dict, module: Path, guide: Path, sdk_pin: str) -> None:
+    fields = parse_guide(guide, list(S["kinds"]))
+    pk = module / "packs" / S["pack"]
+    for k, K in S["kinds"].items():
+        put(pk / "contracts" / f"{k}.contract.yaml", contract(S, k, K, fields[k] + K.get("extra_fields", []))[len(HEADER):])
+        put(pk / "sutras" / f"{k}.v1.sutra.yaml", sutra(S, k, K, fields[k], sample_row(module, S["domain"], k))[len(HEADER):])
+    put(pk / "pack.yaml", pack(S)[len(HEADER):])
+    put(pk / "config" / "about.yaml", about(S)[len(HEADER):])
+    put(module / "lakes" / f"{S['lake']}.yaml", lake_file(S)[len(HEADER):])
+    put(module / "data" / "needs.yaml", needs(S)[len(HEADER):])
+    put(module / "console" / "plugin.yaml", plugin(S)[len(HEADER):])
+    put(module / "console" / "pivot-presets.yaml", presets(S)[len(HEADER):])
+    put(module / "lenses" / f"{S['id']}.yaml", lens(S)[len(HEADER):])
+    h, m = home(S)
+    put(module / "homes" / f"{S['home']}.home.yaml", h[len(HEADER):])
+    put(module / "homes" / f"{S['home']}.measures.yaml", m[len(HEADER):])
+    for name, text in bi(S).items():
+        put(module / "bi" / "tables" / S["domain"] / name, text[len(HEADER):])
+    put(module / "docs" / "knowledge" / "glossary.yaml", glossary(S)[len(HEADER):])
+    (module / "docs" / "knowledge" / f"{S['id']}.md").write_text(knowledge_page(S), encoding="utf-8")
+    put(module / "docs" / "help.yaml", help_yaml(S)[len(HEADER):])
+    put(module / "tests" / f"{S['id']}.acceptance.yaml", acceptance(S)[len(HEADER):])
+    put(module / "module.yaml", module_yaml(S)[len(HEADER):])
+    (module / "pom.xml").write_text(pom(S, sdk_pin), encoding="utf-8")
+    (module / "cli").mkdir(exist_ok=True)
+    (module / "cli" / f"{S['id'].replace('-', '_')}_cli.py").write_text(cli_py(S), encoding="utf-8")
+
+
+CLI_TEMPLATE = '''"""The ``@ID@`` command group of the @ID@ module (module.yaml ``cli:``): the module's kinds and command words, one record, the module's
+test data loaded into a Delta lake, and a check of that data against the module's contracts.
+
+    drishti.py @ID@ kinds
+    drishti.py @ID@ lookup <kind> <id> [--json]
+    drishti.py @ID@ build --lake <name> [--lake-root <folder>] [--only <kind>] [--dry-run]
+    drishti.py @ID@ verify [--only <kind>]
+
+Nothing here names a folder: the module's own folder is where this file is installed, the lake is the one you name.
+"""
+import argparse
+import gzip
+import json
+import re
+import subprocess
+import sys
+import urllib.parse
+from pathlib import Path
+
+MODULE = Path(__file__).resolve().parent.parent
+DOMAIN = "@DOMAIN@"
+KINDS = @KINDS@
+
+
+def _rows(kind):
+    for f in sorted((MODULE / "data" / "testdata" / DOMAIN / kind).glob("*.jsonl*")):
+        op = gzip.open if f.suffix == ".gz" else open
+        with op(f, "rt", encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip():
+                    yield f, json.loads(line)
+
+
+def register(groups, srv, ctx):
+    Api, CliError, say_json = ctx["Api"], ctx["CliError"], ctx["say_json"]
+    q = lambda s: urllib.parse.quote(s, safe="")   # noqa: E731
+
+    def cmd(a, extra):
+        c = a.@ID_VAR@_cmd
+        if c == "kinds":
+            for k, (word, key, label) in KINDS.items():
+                print(f"{word:8} {k:14} key {key:14} {label}")
+            return 0
+        if c == "lookup":
+            res = Api.from_args(a).json("GET", f"/api/v1/views/{q(a.kind)}/{q(a.id)}")
+            if a.json:
+                say_json(res)
+            else:
+                for k, v in (res.get("record") or res).items():
+                    print(f"{k}: {v}")
+            return 0
+        kinds = [a.only] if a.only else list(KINDS)
+        if c == "verify":
+            bad = 0
+            for k in kinds:
+                n, key, seen = 0, KINDS[k][1].split("+"), set()
+                for f, r in _rows(k):
+                    n += 1
+                    ident = tuple(r.get(x) for x in key)
+                    if None in ident or ident in seen:
+                        bad += 1
+                        print(f"{k}: row {n}: missing or repeated key {key}")
+                    seen.add(ident)
+                    if not r.get("business_date") or not r.get("source"):
+                        bad += 1
+                        print(f"{k}: row {n}: business_date or source missing")
+                print(f"{k}: {n} rows checked")
+            return 1 if bad else 0
+        if c == "build":
+            drishti = Path(ctx["root"]) / "tools" / "drishti.py"
+            for k in kinds:
+                files = sorted((MODULE / "data" / "testdata" / DOMAIN / k).glob("*.jsonl*"))
+                for f in files:
+                    date = re.match(r"(\\d{4}-\\d{2}-\\d{2})", f.name).group(1)
+                    cmd_l = [sys.executable, str(drishti), "lake", "build", "--from", str(f), "--lake", a.lake, "--new-table", "--domain", DOMAIN,
+                             "--kind", k, "--table", k, "--key", KINDS[k][1].split("+")[0], "--mode", "overwrite-dates", "-q"]
+                    if a.lake_root:
+                        cmd_l += ["--lake-root", a.lake_root]
+                    print(" ".join(cmd_l) if a.dry_run else f"{k} {date}")
+                    if not a.dry_run:
+                        rc = subprocess.run(cmd_l).returncode
+                        if rc not in (0, 2):
+                            raise CliError(f"lake build of {k} {date} failed ({rc})", rc)
+            return 0
+        return 2
+
+    p = groups.add_parser("@ID@", help="@TITLE@: its kinds and words, one record, load the module's test data into a lake, verify it",
+                          description=__doc__.split("\\n\\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="@ID_VAR@_cmd", required=True)
+    sub.add_parser("kinds", help="the module's kinds, command words and keys")
+    lk = sub.add_parser("lookup", help="one record, as you", parents=[srv])
+    lk.add_argument("kind", choices=list(KINDS))
+    lk.add_argument("id")
+    lk.add_argument("--json", action="store_true")
+    b = sub.add_parser("build", help="load the module's JSONL test data into Delta tables of a lake (drishti.py lake build)")
+    b.add_argument("--lake", required=True, help="the named lake ([lake.<name>] of your .ini)")
+    b.add_argument("--lake-root")
+    b.add_argument("--only", choices=list(KINDS))
+    b.add_argument("--dry-run", action="store_true")
+    v = sub.add_parser("verify", help="check the test data: keys present and unique, business_date and source set")
+    v.add_argument("--only", choices=list(KINDS))
+    p.set_defaults(func=cmd, cmd=None)
+'''
+
+
+def cli_py(S: dict) -> str:
+    kinds = {k: (K["mnemonic"], "+".join(K["key"]), K["label"]) for k, K in S["kinds"].items()}
+    t = CLI_TEMPLATE.replace("@ID_VAR@", S["id"].replace("-", "_")).replace("@ID@", S["id"]).replace("@DOMAIN@", S["domain"]).replace("@TITLE@", S["title"])
+    t = t.replace("@KINDS@", json.dumps(kinds, indent=4))
+    return HEADER.replace("# ", "# ").rstrip("\n") + "\n" + t

@@ -10,9 +10,9 @@
 -->
 # geography: data guide
 
-> **Planned design.** Tables, columns and contracts below are the intended shape. General rules (JSONL then Delta then connector,
-> `business_date` partition, as-of history, contract field attributes) are in
-> [../../../docs/DATA_CONVENTIONS.md](../../../docs/DATA_CONVENTIONS.md) and are not repeated here.
+> **Built in 0.1.0** (contracts, test data, refresh scripts, lake form, connector). The tables and columns below are the shipped contracts
+> (`packs/geography/contracts/`), generated from these tables. General rules (JSONL then Delta then connector, `business_date` partition,
+> as-of history, contract field attributes) are in [../../../docs/DATA_CONVENTIONS.md](../../../docs/DATA_CONVENTIONS.md) and are not repeated here.
 
 **Domain folder:** `geography`. **Lake tables:** `geography.country`, `geography.admin1`, `geography.city`, `geography.postal-area`,
 `geography.time-zone`, `geography.boundary`. All are **reference snapshots** (full set per refresh date), partitioned by `business_date`.
@@ -42,8 +42,8 @@ Presence: R required, O optional. Common columns on every table: `business_date`
 | BBOX | record | R | `{west, south, east, north}` in degrees |
 | AREA_KM2 | amount | O | land plus water area as published |
 | POPULATION | integer | O | as published by Natural Earth, for map scaling only |
-| BOUNDARY_ID | geometry-ref | R | link to `boundary` |
-| VALID_FROM, VALID_TO | date | R, O | validity of the code (a country that dissolves keeps its history) |
+| BOUNDARY_ID | geometry-ref | O | link to `boundary`; null for the small states Natural Earth does not draw at 110m |
+| VALID_FROM, VALID_TO | date | O, O | validity of the code (a country that dissolves keeps its history); null when the source does not say, never invented |
 
 ## admin1 (key ADMIN1_ISO; id `GEO-A-<ISO 3166-2>`)
 
@@ -57,7 +57,7 @@ Presence: R required, O optional. Common columns on every table: `business_date`
 | CENTROID_LAT, CENTROID_LON | amount | R | label point |
 | BBOX | record | R | as in country |
 | BOUNDARY_ID | geometry-ref | R | link to `boundary` |
-| VALID_FROM, VALID_TO | date | R, O | validity |
+| VALID_FROM, VALID_TO | date | O, O | validity; null when the source does not say |
 
 ## city (key CITY_ID)
 
@@ -132,34 +132,41 @@ Large: only the countries named in the setting `postal-countries` are loaded.
 
 ## Sources and refresh
 
-| Source script (planned) | Output kinds | Cadence | Terms |
+| Source script (built, `tools/`) | Output kinds | Cadence | Terms |
 |---|---|---|---|
-| `tools/refresh_natural_earth.py` | country (part), admin1, boundary | quarterly | public domain |
-| `tools/refresh_geonames.py` | city, postal-area, country (names, capitals, phone codes), admin1 names | monthly | CC BY 4.0, attribute |
-| `tools/refresh_tzdb.py` | time-zone | quarterly and on a new tz release | public domain |
+| `refresh_natural_earth.py` | country (names, codes, capitals, phone codes, currencies, areas from GeoNames `countryInfo`; label points and boxes from Natural Earth), admin1, boundary | quarterly | Natural Earth public domain; GeoNames CC BY 4.0, attribute |
+| `refresh_geonames.py` | city, postal-area | monthly | CC BY 4.0, attribute |
+| `refresh_tzdb.py` | time-zone (from the machine's tz database: `zone.tab`, `tzdata.zi`, Python `zoneinfo`) | quarterly and on a new tz release | public domain |
+
+Settings of the scripts: `--cache` or `DRISHTI_GEO_CACHE` (downloads), `--out` or `DRISHTI_GEO_OUT` (test-data folder), `--date`; geonames
+`--min-population` (default 15000), `--postal CA,GB`, `--postal-max`; Natural Earth `--detail-admin1`; base addresses
+`DRISHTI_GEO_NE_BASE`, `DRISHTI_GEO_GN_BASE`, `DRISHTI_GEO_GN_ZIP_BASE`.
 
 ## Loading
 
-1. Each script writes `${module.dir}/data/testdata/geography/<kind>/<YYYY-MM-DD>.jsonl.gz` (one dated file per refresh).
-2. `module data geography build` loads them into Delta tables `geography.<kind>` under the named lake.
-3. The pack's delta connector (declared in `pack.yaml`, enabled by the lake switch, `layout` columns `business_date` plus the key)
-   serves the tables; tests run with the demo connector off.
+1. Each script writes `<test-data folder>/geography/<kind>/<YYYY-MM-DD>.jsonl.gz` (one dated file per refresh); the module ships them in
+   `${module.dir}/data/testdata/geography/<kind>/`.
+2. `python tools/drishti.py geography build --lake <lake name> --lake-root <folder>` loads them into Delta tables `geography.<kind>`
+   (it runs the framework's `lake build` per kind and date; `geography verify` checks keys and system columns first).
+3. The pack's delta connector `geography-store` (declared in `pack.yaml`, enabled by the lake switch) serves the tables; tests run with the
+   demo connector off.
 
-Example line (`country`):
+Example line (`country`, from the shipped file):
 
 ```json
-{"COUNTRY_ID":"GEO-C-CA","COUNTRY_ISO2":"CA","COUNTRY_ISO3":"CAN","ISO_NUMERIC":"124","NAME":"Canada","REGION":"Americas","SUBREGION":"Northern America","CAPITAL":"Ottawa","CURRENCY_CODE":"CAD","CENTROID_LAT":61.4,"CENTROID_LON":-98.3,"BBOX":{"west":-141.0,"south":41.7,"east":-52.6,"north":83.1},"BOUNDARY_ID":"GEO-B-C-CA","VALID_FROM":"1867-07-01","business_date":"2026-12-01","source":"natural-earth"}
+{"COUNTRY_ID":"GEO-C-CA","COUNTRY_ISO2":"CA","COUNTRY_ISO3":"CAN","ISO_NUMERIC":"124","NAME":"Canada","CAPITAL":"Ottawa","CURRENCY_CODE":"CAD","PHONE_CODE":"1","TZ_PRIMARY":"America/St_Johns","AREA_KM2":9984670.0,"POPULATION":41651653,"VALID_FROM":null,"VALID_TO":null,"CAPITAL_CITY_ID":"GEO-T-6094817","OFFICIAL_NAME":"Canada","REGION":"Americas","SUBREGION":"Northern America","CENTROID_LAT":60.324287,"CENTROID_LON":-101.9107,"BBOX":{"west":-140.99778,"south":41.675105,"east":-52.648099,"north":83.23324},"BOUNDARY_ID":"GEO-B-C-CA","business_date":"2026-12-06","source":"natural-earth+geonames"}
 ```
 
-## Sample data plan and public versus internal
+## Sample data and public versus internal
 
-| Kind | Real rows committed | Size (compressed, rough) |
+| Kind | Committed rows (0.1.0) | Notes |
 |---|---|---|
-| country | about 250 | under 100 KB |
-| admin1 | about 4,600 | under 1 MB |
-| city (population above 15,000) | about 25,000 | about 2 MB |
-| postal-area | the six default countries only | about 5 to 10 MB; larger sets are fetched, not committed |
-| time-zone | about 600 | under 50 KB |
-| boundary (50m) | about 4,850 | about 10 to 15 MB; a 110m set (country only) is the default test profile at under 1 MB |
+| country | 245 | every GeoNames country that has a Natural Earth label point or a capital |
+| admin1 | 293 | the countries of Natural Earth's 50m admin-1 file (RU, US, IN, ID, CN, BR, CA, ZA, AU); other countries come from the 10m set, fetched |
+| city | 3,194 | population of 200,000 or more, plus every capital; the default `--min-population 15000` gives about 26,000 |
+| postal-area | 4,157 | the first 2,500 rows each of CA and GB; fuller sets are fetched |
+| time-zone | 418 | the zones of `zone.tab` |
+| boundary | 468 | 177 country outlines at 110m, 291 admin-1 outlines at 50m, coordinates rounded to three decimals |
 
-All of it is **public**: nothing is internal-only and nothing is synthetic. Sizes are estimates, to be measured at build.
+Every committed table is under 10,000 rows. All of it is **public**: nothing is internal-only and nothing is synthetic. The ISO 3166-2 code
+of a city's region is filled only where Natural Earth names the GeoNames region (about 40 percent of the sample); otherwise it is null.

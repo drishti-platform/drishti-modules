@@ -1,0 +1,48 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: time-zone
+mnemonic: GEOZ
+pack: geography
+version: "1.0"
+class: fundamental
+status: active
+title: Time zone
+description: "An IANA time zone with the countries that use it, its standard and daylight offsets and the tz database release."
+source: "public data: IANA time zone database (public domain), tools/refresh_tzdb.py"
+grain: "One row per IANA zone per business date (a dated snapshot), keyed by TZ_NAME."
+key: [TZ_NAME]
+id-pattern: ["^[A-Z][A-Za-z_]+/"]
+dated-by: business_date
+cadence:
+  frequency: static
+  due: quarterly refresh and on a new tz database release
+binding-hint:
+  lake-table: geography.time-zone
+  partition: [business_date]
+  test-data: [data/testdata/geography/time-zone]
+fields:
+  - {name: TZ_NAME, type: text, presence: required, description: IANA name (America/Toronto), example: America/Toronto}
+  - {name: COUNTRY_ISO2_LIST, type: record list, presence: required, description: countries that use it}
+  - {name: STD_OFFSET_MIN, type: integer, presence: required, description: standard offset from UTC in minutes, example: -300}
+  - {name: DST_OFFSET_MIN, type: integer, presence: optional, description: daylight offset when a rule exists}
+  - {name: DST_RULE, type: text, presence: optional, description: "summary of the current rule, for display"}
+  - {name: TZDB_VERSION, type: text, presence: required, description: the tz database release the row came from}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [TZ_NAME, COUNTRY_ISO2_LIST, STD_OFFSET_MIN, TZDB_VERSION, business_date, source]
+  - rule: unique
+    key: [TZ_NAME]
+    per: business_date
+  - {rule: range, field: STD_OFFSET_MIN, min: -720, max: 840}
+notes: []
+review: []

@@ -1,0 +1,78 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: admin1
+version: 1
+libraries: ["core@1"]
+description: "A first-level region of a country (state, province, territory) with its ISO 3166-2 code, label point and bounding box."
+doc:
+  summary: "A first-level region of a country (state, province, territory) with its ISO 3166-2 code, label point and bounding box."
+  description: "A first-level region of a country (state, province, territory) with its ISO 3166-2 code, label point and bounding box. One row per admin-1 region per business date (a dated snapshot), keyed by ADMIN1_ISO."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/admin1/US-NY, GEOA US-NY]
+  category: Geography
+  tags: [geography, admin1, record]
+  use-when: "You have one admin-1 region (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One admin1 record; the page reads ADMIN1_ID, ADMIN1_ISO, COUNTRY_ISO2, NAME, TYPE, CENTROID_LAT, CENTROID_LON, BBOX and more."
+    sample-row:
+      ADMIN1_ID: GEO-A-AU-WA
+      ADMIN1_ISO: AU-WA
+      COUNTRY_ISO2: AU
+      NAME: Western Australia
+      TYPE: State
+      CENTROID_LAT: -25.8483
+      CENTROID_LON: 121.646
+      BBOX:
+        west: 112.908
+        south: -35.098
+        east: 129.002
+        north: -13.744
+      BOUNDARY_ID: GEO-B-A-AU-WA
+      VALID_FROM: null
+      VALID_TO: null
+      business_date: "2026-12-06"
+  example: GEOA US-NY
+  see-also: [country, city]
+  keywords: [geography, admin1]
+  since: "0.1.0"
+match:
+  kind: admin1
+  priority: 10
+title:
+  pill: Geography · Admin-1 region
+  id: $.ADMIN1_ID
+  with: $.NAME
+strip:
+  - {label: Region, bind: $.NAME, emphasis: true}
+  - {label: ISO 3166-2, bind: $.ADMIN1_ISO}
+  - {label: Country, bind: $.COUNTRY_ISO2}
+  - {label: Type, bind: $.TYPE}
+panels:
+  - id: detail
+    kind: kv
+    title: Admin-1 region
+    columns:
+      - {label: Admin1 id, bind: $.ADMIN1_ID}
+      - {label: Admin1 iso, bind: $.ADMIN1_ISO}
+      - {label: Country iso2, bind: $.COUNTRY_ISO2}
+      - {label: Name, bind: $.NAME}
+      - {label: Type, bind: $.TYPE}
+      - {label: Centroid lat, bind: $.CENTROID_LAT}
+      - {label: Centroid lon, bind: $.CENTROID_LON}
+      - {label: Boundary id, bind: $.BOUNDARY_ID}
+      - {label: Valid from, bind: $.VALID_FROM}
+      - {label: Valid to, bind: $.VALID_TO}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

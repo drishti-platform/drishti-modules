@@ -1,0 +1,69 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: postal-area
+version: 1
+libraries: ["core@1"]
+description: "A postal code of a country with its place, region and representative point (GeoNames)."
+doc:
+  summary: "A postal code of a country with its place, region and representative point (GeoNames)."
+  description: "A postal code of a country with its place, region and representative point (GeoNames). One row per postal code and place per business date (a dated snapshot)."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/postal-area/GEO-P-CA-M5V, GEOP GEO-P-CA-M5V]
+  category: Geography
+  tags: [geography, postal-area, record]
+  use-when: "You have one postal area (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One postal-area record; the page reads POSTAL_ID, COUNTRY_ISO2, POSTAL_CODE, PLACE_NAME, ADMIN1_ISO, LAT, LON, ACCURACY and more."
+    sample-row:
+      POSTAL_ID: GEO-P-CA-T0A
+      COUNTRY_ISO2: CA
+      POSTAL_CODE: T0A
+      PLACE_NAME: Eastern Alberta (St. Paul)
+      ADMIN1_ISO: null
+      LAT: 54.766
+      LON: -111.7174
+      ACCURACY: 6
+      business_date: "2026-12-06"
+  example: GEOP GEO-P-CA-M5V
+  see-also: [country, admin1]
+  keywords: [geography, postal-area]
+  since: "0.1.0"
+match:
+  kind: postal-area
+  priority: 10
+title:
+  pill: Geography · Postal area
+  id: $.POSTAL_ID
+  with: $.PLACE_NAME
+strip:
+  - {label: Code, bind: $.POSTAL_CODE, emphasis: true}
+  - {label: Place, bind: $.PLACE_NAME}
+  - {label: Country, bind: $.COUNTRY_ISO2}
+  - {label: Region, bind: $.ADMIN1_ISO}
+panels:
+  - id: detail
+    kind: kv
+    title: Postal area
+    columns:
+      - {label: Postal id, bind: $.POSTAL_ID}
+      - {label: Country iso2, bind: $.COUNTRY_ISO2}
+      - {label: Postal code, bind: $.POSTAL_CODE}
+      - {label: Place name, bind: $.PLACE_NAME}
+      - {label: Admin1 iso, bind: $.ADMIN1_ISO}
+      - {label: Lat, bind: $.LAT}
+      - {label: Lon, bind: $.LON}
+      - {label: Accuracy, bind: $.ACCURACY}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

@@ -1,0 +1,76 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: city
+mnemonic: GEOT
+pack: geography
+version: "1.0"
+class: fundamental
+status: active
+title: City
+description: "A city from GeoNames with its country, admin-1 region, position, population and time zone."
+source: "public data: GeoNames (CC BY 4.0), pulled by tools/refresh_geonames.py"
+grain: "One row per city per business date (a dated snapshot), keyed by CITY_ID."
+key: [CITY_ID]
+id-pattern: [^GEO-T-]
+dated-by: business_date
+cadence:
+  frequency: static
+  due: monthly refresh; a snapshot per refresh date
+binding-hint:
+  lake-table: geography.city
+  partition: [business_date]
+  test-data: [data/testdata/geography/city]
+fields:
+  - {name: CITY_ID, type: id, presence: required, description: "GEO-T-<geonameid>", example: GEO-T-6167865, pattern: "^GEO-T-[0-9]+$"}
+  - {name: GEONAME_ID, type: integer, presence: required, description: the GeoNames id}
+  - {name: NAME, type: text, presence: required, description: name, example: Toronto}
+  - {name: ASCII_NAME, type: text, presence: required, description: name without diacritics (for search)}
+  - {name: COUNTRY_ISO2, type: text, presence: required, description: link to country, link: country}
+  - {name: ADMIN1_ISO, type: text, presence: optional, description: link to admin1 (GeoNames admin1 mapped to ISO 3166-2 where a mapping exists; null otherwise), link: admin1}
+  - {name: LAT, type: amount, presence: required, description: "degrees, WGS 84"}
+  - {name: LON, type: amount, presence: required, description: "degrees, WGS 84"}
+  - {name: POPULATION, type: integer, presence: optional, description: as published}
+  - {name: FEATURE_CODE, type: text, presence: required, description: "GeoNames feature (PPLC capital, PPLA admin seat, PPL place)", example: PPLA}
+  - {name: TIME_ZONE, type: text, presence: required, description: IANA name (link to time-zone), link: time-zone}
+  - {name: ELEVATION_M, type: integer, presence: optional, description: metres}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: COUNTRY_ISO2, kind: country}
+  - {field: ADMIN1_ISO, kind: admin1}
+  - {field: TIME_ZONE, kind: time-zone}
+validation:
+  - rule: required
+    fields:
+      - CITY_ID
+      - GEONAME_ID
+      - NAME
+      - ASCII_NAME
+      - COUNTRY_ISO2
+      - LAT
+      - LON
+      - FEATURE_CODE
+      - TIME_ZONE
+      - business_date
+      - source
+  - rule: unique
+    key: [CITY_ID]
+    per: business_date
+  - {rule: pattern, field: CITY_ID, pattern: "^GEO-T-[0-9]+$"}
+  - {rule: link, field: COUNTRY_ISO2, kind: country}
+  - {rule: link, field: ADMIN1_ISO, kind: admin1}
+  - {rule: link, field: TIME_ZONE, kind: time-zone}
+  - {rule: range, field: LAT, min: -90, max: 90}
+  - {rule: range, field: LON, min: -180, max: 180}
+  - {rule: range, field: POPULATION, min: 0}
+notes: []
+review:
+  - "the committed sample keeps cities of at least 200,000 people and every capital; the setting city-min-population (default 15000) loads the full GeoNames set"

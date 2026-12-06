@@ -1,0 +1,78 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: city
+version: 1
+libraries: ["core@1"]
+description: "A city from GeoNames with its country, admin-1 region, position, population and time zone."
+doc:
+  summary: "A city from GeoNames with its country, admin-1 region, position, population and time zone."
+  description: "A city from GeoNames with its country, admin-1 region, position, population and time zone. One row per city per business date (a dated snapshot), keyed by CITY_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/city/GEO-T-6167865, GEOT GEO-T-6167865]
+  category: Geography
+  tags: [geography, city, record]
+  use-when: "You have one city (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One city record; the page reads CITY_ID, GEONAME_ID, NAME, ASCII_NAME, COUNTRY_ISO2, ADMIN1_ISO, LAT, LON and more."
+    sample-row:
+      CITY_ID: GEO-T-3041563
+      GEONAME_ID: 3041563
+      NAME: Andorra la Vella
+      ASCII_NAME: Andorra la Vella
+      COUNTRY_ISO2: AD
+      ADMIN1_ISO: null
+      LAT: 42.50779
+      LON: 1.52109
+      POPULATION: 20430
+      FEATURE_CODE: PPLC
+      TIME_ZONE: Europe/Andorra
+      ELEVATION_M: null
+      business_date: "2026-12-06"
+  example: GEOT GEO-T-6167865
+  see-also: [country, admin1, time-zone]
+  keywords: [geography, city]
+  since: "0.1.0"
+match:
+  kind: city
+  priority: 10
+title:
+  pill: Geography · City
+  id: $.CITY_ID
+  with: $.NAME
+strip:
+  - {label: City, bind: $.NAME, emphasis: true}
+  - {label: Country, bind: $.COUNTRY_ISO2}
+  - {label: Region, bind: $.ADMIN1_ISO}
+  - {label: Population, bind: $.POPULATION, fmt: amount0}
+  - {label: Time zone, bind: $.TIME_ZONE}
+panels:
+  - id: detail
+    kind: kv
+    title: City
+    columns:
+      - {label: City id, bind: $.CITY_ID}
+      - {label: Geoname id, bind: $.GEONAME_ID}
+      - {label: Name, bind: $.NAME}
+      - {label: Ascii name, bind: $.ASCII_NAME}
+      - {label: Country iso2, bind: $.COUNTRY_ISO2}
+      - {label: Admin1 iso, bind: $.ADMIN1_ISO}
+      - {label: Lat, bind: $.LAT}
+      - {label: Lon, bind: $.LON}
+      - {label: Population, bind: $.POPULATION}
+      - {label: Feature code, bind: $.FEATURE_CODE}
+      - {label: Time zone, bind: $.TIME_ZONE}
+      - {label: Elevation m, bind: $.ELEVATION_M}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

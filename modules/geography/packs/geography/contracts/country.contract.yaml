@@ -1,0 +1,102 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: country
+mnemonic: GEOC
+pack: geography
+version: "1.0"
+class: fundamental
+status: active
+title: Country
+description: "A country with its ISO 3166-1 codes, region, capital, currency, label point and bounding box."
+source: "public data: Natural Earth (public domain) and GeoNames (CC BY 4.0), pulled by tools/refresh_natural_earth.py"
+grain: "One row per country per business date (a dated snapshot), keyed by COUNTRY_ISO2."
+key: [COUNTRY_ISO2]
+id-pattern: [^GEO-C-]
+dated-by: business_date
+cadence:
+  frequency: static
+  due: "quarterly refresh; a snapshot per refresh date, as-of by business date"
+binding-hint:
+  lake-table: geography.country
+  partition: [business_date]
+  test-data: [data/testdata/geography/country]
+fields:
+  - {name: COUNTRY_ID, type: id, presence: required, description: "GEO-C- + ISO2 (pattern ^GEO-C-[A-Z]{2}$)", example: GEO-C-CA, pattern: "^GEO-C-[A-Z]{2}$"}
+  - {name: COUNTRY_ISO2, type: text, presence: required, description: "ISO 3166-1 alpha-2 (^[A-Z]{2}$); the join key of the whole platform", example: CA, pattern: "^[A-Z]{2}$"}
+  - {name: COUNTRY_ISO3, type: text, presence: required, description: "alpha-3 (^[A-Z]{3}$)", example: CAN, pattern: "^[A-Z]{3}$"}
+  - {name: ISO_NUMERIC, type: text, presence: required, description: "three-digit numeric, text with leading zeros", example: "124"}
+  - {name: NAME, type: text, presence: required, description: common English name, example: Canada}
+  - {name: OFFICIAL_NAME, type: text, presence: optional, description: formal name}
+  - name: REGION
+    type: text
+    presence: required
+    description: "UN-style region (Africa, Americas, Asia, Europe, Oceania)"
+    example: Americas
+    enum: [Africa, Americas, Antarctica, Asia, Europe, Oceania]
+  - {name: SUBREGION, type: text, presence: optional, description: for example Northern America}
+  - {name: CAPITAL, type: text, presence: optional, description: capital city name}
+  - {name: CAPITAL_CITY_ID, type: id, presence: optional, description: link to city, link: city}
+  - {name: CURRENCY_CODE, type: text, presence: optional, description: ISO 4217 main currency (text only; no rates here)}
+  - {name: PHONE_CODE, type: text, presence: optional, description: international dialling prefix}
+  - {name: TZ_PRIMARY, type: text, presence: optional, description: link to time-zone (IANA name), link: time-zone}
+  - {name: CENTROID_LAT, type: amount, presence: required, unit: degrees, description: label point for maps, example: 61.4}
+  - {name: CENTROID_LON, type: amount, presence: required, unit: degrees, description: label point for maps}
+  - {name: BBOX, type: record, presence: required, description: "{west, south, east, north} in degrees"}
+  - {name: AREA_KM2, type: amount, presence: optional, description: land plus water area as published}
+  - {name: POPULATION, type: integer, presence: optional, description: "as published by Natural Earth, for map scaling only"}
+  - {name: BOUNDARY_ID, type: id, presence: optional, description: link to boundary; null for the small states Natural Earth does not draw at 110m, link: boundary}
+  - {name: VALID_FROM, type: date, presence: optional, description: "validity of the code (a country that dissolves keeps its history); null when the source does not say, never invented"}
+  - {name: VALID_TO, type: date, presence: optional, description: "validity of the code (a country that dissolves keeps its history); null when the source does not say, never invented"}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+nested:
+  BBOX:
+    - {name: west, type: amount, presence: required, unit: degrees, description: The west limit of the box}
+    - {name: south, type: amount, presence: required, unit: degrees, description: The south limit of the box}
+    - {name: east, type: amount, presence: required, unit: degrees, description: The east limit of the box}
+    - {name: north, type: amount, presence: required, unit: degrees, description: The north limit of the box}
+links:
+  - {field: CAPITAL_CITY_ID, kind: city}
+  - {field: TZ_PRIMARY, kind: time-zone}
+  - {field: BOUNDARY_ID, kind: boundary}
+validation:
+  - rule: required
+    fields:
+      - COUNTRY_ID
+      - COUNTRY_ISO2
+      - COUNTRY_ISO3
+      - ISO_NUMERIC
+      - NAME
+      - REGION
+      - CENTROID_LAT
+      - CENTROID_LON
+      - BBOX
+      - business_date
+      - source
+  - rule: unique
+    key: [COUNTRY_ISO2]
+    per: business_date
+  - {rule: pattern, field: COUNTRY_ID, pattern: "^GEO-C-[A-Z]{2}$"}
+  - {rule: pattern, field: COUNTRY_ISO2, pattern: "^[A-Z]{2}$"}
+  - {rule: pattern, field: COUNTRY_ISO3, pattern: "^[A-Z]{3}$"}
+  - rule: enum
+    field: REGION
+    values: [Africa, Americas, Antarctica, Asia, Europe, Oceania]
+  - {rule: link, field: CAPITAL_CITY_ID, kind: city}
+  - {rule: link, field: TZ_PRIMARY, kind: time-zone}
+  - {rule: link, field: BOUNDARY_ID, kind: boundary}
+  - {rule: range, field: CENTROID_LAT, min: -90, max: 90}
+  - {rule: range, field: CENTROID_LON, min: -180, max: 180}
+  - {rule: range, field: AREA_KM2, min: 0}
+  - {rule: range, field: POPULATION, min: 0}
+notes: []
+review:
+  - BOUNDARY_ID is null for the small states Natural Earth does not draw at 110m; their label point is the capital and their box a point

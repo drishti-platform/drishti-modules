@@ -1,0 +1,144 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+pack: geography
+domain: geography
+version: "0.1.0"
+code: GEO
+title: Geography
+description: "Countries, admin-1 regions, cities, postal areas and time zones: the join keys of every map"
+kinds: [country, admin1, city, postal-area, time-zone, boundary]
+sutras: sutras
+mnemonics:
+  GEOC:
+    kind: country
+    label: Country
+  GEOA:
+    kind: admin1
+    label: Admin-1 region
+  GEOT:
+    kind: city
+    label: City
+  GEOP:
+    kind: postal-area
+    label: Postal area
+  GEOZ:
+    kind: time-zone
+    label: Time zone
+  GEOB:
+    kind: boundary
+    label: Boundary
+graph:
+  id-patterns:
+    - {pattern: ^GEO-C-, kind: country}
+    - {pattern: ^GEO-A-, kind: admin1}
+    - {pattern: ^GEO-T-, kind: city}
+    - {pattern: ^GEO-P-, kind: postal-area}
+    - {pattern: "^[A-Z][A-Za-z_]+/", kind: time-zone}
+    - {pattern: ^GEO-B-, kind: boundary}
+  badges:
+    country: "$.COUNTRY_ISO3 + ' · ' + $.REGION"
+    admin1: $.ADMIN1_ISO
+    city: "$.COUNTRY_ISO2 + ' · ' + fmt($.POPULATION, 'amount0')"
+    postal-area: "$.COUNTRY_ISO2 + ' ' + $.POSTAL_CODE"
+    time-zone: $.TZ_NAME
+    boundary: "$.LEVEL + ' ' + $.DETAIL"
+connectors:
+  geography-store:
+    plugin: delta
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds: [country, admin1, city, postal-area, time-zone, boundary]
+    settings:
+      layout:
+        country:
+          search: true
+        admin1:
+          search: true
+        city:
+          search: true
+        postal-area:
+          search: true
+        time-zone:
+          search: true
+        boundary:
+          search: true
+      lake: geo
+      lake-tables: "geography.country,geography.admin1,geography.city,geography.postal-area,geography.time-zone,geography.boundary"
+      mode.country: effective
+      mode.admin1: effective
+      mode.city: effective
+      mode.postal-area: effective
+      mode.time-zone: effective
+      mode.boundary: effective
+lake:
+  tables:
+    geography.country:
+      id: COUNTRY_ID
+      promote: [COUNTRY_ISO2, COUNTRY_ISO3, NAME, REGION, SUBREGION, CAPITAL, CURRENCY_CODE, POPULATION]
+      retention: 260
+    geography.admin1:
+      id: ADMIN1_ID
+      promote: [ADMIN1_ISO, COUNTRY_ISO2, NAME, TYPE]
+      retention: 260
+    geography.city:
+      id: CITY_ID
+      promote: [NAME, ASCII_NAME, COUNTRY_ISO2, ADMIN1_ISO, POPULATION, FEATURE_CODE, TIME_ZONE]
+      retention: 260
+    geography.postal-area:
+      id: POSTAL_ID
+      promote: [COUNTRY_ISO2, POSTAL_CODE, PLACE_NAME, ADMIN1_ISO]
+      retention: 260
+    geography.time-zone:
+      id: TZ_NAME
+      promote: [TZ_NAME, STD_OFFSET_MIN, DST_OFFSET_MIN, TZDB_VERSION]
+      retention: 260
+    geography.boundary:
+      id: BOUNDARY_ID
+      promote: [BOUNDARY_ID, LEVEL, REF_ID, DETAIL, POINT_COUNT]
+      retention: 260
+routes:
+  country: geography-store
+  admin1: geography-store
+  city: geography-store
+  postal-area: geography-store
+  time-zone: geography-store
+  boundary: geography-store
+form:
+  country:
+    - {path: COUNTRY_ISO2, label: ISO2, type: id, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Identity}
+    - {path: REGION, label: Region, type: enum, group: Place}
+    - {path: CURRENCY_CODE, label: Currency, type: text, group: Place}
+  admin1:
+    - {path: ADMIN1_ISO, label: ISO 3166-2, type: id, group: Identity}
+    - {path: COUNTRY_ISO2, label: Country, type: id, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Identity}
+  city:
+    - {path: CITY_ID, label: City id, type: id, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Identity}
+    - {path: COUNTRY_ISO2, label: Country, type: id, group: Place}
+    - {path: POPULATION, label: Population, type: number, group: Place}
+  postal-area:
+    - {path: POSTAL_CODE, label: Postal code, type: text, group: Identity}
+    - {path: COUNTRY_ISO2, label: Country, type: id, group: Identity}
+    - {path: PLACE_NAME, label: Place, type: text, group: Identity}
+  time-zone:
+    - {path: TZ_NAME, label: Zone, type: id, group: Identity}
+    - {path: STD_OFFSET_MIN, label: "Standard offset, min", type: number, group: Offsets}
+  boundary:
+    - {path: BOUNDARY_ID, label: Boundary id, type: id, group: Identity}
+    - {path: LEVEL, label: Level, type: enum, group: Identity}
+console:
+  examples:
+    - "['GEOC CA', 'Canada · codes, region, capital, currency, label point and boundary']"
+    - "['GEOA US-NY', 'New York · its country, type, label point and boundary']"
+    - "['GEOT GEO-T-6167865', 'Toronto · country, region, position, population and time zone']"
+    - "['GEOP GEO-P-CA-M5V', 'A Canadian forward sortation area and its place']"
+    - "['GEOZ America/Toronto', 'America/Toronto · countries, standard and daylight offsets']"
+    - "['GEOB GEO-B-C-CA', \"Canada's 110m outline\"]"

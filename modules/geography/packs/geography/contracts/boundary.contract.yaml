@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: boundary
+mnemonic: GEOB
+pack: geography
+version: "1.0"
+class: fundamental
+status: active
+title: Boundary
+description: "A simplified outline of a country or admin-1 region, as a GeoJSON object, for the Elements maps."
+source: "public data: Natural Earth (public domain) and GeoNames (CC BY 4.0), pulled by tools/refresh_natural_earth.py"
+grain: "One row per region outline per business date (a dated snapshot), keyed by BOUNDARY_ID."
+key: [BOUNDARY_ID]
+id-pattern: [^GEO-B-]
+dated-by: business_date
+cadence:
+  frequency: static
+  due: quarterly refresh
+binding-hint:
+  lake-table: geography.boundary
+  partition: [business_date]
+  test-data: [data/testdata/geography/boundary]
+fields:
+  - {name: BOUNDARY_ID, type: id, presence: required, description: "GEO-B-C-<ISO2> or GEO-B-A-<ISO 3166-2>", example: GEO-B-C-CA, pattern: "^GEO-B-(C|A)-"}
+  - name: LEVEL
+    type: text
+    presence: required
+    description: country or admin1
+    example: country
+    enum: [country, admin1]
+  - {name: REF_ID, type: id, presence: required, description: the country or admin-1 id it draws}
+  - name: DETAIL
+    type: text
+    presence: required
+    description: "110m, 50m or 10m"
+    example: 110m
+    enum: [110m, 50m, 10m]
+  - {name: GEOJSON, type: record, presence: required, description: "simplified geometry as a GeoJSON object (one row per region, so the table is kept small enough for the map layer)"}
+  - {name: POINT_COUNT, type: integer, presence: required, description: "vertices after simplification, for size checks"}
+  - {name: Source script (built, type: text, presence: optional, description: Terms}
+  - {name: "tools/`)", type: text, presence: optional, description: Terms}
+  - {name: refresh_natural_earth.py, type: text, presence: optional, description: "Natural Earth public domain; GeoNames CC BY 4.0, attribute"}
+  - {name: refresh_geonames.py, type: text, presence: optional, description: "CC BY 4.0, attribute"}
+  - {name: refresh_tzdb.py, type: text, presence: optional, description: public domain}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [BOUNDARY_ID, LEVEL, REF_ID, DETAIL, GEOJSON, POINT_COUNT, business_date, source]
+  - rule: unique
+    key: [BOUNDARY_ID]
+    per: business_date
+  - {rule: pattern, field: BOUNDARY_ID, pattern: "^GEO-B-(C|A)-"}
+  - rule: enum
+    field: LEVEL
+    values: [country, admin1]
+  - rule: enum
+    field: DETAIL
+    values: [110m, 50m, 10m]
+  - {rule: range, field: POINT_COUNT, min: 1}
+notes: []
+review: []

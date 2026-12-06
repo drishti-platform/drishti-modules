@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: geography-cities
+version: "1.0.0"
+title: Cities by country
+description: "Cities by country and region: count and population."
+tags: [geography]
+tables:
+  cities:
+    table: bi.geography_cities
+    role: fact
+measures:
+  Cities:
+    expr: count(cities)
+    description: How many cities.
+  City population (m):
+    expr: sum(cities.POPULATION) / 1000000
+    format: price2
+    description: "Population of the listed cities, millions."

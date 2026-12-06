@@ -1,0 +1,51 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.geography_countries
+version: "1.0.0"
+title: "Geography: countries"
+description: "Countries with region, population and area."
+tags: [geography]
+from:
+  kind: country
+  connector: geography-store
+columns:
+  NAME:
+    path: $.NAME
+    type: string
+  COUNTRY_ISO2:
+    path: $.COUNTRY_ISO2
+    type: string
+  COUNTRY_ISO3:
+    path: $.COUNTRY_ISO3
+    type: string
+  REGION:
+    path: $.REGION
+    type: string
+  SUBREGION:
+    path: $.SUBREGION
+    type: string
+  CAPITAL:
+    path: $.CAPITAL
+    type: string
+  CURRENCY_CODE:
+    path: $.CURRENCY_CODE
+    type: string
+  POPULATION:
+    path: $.POPULATION
+    type: decimal
+    format: amount0
+  AREA_KM2:
+    path: $.AREA_KM2
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

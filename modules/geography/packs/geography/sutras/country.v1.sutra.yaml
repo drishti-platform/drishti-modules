@@ -1,0 +1,94 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: country
+version: 1
+libraries: ["core@1"]
+description: "A country with its ISO 3166-1 codes, region, capital, currency, label point and bounding box."
+doc:
+  summary: "A country with its ISO 3166-1 codes, region, capital, currency, label point and bounding box."
+  description: "A country with its ISO 3166-1 codes, region, capital, currency, label point and bounding box. One row per country per business date (a dated snapshot), keyed by COUNTRY_ISO2."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/country/CA, GEOC CA]
+  category: Geography
+  tags: [geography, country, record]
+  use-when: "You have one country (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One country record; the page reads COUNTRY_ID, COUNTRY_ISO2, COUNTRY_ISO3, ISO_NUMERIC, NAME, OFFICIAL_NAME, REGION, SUBREGION and more."
+    sample-row:
+      COUNTRY_ID: GEO-C-AD
+      COUNTRY_ISO2: AD
+      COUNTRY_ISO3: AND
+      ISO_NUMERIC: "020"
+      NAME: Andorra
+      CAPITAL: Andorra la Vella
+      CURRENCY_CODE: EUR
+      PHONE_CODE: "376"
+      TZ_PRIMARY: Europe/Andorra
+      AREA_KM2: 468.0
+      POPULATION: 82904
+      VALID_FROM: null
+      VALID_TO: null
+      CAPITAL_CITY_ID: GEO-T-3041563
+      REGION: Europe
+      CENTROID_LAT: 42.50779
+      CENTROID_LON: 1.52109
+      BBOX:
+        west: 1.52109
+        south: 42.50779
+        east: 1.52109
+        north: 42.50779
+      BOUNDARY_ID: null
+      business_date: "2026-12-06"
+  example: GEOC CA
+  see-also: [admin1, city, boundary]
+  keywords: [geography, country]
+  since: "0.1.0"
+match:
+  kind: country
+  priority: 10
+title:
+  pill: Geography · Country
+  id: $.COUNTRY_ID
+  with: $.NAME
+strip:
+  - {label: Country, bind: $.NAME, emphasis: true}
+  - {label: ISO2, bind: $.COUNTRY_ISO2}
+  - {label: ISO3, bind: $.COUNTRY_ISO3}
+  - {label: Region, bind: $.REGION}
+  - {label: Capital, bind: $.CAPITAL}
+  - {label: Currency, bind: $.CURRENCY_CODE}
+panels:
+  - id: detail
+    kind: kv
+    title: Country
+    columns:
+      - {label: Country id, bind: $.COUNTRY_ID}
+      - {label: Country iso2, bind: $.COUNTRY_ISO2}
+      - {label: Country iso3, bind: $.COUNTRY_ISO3}
+      - {label: Iso numeric, bind: $.ISO_NUMERIC}
+      - {label: Name, bind: $.NAME}
+      - {label: Official name, bind: $.OFFICIAL_NAME}
+      - {label: Region, bind: $.REGION}
+      - {label: Subregion, bind: $.SUBREGION}
+      - {label: Capital, bind: $.CAPITAL}
+      - {label: Capital city id, bind: $.CAPITAL_CITY_ID}
+      - {label: Currency code, bind: $.CURRENCY_CODE}
+      - {label: Phone code, bind: $.PHONE_CODE}
+      - {label: Tz primary, bind: $.TZ_PRIMARY}
+      - {label: Centroid lat, bind: $.CENTROID_LAT}
+      - {label: Centroid lon, bind: $.CENTROID_LON}
+      - {label: Area km2, bind: $.AREA_KM2}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw
