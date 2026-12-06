@@ -42,7 +42,7 @@ The public registry of clinical studies, their sites and arms, plus the enrolmen
 
 ## Commands
 
-Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml`, `docs/genui-tools.yaml` and `cli/clinical_trials_cli.py`; the pinned manifest has no field for calc functions or GenUI tools yet, so those two travel as documents in `docs/`).
+Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml` (the same names as the Java provider), `docs/genui-tools.yaml` and `cli/clinical_trials_cli.py`; the calc functions are implemented by the module's Java `FunctionProvider` in `java/clinical-trials/`; the pinned manifest has no field for GenUI tools yet, so those travel as a document in `docs/`).
 
 **Command-bar words (mnemonics).** Type the word, then an id, then `<GO>`. The landing page has no word of its own: open it with `module clinical-trials` or the module switcher.
 
@@ -65,12 +65,16 @@ python tools/drishti.py clinical-trials verify                      # keys, busi
 python <module-dir>/tools/generate_clinical_trials.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
 ```
 
-**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model.
+**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model. They are implemented by the module's Java `FunctionProvider` (`java/clinical-trials/`); a missing argument or a zero denominator gives null. The table is generated from the provider by `tools/calcjava.py`.
 
-| Function | Signature | Does | Example |
-|---|---|---|---|
-| `enrolment_pct` | `enrolment_pct(enrolled, target)` | enrolled over target, as a fraction (null when the target is missing) | `enrolment_pct(ENROLLED, SITE_TARGET)` |
-| `days_to_completion` | `days_to_completion(primary_completion_date, as_of)` | days from the business date to the registered primary completion date (negative when past) | `days_to_completion(PRIMARY_COMPLETION_DATE, business_date)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `enrolment_pct` | `enrolled, target` | enrolled over target, as a fraction; null when the target is zero or missing | `enrolment_pct(ENROLLED, SITE_TARGET)` | `enrolment_pct(45, 60) = 0.75` |
+| `days_to_completion` | `primary_completion_date, as_of` | days from the business date to the registered primary completion date: completion date minus as-of date (negative when past); null when either is missing or not a date | `days_to_completion(PRIMARY_COMPLETION_DATE, business_date)` | `days_to_completion('2026-09-30', '2026-09-01') = 29` |
+
+<!-- calc-functions:end -->
 
 Rachana example: `study | filter STATUS = "RECRUITING" | group by PHASE | count`
 

@@ -36,6 +36,13 @@ packs:
   list: [clinical-trials]
 data:
   needs: data/needs.yaml
+java:
+  jars:
+  - clinical-trials.jar
+  lib: []
+  entry: com.ash.drishti.modules.clinical_trials.ClinicalTrialsModule
+  spring:
+  - com.ash.drishti.modules.clinical_trials.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

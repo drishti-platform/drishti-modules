@@ -9,5 +9,5 @@
 
 # Calc functions of this module: plain arithmetic on supplied figures; none is a model, forecast or valuation.
 functions:
-  - {name: enrolment_pct, signature: "enrolment_pct(enrolled, target)", about: "enrolled over target, as a fraction (null when the target is missing)", example: "enrolment_pct(ENROLLED, SITE_TARGET)"}
-  - {name: days_to_completion, signature: "days_to_completion(primary_completion_date, as_of)", about: days from the business date to the registered primary completion date (negative when past), example: "days_to_completion(PRIMARY_COMPLETION_DATE, business_date)"}
+  - {name: enrolment_pct, signature: "enrolment_pct(enrolled, target)", about: "enrolled over target, as a fraction; null when the target is zero or missing", example: "enrolment_pct(ENROLLED, SITE_TARGET)"}
+  - {name: days_to_completion, signature: "days_to_completion(primary_completion_date, as_of)", about: "days from the business date to the registered primary completion date: completion date minus as-of date (negative when past); null when either is missing or not a date", example: "days_to_completion(PRIMARY_COMPLETION_DATE, business_date)"}
