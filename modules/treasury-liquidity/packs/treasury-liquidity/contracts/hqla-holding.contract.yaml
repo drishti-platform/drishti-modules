@@ -1,0 +1,75 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: hqla-holding
+mnemonic: TLQHQ
+pack: treasury-liquidity
+version: "1.0"
+class: fundamental
+status: active
+title: HQLA holding
+description: "A holding in the buffer of high-quality liquid assets, with its level, market value, haircut and encumbrance as supplied."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per hqla holding per business date, keyed by HOLDING_ID."
+key: [HOLDING_ID]
+id-pattern: [^THQ-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: treasury.hqla-holding
+  partition: [business_date]
+  test-data: [data/testdata/treasury/hqla-holding]
+fields:
+  - {name: HOLDING_ID, type: id, presence: required, description: "Holding id: THQ- and a number", example: THQ-0001, pattern: ^THQ-}
+  - name: ASSET_CLASS
+    type: text
+    presence: required
+    description: "CASH_CENTRAL_BANK, GOVERNMENT_BOND, COVERED_BOND or CORPORATE_BOND (one of CASH_CENTRAL_BANK, GOVERNMENT_BOND, COVERED_BOND, CORPORATE_BOND)"
+    example: CORPORATE_BOND
+    enum: [CASH_CENTRAL_BANK, GOVERNMENT_BOND, COVERED_BOND, CORPORATE_BOND]
+  - name: LEVEL
+    type: text
+    presence: required
+    description: "L1, L2A or L2B (one of L1, L2A, L2B)"
+    example: L2B
+    enum: [L1, L2A, L2B]
+  - {name: CURRENCY, type: text, presence: required, description: ISO 4217 currency, example: GBP}
+  - {name: MARKET_VALUE_USD, type: amount, presence: required, unit: USD, description: Market value in US dollars as supplied (never priced here), example: 893170000.0}
+  - {name: HAIRCUT_PCT, type: amount, presence: required, description: Regulatory haircut in percent as supplied, example: 50.0}
+  - {name: ENCUMBERED, type: boolean, presence: required, description: Whether the asset is pledged, example: false}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields:
+      - HOLDING_ID
+      - ASSET_CLASS
+      - LEVEL
+      - CURRENCY
+      - MARKET_VALUE_USD
+      - HAIRCUT_PCT
+      - ENCUMBERED
+      - business_date
+      - source
+  - rule: unique
+    key: [HOLDING_ID]
+    per: business_date
+  - {rule: pattern, field: HOLDING_ID, pattern: ^THQ-}
+  - rule: enum
+    field: LEVEL
+    values: [L1, L2A, L2B]
+  - rule: enum
+    field: ASSET_CLASS
+    values: [CASH_CENTRAL_BANK, GOVERNMENT_BOND, COVERED_BOND, CORPORATE_BOND]
+  - {rule: range, field: HAIRCUT_PCT, min: 0, max: 100}
+notes: []
+review: []

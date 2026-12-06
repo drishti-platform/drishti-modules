@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  ladder-by-bucket:
+    title: Ladder by bucket
+    word: TLQLDP
+    source: bi.treasury_liquidity_ladder
+    view: ladder-by-bucket-default
+    views:
+      - id: ladder-by-bucket-default
+        name: Ladder by bucket
+        detail: Ladder gaps by bucket
+        rows: [BUCKET]
+        columns: []
+        values:
+          - {measure: Net gap (USD), as: Net gap (USD)}
+  flows-by-category:
+    title: Flows by category and status
+    word: TLQCFP
+    source: bi.treasury_cash_flow
+    view: flows-by-category-default
+    views:
+      - id: flows-by-category-default
+        name: Flows by category and status
+        detail: Flows by category and status
+        rows: [CATEGORY]
+        columns: [STATUS]
+        values:
+          - {measure: Flow value (USD), as: Flow value (USD)}
+  hqla-by-level:
+    title: HQLA by level
+    word: TLQHQP
+    source: bi.treasury_hqla_holding
+    view: hqla-by-level-default
+    views:
+      - id: hqla-by-level-default
+        name: HQLA by level
+        detail: HQLA by level and asset class
+        rows: [LEVEL]
+        columns: [ASSET_CLASS]
+        values:
+          - {measure: Market value (USD), as: Market value (USD)}

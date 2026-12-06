@@ -1,0 +1,38 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.treasury_regulatory_ratio
+version: "1.0.0"
+title: "Treasury and liquidity: Regulatory ratio"
+description: "Regulatory ratio: A liquidity ratio (LCR or NSFR) with its numerator and denominator inputs and the ratio as the regulatory-reporting system supplied it."
+tags: [treasury-liquidity]
+from:
+  kind: regulatory-ratio
+columns:
+  RATIO_NAME:
+    path: $.RATIO_NAME
+    type: string
+  AS_OF_DATE:
+    path: $.AS_OF_DATE
+    type: date
+  RATIO_PCT:
+    path: $.RATIO_PCT
+    type: decimal
+    format: amount0
+  MINIMUM_PCT:
+    path: $.MINIMUM_PCT
+    type: decimal
+    format: amount0
+  STATUS:
+    path: $.STATUS
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

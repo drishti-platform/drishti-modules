@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: buffer-and-ratios
+version: "1.0.0"
+title: Buffer and ratios
+description: HQLA by level and the regulatory ratios.
+tags: [treasury-liquidity]
+tables:
+  hq:
+    table: bi.treasury_hqla_holding
+    role: fact
+  rt:
+    table: bi.treasury_regulatory_ratio
+    role: fact
+measures:
+  Market value (USD):
+    expr: sum(hq.MARKET_VALUE_USD)
+    format: amount0
+    description: HQLA market value as supplied.
+  Average ratio (%):
+    expr: avg(rt.RATIO_PCT)
+    description: Simple average of the supplied ratios.

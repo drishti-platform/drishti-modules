@@ -1,0 +1,74 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: cash-flow
+version: 1
+libraries: ["core@1"]
+description: "A cash movement on an account for a value date, with its category and settlement status."
+doc:
+  summary: "A cash movement on an account for a value date, with its category and settlement status."
+  description: "A cash movement on an account for a value date, with its category and settlement status. One row per cash flow per business date, keyed by FLOW_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/cash-flow/TCF-20261123-00001, TLQCF TCF-20261123-00001]
+  category: Treasury and liquidity
+  tags: [treasury-liquidity, cash-flow, record]
+  use-when: "You have one cash flow (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One cash-flow record; the page reads FLOW_ID, ACCOUNT_ID, VALUE_DATE, DIRECTION, CATEGORY, AMOUNT, CURRENCY, AMOUNT_USD and more."
+    sample-row:
+      FLOW_ID: TCF-20261123-00001
+      ACCOUNT_ID: TAC-0001
+      VALUE_DATE: "2026-11-23"
+      DIRECTION: IN
+      CATEGORY: PAYROLL
+      AMOUNT: 110000.0
+      CURRENCY: USD
+      AMOUNT_USD: 110000.0
+      STATUS: EXPECTED
+      COUNTERPARTY_ID: CP-SYN-0018
+      business_date: "2026-11-23"
+  example: TLQCF TCF-20261123-00001
+  see-also: [liquidity-account, cash-position]
+  keywords: [treasury-liquidity, cash-flow]
+  since: "0.1.0"
+match:
+  kind: cash-flow
+  priority: 10
+title:
+  pill: Treasury and liquidity · Cash flow
+  id: $.FLOW_ID
+  with: $.CATEGORY
+strip:
+  - {label: Value date, bind: $.VALUE_DATE, fmt: date, emphasis: true}
+  - {label: Direction, bind: $.DIRECTION}
+  - {label: Category, bind: $.CATEGORY}
+  - {label: Amount, bind: $.AMOUNT, fmt: amount2}
+  - {label: Currency, bind: $.CURRENCY}
+panels:
+  - id: detail
+    kind: kv
+    title: Cash flow
+    columns:
+      - {label: Flow id, bind: $.FLOW_ID}
+      - {label: Account id, bind: $.ACCOUNT_ID}
+      - {label: Value date, bind: $.VALUE_DATE}
+      - {label: Direction, bind: $.DIRECTION}
+      - {label: Category, bind: $.CATEGORY}
+      - {label: Amount, bind: $.AMOUNT}
+      - {label: Currency, bind: $.CURRENCY}
+      - {label: Amount usd, bind: $.AMOUNT_USD}
+      - {label: Status, bind: $.STATUS}
+      - {label: Counterparty id, bind: $.COUNTERPARTY_ID}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

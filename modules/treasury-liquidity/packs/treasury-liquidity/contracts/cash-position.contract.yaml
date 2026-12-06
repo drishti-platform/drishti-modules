@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: cash-position
+mnemonic: TLQCP
+pack: treasury-liquidity
+version: "1.0"
+class: fundamental
+status: active
+title: Cash position
+description: "An account's opening and closing balance for a value date, and the projected balance the treasury system supplied."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per cash position per business date, keyed by POSITION_ID."
+key: [POSITION_ID]
+id-pattern: [^TCP-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: treasury.cash-position
+  partition: [business_date]
+  test-data: [data/testdata/treasury/cash-position]
+fields:
+  - {name: POSITION_ID, type: id, presence: required, description: "Position id: TCP-, the account number and the date", example: TCP-0001-20261123, pattern: ^TCP-}
+  - {name: ACCOUNT_ID, type: id, presence: required, description: The account (link to liquidity-account), example: TAC-0001, link: liquidity-account}
+  - {name: VALUE_DATE, type: date, presence: required, description: The value date, example: "2026-11-23"}
+  - name: CURRENCY
+    type: text
+    presence: required
+    description: "ISO 4217 currency of the balances (one of USD, EUR, GBP, CAD, CHF, JPY)"
+    example: USD
+    enum: [USD, EUR, GBP, CAD, CHF, JPY]
+  - {name: OPENING_BALANCE, type: amount, presence: required, description: Opening balance in the account currency, example: 42240000.0}
+  - {name: CLOSING_BALANCE, type: amount, presence: required, description: Closing balance in the account currency (may be negative), example: 42350000.0}
+  - {name: PROJECTED_BALANCE, type: amount, presence: optional, description: Projected closing balance as supplied; never forecast here, example: 42640000.0}
+  - {name: CLOSING_USD, type: amount, presence: required, unit: USD, description: Closing balance in US dollars at the supplied rate, example: 42350000.0}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: ACCOUNT_ID, kind: liquidity-account}
+validation:
+  - rule: required
+    fields:
+      - POSITION_ID
+      - ACCOUNT_ID
+      - VALUE_DATE
+      - CURRENCY
+      - OPENING_BALANCE
+      - CLOSING_BALANCE
+      - CLOSING_USD
+      - business_date
+      - source
+  - rule: unique
+    key: [POSITION_ID]
+    per: business_date
+  - {rule: pattern, field: POSITION_ID, pattern: ^TCP-}
+  - rule: enum
+    field: CURRENCY
+    values: [USD, EUR, GBP, CAD, CHF, JPY]
+  - {rule: link, field: ACCOUNT_ID, kind: liquidity-account}
+notes: []
+review: []

@@ -1,0 +1,210 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+pack: treasury-liquidity
+domain: treasury
+version: "0.1.0"
+code: TLQ
+title: Treasury and liquidity
+description: "Cash positions, flows, funding, the liquidity ladder, HQLA and LCR/NSFR inputs as supplied"
+kinds:
+  - liquidity-account
+  - cash-position
+  - cash-flow
+  - funding-instrument
+  - liquidity-ladder
+  - hqla-holding
+  - regulatory-ratio
+sutras: sutras
+mnemonics:
+  TLQAC:
+    kind: liquidity-account
+    label: Treasury account
+  TLQCP:
+    kind: cash-position
+    label: Cash position
+  TLQCF:
+    kind: cash-flow
+    label: Cash flow
+  TLQFN:
+    kind: funding-instrument
+    label: Funding instrument
+  TLQLD:
+    kind: liquidity-ladder
+    label: Liquidity ladder bucket
+  TLQHQ:
+    kind: hqla-holding
+    label: HQLA holding
+  TLQRT:
+    kind: regulatory-ratio
+    label: Regulatory ratio
+graph:
+  id-patterns:
+    - {pattern: ^TAC-, kind: liquidity-account}
+    - {pattern: ^TCP-, kind: cash-position}
+    - {pattern: ^TCF-, kind: cash-flow}
+    - {pattern: ^TFN-, kind: funding-instrument}
+    - {pattern: ^TLD-, kind: liquidity-ladder}
+    - {pattern: ^THQ-, kind: hqla-holding}
+    - {pattern: ^TRT-, kind: regulatory-ratio}
+  fields:
+    ACCOUNT_ID:
+      kind: liquidity-account
+      label: Account id
+  badges: {}
+connectors:
+  treasury-liquidity-store:
+    plugin: delta
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds:
+      - liquidity-account
+      - cash-position
+      - cash-flow
+      - funding-instrument
+      - liquidity-ladder
+      - hqla-holding
+      - regulatory-ratio
+    settings:
+      layout:
+        liquidity-account:
+          search: true
+        cash-position:
+          search: true
+        cash-flow:
+          search: true
+        funding-instrument:
+          search: true
+        liquidity-ladder:
+          search: true
+        hqla-holding:
+          search: true
+        regulatory-ratio:
+          search: true
+      lake: treasury
+      lake-tables: "treasury.liquidity-account,treasury.cash-position,treasury.cash-flow,treasury.funding-instrument,treasury.liquidity-ladder,treasury.hqla-holding,treasury.regulatory-ratio"
+      mode.liquidity-account: effective
+      mode.cash-position: effective
+      mode.cash-flow: effective
+      mode.funding-instrument: effective
+      mode.liquidity-ladder: effective
+      mode.hqla-holding: effective
+      mode.regulatory-ratio: effective
+lake:
+  tables:
+    treasury.liquidity-account:
+      id: ACCOUNT_ID
+      promote: [ACCOUNT_ID, NAME, LEGAL_ENTITY, CURRENCY, ACCOUNT_TYPE, BANK_NAME, COUNTRY_ISO2, STATUS]
+      retention: 40
+    treasury.cash-position:
+      id: POSITION_ID
+      promote:
+        - POSITION_ID
+        - ACCOUNT_ID
+        - VALUE_DATE
+        - CURRENCY
+        - OPENING_BALANCE
+        - CLOSING_BALANCE
+        - PROJECTED_BALANCE
+        - CLOSING_USD
+      retention: 400
+    treasury.cash-flow:
+      id: FLOW_ID
+      promote: [FLOW_ID, ACCOUNT_ID, VALUE_DATE, DIRECTION, CATEGORY, AMOUNT, CURRENCY, AMOUNT_USD]
+      retention: 400
+    treasury.funding-instrument:
+      id: FUNDING_ID
+      promote:
+        - FUNDING_ID
+        - INSTRUMENT_TYPE
+        - COUNTERPARTY_NAME
+        - CURRENCY
+        - NOTIONAL
+        - START_DATE
+        - MATURITY_DATE
+        - RATE_PCT
+      retention: 40
+    treasury.liquidity-ladder:
+      id: LADDER_ID
+      promote: [LADDER_ID, AS_OF_DATE, BUCKET, CURRENCY, INFLOWS_USD, OUTFLOWS_USD, NET_GAP_USD, CUMULATIVE_GAP_USD]
+      retention: 400
+    treasury.hqla-holding:
+      id: HOLDING_ID
+      promote: [HOLDING_ID, ASSET_CLASS, LEVEL, CURRENCY, MARKET_VALUE_USD, HAIRCUT_PCT, ENCUMBERED]
+      retention: 40
+    treasury.regulatory-ratio:
+      id: RATIO_ID
+      promote: [RATIO_ID, AS_OF_DATE, RATIO_NAME, NUMERATOR_USD, DENOMINATOR_USD, RATIO_PCT, MINIMUM_PCT, STATUS]
+      retention: 400
+routes:
+  liquidity-account: treasury-liquidity-store
+  cash-position: treasury-liquidity-store
+  cash-flow: treasury-liquidity-store
+  funding-instrument: treasury-liquidity-store
+  liquidity-ladder: treasury-liquidity-store
+  hqla-holding: treasury-liquidity-store
+  regulatory-ratio: treasury-liquidity-store
+form:
+  liquidity-account:
+    - {path: ACCOUNT_ID, label: Account id, type: id, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Identity}
+    - {path: LEGAL_ENTITY, label: Legal entity, type: text, group: Identity}
+    - {path: CURRENCY, label: Currency, type: enum, group: Detail}
+    - {path: ACCOUNT_TYPE, label: Account type, type: enum, group: Detail}
+    - {path: BANK_NAME, label: Bank name, type: text, group: Detail}
+  cash-position:
+    - {path: POSITION_ID, label: Position id, type: id, group: Identity}
+    - {path: ACCOUNT_ID, label: Account id, type: id, group: Identity}
+    - {path: VALUE_DATE, label: Value date, type: date, group: Identity}
+    - {path: CURRENCY, label: Currency, type: enum, group: Detail}
+    - {path: OPENING_BALANCE, label: Opening balance, type: number, group: Detail}
+    - {path: CLOSING_BALANCE, label: Closing balance, type: number, group: Detail}
+  cash-flow:
+    - {path: FLOW_ID, label: Flow id, type: id, group: Identity}
+    - {path: ACCOUNT_ID, label: Account id, type: id, group: Identity}
+    - {path: VALUE_DATE, label: Value date, type: date, group: Identity}
+    - {path: DIRECTION, label: Direction, type: enum, group: Detail}
+    - {path: CATEGORY, label: Category, type: enum, group: Detail}
+    - {path: AMOUNT, label: Amount, type: number, group: Detail}
+  funding-instrument:
+    - {path: FUNDING_ID, label: Funding id, type: id, group: Identity}
+    - {path: INSTRUMENT_TYPE, label: Instrument type, type: enum, group: Identity}
+    - {path: COUNTERPARTY_NAME, label: Counterparty name, type: text, group: Identity}
+    - {path: CURRENCY, label: Currency, type: enum, group: Detail}
+    - {path: NOTIONAL, label: Notional, type: number, group: Detail}
+    - {path: START_DATE, label: Start date, type: date, group: Detail}
+  liquidity-ladder:
+    - {path: LADDER_ID, label: Ladder id, type: id, group: Identity}
+    - {path: AS_OF_DATE, label: As of date, type: date, group: Identity}
+    - {path: BUCKET, label: Bucket, type: enum, group: Identity}
+    - {path: CURRENCY, label: Currency, type: text, group: Detail}
+    - {path: INFLOWS_USD, label: Inflows usd, type: number, group: Detail}
+    - {path: OUTFLOWS_USD, label: Outflows usd, type: number, group: Detail}
+  hqla-holding:
+    - {path: HOLDING_ID, label: Holding id, type: id, group: Identity}
+    - {path: ASSET_CLASS, label: Asset class, type: enum, group: Identity}
+    - {path: LEVEL, label: Level, type: enum, group: Identity}
+    - {path: CURRENCY, label: Currency, type: text, group: Detail}
+    - {path: MARKET_VALUE_USD, label: Market value usd, type: number, group: Detail}
+    - {path: HAIRCUT_PCT, label: Haircut pct, type: number, group: Detail}
+  regulatory-ratio:
+    - {path: RATIO_ID, label: Ratio id, type: id, group: Identity}
+    - {path: AS_OF_DATE, label: As of date, type: date, group: Identity}
+    - {path: RATIO_NAME, label: Ratio name, type: enum, group: Identity}
+    - {path: NUMERATOR_USD, label: Numerator usd, type: number, group: Detail}
+    - {path: DENOMINATOR_USD, label: Denominator usd, type: number, group: Detail}
+    - {path: RATIO_PCT, label: Ratio pct, type: number, group: Detail}
+console:
+  examples:
+    - "['TLQAC TAC-0001', 'Treasury account TAC-0001 (USD collateral 01)']"
+    - "['TLQCP TCP-0001-20261123', 'Cash position TCP-0001-20261123 (USD)']"
+    - "['TLQCF TCF-20261123-00001', 'Cash flow TCF-20261123-00001 (PAYROLL)']"
+    - "['TLQFN TFN-0001', 'Funding instrument TFN-0001 (Synthetic Central Bank)']"
+    - "['TLQLD TLD-20261123-OVERNIGHT', 'Liquidity ladder bucket TLD-20261123-OVERNIGHT (OVERNIGHT)']"
+    - "['TLQHQ THQ-0001', 'HQLA holding THQ-0001 (CORPORATE_BOND)']"
+    - "['TLQRT TRT-LCR-20261123', 'Regulatory ratio TRT-LCR-20261123 (LCR)']"

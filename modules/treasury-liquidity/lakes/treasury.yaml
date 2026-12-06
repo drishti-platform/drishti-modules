@@ -1,0 +1,79 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: treasury
+format: delta
+defaults:
+  load-mode: overwrite-dates
+tables:
+  treasury.liquidity-account:
+    uri: "${lake.root}/treasury/liquidity-account"
+    format: delta
+    contract: "liquidity-account@1"
+    id: ACCOUNT_ID
+    promote: [ACCOUNT_ID, NAME, LEGAL_ENTITY, CURRENCY, ACCOUNT_TYPE, BANK_NAME, COUNTRY_ISO2, STATUS]
+    retention: 40
+  treasury.cash-position:
+    uri: "${lake.root}/treasury/cash-position"
+    format: delta
+    contract: "cash-position@1"
+    id: POSITION_ID
+    promote:
+      - POSITION_ID
+      - ACCOUNT_ID
+      - VALUE_DATE
+      - CURRENCY
+      - OPENING_BALANCE
+      - CLOSING_BALANCE
+      - PROJECTED_BALANCE
+      - CLOSING_USD
+    retention: 400
+  treasury.cash-flow:
+    uri: "${lake.root}/treasury/cash-flow"
+    format: delta
+    contract: "cash-flow@1"
+    id: FLOW_ID
+    promote: [FLOW_ID, ACCOUNT_ID, VALUE_DATE, DIRECTION, CATEGORY, AMOUNT, CURRENCY, AMOUNT_USD]
+    retention: 400
+  treasury.funding-instrument:
+    uri: "${lake.root}/treasury/funding-instrument"
+    format: delta
+    contract: "funding-instrument@1"
+    id: FUNDING_ID
+    promote:
+      - FUNDING_ID
+      - INSTRUMENT_TYPE
+      - COUNTERPARTY_NAME
+      - CURRENCY
+      - NOTIONAL
+      - START_DATE
+      - MATURITY_DATE
+      - RATE_PCT
+    retention: 40
+  treasury.liquidity-ladder:
+    uri: "${lake.root}/treasury/liquidity-ladder"
+    format: delta
+    contract: "liquidity-ladder@1"
+    id: LADDER_ID
+    promote: [LADDER_ID, AS_OF_DATE, BUCKET, CURRENCY, INFLOWS_USD, OUTFLOWS_USD, NET_GAP_USD, CUMULATIVE_GAP_USD]
+    retention: 400
+  treasury.hqla-holding:
+    uri: "${lake.root}/treasury/hqla-holding"
+    format: delta
+    contract: "hqla-holding@1"
+    id: HOLDING_ID
+    promote: [HOLDING_ID, ASSET_CLASS, LEVEL, CURRENCY, MARKET_VALUE_USD, HAIRCUT_PCT, ENCUMBERED]
+    retention: 40
+  treasury.regulatory-ratio:
+    uri: "${lake.root}/treasury/regulatory-ratio"
+    format: delta
+    contract: "regulatory-ratio@1"
+    id: RATIO_ID
+    promote: [RATIO_ID, AS_OF_DATE, RATIO_NAME, NUMERATOR_USD, DENOMINATOR_USD, RATIO_PCT, MINIMUM_PCT, STATUS]
+    retention: 400

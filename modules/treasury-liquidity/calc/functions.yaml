@@ -1,0 +1,14 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Calc functions of the treasury-liquidity module: plain arithmetic on supplied figures; none is a model, a score, a forecast or a valuation.
+functions:
+  - {name: liq_lcr_pct, signature: "liq_lcr_pct(hqla, net_outflows)", about: "stock of liquid assets over net outflows, in percent (a check on the supplied ratio)", example: "liq_lcr_pct(NUMERATOR_USD, DENOMINATOR_USD)"}
+  - {name: liq_gap, signature: "liq_gap(inflows, outflows)", about: inflows minus outflows, example: "liq_gap(INFLOWS_USD, OUTFLOWS_USD)"}
+  - {name: liq_after_haircut, signature: "liq_after_haircut(value, haircut_pct)", about: value after a supplied haircut, example: "liq_after_haircut(MARKET_VALUE_USD, HAIRCUT_PCT)"}

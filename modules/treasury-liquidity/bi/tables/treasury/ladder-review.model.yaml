@@ -1,0 +1,32 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: ladder-review
+version: "1.0.0"
+title: Ladder review
+description: The liquidity ladder by bucket.
+tags: [treasury-liquidity]
+tables:
+  lad:
+    table: bi.treasury_liquidity_ladder
+    role: fact
+measures:
+  Inflows (USD):
+    expr: sum(lad.INFLOWS_USD)
+    format: amount0
+    description: Contractual inflows as supplied.
+  Outflows (USD):
+    expr: sum(lad.OUTFLOWS_USD)
+    format: amount0
+    description: Contractual outflows as supplied.
+  Net gap (USD):
+    expr: sum(lad.NET_GAP_USD)
+    format: amount0
+    description: Net gap as supplied.

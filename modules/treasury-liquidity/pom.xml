@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Project Drishti · Any data. Any domain. One grammar.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL.
+
+  See the LICENSE file in the root of this repository for the full terms.
+-->
+<!-- The module project of treasury-liquidity: a content-only module (no java/ part). Its parent is the framework's drishti-module-parent at the version
+     pinned in sdk.pin of this repository (resolved from the SDK's Maven repository: mvn -s <home>/sdk/settings.xml verify -Ddrishti.home=<home>).
+     The parent's executions pack this folder into target/dmod/treasury-liquidity-0.1.0.dmod and run the conformance checks C1-C14. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.ash.drishti</groupId>
+    <artifactId>drishti-module-parent</artifactId>
+    <version>2.9.11.i9e</version>
+    <relativePath/>
+  </parent>
+  <groupId>com.ash.drishti.modules</groupId>
+  <artifactId>treasury-liquidity</artifactId>
+  <version>0.1.0</version>
+  <packaging>pom</packaging>
+  <name>treasury-liquidity</name>
+  <properties>
+    <!-- a content-only module: its .dmod content is this folder itself (the parent's default is two folders up, for java/<project>) -->
+    <drishti.dmod.source>${project.basedir}</drishti.dmod.source>
+  </properties>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <executions>
+          <!-- no java/ part, so no jar option: the packer packs this folder alone -->
+          <execution>
+            <id>drishti-assemble</id>
+            <configuration>
+              <arguments>
+                <argument>-jar</argument><argument>${drishti.server.jar}</argument><argument>module</argument><argument>pack</argument>
+                <argument>${drishti.dmod.source}</argument><argument>--out</argument><argument>${project.build.directory}/dmod</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

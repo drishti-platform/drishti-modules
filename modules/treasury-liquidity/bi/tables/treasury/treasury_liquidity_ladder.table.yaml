@@ -1,0 +1,43 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.treasury_liquidity_ladder
+version: "1.0.0"
+title: "Treasury and liquidity: Liquidity ladder bucket"
+description: "Liquidity ladder bucket: One time bucket of the liquidity ladder: inflows, outflows and gaps in US dollars, as the treasury system supplied them."
+tags: [treasury-liquidity]
+from:
+  kind: liquidity-ladder
+columns:
+  BUCKET:
+    path: $.BUCKET
+    type: string
+  AS_OF_DATE:
+    path: $.AS_OF_DATE
+    type: date
+  INFLOWS_USD:
+    path: $.INFLOWS_USD
+    type: decimal
+    format: amount0
+  OUTFLOWS_USD:
+    path: $.OUTFLOWS_USD
+    type: decimal
+    format: amount0
+  NET_GAP_USD:
+    path: $.NET_GAP_USD
+    type: decimal
+    format: amount0
+  CUMULATIVE_GAP_USD:
+    path: $.CUMULATIVE_GAP_USD
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

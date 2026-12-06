@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# GenUI / MCP tool suggestions of the treasury-liquidity module (read only; offered as sajhamcpserver plugin tools; the reader's own roles, row rules and masks apply).
+tools:
+  - name: treasury_cash_view
+    about: "an account's position and flows"
+    access: read
+    calls: "GET /api/v1/views/{kind}/{id}"
+    kinds: [liquidity-account, cash-position, cash-flow]
+    mask-sensitive: true
+  - name: treasury_ladder
+    about: the liquidity ladder by bucket as supplied
+    access: read
+    calls: "GET /api/v1/views/{kind}/{id}"
+    kinds: [liquidity-ladder]
+    mask-sensitive: true
+  - name: treasury_ratios
+    about: LCR and NSFR with inputs as supplied
+    access: read
+    calls: "GET /api/v1/views/{kind}/{id}"
+    kinds: [regulatory-ratio, hqla-holding]
+    mask-sensitive: true
