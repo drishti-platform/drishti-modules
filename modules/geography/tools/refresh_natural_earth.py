@@ -10,7 +10,7 @@
 
 Country names, codes, capitals, phone codes, currencies and areas come from the GeoNames ``countryInfo.txt`` (CC BY 4.0, attribution in
 the module's about); country shapes, label points and admin-1 regions from Natural Earth. Writes
-``<out>/geography/<kind>/<business-date>.jsonl.gz``. Locations: ``--out`` / ``$DRISHTI_GEO_OUT``, ``--cache`` / ``$DRISHTI_GEO_CACHE``;
+``<out>/geography/<kind>/<kind>.<business-date>.jsonl.gz``. Locations: ``--out`` / ``$DRISHTI_GEO_OUT``, ``--cache`` / ``$DRISHTI_GEO_CACHE``;
 base addresses of the files from ``$DRISHTI_GEO_NE_BASE`` and ``$DRISHTI_GEO_GN_BASE``.
 
     python refresh_natural_earth.py --cache <folder> [--out <folder>] [--date YYYY-MM-DD]
@@ -22,7 +22,11 @@ import json
 import os
 import zipfile
 
-from _common import bbox_of, cache_dir, fetch, out_root, point_count, round_geometry, today, write_jsonl
+import sys as _sys
+from pathlib import Path as _Path
+
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools"))   # the repository's shared helpers (tools/geo_common.py)
+from geo_common import bbox_of, cache_dir, fetch, out_root, point_count, round_geometry, today, write_jsonl
 
 NE = os.environ.get("DRISHTI_GEO_NE_BASE", "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson")
 GN = os.environ.get("DRISHTI_GEO_GN_BASE", "https://download.geonames.org/export/dump")

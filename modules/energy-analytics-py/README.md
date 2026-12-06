@@ -40,12 +40,12 @@ or learn, and each row says how it was computed (`METHOD`) and from what (`INPUT
 | Contracts and Sutras | one contract and one record page per kind | built |
 | Mnemonics | `PPROF`, `PVOL`, `HCORR`, `PDUR`, `MIXSH`, `LPFIT`, `SBAND` | built |
 | Lake | the named lake form `lakes/energy-analytics-py.yaml`; the delta connector `energy-analytics-py-store` | built |
-| Sample | the module's own output for 4, 5 and 6 December 2026 (`data/testdata/energy-analytics-py/`), made by `tools/make_sample.py` | built |
+| Sample | the module's own output for 4, 5 and 6 December 2026 (`data/testdata/energy-analytics-py/`), made by `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/energy-analytics-py.yaml`; Home `energy-analytics-py` | built (platform panels) |
 | BI | seven tables and four models in `bi/tables/energy-analytics-py/`: "Price statistics", "Hub correlation matrix", "Mix and fit", "Storage position" | built |
 | Pivot presets | `EAMIX` mix share by area and fuel, `EACORR` hub correlation matrix | built (pivot source names confirmed at install) |
 | CLI | command group `energy-analytics-py` (`kinds`, `explain`, `check`, `run`) | built |
-| Tests | `python/tests` (pytest): hand-worked numbers, envelope, JSONL, one end-to-end run | built |
+| Tests | `tests/` (pytest): hand-worked numbers, envelope, JSONL, one end-to-end run | built |
 | Charts (duration curve, correlation heat map, storage band) | | **planned** |
 
 ## Which library does what
@@ -57,23 +57,19 @@ or learn, and each row says how it was computed (`METHOD`) and from what (`INPUT
 | pandas | calendar work: daily calendar, days side by side, ISO weeks |
 | scipy | statistics: `scipy.stats.linregress` |
 
-## Commands and functions
+## COMMANDS
 
-| Surface | What | Example |
-|---|---|---|
-| Command-bar words | `PPROF`, `PVOL`, `HCORR`, `PDUR`, `MIXSH`, `LPFIT`, `SBAND` | `SBAND SBD-Lower48-20261203` |
-| Pivot words | `EAMIX`, `EACORR` | `EACORR` |
-| CLI group (`cli:` in `module.yaml`) | `energy-analytics-py kinds`, `explain`, `check`, `run` | `python tools/drishti.py energy-analytics-py run --lake <lake root> --as-of 2026-12-06` |
-| Python entry points | `python -m energy_analytics run\|check\|explain\|kinds` | `python -m energy_analytics check` |
-| Rachana | no function of its own | |
-| API (console proxy) | `GET /m/energy-analytics-py/api/<kind>/{id}` to `/api/v1/views/<kind>/{id}`; no server part | `/m/energy-analytics-py/api/price-volatility/PVL-ERCOT-HB-NORTH-20261206-DAY_AHEAD` |
-| GenUI / MCP tools | none of its own; the generic record tools read these kinds | |
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
-Details and examples are in [docs/GUIDE.md](docs/GUIDE.md), section 9.
+| Surface | What |
+|---|---|
+| Command-bar words | `PPROF`, `PVOL`, `HCORR`, `PDUR`, `MIXSH`, `LPFIT`, `SBAND` |
+| Pivot words | `EAMIX`, `EACORR` |
+| CLI group | `python tools/drishti.py energy-analytics-py <command>`: `kinds`, `explain`, `check`, `run` |
+| API | `GET /m/energy-analytics-py/api/<kind>/{id}` |
+| Engines | `PriceProfile`, `PriceVolatility`, `HubCorrelation`, `PriceDuration`, `MixShare`, `LoadPriceFit`, `StorageBand` |
 
-<!-- engines:begin (generated from the module's python/<package>/engines.py by tools/functions_doc.py; do not edit by hand) -->
-
-| Engine | Word | Kind it writes | Reads (energy-markets tables) | What it does |
+| Engine | Word | Kind it writes | Reads | What it does |
 |---|---|---|---|---|
 | `PriceProfile` | `PPROF` | `price-profile` | `power-price`, `energy-hub` | Per hub, day and price type: average, peak, off-peak, minimum and maximum price and the hours above a threshold. |
 | `PriceVolatility` | `PVOL` | `price-volatility` | `power-price` | Per hub: the rolling annualised volatility of the daily log changes of the daily average price. |
@@ -83,7 +79,9 @@ Details and examples are in [docs/GUIDE.md](docs/GUIDE.md), section 9.
 | `LoadPriceFit` | `LPFIT` | `load-price-fit` | `power-price`, `power-load`, `energy-hub` | Per hub and month: the straight-line fit of the hourly price on the hourly load of the hub's area. |
 | `StorageBand` | `SBAND` | `storage-band` | `gas-storage` | The latest weekly gas storage of each region against the min, max and average of earlier years for the same week. |
 
-<!-- engines:end -->
+<!-- commands:end -->
+
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Dependencies
 

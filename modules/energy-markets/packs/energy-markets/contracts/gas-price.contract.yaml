@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Gas price
 description: "A gas hub's daily price, spot or day-ahead."
-source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/gen_energy_sample.py)"
+source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/generate_data.py)"
 grain: One row per gas hub and delivery date.
 key: [HUB_ID, DELIVERY_DATE]
 id-pattern: [^GAS-]

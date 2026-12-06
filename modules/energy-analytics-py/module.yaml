@@ -53,7 +53,7 @@ functions:
   - {word: MIXSH}
   - {word: LPFIT}
   - {word: SBAND}
-cli: [cli/energy_analytics_cli.py]
+cli: [cli/energy_analytics_py_cli.py]
 lenses: lenses/energy-analytics-py.yaml
 home:
   home: energy-analytics-py

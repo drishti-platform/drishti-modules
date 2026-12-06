@@ -20,7 +20,7 @@ declared in your `.ini`:
 
 ```ini
 [lake.geo]
-root = ${site.dir}/lakes/geo
+root = ${site.dir}/lakes/geography
 ```
 
 ## 2. Install
@@ -64,7 +64,7 @@ python tools/refresh_geonames.py --out <test-data folder> --min-population 15000
 python tools/refresh_tzdb.py --out <test-data folder>                                # time-zone
 ```
 
-Each writes `<out>/geography/<kind>/<YYYY-MM-DD>.jsonl.gz`. The postal-area set is large: name only the countries you need.
+Each writes `<out>/geography/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`. The postal-area set is large: name only the countries you need.
 
 ## 5. Use it
 
@@ -72,7 +72,7 @@ Each writes `<out>/geography/<kind>/<YYYY-MM-DD>.jsonl.gz`. The postal-area set 
 needs you. A kind opens as a record page from its command word or from a link in another module. The grid-plus-map **Reference
 browser** is **planned** (0.2.0).
 
-**Command words** (section 9) open one record. **BI:** the models "Places by country" and "Cities by country" (`bi/tables/geography/`)
+**Command words** (COMMANDS section) open one record. **BI:** the models "Places by country" and "Cities by country" (`bi/tables/geography/`)
 and the pivot presets `GEOPLACES` and `GEOCITIES`.
 
 ## 6. Configure
@@ -85,7 +85,7 @@ the framework's module settings schema.
 
 | Screen | State |
 |---|---|
-| Geography Home (`home:geography-reference`) | built |
+| Geography Home (`home:geography`) | built |
 | Record page per kind (`GEOC`, `GEOA`, `GEOT`, `GEOP`, `GEOZ`, `GEOB`) | built |
 | Reference browser (grid and map, as-of date picker) | planned |
 | Map bindings (Admin, read only) | planned |
@@ -96,7 +96,7 @@ If a page says "geography.country not found for date ...", the lake is not bound
 `geography verify`, then check the data binding of the module in Admin. The module never invents places; a missing region is reported as
 missing. A country without a boundary (a small state not drawn at 110m) shows its label point and no outline.
 
-## 9. Commands
+## COMMANDS
 
 **Command-bar words** (type, then `<GO>`):
 
@@ -136,9 +136,15 @@ GET /m/geography/api/time-zone/{id}    GET /m/geography/api/boundary/{id}
 **GenUI and MCP tools:** none of its own. A tool pack that reads kinds generically (the Rachana tool pack) reads these kinds by
 their names (`country`, `admin1`, `city`, `postal-area`, `time-zone`, `boundary`).
 
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
+
+This module has no calc functions and no engines of its own.
+
+<!-- commands:end -->
+
 ## Landing page
 
-`module.yaml` carries `landing: home:geography-reference`. To open it:
+`module.yaml` carries `landing: home:geography`. To open it:
 
 - **UI:** pick `geography` in the module switcher (it lists only modules you are entitled to and have activated).
 - **Command line or command box:** `module geography`.

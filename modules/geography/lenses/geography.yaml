@@ -17,7 +17,7 @@ menus:
   footer: [help, about, release-notes]
   placeholder: "GEOC CA, GEOA US-NY, GEOT GEO-T-6167865, GEOZ America/Toronto  then <GO>"
 home:
-  home: geography-reference
+  home: geography
   sections:
     stats: off
     grammar: off

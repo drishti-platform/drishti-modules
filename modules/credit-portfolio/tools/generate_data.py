@@ -12,7 +12,7 @@ Obligors (invented names), facilities, balances, rating events, collateral and p
 and ECL are made-up values standing in for what the bank's rating and provisioning systems would supply. Writes
 ``<out>/credit/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`` per business date; every table stays under 10,000 rows.
 
-    python gen_credit_portfolio_sample.py [--out <folder>] [--end YYYY-MM-DD] [--days 14] [--seed 20261206]
+    python generate_data.py [--out <folder>] [--end YYYY-MM-DD] [--days 14] [--seed 20261206]
 """
 from __future__ import annotations
 

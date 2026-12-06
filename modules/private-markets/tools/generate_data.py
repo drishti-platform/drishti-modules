@@ -12,7 +12,7 @@ Funds, general partners, investors, commitments, capital calls, distributions, r
 model. The reported NAVs, fair values and multiples are made-up values standing in for what a general partner or administrator would report. Writes
 ``<out>/pmarkets/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`` per business date; every table stays under 10,000 rows.
 
-    python gen_private_markets_sample.py [--out <folder>] [--end YYYY-MM-DD] [--days 14] [--seed 20261206]
+    python generate_data.py [--out <folder>] [--end YYYY-MM-DD] [--days 14] [--seed 20261206]
 """
 from __future__ import annotations
 

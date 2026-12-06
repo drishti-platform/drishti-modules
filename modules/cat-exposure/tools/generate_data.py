@@ -12,7 +12,7 @@ Insured locations (invented, with look-alike coordinates), peril zones with supp
 accumulation of supplied insured values by zone (a plain sum), model losses (made-up values standing in for a catastrophe model's output) and
 events are all made up by a fixed-seed model. Writes ``<out>/cat/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`` per business date; every table stays under 10,000 rows.
 
-    python gen_cat_exposure_sample.py [--out <folder>] [--end YYYY-MM-DD] [--days 14] [--seed 20261206]
+    python generate_data.py [--out <folder>] [--end YYYY-MM-DD] [--days 14] [--seed 20261206]
 """
 from __future__ import annotations
 

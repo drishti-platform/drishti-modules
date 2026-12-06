@@ -58,7 +58,7 @@ The three data tools are in the module's `tools/`; folders come from the command
 
 ```
 export DRISHTI_RETAIL_OUT=<folder for generated JSONL>
-python modules/retail-sales/tools/gen_retail_sample.py --profile sample      # seeded JSONL (sample, small, standard, large)
+python modules/retail-sales/tools/generate_data.py --profile sample      # seeded JSONL (sample, small, standard, large)
 python modules/retail-sales/tools/verify_data.py --data $DRISHTI_RETAIL_OUT   # every row against the contracts, plus the relationship checks
 python modules/retail-sales/tools/build_lake.py --data $DRISHTI_RETAIL_OUT --lake-root <the [lake.retail] root>     # JSONL -> Delta
 ```
@@ -78,7 +78,7 @@ from its command-bar word.
 each sales line (`IS_COMPARABLE`, `IS_COMPARABLE_NEXT`) from the store's `COMPARABLE_FROM` date and computes `LFL growth` over comparable stores from
 the supplied sales (an aggregation, not a forecast).
 
-## 7. COMMANDS
+## COMMANDS
 
 **Command bar.** Type the word, then `<GO>`.
 
@@ -92,16 +92,16 @@ RSTK where IS_OUT_OF_STOCK == true               stock-outs
 RCUS RCUS-000001   ·   RCAL 2026-11-28           a customer; a calendar day
 ```
 
-**Command line.** The `retail` group (`cli/retailcli.py`), reading the server as you:
+**Command line.** The `retail` group (`cli/retail_sales_cli.py`), reading the server as you:
 
 ```
-python tools/drishti.py retail about
-python tools/drishti.py retail stores --country US --format super
-python tools/drishti.py retail products --category Grocery --brand Meadowfield
-python tools/drishti.py retail promotions --mechanic percent_off
-python tools/drishti.py retail sales --store RSTO-0002 --date 2026-11-28 --limit 20
-python tools/drishti.py retail stock-outs --store RSTO-0002 --date 2026-11-30
-python tools/drishti.py retail show store RSTO-0002
+python tools/drishti.py retail-sales about
+python tools/drishti.py retail-sales stores --country US --format super
+python tools/drishti.py retail-sales products --category Grocery --brand Meadowfield
+python tools/drishti.py retail-sales promotions --mechanic percent_off
+python tools/drishti.py retail-sales sales --store RSTO-0002 --date 2026-11-28 --limit 20
+python tools/drishti.py retail-sales stock-outs --store RSTO-0002 --date 2026-11-30
+python tools/drishti.py retail-sales show store RSTO-0002
 python tools/drishti.py bi run retail-sales weekly-trading        # the generic BI command, on the module's report
 ```
 
@@ -132,7 +132,7 @@ Everything else is the framework's generic API: `GET /api/v1/search?q=RSAL where
 
 **GenUI and MCP.** No tools in 0.1.0 (planned).
 
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -140,7 +140,7 @@ Everything else is the framework's generic API: `GET /api/v1/search?q=RSAL where
 | `retail_lfl_flag` | `saleDate, comparableFrom` | true when a sale date falls on or after the store's comparable-from date (ISO dates) | `retail_lfl_flag(SALE_DATE, COMPARABLE_FROM)` | `retail_lfl_flag('2026-11-28', '2025-05-01') = true` |
 | `retail_basket_value` | `netAmount, baskets` | average basket value: net amount over the number of baskets; null when no baskets | `retail_basket_value(NET_AMOUNT, BASKETS)` | `retail_basket_value(7180, 410) = 17.51219512195122` |
 
-<!-- calc-functions:end -->
+<!-- commands:end -->
 
 ## 8. Screens it adds
 
@@ -149,7 +149,7 @@ pivot presets. *Planned:* a store map page, a basket explorer and a like-for-lik
 
 ## Landing page (read from i9f)
 
-`module.yaml` carries `landing: home:retail` (a Sutra, route or Home). To open it:
+`module.yaml` carries `landing: home:retail-sales` (a Sutra, route or Home). To open it:
 
 - **UI:** pick `retail-sales` in the module switcher (it lists only modules you are entitled to and have activated).
 - **Command line or command box:** `module retail-sales`.

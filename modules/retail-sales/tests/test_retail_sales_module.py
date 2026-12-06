@@ -1,0 +1,84 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+"""Module checks that need no server: every YAML parses, the manifest matches its files, the contracts pass the Lake contract checker, the
+committed sample is deterministic, small (10,000 rows a table at most) and valid against the contracts.
+
+    PYTHONPATH=<unpacked Lake wheel> python -m pytest tests -q        (the Lake wheel is imported, never installed)
+"""
+import glob
+import gzip
+import json
+import os
+import subprocess
+import sys
+
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MOD = os.path.normpath(os.path.join(HERE, ".."))
+KINDS = ["store", "product", "customer", "promotion", "retail-calendar", "sales-line", "stock-position"]
+
+
+def load(rel):
+    with open(os.path.join(MOD, rel), encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def test_every_yaml_parses():
+    files = [p for p in glob.glob(os.path.join(MOD, "**", "*.yaml"), recursive=True) if "/target/" not in p]
+    assert len(files) > 30
+    for p in files:
+        yaml.safe_load(open(p, encoding="utf-8"))
+
+
+def test_manifest_matches_files():
+    m = load("module.yaml")
+    assert m["id"] == "retail-sales" and m["version"] == "0.1.0"
+    assert m["landing"] == "home:retail-sales"
+    assert set(m["provides"]["kinds"]["retail-sales"]) == set(KINDS)
+    words = set(m["functions"])
+    pack = load("packs/retail-sales/pack.yaml")
+    assert words == set(pack["mnemonics"])
+    for c in m["cli"]:
+        assert os.path.exists(os.path.join(MOD, c)), c
+    assert os.path.exists(os.path.join(MOD, m["lenses"]))
+    for d in ("README.md", "docs/GUIDE.md", "docs/DATA_GUIDE.md"):
+        assert "COMMANDS" in open(os.path.join(MOD, d), encoding="utf-8").read() or d.endswith("DATA_GUIDE.md")
+    for k in KINDS:
+        assert os.path.exists(os.path.join(MOD, f"packs/retail-sales/contracts/{k}.contract.yaml"))
+        assert os.path.exists(os.path.join(MOD, f"packs/retail-sales/sutras/retail-sales/{k}.v1.sutra.yaml"))
+    assert {n["kind"] for n in load("data/needs.yaml")["needs"]} >= set(KINDS)
+
+
+def test_contracts_pass_the_checker():
+    from drishti_lake import contracts
+    prof = contracts.Profile(properties={"mnemonic": {"type": "string"}, "pack": {"type": "string"}, "class": {"type": "string"}, "binding-hint": {"type": "object"}}, required=())
+    for k in KINDS:
+        c = contracts.load(os.path.join(MOD, f"packs/retail-sales/contracts/{k}.contract.yaml"))
+        assert contracts.schema_problems(c, prof) == [], k
+
+
+def test_sample_is_valid_and_small():
+    r = subprocess.run([sys.executable, os.path.join(MOD, "tools/verify_data.py"), "--data", os.path.join(MOD, "data/testdata")], capture_output=True, text=True,
+                       env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+    assert r.returncode == 0, r.stdout + r.stderr
+    for k in KINDS:
+        n = 0
+        for p in glob.glob(os.path.join(MOD, "data/testdata/retail", k, "*.jsonl.gz")):
+            n += sum(1 for _ in gzip.open(p, "rt", encoding="utf-8"))
+        assert 0 < n <= 10000, (k, n)
+
+
+def test_generator_is_deterministic(tmp_path):
+    for out in ("a", "b"):
+        subprocess.run([sys.executable, os.path.join(MOD, "tools/generate_data.py"), "--out", str(tmp_path / out)], check=True, capture_output=True)
+    for p in glob.glob(str(tmp_path / "a" / "retail" / "*" / "*.jsonl.gz")):
+        q = p.replace(str(tmp_path / "a"), str(tmp_path / "b"))
+        assert gzip.open(p).read() == gzip.open(q).read()
+        assert gzip.open(p).read() == gzip.open(p.replace(str(tmp_path / "a"), os.path.join(MOD, "data/testdata"))).read()

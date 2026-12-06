@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The command catalogue of this module (docs/MODULE_STANDARD.md, section 4). The calc: and engines: sections are GENERATED from the code
+# (python tools/functions_doc.py <id>) and never edited; the other sections are authored.
+
+format: 1
+functions:
+  - {word: RSTO, about: Store, opens: "kind:store"}
+  - {word: RPRD, about: Product, opens: "kind:product"}
+  - {word: RCUS, about: Customer, opens: "kind:customer"}
+  - {word: RSAL, about: "Sales line", opens: "kind:sales-line"}
+  - {word: RPRM, about: Promotion, opens: "kind:promotion"}
+  - {word: RSTK, about: "Stock position", opens: "kind:stock-position"}
+  - {word: RCAL, about: "Retail calendar", opens: "kind:retail-calendar"}
+pivot-words: [RSAL, RPRM, RSTK]
+cli: {group: retail-sales, file: "cli/retail_sales_cli.py", commands: [about, show]}
+calc:
+  - {name: retail_growth, signature: "retail_growth(current, prior)", about: "growth of current over prior as a fraction ((current - prior) / prior); null when prior is zero or missing", example: "retail_growth(NET_AMOUNT, prior)", worked: "retail_growth(1100, 1000) = 0.1", implemented-by: "java:com.ash.drishti.modules.retail_sales.RetailSalesFunctions"}
+  - {name: retail_lfl_flag, signature: "retail_lfl_flag(saleDate, comparableFrom)", about: "true when a sale date falls on or after the store's comparable-from date (ISO dates)", example: "retail_lfl_flag(SALE_DATE, COMPARABLE_FROM)", worked: "retail_lfl_flag('2026-11-28', '2025-05-01') = true", implemented-by: "java:com.ash.drishti.modules.retail_sales.RetailSalesFunctions"}
+  - {name: retail_basket_value, signature: "retail_basket_value(netAmount, baskets)", about: "average basket value: net amount over the number of baskets; null when no baskets", example: "retail_basket_value(NET_AMOUNT, BASKETS)", worked: "retail_basket_value(7180, 410) = 17.51219512195122", implemented-by: "java:com.ash.drishti.modules.retail_sales.RetailSalesFunctions"}

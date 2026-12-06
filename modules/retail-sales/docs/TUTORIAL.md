@@ -30,13 +30,13 @@ python tools/build_lake.py --data $DRISHTI_RETAIL_DATA --lake-root <the [lake.re
 
 **UI:** type `RSTO RSTO-0002` in the command bar. The page shows the format, region, trading window and `COMPARABLE_FROM`.
 
-**CLI:** `python tools/drishti.py retail show store RSTO-0002`, or list the US supers: `python tools/drishti.py retail stores --country US --format super`.
+**CLI:** `python tools/drishti.py retail-sales show store RSTO-0002`, or list the US supers: `python tools/drishti.py retail-sales stores --country US --format super`.
 
 ## 3. Find the day's sales
 
 **UI:** `RSAL where STORE_ID == 'RSTO-0002' and SALE_DATE == '2026-11-30'`.
 
-**CLI:** `python tools/drishti.py retail sales --store RSTO-0002 --date 2026-11-30 --limit 20`.
+**CLI:** `python tools/drishti.py retail-sales sales --store RSTO-0002 --date 2026-11-30 --limit 20`.
 
 A basket is the set of lines that share a `TXN_ID`; the `Baskets` and `Average basket` measures group them for you.
 
@@ -62,7 +62,7 @@ In the sample, store `RSTO-0006` opened recently and is excluded; the long-open 
 
 **UI:** open **Promotion review** (promotion share of sales, discount by mechanic) and **Stock-out list**; or the pivot presets `/pivot?preset=retail-promotion-view` and `retail-stock-cover`.
 
-**CLI:** `python tools/drishti.py retail promotions --mechanic percent_off`, `python tools/drishti.py retail stock-outs --store RSTO-0002`.
+**CLI:** `python tools/drishti.py retail-sales promotions --mechanic percent_off`, `python tools/drishti.py retail-sales stock-outs --store RSTO-0002`.
 
 ## 7. Make your own view
 

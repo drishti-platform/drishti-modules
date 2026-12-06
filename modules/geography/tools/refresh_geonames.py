@@ -23,7 +23,11 @@ import json
 import os
 import zipfile
 
-from _common import cache_dir, fetch, out_root, today, write_jsonl
+import sys as _sys
+from pathlib import Path as _Path
+
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[3] / "tools"))   # the repository's shared helpers (tools/geo_common.py)
+from geo_common import cache_dir, fetch, out_root, today, write_jsonl
 
 GN = os.environ.get("DRISHTI_GEO_GN_BASE", "https://download.geonames.org/export/dump")
 GZIP = os.environ.get("DRISHTI_GEO_GN_ZIP_BASE", "https://download.geonames.org/export/zip")

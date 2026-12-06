@@ -9,10 +9,10 @@
 
 about: 1
 intro:
-  generator: tools/gen_retail_sample.py (seeded; JSONL out)
+  generator: tools/generate_data.py (seeded; JSONL out)
   refresh: none (synthetic data)
   sources:
-  - name: Synthetic data (tools/gen_retail_sample.py)
+  - name: Synthetic data (tools/generate_data.py)
     licence: Proprietary (part of Drishti); fictitious stores, products and figures
     internal-only: false
     used-for: every kind, for tests and demos

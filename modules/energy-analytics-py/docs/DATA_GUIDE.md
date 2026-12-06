@@ -181,7 +181,7 @@ the figure the sample can show. With two or more years in the lake the band fill
 
 The worker reads `<lake>/energy/<kind>` (the energy-markets tables), writes the JSONL, and loads it into `<lake>/energy-analytics-py/<kind>` with the
 Drishti Lake Python loader; the pack's delta connector `energy-analytics-py-store` serves the tables. The module ships a sample of its own output in
-`${module.dir}/data/testdata/energy-analytics-py/<kind>/` (made from the energy-markets sample by `tools/make_sample.py`). Example line
+`${module.dir}/data/testdata/energy-analytics-py/<kind>/` (made from the energy-markets sample by `tools/generate_data.py`). Example line
 (`price-volatility`):
 
 ```json

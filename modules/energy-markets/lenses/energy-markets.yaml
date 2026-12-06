@@ -17,7 +17,7 @@ menus:
   footer: [help, about, release-notes]
   placeholder: "EHUB EHUB-ERCOT-HB-NORTH, PWR <id>, GSTO GST-Lower48-20261203  then <GO>"
 home:
-  home: energy
+  home: energy-markets
   sections:
     stats: off
     grammar: off

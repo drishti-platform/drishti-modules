@@ -135,9 +135,9 @@ onto `incident` and `change` the way `source-<system>` modules map trading syste
 
 | Source | Kinds | Script (planned) |
 |---|---|---|
-| Own cluster | machine, metric-sample, capacity-observation | `tools/own_metrics.py` (reads `GET /api/v1/admin/health` and `/admin/capacity/live` through the public API with an administrator's token in `DRISHTI_API_TOKEN`; appends JSONL to `<out>/ops/<kind>/<kind>.<date>.jsonl`; internal-only) |
+| Own cluster | machine, metric-sample, capacity-observation | `tools/refresh_own_metrics.py` (reads `GET /api/v1/admin/health` and `/admin/capacity/live` through the public API with an administrator's token in `DRISHTI_API_TOKEN`; appends JSONL to `<out>/ops/<kind>/<kind>.<date>.jsonl`; internal-only) |
 | Customer exports | service, machine, incident, change, slo-result, cloud-cost | the customer's job drops JSONL in the connector's landing folder (set in the `.ini`, anchored path) |
-| Generator | all | `tools/gen_ops_sample.py` (seeded; `--out` or `DRISHTI_OPS_OUT`), checked by `tools/verify_data.py`, loaded by `tools/build_lake.py` |
+| Generator | all | `tools/generate_data.py` (seeded; `--out` or `DRISHTI_OPS_OUT`), checked by `tools/verify_data.py`, loaded by `tools/build_lake.py` |
 
 ## Loading
 

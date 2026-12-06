@@ -26,7 +26,7 @@ rachana: '>=1.0'
 contracts: '>=1.0'
 plugin-api: '>=2.0'
 elements: '>=3.6 <4'
-landing: home:retail
+landing: home:retail-sales
 requires:
   geography: '>=0.1 <1'
 provides:
@@ -47,11 +47,11 @@ data:
   needs: data/needs.yaml
 java:
   jars:
-  - drishti-retail-sales.jar
+  - retail-sales.jar
   lib: []
-  entry: com.ash.drishti.modules.retailsales.RetailSalesModule
+  entry: com.ash.drishti.modules.retail_sales.RetailSalesModule
   spring:
-  - com.ash.drishti.modules.retailsales.ModuleConfig
+  - com.ash.drishti.modules.retail_sales.ModuleConfig
 api:
   prefix: retail-sales
 console:
@@ -65,8 +65,8 @@ functions:
 - RSTK
 - RCAL
 cli:
-- cli/retailcli.py
-lenses: lenses/retail.yaml
+- cli/retail_sales_cli.py
+lenses: lenses/retail-sales.yaml
 bi:
   folders:
   - bi
@@ -78,7 +78,7 @@ docs:
   - docs/DATA_GUIDE.md
   tutorials:
   - docs/TUTORIAL.md
-  knowledge: docs/knowledge/retail.md
+  knowledge: docs/knowledge/retail-sales.md
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64

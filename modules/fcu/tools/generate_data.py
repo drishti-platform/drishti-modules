@@ -11,7 +11,7 @@
 Investigations, subjects (invented names), links, evidence, tasks, decisions and regulator reports are all made up by a fixed-seed model.
 Writes ``<out>/fcu/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`` per business date (the date the row was opened, taken or filed); every table stays under 10,000 rows.
 
-    python gen_fcu_sample.py [--out <folder>] [--end YYYY-MM-DD] [--days 14] [--seed 20261206]
+    python generate_data.py [--out <folder>] [--end YYYY-MM-DD] [--days 14] [--seed 20261206]
 """
 from __future__ import annotations
 

@@ -144,7 +144,7 @@ Settings of the scripts: `--cache` or `DRISHTI_GEO_CACHE` (downloads), `--out` o
 
 ## Loading
 
-1. Each script writes `<test-data folder>/geography/<kind>/<YYYY-MM-DD>.jsonl.gz` (one dated file per refresh); the module ships them in
+1. Each script writes `<test-data folder>/geography/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz` (one dated file per refresh); the module ships them in
    `${module.dir}/data/testdata/geography/<kind>/`.
 2. `python tools/drishti.py geography build --lake <lake name or folder>` loads them into Delta tables `geography.<kind>`
    (it runs the framework's `lake build` per kind and date; `geography verify` checks keys and system columns first).

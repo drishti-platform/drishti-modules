@@ -12,7 +12,7 @@ Payments, cut-offs, exceptions, fraud flags, daily flows and settlement position
 scores are made-up values standing in for what a fraud engine would supply. Writes ``<out>/payments/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`` per business
 date; every table stays under 10,000 rows.
 
-    python gen_payments_sample.py [--out <folder>] [--end YYYY-MM-DD] [--days 14] [--seed 20261206]
+    python generate_data.py [--out <folder>] [--end YYYY-MM-DD] [--days 14] [--seed 20261206]
 """
 from __future__ import annotations
 

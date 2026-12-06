@@ -48,3 +48,14 @@ def test_the_generator_reads_the_same_engines():
 
 def test_the_docs_tables_are_generated_from_the_code():
     assert functions_doc.run([MID], check=True) == 0
+
+
+ENGINE_NAMES = ["PriceProfile", "PriceVolatility", "HubCorrelation", "PriceDuration", "MixShare", "LoadPriceFit", "StorageBand"]
+
+
+def test_each_engine_class_named_in_functions_yaml_exists():
+    declared = [e["name"] for e in yaml.safe_load((HERE.parent / "functions.yaml").read_text(encoding="utf-8"))["engines"]]
+    assert declared == ENGINE_NAMES
+    for name in ENGINE_NAMES:
+        cls = getattr(engines, name)
+        assert issubclass(cls, engines.Engine) and cls.kind and cls.word, name

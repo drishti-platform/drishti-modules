@@ -87,7 +87,7 @@ connectors:
           search: true
         boundary:
           search: true
-      lake: geo
+      lake: geography
       lake-tables: "geography.country,geography.admin1,geography.city,geography.postal-area,geography.time-zone,geography.boundary"
       mode.country: effective
       mode.admin1: effective

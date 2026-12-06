@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Generation mix
 description: "Hourly net generation of an area by normalised fuel, with the source's own fuel label kept."
-source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/gen_energy_sample.py)"
+source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/generate_data.py)"
 grain: "One row per area, delivery date, hour ending and fuel."
 key: [AREA_ID, DELIVERY_DATE, HOUR_ENDING, FUEL]
 id-pattern: [^GEN-]

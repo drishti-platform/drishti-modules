@@ -24,10 +24,10 @@ SRC_NE = "public data: Natural Earth (public domain) and GeoNames (CC BY 4.0), p
 SRC_GN = "public data: GeoNames (CC BY 4.0), pulled by tools/refresh_geonames.py"
 
 S = {
-    "id": "geography", "pack": "geography", "domain": "geography", "version": "0.1.0", "code": "GEO", "category": "Geography",
-    "title": "Geography", "lake": "geo", "word": "GEO", "menu": "geography", "icon": "globe",
+    "id": "geography", "domain": "geography", "version": "0.1.0", "code": "GEO", "category": "Geography",
+    "title": "Geography", "word": "GEO", "menu": "geography", "icon": "globe",
     "about": "Countries, admin-1 regions, cities, postal areas and time zones: the join keys of every map",
-    "landing": "home:geography-reference", "home": "geography-reference", "home_about": "The reference data by table: freshness, loads and what needs you",
+    "home_about": "The reference data by table: freshness, loads and what needs you",
     "lens_title": "Drishti Geography", "lens_about": "Places, regions and time zones: the reference every map and every located kind joins to",
     "placeholder": "GEOC CA, GEOA US-NY, GEOT GEO-T-6167865, GEOZ America/Toronto  then <GO>", "stale_days": 100,
     "optional_kinds": {}, "cli": ["cli/geography_cli.py"],

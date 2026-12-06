@@ -75,7 +75,7 @@ GWh). The BI models are "Power market day", "Gas storage review" and "Outage lis
 ## Step 8. Regenerate the sample (build-time)
 
 ```
-python modules/energy-markets/tools/gen_energy_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/energy-markets/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows. Real-source scripts (EIA, ENTSO-E, AESO, IESO) are planned; their keys go in the site's

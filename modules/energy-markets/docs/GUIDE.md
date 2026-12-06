@@ -55,7 +55,7 @@ python tools/drishti.py energy-markets build --lake energy --only power-price --
 `build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):
 
 ```
-python tools/gen_energy_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 Real feeds (EIA key `EIA_API_KEY`, ENTSO-E token `ENTSOE_TOKEN`, kept in the site's `secrets.env`) are **planned**: one script per source,
@@ -80,7 +80,7 @@ other, and a missing figure says which data and attributes were not found.
 
 | Screen | State |
 |---|---|
-| Energy Home (`home:energy`) | built (platform panels) |
+| Energy Home (`home:energy-markets`) | built (platform panels) |
 | Record page per kind | built |
 | Hub map, price and load time series, mix stack, storage gauge-and-band | planned |
 
@@ -89,7 +89,7 @@ other, and a missing figure says which data and attributes were not found.
 "energy.power-price not found for date ...": the lake is not bound or has no snapshot on or before that date: run `energy-markets verify`,
 then `build`, and check the module's data binding in Admin. A negative `PRICE` is valid and is shown as published.
 
-## 9. Commands
+## COMMANDS
 
 **Command-bar words** (type, then `<GO>`):
 
@@ -128,8 +128,14 @@ GET /m/energy-markets/api/power-price/{id}     power-load, generation-mix, gas-p
 
 **GenUI and MCP tools:** none of its own; a generic kind-reading tool pack reads these kinds by name.
 
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
+
+This module has no calc functions and no engines of its own.
+
+<!-- commands:end -->
+
 ## Landing page
 
-`module.yaml` carries `landing: home:energy`. UI: pick `energy-markets` in the module switcher (it lists only modules you are entitled to
+`module.yaml` carries `landing: home:energy-markets`. UI: pick `energy-markets` in the module switcher (it lists only modules you are entitled to
 and have activated). Command line or command box: `module energy-markets`. If the module is not active for you, or you are not entitled,
 the switcher does not list it and `module energy-markets` says why. The framework reads `landing:` from i9f.

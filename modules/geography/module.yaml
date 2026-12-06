@@ -24,7 +24,7 @@ rachana: ">=1.0"
 contracts: ">=1.0"
 plugin-api: ">=2.0"
 elements: ">=3.6 <4"
-landing: "home:geography-reference"
+landing: "home:geography"
 provides:
   kinds:
     geography: [country, admin1, city, postal-area, time-zone, boundary]
@@ -46,8 +46,8 @@ functions:
 cli: [cli/geography_cli.py]
 lenses: lenses/geography.yaml
 home:
-  home: geography-reference
-  file: homes/geography-reference.home.yaml
+  home: geography
+  file: homes/geography.home.yaml
 docs:
   readme: README.md
   help: docs/help.yaml

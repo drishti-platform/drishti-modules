@@ -450,6 +450,7 @@ def generate(S: dict, module: Path, guide: Path, sdk_pin: str) -> None:
     (module / "cli" / f"{S['id'].replace('-', '_')}_cli.py").write_text(cli_py(S), encoding="utf-8")
     import functions_doc
     functions_doc.sync(S["id"], catalogue(S, module))
+    functions_doc.run([S["id"]], check=False)         # the generated COMMANDS tables of the README and GUIDE
 
 
 CLI_TEMPLATE = '''"""The ``@ID@`` command group of the @ID@ module (module.yaml ``cli:``): the module's kinds and command words, one record, the module's

@@ -11,7 +11,7 @@
 Obligations (invented regulation names), controls, tests, findings, attestations and evidence references are made up by a fixed-seed model. Writes
 ``<out>/compliance/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`` per business date; every table stays under 10,000 rows.
 
-    python gen_compliance_controls_sample.py [--out <folder>] [--end YYYY-MM-DD] [--days 14] [--seed 20261206]
+    python generate_data.py [--out <folder>] [--end YYYY-MM-DD] [--days 14] [--seed 20261206]
 """
 from __future__ import annotations
 

@@ -129,7 +129,7 @@ Time columns: `DELIVERY_DATE` (the local market date) and `HOUR_ENDING` (1 to 24
 
 | Source | Kinds | Script | State | Cadence | Key needed |
 |---|---|---|---|---|---|
-| Synthetic generator | all seven | `tools/gen_energy_sample.py` (seeded, JSONL.gz) | **built** | on demand | none |
+| Synthetic generator | all seven | `tools/generate_data.py` (seeded, JSONL.gz) | **built** | on demand | none |
 | EIA Open Data | power-load, generation-mix, power-price (where published), gas-price, gas-storage | `tools/refresh_eia.py` | planned | daily; storage weekly | `EIA_API_KEY` |
 | ENTSO-E | power-load, generation-mix, power-price, outage | `tools/refresh_entsoe.py` | planned | daily | `ENTSOE_TOKEN` |
 | AESO | power-price, power-load, generation-mix | `tools/refresh_aeso.py` | planned | daily | to be confirmed |
@@ -137,7 +137,7 @@ Time columns: `DELIVERY_DATE` (the local market date) and `HOUR_ENDING` (1 to 24
 
 ## Loading
 
-The generator and (later) each refresh script write `<test-data folder>/energy/<kind>/<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in
+The generator and (later) each refresh script write `<test-data folder>/energy/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in
 `${module.dir}/data/testdata/energy/<kind>/`. `python tools/drishti.py energy-markets build --lake <folder>` loads Delta
 tables `energy.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `energy-markets-store` serves them. Tested
 with the demo connector off. Example line (`power-price`, from the shipped data):

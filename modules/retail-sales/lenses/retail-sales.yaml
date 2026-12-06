@@ -1,0 +1,50 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The Drishti Retail lens: a workspace that arranges what the distribution has for a role (it hides nothing).
+edition: retail-sales
+title: Drishti Retail
+description: 'Sales, baskets, stores, promotions and stock: today against last year, like-for-like, in one place'
+menus:
+  top:
+  - views
+  - retail-sales
+  - bi
+  - admin
+  - help
+  views:
+  - terminal
+  - search
+  - forms
+  - functions
+  - data
+  - reports
+  - workspaces
+  - monitors
+  - alerts
+  help:
+  - help-centre
+  - knowledge
+  - install
+  - about
+  footer:
+  - help
+  - about
+  - release-notes
+  placeholder: RSTO RSTO-0002, RPRD RPRD-100001, RSAL where STORE_ID == 'RSTO-0002' …  then <GO>
+home:
+  home: retail-sales
+  sections:
+    stats: 'off'
+    grammar: 'off'
+    pipeline: 'off'
+    capabilities: 'off'
+    views: 'off'
+quality:
+  stale-days: 2

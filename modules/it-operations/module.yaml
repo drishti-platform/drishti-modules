@@ -26,7 +26,7 @@ rachana: '>=1.0'
 contracts: '>=1.0'
 plugin-api: '>=2.0'
 elements: '>=3.6 <4'
-landing: home:operations
+landing: home:it-operations
 requires:
   optional:
     geography: '>=0.1 <1'
@@ -51,11 +51,11 @@ data:
   needs: data/needs.yaml
 java:
   jars:
-  - drishti-it-operations.jar
+  - it-operations.jar
   lib: []
-  entry: com.ash.drishti.modules.itoperations.ItOperationsModule
+  entry: com.ash.drishti.modules.it_operations.ItOperationsModule
   spring:
-  - com.ash.drishti.modules.itoperations.ModuleConfig
+  - com.ash.drishti.modules.it_operations.ModuleConfig
 api:
   prefix: it-operations
 console:
@@ -72,8 +72,8 @@ functions:
 - CAPO
 - CAPP
 cli:
-- cli/opscli.py
-lenses: lenses/operations.yaml
+- cli/it_operations_cli.py
+lenses: lenses/it-operations.yaml
 bi:
   folders:
   - bi
@@ -85,7 +85,7 @@ docs:
   - docs/DATA_GUIDE.md
   tutorials:
   - docs/TUTORIAL.md
-  knowledge: docs/knowledge/ops.md
+  knowledge: docs/knowledge/it-operations.md
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64

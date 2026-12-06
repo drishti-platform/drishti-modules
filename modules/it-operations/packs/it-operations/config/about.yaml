@@ -9,10 +9,10 @@
 
 about: 1
 intro:
-  generator: tools/gen_ops_sample.py (seeded; JSONL out)
-  refresh: python tools/own_metrics.py (own cluster, internal-only)
+  generator: tools/generate_data.py (seeded; JSONL out)
+  refresh: python tools/refresh_own_metrics.py (own cluster, internal-only)
   sources:
-  - name: A Drishti cluster's own metrics and capacity figures (tools/own_metrics.py)
+  - name: A Drishti cluster's own metrics and capacity figures (tools/refresh_own_metrics.py)
     licence: 'Own data; internal-only: never committed'
     internal-only: true
     used-for: host, metric-sample, capacity-observation
@@ -20,7 +20,7 @@ intro:
     licence: 'Customer data: never committed'
     internal-only: true
     used-for: service, host, incident, change, slo-result, cloud-cost
-  - name: Synthetic data (tools/gen_ops_sample.py)
+  - name: Synthetic data (tools/generate_data.py)
     licence: Proprietary (part of Drishti); fictitious services and figures
     internal-only: false
     used-for: every kind, for tests and demos

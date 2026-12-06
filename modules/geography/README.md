@@ -38,28 +38,30 @@ refer to it instead of carrying their own place names. It shows what the sources
 | Contracts | one `contracts/<kind>.contract.yaml` per kind, class `fundamental`, with validation rules | built |
 | Sutras | one record page per kind (`sutras/<kind>.v1.sutra.yaml`) | built |
 | Mnemonics | `GEOC` country, `GEOA` admin-1, `GEOT` city, `GEOP` postal area, `GEOZ` time zone, `GEOB` boundary | built |
-| Lake | the named lake form `lakes/geo.yaml` (tables only, no location); the delta connector `geography-store` | built |
+| Lake | the named lake form `lakes/geography.yaml` (tables only, no location); the delta connector `geography-store` | built |
 | Test data | real public data as JSONL.gz in `data/testdata/geography/<kind>/` (below) | built |
 | Refresh scripts | `tools/refresh_natural_earth.py`, `tools/refresh_geonames.py`, `tools/refresh_tzdb.py` (build-time, one per source) | built |
 | BI | tables and models in `bi/tables/geography/`: "Places by country", "Cities by country" | built |
 | Pivot presets | `GEOPLACES`, `GEOCITIES` in `console/pivot-presets.yaml` | built (pivot source names confirmed at install) |
-| Lens and Home | lens `lenses/geography.yaml`; Home `geography-reference` (`homes/`): table freshness, loads, what needs you | built (platform panels only) |
+| Lens and Home | lens `lenses/geography.yaml`; Home `geography` (`homes/`): table freshness, loads, what needs you | built (platform panels only) |
 | Console | routes, menu, Home cards in `console/plugin.yaml`; knowledge page and glossary in `docs/knowledge/` | built |
 | CLI | command group `geography` (`cli/geography_cli.py`) | built |
 | Reference browser (grid plus map), Elements map bindings, simplified-boundary layer | | **planned** |
 
-## Commands and functions
+## COMMANDS
 
-| Surface | What | Example |
-|---|---|---|
-| Command-bar words | `GEOC`, `GEOA`, `GEOT`, `GEOP`, `GEOZ`, `GEOB` | `GEOC CA`, `GEOA US-NY`, `GEOT GEO-T-6167865`, `GEOZ America/Toronto`, `GEOB GEO-B-C-CA` |
-| Pivot words | `GEOPLACES`, `GEOCITIES` | `GEOPLACES BY REGION` |
-| CLI group (`cli:` in `module.yaml`) | `geography kinds`, `lookup`, `build`, `verify` | `python tools/drishti.py geography lookup country GEO-C-CA` |
-| Rachana | no function of its own; a kind joins by key | `join <your-kind> to geography.country on COUNTRY_ISO2` (grammar as the framework allows) |
-| API (console proxy, `console/plugin.yaml`) | `GET /m/geography/api/<kind>/{id}` forwarded to the framework's `/api/v1/views/<kind>/{id}`; the module adds no server part | `/m/geography/api/country/GEO-C-CA` |
-| GenUI / MCP tools | none of its own; the framework's generic record tools read these kinds | |
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
-Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9.
+| Surface | What |
+|---|---|
+| Command-bar words | `GEOC`, `GEOA`, `GEOT`, `GEOP`, `GEOZ`, `GEOB` |
+| Pivot words | `GEOPLACES`, `GEOCITIES` |
+| CLI group | `python tools/drishti.py geography <command>`: `kinds`, `lookup`, `build`, `verify` |
+| API | `GET /m/geography/api/<kind>/{id}` |
+
+<!-- commands:end -->
+
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Dependencies
 
@@ -97,6 +99,6 @@ content is rewritten by `python modules/geography/tools/build_content.py` (the s
 
 ## Landing page
 
-`module.yaml` declares `landing: home:geography-reference` (the Reference Home). `module geography` (command line or command box) and the
+`module.yaml` declares `landing: home:geography` (the Reference Home). `module geography` (command line or command box) and the
 UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module
 is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.

@@ -89,17 +89,16 @@ for kd, v in K.items():
     v["examples"].setdefault(IDS[kd], v["example_id"])
 
 S = {
-    "id": "energy-analytics-py", "pack": "energy-analytics-py", "domain": "energy-analytics-py", "version": "0.1.0", "code": "ENAN", "category": "Energy",
-    "title": "Energy analytics", "lake": "energy-analytics-py", "menu": "energy-analytics-py", "icon": "graph-up",
+    "id": "energy-analytics-py", "domain": "energy-analytics-py", "version": "0.1.0", "code": "ENAN", "category": "Energy",
+    "title": "Energy analytics", "menu": "energy-analytics-py", "icon": "graph-up",
     "about": "Statistics on the energy-markets tables: price profile, volatility, hub correlation, price duration, mix share, load-price fit, storage band; a module written entirely in Python",
-    "landing": "home:energy-analytics-py", "home": "energy-analytics-py",
-    "home_about": "The statistics computed from the energy-markets tables: freshness by table, loads and what needs you",
+        "home_about": "The statistics computed from the energy-markets tables: freshness by table, loads and what needs you",
     "lens_title": "Drishti Energy analytics", "lens_about": "Statistics on supplied power and gas data, each with its method and inputs on the row. Nothing is forecast or priced here",
     "placeholder": "PPROF <id>, PVOL <id>, SBAND SBD-Lower48-20261203  then <GO>", "stale_days": 2,
     "requires": {"energy-markets": ">=0.1 <1"},
-    "refresh_scripts": ["make_sample.py"],
+    "refresh_scripts": ["generate_data.py"],
     "sources": [("energy-markets module", "Proprietary (part of Drishti); the inputs are whatever the site loaded into energy-markets", False, "every figure"),
-                ("Synthetic sample (tools/make_sample.py)", "Proprietary (part of Drishti); computed from the energy-markets synthetic sample", False, "every committed test file")],
+                ("Synthetic sample (tools/generate_data.py)", "Proprietary (part of Drishti); computed from the energy-markets synthetic sample", False, "every committed test file")],
     "licences": "The committed test data is computed from the synthetic energy-markets sample, so its figures describe invented prices. On a site with real data the "
                 "statistics inherit the terms of the inputs: real ENTSO-E, AESO and IESO extracts stay internal-only until the public-data audit says otherwise.",
     "presets": [{"id": "mix-by-area-fuel", "title": "Mix share by area and fuel", "word": "EAMIX", "source": "bi.energy_mix_share", "detail": "Fuel share of the area's generation",
@@ -161,11 +160,14 @@ NEEDS = ["energy-hub", "power-price", "power-load", "generation-mix", "gas-stora
 
 if __name__ == "__main__":
     pin = (REPO / "sdk.pin").read_text(encoding="utf-8").strip()
-    cli_file = MODULE / "cli" / "energy_analytics_cli.py"
+    cli_file = MODULE / "cli" / "energy_analytics_py_cli.py"
     cli_text = cli_file.read_text(encoding="utf-8")        # hand-written: modgen's generic group would replace it
     modgen.generate(S, MODULE, MODULE / "docs" / "DATA_GUIDE.md", pin)
     # data/needs.yaml: the inputs (kinds of energy-markets) and nothing else: this module's own kinds are outputs
     modgen.put(MODULE / "data" / "needs.yaml", "# What the module reads: kinds and contract ranges of the energy-markets module, never where they live (the site binds them).\n"
                + modgen.dump({"needs": [{"kind": k, "contract": ">=1.0 <2", "required": True} for k in NEEDS]}))
     cli_file.write_text(cli_text, encoding="utf-8")
+    import functions_doc
+    functions_doc.sync(S["id"], modgen.catalogue(S, MODULE))     # the commands of the hand-written CLI, not the template's
+    functions_doc.run([S["id"]], check=False)
     print("energy-analytics-py: content written")

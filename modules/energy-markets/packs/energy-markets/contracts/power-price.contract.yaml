@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Power price
 description: "An hourly power price at a hub, day-ahead or real-time, in the hub's price unit."
-source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/gen_energy_sample.py)"
+source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/generate_data.py)"
 grain: "One row per hub, delivery date, hour ending and price type."
 key: [HUB_ID, DELIVERY_DATE, HOUR_ENDING, PRICE_TYPE]
 id-pattern: [^PWR-]

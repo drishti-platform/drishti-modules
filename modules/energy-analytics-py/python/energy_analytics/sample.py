@@ -6,7 +6,7 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""Building a lake from the energy-markets test data: what the end-to-end test and tools/make_sample.py need. The lake is always a folder the
+"""Building a lake from the energy-markets test data: what the end-to-end test and tools/generate_data.py need. The lake is always a folder the
 caller names; the energy-markets files are loaded with the Drishti Lake Python loader, the way the module's own results are."""
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ def build_lake(testdata: str | Path, lake: str | Path, kinds=None) -> int:
         if kinds and kind not in kinds:
             continue
         for f in sorted((Path(testdata) / kind).glob("*.jsonl*")):
-            day = re.match(r"(\d{4}-\d\d-\d\d)", f.name).group(1)
+            day = re.search(r"(\d{4}-\d\d-\d\d)", f.name).group(1)
             buf = io.StringIO()
             rc = load.main(["--set", f"source.files=[{json.dumps(str(f))}]", "--set", f"target.path={json.dumps(str(Path(lake) / 'energy' / kind))}",
                             "--set", f"source.id={idf}", "--as-of", day, "--mode", "replace-date", "--no-run-log", "-q"], out=buf)

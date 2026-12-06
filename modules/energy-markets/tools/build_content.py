@@ -20,7 +20,7 @@ import modgen  # noqa: E402
 
 FUELS = ["gas", "coal", "nuclear", "hydro", "wind", "solar", "oil", "biomass", "storage", "other"]
 HOUR = (1, 25)
-SRC = "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/gen_energy_sample.py)"
+SRC = "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/generate_data.py)"
 
 
 def series(mn, label, desc, grain, idf, key, idp, ex_id, ex_text, strip, promote, form, badge, see, enums=None, ranges=None, links=None, freq="daily",
@@ -32,19 +32,19 @@ def series(mn, label, desc, grain, idf, key, idp, ex_id, ex_text, strip, promote
 
 
 S = {
-    "id": "energy-markets", "pack": "energy-markets", "domain": "energy", "version": "0.1.0", "code": "ENRG", "category": "Energy",
-    "title": "Energy markets", "lake": "energy", "word": "ENERGY", "menu": "energy", "icon": "lightning-charge",
+    "id": "energy-markets", "domain": "energy", "version": "0.1.0", "code": "ENRG", "category": "Energy",
+    "title": "Energy markets", "word": "ENERGY", "menu": "energy", "icon": "lightning-charge",
     "about": "Power and gas prices, load, generation mix, storage and outages, as published by market operators and agencies",
-    "landing": "home:energy", "home": "energy", "home_about": "Prices by hub, load against the operator's forecast, generation mix, storage and outages: freshness by table and what needs you",
+    "home_about": "Prices by hub, load against the operator's forecast, generation mix, storage and outages: freshness by table and what needs you",
     "lens_title": "Drishti Energy", "lens_about": "Power and gas markets as the operators publish them: prices, load, mix, storage, outages. Nothing is forecast or priced here",
     "placeholder": "EHUB EHUB-ERCOT-HB-NORTH, PWR <id>, GSTO GST-Lower48-20261203  then <GO>", "stale_days": 2,
     "optional": {"geography": ">=0.1 <1", "market-data": ">=1.0 <2"}, "optional_kinds": {"geography": ["country", "admin1", "time-zone"], "market-data": ["commodity"]},
-    "refresh_scripts": ["refresh_eia.py", "refresh_entsoe.py", "refresh_aeso.py", "refresh_ieso.py", "gen_energy_sample.py"],
+    "refresh_scripts": ["refresh_eia.py", "refresh_entsoe.py", "refresh_aeso.py", "refresh_ieso.py", "generate_data.py"],
     "sources": [("US Energy Information Administration (EIA) Open Data", "US government work, public domain; free API key in EIA_API_KEY (never committed)", False, "US demand, generation by fuel, prices, gas storage, Henry Hub"),
                 ("ENTSO-E Transparency Platform", "free reuse with attribution under the platform's terms; free token in ENTSOE_TOKEN; to be confirmed in the public-data audit", True, "European load, generation, day-ahead prices, outages"),
                 ("AESO (Alberta)", "the AESO's published terms of use; to be confirmed in the public-data audit", True, "pool price, load, generation"),
                 ("IESO (Ontario)", "IESO open data licence; to be confirmed in the public-data audit", True, "price, demand, generation"),
-                ("Synthetic generator (tools/gen_energy_sample.py)", "Proprietary (part of Drishti); fictitious figures, look-alike zone names", False, "every committed test file")],
+                ("Synthetic generator (tools/generate_data.py)", "Proprietary (part of Drishti); fictitious figures, look-alike zone names", False, "every committed test file")],
     "licences": "The committed test data is synthetic: look-alike zone names with invented figures from a seeded generator, so tests need no key or network. "
                 "Real data is fetched by the refresh scripts on a site that holds the keys. EIA is public domain; ENTSO-E, AESO and IESO terms are to be confirmed "
                 "in the public-data audit, and real extracts from those three are internal-only until then.",

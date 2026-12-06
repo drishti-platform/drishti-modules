@@ -12,7 +12,7 @@ Lists, entries, identifiers and aliases are invented (no real sanctions or watch
 module's own rule, an EXACT join on a normalised identifier (type and value); no name is ever matched. Writes
 ``<out>/watchlists/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`` per business date; every table stays under 10,000 rows.
 
-    python gen_watchlists_sample.py [--out <folder>] [--end YYYY-MM-DD] [--days 14] [--seed 20261206]
+    python generate_data.py [--out <folder>] [--end YYYY-MM-DD] [--days 14] [--seed 20261206]
 """
 from __future__ import annotations
 

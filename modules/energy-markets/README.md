@@ -38,8 +38,8 @@ forecast (day-ahead load forecast, day-ahead price), that is data like any other
 | Contracts and Sutras | one contract and one record page per kind (`packs/energy-markets/contracts/`, `sutras/`) | built |
 | Mnemonics | `EHUB`, `PWR`, `PLOAD`, `PGEN`, `GASP`, `GSTO`, `OUTG` | built |
 | Lake | the named lake form `lakes/energy.yaml`; the delta connector `energy-markets-store` | built |
-| Test data | synthetic JSONL.gz (`data/testdata/energy/<kind>/`), seeded generator `tools/gen_energy_sample.py` | built |
-| Lens and Home | lens `lenses/energy-markets.yaml`; Home `energy` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the price, load and mix panels are **planned**) |
+| Test data | synthetic JSONL.gz (`data/testdata/energy/<kind>/`), seeded generator `tools/generate_data.py` | built |
+| Lens and Home | lens `lenses/energy-markets.yaml`; Home `energy-markets` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the price, load and mix panels are **planned**) |
 | BI | tables in `bi/tables/energy/`; models "Power market day", "Gas storage review", "Outage list" | built |
 | Pivot presets | `ENPRICE` price by hub by hour, `ENMIX` generation by area and fuel, `ENOUT` outages by fuel and type | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary (LMP, hub, day-ahead, real-time, hour ending, MW, MWh, MMBtu, Bcf, outage) | built |
@@ -47,18 +47,20 @@ forecast (day-ahead load forecast, day-ahead price), that is data like any other
 | Feeds and refresh scripts for EIA, ENTSO-E, AESO, IESO | | **planned** |
 | Hub map, price and load time-series panels, mix stack, storage band (Elements) | | **planned** |
 
-## Commands and functions
+## COMMANDS
 
-| Surface | What | Example |
-|---|---|---|
-| Command-bar words | `EHUB`, `PWR`, `PLOAD`, `PGEN`, `GASP`, `GSTO`, `OUTG` | `EHUB EHUB-ERCOT-HB-NORTH`, `GSTO GST-Lower48-20261203` |
-| Pivot words | `ENPRICE`, `ENMIX`, `ENOUT` | `ENPRICE BY HUB_ID, HOUR_ENDING` |
-| CLI group (`cli:` in `module.yaml`) | `energy-markets kinds`, `lookup`, `build`, `verify` | `python tools/drishti.py energy-markets verify` |
-| Rachana | no function of its own; hubs join to geography when installed | `join energy-hub to geography.country on COUNTRY_ISO2` |
-| API (console proxy) | `GET /m/energy-markets/api/<kind>/{id}` to the framework's `/api/v1/views/<kind>/{id}`; no server part | `/m/energy-markets/api/energy-hub/EHUB-ERCOT-HB-NORTH` |
-| GenUI / MCP tools | none of its own; the framework's generic record tools read these kinds | |
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
-Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9.
+| Surface | What |
+|---|---|
+| Command-bar words | `EHUB`, `PWR`, `PLOAD`, `PGEN`, `GASP`, `GSTO`, `OUTG` |
+| Pivot words | `ENPRICE`, `ENMIX`, `ENOUT` |
+| CLI group | `python tools/drishti.py energy-markets <command>`: `kinds`, `lookup`, `build`, `verify` |
+| API | `GET /m/energy-markets/api/<kind>/{id}` |
+
+<!-- commands:end -->
+
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Dependencies
 
@@ -71,7 +73,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9.
 
 | Source | Gives | Terms (to be re-checked in the public-data audit) |
 |---|---|---|
-| Synthetic generator (`tools/gen_energy_sample.py`) | every committed test row: look-alike zone names, invented figures, fixed seed | proprietary, part of Drishti |
+| Synthetic generator (`tools/generate_data.py`) | every committed test row: look-alike zone names, invented figures, fixed seed | proprietary, part of Drishti |
 | US EIA Open Data (planned script) | US demand, generation, prices, gas storage, Henry Hub | public domain; free API key in `EIA_API_KEY`, never committed |
 | ENTSO-E Transparency Platform (planned script) | European load, generation, day-ahead prices, outages | attribution under the platform's terms; token in `ENTSOE_TOKEN`; internal-only until confirmed |
 | AESO, IESO (planned scripts) | Alberta and Ontario price, load, generation | terms to be checked; internal-only until confirmed |
@@ -97,6 +99,6 @@ generated content: `python modules/energy-markets/tools/build_content.py`.
 
 ## Landing page
 
-`module.yaml` declares `landing: home:energy` (the Energy Home). `module energy-markets` (command line or command box) and the UI module
+`module.yaml` declares `landing: home:energy-markets` (the Energy Home). `module energy-markets` (command line or command box) and the UI module
 switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned
 to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.

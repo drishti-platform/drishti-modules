@@ -25,8 +25,8 @@ import yaml
 
 MODULES = Path(__file__).resolve().parent.parent / "modules"
 # command -> why it is not run here (covered by the module's own tests)
-NEEDS = {("energy-analytics-py", "run"): "reads a lake; python/tests/test_end_to_end.py",
-         ("energy-analytics-py", "check"): "prints the install state; python/tests/test_cli_group.py"}
+NEEDS = {("energy-analytics-py", "run"): "reads a lake; tests/test_energy_analytics_py_end_to_end.py",
+         ("energy-analytics-py", "check"): "prints the install state; tests/test_energy_analytics_py_cli_group.py"}
 
 
 class CliError(Exception):

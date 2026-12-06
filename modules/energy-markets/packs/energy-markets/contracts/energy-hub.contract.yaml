@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Energy hub
 description: "A power hub, zone or balancing area, or a gas hub, with its market, area code, country, time zone and price unit."
-source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/gen_energy_sample.py)"
+source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/generate_data.py)"
 grain: "One row per hub per business date (a dated snapshot), keyed by HUB_ID."
 key: [HUB_ID]
 id-pattern: [^EHUB-]

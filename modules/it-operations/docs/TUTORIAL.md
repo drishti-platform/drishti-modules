@@ -26,17 +26,17 @@ python tools/build_lake.py --data $DRISHTI_OPS_DATA --lake-root <the [lake.ops] 
 
 ## 2. Look at a service
 
-**UI:** `SVC SVC-PAYMENTS` shows owner, tier, environment and the services it depends on. **CLI:** `python tools/drishti.py ops show service SVC-PAYMENTS`, or `python tools/drishti.py ops services --tier 1`.
+**UI:** `SVC SVC-PAYMENTS` shows owner, tier, environment and the services it depends on. **CLI:** `python tools/drishti.py it-operations show service SVC-PAYMENTS`, or `python tools/drishti.py it-operations services --tier 1`.
 
 ## 3. Open incidents
 
-**UI:** `INC where STATE == 'open'` (the Operations Home lists them live). **CLI:** `python tools/drishti.py ops incidents --state open --max-severity 2`.
+**UI:** `INC where STATE == 'open'` (the Operations Home lists them live). **CLI:** `python tools/drishti.py it-operations incidents --state open --max-severity 2`.
 
 An incident is one row per version; the latest version as of a date is current. A version that names a `CHANGE_ID` links to the change that caused it (`CHG`).
 
 ## 4. Service levels
 
-**UI:** `SLOR where SLO_ID == 'SLO-PAYMENTS-AVAIL'`. **CLI:** `python tools/drishti.py ops slo-results --slo SLO-PAYMENTS-AVAIL --date 2026-11-30`.
+**UI:** `SLOR where SLO_ID == 'SLO-PAYMENTS-AVAIL'`. **CLI:** `python tools/drishti.py it-operations slo-results --slo SLO-PAYMENTS-AVAIL --date 2026-11-30`.
 
 The module shows attainment as monitoring supplied it and its gap to target. The error budget left is `1 - (1 - attainment) / (1 - target)`; try it in a formula: `ops_error_budget_left(0.999, 0.9995)` is 0.5.
 
@@ -48,13 +48,13 @@ The module shows attainment as monitoring supplied it and its gap to target. The
 
 ## 6. Cloud cost
 
-**UI:** **Monthly cost review** (model `cloud-cost`): cost by account and provider service against the prior period, and the untagged cost (lines with no service tag). **CLI:** `python tools/drishti.py ops cost --account acct-prod --date 2026-11-30`.
+**UI:** **Monthly cost review** (model `cloud-cost`): cost by account and provider service against the prior period, and the untagged cost (lines with no service tag). **CLI:** `python tools/drishti.py it-operations cost --account acct-prod --date 2026-11-30`.
 
 ## 7. Feed your own cluster
 
 ```
 export DRISHTI_API_TOKEN=<an administrator's personal API token>
-python tools/own_metrics.py --install prod --node n1=http://<host>:<port> --out <folder outside any repository>
+python tools/refresh_own_metrics.py --install prod --node n1=http://<host>:<port> --out <folder outside any repository>
 python tools/build_lake.py --data <that folder> --lake-root <the [lake.ops] root> --kinds machine,metric-sample,capacity-observation
 ```
 

@@ -70,11 +70,11 @@ was written, 2 when some were skipped or empty (the table or the minimum number 
 **Rolling figures.** Volatility, correlation, and the month to date of duration and fit are rolling because the worker runs every business day: each day adds
 a row set. A backfill is one run per past day.
 
-**Without a lake of your own.** To look at the output without loading anything, the module ships its sample (`data/testdata/energy-analytics-py/<kind>/<date>.jsonl.gz`);
+**Without a lake of your own.** To look at the output without loading anything, the module ships its sample (`data/testdata/energy-analytics-py/<kind>/<kind>.<date>.jsonl.gz`);
 load it into a scratch lake the way the energy-markets sample is loaded. To rebuild the sample (build-time, from a checkout of this repository):
 
 ```
-python tools/make_sample.py --scratch <absolute scratch folder>
+python tools/generate_data.py --scratch <absolute scratch folder>
 ```
 
 ## 5. Use it
@@ -115,7 +115,7 @@ The limits and schedule the framework will apply are declared in `python/module-
 - Two outputs repeat an id across days (`PDC-`, `LPF-` carry the month): the as-of rule applies, a query for a business date gets the latest rows on or before it.
 - Hub reference loaded after the day: a hub snapshot dated after the run's day is used when no earlier one exists, and `INPUTS` shows its date.
 
-## 9. Commands
+## COMMANDS
 
 **Command-bar words** (type, then `<GO>`):
 
@@ -165,9 +165,9 @@ GET /m/energy-analytics-py/api/<kind>/{id}             price-profile, hub-correl
 
 **GenUI and MCP tools:** none of its own; a generic kind-reading tool pack reads these kinds by name.
 
-<!-- engines:begin (generated from the module's python/<package>/engines.py by tools/functions_doc.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
-| Engine | Word | Kind it writes | Reads (energy-markets tables) | What it does |
+| Engine | Word | Kind it writes | Reads | What it does |
 |---|---|---|---|---|
 | `PriceProfile` | `PPROF` | `price-profile` | `power-price`, `energy-hub` | Per hub, day and price type: average, peak, off-peak, minimum and maximum price and the hours above a threshold. |
 | `PriceVolatility` | `PVOL` | `price-volatility` | `power-price` | Per hub: the rolling annualised volatility of the daily log changes of the daily average price. |
@@ -177,7 +177,7 @@ GET /m/energy-analytics-py/api/<kind>/{id}             price-profile, hub-correl
 | `LoadPriceFit` | `LPFIT` | `load-price-fit` | `power-price`, `power-load`, `energy-hub` | Per hub and month: the straight-line fit of the hourly price on the hourly load of the hub's area. |
 | `StorageBand` | `SBAND` | `storage-band` | `gas-storage` | The latest weekly gas storage of each region against the min, max and average of earlier years for the same week. |
 
-<!-- engines:end -->
+<!-- commands:end -->
 
 ## How a pure-Python module works, today and from i9f
 

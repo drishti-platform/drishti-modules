@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Outage
 description: "A plant or unit outage with its capacity, unavailable capacity, type and window; one row per version."
-source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/gen_energy_sample.py)"
+source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/generate_data.py)"
 grain: One row per outage version.
 key: [OUTAGE_ID, VERSION]
 id-pattern: [^OUT-]

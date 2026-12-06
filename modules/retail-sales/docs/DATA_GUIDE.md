@@ -139,7 +139,7 @@ A **basket** is the set of lines sharing TXN_ID (a model grouping, not a stored 
 
 ## Sources and refresh
 
-Synthetic only: `tools/gen_retail_sample.py` (seeded, JSONL out; profiles below; the output folder is `--out` or `DRISHTI_RETAIL_OUT`), checked by `tools/verify_data.py` and loaded by `tools/build_lake.py`. A customer who loads real data supplies JSONL
+Synthetic only: `tools/generate_data.py` (seeded, JSONL out; profiles below; the output folder is `--out` or `DRISHTI_RETAIL_OUT`), checked by `tools/verify_data.py` and loaded by `tools/build_lake.py`. A customer who loads real data supplies JSONL
 for the same kinds from their own systems; CSV is accepted on its deprecation path and converted to JSONL.
 
 ## Loading

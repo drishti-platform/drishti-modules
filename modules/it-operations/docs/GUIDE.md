@@ -46,7 +46,7 @@ own Capacity page is *planned* with the capacity move.
 [module.it-operations]
 enabled        = true
 lake           = lake.ops
-own-metrics    = true            # feed this cluster's own metrics into metric-sample (run tools/own_metrics.py on a schedule)
+own-metrics    = true            # feed this cluster's own metrics into metric-sample (run tools/refresh_own_metrics.py on a schedule)
 own-metrics-interval-s = 60      # sampling interval the scheduler uses
 metric-retention-days  = 30      # raw samples; daily roll-ups (metric-daily) are kept longer
 cost-currency  = USD
@@ -61,7 +61,7 @@ Folders come from the command line or the environment, never from fixed paths:
 
 ```
 export DRISHTI_OPS_OUT=<folder for generated JSONL>
-python modules/it-operations/tools/gen_ops_sample.py --profile sample          # seeded JSONL (sample, small, standard)
+python modules/it-operations/tools/generate_data.py --profile sample          # seeded JSONL (sample, small, standard)
 python modules/it-operations/tools/verify_data.py --data $DRISHTI_OPS_OUT        # contracts plus relationship checks
 python modules/it-operations/tools/build_lake.py --data $DRISHTI_OPS_OUT --lake-root <the [lake.ops] root>      # derives metric-daily, then JSONL -> Delta
 ```
@@ -72,11 +72,11 @@ The committed sample is in `modules/it-operations/data/testdata`. The planned fr
 
 ```
 export DRISHTI_API_TOKEN=<an administrator's personal API token>
-python modules/it-operations/tools/own_metrics.py --install prod --node n1=http://host-a:18480 --node n2=http://host-b:18791 --out <folder outside any repository>
+python modules/it-operations/tools/refresh_own_metrics.py --install prod --node n1=http://host-a:18480 --node n2=http://host-b:18791 --out <folder outside any repository>
 python modules/it-operations/tools/build_lake.py --data <that folder> --lake-root <the [lake.ops] root> --kinds machine,metric-sample,capacity-observation
 ```
 
-Run `own_metrics.py` every minute or hour from the site's scheduler. It reads only `GET /api/v1/admin/health` and `GET /api/v1/admin/capacity/live`.
+Run `refresh_own_metrics.py` every minute or hour from the site's scheduler. It reads only `GET /api/v1/admin/health` and `GET /api/v1/admin/capacity/live`.
 
 For customer data, point the export jobs at the landing folder (JSONL, files named `<kind>.<YYYY-MM-DD>.jsonl.gz`).
 
@@ -90,7 +90,7 @@ capacity headroom) are ready to open. Click a service for its page; pivot preset
 this module records the observations of your cluster (`CAPO`) and saved plans (`CAPP`) and shows them against limits in the capacity headroom report. Moving the
 planner into the module is *planned*.
 
-## 7. COMMANDS
+## COMMANDS
 
 **Command bar.** Type the word, then `<GO>`.
 
@@ -106,19 +106,19 @@ COST where ACCOUNT_ID == 'acct-prod' and USAGE_DATE == '2026-11-30'
 CAPO where NODE_ID == 'n1' and RESOURCE == 'heap'
 ```
 
-**Command line.** The `ops` group (`cli/opscli.py`), reading the server as you:
+**Command line.** The `ops` group (`cli/it_operations_cli.py`), reading the server as you:
 
 ```
-python tools/drishti.py ops about
-python tools/drishti.py ops services --tier 1 --team Platform
-python tools/drishti.py ops hosts --status down
-python tools/drishti.py ops incidents --state open --max-severity 2
-python tools/drishti.py ops changes --state failed --service SVC-PAYMENTS
-python tools/drishti.py ops slos --service SVC-PAYMENTS
-python tools/drishti.py ops slo-results --slo SLO-PAYMENTS-AVAIL --date 2026-11-30
-python tools/drishti.py ops cost --account acct-prod --date 2026-11-30
-python tools/drishti.py ops capacity --node n1 --resource heap
-python tools/drishti.py ops show service SVC-PAYMENTS
+python tools/drishti.py it-operations about
+python tools/drishti.py it-operations services --tier 1 --team Platform
+python tools/drishti.py it-operations hosts --status down
+python tools/drishti.py it-operations incidents --state open --max-severity 2
+python tools/drishti.py it-operations changes --state failed --service SVC-PAYMENTS
+python tools/drishti.py it-operations slos --service SVC-PAYMENTS
+python tools/drishti.py it-operations slo-results --slo SLO-PAYMENTS-AVAIL --date 2026-11-30
+python tools/drishti.py it-operations cost --account acct-prod --date 2026-11-30
+python tools/drishti.py it-operations capacity --node n1 --resource heap
+python tools/drishti.py it-operations show service SVC-PAYMENTS
 python tools/drishti.py capacity plan --users 200 --out workbook        # the framework's capacity command, for context
 ```
 
@@ -147,7 +147,7 @@ Generic framework calls: `GET /api/v1/search?q=INC where STATE == 'open'`, `GET 
 
 **GenUI and MCP.** No tools in 0.1.0 (planned).
 
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -155,7 +155,7 @@ Generic framework calls: `GET /api/v1/search?q=INC where STATE == 'open'`, `GET 
 | `ops_error_budget_left` | `target, attainment` | share of the error budget left: 1 - (1 - attainment) / (1 - target); null when target is 1 or a value is missing | `ops_error_budget_left(TARGET, ATTAINMENT)` | `ops_error_budget_left(0.999, 0.9995) = 0.5` |
 | `ops_cost_per_unit` | `cost, units` | cost divided by units used; null when units are zero or missing | `ops_cost_per_unit(COST, UNITS)` | `ops_cost_per_unit(212.4, 24) = 8.85` |
 
-<!-- calc-functions:end -->
+<!-- commands:end -->
 
 ## 8. Alerts
 
@@ -169,7 +169,7 @@ three BI reports and two pivot presets. *Planned:* service map, incident and cha
 
 ## Landing page (read from i9f)
 
-`module.yaml` carries `landing: home:operations` (a Sutra, route or Home). To open it:
+`module.yaml` carries `landing: home:it-operations` (a Sutra, route or Home). To open it:
 
 - **UI:** pick `it-operations` in the module switcher (it lists only modules you are entitled to and have activated).
 - **Command line or command box:** `module it-operations`.

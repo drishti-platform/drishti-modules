@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Gas storage
 description: "Weekly working gas in storage by region, with the agency's own five-year band as published."
-source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/gen_energy_sample.py)"
+source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/generate_data.py)"
 grain: One row per region and report date (week ending).
 key: [REGION, REPORT_DATE]
 id-pattern: [^GST-]
