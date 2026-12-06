@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  fraud:
+    page: fraud.md
+    title: Fraud
+terms:
+  - {term: Fraud event, domain: fraud, meaning: "A card, account, application, payment or cheque event the fraud engine looked at.", command: FRDEV}
+  - {term: Disposition, domain: fraud, meaning: "The outcome of an event as the source supplied it: genuine, suspected, under review or confirmed fraud."}
+  - {term: Chargeback, domain: fraud, meaning: "A dispute the card scheme or the customer's bank raises on a payment.", command: FRDCB}
+  - {term: Rule hit, domain: fraud, meaning: One rule of the rule engine that fired on an alert., command: FRDRH}
+  - {term: Queue, domain: fraud, meaning: "A work list of alerts for a team of investigators, with a service-level target.", command: FRDQU}
+  - term: Account takeover
+    domain: fraud
+    meaning: "A third party taking control of a customer's account."
+    synonyms: [ATO]
+  - term: Card not present
+    domain: fraud
+    meaning: "A card payment made without the physical card, for example online."
+    synonyms: [CNP]

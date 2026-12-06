@@ -1,0 +1,88 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: fraud
+title: Fraud
+routes:
+  - {id: frdev, path: "/fraud/fraud-event/{id}", sutra: fraud/fraud-event, function: FRDEV, title: Fraud event}
+  - {id: frdal, path: "/fraud/fraud-alert/{id}", sutra: fraud/fraud-alert, function: FRDAL, title: Fraud alert}
+  - {id: frdrh, path: "/fraud/fraud-rule-hit/{id}", sutra: fraud/fraud-rule-hit, function: FRDRH, title: Rule hit}
+  - {id: frdqu, path: "/fraud/fraud-queue/{id}", sutra: fraud/fraud-queue, function: FRDQU, title: Investigator queue}
+  - {id: frdcb, path: "/fraud/fraud-chargeback/{id}", sutra: fraud/fraud-chargeback, function: FRDCB, title: Chargeback}
+  - {id: frdls, path: "/fraud/fraud-loss/{id}", sutra: fraud/fraud-loss, function: FRDLS, title: Fraud loss}
+menus:
+  - menu: fraud
+    label: Fraud event
+    route: frdev
+    params:
+      id: FEV-20261123-00001
+    icon: exclamation-diamond
+    desc: "A card, account, application, payment or cheque event the fraud engine looked at, with the score and disposition as supplied."
+  - menu: fraud
+    label: Fraud alert
+    route: frdal
+    params:
+      id: FAL-000001
+    icon: exclamation-diamond
+    desc: "An alert on an event, in an investigator queue, with its analyst and, for a confirmed fraud, a second reviewer."
+  - menu: fraud
+    label: Rule hit
+    route: frdrh
+    params:
+      id: FRH-000001
+    icon: exclamation-diamond
+    desc: "One rule that fired on an alert, with the weight and action the rule engine supplied."
+  - menu: fraud
+    label: Investigator queue
+    route: frdqu
+    params:
+      id: FQU-001
+    icon: exclamation-diamond
+    desc: "A work queue of fraud alerts with its team, skill and service-level target."
+  - menu: fraud
+    label: Chargeback
+    route: frdcb
+    params:
+      id: FCB-000005
+    icon: exclamation-diamond
+    desc: "A chargeback received against a fraud event, with its reason code, deadline and status."
+  - menu: fraud
+    label: Fraud loss
+    route: frdls
+    params:
+      id: FLS-000005
+    icon: exclamation-diamond
+    desc: "A booked loss against a confirmed fraud event, as the finance system supplied it."
+home:
+  cards:
+    - title: Fraud event
+      route: frdev
+      params:
+        id: FEV-20261123-00001
+      cmd: FRDEV FEV-20261123-00001
+    - title: Fraud alert
+      route: frdal
+      params:
+        id: FAL-000001
+      cmd: FRDAL FAL-000001
+    - title: Rule hit
+      route: frdrh
+      params:
+        id: FRH-000001
+      cmd: FRDRH FRH-000001
+api:
+  prefix: views
+  proxy:
+    - "GET /fraud-event/{id}"
+    - "GET /fraud-alert/{id}"
+    - "GET /fraud-rule-hit/{id}"
+    - "GET /fraud-queue/{id}"
+    - "GET /fraud-chargeback/{id}"
+    - "GET /fraud-loss/{id}"

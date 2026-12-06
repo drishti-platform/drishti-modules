@@ -1,0 +1,14 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Calc functions of the fraud module: plain arithmetic on supplied figures; none is a model, a score, a forecast or a valuation.
+functions:
+  - {name: fraud_loss_rate_bps, signature: "fraud_loss_rate_bps(loss, volume)", about: "booked loss over transaction volume, in basis points", example: "fraud_loss_rate_bps(LOSS_USD, VOLUME_USD)"}
+  - {name: fraud_alert_precision, signature: "fraud_alert_precision(confirmed, alerts)", about: "confirmed alerts over alerts, as a fraction", example: "fraud_alert_precision(CONFIRMED, ALERTS)"}
+  - {name: fraud_minutes_to_sla, signature: "fraud_minutes_to_sla(raised_ts, now_ts, sla_minutes)", about: "minutes left before the queue's target", example: "fraud_minutes_to_sla(RAISED_AT, NOW, SLA_MINUTES)"}

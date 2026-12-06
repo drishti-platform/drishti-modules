@@ -1,0 +1,36 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.fraud_fraud_queue
+version: "1.0.0"
+title: "Fraud: Investigator queue"
+description: "Investigator queue: A work queue of fraud alerts with its team, skill and service-level target."
+tags: [fraud]
+from:
+  kind: fraud-queue
+columns:
+  NAME:
+    path: $.NAME
+    type: string
+  TEAM:
+    path: $.TEAM
+    type: string
+  SKILL:
+    path: $.SKILL
+    type: string
+  SLA_MINUTES:
+    path: $.SLA_MINUTES
+    type: integer
+  ANALYST_COUNT:
+    path: $.ANALYST_COUNT
+    type: integer
+refresh:
+  on-load: true
+materialize: on-load

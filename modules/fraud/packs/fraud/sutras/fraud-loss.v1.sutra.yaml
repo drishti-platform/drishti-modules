@@ -1,0 +1,65 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: fraud-loss
+version: 1
+libraries: ["core@1"]
+description: "A booked loss against a confirmed fraud event, as the finance system supplied it."
+doc:
+  summary: "A booked loss against a confirmed fraud event, as the finance system supplied it."
+  description: "A booked loss against a confirmed fraud event, as the finance system supplied it. One row per fraud loss per business date, keyed by LOSS_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/fraud-loss/FLS-000005, FRDLS FLS-000005]
+  category: Fraud
+  tags: [fraud, fraud-loss, record]
+  use-when: "You have one fraud loss (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One fraud-loss record; the page reads LOSS_ID, EVENT_ID, LOSS_TYPE, AMOUNT_USD, BOOKED_ON, CATEGORY and more."
+    sample-row:
+      LOSS_ID: FLS-000005
+      EVENT_ID: FEV-20261123-00051
+      LOSS_TYPE: GROSS
+      AMOUNT_USD: 12.7
+      BOOKED_ON: "2026-11-23"
+      CATEGORY: CARD_NOT_PRESENT
+      business_date: "2026-11-23"
+  example: FRDLS FLS-000005
+  see-also: [fraud-event, fraud-chargeback]
+  keywords: [fraud, fraud-loss]
+  since: "0.1.0"
+match:
+  kind: fraud-loss
+  priority: 10
+title:
+  pill: Fraud · Fraud loss
+  id: $.LOSS_ID
+  with: $.CATEGORY
+strip:
+  - {label: Loss type, bind: $.LOSS_TYPE, emphasis: true}
+  - {label: Amount usd, bind: $.AMOUNT_USD, fmt: amount2}
+  - {label: Booked on, bind: $.BOOKED_ON, fmt: date}
+  - {label: Category, bind: $.CATEGORY}
+panels:
+  - id: detail
+    kind: kv
+    title: Fraud loss
+    columns:
+      - {label: Loss id, bind: $.LOSS_ID}
+      - {label: Event id, bind: $.EVENT_ID}
+      - {label: Loss type, bind: $.LOSS_TYPE}
+      - {label: Amount usd, bind: $.AMOUNT_USD}
+      - {label: Booked on, bind: $.BOOKED_ON}
+      - {label: Category, bind: $.CATEGORY}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

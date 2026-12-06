@@ -1,0 +1,31 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.fraud_fraud_loss
+version: "1.0.0"
+title: "Fraud: Fraud loss"
+description: "Fraud loss: A booked loss against a confirmed fraud event, as the finance system supplied it."
+tags: [fraud]
+from:
+  kind: fraud-loss
+columns:
+  LOSS_TYPE:
+    path: $.LOSS_TYPE
+    type: string
+  CATEGORY:
+    path: $.CATEGORY
+    type: string
+  AMOUNT_USD:
+    path: $.AMOUNT_USD
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

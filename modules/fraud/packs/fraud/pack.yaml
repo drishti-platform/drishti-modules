@@ -1,0 +1,166 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+pack: fraud
+domain: fraud
+version: "0.1.0"
+code: FRD
+title: Fraud
+description: "Fraud events, alerts, rule hits, investigator queues, chargebacks and losses for card, account, application and payment fraud; scores as supplied"
+kinds: [fraud-event, fraud-alert, fraud-rule-hit, fraud-queue, fraud-chargeback, fraud-loss]
+sutras: sutras
+mnemonics:
+  FRDEV:
+    kind: fraud-event
+    label: Fraud event
+  FRDAL:
+    kind: fraud-alert
+    label: Fraud alert
+  FRDRH:
+    kind: fraud-rule-hit
+    label: Rule hit
+  FRDQU:
+    kind: fraud-queue
+    label: Investigator queue
+  FRDCB:
+    kind: fraud-chargeback
+    label: Chargeback
+  FRDLS:
+    kind: fraud-loss
+    label: Fraud loss
+graph:
+  id-patterns:
+    - {pattern: ^FEV-, kind: fraud-event}
+    - {pattern: ^FAL-, kind: fraud-alert}
+    - {pattern: ^FRH-, kind: fraud-rule-hit}
+    - {pattern: ^FQU-, kind: fraud-queue}
+    - {pattern: ^FCB-, kind: fraud-chargeback}
+    - {pattern: ^FLS-, kind: fraud-loss}
+  fields:
+    EVENT_ID:
+      kind: fraud-event
+      label: Event id
+    QUEUE_ID:
+      kind: fraud-queue
+      label: Queue id
+    ALERT_ID:
+      kind: fraud-alert
+      label: Alert id
+  badges: {}
+connectors:
+  fraud-store:
+    plugin: delta
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds: [fraud-event, fraud-alert, fraud-rule-hit, fraud-queue, fraud-chargeback, fraud-loss]
+    settings:
+      layout:
+        fraud-event:
+          search: true
+        fraud-alert:
+          search: true
+        fraud-rule-hit:
+          search: true
+        fraud-queue:
+          search: true
+        fraud-chargeback:
+          search: true
+        fraud-loss:
+          search: true
+      lake: fraud
+      lake-tables: "fraud.fraud-event,fraud.fraud-alert,fraud.fraud-rule-hit,fraud.fraud-queue,fraud.fraud-chargeback,fraud.fraud-loss"
+      mode.fraud-event: effective
+      mode.fraud-alert: effective
+      mode.fraud-rule-hit: effective
+      mode.fraud-queue: effective
+      mode.fraud-chargeback: effective
+      mode.fraud-loss: effective
+lake:
+  tables:
+    fraud.fraud-event:
+      id: EVENT_ID
+      promote: [EVENT_ID, EVENT_TYPE, CHANNEL, REGION, CUSTOMER_REF, CARD_LAST4, AMOUNT, CURRENCY]
+      retention: 400
+    fraud.fraud-alert:
+      id: ALERT_ID
+      promote: [ALERT_ID, EVENT_ID, REGION, SCORE, SEVERITY, STATUS, QUEUE_ID, RULE_HITS]
+      retention: 400
+    fraud.fraud-rule-hit:
+      id: HIT_ID
+      promote: [HIT_ID, ALERT_ID, RULE_ID, RULE_NAME, WEIGHT, ACTION]
+      retention: 400
+    fraud.fraud-queue:
+      id: QUEUE_ID
+      promote: [QUEUE_ID, NAME, TEAM, SKILL, SLA_MINUTES, ANALYST_COUNT]
+      retention: 40
+    fraud.fraud-chargeback:
+      id: CHARGEBACK_ID
+      promote: [CHARGEBACK_ID, EVENT_ID, REASON_CODE, RECEIVED_ON, AMOUNT_USD, STATUS, DEADLINE_DATE]
+      retention: 400
+    fraud.fraud-loss:
+      id: LOSS_ID
+      promote: [LOSS_ID, EVENT_ID, LOSS_TYPE, AMOUNT_USD, BOOKED_ON, CATEGORY]
+      retention: 400
+routes:
+  fraud-event: fraud-store
+  fraud-alert: fraud-store
+  fraud-rule-hit: fraud-store
+  fraud-queue: fraud-store
+  fraud-chargeback: fraud-store
+  fraud-loss: fraud-store
+form:
+  fraud-event:
+    - {path: EVENT_ID, label: Event id, type: id, group: Identity}
+    - {path: EVENT_TYPE, label: Event type, type: enum, group: Identity}
+    - {path: CHANNEL, label: Channel, type: enum, group: Identity}
+    - {path: REGION, label: Region, type: enum, group: Detail}
+    - {path: CUSTOMER_REF, label: Customer ref, type: text, group: Detail}
+    - {path: CARD_LAST4, label: Card last4, type: text, group: Detail}
+  fraud-alert:
+    - {path: ALERT_ID, label: Alert id, type: id, group: Identity}
+    - {path: EVENT_ID, label: Event id, type: id, group: Identity}
+    - {path: REGION, label: Region, type: enum, group: Identity}
+    - {path: RAISED_AT, label: Raised at, type: text, group: Detail}
+    - {path: SCORE, label: Score, type: number, group: Detail}
+    - {path: SEVERITY, label: Severity, type: enum, group: Detail}
+  fraud-rule-hit:
+    - {path: HIT_ID, label: Hit id, type: id, group: Identity}
+    - {path: ALERT_ID, label: Alert id, type: id, group: Identity}
+    - {path: RULE_ID, label: Rule id, type: text, group: Identity}
+    - {path: RULE_NAME, label: Rule name, type: text, group: Detail}
+    - {path: HIT_AT, label: Hit at, type: text, group: Detail}
+    - {path: WEIGHT, label: Weight, type: number, group: Detail}
+  fraud-queue:
+    - {path: QUEUE_ID, label: Queue id, type: id, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Identity}
+    - {path: TEAM, label: Team, type: text, group: Identity}
+    - {path: SKILL, label: Skill, type: enum, group: Detail}
+    - {path: SLA_MINUTES, label: Sla minutes, type: number, group: Detail}
+    - {path: ANALYST_COUNT, label: Analyst count, type: number, group: Detail}
+  fraud-chargeback:
+    - {path: CHARGEBACK_ID, label: Chargeback id, type: id, group: Identity}
+    - {path: EVENT_ID, label: Event id, type: id, group: Identity}
+    - {path: REASON_CODE, label: Reason code, type: text, group: Identity}
+    - {path: RECEIVED_ON, label: Received on, type: date, group: Detail}
+    - {path: AMOUNT_USD, label: Amount usd, type: number, group: Detail}
+    - {path: STATUS, label: Status, type: enum, group: Detail}
+  fraud-loss:
+    - {path: LOSS_ID, label: Loss id, type: id, group: Identity}
+    - {path: EVENT_ID, label: Event id, type: id, group: Identity}
+    - {path: LOSS_TYPE, label: Loss type, type: enum, group: Identity}
+    - {path: AMOUNT_USD, label: Amount usd, type: number, group: Detail}
+    - {path: BOOKED_ON, label: Booked on, type: date, group: Detail}
+    - {path: CATEGORY, label: Category, type: enum, group: Detail}
+console:
+  examples:
+    - "['FRDEV FEV-20261123-00001', 'Fraud event FEV-20261123-00001 (CARD_NOT_PRESENT)']"
+    - "['FRDAL FAL-000001', 'Fraud alert FAL-000001 (FQU-002)']"
+    - "['FRDRH FRH-000001', 'Rule hit FRH-000001 (Merchant on the high-risk list)']"
+    - "['FRDQU FQU-001', 'Investigator queue FQU-001 (Card not present, high)']"
+    - "['FRDCB FCB-000005', 'Chargeback FCB-000005 (FRAUD-10.5)']"
+    - "['FRDLS FLS-000005', 'Fraud loss FLS-000005 (CARD_NOT_PRESENT)']"

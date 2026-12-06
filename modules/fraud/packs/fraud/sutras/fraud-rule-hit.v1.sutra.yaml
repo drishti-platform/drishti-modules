@@ -1,0 +1,67 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: fraud-rule-hit
+version: 1
+libraries: ["core@1"]
+description: "One rule that fired on an alert, with the weight and action the rule engine supplied."
+doc:
+  summary: "One rule that fired on an alert, with the weight and action the rule engine supplied."
+  description: "One rule that fired on an alert, with the weight and action the rule engine supplied. One row per rule hit per business date, keyed by HIT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/fraud-rule-hit/FRH-000001, FRDRH FRH-000001]
+  category: Fraud
+  tags: [fraud, fraud-rule-hit, record]
+  use-when: "You have one rule hit (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One fraud-rule-hit record; the page reads HIT_ID, ALERT_ID, RULE_ID, RULE_NAME, HIT_AT, WEIGHT, ACTION and more."
+    sample-row:
+      HIT_ID: FRH-000001
+      ALERT_ID: FAL-000001
+      RULE_ID: R-MER-05
+      RULE_NAME: Merchant on the high-risk list
+      HIT_AT: "2026-11-23T20:40:09Z"
+      WEIGHT: 0.1
+      ACTION: DECLINE
+      business_date: "2026-11-23"
+  example: FRDRH FRH-000001
+  see-also: [fraud-alert]
+  keywords: [fraud, fraud-rule-hit]
+  since: "0.1.0"
+match:
+  kind: fraud-rule-hit
+  priority: 10
+title:
+  pill: Fraud · Rule hit
+  id: $.HIT_ID
+  with: $.RULE_NAME
+strip:
+  - {label: Rule id, bind: $.RULE_ID, emphasis: true}
+  - {label: Rule name, bind: $.RULE_NAME}
+  - {label: Weight, bind: $.WEIGHT, fmt: amount2}
+  - {label: Action, bind: $.ACTION}
+panels:
+  - id: detail
+    kind: kv
+    title: Rule hit
+    columns:
+      - {label: Hit id, bind: $.HIT_ID}
+      - {label: Alert id, bind: $.ALERT_ID}
+      - {label: Rule id, bind: $.RULE_ID}
+      - {label: Rule name, bind: $.RULE_NAME}
+      - {label: Hit at, bind: $.HIT_AT}
+      - {label: Weight, bind: $.WEIGHT}
+      - {label: Action, bind: $.ACTION}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

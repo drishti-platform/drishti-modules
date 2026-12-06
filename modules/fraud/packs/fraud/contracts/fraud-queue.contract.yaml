@@ -1,0 +1,57 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: fraud-queue
+mnemonic: FRDQU
+pack: fraud
+version: "1.0"
+class: fundamental
+status: active
+title: Investigator queue
+description: "A work queue of fraud alerts with its team, skill and service-level target."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per investigator queue per business date, keyed by QUEUE_ID."
+key: [QUEUE_ID]
+id-pattern: [^FQU-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: fraud.fraud-queue
+  partition: [business_date]
+  test-data: [data/testdata/fraud/fraud-queue]
+fields:
+  - {name: QUEUE_ID, type: id, presence: required, description: "Queue id: FQU- and a number", example: FQU-001, pattern: ^FQU-}
+  - {name: NAME, type: text, presence: required, description: Queue name, example: "Card not present, high"}
+  - {name: TEAM, type: text, presence: required, description: Owning team, example: Cards}
+  - name: SKILL
+    type: text
+    presence: required
+    description: "senior or standard (one of senior, standard)"
+    example: senior
+    enum: [senior, standard]
+  - {name: SLA_MINUTES, type: integer, presence: required, description: Minutes within which an alert should be picked up, example: 30}
+  - {name: ANALYST_COUNT, type: integer, presence: required, description: Analysts staffed on the queue, example: 12}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [QUEUE_ID, NAME, TEAM, SKILL, SLA_MINUTES, ANALYST_COUNT, business_date, source]
+  - rule: unique
+    key: [QUEUE_ID]
+    per: business_date
+  - {rule: pattern, field: QUEUE_ID, pattern: ^FQU-}
+  - rule: enum
+    field: SKILL
+    values: [senior, standard]
+  - {rule: range, field: SLA_MINUTES, min: 0}
+notes: []
+review: []

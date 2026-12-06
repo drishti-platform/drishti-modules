@@ -1,0 +1,68 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: fraud-chargeback
+version: 1
+libraries: ["core@1"]
+description: "A chargeback received against a fraud event, with its reason code, deadline and status."
+doc:
+  summary: "A chargeback received against a fraud event, with its reason code, deadline and status."
+  description: "A chargeback received against a fraud event, with its reason code, deadline and status. One row per chargeback per business date, keyed by CHARGEBACK_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/fraud-chargeback/FCB-000005, FRDCB FCB-000005]
+  category: Fraud
+  tags: [fraud, fraud-chargeback, record]
+  use-when: "You have one chargeback (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One fraud-chargeback record; the page reads CHARGEBACK_ID, EVENT_ID, REASON_CODE, RECEIVED_ON, AMOUNT_USD, STATUS, DEADLINE_DATE and more."
+    sample-row:
+      CHARGEBACK_ID: FCB-000005
+      EVENT_ID: FEV-20261123-00051
+      REASON_CODE: FRAUD-10.5
+      RECEIVED_ON: "2026-11-25"
+      AMOUNT_USD: 12.7
+      STATUS: WON
+      DEADLINE_DATE: "2026-12-25"
+      business_date: "2026-11-25"
+  example: FRDCB FCB-000005
+  see-also: [fraud-event, fraud-loss]
+  keywords: [fraud, fraud-chargeback]
+  since: "0.1.0"
+match:
+  kind: fraud-chargeback
+  priority: 10
+title:
+  pill: Fraud · Chargeback
+  id: $.CHARGEBACK_ID
+  with: $.REASON_CODE
+strip:
+  - {label: Reason code, bind: $.REASON_CODE, emphasis: true}
+  - {label: Received on, bind: $.RECEIVED_ON, fmt: date}
+  - {label: Amount usd, bind: $.AMOUNT_USD, fmt: amount2}
+  - {label: Status, bind: $.STATUS}
+  - {label: Deadline date, bind: $.DEADLINE_DATE, fmt: date}
+panels:
+  - id: detail
+    kind: kv
+    title: Chargeback
+    columns:
+      - {label: Chargeback id, bind: $.CHARGEBACK_ID}
+      - {label: Event id, bind: $.EVENT_ID}
+      - {label: Reason code, bind: $.REASON_CODE}
+      - {label: Received on, bind: $.RECEIVED_ON}
+      - {label: Amount usd, bind: $.AMOUNT_USD}
+      - {label: Status, bind: $.STATUS}
+      - {label: Deadline date, bind: $.DEADLINE_DATE}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

@@ -1,0 +1,121 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: fraud-event
+mnemonic: FRDEV
+pack: fraud
+version: "1.0"
+class: fundamental
+status: active
+title: Fraud event
+description: "A card, account, application, payment or cheque event the fraud engine looked at, with the score and disposition as supplied."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per fraud event per business date, keyed by EVENT_ID."
+key: [EVENT_ID]
+id-pattern: [^FEV-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: fraud.fraud-event
+  partition: [business_date]
+  test-data: [data/testdata/fraud/fraud-event]
+audit: every-view
+masking: "personal fields are masked by default; the site's roles and row rules decide who sees them"
+fields:
+  - {name: EVENT_ID, type: id, presence: required, description: "Event id: FEV-, the date and a number", example: FEV-20261123-00001, pattern: ^FEV-}
+  - name: EVENT_TYPE
+    type: text
+    presence: required
+    description: "CARD_NOT_PRESENT, ACCOUNT_TAKEOVER, APPLICATION, PAYMENT_SCAM or CHECK (one of CARD_NOT_PRESENT, ACCOUNT_TAKEOVER, APPLICATION, PAYMENT_SCAM, CHECK)"
+    example: CARD_NOT_PRESENT
+    enum: [CARD_NOT_PRESENT, ACCOUNT_TAKEOVER, APPLICATION, PAYMENT_SCAM, CHECK]
+  - name: CHANNEL
+    type: text
+    presence: required
+    description: "ONLINE, MOBILE, POS, BRANCH or CALL_CENTRE (one of ONLINE, MOBILE, POS, BRANCH, CALL_CENTRE)"
+    example: ONLINE
+    enum: [ONLINE, MOBILE, POS, BRANCH, CALL_CENTRE]
+  - name: REGION
+    type: text
+    presence: required
+    description: "Region of the event (the row-rule field) (one of NA, EMEA, APAC, LATAM)"
+    example: APAC
+    enum: [NA, EMEA, APAC, LATAM]
+  - name: CUSTOMER_REF
+    type: text
+    presence: required
+    mask: hash
+    sensitivity: personal
+    description: "Opaque reference of the customer (hashed; never a name) (personal, masked by default (hash))"
+    example: H-be558ffca9b7
+  - name: CARD_LAST4
+    type: text
+    presence: optional
+    mask: last4
+    sensitivity: personal
+    description: "Last four digits of the card, for card events (personal, masked by default (last4))"
+    example: "5258"
+  - {name: OCCURRED_AT, type: timestamp, presence: required, description: When the event happened (UTC), example: "2026-11-23T20:40:09Z"}
+  - {name: AMOUNT, type: amount, presence: required, description: Amount in the event currency, example: 161.86}
+  - {name: CURRENCY, type: text, presence: required, description: ISO 4217 currency, example: JPY}
+  - {name: AMOUNT_USD, type: amount, presence: required, unit: USD, description: Amount in US dollars as supplied, example: 1.08}
+  - {name: MERCHANT_NAME, type: text, presence: optional, description: Merchant for a card event (invented in the sample), example: Yarrow Ventures}
+  - {name: COUNTRY_ISO2, type: text, presence: required, description: Country of the event (joins to geography), example: JP}
+  - name: DISPOSITION
+    type: text
+    presence: required
+    description: "GENUINE, SUSPECTED, UNDER_REVIEW or CONFIRMED_FRAUD, as the source supplied (one of GENUINE, SUSPECTED, UNDER_REVIEW, CONFIRMED_FRAUD)"
+    example: UNDER_REVIEW
+    enum: [GENUINE, SUSPECTED, UNDER_REVIEW, CONFIRMED_FRAUD]
+  - {name: SCORE, type: amount, presence: required, description: Fraud score as supplied by the engine; never computed here, example: 97.6}
+  - {name: ENGINE, type: text, presence: required, description: Engine that supplied the score, example: fraud-engine-b}
+  - {name: LIST_ENTRY_REF, type: id, presence: optional, description: Watch-list entry matched by the engine (a supplied key into watchlists)}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields:
+      - EVENT_ID
+      - EVENT_TYPE
+      - CHANNEL
+      - REGION
+      - CUSTOMER_REF
+      - OCCURRED_AT
+      - AMOUNT
+      - CURRENCY
+      - AMOUNT_USD
+      - COUNTRY_ISO2
+      - DISPOSITION
+      - SCORE
+      - ENGINE
+      - business_date
+      - source
+  - rule: unique
+    key: [EVENT_ID]
+    per: business_date
+  - {rule: pattern, field: EVENT_ID, pattern: ^FEV-}
+  - rule: enum
+    field: EVENT_TYPE
+    values: [CARD_NOT_PRESENT, ACCOUNT_TAKEOVER, APPLICATION, PAYMENT_SCAM, CHECK]
+  - rule: enum
+    field: CHANNEL
+    values: [ONLINE, MOBILE, POS, BRANCH, CALL_CENTRE]
+  - rule: enum
+    field: REGION
+    values: [NA, EMEA, APAC, LATAM]
+  - rule: enum
+    field: DISPOSITION
+    values: [GENUINE, SUSPECTED, UNDER_REVIEW, CONFIRMED_FRAUD]
+  - {rule: range, field: AMOUNT, min: 0}
+  - {rule: range, field: SCORE, min: 0, max: 100}
+notes: []
+review: []

@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  events-by-type:
+    title: Events by type and channel
+    word: FRDTYP
+    source: bi.fraud_fraud_event
+    view: events-by-type-default
+    views:
+      - id: events-by-type-default
+        name: Events by type and channel
+        detail: Events and value by type and channel
+        rows: [EVENT_TYPE]
+        columns: [CHANNEL]
+        values:
+          - {measure: Events, as: Events}
+  alerts-by-queue:
+    title: Alerts by queue and status
+    word: FRDQST
+    source: bi.fraud_fraud_alert
+    view: alerts-by-queue-default
+    views:
+      - id: alerts-by-queue-default
+        name: Alerts by queue and status
+        detail: Alerts by queue and status
+        rows: [QUEUE_ID]
+        columns: [STATUS]
+        values:
+          - {measure: Alerts, as: Alerts}
+  losses-by-category:
+    title: Losses by category and type
+    word: FRDLOS
+    source: bi.fraud_fraud_loss
+    view: losses-by-category-default
+    views:
+      - id: losses-by-category-default
+        name: Losses by category and type
+        detail: Booked losses by category
+        rows: [CATEGORY]
+        columns: [LOSS_TYPE]
+        values:
+          - {measure: Loss (USD), as: Loss (USD)}

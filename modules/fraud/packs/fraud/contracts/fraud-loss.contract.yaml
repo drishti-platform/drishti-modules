@@ -1,0 +1,69 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: fraud-loss
+mnemonic: FRDLS
+pack: fraud
+version: "1.0"
+class: fundamental
+status: active
+title: Fraud loss
+description: "A booked loss against a confirmed fraud event, as the finance system supplied it."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per fraud loss per business date, keyed by LOSS_ID."
+key: [LOSS_ID]
+id-pattern: [^FLS-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: fraud.fraud-loss
+  partition: [business_date]
+  test-data: [data/testdata/fraud/fraud-loss]
+audit: every-view
+fields:
+  - {name: LOSS_ID, type: id, presence: required, description: "Loss id: FLS- and a number", example: FLS-000005, pattern: ^FLS-}
+  - {name: EVENT_ID, type: id, presence: required, description: The event (link to fraud-event), example: FEV-20261123-00051, link: fraud-event}
+  - name: LOSS_TYPE
+    type: text
+    presence: required
+    description: "GROSS, RECOVERY or WRITE_OFF (one of GROSS, RECOVERY, WRITE_OFF)"
+    example: GROSS
+    enum: [GROSS, RECOVERY, WRITE_OFF]
+  - {name: AMOUNT_USD, type: amount, presence: required, unit: USD, description: Amount in US dollars as booked, example: 12.7}
+  - {name: BOOKED_ON, type: date, presence: required, description: Booking date, example: "2026-11-23"}
+  - name: CATEGORY
+    type: text
+    presence: required
+    description: "The fraud type of the event (one of CARD_NOT_PRESENT, ACCOUNT_TAKEOVER, APPLICATION, PAYMENT_SCAM, CHECK)"
+    example: CARD_NOT_PRESENT
+    enum: [CARD_NOT_PRESENT, ACCOUNT_TAKEOVER, APPLICATION, PAYMENT_SCAM, CHECK]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: EVENT_ID, kind: fraud-event}
+validation:
+  - rule: required
+    fields: [LOSS_ID, EVENT_ID, LOSS_TYPE, AMOUNT_USD, BOOKED_ON, CATEGORY, business_date, source]
+  - rule: unique
+    key: [LOSS_ID]
+    per: business_date
+  - {rule: pattern, field: LOSS_ID, pattern: ^FLS-}
+  - rule: enum
+    field: LOSS_TYPE
+    values: [GROSS, RECOVERY, WRITE_OFF]
+  - rule: enum
+    field: CATEGORY
+    values: [CARD_NOT_PRESENT, ACCOUNT_TAKEOVER, APPLICATION, PAYMENT_SCAM, CHECK]
+  - {rule: link, field: EVENT_ID, kind: fraud-event}
+  - {rule: range, field: AMOUNT_USD, min: 0}
+notes: []
+review: []

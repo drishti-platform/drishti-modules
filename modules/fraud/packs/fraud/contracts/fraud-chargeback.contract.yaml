@@ -1,0 +1,71 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: fraud-chargeback
+mnemonic: FRDCB
+pack: fraud
+version: "1.0"
+class: fundamental
+status: active
+title: Chargeback
+description: "A chargeback received against a fraud event, with its reason code, deadline and status."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per chargeback per business date, keyed by CHARGEBACK_ID."
+key: [CHARGEBACK_ID]
+id-pattern: [^FCB-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: fraud.fraud-chargeback
+  partition: [business_date]
+  test-data: [data/testdata/fraud/fraud-chargeback]
+audit: every-view
+fields:
+  - {name: CHARGEBACK_ID, type: id, presence: required, description: "Chargeback id: FCB- and a number", example: FCB-000005, pattern: ^FCB-}
+  - {name: EVENT_ID, type: id, presence: required, description: The disputed event (link to fraud-event), example: FEV-20261123-00051, link: fraud-event}
+  - {name: REASON_CODE, type: text, presence: required, description: "The scheme's reason code", example: FRAUD-10.5}
+  - {name: RECEIVED_ON, type: date, presence: required, description: Date received, example: "2026-11-25"}
+  - {name: AMOUNT_USD, type: amount, presence: required, unit: USD, description: Disputed amount in US dollars as supplied, example: 12.7}
+  - name: STATUS
+    type: text
+    presence: required
+    description: "RECEIVED, REPRESENTED, WON or LOST (one of RECEIVED, REPRESENTED, WON, LOST)"
+    example: WON
+    enum: [RECEIVED, REPRESENTED, WON, LOST]
+  - {name: DEADLINE_DATE, type: date, presence: required, description: Date the response is due, example: "2026-12-25"}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: EVENT_ID, kind: fraud-event}
+validation:
+  - rule: required
+    fields:
+      - CHARGEBACK_ID
+      - EVENT_ID
+      - REASON_CODE
+      - RECEIVED_ON
+      - AMOUNT_USD
+      - STATUS
+      - DEADLINE_DATE
+      - business_date
+      - source
+  - rule: unique
+    key: [CHARGEBACK_ID]
+    per: business_date
+  - {rule: pattern, field: CHARGEBACK_ID, pattern: ^FCB-}
+  - rule: enum
+    field: STATUS
+    values: [RECEIVED, REPRESENTED, WON, LOST]
+  - {rule: link, field: EVENT_ID, kind: fraud-event}
+  - {rule: range, field: AMOUNT_USD, min: 0}
+notes: []
+review: []

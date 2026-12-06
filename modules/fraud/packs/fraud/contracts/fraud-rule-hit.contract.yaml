@@ -1,0 +1,61 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: fraud-rule-hit
+mnemonic: FRDRH
+pack: fraud
+version: "1.0"
+class: fundamental
+status: active
+title: Rule hit
+description: "One rule that fired on an alert, with the weight and action the rule engine supplied."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per rule hit per business date, keyed by HIT_ID."
+key: [HIT_ID]
+id-pattern: [^FRH-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: fraud.fraud-rule-hit
+  partition: [business_date]
+  test-data: [data/testdata/fraud/fraud-rule-hit]
+audit: every-view
+fields:
+  - {name: HIT_ID, type: id, presence: required, description: "Hit id: FRH- and a number", example: FRH-000001, pattern: ^FRH-}
+  - {name: ALERT_ID, type: id, presence: required, description: The alert (link to fraud-alert), example: FAL-000001, link: fraud-alert}
+  - {name: RULE_ID, type: text, presence: required, description: "The rule's id in the rule engine", example: R-MER-05}
+  - {name: RULE_NAME, type: text, presence: required, description: "The rule's name", example: Merchant on the high-risk list}
+  - {name: HIT_AT, type: timestamp, presence: required, description: When it fired (UTC), example: "2026-11-23T20:40:09Z"}
+  - {name: WEIGHT, type: amount, presence: required, description: Weight as supplied by the rule engine, example: 0.1}
+  - name: ACTION
+    type: text
+    presence: required
+    description: "DECLINE, REVIEW, STEP_UP or ALLOW, as the rule engine supplied (one of DECLINE, REVIEW, STEP_UP, ALLOW)"
+    example: DECLINE
+    enum: [DECLINE, REVIEW, STEP_UP, ALLOW]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: ALERT_ID, kind: fraud-alert}
+validation:
+  - rule: required
+    fields: [HIT_ID, ALERT_ID, RULE_ID, RULE_NAME, HIT_AT, WEIGHT, ACTION, business_date, source]
+  - rule: unique
+    key: [HIT_ID]
+    per: business_date
+  - {rule: pattern, field: HIT_ID, pattern: ^FRH-}
+  - rule: enum
+    field: ACTION
+    values: [DECLINE, REVIEW, STEP_UP, ALLOW]
+  - {rule: link, field: ALERT_ID, kind: fraud-alert}
+notes: []
+review: []

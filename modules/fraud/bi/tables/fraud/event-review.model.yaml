@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: event-review
+version: "1.0.0"
+title: Event review
+description: "Events by type, channel, region and disposition with the engine's scores as supplied."
+tags: [fraud]
+tables:
+  events:
+    table: bi.fraud_fraud_event
+    role: fact
+measures:
+  Events:
+    expr: count(events)
+    description: How many events.
+  Event value (USD):
+    expr: sum(events.AMOUNT_USD)
+    format: amount0
+    description: Sum in US dollars as supplied.
+  Average score:
+    expr: avg(events.SCORE)
+    description: "Simple average of the engine's scores; not a new score."

@@ -1,0 +1,56 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: fraud
+format: delta
+defaults:
+  load-mode: overwrite-dates
+tables:
+  fraud.fraud-event:
+    uri: "${lake.root}/fraud/fraud-event"
+    format: delta
+    contract: "fraud-event@1"
+    id: EVENT_ID
+    promote: [EVENT_ID, EVENT_TYPE, CHANNEL, REGION, CUSTOMER_REF, CARD_LAST4, AMOUNT, CURRENCY]
+    retention: 400
+  fraud.fraud-alert:
+    uri: "${lake.root}/fraud/fraud-alert"
+    format: delta
+    contract: "fraud-alert@1"
+    id: ALERT_ID
+    promote: [ALERT_ID, EVENT_ID, REGION, SCORE, SEVERITY, STATUS, QUEUE_ID, RULE_HITS]
+    retention: 400
+  fraud.fraud-rule-hit:
+    uri: "${lake.root}/fraud/fraud-rule-hit"
+    format: delta
+    contract: "fraud-rule-hit@1"
+    id: HIT_ID
+    promote: [HIT_ID, ALERT_ID, RULE_ID, RULE_NAME, WEIGHT, ACTION]
+    retention: 400
+  fraud.fraud-queue:
+    uri: "${lake.root}/fraud/fraud-queue"
+    format: delta
+    contract: "fraud-queue@1"
+    id: QUEUE_ID
+    promote: [QUEUE_ID, NAME, TEAM, SKILL, SLA_MINUTES, ANALYST_COUNT]
+    retention: 40
+  fraud.fraud-chargeback:
+    uri: "${lake.root}/fraud/fraud-chargeback"
+    format: delta
+    contract: "fraud-chargeback@1"
+    id: CHARGEBACK_ID
+    promote: [CHARGEBACK_ID, EVENT_ID, REASON_CODE, RECEIVED_ON, AMOUNT_USD, STATUS, DEADLINE_DATE]
+    retention: 400
+  fraud.fraud-loss:
+    uri: "${lake.root}/fraud/fraud-loss"
+    format: delta
+    contract: "fraud-loss@1"
+    id: LOSS_ID
+    promote: [LOSS_ID, EVENT_ID, LOSS_TYPE, AMOUNT_USD, BOOKED_ON, CATEGORY]
+    retention: 400

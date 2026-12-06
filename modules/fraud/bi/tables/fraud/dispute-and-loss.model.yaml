@@ -1,0 +1,34 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: dispute-and-loss
+version: "1.0.0"
+title: Disputes and losses
+description: Chargebacks by status and booked losses by category.
+tags: [fraud]
+tables:
+  chargebacks:
+    table: bi.fraud_fraud_chargeback
+    role: fact
+  losses:
+    table: bi.fraud_fraud_loss
+    role: fact
+measures:
+  Chargebacks:
+    expr: count(chargebacks)
+    description: How many chargebacks.
+  Chargeback value (USD):
+    expr: sum(chargebacks.AMOUNT_USD)
+    format: amount0
+    description: Disputed value.
+  Loss (USD):
+    expr: sum(losses.AMOUNT_USD)
+    format: amount0
+    description: Booked losses as supplied.

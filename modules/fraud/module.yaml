@@ -1,0 +1,73 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 1
+id: fraud
+version: "0.1.0"
+title: Fraud
+about: "Fraud events, alerts, rule hits, investigator queues, chargebacks and losses for card, account, application and payment fraud; scores as supplied"
+domain: fraud
+origin: first-party
+publisher:
+  id: drishti
+  name: Ashutosh Sinha
+licence:
+  feature: fraud
+kernel: ">=0.2 <1.0"
+rachana: ">=1.0"
+contracts: ">=1.0"
+plugin-api: ">=2.0"
+elements: ">=3.6 <4"
+landing: "home:fraud"
+requires:
+  optional:
+    reference-data: ">=1.0 <2"
+    watchlists: ">=0.1 <1"
+    geography: ">=0.1 <1"
+provides:
+  kinds:
+    fraud: [fraud-event, fraud-alert, fraud-rule-hit, fraud-queue, fraud-chargeback, fraud-loss]
+packs:
+  folder: packs
+  list: [fraud]
+data:
+  needs: data/needs.yaml
+console:
+  plugin: console/plugin.yaml
+  pivot-presets: console/pivot-presets.yaml
+functions:
+  - {word: FRDEV}
+  - {word: FRDAL}
+  - {word: FRDRH}
+  - {word: FRDQU}
+  - {word: FRDCB}
+  - {word: FRDLS}
+cli: [cli/fraud_cli.py]
+lenses: lenses/fraud.yaml
+home:
+  home: fraud
+  file: homes/fraud.home.yaml
+docs:
+  readme: README.md
+  help: docs/help.yaml
+  guides: [docs/GUIDE.md, docs/DATA_GUIDE.md]
+  tutorials: [docs/TUTORIAL.md]
+  knowledge: docs/knowledge/fraud.md
+  glossary: docs/knowledge/glossary.yaml
+resources:
+  memory-mb: 64
+
+commands:                       # documented in README and GUIDE; this SDK pins no schema for it, so a conformance run stages a copy without it
+  words: [FRDEV, FRDAL, FRDRH, FRDQU, FRDCB, FRDLS]       # each a kind's record page and search word
+  pivot-words: [FRDTYP, FRDQST, FRDLOS]
+  cli: fraud                  # drishti.py fraud kinds|lookup|build|verify|tally
+  functions: [fraud_loss_rate_bps, fraud_alert_precision, fraud_minutes_to_sla]       # calc/functions.yaml
+  api:
+    - GET /m/fraud/api/<kind>/{id}
+  genui: genui/tools.yaml

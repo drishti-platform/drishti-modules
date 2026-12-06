@@ -1,0 +1,28 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+edition: fraud
+title: Drishti Fraud
+description: "Fraud events, alerts, queues, chargebacks and losses as the engine and the analysts supply them. Nothing is scored here; every view is audited"
+menus:
+  top: [fraud, views, bi, admin, help]
+  views: [terminal, search, forms, functions, datamap, data, reports]
+  help: [help-centre, knowledge, about]
+  footer: [help, about, release-notes]
+  placeholder: "FRDEV <event id>, FRDAL <alert id>, FRDQU <queue id>  then <GO>"
+home:
+  home: fraud
+  sections:
+    stats: off
+    grammar: off
+    pipeline: off
+    capabilities: off
+    views: off
+quality:
+  stale-days: 3

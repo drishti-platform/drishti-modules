@@ -1,0 +1,75 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: fraud-alert
+version: 1
+libraries: ["core@1"]
+description: "An alert on an event, in an investigator queue, with its analyst and, for a confirmed fraud, a second reviewer."
+doc:
+  summary: "An alert on an event, in an investigator queue, with its analyst and, for a confirmed fraud, a second reviewer."
+  description: "An alert on an event, in an investigator queue, with its analyst and, for a confirmed fraud, a second reviewer. One row per fraud alert per business date, keyed by ALERT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/fraud-alert/FAL-000001, FRDAL FAL-000001]
+  category: Fraud
+  tags: [fraud, fraud-alert, record]
+  use-when: "You have one fraud alert (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One fraud-alert record; the page reads ALERT_ID, EVENT_ID, REGION, RAISED_AT, SCORE, SEVERITY, STATUS, QUEUE_ID and more."
+    sample-row:
+      ALERT_ID: FAL-000001
+      EVENT_ID: FEV-20261123-00001
+      REGION: APAC
+      RAISED_AT: "2026-11-23T02:44:17Z"
+      SCORE: 97.6
+      SEVERITY: LOW
+      STATUS: IN_REVIEW
+      QUEUE_ID: FQU-002
+      RULE_HITS: 1
+      ANALYST_ID: FRA-06
+      business_date: "2026-11-23"
+  example: FRDAL FAL-000001
+  see-also: [fraud-event, fraud-rule-hit, fraud-queue]
+  keywords: [fraud, fraud-alert]
+  since: "0.1.0"
+match:
+  kind: fraud-alert
+  priority: 10
+title:
+  pill: Fraud · Fraud alert
+  id: $.ALERT_ID
+  with: $.QUEUE_ID
+strip:
+  - {label: Region, bind: $.REGION, emphasis: true}
+  - {label: Score, bind: $.SCORE, fmt: amount2}
+  - {label: Severity, bind: $.SEVERITY}
+  - {label: Status, bind: $.STATUS}
+  - {label: Rule hits, bind: $.RULE_HITS}
+panels:
+  - id: detail
+    kind: kv
+    title: Fraud alert
+    columns:
+      - {label: Alert id, bind: $.ALERT_ID}
+      - {label: Event id, bind: $.EVENT_ID}
+      - {label: Region, bind: $.REGION}
+      - {label: Raised at, bind: $.RAISED_AT}
+      - {label: Score, bind: $.SCORE}
+      - {label: Severity, bind: $.SEVERITY}
+      - {label: Status, bind: $.STATUS}
+      - {label: Queue id, bind: $.QUEUE_ID}
+      - {label: Rule hits, bind: $.RULE_HITS}
+      - {label: Analyst id, bind: $.ANALYST_ID}
+      - {label: Reviewer id, bind: $.REVIEWER_ID}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

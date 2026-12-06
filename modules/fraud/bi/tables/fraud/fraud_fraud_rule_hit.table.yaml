@@ -1,0 +1,31 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.fraud_fraud_rule_hit
+version: "1.0.0"
+title: "Fraud: Rule hit"
+description: "Rule hit: One rule that fired on an alert, with the weight and action the rule engine supplied."
+tags: [fraud]
+from:
+  kind: fraud-rule-hit
+columns:
+  RULE_ID:
+    path: $.RULE_ID
+    type: string
+  ACTION:
+    path: $.ACTION
+    type: string
+  WEIGHT:
+    path: $.WEIGHT
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

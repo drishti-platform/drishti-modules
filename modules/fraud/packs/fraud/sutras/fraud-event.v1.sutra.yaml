@@ -1,0 +1,85 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: fraud-event
+version: 1
+libraries: ["core@1"]
+description: "A card, account, application, payment or cheque event the fraud engine looked at, with the score and disposition as supplied."
+doc:
+  summary: "A card, account, application, payment or cheque event the fraud engine looked at, with the score and disposition as supplied."
+  description: "A card, account, application, payment or cheque event the fraud engine looked at, with the score and disposition as supplied. One row per fraud event per business date, keyed by EVENT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/fraud-event/FEV-20261123-00001, FRDEV FEV-20261123-00001]
+  category: Fraud
+  tags: [fraud, fraud-event, record]
+  use-when: "You have one fraud event (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One fraud-event record; the page reads EVENT_ID, EVENT_TYPE, CHANNEL, REGION, CUSTOMER_REF, CARD_LAST4, OCCURRED_AT, AMOUNT and more."
+    sample-row:
+      EVENT_ID: FEV-20261123-00001
+      EVENT_TYPE: CARD_NOT_PRESENT
+      CHANNEL: ONLINE
+      REGION: APAC
+      CUSTOMER_REF: H-be558ffca9b7
+      CARD_LAST4: "5258"
+      OCCURRED_AT: "2026-11-23T20:40:09Z"
+      AMOUNT: 161.86
+      CURRENCY: JPY
+      AMOUNT_USD: 1.08
+      MERCHANT_NAME: Yarrow Ventures
+      COUNTRY_ISO2: JP
+      DISPOSITION: UNDER_REVIEW
+      SCORE: 97.6
+      ENGINE: fraud-engine-b
+      business_date: "2026-11-23"
+  example: FRDEV FEV-20261123-00001
+  see-also: [fraud-alert, fraud-loss]
+  keywords: [fraud, fraud-event]
+  since: "0.1.0"
+match:
+  kind: fraud-event
+  priority: 10
+title:
+  pill: Fraud · Fraud event
+  id: $.EVENT_ID
+  with: $.EVENT_TYPE
+strip:
+  - {label: Event type, bind: $.EVENT_TYPE, emphasis: true}
+  - {label: Channel, bind: $.CHANNEL}
+  - {label: Region, bind: $.REGION}
+  - {label: Customer ref, bind: $.CUSTOMER_REF}
+  - {label: Card last4, bind: $.CARD_LAST4}
+panels:
+  - id: detail
+    kind: kv
+    title: Fraud event
+    columns:
+      - {label: Event id, bind: $.EVENT_ID}
+      - {label: Event type, bind: $.EVENT_TYPE}
+      - {label: Channel, bind: $.CHANNEL}
+      - {label: Region, bind: $.REGION}
+      - {label: Customer ref, bind: $.CUSTOMER_REF}
+      - {label: Card last4, bind: $.CARD_LAST4}
+      - {label: Occurred at, bind: $.OCCURRED_AT}
+      - {label: Amount, bind: $.AMOUNT}
+      - {label: Currency, bind: $.CURRENCY}
+      - {label: Amount usd, bind: $.AMOUNT_USD}
+      - {label: Merchant name, bind: $.MERCHANT_NAME}
+      - {label: Country iso2, bind: $.COUNTRY_ISO2}
+      - {label: Disposition, bind: $.DISPOSITION}
+      - {label: Score, bind: $.SCORE}
+      - {label: Engine, bind: $.ENGINE}
+      - {label: List entry ref, bind: $.LIST_ENTRY_REF}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

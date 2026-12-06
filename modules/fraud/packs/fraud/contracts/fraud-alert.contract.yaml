@@ -1,0 +1,95 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: fraud-alert
+mnemonic: FRDAL
+pack: fraud
+version: "1.0"
+class: fundamental
+status: active
+title: Fraud alert
+description: "An alert on an event, in an investigator queue, with its analyst and, for a confirmed fraud, a second reviewer."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per fraud alert per business date, keyed by ALERT_ID."
+key: [ALERT_ID]
+id-pattern: [^FAL-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: fraud.fraud-alert
+  partition: [business_date]
+  test-data: [data/testdata/fraud/fraud-alert]
+audit: every-view
+fields:
+  - {name: ALERT_ID, type: id, presence: required, description: "Alert id: FAL- and a number", example: FAL-000001, pattern: ^FAL-}
+  - {name: EVENT_ID, type: id, presence: required, description: The event it is about (link to fraud-event), example: FEV-20261123-00001, link: fraud-event}
+  - name: REGION
+    type: text
+    presence: required
+    description: "Region (the row-rule field) (one of NA, EMEA, APAC, LATAM)"
+    example: APAC
+    enum: [NA, EMEA, APAC, LATAM]
+  - {name: RAISED_AT, type: timestamp, presence: required, description: When raised (UTC), example: "2026-11-23T02:44:17Z"}
+  - {name: SCORE, type: amount, presence: required, description: Score as supplied, example: 97.6}
+  - name: SEVERITY
+    type: text
+    presence: required
+    description: "LOW, MEDIUM or HIGH as supplied (one of LOW, MEDIUM, HIGH)"
+    example: LOW
+    enum: [LOW, MEDIUM, HIGH]
+  - name: STATUS
+    type: text
+    presence: required
+    description: "OPEN, IN_REVIEW, CLOSED_FRAUD or CLOSED_GENUINE (one of OPEN, IN_REVIEW, CLOSED_FRAUD, CLOSED_GENUINE)"
+    example: IN_REVIEW
+    enum: [OPEN, IN_REVIEW, CLOSED_FRAUD, CLOSED_GENUINE]
+  - {name: QUEUE_ID, type: id, presence: required, description: The investigator queue (link to fraud-queue), example: FQU-002, link: fraud-queue}
+  - {name: RULE_HITS, type: integer, presence: required, description: "Rules that fired, as supplied", example: 1}
+  - {name: ANALYST_ID, type: text, presence: optional, description: The analyst who took it, example: FRA-06}
+  - {name: REVIEWER_ID, type: text, presence: optional, description: The second person who confirmed a fraud closure (four eyes)}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: EVENT_ID, kind: fraud-event}
+  - {field: QUEUE_ID, kind: fraud-queue}
+validation:
+  - rule: required
+    fields:
+      - ALERT_ID
+      - EVENT_ID
+      - REGION
+      - RAISED_AT
+      - SCORE
+      - SEVERITY
+      - STATUS
+      - QUEUE_ID
+      - RULE_HITS
+      - business_date
+      - source
+  - rule: unique
+    key: [ALERT_ID]
+    per: business_date
+  - {rule: pattern, field: ALERT_ID, pattern: ^FAL-}
+  - rule: enum
+    field: REGION
+    values: [NA, EMEA, APAC, LATAM]
+  - rule: enum
+    field: SEVERITY
+    values: [LOW, MEDIUM, HIGH]
+  - rule: enum
+    field: STATUS
+    values: [OPEN, IN_REVIEW, CLOSED_FRAUD, CLOSED_GENUINE]
+  - {rule: link, field: EVENT_ID, kind: fraud-event}
+  - {rule: link, field: QUEUE_ID, kind: fraud-queue}
+  - {rule: range, field: SCORE, min: 0, max: 100}
+notes: []
+review: []
