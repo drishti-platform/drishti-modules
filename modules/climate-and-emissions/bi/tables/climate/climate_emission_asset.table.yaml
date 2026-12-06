@@ -14,7 +14,7 @@ title: "Climate and emissions: Facility emissions"
 description: "Emissions of one facility, month and gas as estimated by the source; shown as supplied."
 endorsement: draft
 tags: [climate, emission-asset]
-from: { kind: emission-asset, connector: climate-store }
+from: { kind: emission-asset }
 columns:
   EA_ID: { path: "$.EA_ID", type: string }
   ASSET_ID: { path: "$.ASSET_ID", type: string }

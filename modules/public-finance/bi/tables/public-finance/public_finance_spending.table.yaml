@@ -14,7 +14,7 @@ title: "Public finance: Spending"
 description: "Spending of an agency in a month, as published."
 endorsement: draft
 tags: [public-finance, spending]
-from: { kind: spending, connector: public-finance-store }
+from: { kind: spending }
 columns:
   SPEND_ID: { path: "$.SPEND_ID", type: string }
   JURISDICTION_ID: { path: "$.JURISDICTION_ID", type: string }

@@ -50,11 +50,14 @@ attrition-basis  = average    # leavers over the average of opening and closing 
 ## 5. Load the data
 
 ```
-python tools/drishti.py module data workforce build --lake lake.workforce     # synthetic JSONL -> Delta
-python tools/drishti.py module data workforce verify
+python tools/drishti.py workforce verify                                  # keys present and unique, business_date and source set, against the contracts
+python tools/drishti.py workforce build --lake <name or folder>           # the module's test data -> Delta tables workforce.<kind>
+python tools/drishti.py workforce build --lake <name or folder> --as-of 2026-12-01   # the date when a file name carries none
 ```
 
-The first versions have a generator only; a loader for customer files arrives with the masks.
+The test data is JSONL under `data/testdata/workforce/<kind>/<YYYY-MM-DD>.jsonl.gz`, written by `tools/generate_*.py` (seeded; the same seed gives the same files).
+`build` writes the Delta tables partitioned by `business_date`. Your own data goes in the same layout (one JSONL file per kind and date). The lake is the
+one you name (declared in your `.ini`, or a folder); the module names no folder.
 
 ## 6. Use it
 
@@ -107,11 +110,12 @@ Examples: `WFOU`, `WFHC where JOB_FAMILY = ...`.
 
 ```
 python tools/drishti.py workforce kinds
-python tools/drishti.py workforce show WFOU
-python tools/drishti.py workforce show WFHC --where "JOB_FAMILY is not null" --date 2026-12-01
+python tools/drishti.py workforce lookup org-unit <id>
+python tools/drishti.py workforce verify
+python tools/drishti.py workforce build --lake <name or folder>
 ```
 
-`workforce kinds` lists the words (no server needed); `workforce show WORD` reads the kind through the server's search as the signed-in person. Data loading is the framework's `module data workforce build|refresh|verify` (planned in the module tool).
+`kinds` lists the words (no server needed); `lookup` reads one record from a running server; `verify` checks the module's test data against its contracts; `build` loads the test data into a Delta lake (`--as-of` sets the date when a file name carries none).
 
 ### Rachana, pivot and calc functions
 

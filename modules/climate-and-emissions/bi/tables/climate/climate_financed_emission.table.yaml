@@ -14,7 +14,7 @@ title: "Climate and emissions: Financed emissions"
 description: "Financed emissions of one exposure at a date; attribution and tonnes are supplied, never computed here."
 endorsement: draft
 tags: [climate, financed-emission]
-from: { kind: financed-emission, connector: climate-store }
+from: { kind: financed-emission }
 columns:
   FE_ID: { path: "$.FE_ID", type: string }
   PORTFOLIO_ID: { path: "$.PORTFOLIO_ID", type: string }

@@ -48,12 +48,14 @@ award-years   = 2023-2026
 ## 5. Load the data
 
 ```
-python tools/drishti.py module data public-finance build --lake lake.pubfin           # test JSONL -> Delta
-python tools/drishti.py module data public-finance refresh --source fiscal-data      # one source at a time
-python tools/drishti.py module data public-finance verify
+python tools/drishti.py public-finance verify                                  # keys present and unique, business_date and source set, against the contracts
+python tools/drishti.py public-finance build --lake <name or folder>           # the module's test data -> Delta tables public-finance.<kind>
+python tools/drishti.py public-finance build --lake <name or folder> --as-of 2026-12-01   # the date when a file name carries none
 ```
 
-Each source has its own script; a refresh writes JSONL for the day, `build` loads it. A source that is off or unreachable simply adds no rows: the module starts without it.
+The test data is JSONL under `data/testdata/public-finance/<kind>/<YYYY-MM-DD>.jsonl.gz`, written by `tools/generate_*.py` (seeded; the same seed gives the same files).
+`build` writes the Delta tables partitioned by `business_date`. Your own data goes in the same layout (one JSONL file per kind and date). The lake is the
+one you name (declared in your `.ini`, or a folder); the module names no folder.
 
 ## 6. Use it
 
@@ -106,11 +108,12 @@ Examples: `PFJU`, `PFBL where FISCAL_YEAR = ...`.
 
 ```
 python tools/drishti.py public-finance kinds
-python tools/drishti.py public-finance show PFJU
-python tools/drishti.py public-finance show PFBL --where "FISCAL_YEAR is not null" --date 2026-12-01
+python tools/drishti.py public-finance lookup jurisdiction <id>
+python tools/drishti.py public-finance verify
+python tools/drishti.py public-finance build --lake <name or folder>
 ```
 
-`public-finance kinds` lists the words (no server needed); `public-finance show WORD` reads the kind through the server's search as the signed-in person. Data loading is the framework's `module data public-finance build|refresh|verify` (planned in the module tool).
+`kinds` lists the words (no server needed); `lookup` reads one record from a running server; `verify` checks the module's test data against its contracts; `build` loads the test data into a Delta lake (`--as-of` sets the date when a file name carries none).
 
 ### Rachana, pivot and calc functions
 

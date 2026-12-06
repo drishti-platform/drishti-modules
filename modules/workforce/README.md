@@ -1,3 +1,10 @@
+---
+module: workforce
+title: Workforce
+domain: workforce
+version: 0.1.0
+summary: "Headcount, organisation, joiners and leavers, absence and pay bands as aggregations of supplied counts; synthetic data only, no personal details"
+---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
 
@@ -13,7 +20,7 @@
 Headcount, organisation, joiners and leavers, absence and pay bands, as **aggregations of what HR supplies**, with an organisation
 hierarchy and row rules. Shell module. **Synthetic data only** until tag masks exist.
 
-> **Status: built as code, not released.** Version `0.1.0`: documents and code are written, compiled only; nothing is tested against a running server and the Home panels are unverified. Items marked planned below are still to do.
+> **Status: built as code, not released.** Version `0.1.0`: documents and code are written, packaged and checked by conformance C1 to C15 (all pass); nothing is tested against a running server and the Home panels are unverified. Items marked planned below are still to do.
 
 ## What it is
 
@@ -63,7 +70,7 @@ Administrators install `workforce-<version>.dmod`; users activate it. See [docs/
 | Item | State |
 |---|---|
 | README, GUIDE, DATA_GUIDE | written (planned design) |
-| Maven project, `module.yaml` (landing, commands), pack, contracts, Sutras, generator, sample JSONL, lake file | **built (compile only; not tested, not packed)** |
+| Maven project, `module.yaml` (landing, commands), pack, contracts, Sutras, generator, sample JSONL, lake file | **built (packs into a .dmod; conformance C1-C15 pass)** |
 | BI tables and model, lens, Home, console plugin, glossary and Knowledge page, CLI group | **built (declared; not run against a server)** |
 | Row rules and tag masks | wait for the framework (declared, not enforced) |
 
@@ -91,11 +98,12 @@ Examples: `WFOU`, `WFHC where JOB_FAMILY = ...`.
 
 ```
 python tools/drishti.py workforce kinds
-python tools/drishti.py workforce show WFOU
-python tools/drishti.py workforce show WFHC --where "JOB_FAMILY is not null" --date 2026-12-01
+python tools/drishti.py workforce lookup org-unit <id>
+python tools/drishti.py workforce verify
+python tools/drishti.py workforce build --lake <name or folder>
 ```
 
-`workforce kinds` lists the words (no server needed); `workforce show WORD` reads the kind through the server's search as the signed-in person. Data loading is the framework's `module data workforce build|refresh|verify` (planned in the module tool).
+`kinds` lists the words (no server needed); `lookup` reads one record from a running server; `verify` checks the module's test data against its contracts; `build` loads the test data into a Delta lake (`--as-of` sets the date when a file name carries none).
 
 ### Rachana, pivot and calc functions
 
@@ -116,3 +124,5 @@ None specific to this module in `0.1.0`. Once installed, its kinds are reachable
 ## Landing page (planned; framework support comes in i9f)
 
 `landing: home:workforce-overview   # headcount and movement`. `module workforce` and the UI switcher open it, respecting activation and entitlements.
+
+The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run or a package build stages a copy of the manifest without it.

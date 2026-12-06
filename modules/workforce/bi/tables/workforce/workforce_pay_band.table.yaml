@@ -14,7 +14,7 @@ title: "Workforce: Pay band"
 description: "A pay band limits table (policy, not a person pay)."
 endorsement: draft
 tags: [workforce, pay-band]
-from: { kind: pay-band, connector: workforce-store }
+from: { kind: pay-band }
 columns:
   PAY_BAND_ID: { path: "$.PAY_BAND_ID", type: string }
   GRADE: { path: "$.GRADE", type: string }

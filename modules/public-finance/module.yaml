@@ -26,9 +26,10 @@ contracts: '>=1.0'
 plugin-api: '>=2.0'
 elements: '>=3.6 <4'
 landing: home:public-finance-overview   # the Home that opens first for `module public-finance` and in the module switcher (framework support comes in i9f)
-optional:
-  economics: ">=1.0"
-  geography: ">=0.1 <1"
+requires:
+  optional:
+    economics: ">=1.0"
+    geography: ">=0.1 <1"
 provides:
   kinds:
     public-finance:
@@ -43,25 +44,9 @@ packs:
   - public-finance
 data:
   needs: data/needs.yaml
-java:
-  jars:
-  - public-finance.jar
-  lib: []
-  entry: com.ash.drishti.modules.publicfinance.PublicFinanceModule
-api:
-  prefix: public-finance
 cli:
 - cli/public_finance_cli.py
 lenses: lenses/public-finance.yaml
-bi:
-  folders:
-  - bi
-commands:
-  words: PFJU PFBL PFSP PFDB PFAW (each a kind's page and search word); PFN opens the pack overview
-  cli: public-finance
-  functions: none
-  api: none (no server part; data is read through the framework's /api/v1/search)
-  mcp: none in 0.1.0
 console:
   plugin: console/plugin.yaml
   menus:
@@ -99,11 +84,11 @@ console:
         label: Award
         desc: A procurement or grant award, one row per original and per modification.
 functions:
-- PFJU
-- PFBL
-- PFSP
-- PFDB
-- PFAW
+- word: PFJU
+- word: PFBL
+- word: PFSP
+- word: PFDB
+- word: PFAW
 docs:
   readme: README.md
   help: docs/help.yaml
@@ -111,6 +96,8 @@ docs:
   guides:
   - docs/GUIDE.md
   - docs/DATA_GUIDE.md
+  tutorials:
+  - docs/TUTORIAL.md
   domains:
   - public-finance
 resources:

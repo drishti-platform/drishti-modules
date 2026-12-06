@@ -1,3 +1,10 @@
+---
+module: climate-and-emissions
+title: Climate and emissions
+domain: climate
+version: 0.1.0
+summary: "Emissions by country, sector and facility, hazard indicators by place, and the corporate and financed emissions a customer supplies (shown as supplied; nothing is modelled)"
+---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
 
@@ -13,7 +20,7 @@
 Emissions by country, sector and facility, hazard indicators by place, and the **scope 1, 2 and 3 and financed emissions a company or
 bank supplies**: one climate dataset joined to the maps. Shell module (useful alone) and an add-on for banking and insurance.
 
-> **Status: built as code, not released.** Version `0.1.0`: documents and code are written, compiled only; nothing is tested against a running server and the Home panels are unverified. Items marked planned below are still to do.
+> **Status: built as code, not released.** Version `0.1.0`: documents and code are written, packaged and checked by conformance C1 to C15 (all pass); nothing is tested against a running server and the Home panels are unverified. Items marked planned below are still to do.
 
 ## What it is
 
@@ -63,7 +70,7 @@ See [docs/GUIDE.md](docs/GUIDE.md).
 | Item | State |
 |---|---|
 | README, GUIDE, DATA_GUIDE | written (planned design) |
-| Maven project, `module.yaml` (landing, commands), pack, contracts, Sutras, generator, sample JSONL, lake file | **built (compile only; not tested, not packed)** |
+| Maven project, `module.yaml` (landing, commands), pack, contracts, Sutras, generator, sample JSONL, lake file | **built (packs into a .dmod; conformance C1-C15 pass)** |
 | BI tables and model, lens, Home, console plugin, glossary and Knowledge page, CLI group | **built (declared; not run against a server)** |
 | Real public data, refresh scripts | not started |
 
@@ -90,12 +97,13 @@ Examples: `CLEC`, `CLEA where SECTOR = ...`.
 ### Command line (`cli:` in `module.yaml`)
 
 ```
-python tools/drishti.py climate kinds
-python tools/drishti.py climate show CLEC
-python tools/drishti.py climate show CLEA --where "SECTOR is not null" --date 2026-12-01
+python tools/drishti.py climate-and-emissions kinds
+python tools/drishti.py climate-and-emissions lookup emission-country <id>
+python tools/drishti.py climate-and-emissions verify
+python tools/drishti.py climate-and-emissions build --lake <name or folder>
 ```
 
-`climate kinds` lists the words (no server needed); `climate show WORD` reads the kind through the server's search as the signed-in person. Data loading is the framework's `module data climate-and-emissions build|refresh|verify` (planned in the module tool).
+`kinds` lists the words (no server needed); `lookup` reads one record from a running server; `verify` checks the module's test data against its contracts; `build` loads the test data into a Delta lake (`--as-of` sets the date when a file name carries none).
 
 ### Rachana, pivot and calc functions
 
@@ -117,3 +125,5 @@ None specific to this module in `0.1.0`. Once installed, its kinds are reachable
 
 `module.yaml` declares `landing: home:climate-overview   # emissions map and hazard map`. `module climate-and-emissions` and the UI module
 switcher open it, respecting per-user activation and entitlements.
+
+The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run or a package build stages a copy of the manifest without it. The conformance harness also stages it without the hard dependency on `geography` (it loads one module at a time), which is why C11, C13 and C14 are run on that copy.

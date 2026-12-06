@@ -51,12 +51,14 @@ The tolerances are display rules over supplied dates and quantities; they do not
 ## 5. Load the data
 
 ```
-python tools/drishti.py module data supply-chain build --lake lake.supply           # synthetic JSONL -> Delta
-python tools/drishti.py module data supply-chain load --kind order-line --file orders.jsonl --date 2026-12-05
-python tools/drishti.py module data supply-chain verify
+python tools/drishti.py supply-chain verify                                  # keys present and unique, business_date and source set, against the contracts
+python tools/drishti.py supply-chain build --lake <name or folder>           # the module's test data -> Delta tables supply-chain.<kind>
+python tools/drishti.py supply-chain build --lake <name or folder> --as-of 2026-12-01   # the date when a file name carries none
 ```
 
-Order lines and shipments are loaded per business day (new and changed rows); stock is a daily snapshot; suppliers, items and nodes are dated reference snapshots.
+The test data is JSONL under `data/testdata/supply-chain/<kind>/<YYYY-MM-DD>.jsonl.gz`, written by `tools/generate_*.py` (seeded; the same seed gives the same files).
+`build` writes the Delta tables partitioned by `business_date`. Your own data goes in the same layout (one JSONL file per kind and date). The lake is the
+one you name (declared in your `.ini`, or a folder); the module names no folder.
 
 ## 6. Use it
 
@@ -110,11 +112,12 @@ Examples: `SCSU`, `SCIT where ITEM_GROUP = ...`.
 
 ```
 python tools/drishti.py supply-chain kinds
-python tools/drishti.py supply-chain show SCSU
-python tools/drishti.py supply-chain show SCIT --where "ITEM_GROUP is not null" --date 2026-12-01
+python tools/drishti.py supply-chain lookup supplier <id>
+python tools/drishti.py supply-chain verify
+python tools/drishti.py supply-chain build --lake <name or folder>
 ```
 
-`supply-chain kinds` lists the words (no server needed); `supply-chain show WORD` reads the kind through the server's search as the signed-in person. Data loading is the framework's `module data supply-chain build|refresh|verify` (planned in the module tool).
+`kinds` lists the words (no server needed); `lookup` reads one record from a running server; `verify` checks the module's test data against its contracts; `build` loads the test data into a Delta lake (`--as-of` sets the date when a file name carries none).
 
 ### Rachana, pivot and calc functions
 

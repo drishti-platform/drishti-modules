@@ -14,7 +14,7 @@ title: "Workforce: Headcount"
 description: "One person (pseudonymous) on one month end."
 endorsement: draft
 tags: [workforce, headcount]
-from: { kind: headcount, connector: workforce-store }
+from: { kind: headcount }
 columns:
   HC_ID: { path: "$.HC_ID", type: string }
   EMPLOYEE_KEY: { path: "$.EMPLOYEE_KEY", type: string }

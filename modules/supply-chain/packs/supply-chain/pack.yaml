@@ -41,6 +41,48 @@ mnemonics:
   SCST:
     kind: stock
     label: Stock position
+graph:
+  id-patterns:
+    - {pattern: ^SUP-, kind: supplier}
+    - {pattern: ^ITM-, kind: item}
+    - {pattern: ^ND-, kind: node}
+    - {pattern: ^OL-, kind: order-line}
+    - {pattern: ^SH-, kind: shipment}
+    - {pattern: ^ST-, kind: stock}
+  fields:
+    COUNTRY_ISO2:
+      kind: country
+      label: Country Iso2
+    ADMIN1_ISO:
+      kind: admin1
+      label: Admin1 Iso
+    CITY_ID:
+      kind: city
+      label: City Id
+    SUPPLIER_ID:
+      kind: supplier
+      label: Supplier Id
+    ITEM_ID:
+      kind: item
+      label: Item Id
+    SHIP_FROM_NODE_ID:
+      kind: node
+      label: Ship From Node Id
+    SHIP_TO_NODE_ID:
+      kind: node
+      label: Ship To Node Id
+    ORDER_LINE_ID:
+      kind: order-line
+      label: Order Line Id
+    ORIGIN_NODE_ID:
+      kind: node
+      label: Origin Node Id
+    DEST_NODE_ID:
+      kind: node
+      label: Dest Node Id
+    NODE_ID:
+      kind: node
+      label: Node Id
 connectors:
   supply-chain-store:
     plugin: delta

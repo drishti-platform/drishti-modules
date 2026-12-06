@@ -14,7 +14,7 @@ title: "Supply chain: Shipment"
 description: "One shipment (or the part of it for one order line)."
 endorsement: draft
 tags: [supply-chain, shipment]
-from: { kind: shipment, connector: supply-chain-store }
+from: { kind: shipment }
 columns:
   SHIPMENT_ID: { path: "$.SHIPMENT_ID", type: string }
   ORDER_LINE_ID: { path: "$.ORDER_LINE_ID", type: string }

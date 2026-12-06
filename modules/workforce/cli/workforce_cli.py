@@ -6,53 +6,128 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
+"""The ``workforce`` command group of the workforce module (module.yaml ``cli:``): the module's kinds and command words, one record, the module's
+test data loaded into a Delta lake, and a check of that data against the module's contracts.
 
-"""The workforce module's command-line group: drishti.py workforce kinds | show.
+    drishti.py workforce kinds
+    drishti.py workforce lookup <kind> <id> [--json]
+    drishti.py workforce build --lake <name or folder> [--only <kind>] [--dry-run]
+    drishti.py workforce verify [--only <kind>]
 
-`kinds` lists the module's kinds and their command-bar words (no server needed). `show WORD [--where CONDITION] [--date YYYY-MM-DD]` reads the kind through the
-server's search (GET /api/v1/search), as the signed-in person; nothing is computed here."""
+Nothing here names a folder: the module's own folder is where this file is installed, the lake is the one you name.
+"""
 import argparse
+import gzip
+import json
+import re
+import subprocess
+import sys
+import urllib.parse
+from pathlib import Path
 
-WORDS = {
-    "WFOU": "org-unit",
-    "WFHC": "headcount",
-    "WFMV": "movement",
-    "WFAB": "absence",
-    "WFPB": "pay-band",
+MODULE = Path(__file__).resolve().parent.parent
+DOMAIN = "workforce"
+KINDS = {
+    "org-unit": [
+        "WFOU",
+        "ORG_UNIT_ID",
+        "Organisation unit"
+    ],
+    "headcount": [
+        "WFHC",
+        "HC_ID",
+        "Headcount"
+    ],
+    "movement": [
+        "WFMV",
+        "MV_ID",
+        "Movement"
+    ],
+    "absence": [
+        "WFAB",
+        "AB_ID",
+        "Absence"
+    ],
+    "pay-band": [
+        "WFPB",
+        "PAY_BAND_ID",
+        "Pay band"
+    ]
 }
 
 
-def register(groups, srv, ctx: dict):
-    """Adds the `workforce` group; the CLI loads this file from the installed module."""
+def _rows(kind):
+    for f in sorted((MODULE / "data" / "testdata" / DOMAIN / kind).glob("*.jsonl*")):
+        op = gzip.open if f.suffix == ".gz" else open
+        with op(f, "rt", encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip():
+                    yield f, json.loads(line)
+
+
+def register(groups, srv, ctx):
     Api, CliError, say_json = ctx["Api"], ctx["CliError"], ctx["say_json"]
+    q = lambda s: urllib.parse.quote(s, safe="")   # noqa: E731
 
-    def kinds(a, extra) -> int:
-        for word, kind in WORDS.items():
-            print(f"{word:6} {kind}")
-        return 0
+    def cmd(a, extra):
+        c = a.workforce_cmd
+        if c == "kinds":
+            for k, (word, key, label) in KINDS.items():
+                print(f"{word:8} {k:14} key {key:14} {label}")
+            return 0
+        if c == "lookup":
+            res = Api.from_args(a).json("GET", f"/api/v1/views/{q(a.kind)}/{q(a.id)}")
+            if a.json:
+                say_json(res)
+            else:
+                for k, v in (res.get("record") or res).items():
+                    print(f"{k}: {v}")
+            return 0
+        kinds = [a.only] if a.only else list(KINDS)
+        if c == "verify":
+            bad = 0
+            for k in kinds:
+                n, key, seen = 0, KINDS[k][1].split("+"), set()
+                for f, r in _rows(k):
+                    n += 1
+                    ident = tuple(r.get(x) for x in key)
+                    if None in ident or ident in seen:
+                        bad += 1
+                        print(f"{k}: row {n}: missing or repeated key {key}")
+                    seen.add(ident)
+                    if not r.get("business_date") or not r.get("source"):
+                        bad += 1
+                        print(f"{k}: row {n}: business_date or source missing")
+                print(f"{k}: {n} rows checked")
+            return 1 if bad else 0
+        if c == "build":
+            drishti = Path(ctx["root"]) / "tools" / "drishti.py"
+            for k in kinds:
+                files = sorted((MODULE / "data" / "testdata" / DOMAIN / k).glob("*.jsonl*"))
+                for f in files:
+                    date = re.match(r"(\d{4}-\d{2}-\d{2})", f.name).group(1)
+                    cmd_l = [sys.executable, str(drishti), "lake", "build", "--from", str(f), "--lake", a.lake, "--new-table", "--domain", DOMAIN,
+                             "--kind", k, "--table", k, "--key", KINDS[k][1].split("+")[0], "--as-of", date, "--mode", "overwrite-dates", "-q"]
+                    print(" ".join(cmd_l) if a.dry_run else f"{k} {date}")
+                    if not a.dry_run:
+                        rc = subprocess.run(cmd_l).returncode
+                        if rc not in (0, 2):
+                            raise CliError(f"lake build of {k} {date} failed ({rc})", rc)
+            return 0
+        return 2
 
-    def show(a, extra) -> int:
-        word = a.word.upper()
-        if word not in WORDS:
-            raise CliError(f"unknown word {a.word}; the module's words are {', '.join(WORDS)}", 2)
-        q = word + (f" where {a.where}" if a.where else "")
-        params = {"q": q}
-        if a.date:
-            params["date"] = a.date
-        import urllib.parse
-        out = Api.from_args(a).json("GET", "/api/v1/search?" + urllib.parse.urlencode(params))
-        say_json(out)
-        return 0
-
-    g = groups.add_parser("workforce", help="Workforce: the module's kinds and a read of any of them",
-                          description="Workforce: the module's kinds and a read of any of them (as supplied; nothing is computed)")
-    sub = g.add_subparsers(dest="cmd", metavar="COMMAND", required=True)
-    p = sub.add_parser("kinds", help="workforce kinds: the module's kinds and their command-bar words (no server needed)")
-    p.set_defaults(func=kinds)
-    p = sub.add_parser("show", parents=[srv], help="workforce show WORD: the rows of one kind through the server's search",
-                       formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("word", help="a command-bar word of this module")
-    p.add_argument("--where", metavar="CONDITION", help="a search condition, for example COUNTRY_ISO2 = 'CA'")
-    p.add_argument("--date", metavar="YYYY-MM-DD", help="the business date (as-of)")
-    p.set_defaults(func=show)
-    return sub
+    p = groups.add_parser("workforce", help="Workforce: its kinds and words, one record, load the module's test data into a lake, verify it",
+                          description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="workforce_cmd", required=True)
+    sub.add_parser("kinds", help="the module's kinds, command words and keys")
+    lk = sub.add_parser("lookup", help="one record, as you", parents=[srv])
+    lk.add_argument("kind", choices=list(KINDS))
+    lk.add_argument("id")
+    lk.add_argument("--json", action="store_true")
+    b = sub.add_parser("build", help="load the module's JSONL test data into Delta tables of a lake (drishti.py lake build)")
+    b.add_argument("--lake", required=True, help="the named lake ([lake.<name>] of your .ini) or a lake folder")
+    b.add_argument("--only", choices=list(KINDS))
+    b.add_argument("--dry-run", action="store_true")
+    v = sub.add_parser("verify", help="check the test data: keys present and unique, business_date and source set")
+    v.add_argument("--only", choices=list(KINDS))
+    p.set_defaults(func=cmd, cmd=None)

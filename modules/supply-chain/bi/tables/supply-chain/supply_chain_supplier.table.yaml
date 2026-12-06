@@ -14,7 +14,7 @@ title: "Supply chain: Supplier"
 description: "A supplier of the customer."
 endorsement: draft
 tags: [supply-chain, supplier]
-from: { kind: supplier, connector: supply-chain-store }
+from: { kind: supplier }
 columns:
   SUPPLIER_ID: { path: "$.SUPPLIER_ID", type: string }
   NAME: { path: "$.NAME", type: string }

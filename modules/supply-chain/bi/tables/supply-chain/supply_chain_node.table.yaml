@@ -14,7 +14,7 @@ title: "Supply chain: Network node"
 description: "A plant, warehouse, store, port or site of the network."
 endorsement: draft
 tags: [supply-chain, node]
-from: { kind: node, connector: supply-chain-store }
+from: { kind: node }
 columns:
   NODE_ID: { path: "$.NODE_ID", type: string }
   NAME: { path: "$.NAME", type: string }

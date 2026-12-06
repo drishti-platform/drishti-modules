@@ -26,9 +26,10 @@ contracts: '>=1.0'
 plugin-api: '>=2.0'
 elements: '>=3.6 <4'
 landing: home:workforce-overview   # the Home that opens first for `module workforce` and in the module switcher (framework support comes in i9f)
-optional:
-  geography: ">=0.1 <1"
-  reference-data: ">=1.0 <2"
+requires:
+  optional:
+    geography: ">=0.1 <1"
+    reference-data: ">=1.0 <2"
 provides:
   kinds:
     workforce:
@@ -43,25 +44,9 @@ packs:
   - workforce
 data:
   needs: data/needs.yaml
-java:
-  jars:
-  - workforce.jar
-  lib: []
-  entry: com.ash.drishti.modules.workforce.WorkforceModule
-api:
-  prefix: workforce
 cli:
 - cli/workforce_cli.py
 lenses: lenses/workforce.yaml
-bi:
-  folders:
-  - bi
-commands:
-  words: WFOU WFHC WFMV WFAB WFPB (each a kind's page and search word); WRK opens the pack overview
-  cli: workforce
-  functions: none
-  api: none (no server part; data is read through the framework's /api/v1/search)
-  mcp: none in 0.1.0
 console:
   plugin: console/plugin.yaml
   menus:
@@ -99,11 +84,11 @@ console:
         label: Pay band
         desc: A pay band limits table (policy, not a person pay).
 functions:
-- WFOU
-- WFHC
-- WFMV
-- WFAB
-- WFPB
+- word: WFOU
+- word: WFHC
+- word: WFMV
+- word: WFAB
+- word: WFPB
 docs:
   readme: README.md
   help: docs/help.yaml
@@ -111,6 +96,8 @@ docs:
   guides:
   - docs/GUIDE.md
   - docs/DATA_GUIDE.md
+  tutorials:
+  - docs/TUTORIAL.md
   domains:
   - workforce
 resources:

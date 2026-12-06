@@ -14,7 +14,7 @@ title: "Climate and emissions: Corporate emissions"
 description: "Emissions a company reports for one year and scope, as supplied."
 endorsement: draft
 tags: [climate, corporate-emission]
-from: { kind: corporate-emission, connector: climate-store }
+from: { kind: corporate-emission }
 columns:
   CE_ID: { path: "$.CE_ID", type: string }
   PARTY_ID: { path: "$.PARTY_ID", type: string }

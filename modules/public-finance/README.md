@@ -1,3 +1,10 @@
+---
+module: public-finance
+title: Public finance
+domain: public-finance
+version: 0.1.0
+summary: "Government budgets, spending, debt and procurement awards from open-government sources, as published"
+---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
 
@@ -13,7 +20,7 @@
 Government **budgets, spending, debt and procurement awards** from open-government sources, with maps and one lens beside the World lens.
 Shell module. Public data.
 
-> **Status: built as code, not released.** Version `0.1.0`: documents and code are written, compiled only; nothing is tested against a running server and the Home panels are unverified. Items marked planned below are still to do.
+> **Status: built as code, not released.** Version `0.1.0`: documents and code are written, packaged and checked by conformance C1 to C15 (all pass); nothing is tested against a running server and the Home panels are unverified. Items marked planned below are still to do.
 
 ## What it is
 
@@ -62,7 +69,7 @@ Administrators install `public-finance-<version>.dmod`; users activate it. See [
 | Item | State |
 |---|---|
 | README, GUIDE, DATA_GUIDE | written (planned design) |
-| Maven project, `module.yaml` (landing, commands), pack, contracts, Sutras, generator, sample JSONL, lake file | **built (compile only; not tested, not packed)** |
+| Maven project, `module.yaml` (landing, commands), pack, contracts, Sutras, generator, sample JSONL, lake file | **built (packs into a .dmod; conformance C1-C15 pass)** |
 | BI tables and model, lens, Home, console plugin, glossary and Knowledge page, CLI group | **built (declared; not run against a server)** |
 | Real refresh scripts | not started (audit first) |
 
@@ -90,11 +97,12 @@ Examples: `PFJU`, `PFBL where FISCAL_YEAR = ...`.
 
 ```
 python tools/drishti.py public-finance kinds
-python tools/drishti.py public-finance show PFJU
-python tools/drishti.py public-finance show PFBL --where "FISCAL_YEAR is not null" --date 2026-12-01
+python tools/drishti.py public-finance lookup jurisdiction <id>
+python tools/drishti.py public-finance verify
+python tools/drishti.py public-finance build --lake <name or folder>
 ```
 
-`public-finance kinds` lists the words (no server needed); `public-finance show WORD` reads the kind through the server's search as the signed-in person. Data loading is the framework's `module data public-finance build|refresh|verify` (planned in the module tool).
+`kinds` lists the words (no server needed); `lookup` reads one record from a running server; `verify` checks the module's test data against its contracts; `build` loads the test data into a Delta lake (`--as-of` sets the date when a file name carries none).
 
 ### Rachana, pivot and calc functions
 
@@ -115,3 +123,5 @@ None specific to this module in `0.1.0`. Once installed, its kinds are reachable
 ## Landing page (planned; framework support comes in i9f)
 
 `landing: home:public-finance-overview   # budget, spending, debt, awards map`. `module public-finance` and the UI switcher open it, respecting activation and entitlements.
+
+The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run or a package build stages a copy of the manifest without it.

@@ -14,7 +14,7 @@ title: "Supply chain: Item"
 description: "A stock item."
 endorsement: draft
 tags: [supply-chain, item]
-from: { kind: item, connector: supply-chain-store }
+from: { kind: item }
 columns:
   ITEM_ID: { path: "$.ITEM_ID", type: string }
   DESCRIPTION: { path: "$.DESCRIPTION", type: string }

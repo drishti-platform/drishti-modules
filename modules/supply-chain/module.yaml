@@ -28,8 +28,8 @@ elements: '>=3.6 <4'
 landing: home:supply-chain-overview   # the Home that opens first for `module supply-chain` and in the module switcher (framework support comes in i9f)
 requires:
   geography: ">=0.1 <1"
-optional:
-  reference-data: ">=1.0 <2"
+  optional:
+    reference-data: ">=1.0 <2"
 provides:
   kinds:
     supply-chain:
@@ -45,25 +45,9 @@ packs:
   - supply-chain
 data:
   needs: data/needs.yaml
-java:
-  jars:
-  - supply-chain.jar
-  lib: []
-  entry: com.ash.drishti.modules.supplychain.SupplyChainModule
-api:
-  prefix: supply-chain
 cli:
 - cli/supply_chain_cli.py
 lenses: lenses/supply-chain.yaml
-bi:
-  folders:
-  - bi
-commands:
-  words: SCSU SCIT SCND SCOL SCSH SCST (each a kind's page and search word); SCH opens the pack overview
-  cli: supply-chain
-  functions: none
-  api: none (no server part; data is read through the framework's /api/v1/search)
-  mcp: none in 0.1.0
 console:
   plugin: console/plugin.yaml
   menus:
@@ -106,12 +90,12 @@ console:
         label: Stock position
         desc: Stock of one item at one node on one day.
 functions:
-- SCSU
-- SCIT
-- SCND
-- SCOL
-- SCSH
-- SCST
+- word: SCSU
+- word: SCIT
+- word: SCND
+- word: SCOL
+- word: SCSH
+- word: SCST
 docs:
   readme: README.md
   help: docs/help.yaml
@@ -119,6 +103,8 @@ docs:
   guides:
   - docs/GUIDE.md
   - docs/DATA_GUIDE.md
+  tutorials:
+  - docs/TUTORIAL.md
   domains:
   - supply-chain
 resources:

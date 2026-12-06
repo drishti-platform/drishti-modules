@@ -14,7 +14,7 @@ title: "Supply chain: Order line"
 description: "One line of an order with its promised and delivered dates and quantities."
 endorsement: draft
 tags: [supply-chain, order-line]
-from: { kind: order-line, connector: supply-chain-store }
+from: { kind: order-line }
 columns:
   ORDER_LINE_ID: { path: "$.ORDER_LINE_ID", type: string }
   ORDER_ID: { path: "$.ORDER_ID", type: string }

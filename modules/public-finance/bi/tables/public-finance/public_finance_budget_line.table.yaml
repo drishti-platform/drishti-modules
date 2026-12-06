@@ -14,7 +14,7 @@ title: "Public finance: Budget line"
 description: "A budget amount by function, year and type, as published."
 endorsement: draft
 tags: [public-finance, budget-line]
-from: { kind: budget-line, connector: public-finance-store }
+from: { kind: budget-line }
 columns:
   BL_ID: { path: "$.BL_ID", type: string }
   JURISDICTION_ID: { path: "$.JURISDICTION_ID", type: string }

@@ -11,7 +11,7 @@
 # climate-and-emissions: data guide
 
 > **Planned design.** General rules (JSONL, Delta, connector; `business_date` partition; as-of; contract attributes; shared keys) are in
-> [../../../docs/DATA_CONVENTIONS.md](../../../docs/DATA_CONVENTIONS.md) and are not repeated here.
+> `docs/DATA_CONVENTIONS.md` of the drishti-modules repository and are not repeated here.
 
 **Domain folder:** `climate`. **Lake tables:** `climate.emission-country`, `climate.emission-asset`, `climate.hazard-zone`,
 `climate.corporate-emission`, `climate.financed-emission`. Presence: R required, O optional. Common columns on every table:

@@ -11,7 +11,7 @@
 # supply-chain: data guide
 
 > **Planned design.** General rules (JSONL, Delta, connector; `business_date` partition; as-of; contracts; shared keys) are in
-> [../../../docs/DATA_CONVENTIONS.md](../../../docs/DATA_CONVENTIONS.md).
+> `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
 **Domain folder:** `supply-chain`. **Lake tables:** `supply-chain.supplier`, `item`, `node`, `order-line`, `shipment`, `stock`.
 Reference kinds (supplier, item, node) are dated snapshots; order-line and shipment are series per business day; stock is a daily snapshot.

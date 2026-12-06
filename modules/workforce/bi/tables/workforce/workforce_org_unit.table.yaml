@@ -14,7 +14,7 @@ title: "Workforce: Organisation unit"
 description: "A unit of the organisation tree."
 endorsement: draft
 tags: [workforce, org-unit]
-from: { kind: org-unit, connector: workforce-store }
+from: { kind: org-unit }
 columns:
   ORG_UNIT_ID: { path: "$.ORG_UNIT_ID", type: string }
   NAME: { path: "$.NAME", type: string }

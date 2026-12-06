@@ -14,7 +14,7 @@ title: "Public finance: Award"
 description: "A procurement or grant award, one row per original and per modification."
 endorsement: draft
 tags: [public-finance, award]
-from: { kind: award, connector: public-finance-store }
+from: { kind: award }
 columns:
   AWARD_KEY: { path: "$.AWARD_KEY", type: string }
   AWARD_ID: { path: "$.AWARD_ID", type: string }

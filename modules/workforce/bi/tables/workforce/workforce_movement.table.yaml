@@ -14,7 +14,7 @@ title: "Workforce: Movement"
 description: "A join, leave, transfer or promotion."
 endorsement: draft
 tags: [workforce, movement]
-from: { kind: movement, connector: workforce-store }
+from: { kind: movement }
 columns:
   MV_ID: { path: "$.MV_ID", type: string }
   EMPLOYEE_KEY: { path: "$.EMPLOYEE_KEY", type: string }

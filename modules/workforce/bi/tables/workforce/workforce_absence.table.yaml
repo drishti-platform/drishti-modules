@@ -14,7 +14,7 @@ title: "Workforce: Absence"
 description: "A period of absence (coarse type only, no medical detail)."
 endorsement: draft
 tags: [workforce, absence]
-from: { kind: absence, connector: workforce-store }
+from: { kind: absence }
 columns:
   AB_ID: { path: "$.AB_ID", type: string }
   EMPLOYEE_KEY: { path: "$.EMPLOYEE_KEY", type: string }

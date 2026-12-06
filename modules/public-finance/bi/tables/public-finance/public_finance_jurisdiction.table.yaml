@@ -14,7 +14,7 @@ title: "Public finance: Jurisdiction"
 description: "A government whose finances are shown."
 endorsement: draft
 tags: [public-finance, jurisdiction]
-from: { kind: jurisdiction, connector: public-finance-store }
+from: { kind: jurisdiction }
 columns:
   JURISDICTION_ID: { path: "$.JURISDICTION_ID", type: string }
   NAME: { path: "$.NAME", type: string }

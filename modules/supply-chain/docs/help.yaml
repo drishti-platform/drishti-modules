@@ -14,6 +14,8 @@ sections:
   pages:
   - title: Guide
     file: GUIDE.md
+  - title: Tutorial
+    file: TUTORIAL.md
   - title: Data guide
     file: DATA_GUIDE.md
   - title: Knowledge

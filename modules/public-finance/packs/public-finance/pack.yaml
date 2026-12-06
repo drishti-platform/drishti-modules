@@ -37,6 +37,29 @@ mnemonics:
   PFAW:
     kind: award
     label: Award
+graph:
+  id-patterns:
+    - {pattern: ^PF-J-, kind: jurisdiction}
+    - {pattern: ^PF-BL-, kind: budget-line}
+    - {pattern: ^PF-SP-, kind: spending}
+    - {pattern: ^PF-DB-, kind: debt}
+    - {pattern: ^PF-AW-, kind: award}
+  fields:
+    COUNTRY_ISO2:
+      kind: country
+      label: Country Iso2
+    ADMIN1_ISO:
+      kind: admin1
+      label: Admin1 Iso
+    JURISDICTION_ID:
+      kind: jurisdiction
+      label: Jurisdiction Id
+    PLACE_COUNTRY_ISO2:
+      kind: country
+      label: Place Country Iso2
+    PLACE_ADMIN1_ISO:
+      kind: admin1
+      label: Place Admin1 Iso
 connectors:
   public-finance-store:
     plugin: delta

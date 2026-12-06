@@ -28,9 +28,9 @@ elements: '>=3.6 <4'
 landing: home:climate-overview   # the Home that opens first for `module climate-and-emissions` and in the module switcher (framework support comes in i9f)
 requires:
   geography: ">=0.1 <1"
-optional:
-  economics: ">=1.0"
-  reference-data: ">=1.0 <2"
+  optional:
+    economics: ">=1.0"
+    reference-data: ">=1.0 <2"
 provides:
   kinds:
     climate:
@@ -45,25 +45,9 @@ packs:
   - climate
 data:
   needs: data/needs.yaml
-java:
-  jars:
-  - climate-and-emissions.jar
-  lib: []
-  entry: com.ash.drishti.modules.climate.ClimateModule
-api:
-  prefix: climate-and-emissions
 cli:
 - cli/climate_and_emissions_cli.py
 lenses: lenses/climate.yaml
-bi:
-  folders:
-  - bi
-commands:
-  words: CLEC CLEA CLHZ CLCO CLFE (each a kind's page and search word); CLM opens the pack overview
-  cli: climate
-  functions: none
-  api: none (no server part; data is read through the framework's /api/v1/search)
-  mcp: none in 0.1.0
 console:
   plugin: console/plugin.yaml
   menus:
@@ -101,11 +85,11 @@ console:
         label: Financed emissions
         desc: Financed emissions of one exposure at a date; attribution and tonnes are supplied, never computed here.
 functions:
-- CLEC
-- CLEA
-- CLHZ
-- CLCO
-- CLFE
+- word: CLEC
+- word: CLEA
+- word: CLHZ
+- word: CLCO
+- word: CLFE
 docs:
   readme: README.md
   help: docs/help.yaml
@@ -113,6 +97,8 @@ docs:
   guides:
   - docs/GUIDE.md
   - docs/DATA_GUIDE.md
+  tutorials:
+  - docs/TUTORIAL.md
   domains:
   - climate
 resources:

@@ -14,7 +14,7 @@ title: "Climate and emissions: Hazard zone"
 description: "A hazard rating of a country or region for one peril, scenario and horizon, as published by an index."
 endorsement: draft
 tags: [climate, hazard-zone]
-from: { kind: hazard-zone, connector: climate-store }
+from: { kind: hazard-zone }
 columns:
   HZ_ID: { path: "$.HZ_ID", type: string }
   COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }

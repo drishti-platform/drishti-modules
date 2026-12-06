@@ -10,7 +10,7 @@
 -->
 # public-finance: data guide
 
-> **Planned design.** General rules are in [../../../docs/DATA_CONVENTIONS.md](../../../docs/DATA_CONVENTIONS.md).
+> **Planned design.** General rules are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
 **Domain folder:** `public-finance`. **Lake tables:** `public-finance.jurisdiction`, `budget-line`, `spending`, `debt`, `award`. jurisdiction is a dated
 reference snapshot; budget-line is loaded per fiscal-year release; spending and award are series per business day (new and amended records);

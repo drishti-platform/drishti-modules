@@ -14,7 +14,7 @@ title: "Supply chain: Stock position"
 description: "Stock of one item at one node on one day."
 endorsement: draft
 tags: [supply-chain, stock]
-from: { kind: stock, connector: supply-chain-store }
+from: { kind: stock }
 columns:
   STOCK_ID: { path: "$.STOCK_ID", type: string }
   NODE_ID: { path: "$.NODE_ID", type: string }

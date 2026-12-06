@@ -10,7 +10,7 @@
 -->
 # workforce: data guide
 
-> **Planned design; synthetic data only.** General rules are in [../../../docs/DATA_CONVENTIONS.md](../../../docs/DATA_CONVENTIONS.md).
+> **Planned design; synthetic data only.** General rules are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
 **Domain folder:** `workforce`. **Lake tables:** `workforce.org-unit`, `headcount`, `movement`, `absence`, `pay-band`. org-unit and pay-band are
 dated reference snapshots; headcount is a **month-end snapshot** (one row per person per month); movement and absence are series loaded per

@@ -37,6 +37,26 @@ mnemonics:
   CLFE:
     kind: financed-emission
     label: Financed emissions
+graph:
+  id-patterns:
+    - {pattern: ^CLM-EC-, kind: emission-country}
+    - {pattern: ^CLM-EA-, kind: emission-asset}
+    - {pattern: ^CLM-HZ-, kind: hazard-zone}
+    - {pattern: ^CLM-CE-, kind: corporate-emission}
+    - {pattern: ^CLM-FE-, kind: financed-emission}
+  fields:
+    COUNTRY_ISO2:
+      kind: country
+      label: Country Iso2
+    ADMIN1_ISO:
+      kind: admin1
+      label: Admin1 Iso
+    PARTY_ID:
+      kind: party
+      label: Party Id
+    COUNTERPARTY_ID:
+      kind: party
+      label: Counterparty Id
 connectors:
   climate-store:
     plugin: delta

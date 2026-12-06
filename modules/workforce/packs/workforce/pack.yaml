@@ -37,6 +37,41 @@ mnemonics:
   WFPB:
     kind: pay-band
     label: Pay band
+graph:
+  id-patterns:
+    - {pattern: ^OU-, kind: org-unit}
+    - {pattern: ^WF-HC-, kind: headcount}
+    - {pattern: ^WF-MV-, kind: movement}
+    - {pattern: ^WF-AB-, kind: absence}
+    - {pattern: ^PB-, kind: pay-band}
+  fields:
+    PARENT_UNIT_ID:
+      kind: org-unit
+      label: Parent Unit Id
+    COUNTRY_ISO2:
+      kind: country
+      label: Country Iso2
+    ADMIN1_ISO:
+      kind: admin1
+      label: Admin1 Iso
+    ORG_UNIT_ID:
+      kind: org-unit
+      label: Org Unit Id
+    PAY_BAND_ID:
+      kind: pay-band
+      label: Pay Band Id
+    WORK_COUNTRY_ISO2:
+      kind: country
+      label: Work Country Iso2
+    WORK_ADMIN1_ISO:
+      kind: admin1
+      label: Work Admin1 Iso
+    FROM_UNIT_ID:
+      kind: org-unit
+      label: From Unit Id
+    TO_UNIT_ID:
+      kind: org-unit
+      label: To Unit Id
 connectors:
   workforce-store:
     plugin: delta
