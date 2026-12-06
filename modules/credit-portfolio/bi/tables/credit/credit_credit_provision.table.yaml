@@ -1,0 +1,46 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.credit_credit_provision
+version: "1.0.0"
+title: "Credit portfolio: Credit provision"
+description: "Credit provision: The expected credit loss of a facility with its inputs (exposure, probability of default, loss given default) exactly as the provisioning engine supplied them."
+tags: [credit-portfolio]
+from:
+  kind: credit-provision
+columns:
+  STAGE:
+    path: $.STAGE
+    type: string
+  MODEL_NAME:
+    path: $.MODEL_NAME
+    type: string
+  AS_OF_DATE:
+    path: $.AS_OF_DATE
+    type: date
+  EAD_USD:
+    path: $.EAD_USD
+    type: decimal
+    format: amount0
+  ECL_USD:
+    path: $.ECL_USD
+    type: decimal
+    format: amount0
+  PD_PCT:
+    path: $.PD_PCT
+    type: decimal
+    format: amount0
+  LGD_PCT:
+    path: $.LGD_PCT
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

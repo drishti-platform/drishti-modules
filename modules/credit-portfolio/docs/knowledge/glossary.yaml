@@ -1,0 +1,36 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  credit-portfolio:
+    page: credit-portfolio.md
+    title: Credit portfolio
+terms:
+  - term: Obligor
+    domain: credit-portfolio
+    meaning: A borrower.
+    synonyms: [borrower]
+    command: CRPOB
+  - {term: Facility, domain: credit-portfolio, meaning: "A credit line, loan or card account.", command: CRPFC}
+  - term: Days past due
+    domain: credit-portfolio
+    meaning: "Days since a payment was due and not made, as supplied."
+    synonyms: [DPD]
+  - term: Stage
+    domain: credit-portfolio
+    meaning: "The impairment stage (1 performing, 2 significant increase in risk, 3 credit-impaired) as supplied."
+    synonyms: [IFRS 9 stage]
+  - term: ECL
+    domain: credit-portfolio
+    meaning: "Expected credit loss, as the provisioning engine supplies it."
+    synonyms: [expected credit loss]
+    command: CRPPV
+  - {term: PD, domain: credit-portfolio, meaning: "Probability of default, as supplied."}
+  - {term: LGD, domain: credit-portfolio, meaning: "Loss given default, as supplied."}
+  - {term: EAD, domain: credit-portfolio, meaning: "Exposure at default, as supplied."}

@@ -1,0 +1,72 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: credit
+format: delta
+defaults:
+  load-mode: overwrite-dates
+tables:
+  credit.credit-obligor:
+    uri: "${lake.root}/credit/credit-obligor"
+    format: delta
+    contract: "credit-obligor@1"
+    id: OBLIGOR_ID
+    promote: [OBLIGOR_ID, NAME, SEGMENT, SECTOR, COUNTRY_ISO2, INTERNAL_RATING, RATING_DATE, EXTERNAL_RATING]
+    retention: 40
+  credit.credit-facility:
+    uri: "${lake.root}/credit/credit-facility"
+    format: delta
+    contract: "credit-facility@1"
+    id: FACILITY_ID
+    promote:
+      - FACILITY_ID
+      - OBLIGOR_ID
+      - FACILITY_TYPE
+      - CURRENCY
+      - COMMITMENT
+      - ORIGINATION_DATE
+      - MATURITY_DATE
+      - STATUS
+    retention: 40
+  credit.credit-balance:
+    uri: "${lake.root}/credit/credit-balance"
+    format: delta
+    contract: "credit-balance@1"
+    id: BALANCE_ID
+    promote:
+      - BALANCE_ID
+      - FACILITY_ID
+      - AS_OF_DATE
+      - OUTSTANDING_USD
+      - ACCRUED_INTEREST_USD
+      - DAYS_PAST_DUE
+      - DELINQUENCY_BUCKET
+      - STAGE
+    retention: 400
+  credit.credit-rating-event:
+    uri: "${lake.root}/credit/credit-rating-event"
+    format: delta
+    contract: "credit-rating-event@1"
+    id: RATING_EVENT_ID
+    promote: [RATING_EVENT_ID, OBLIGOR_ID, EVENT_DATE, OLD_RATING, NEW_RATING, DIRECTION, SOURCE_TYPE]
+    retention: 400
+  credit.credit-provision:
+    uri: "${lake.root}/credit/credit-provision"
+    format: delta
+    contract: "credit-provision@1"
+    id: PROVISION_ID
+    promote: [PROVISION_ID, FACILITY_ID, AS_OF_DATE, STAGE, EAD_USD, PD_PCT, LGD_PCT, ECL_USD]
+    retention: 400
+  credit.credit-collateral:
+    uri: "${lake.root}/credit/credit-collateral"
+    format: delta
+    contract: "credit-collateral@1"
+    id: COLLATERAL_ID
+    promote: [COLLATERAL_ID, FACILITY_ID, COLLATERAL_TYPE, VALUE_USD, VALUATION_DATE]
+    retention: 40

@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  balances-by-bucket:
+    title: Balances by bucket and stage
+    word: CRPBLP
+    source: bi.credit_credit_balance
+    view: balances-by-bucket-default
+    views:
+      - id: balances-by-bucket-default
+        name: Balances by bucket and stage
+        detail: Outstanding by delinquency bucket and stage
+        rows: [DELINQUENCY_BUCKET]
+        columns: [STAGE]
+        values:
+          - {measure: Outstanding (USD), as: Outstanding (USD)}
+  provision-by-stage:
+    title: Provision by stage and model
+    word: CRPPVP
+    source: bi.credit_credit_provision
+    view: provision-by-stage-default
+    views:
+      - id: provision-by-stage-default
+        name: Provision by stage and model
+        detail: ECL as supplied by stage and model
+        rows: [STAGE]
+        columns: [MODEL_NAME]
+        values:
+          - {measure: ECL (USD), as: ECL (USD)}
+  obligors-by-rating:
+    title: Obligors by rating and segment
+    word: CRPOBP
+    source: bi.credit_credit_obligor
+    view: obligors-by-rating-default
+    views:
+      - id: obligors-by-rating-default
+        name: Obligors by rating and segment
+        detail: Obligors by internal rating and segment
+        rows: [INTERNAL_RATING]
+        columns: [SEGMENT]
+        values:
+          - {measure: Obligors, as: Obligors}

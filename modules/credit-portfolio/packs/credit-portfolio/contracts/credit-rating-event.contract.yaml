@@ -1,0 +1,93 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: credit-rating-event
+mnemonic: CRPRT
+pack: credit-portfolio
+version: "1.0"
+class: fundamental
+status: active
+title: Rating event
+description: "A change of an obligor's rating, with the old and new grade as supplied."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per rating event per business date, keyed by RATING_EVENT_ID."
+key: [RATING_EVENT_ID]
+id-pattern: [^CRE-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: credit.credit-rating-event
+  partition: [business_date]
+  test-data: [data/testdata/credit/credit-rating-event]
+fields:
+  - {name: RATING_EVENT_ID, type: id, presence: required, description: "Event id: CRE- and a number", example: CRE-00001, pattern: ^CRE-}
+  - {name: OBLIGOR_ID, type: id, presence: required, description: The obligor (link to credit-obligor), example: COB-00018, link: credit-obligor}
+  - {name: EVENT_DATE, type: date, presence: required, description: Date of the change, example: "2026-11-24"}
+  - name: OLD_RATING
+    type: text
+    presence: required
+    description: "The grade before (one of R01, R02, R03, R04, R05, R06, R07, R08, R09, R10)"
+    example: R01
+    enum: [R01, R02, R03, R04, R05, R06, R07, R08, R09, R10]
+  - name: NEW_RATING
+    type: text
+    presence: required
+    description: "The grade after (one of R01, R02, R03, R04, R05, R06, R07, R08, R09, R10)"
+    example: R03
+    enum: [R01, R02, R03, R04, R05, R06, R07, R08, R09, R10]
+  - name: DIRECTION
+    type: text
+    presence: required
+    description: "UPGRADE or DOWNGRADE, as the rating system classed it (one of UPGRADE, DOWNGRADE)"
+    example: DOWNGRADE
+    enum: [UPGRADE, DOWNGRADE]
+  - name: SOURCE_TYPE
+    type: text
+    presence: required
+    description: "INTERNAL or EXTERNAL (one of INTERNAL, EXTERNAL)"
+    example: INTERNAL
+    enum: [INTERNAL, EXTERNAL]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: OBLIGOR_ID, kind: credit-obligor}
+validation:
+  - rule: required
+    fields:
+      - RATING_EVENT_ID
+      - OBLIGOR_ID
+      - EVENT_DATE
+      - OLD_RATING
+      - NEW_RATING
+      - DIRECTION
+      - SOURCE_TYPE
+      - business_date
+      - source
+  - rule: unique
+    key: [RATING_EVENT_ID]
+    per: business_date
+  - {rule: pattern, field: RATING_EVENT_ID, pattern: ^CRE-}
+  - rule: enum
+    field: OLD_RATING
+    values: [R01, R02, R03, R04, R05, R06, R07, R08, R09, R10]
+  - rule: enum
+    field: NEW_RATING
+    values: [R01, R02, R03, R04, R05, R06, R07, R08, R09, R10]
+  - rule: enum
+    field: DIRECTION
+    values: [UPGRADE, DOWNGRADE]
+  - rule: enum
+    field: SOURCE_TYPE
+    values: [INTERNAL, EXTERNAL]
+  - {rule: link, field: OBLIGOR_ID, kind: credit-obligor}
+notes: []
+review: []

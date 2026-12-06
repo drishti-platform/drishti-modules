@@ -1,0 +1,34 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.credit_credit_facility
+version: "1.0.0"
+title: "Credit portfolio: Credit facility"
+description: "Credit facility: A loan, revolver, mortgage, card or other facility with its commitment, term and status."
+tags: [credit-portfolio]
+from:
+  kind: credit-facility
+columns:
+  FACILITY_TYPE:
+    path: $.FACILITY_TYPE
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  CURRENCY:
+    path: $.CURRENCY
+    type: string
+  COMMITMENT:
+    path: $.COMMITMENT
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load
