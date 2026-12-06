@@ -45,6 +45,13 @@ packs:
   list: [treasury-liquidity]
 data:
   needs: data/needs.yaml
+java:
+  jars:
+  - treasury-liquidity.jar
+  lib: []
+  entry: com.ash.drishti.modules.treasury_liquidity.TreasuryLiquidityModule
+  spring:
+  - com.ash.drishti.modules.treasury_liquidity.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml
@@ -75,7 +82,7 @@ commands:                       # documented in README and GUIDE; this SDK pins 
   words: [TLQAC, TLQCP, TLQCF, TLQFN, TLQLD, TLQHQ, TLQRT]       # each a kind's record page and search word
   pivot-words: [TLQLDP, TLQCFP, TLQHQP]
   cli: treasury-liquidity                  # drishti.py treasury-liquidity kinds|lookup|build|verify|tally
-  functions: [liq_lcr_pct, liq_gap, liq_after_haircut]       # calc/functions.yaml
+  functions: [liq_lcr_pct, liq_gap, liq_after_haircut]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
   api:
     - GET /m/treasury-liquidity/api/<kind>/{id}
   genui: genui/tools.yaml

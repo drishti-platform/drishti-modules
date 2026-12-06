@@ -44,7 +44,7 @@ A set of seven kinds with a lens, a Home and BI models. Accounts, positions and 
 | Pivot presets | `TLQLDP` ladder by bucket, `TLQCFP` flows by category and status, `TLQHQP` hqla by level | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `treasury-liquidity` (`cli/treasury_liquidity_cli.py`) | built |
-| Calc functions | `liq_lcr_pct`, `liq_gap`, `liq_after_haircut` (`calc/functions.yaml`, plain arithmetic on supplied figures) | declared |
+| Calc functions | `liq_lcr_pct`, `liq_gap`, `liq_after_haircut` (Java `FunctionProvider` in `java/treasury-liquidity/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
 | GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 

@@ -127,15 +127,19 @@ python tools/drishti.py treasury-liquidity verify --only liquidity-account
 python tools/drishti.py treasury-liquidity tally cash-flow --by STATUS --sum AMOUNT_USD
 ```
 
-**Calc functions** (`calc/functions.yaml`; plain arithmetic on supplied figures, never a model; declared now and bound by the framework's calc seam):
+**Calc functions** (the module's Java `FunctionProvider`, `java/treasury-liquidity/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
 
-| Function | What | Example |
-|---|---|---|
-| `liq_lcr_pct(hqla, net_outflows)` | stock of liquid assets over net outflows, in percent (a check on the supplied ratio) | `liq_lcr_pct(NUMERATOR_USD, DENOMINATOR_USD)` |
-| `liq_gap(inflows, outflows)` | inflows minus outflows | `liq_gap(INFLOWS_USD, OUTFLOWS_USD)` |
-| `liq_after_haircut(value, haircut_pct)` | value after a supplied haircut | `liq_after_haircut(MARKET_VALUE_USD, HAIRCUT_PCT)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
 
-**Rachana:** no function of its own; flows join to accounts: `join cash-flow to liquidity-account on ACCOUNT_ID`.
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `liq_lcr_pct` | `hqla, net_outflows` | stock of liquid assets over net outflows, in percent (a check on the supplied ratio); null when net outflows is zero or either is missing | `liq_lcr_pct(NUMERATOR_USD, DENOMINATOR_USD)` | `liq_lcr_pct(120, 100) = 120` |
+| `liq_gap` | `inflows, outflows` | inflows minus outflows; null when either is missing | `liq_gap(INFLOWS_USD, OUTFLOWS_USD)` | `liq_gap(80, 120) = -40` |
+| `liq_after_haircut` | `value, haircut_pct` | value after a supplied haircut: value * (1 - haircut_pct / 100); null when either is missing | `liq_after_haircut(MARKET_VALUE_USD, HAIRCUT_PCT)` | `liq_after_haircut(1000, 15) = 850` |
+
+<!-- calc-functions:end -->
+
+**Rachana:** its functions are the calc functions above; flows join to accounts: `join cash-flow to liquidity-account on ACCOUNT_ID`.
 
 **API** (console proxy rules in `console/plugin.yaml`; no server part, so they reach the framework's generic record API):
 
