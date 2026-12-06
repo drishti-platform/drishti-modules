@@ -1,0 +1,137 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+"""The shared names and pom templates of the module folder standard (docs/MODULE_STANDARD.md).
+
+One home for what the generators (modgen, calcjava) write and the layout guard (test_module_layout) compares: the code name of an id, the
+camel-case class prefix, and the three pom files (the root parent, the module pom, the Java project pom).
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+MODULES = REPO / "modules"
+XML_HEADER = """<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Project Drishti · Any data. Any domain. One grammar.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL.
+
+  See the LICENSE file in the root of this repository for the full terms.
+-->
+"""
+PROJECT = ('<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
+           'xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">')
+
+
+def code(mid: str) -> str:
+    """The id as a code name (Java package, Python package base, CLI file): a hyphen is an underscore."""
+    return mid.replace("-", "_")
+
+
+def camel(mid: str) -> str:
+    return "".join(p.capitalize() for p in re.split(r"[-_]", mid))
+
+
+def sdk_pin() -> str:
+    return (REPO / "sdk.pin").read_text(encoding="utf-8").strip()
+
+
+def module_ids() -> list[str]:
+    return sorted(p.name for p in MODULES.iterdir() if p.is_dir() and (p / "module.yaml").is_file())
+
+
+def root_pom(pin: str, ids: list[str]) -> str:
+    mods = "\n".join(f"    <module>modules/{i}</module>" for i in ids)
+    return XML_HEADER + f"""<!-- The parent and aggregator of every module of this repository (docs/MODULE_STANDARD.md, section 7). Its parent is the framework's
+     drishti-module-parent at the version in sdk.pin (resolved from the SDK's Maven repository: mvn -s <home>/sdk/settings.xml ...). A module's pom
+     holds only its id and version. Build one module with: mvn -f modules/<id>/pom.xml verify -Ddrishti.home=<home>. Written by tools/modlib.py. -->
+{PROJECT}
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.ash.drishti</groupId>
+    <artifactId>drishti-module-parent</artifactId>
+    <version>{pin}</version>
+    <relativePath/>
+  </parent>
+  <groupId>com.ash.drishti.modules</groupId>
+  <artifactId>drishti-modules-parent</artifactId>
+  <version>1</version>
+  <packaging>pom</packaging>
+  <name>drishti-modules-parent</name>
+  <modules>
+{mods}
+  </modules>
+  <profiles>
+    <!-- a module folder with no java/ part: the .dmod content is the module folder itself and the packer packs it alone, with no jar option -->
+    <profile>
+      <id>content-module</id>
+      <activation>
+        <file><missing>${{basedir}}/java</missing></file>
+      </activation>
+      <properties>
+        <drishti.dmod.source>${{project.basedir}}</drishti.dmod.source>
+      </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>drishti-assemble</id>
+                <configuration>
+                  <arguments>
+                    <argument>-jar</argument><argument>${{drishti.server.jar}}</argument><argument>module</argument><argument>pack</argument>
+                    <argument>${{drishti.dmod.source}}</argument><argument>--out</argument><argument>${{project.build.directory}}/dmod</argument>
+                  </arguments>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>
+"""
+
+
+def module_pom(mid: str, ver: str, java: bool) -> str:
+    art = f"{mid}-module" if java else mid
+    mods = f"\n  <modules>\n    <module>java/{mid}</module>\n  </modules>" if java else ""
+    return XML_HEADER + f"""{PROJECT}
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.ash.drishti.modules</groupId><artifactId>drishti-modules-parent</artifactId><version>1</version><relativePath>../../pom.xml</relativePath></parent>
+  <artifactId>{art}</artifactId><version>{ver}</version><packaging>pom</packaging>{mods}
+</project>
+"""
+
+
+def java_pom(mid: str, ver: str) -> str:
+    return XML_HEADER + f"""{PROJECT}
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>com.ash.drishti.modules</groupId><artifactId>drishti-modules-parent</artifactId><version>1</version><relativePath>../../../../pom.xml</relativePath></parent>
+  <artifactId>{mid}</artifactId><version>{ver}</version><packaging>jar</packaging>
+  <build><plugins><plugin><groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId></plugin></plugins></build>
+</project>
+"""
+
+
+def write_poms(mid: str, ver: str) -> None:
+    base = MODULES / mid
+    java = (base / "java").is_dir()
+    (base / "pom.xml").write_text(module_pom(mid, ver, java), encoding="utf-8")
+    if java:
+        (base / "java" / mid / "pom.xml").write_text(java_pom(mid, ver), encoding="utf-8")
+    (REPO / "pom.xml").write_text(root_pom(sdk_pin(), module_ids()), encoding="utf-8")

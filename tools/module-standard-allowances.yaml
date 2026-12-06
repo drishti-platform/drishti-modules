@@ -1,0 +1,40 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The rules a module may still fail (<module>: [rule ids]). The list may only shrink: a test fails when an allowance is no longer needed or
+# when the total is above `ceiling`. A new module never gains a line here.
+format: 1
+ceiling: 147
+allow:
+  aml: [L03, L04, L08, L09, L12]
+  asset-management: [L03, L04, L08, L09, L10, L12]
+  cat-exposure: [L03, L04, L08, L09, L10, L12]
+  climate-and-emissions: [L04, L08, L09, L10, L11, L12]
+  clinical-trials: [L04, L08, L09, L11, L12]
+  compliance-controls: [L03, L04, L08, L09, L10, L12]
+  credit-portfolio: [L03, L04, L08, L09, L10, L12]
+  energy-analytics-py: [L04, L07, L08, L09, L10, L11, L12]
+  energy-markets: [L04, L08, L09, L10, L11, L12]
+  fcu: [L03, L04, L08, L09, L12]
+  fraud: [L03, L04, L08, L09, L12]
+  geography: [L04, L08, L09, L10, L11, L12]
+  hospital-operations: [L04, L08, L09, L11, L12]
+  insurance: [L04, L08, L09, L11, L12]
+  it-operations: [L04, L06, L08, L09, L10, L11, L12]
+  lab-operations: [L04, L08, L09, L11, L12]
+  limits: [L03, L04, L08, L09, L12]
+  payments: [L03, L04, L08, L09, L12]
+  private-markets: [L03, L04, L08, L09, L10, L12]
+  public-finance: [L04, L08, L09, L10, L11, L12]
+  public-health: [L04, L08, L09, L11, L12]
+  retail-sales: [L04, L06, L08, L09, L10, L12]
+  supply-chain: [L04, L08, L09, L10, L11, L12]
+  treasury-liquidity: [L03, L04, L08, L09, L10, L12]
+  watchlists: [L03, L04, L08, L09, L12]
+  workforce: [L04, L08, L09, L10, L11, L12]
