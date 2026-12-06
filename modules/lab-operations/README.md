@@ -42,7 +42,7 @@ How a laboratory is running: which samples came in, which assays and instruments
 
 ## Commands
 
-Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml`, `docs/genui-tools.yaml` and `cli/lab_operations_cli.py`; the pinned manifest has no field for calc functions or GenUI tools yet, so those two travel as documents in `docs/`).
+Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml` (the same names as the Java provider), `docs/genui-tools.yaml` and `cli/lab_operations_cli.py`; the calc functions are implemented by the module's Java `FunctionProvider` in `java/lab-operations/`; the pinned manifest has no field for GenUI tools yet, so those travel as a document in `docs/`).
 
 **Command-bar words (mnemonics).** Type the word, then an id, then `<GO>`. The landing page has no word of its own: open it with `module lab-operations` or the module switcher.
 
@@ -66,12 +66,16 @@ python tools/drishti.py lab-operations verify                      # keys, busin
 python <module-dir>/tools/generate_lab_operations.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
 ```
 
-**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model.
+**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model. They are implemented by the module's Java `FunctionProvider` (`java/lab-operations/`); a missing argument or a zero denominator gives null. The table is generated from the provider by `tools/calcjava.py`.
 
-| Function | Signature | Does | Example |
-|---|---|---|---|
-| `z_score` | `z_score(measured, target, sd)` | how many standard deviations a QC measurement is from its supplied target (arithmetic on supplied figures) | `z_score(MEASURED, TARGET, SD)` |
-| `tat_hours` | `tat_hours(received_ts, reported_ts)` | hours between two timestamps | `tat_hours(RECEIVED_TS, END_TS)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `z_score` | `measured, target, sd` | how many standard deviations a QC measurement is from its supplied target: (measured - target) / sd; null when sd is zero or any is missing | `z_score(MEASURED, TARGET, SD)` | `z_score(10.5, 10, 0.25) = 2` |
+| `tat_hours` | `received_ts, reported_ts` | hours from the received timestamp to the reported timestamp (negative when reversed); timestamps without an offset are read as UTC; null when either is missing or not a timestamp | `tat_hours(RECEIVED_TS, END_TS)` | `tat_hours('2026-03-01T08:00:00Z', '2026-03-01T14:30:00Z') = 6.5` |
+
+<!-- calc-functions:end -->
 
 Rachana example: `qc-result | filter RESULT = "FAIL" | group by INSTRUMENT_ID | count`
 

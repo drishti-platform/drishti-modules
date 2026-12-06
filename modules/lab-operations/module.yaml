@@ -36,6 +36,13 @@ packs:
   list: [lab-operations]
 data:
   needs: data/needs.yaml
+java:
+  jars:
+  - lab-operations.jar
+  lib: []
+  entry: com.ash.drishti.modules.lab_operations.LabOperationsModule
+  spring:
+  - com.ash.drishti.modules.lab_operations.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml
