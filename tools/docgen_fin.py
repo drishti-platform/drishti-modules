@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import json
 
+import calcjava
+
 from modgen_fin import read_rows
 
 MD_HEADER = """<!--
@@ -147,7 +149,7 @@ def readme(S, module) -> str:
           f"| Pivot presets | " + ", ".join(f"`{p['word']}` {p['title'].lower()}" for p in S["presets"]) + " | built (pivot source names confirmed at install) |",
           "| Console | routes, menu, Home cards; knowledge page and glossary | built |",
           f"| CLI | command group `{S['id']}` (`cli/{S['id'].replace('-', '_')}_cli.py`) | built |",
-          f"| Calc functions | " + ", ".join(f"`{c[0]}`" for c in S["calc"]) + " (`calc/functions.yaml`, plain arithmetic on supplied figures) | declared |",
+          f"| Calc functions | " + ", ".join(f"`{c[0]}`" for c in S["calc"]) + " (Java `FunctionProvider` in `java/" + S['id'] + "/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |",
           "| GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |",
           S["planned_row"], "",
           "## Commands and functions", "", "| Surface | What | Example |", "|---|---|---|",
@@ -253,8 +255,8 @@ def guide(S, module) -> str:
               f"`python tools/drishti.py cmd {K['mnemonic']} --filter \"{S['filter_examples'].get(k, K['id_field'] + '=' + K['example_id'])}\"`" for k, K in list(S["kinds"].items())[:3]) + ".", "",
          f"**CLI group `{S['id']}`** (`cli:` in `module.yaml`):", "", "```", f"{cli0} kinds", f"{cli0} lookup {k0} {ex0['example_id']} --json", f"{cli0} build --lake <folder>",
          f"{cli0} verify --only {k0}", f"{cli0} tally {S['tally'][0]} --by {S['tally'][1]}" + (f" --sum {S['tally'][2]}" if len(S['tally']) > 2 else ""), *S.get("cli_extra", {}).get("examples", []), "```", "",
-         "**Calc functions** (`calc/functions.yaml`; plain arithmetic on supplied figures, never a model; declared now and bound by the framework's calc seam):", "",
-         "| Function | What | Example |", "|---|---|---|", *[f"| `{c[1]}` | {c[2]} | `{c[3]}` |" for c in S["calc"]], "",
+         "**Calc functions** (the module's Java `FunctionProvider`, `java/" + S['id'] + "/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):", "",
+         calcjava.block(S['id']), "",
          f"**Rachana:** {S['rachana_text']}", "",
          "**API** (console proxy rules in `console/plugin.yaml`; no server part, so they reach the framework's generic record API):", "", "```",
          f"GET /m/{S['id']}/api/{k0}/{{id}}      ->  /api/v1/views/{k0}/{{id}}", "(every other kind of the module likewise)", "```", "",

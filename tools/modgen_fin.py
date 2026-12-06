@@ -11,7 +11,7 @@
 A module of this batch keeps one specification (``modules/<id>/tools/build_content.py``: kinds written as small field tables) and one
 seeded generator (``modules/<id>/tools/gen_<id>_sample.py``). ``run(S, module, gen)`` does, in order: the sample data (when absent),
 the module's documents (README, GUIDE, DATA_GUIDE, TUTORIAL) from the specification, then every generated file through ``modgen``, the
-CLI group with its checks, the GenUI tool suggestions, the calc functions and the ``commands:`` block of ``module.yaml``, and finally
+CLI group with its checks, the GenUI tool suggestions, the calc functions (read from the Java provider) and the ``commands:`` block of ``module.yaml``, and finally
 checks the sample against its own contracts (required fields, enums, ranges, links, four-eyes and order rules).
 
     python modules/<id>/tools/build_content.py [--regen]
@@ -27,6 +27,7 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+import calcjava
 import modgen
 from modgen import HEADER, dump, put
 
@@ -448,7 +449,7 @@ def commands_block(S: dict) -> str:
              f"  words: [{', '.join(words)}]       # each a kind's record page and search word",
              f"  pivot-words: [{', '.join(p['word'] for p in S['presets'])}]",
              f"  cli: {S['id']}                  # drishti.py {S['id']} kinds|lookup|build|verify|tally" + ("|" + "|".join(S["cli_extra"]["names"]) if S.get("cli_extra") else ""),
-             f"  functions: [{', '.join(c[0] for c in S['calc'])}]       # calc/functions.yaml",
+             f"  functions: [{', '.join(c[0] for c in S['calc'])}]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)",
              "  api:", *[f"    - GET /m/{S['id']}/api/<kind>/{{id}}"],
              "  genui: genui/tools.yaml"]
     return "\n".join(lines) + "\n"
@@ -548,6 +549,9 @@ def run(S: dict, module: Path, gen_module, argv=None) -> None:
     argv = argv if argv is not None else sys.argv[1:]
     modgen.contract = _build_contract
     defaults(S)
+    S["calc"] = calcjava.calc_tuples(S["id"])   # the Java FunctionProvider is the one home of the functions (java/<id>/..., tools/calcjava.py)
+    if not S["calc"]:
+        raise SystemExit(f"{S['id']}: no Java FunctionProvider with functions under java/")
     problems = check_words(S, module)
     if problems:
         raise SystemExit("\n".join(problems))
@@ -570,6 +574,8 @@ def run(S: dict, module: Path, gen_module, argv=None) -> None:
     my = module / "module.yaml"
     txt = my.read_text(encoding="utf-8").rstrip("\n") + "\n" + commands_block(S)
     my.write_text(txt, encoding="utf-8")
+    calcjava.scaffold(S["id"])        # java/<id>/ boilerplate, the two poms, the java: section of module.yaml (never the provider or its tests)
+    calcjava.docs([S["id"]], check=False)
     bad = check_sample(S, module)
     if bad:
         raise SystemExit("sample data problems:\n" + "\n".join(bad))
