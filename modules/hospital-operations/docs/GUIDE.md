@@ -84,7 +84,72 @@ hospital.facility | group by NAME | count
 | Kind browser | grid of each kind with an as-of date picker; sensitive columns masked |
 | Binding map (Admin, shared page) | kind, connector, table path, exists, rows, to confirm the lake is bound |
 
-## 8. Troubleshooting
+## 8. Commands
+
+Every word, group, function and endpoint the module exposes (all planned; declared in `module.yaml`, `console/plugin.yaml` and `cli/hospital_operations_cli.py`).
+
+**Command-bar words (mnemonics).** Type the word, then an id or a filter, then `<GO>`.
+
+| Word | Opens | Example |
+|---|---|---|
+| `HOSP` | the landing page (the module's home) | `HOSP` |
+| `HOFA` | the `facility` kind | `HOFA --filter "SPECIALTY=ICU"` |
+| `HOWD` | the `ward` kind | `HOWD --filter "business_date=2026-12-01"` |
+| `HOBC` | the `bed-census` kind | `HOBC --filter "business_date=2026-12-01"` |
+| `HOAD` | the `admission` kind | `HOAD --filter "business_date=2026-12-01"` |
+| `HOWT` | the `waiting-time` kind | `HOWT --filter "business_date=2026-12-01"` |
+| `HOTS` | the `theatre-session` kind | `HOTS --filter "business_date=2026-12-01"` |
+| `HOSF` | the `staffing` kind | `HOSF --filter "business_date=2026-12-01"` |
+
+**Command line** (the `hospital-operations` group, loaded from the installed module's `cli/`):
+
+```
+python tools/drishti.py hospital-operations generate --seed 1 --days 30   # synthetic JSONL (seeded)
+python tools/drishti.py hospital-operations build --lake lake.hospital          # JSONL -> Delta
+python tools/drishti.py hospital-operations verify                         # contracts
+python tools/drishti.py hospital-operations open                           # the landing page URL
+python tools/drishti.py cmd HOFA --filter "SPECIALTY=ICU"
+```
+
+**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model.
+
+| Function | Signature | Does | Example |
+|---|---|---|---|
+| `occupancy_pct` | `occupancy_pct(occupied, open)` | occupied beds over open beds, as a fraction | `occupancy_pct(BEDS_OCCUPIED, BEDS_OPEN)` |
+| `staffing_cover` | `staffing_cover(actual_fte, planned_fte)` | actual over planned FTE, as a fraction | `staffing_cover(ACTUAL_FTE, PLANNED_FTE)` |
+| `theatre_utilisation` | `theatre_utilisation(used_min, planned_min)` | minutes used over minutes planned | `theatre_utilisation(USED_MIN, PLANNED_MIN)` |
+
+Rachana example: `bed-census | group by WARD_ID | sum BEDS_OCCUPIED, BEDS_OPEN`
+
+Pivot presets: occupancy by facility and ward; waiting by specialty and pathway. BI measures:
+
+| Measure | Expression |
+|---|---|
+| Beds open | `sum(bed-census.BEDS_OPEN)` |
+| Beds occupied | `sum(bed-census.BEDS_OCCUPIED)` |
+| Occupancy % | `ratio(sum(bed-census.BEDS_OCCUPIED), sum(bed-census.BEDS_OPEN))` |
+| Waiting | `sum(waiting-time.WAITING_COUNT)` |
+| Staffing cover | `ratio(sum(staffing.ACTUAL_FTE), sum(staffing.PLANNED_FTE))` |
+| Theatre use | `ratio(sum(theatre-session.USED_MIN), sum(theatre-session.PLANNED_MIN))` |
+
+**API endpoints** (`/m/hospital-operations/api/...`, forwarded as the person to `/api/v1/hospital-operations/...`; read only):
+
+| Method and path | Returns |
+|---|---|
+| `GET /summary` | the landing page's figures |
+| `GET /kind/{kind}` | rows of a kind for a business date (`?date=`, `?filter=`); sensitive columns masked unless entitled |
+| `GET /kind/{kind}/{id}` | one record |
+
+Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/hospital-operations/kind/facility?date=2026-12-01"`
+
+**GenUI and MCP tools** (read only, declared in `genui/tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
+
+| Tool | Purpose |
+|---|---|
+| `hospital_flow` | occupancy, admissions and discharges for a facility and date |
+| `hospital_waits` | waiting list and over-target counts by specialty |
+
+## 9. Troubleshooting
 
 If a screen says "hospital.facility not found for date ...", the lake is not bound or no data exists on or before that date: run `verify`, then check the binding map. The module never invents data; a missing figure is reported as missing, with the data and attributes that were not found. Figures that would need a model are shown only as supplied.
 

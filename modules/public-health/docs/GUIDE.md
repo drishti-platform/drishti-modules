@@ -84,7 +84,67 @@ phealth.indicator | group by INDICATOR_CODE | count
 | Kind browser | grid of each kind with an as-of date picker; sensitive columns masked |
 | Binding map (Admin, shared page) | kind, connector, table path, exists, rows, to confirm the lake is bound |
 
-## 8. Troubleshooting
+## 8. Commands
+
+Every word, group, function and endpoint the module exposes (all planned; declared in `module.yaml`, `console/plugin.yaml` and `cli/public_health_cli.py`).
+
+**Command-bar words (mnemonics).** Type the word, then an id or a filter, then `<GO>`.
+
+| Word | Opens | Example |
+|---|---|---|
+| `PHEALTH` | the landing page (the module's home) | `PHEALTH` |
+| `PHIN` | the `indicator` kind | `PHIN --filter "COUNTRY_ISO2=CA"` |
+| `PHIV` | the `indicator-value` kind | `PHIV --filter "business_date=2026-12-01"` |
+| `PHSC` | the `surveillance-count` kind | `PHSC --filter "business_date=2026-12-01"` |
+| `PHVC` | the `vaccination` kind | `PHVC --filter "business_date=2026-12-01"` |
+
+**Command line** (the `public-health` group, loaded from the installed module's `cli/`):
+
+```
+python tools/drishti.py public-health generate --seed 1 --days 30   # synthetic JSONL (seeded)
+python tools/drishti.py public-health build --lake lake.phealth          # JSONL -> Delta
+python tools/drishti.py public-health verify                         # contracts
+python tools/drishti.py public-health open                           # the landing page URL
+python tools/drishti.py cmd PHIN --filter "COUNTRY_ISO2=CA"
+```
+
+**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model.
+
+| Function | Signature | Does | Example |
+|---|---|---|---|
+| `rate_per_100k` | `rate_per_100k(cases, population)` | cases per 100,000 people (needs a population supplied by the caller or an indicator) | `rate_per_100k(CASES, population)` |
+| `change_pct` | `change_pct(value, previous)` | relative change between two supplied values | `change_pct(VALUE, previous)` |
+
+Rachana example: `surveillance-count | filter DISEASE_CODE = "MEASLES" | group by COUNTRY_ISO2 | sum CASES`
+
+Pivot presets: cases by COUNTRY_ISO2 and WEEK_START; coverage by VACCINE_CODE and YEAR. BI measures:
+
+| Measure | Expression |
+|---|---|
+| Indicators | `count(indicator)` |
+| Indicator values | `count(indicator-value)` |
+| Cases | `sum(surveillance-count.CASES)` |
+| Deaths | `sum(surveillance-count.DEATHS)` |
+| Average coverage % | `avg(vaccination.COVERAGE_PCT)` |
+
+**API endpoints** (`/m/public-health/api/...`, forwarded as the person to `/api/v1/public-health/...`; read only):
+
+| Method and path | Returns |
+|---|---|
+| `GET /summary` | the landing page's figures |
+| `GET /kind/{kind}` | rows of a kind for a business date (`?date=`, `?filter=`); sensitive columns masked unless entitled |
+| `GET /kind/{kind}/{id}` | one record |
+
+Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/public-health/kind/indicator?date=2026-12-01"`
+
+**GenUI and MCP tools** (read only, declared in `genui/tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
+
+| Tool | Purpose |
+|---|---|
+| `phealth_indicator` | an indicator by country and period |
+| `phealth_cases` | weekly counts of a disease by region |
+
+## 9. Troubleshooting
 
 If a screen says "phealth.indicator not found for date ...", the lake is not bound or no data exists on or before that date: run `verify`, then check the binding map. The module never invents data; a missing figure is reported as missing, with the data and attributes that were not found. Figures that would need a model are shown only as supplied.
 

@@ -33,6 +33,70 @@ The insurer's book as supplied data: policies and what they cover, claims and th
 | Console parts | a browser for the kinds (grid and map, built only from Drishti Elements) |
 | Knowledge | glossary; README per kind |
 
+## Commands
+
+Every word, group, function and endpoint the module exposes (all planned; declared in `module.yaml`, `console/plugin.yaml` and `cli/insurance_cli.py`).
+
+**Command-bar words (mnemonics).** Type the word, then an id or a filter, then `<GO>`.
+
+| Word | Opens | Example |
+|---|---|---|
+| `INSBOOK` | the landing page (the module's home) | `INSBOOK` |
+| `INPL` | the `policy` kind | `INPL --filter "LINE_OF_BUSINESS=PROPERTY"` |
+| `INEX` | the `exposure` kind | `INEX --filter "business_date=2026-12-01"` |
+| `INCL` | the `claim` kind | `INCL --filter "business_date=2026-12-01"` |
+| `INCM` | the `claim-movement` kind | `INCM --filter "business_date=2026-12-01"` |
+| `INTR` | the `treaty` kind | `INTR --filter "business_date=2026-12-01"` |
+| `INLT` | the `loss-triangle` kind | `INLT --filter "business_date=2026-12-01"` |
+
+**Command line** (the `insurance` group, loaded from the installed module's `cli/`):
+
+```
+python tools/drishti.py insurance generate --seed 1 --days 30   # synthetic JSONL (seeded)
+python tools/drishti.py insurance build --lake lake.insurance          # JSONL -> Delta
+python tools/drishti.py insurance verify                         # contracts
+python tools/drishti.py insurance open                           # the landing page URL
+python tools/drishti.py cmd INPL --filter "LINE_OF_BUSINESS=PROPERTY"
+```
+
+**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model.
+
+| Function | Signature | Does | Example |
+|---|---|---|---|
+| `loss_ratio` | `loss_ratio(incurred, premium)` | supplied incurred over supplied premium, as a fraction (an observed ratio, not a forecast) | `loss_ratio(AMOUNT, GROSS_PREMIUM)` |
+| `age_to_age` | `age_to_age(cell, previous_cell)` | the observed ratio of a triangle cell to the one before it in the same row; no factor is selected or projected | `age_to_age(AMOUNT, previous)` |
+| `cumulate` | `cumulate(amount)` | running total of supplied movements along a period | `cumulate(AMOUNT)` |
+
+Rachana example: `loss-triangle | filter BASIS = "PAID" | pivot ACCIDENT_PERIOD by DEVELOPMENT_PERIOD sum AMOUNT`
+
+Pivot presets: triangle by ACCIDENT_PERIOD and DEVELOPMENT_PERIOD; claims by LINE_OF_BUSINESS and STATUS. BI measures:
+
+| Measure | Expression |
+|---|---|
+| Policies | `count(policy)` |
+| Gross premium | `sum(policy.GROSS_PREMIUM)` |
+| Sum insured | `sum(exposure.INSURED_VALUE)` |
+| Claims | `count(claim)` |
+| Paid | `sum(claim-movement.AMOUNT where MOVEMENT_TYPE in ("PAID_INDEMNITY","PAID_EXPENSE"))` |
+| Triangle amount | `sum(loss-triangle.AMOUNT)` |
+
+**API endpoints** (`/m/insurance/api/...`, forwarded as the person to `/api/v1/insurance/...`; read only):
+
+| Method and path | Returns |
+|---|---|
+| `GET /summary` | the landing page's figures |
+| `GET /kind/{kind}` | rows of a kind for a business date (`?date=`, `?filter=`); sensitive columns masked unless entitled |
+| `GET /kind/{kind}/{id}` | one record |
+
+Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/insurance/kind/policy?date=2026-12-01"`
+
+**GenUI and MCP tools** (read only, declared in `genui/tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
+
+| Tool | Purpose |
+|---|---|
+| `insurance_claims` | claims and movements by line, period or policy |
+| `insurance_triangle` | a paid or incurred triangle of supplied movements |
+
 ## Dependencies
 
 - **Framework:** the pinned SDK (`kernel`, `rachana`, `contracts`, `elements`); the delta connector; Elements charts and maps (vendored, no CDN).

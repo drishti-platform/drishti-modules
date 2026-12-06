@@ -33,6 +33,67 @@ How a laboratory is running: which samples came in, which assays and instruments
 | Console parts | a browser for the kinds (grid and map, built only from Drishti Elements) |
 | Knowledge | glossary; README per kind |
 
+## Commands
+
+Every word, group, function and endpoint the module exposes (all planned; declared in `module.yaml`, `console/plugin.yaml` and `cli/lab_operations_cli.py`).
+
+**Command-bar words (mnemonics).** Type the word, then an id or a filter, then `<GO>`.
+
+| Word | Opens | Example |
+|---|---|---|
+| `LAB` | the landing page (the module's home) | `LAB` |
+| `LBIN` | the `instrument` kind | `LBIN --filter "STATUS=IN_PROCESS"` |
+| `LBAS` | the `assay` kind | `LBAS --filter "business_date=2026-12-01"` |
+| `LBSM` | the `sample` kind | `LBSM --filter "business_date=2026-12-01"` |
+| `LBRN` | the `run` kind | `LBRN --filter "business_date=2026-12-01"` |
+| `LBQC` | the `qc-result` kind | `LBQC --filter "business_date=2026-12-01"` |
+
+**Command line** (the `lab-operations` group, loaded from the installed module's `cli/`):
+
+```
+python tools/drishti.py lab-operations generate --seed 1 --days 30   # synthetic JSONL (seeded)
+python tools/drishti.py lab-operations build --lake lake.lab          # JSONL -> Delta
+python tools/drishti.py lab-operations verify                         # contracts
+python tools/drishti.py lab-operations open                           # the landing page URL
+python tools/drishti.py cmd LBIN --filter "STATUS=IN_PROCESS"
+```
+
+**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model.
+
+| Function | Signature | Does | Example |
+|---|---|---|---|
+| `z_score` | `z_score(measured, target, sd)` | how many standard deviations a QC measurement is from its supplied target (arithmetic on supplied figures) | `z_score(MEASURED, TARGET, SD)` |
+| `tat_hours` | `tat_hours(received_ts, reported_ts)` | hours between two timestamps | `tat_hours(RECEIVED_TS, END_TS)` |
+
+Rachana example: `qc-result | filter RESULT = "FAIL" | group by INSTRUMENT_ID | count`
+
+Pivot presets: samples by SAMPLE_TYPE and STATUS; QC results by INSTRUMENT_ID and RESULT. BI measures:
+
+| Measure | Expression |
+|---|---|
+| Samples | `count(sample)` |
+| Runs | `count(run)` |
+| Samples in runs | `sum(run.SAMPLE_COUNT)` |
+| QC results | `count(qc-result)` |
+| QC fails | `count(qc-result where RESULT = "FAIL")` |
+
+**API endpoints** (`/m/lab-operations/api/...`, forwarded as the person to `/api/v1/lab-operations/...`; read only):
+
+| Method and path | Returns |
+|---|---|
+| `GET /summary` | the landing page's figures |
+| `GET /kind/{kind}` | rows of a kind for a business date (`?date=`, `?filter=`); sensitive columns masked unless entitled |
+| `GET /kind/{kind}/{id}` | one record |
+
+Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/lab-operations/kind/instrument?date=2026-12-01"`
+
+**GenUI and MCP tools** (read only, declared in `genui/tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
+
+| Tool | Purpose |
+|---|---|
+| `lab_throughput` | samples received, runs and turnaround by assay and date |
+| `lab_qc` | QC results of an instrument and assay with their z-scores |
+
 ## Dependencies
 
 - **Framework:** the pinned SDK (`kernel`, `rachana`, `contracts`, `elements`); the delta connector; Elements charts and maps (vendored, no CDN).

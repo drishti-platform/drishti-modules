@@ -33,6 +33,66 @@ The public registry of clinical studies, their sites and arms, plus the enrolmen
 | Console parts | a browser for the kinds (grid and map, built only from Drishti Elements) |
 | Knowledge | glossary; README per kind |
 
+## Commands
+
+Every word, group, function and endpoint the module exposes (all planned; declared in `module.yaml`, `console/plugin.yaml` and `cli/clinical_trials_cli.py`).
+
+**Command-bar words (mnemonics).** Type the word, then an id or a filter, then `<GO>`.
+
+| Word | Opens | Example |
+|---|---|---|
+| `TRIALS` | the landing page (the module's home) | `TRIALS` |
+| `CTST` | the `study` kind | `CTST --filter "PHASE=PHASE3"` |
+| `CTSI` | the `site` kind | `CTSI --filter "business_date=2026-12-01"` |
+| `CTAR` | the `arm` kind | `CTAR --filter "business_date=2026-12-01"` |
+| `CTEN` | the `enrolment` kind | `CTEN --filter "business_date=2026-12-01"` |
+
+**Command line** (the `clinical-trials` group, loaded from the installed module's `cli/`):
+
+```
+python tools/drishti.py clinical-trials generate --seed 1 --days 30   # synthetic JSONL (seeded)
+python tools/drishti.py clinical-trials build --lake lake.trials          # JSONL -> Delta
+python tools/drishti.py clinical-trials verify                         # contracts
+python tools/drishti.py clinical-trials open                           # the landing page URL
+python tools/drishti.py cmd CTST --filter "PHASE=PHASE3"
+```
+
+**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model.
+
+| Function | Signature | Does | Example |
+|---|---|---|---|
+| `enrolment_pct` | `enrolment_pct(enrolled, target)` | enrolled over target, as a fraction (null when the target is missing) | `enrolment_pct(ENROLLED, SITE_TARGET)` |
+| `days_to_completion` | `days_to_completion(primary_completion_date, as_of)` | days from the business date to the registered primary completion date (negative when past) | `days_to_completion(PRIMARY_COMPLETION_DATE, business_date)` |
+
+Rachana example: `study | filter STATUS = "RECRUITING" | group by PHASE | count`
+
+Pivot presets: studies by PHASE and STATUS; enrolled against target by COUNTRY_ISO2. BI measures:
+
+| Measure | Expression |
+|---|---|
+| Studies | `count(study)` |
+| Sites | `count(site)` |
+| Enrolled | `sum(enrolment.ENROLLED)` |
+| Site target | `sum(enrolment.SITE_TARGET)` |
+| Enrolment % | `ratio(sum(enrolment.ENROLLED), sum(enrolment.SITE_TARGET))` |
+
+**API endpoints** (`/m/clinical-trials/api/...`, forwarded as the person to `/api/v1/clinical-trials/...`; read only):
+
+| Method and path | Returns |
+|---|---|
+| `GET /summary` | the landing page's figures |
+| `GET /kind/{kind}` | rows of a kind for a business date (`?date=`, `?filter=`); sensitive columns masked unless entitled |
+| `GET /kind/{kind}/{id}` | one record |
+
+Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/clinical-trials/kind/study?date=2026-12-01"`
+
+**GenUI and MCP tools** (read only, declared in `genui/tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
+
+| Tool | Purpose |
+|---|---|
+| `trials_find` | find studies by condition, phase, status, sponsor or country |
+| `trials_recruitment` | enrolment against target for a study, by site |
+
 ## Dependencies
 
 - **Framework:** the pinned SDK (`kernel`, `rachana`, `contracts`, `elements`); the delta connector; Elements charts and maps (vendored, no CDN).
