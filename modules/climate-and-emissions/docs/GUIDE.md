@@ -1,0 +1,94 @@
+<!--
+  Project Drishti · Any data. Any domain. One grammar.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL.
+
+  See the LICENSE file in the root of this repository for the full terms.
+-->
+# climate-and-emissions: guide
+
+> **Planned design.** Commands, settings and screens are the intended shape and will be corrected when the module is coded.
+> Locations come from your app's `.ini` or environment variables, never from fixed folders.
+
+## 1. Prepare your environment
+
+A Drishti install (`DRISHTI_HOME`), a running server and a lake section:
+
+```ini
+[lake.climate]
+root = ${site.dir}/lakes/climate
+```
+
+## 2. Install
+
+**UI:** Admin, Modules, Available, `climate-and-emissions`, Install (`geography` is installed with it). **CLI:**
+
+```
+python tools/drishti.py module install --file climate-and-emissions-0.1.0.dmod
+python tools/drishti.py module list
+```
+
+## 3. Enable per user
+
+Entitle roles (Admin, Modules, climate-and-emissions, Roles); each entitled user activates it. Financed and corporate emissions are
+customer data: give them to a narrower role than the public inventories (row rules by portfolio are planned).
+
+## 4. Configure through the app's `.ini`
+
+```ini
+[module.climate-and-emissions]
+enabled        = true
+lake           = lake.climate
+public-years   = 2000-2024          # years of country and sector inventories to load
+asset-sectors  = power,steel,cement,oil-gas   # Climate TRACE sectors to load (asset data is large)
+gwp-basis      = supplied           # only 'supplied': CO2e is taken as given, never converted
+```
+
+## 5. Load the data
+
+```
+python tools/drishti.py module data climate-and-emissions build --lake lake.climate       # JSONL -> Delta
+python tools/drishti.py module data climate-and-emissions refresh --source edgar
+python tools/drishti.py module data climate-and-emissions load --kind financed-emission --file financed.jsonl --date 2026-12-31
+python tools/drishti.py module data climate-and-emissions verify
+```
+
+Your own corporate and financed emissions are JSONL in the layout of the DATA_GUIDE; `load` writes them to the lake for the date given.
+
+## 6. Use it
+
+**UI.** Open the Climate home: choose a gas, sector and year; the map colours countries (or admin-1 regions) by the supplied total;
+click a country for its sector split. The hazard map shows the supplied rating per peril and scenario. The financed-emissions table
+groups by sector, asset class and portfolio and sums what was supplied; the data-quality score is shown beside the sum.
+
+**CLI (planned mnemonics):**
+
+```
+python tools/drishti.py cmd CLEC --filter "COUNTRY_ISO2=CA,GAS=CO2E,YEAR=2023"
+python tools/drishti.py cmd CLHZ --filter "COUNTRY_ISO2=US,PERIL=flood"
+python tools/drishti.py cmd CLFE --filter "PORTFOLIO_ID=CORP-BOOK" --pivot SECTOR
+```
+
+**Rachana (planned):** `join financed-emission to geography.country on COUNTRY_ISO2`.
+
+## 7. Screens it adds
+
+| Screen | Purpose |
+|---|---|
+| Climate home (landing) | emissions map, top sectors, hazard map, financed-emissions table |
+| Emissions explorer | pivot of country, sector and asset emissions with as-of year |
+| Financed emissions | portfolio view by sector and asset class, with coverage (share of exposure that has a supplied figure) |
+
+## 8. Troubleshooting
+
+"No supplied value" means the row, year or attribute was not in the data: the message names what was not found (for example
+`corporate-emission SCOPE3_CATEGORY 11 for PARTY_ID ...`). Drishti does not fill gaps. If `climate.hazard-zone` is not found, run
+`verify` and check the binding map. The module never estimates, converts or extrapolates.
+
+## Landing page (planned; framework support comes in i9f)
+
+`landing: home:climate-overview`. UI: pick the module in the switcher. Command line: `module climate-and-emissions`. If it is not
+installed, not entitled or not activated for you, you are told which, and nothing opens.
