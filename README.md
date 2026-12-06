@@ -67,6 +67,8 @@ Documents come first: a module's three documents are written and reviewed before
   from here, by version, in its distribution file; its build fetches the `.dmod` files into the application's own module folder.
 - **The Shell** is the framework's empty distribution. An administrator installs modules from a catalogue release into the running
   server (no restart); each user then activates the modules they are entitled to. Activating a module activates what it requires.
+- Every module declares a `landing:` entry in `module.yaml` (the Sutra, route or Home that opens first); `module <id>` or the UI module
+  switcher opens it, respecting per-user activation and entitlements (planned; framework support comes in i9f).
 - Both kinds use the same `.dmod` and the same install, enable and entitlement model.
 
 ## Modules in this repository
