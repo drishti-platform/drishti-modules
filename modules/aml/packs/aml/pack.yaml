@@ -1,0 +1,186 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+pack: aml
+domain: aml
+version: "0.1.0"
+code: AML
+title: Anti-money laundering
+description: "Transaction monitoring data, alerts, cases, customer risk ratings and the SAR/STR workflow; scores and alerts are shown as supplied"
+kinds: [aml-customer, aml-account, aml-transaction, aml-alert, aml-case, aml-case-decision, aml-report]
+sutras: sutras
+mnemonics:
+  AMLCU:
+    kind: aml-customer
+    label: AML customer
+  AMLAC:
+    kind: aml-account
+    label: AML account
+  AMLTX:
+    kind: aml-transaction
+    label: AML transaction
+  AMLAL:
+    kind: aml-alert
+    label: AML alert
+  AMLCS:
+    kind: aml-case
+    label: AML case
+  AMLDC:
+    kind: aml-case-decision
+    label: Case decision
+  AMLRP:
+    kind: aml-report
+    label: Suspicious activity report
+graph:
+  id-patterns:
+    - {pattern: ^ACU-, kind: aml-customer}
+    - {pattern: ^AAC-, kind: aml-account}
+    - {pattern: ^ATX-, kind: aml-transaction}
+    - {pattern: ^AAL-, kind: aml-alert}
+    - {pattern: ^ACS-, kind: aml-case}
+    - {pattern: ^ADC-, kind: aml-case-decision}
+    - {pattern: ^ARP-, kind: aml-report}
+  fields:
+    CUSTOMER_ID:
+      kind: aml-customer
+      label: Customer id
+    ACCOUNT_ID:
+      kind: aml-account
+      label: Account id
+    CASE_ID:
+      kind: aml-case
+      label: Case id
+  badges: {}
+connectors:
+  aml-store:
+    plugin: delta
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds: [aml-customer, aml-account, aml-transaction, aml-alert, aml-case, aml-case-decision, aml-report]
+    settings:
+      layout:
+        aml-customer:
+          search: true
+        aml-account:
+          search: true
+        aml-transaction:
+          search: true
+        aml-alert:
+          search: true
+        aml-case:
+          search: true
+        aml-case-decision:
+          search: true
+        aml-report:
+          search: true
+      lake: aml
+      lake-tables: "aml.aml-customer,aml.aml-account,aml.aml-transaction,aml.aml-alert,aml.aml-case,aml.aml-case-decision,aml.aml-report"
+      mode.aml-customer: effective
+      mode.aml-account: effective
+      mode.aml-transaction: effective
+      mode.aml-alert: effective
+      mode.aml-case: effective
+      mode.aml-case-decision: effective
+      mode.aml-report: effective
+lake:
+  tables:
+    aml.aml-customer:
+      id: CUSTOMER_ID
+      promote: [CUSTOMER_ID, NAME, CUSTOMER_TYPE, COUNTRY_ISO2, REGION, SEGMENT, ONBOARDED_ON, RISK_RATING]
+      retention: 40
+    aml.aml-account:
+      id: ACCOUNT_ID
+      promote: [ACCOUNT_ID, CUSTOMER_ID, ACCOUNT_TYPE, CURRENCY, OPENED_ON, STATUS, BRANCH_COUNTRY, ACCOUNT_NUMBER]
+      retention: 40
+    aml.aml-transaction:
+      id: TXN_ID
+      promote: [TXN_ID, ACCOUNT_ID, TXN_TYPE, DIRECTION, AMOUNT, CURRENCY, AMOUNT_USD, COUNTERPARTY_NAME]
+      retention: 400
+    aml.aml-alert:
+      id: ALERT_ID
+      promote: [ALERT_ID, CUSTOMER_ID, ACCOUNT_ID, REGION, SCENARIO, SCORE, SEVERITY, STATUS]
+      retention: 400
+    aml.aml-case:
+      id: CASE_ID
+      promote: [CASE_ID, CUSTOMER_ID, REGION, OWNER_ID, STATUS, PRIORITY, ALERT_COUNT, TOTAL_AMOUNT_USD]
+      retention: 400
+    aml.aml-case-decision:
+      id: DECISION_ID
+      promote: [DECISION_ID, CASE_ID, DECISION_TYPE, MAKER_ID, CHECKER_ID, DECISION_STATUS, RATIONALE]
+      retention: 400
+    aml.aml-report:
+      id: REPORT_ID
+      promote: [REPORT_ID, CASE_ID, REPORT_TYPE, JURISDICTION, REGULATOR, FILED_ON, STATUS, PREPARER_ID]
+      retention: 400
+routes:
+  aml-customer: aml-store
+  aml-account: aml-store
+  aml-transaction: aml-store
+  aml-alert: aml-store
+  aml-case: aml-store
+  aml-case-decision: aml-store
+  aml-report: aml-store
+form:
+  aml-customer:
+    - {path: CUSTOMER_ID, label: Customer id, type: id, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Identity}
+    - {path: CUSTOMER_TYPE, label: Customer type, type: enum, group: Identity}
+    - {path: COUNTRY_ISO2, label: Country iso2, type: text, group: Detail}
+    - {path: REGION, label: Region, type: enum, group: Detail}
+    - {path: SEGMENT, label: Segment, type: enum, group: Detail}
+  aml-account:
+    - {path: ACCOUNT_ID, label: Account id, type: id, group: Identity}
+    - {path: CUSTOMER_ID, label: Customer id, type: id, group: Identity}
+    - {path: ACCOUNT_TYPE, label: Account type, type: enum, group: Identity}
+    - {path: CURRENCY, label: Currency, type: text, group: Detail}
+    - {path: OPENED_ON, label: Opened on, type: date, group: Detail}
+    - {path: STATUS, label: Status, type: enum, group: Detail}
+  aml-transaction:
+    - {path: TXN_ID, label: Txn id, type: id, group: Identity}
+    - {path: ACCOUNT_ID, label: Account id, type: id, group: Identity}
+    - {path: TXN_TS, label: Txn ts, type: text, group: Identity}
+    - {path: TXN_TYPE, label: Txn type, type: enum, group: Detail}
+    - {path: DIRECTION, label: Direction, type: enum, group: Detail}
+    - {path: AMOUNT, label: Amount, type: number, group: Detail}
+  aml-alert:
+    - {path: ALERT_ID, label: Alert id, type: id, group: Identity}
+    - {path: CUSTOMER_ID, label: Customer id, type: id, group: Identity}
+    - {path: ACCOUNT_ID, label: Account id, type: id, group: Identity}
+    - {path: REGION, label: Region, type: enum, group: Detail}
+    - {path: SCENARIO, label: Scenario, type: enum, group: Detail}
+    - {path: SCORE, label: Score, type: number, group: Detail}
+  aml-case:
+    - {path: CASE_ID, label: Case id, type: id, group: Identity}
+    - {path: CUSTOMER_ID, label: Customer id, type: id, group: Identity}
+    - {path: REGION, label: Region, type: enum, group: Identity}
+    - {path: OPENED_AT, label: Opened at, type: text, group: Detail}
+    - {path: OWNER_ID, label: Owner id, type: text, group: Detail}
+    - {path: STATUS, label: Status, type: enum, group: Detail}
+  aml-case-decision:
+    - {path: DECISION_ID, label: Decision id, type: id, group: Identity}
+    - {path: CASE_ID, label: Case id, type: id, group: Identity}
+    - {path: DECISION_TYPE, label: Decision type, type: enum, group: Identity}
+    - {path: MAKER_ID, label: Maker id, type: text, group: Detail}
+    - {path: MADE_AT, label: Made at, type: text, group: Detail}
+    - {path: CHECKER_ID, label: Checker id, type: text, group: Detail}
+  aml-report:
+    - {path: REPORT_ID, label: Report id, type: id, group: Identity}
+    - {path: CASE_ID, label: Case id, type: id, group: Identity}
+    - {path: REPORT_TYPE, label: Report type, type: enum, group: Identity}
+    - {path: JURISDICTION, label: Jurisdiction, type: text, group: Detail}
+    - {path: REGULATOR, label: Regulator, type: text, group: Detail}
+    - {path: FILED_ON, label: Filed on, type: date, group: Detail}
+console:
+  examples:
+    - "['AMLCU ACU-000001', 'AML customer ACU-000001']"
+    - "['AMLAC AAC-0000001', 'AML account AAC-0000001']"
+    - "['AMLTX ATX-20261123-00001', 'AML transaction ATX-20261123-00001 (CARD)']"
+    - "['AMLAL AAL-000004', 'AML alert AAL-000004 (HIGH_RISK_JURISDICTION)']"
+    - "['AMLCS ACS-000002', 'AML case ACS-000002 (INV-04)']"
+    - "['AMLDC ADC-000003', 'Case decision ADC-000003 (REQUEST_INFO)']"
+    - "['AMLRP ARP-000001', 'Suspicious activity report ARP-000001 (Synthetic financial intelligence unit)']"

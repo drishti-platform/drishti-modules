@@ -1,0 +1,81 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: aml-alert
+version: 1
+libraries: ["core@1"]
+description: "An alert raised by the monitoring engine, with its score as the engine supplied it and its state in the review."
+doc:
+  summary: "An alert raised by the monitoring engine, with its score as the engine supplied it and its state in the review."
+  description: "An alert raised by the monitoring engine, with its score as the engine supplied it and its state in the review. One row per aml alert per business date, keyed by ALERT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/aml-alert/AAL-000004, AMLAL AAL-000004]
+  category: Anti-money laundering
+  tags: [aml, aml-alert, record]
+  use-when: "You have one aml alert (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One aml-alert record; the page reads ALERT_ID, CUSTOMER_ID, ACCOUNT_ID, REGION, SCENARIO, SCORE, SEVERITY, RAISED_AT and more."
+    sample-row:
+      ALERT_ID: AAL-000004
+      CUSTOMER_ID: ACU-000011
+      ACCOUNT_ID: AAC-0000017
+      REGION: LATAM
+      SCENARIO: HIGH_RISK_JURISDICTION
+      SCORE: 95.2
+      SEVERITY: CRITICAL
+      RAISED_AT: "2026-11-23T15:27:00Z"
+      STATUS: LINKED_TO_CASE
+      TXN_COUNT: 39
+      TOTAL_AMOUNT_USD: 168624.59
+      ENGINE: monitor-b
+      CASE_ID: ACS-000001
+      business_date: "2026-11-23"
+  example: AMLAL AAL-000004
+  see-also: [aml-case, aml-transaction]
+  keywords: [aml, aml-alert]
+  since: "0.1.0"
+match:
+  kind: aml-alert
+  priority: 10
+title:
+  pill: Anti-money laundering · AML alert
+  id: $.ALERT_ID
+  with: $.SCENARIO
+strip:
+  - {label: Region, bind: $.REGION, emphasis: true}
+  - {label: Scenario, bind: $.SCENARIO}
+  - {label: Score, bind: $.SCORE, fmt: amount2}
+  - {label: Severity, bind: $.SEVERITY}
+  - {label: Status, bind: $.STATUS}
+panels:
+  - id: detail
+    kind: kv
+    title: AML alert
+    columns:
+      - {label: Alert id, bind: $.ALERT_ID}
+      - {label: Customer id, bind: $.CUSTOMER_ID}
+      - {label: Account id, bind: $.ACCOUNT_ID}
+      - {label: Region, bind: $.REGION}
+      - {label: Scenario, bind: $.SCENARIO}
+      - {label: Score, bind: $.SCORE}
+      - {label: Severity, bind: $.SEVERITY}
+      - {label: Raised at, bind: $.RAISED_AT}
+      - {label: Status, bind: $.STATUS}
+      - {label: Txn count, bind: $.TXN_COUNT}
+      - {label: Total amount usd, bind: $.TOTAL_AMOUNT_USD}
+      - {label: Engine, bind: $.ENGINE}
+      - {label: Case id, bind: $.CASE_ID}
+      - {label: List entry ref, bind: $.LIST_ENTRY_REF}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

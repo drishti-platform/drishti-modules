@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: alert-review
+version: "1.0.0"
+title: Alert review
+description: "Alerts by scenario, severity, status and region, with the engine's scores as supplied."
+tags: [aml]
+tables:
+  alerts:
+    table: bi.aml_aml_alert
+    role: fact
+measures:
+  Alerts:
+    expr: count(alerts)
+    description: How many alerts.
+  Alert amount (USD):
+    expr: sum(alerts.TOTAL_AMOUNT_USD)
+    format: amount0
+    description: Sum of the covered amounts as supplied.
+  Average score:
+    expr: avg(alerts.SCORE)
+    description: "The simple average of the engine's scores, as supplied; not a new score."

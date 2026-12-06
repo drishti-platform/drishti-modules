@@ -1,0 +1,32 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# GenUI / MCP tool suggestions of the aml module (read only; offered as sajhamcpserver plugin tools; the reader's own roles, row rules and masks apply).
+tools:
+  - name: aml_alert_review
+    about: "an alert with its score as supplied, its scenario and linked case"
+    access: read
+    calls: "GET /api/v1/views/{kind}/{id}"
+    kinds: [aml-alert, aml-case]
+    mask-sensitive: true
+    audit: every-view
+  - name: aml_case_status
+    about: "a case, its decisions and who made and checked them"
+    access: read
+    calls: "GET /api/v1/views/{kind}/{id}"
+    kinds: [aml-case, aml-case-decision, aml-report]
+    mask-sensitive: true
+    audit: every-view
+  - name: aml_customer_view
+    about: "a customer's rating as supplied and their accounts (masked)"
+    access: read
+    calls: "GET /api/v1/views/{kind}/{id}"
+    kinds: [aml-customer, aml-account]
+    mask-sensitive: true
+    audit: every-view

@@ -1,0 +1,28 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+edition: aml
+title: Drishti AML
+description: "Alerts, cases and reports as the monitoring engine and the case system supply them. Nothing is scored here; personal data is masked and every view is audited"
+menus:
+  top: [aml, views, bi, admin, help]
+  views: [terminal, search, forms, functions, datamap, data, reports]
+  help: [help-centre, knowledge, about]
+  footer: [help, about, release-notes]
+  placeholder: "AMLAL <alert id>, AMLCS <case id>, AMLCU <customer id>  then <GO>"
+home:
+  home: aml
+  sections:
+    stats: off
+    grammar: off
+    pipeline: off
+    capabilities: off
+    views: off
+quality:
+  stale-days: 3

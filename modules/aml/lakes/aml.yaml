@@ -1,0 +1,63 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: aml
+format: delta
+defaults:
+  load-mode: overwrite-dates
+tables:
+  aml.aml-customer:
+    uri: "${lake.root}/aml/aml-customer"
+    format: delta
+    contract: "aml-customer@1"
+    id: CUSTOMER_ID
+    promote: [CUSTOMER_ID, NAME, CUSTOMER_TYPE, COUNTRY_ISO2, REGION, SEGMENT, ONBOARDED_ON, RISK_RATING]
+    retention: 40
+  aml.aml-account:
+    uri: "${lake.root}/aml/aml-account"
+    format: delta
+    contract: "aml-account@1"
+    id: ACCOUNT_ID
+    promote: [ACCOUNT_ID, CUSTOMER_ID, ACCOUNT_TYPE, CURRENCY, OPENED_ON, STATUS, BRANCH_COUNTRY, ACCOUNT_NUMBER]
+    retention: 40
+  aml.aml-transaction:
+    uri: "${lake.root}/aml/aml-transaction"
+    format: delta
+    contract: "aml-transaction@1"
+    id: TXN_ID
+    promote: [TXN_ID, ACCOUNT_ID, TXN_TYPE, DIRECTION, AMOUNT, CURRENCY, AMOUNT_USD, COUNTERPARTY_NAME]
+    retention: 400
+  aml.aml-alert:
+    uri: "${lake.root}/aml/aml-alert"
+    format: delta
+    contract: "aml-alert@1"
+    id: ALERT_ID
+    promote: [ALERT_ID, CUSTOMER_ID, ACCOUNT_ID, REGION, SCENARIO, SCORE, SEVERITY, STATUS]
+    retention: 400
+  aml.aml-case:
+    uri: "${lake.root}/aml/aml-case"
+    format: delta
+    contract: "aml-case@1"
+    id: CASE_ID
+    promote: [CASE_ID, CUSTOMER_ID, REGION, OWNER_ID, STATUS, PRIORITY, ALERT_COUNT, TOTAL_AMOUNT_USD]
+    retention: 400
+  aml.aml-case-decision:
+    uri: "${lake.root}/aml/aml-case-decision"
+    format: delta
+    contract: "aml-case-decision@1"
+    id: DECISION_ID
+    promote: [DECISION_ID, CASE_ID, DECISION_TYPE, MAKER_ID, CHECKER_ID, DECISION_STATUS, RATIONALE]
+    retention: 400
+  aml.aml-report:
+    uri: "${lake.root}/aml/aml-report"
+    format: delta
+    contract: "aml-report@1"
+    id: REPORT_ID
+    promote: [REPORT_ID, CASE_ID, REPORT_TYPE, JURISDICTION, REGULATOR, FILED_ON, STATUS, PREPARER_ID]
+    retention: 400

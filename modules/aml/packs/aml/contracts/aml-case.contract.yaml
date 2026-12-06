@@ -1,0 +1,103 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: aml-case
+mnemonic: AMLCS
+pack: aml
+version: "1.0"
+class: fundamental
+status: active
+title: AML case
+description: "An investigation of a customer, grouping alerts, with its owner, priority and outcome."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per aml case per business date, keyed by CASE_ID."
+key: [CASE_ID]
+id-pattern: [^ACS-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: aml.aml-case
+  partition: [business_date]
+  test-data: [data/testdata/aml/aml-case]
+audit: every-view
+fields:
+  - {name: CASE_ID, type: id, presence: required, description: "Case id: ACS- and a number", example: ACS-000002, pattern: ^ACS-}
+  - {name: CUSTOMER_ID, type: id, presence: required, description: Customer under investigation (link to aml-customer), example: ACU-000025, link: aml-customer}
+  - name: REGION
+    type: text
+    presence: required
+    description: "Region of the customer (the row-rule field) (one of NA, EMEA, APAC, LATAM)"
+    example: LATAM
+    enum: [NA, EMEA, APAC, LATAM]
+  - {name: OPENED_AT, type: timestamp, presence: required, description: When the case was opened (UTC), example: "2026-11-27T16:56:00Z"}
+  - {name: OWNER_ID, type: text, presence: required, description: The investigator who owns the case, example: INV-04}
+  - name: STATUS
+    type: text
+    presence: required
+    description: "OPEN, UNDER_REVIEW, ESCALATED, PENDING_REPORT or CLOSED (one of OPEN, UNDER_REVIEW, ESCALATED, PENDING_REPORT, CLOSED)"
+    example: CLOSED
+    enum: [OPEN, UNDER_REVIEW, ESCALATED, PENDING_REPORT, CLOSED]
+  - name: PRIORITY
+    type: text
+    presence: required
+    description: "LOW, MEDIUM, HIGH or URGENT (one of LOW, MEDIUM, HIGH, URGENT)"
+    example: MEDIUM
+    enum: [LOW, MEDIUM, HIGH, URGENT]
+  - {name: ALERT_COUNT, type: integer, presence: required, description: Alerts linked to the case, example: 3}
+  - {name: TOTAL_AMOUNT_USD, type: amount, presence: required, unit: USD, description: "Sum of the linked alerts' amounts", example: 120715.32}
+  - {name: DUE_DATE, type: date, presence: required, description: Date the review is due, example: "2026-12-28"}
+  - {name: CLOSED_AT, type: timestamp, presence: optional, description: When the case was closed, example: "2026-12-06T20:40:00Z"}
+  - name: OUTCOME
+    type: text
+    presence: optional
+    description: "NO_ACTION, REPORT_FILED or EXIT_RELATIONSHIP once closed (one of NO_ACTION, REPORT_FILED, EXIT_RELATIONSHIP)"
+    example: NO_ACTION
+    enum: [NO_ACTION, REPORT_FILED, EXIT_RELATIONSHIP]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: CUSTOMER_ID, kind: aml-customer}
+validation:
+  - rule: required
+    fields:
+      - CASE_ID
+      - CUSTOMER_ID
+      - REGION
+      - OPENED_AT
+      - OWNER_ID
+      - STATUS
+      - PRIORITY
+      - ALERT_COUNT
+      - TOTAL_AMOUNT_USD
+      - DUE_DATE
+      - business_date
+      - source
+  - rule: unique
+    key: [CASE_ID]
+    per: business_date
+  - {rule: pattern, field: CASE_ID, pattern: ^ACS-}
+  - rule: enum
+    field: REGION
+    values: [NA, EMEA, APAC, LATAM]
+  - rule: enum
+    field: STATUS
+    values: [OPEN, UNDER_REVIEW, ESCALATED, PENDING_REPORT, CLOSED]
+  - rule: enum
+    field: PRIORITY
+    values: [LOW, MEDIUM, HIGH, URGENT]
+  - rule: enum
+    field: OUTCOME
+    values: [NO_ACTION, REPORT_FILED, EXIT_RELATIONSHIP]
+  - {rule: link, field: CUSTOMER_ID, kind: aml-customer}
+  - {rule: range, field: ALERT_COUNT, min: 0}
+notes: []
+review: []

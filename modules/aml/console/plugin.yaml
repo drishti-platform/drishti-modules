@@ -1,0 +1,97 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: aml
+title: Anti-money laundering
+routes:
+  - {id: amlcu, path: "/aml/aml-customer/{id}", sutra: aml/aml-customer, function: AMLCU, title: AML customer}
+  - {id: amlac, path: "/aml/aml-account/{id}", sutra: aml/aml-account, function: AMLAC, title: AML account}
+  - {id: amltx, path: "/aml/aml-transaction/{id}", sutra: aml/aml-transaction, function: AMLTX, title: AML transaction}
+  - {id: amlal, path: "/aml/aml-alert/{id}", sutra: aml/aml-alert, function: AMLAL, title: AML alert}
+  - {id: amlcs, path: "/aml/aml-case/{id}", sutra: aml/aml-case, function: AMLCS, title: AML case}
+  - {id: amldc, path: "/aml/aml-case-decision/{id}", sutra: aml/aml-case-decision, function: AMLDC, title: Case decision}
+  - {id: amlrp, path: "/aml/aml-report/{id}", sutra: aml/aml-report, function: AMLRP, title: Suspicious activity report}
+menus:
+  - menu: aml
+    label: AML customer
+    route: amlcu
+    params:
+      id: ACU-000001
+    icon: shield-check
+    desc: "A customer under monitoring with the risk rating the bank's own process supplied."
+  - menu: aml
+    label: AML account
+    route: amlac
+    params:
+      id: AAC-0000001
+    icon: shield-check
+    desc: "An account of a customer, with its type, currency and status."
+  - menu: aml
+    label: AML transaction
+    route: amltx
+    params:
+      id: ATX-20261123-00001
+    icon: shield-check
+    desc: "One monetary transaction of an account, as the core system booked it."
+  - menu: aml
+    label: AML alert
+    route: amlal
+    params:
+      id: AAL-000004
+    icon: shield-check
+    desc: "An alert raised by the monitoring engine, with its score as the engine supplied it and its state in the review."
+  - menu: aml
+    label: AML case
+    route: amlcs
+    params:
+      id: ACS-000002
+    icon: shield-check
+    desc: "An investigation of a customer, grouping alerts, with its owner, priority and outcome."
+  - menu: aml
+    label: Case decision
+    route: amldc
+    params:
+      id: ADC-000003
+    icon: shield-check
+    desc: A decision on a case made by one person and checked by another (four eyes).
+  - menu: aml
+    label: Suspicious activity report
+    route: amlrp
+    params:
+      id: ARP-000001
+    icon: shield-check
+    desc: A suspicious activity or transaction report (SAR or STR) prepared for a regulator and its filing state.
+home:
+  cards:
+    - title: AML customer
+      route: amlcu
+      params:
+        id: ACU-000001
+      cmd: AMLCU ACU-000001
+    - title: AML account
+      route: amlac
+      params:
+        id: AAC-0000001
+      cmd: AMLAC AAC-0000001
+    - title: AML transaction
+      route: amltx
+      params:
+        id: ATX-20261123-00001
+      cmd: AMLTX ATX-20261123-00001
+api:
+  prefix: views
+  proxy:
+    - "GET /aml-customer/{id}"
+    - "GET /aml-account/{id}"
+    - "GET /aml-transaction/{id}"
+    - "GET /aml-alert/{id}"
+    - "GET /aml-case/{id}"
+    - "GET /aml-case-decision/{id}"
+    - "GET /aml-report/{id}"

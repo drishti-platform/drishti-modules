@@ -1,0 +1,95 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: aml-transaction
+mnemonic: AMLTX
+pack: aml
+version: "1.0"
+class: fundamental
+status: active
+title: AML transaction
+description: "One monetary transaction of an account, as the core system booked it."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per aml transaction per business date, keyed by TXN_ID."
+key: [TXN_ID]
+id-pattern: [^ATX-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: aml.aml-transaction
+  partition: [business_date]
+  test-data: [data/testdata/aml/aml-transaction]
+audit: every-view
+masking: "personal fields are masked by default; the site's roles and row rules decide who sees them"
+fields:
+  - {name: TXN_ID, type: id, presence: required, description: "Transaction id: ATX-, the date and a number", example: ATX-20261123-00001, pattern: ^ATX-}
+  - {name: ACCOUNT_ID, type: id, presence: required, description: Account (link to aml-account), example: AAC-0000079, link: aml-account}
+  - {name: TXN_TS, type: timestamp, presence: required, description: When the transaction was booked (UTC), example: "2026-11-23T17:35:00Z"}
+  - name: TXN_TYPE
+    type: text
+    presence: required
+    description: "CASH_IN, CASH_OUT, WIRE_IN, WIRE_OUT, CARD or TRANSFER (one of CASH_IN, CASH_OUT, WIRE_IN, WIRE_OUT, CARD, TRANSFER)"
+    example: CARD
+    enum: [CASH_IN, CASH_OUT, WIRE_IN, WIRE_OUT, CARD, TRANSFER]
+  - name: DIRECTION
+    type: text
+    presence: required
+    description: "IN or OUT of the account (one of IN, OUT)"
+    example: OUT
+    enum: [IN, OUT]
+  - {name: AMOUNT, type: amount, presence: required, unit: account-currency, description: Amount in the account currency, example: 63.32}
+  - {name: CURRENCY, type: text, presence: required, description: ISO 4217 currency of the amount, example: SGD}
+  - {name: AMOUNT_USD, type: amount, presence: required, unit: USD, description: Amount in US dollars at the rate the source supplied, example: 47.49}
+  - {name: COUNTERPARTY_NAME, type: text, presence: optional, mask: redact, sensitivity: personal, description: "Name of the other party (fictitious in the sample) (personal, masked by default (redact))"}
+  - {name: COUNTERPARTY_COUNTRY, type: text, presence: optional, description: Country of the other party for a wire}
+  - name: CHANNEL
+    type: text
+    presence: required
+    description: "BRANCH, ONLINE, ATM, WIRE or CARD (one of BRANCH, ONLINE, ATM, WIRE, CARD)"
+    example: CARD
+    enum: [BRANCH, ONLINE, ATM, WIRE, CARD]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: ACCOUNT_ID, kind: aml-account}
+validation:
+  - rule: required
+    fields:
+      - TXN_ID
+      - ACCOUNT_ID
+      - TXN_TS
+      - TXN_TYPE
+      - DIRECTION
+      - AMOUNT
+      - CURRENCY
+      - AMOUNT_USD
+      - CHANNEL
+      - business_date
+      - source
+  - rule: unique
+    key: [TXN_ID]
+    per: business_date
+  - {rule: pattern, field: TXN_ID, pattern: ^ATX-}
+  - rule: enum
+    field: TXN_TYPE
+    values: [CASH_IN, CASH_OUT, WIRE_IN, WIRE_OUT, CARD, TRANSFER]
+  - rule: enum
+    field: DIRECTION
+    values: [IN, OUT]
+  - rule: enum
+    field: CHANNEL
+    values: [BRANCH, ONLINE, ATM, WIRE, CARD]
+  - {rule: link, field: ACCOUNT_ID, kind: aml-account}
+  - {rule: range, field: AMOUNT, min: 0}
+  - {rule: range, field: AMOUNT_USD, min: 0}
+notes: []
+review: []

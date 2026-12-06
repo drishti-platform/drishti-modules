@@ -1,0 +1,73 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: aml-report
+version: 1
+libraries: ["core@1"]
+description: A suspicious activity or transaction report (SAR or STR) prepared for a regulator and its filing state.
+doc:
+  summary: A suspicious activity or transaction report (SAR or STR) prepared for a regulator and its filing state.
+  description: "A suspicious activity or transaction report (SAR or STR) prepared for a regulator and its filing state. One row per suspicious activity report per business date, keyed by REPORT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/aml-report/ARP-000001, AMLRP ARP-000001]
+  category: Anti-money laundering
+  tags: [aml, aml-report, record]
+  use-when: "You have one suspicious activity report (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One aml-report record; the page reads REPORT_ID, CASE_ID, REPORT_TYPE, JURISDICTION, REGULATOR, FILED_ON, STATUS, PREPARER_ID and more."
+    sample-row:
+      REPORT_ID: ARP-000001
+      CASE_ID: ACS-000015
+      REPORT_TYPE: STR
+      JURISDICTION: AE
+      REGULATOR: Synthetic financial intelligence unit
+      FILED_ON: "2026-12-06"
+      STATUS: FILED
+      PREPARER_ID: INV-04
+      APPROVER_ID: SUP-01
+      business_date: "2026-12-06"
+  example: AMLRP ARP-000001
+  see-also: [aml-case]
+  keywords: [aml, aml-report]
+  since: "0.1.0"
+match:
+  kind: aml-report
+  priority: 10
+title:
+  pill: Anti-money laundering · Suspicious activity report
+  id: $.REPORT_ID
+  with: $.REGULATOR
+strip:
+  - {label: Report type, bind: $.REPORT_TYPE, emphasis: true}
+  - {label: Jurisdiction, bind: $.JURISDICTION}
+  - {label: Regulator, bind: $.REGULATOR}
+  - {label: Filed on, bind: $.FILED_ON, fmt: date}
+  - {label: Status, bind: $.STATUS}
+panels:
+  - id: detail
+    kind: kv
+    title: Suspicious activity report
+    columns:
+      - {label: Report id, bind: $.REPORT_ID}
+      - {label: Case id, bind: $.CASE_ID}
+      - {label: Report type, bind: $.REPORT_TYPE}
+      - {label: Jurisdiction, bind: $.JURISDICTION}
+      - {label: Regulator, bind: $.REGULATOR}
+      - {label: Filed on, bind: $.FILED_ON}
+      - {label: Status, bind: $.STATUS}
+      - {label: Preparer id, bind: $.PREPARER_ID}
+      - {label: Approver id, bind: $.APPROVER_ID}
+      - {label: Regulator ref, bind: $.REGULATOR_REF}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

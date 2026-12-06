@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  alerts-by-scenario:
+    title: Alerts by scenario and severity
+    word: AMLSCN
+    source: bi.aml_aml_alert
+    view: alerts-by-scenario-default
+    views:
+      - id: alerts-by-scenario-default
+        name: Alerts by scenario and severity
+        detail: Alerts and amount by scenario and severity
+        rows: [SCENARIO]
+        columns: [SEVERITY]
+        values:
+          - {measure: Alerts, as: Alerts}
+  cases-by-status:
+    title: Cases by status and region
+    word: AMLBRD
+    source: bi.aml_aml_case
+    view: cases-by-status-default
+    views:
+      - id: cases-by-status-default
+        name: Cases by status and region
+        detail: Cases by status and region
+        rows: [STATUS]
+        columns: [REGION]
+        values:
+          - {measure: Cases, as: Cases}
+  txn-by-channel:
+    title: Transaction value by type and channel
+    word: AMLFLW
+    source: bi.aml_aml_transaction
+    view: txn-by-channel-default
+    views:
+      - id: txn-by-channel-default
+        name: Transaction value by type and channel
+        detail: Transaction value by type and channel
+        rows: [TXN_TYPE]
+        columns: [CHANNEL]
+        values:
+          - {measure: Transaction value (USD), as: Transaction value (USD)}

@@ -1,0 +1,43 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.aml_aml_case
+version: "1.0.0"
+title: "Anti-money laundering: AML case"
+description: "AML case: An investigation of a customer, grouping alerts, with its owner, priority and outcome."
+tags: [aml]
+from:
+  kind: aml-case
+columns:
+  STATUS:
+    path: $.STATUS
+    type: string
+  PRIORITY:
+    path: $.PRIORITY
+    type: string
+  REGION:
+    path: $.REGION
+    type: string
+  OWNER_ID:
+    path: $.OWNER_ID
+    type: string
+  OUTCOME:
+    path: $.OUTCOME
+    type: string
+  ALERT_COUNT:
+    path: $.ALERT_COUNT
+    type: integer
+  TOTAL_AMOUNT_USD:
+    path: $.TOTAL_AMOUNT_USD
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

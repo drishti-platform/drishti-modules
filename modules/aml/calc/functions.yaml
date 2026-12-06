@@ -1,0 +1,14 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Calc functions of the aml module: plain arithmetic on supplied figures; none is a model, a score, a forecast or a valuation.
+functions:
+  - {name: aml_alert_conversion, signature: "aml_alert_conversion(alerts_to_case, alerts)", about: "the share of alerts that became a case, as a fraction", example: "aml_alert_conversion(CASES_FROM_ALERTS, ALERTS)"}
+  - {name: aml_case_age_days, signature: "aml_case_age_days(opened_date, as_of_date)", about: whole days a case has been open, example: "aml_case_age_days(OPENED_AT, TODAY)"}
+  - {name: aml_amount_usd, signature: "aml_amount_usd(amount, rate)", about: an amount at a supplied rate, example: "aml_amount_usd(AMOUNT, RATE)"}

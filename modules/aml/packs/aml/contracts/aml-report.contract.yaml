@@ -1,0 +1,81 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: aml-report
+mnemonic: AMLRP
+pack: aml
+version: "1.0"
+class: fundamental
+status: active
+title: Suspicious activity report
+description: A suspicious activity or transaction report (SAR or STR) prepared for a regulator and its filing state.
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per suspicious activity report per business date, keyed by REPORT_ID."
+key: [REPORT_ID]
+id-pattern: [^ARP-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: aml.aml-report
+  partition: [business_date]
+  test-data: [data/testdata/aml/aml-report]
+audit: every-view
+fields:
+  - {name: REPORT_ID, type: id, presence: required, description: "Report id: ARP- and a number", example: ARP-000001, pattern: ^ARP-}
+  - {name: CASE_ID, type: id, presence: required, description: Case the report comes from (link to aml-case), example: ACS-000015, link: aml-case}
+  - name: REPORT_TYPE
+    type: text
+    presence: required
+    description: "SAR or STR (one of SAR, STR)"
+    example: STR
+    enum: [SAR, STR]
+  - {name: JURISDICTION, type: text, presence: required, description: Country whose regulator receives it, example: AE}
+  - {name: REGULATOR, type: text, presence: required, description: Name of the receiving unit, example: Synthetic financial intelligence unit}
+  - {name: FILED_ON, type: date, presence: optional, description: Date it was filed, example: "2026-12-06"}
+  - name: STATUS
+    type: text
+    presence: required
+    description: "DRAFT, PENDING_APPROVAL, FILED or ACKNOWLEDGED (one of DRAFT, PENDING_APPROVAL, FILED, ACKNOWLEDGED)"
+    example: FILED
+    enum: [DRAFT, PENDING_APPROVAL, FILED, ACKNOWLEDGED]
+  - {name: PREPARER_ID, type: text, presence: required, description: Who prepared it, example: INV-04}
+  - {name: APPROVER_ID, type: text, presence: optional, description: Who approved it (a different person), example: SUP-01}
+  - {name: REGULATOR_REF, type: text, presence: optional, description: The reference the regulator returned}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: CASE_ID, kind: aml-case}
+validation:
+  - rule: required
+    fields:
+      - REPORT_ID
+      - CASE_ID
+      - REPORT_TYPE
+      - JURISDICTION
+      - REGULATOR
+      - STATUS
+      - PREPARER_ID
+      - business_date
+      - source
+  - rule: unique
+    key: [REPORT_ID]
+    per: business_date
+  - {rule: pattern, field: REPORT_ID, pattern: ^ARP-}
+  - rule: enum
+    field: REPORT_TYPE
+    values: [SAR, STR]
+  - rule: enum
+    field: STATUS
+    values: [DRAFT, PENDING_APPROVAL, FILED, ACKNOWLEDGED]
+  - {rule: link, field: CASE_ID, kind: aml-case}
+notes: []
+review: []

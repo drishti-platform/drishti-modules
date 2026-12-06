@@ -1,0 +1,125 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: aml-alert
+mnemonic: AMLAL
+pack: aml
+version: "1.0"
+class: fundamental
+status: active
+title: AML alert
+description: "An alert raised by the monitoring engine, with its score as the engine supplied it and its state in the review."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per aml alert per business date, keyed by ALERT_ID."
+key: [ALERT_ID]
+id-pattern: [^AAL-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: aml.aml-alert
+  partition: [business_date]
+  test-data: [data/testdata/aml/aml-alert]
+audit: every-view
+fields:
+  - {name: ALERT_ID, type: id, presence: required, description: "Alert id: AAL- and a number", example: AAL-000004, pattern: ^AAL-}
+  - {name: CUSTOMER_ID, type: id, presence: required, description: Customer the alert is about (link to aml-customer), example: ACU-000011, link: aml-customer}
+  - {name: ACCOUNT_ID, type: id, presence: optional, description: Account the alert is about (link to aml-account), example: AAC-0000017, link: aml-account}
+  - name: REGION
+    type: text
+    presence: required
+    description: "Region of the customer (the row-rule field) (one of NA, EMEA, APAC, LATAM)"
+    example: LATAM
+    enum: [NA, EMEA, APAC, LATAM]
+  - name: SCENARIO
+    type: text
+    presence: required
+    description: "The monitoring scenario that fired, as the engine names it (one of STRUCTURING, RAPID_MOVEMENT, HIGH_RISK_JURISDICTION, CASH_INTENSIVE, DORMANT_REACTIVATION, WATCHLIST_NAME_HIT, ROUND_AMOUNTS)"
+    example: HIGH_RISK_JURISDICTION
+    enum:
+      - STRUCTURING
+      - RAPID_MOVEMENT
+      - HIGH_RISK_JURISDICTION
+      - CASH_INTENSIVE
+      - DORMANT_REACTIVATION
+      - WATCHLIST_NAME_HIT
+      - ROUND_AMOUNTS
+  - {name: SCORE, type: amount, presence: required, description: Score as supplied by the monitoring engine; never computed or adjusted here, example: 95.2}
+  - name: SEVERITY
+    type: text
+    presence: required
+    description: "LOW, MEDIUM, HIGH or CRITICAL as supplied (one of LOW, MEDIUM, HIGH, CRITICAL)"
+    example: CRITICAL
+    enum: [LOW, MEDIUM, HIGH, CRITICAL]
+  - {name: RAISED_AT, type: timestamp, presence: required, description: When the engine raised it (UTC), example: "2026-11-23T15:27:00Z"}
+  - name: STATUS
+    type: text
+    presence: required
+    description: "State in the review (one of OPEN, IN_REVIEW, ESCALATED, CLOSED_NO_ACTION, LINKED_TO_CASE)"
+    example: LINKED_TO_CASE
+    enum: [OPEN, IN_REVIEW, ESCALATED, CLOSED_NO_ACTION, LINKED_TO_CASE]
+  - {name: TXN_COUNT, type: integer, presence: required, description: Transactions the alert covers, example: 39}
+  - {name: TOTAL_AMOUNT_USD, type: amount, presence: required, unit: USD, description: Sum of the covered transactions as supplied, example: 168624.59}
+  - {name: ENGINE, type: text, presence: required, description: Name of the monitoring engine that supplied it, example: monitor-b}
+  - {name: CASE_ID, type: id, presence: optional, description: Case the alert was linked to (link to aml-case), example: ACS-000001, link: aml-case}
+  - {name: LIST_ENTRY_REF, type: id, presence: optional, description: Watch-list entry the engine matched (a supplied key into the watchlists module)}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: CUSTOMER_ID, kind: aml-customer}
+  - {field: ACCOUNT_ID, kind: aml-account}
+  - {field: CASE_ID, kind: aml-case}
+validation:
+  - rule: required
+    fields:
+      - ALERT_ID
+      - CUSTOMER_ID
+      - REGION
+      - SCENARIO
+      - SCORE
+      - SEVERITY
+      - RAISED_AT
+      - STATUS
+      - TXN_COUNT
+      - TOTAL_AMOUNT_USD
+      - ENGINE
+      - business_date
+      - source
+  - rule: unique
+    key: [ALERT_ID]
+    per: business_date
+  - {rule: pattern, field: ALERT_ID, pattern: ^AAL-}
+  - rule: enum
+    field: REGION
+    values: [NA, EMEA, APAC, LATAM]
+  - rule: enum
+    field: SEVERITY
+    values: [LOW, MEDIUM, HIGH, CRITICAL]
+  - rule: enum
+    field: STATUS
+    values: [OPEN, IN_REVIEW, ESCALATED, CLOSED_NO_ACTION, LINKED_TO_CASE]
+  - rule: enum
+    field: SCENARIO
+    values:
+      - STRUCTURING
+      - RAPID_MOVEMENT
+      - HIGH_RISK_JURISDICTION
+      - CASH_INTENSIVE
+      - DORMANT_REACTIVATION
+      - WATCHLIST_NAME_HIT
+      - ROUND_AMOUNTS
+  - {rule: link, field: CUSTOMER_ID, kind: aml-customer}
+  - {rule: link, field: ACCOUNT_ID, kind: aml-account}
+  - {rule: link, field: CASE_ID, kind: aml-case}
+  - {rule: range, field: SCORE, min: 0, max: 100}
+  - {rule: range, field: TXN_COUNT, min: 0}
+notes: []
+review: []

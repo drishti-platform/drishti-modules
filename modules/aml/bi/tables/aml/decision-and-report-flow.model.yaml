@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: decision-and-report-flow
+version: "1.0.0"
+title: Decision and report flow
+description: Decisions by type and status; reports by type and filing state.
+tags: [aml]
+tables:
+  decisions:
+    table: bi.aml_aml_case_decision
+    role: fact
+  reports:
+    table: bi.aml_aml_report
+    role: fact
+measures:
+  Decisions:
+    expr: count(decisions)
+    description: How many decisions.
+  Reports:
+    expr: count(reports)
+    description: How many reports.

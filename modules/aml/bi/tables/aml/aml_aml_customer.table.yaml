@@ -1,0 +1,36 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.aml_aml_customer
+version: "1.0.0"
+title: "Anti-money laundering: AML customer"
+description: "AML customer: A customer under monitoring with the risk rating the bank's own process supplied."
+tags: [aml]
+from:
+  kind: aml-customer
+columns:
+  COUNTRY_ISO2:
+    path: $.COUNTRY_ISO2
+    type: string
+  REGION:
+    path: $.REGION
+    type: string
+  SEGMENT:
+    path: $.SEGMENT
+    type: string
+  RISK_RATING:
+    path: $.RISK_RATING
+    type: string
+  CUSTOMER_TYPE:
+    path: $.CUSTOMER_TYPE
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

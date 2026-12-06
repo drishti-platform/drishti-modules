@@ -1,0 +1,72 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: aml-case-decision
+version: 1
+libraries: ["core@1"]
+description: A decision on a case made by one person and checked by another (four eyes).
+doc:
+  summary: A decision on a case made by one person and checked by another (four eyes).
+  description: "A decision on a case made by one person and checked by another (four eyes). One row per case decision per business date, keyed by DECISION_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/aml-case-decision/ADC-000003, AMLDC ADC-000003]
+  category: Anti-money laundering
+  tags: [aml, aml-case-decision, record]
+  use-when: "You have one case decision (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One aml-case-decision record; the page reads DECISION_ID, CASE_ID, DECISION_TYPE, MAKER_ID, MADE_AT, CHECKER_ID, CHECKED_AT, DECISION_STATUS and more."
+    sample-row:
+      DECISION_ID: ADC-000003
+      CASE_ID: ACS-000002
+      DECISION_TYPE: REQUEST_INFO
+      MAKER_ID: INV-04
+      MADE_AT: "2026-11-27T07:52:00Z"
+      CHECKER_ID: SUP-01
+      CHECKED_AT: "2026-11-27T22:33:00Z"
+      DECISION_STATUS: APPROVED
+      RATIONALE: Synthetic rationale ADC-000003
+      business_date: "2026-11-27"
+  example: AMLDC ADC-000003
+  see-also: [aml-case, aml-report]
+  keywords: [aml, aml-case-decision]
+  since: "0.1.0"
+match:
+  kind: aml-case-decision
+  priority: 10
+title:
+  pill: Anti-money laundering · Case decision
+  id: $.DECISION_ID
+  with: $.DECISION_TYPE
+strip:
+  - {label: Decision type, bind: $.DECISION_TYPE, emphasis: true}
+  - {label: Maker id, bind: $.MAKER_ID}
+  - {label: Checker id, bind: $.CHECKER_ID}
+  - {label: Decision status, bind: $.DECISION_STATUS}
+  - {label: Rationale, bind: $.RATIONALE}
+panels:
+  - id: detail
+    kind: kv
+    title: Case decision
+    columns:
+      - {label: Decision id, bind: $.DECISION_ID}
+      - {label: Case id, bind: $.CASE_ID}
+      - {label: Decision type, bind: $.DECISION_TYPE}
+      - {label: Maker id, bind: $.MAKER_ID}
+      - {label: Made at, bind: $.MADE_AT}
+      - {label: Checker id, bind: $.CHECKER_ID}
+      - {label: Checked at, bind: $.CHECKED_AT}
+      - {label: Decision status, bind: $.DECISION_STATUS}
+      - {label: Rationale, bind: $.RATIONALE}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

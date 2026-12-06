@@ -1,0 +1,40 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  aml:
+    page: aml.md
+    title: Anti-money laundering
+terms:
+  - term: AML
+    domain: aml
+    meaning: "Anti-money laundering: the controls that detect and report the movement of criminal proceeds."
+    synonyms: [anti-money laundering]
+  - {term: Alert, domain: aml, meaning: "A flag the monitoring engine raised on a customer, account or set of transactions, with a score the engine supplied.", command: AMLAL}
+  - {term: Case, domain: aml, meaning: An investigation that groups alerts about one customer., command: AMLCS}
+  - term: SAR
+    domain: aml
+    meaning: "Suspicious activity report, filed with a financial intelligence unit (US usage)."
+    synonyms: [suspicious activity report]
+    command: AMLRP
+  - term: STR
+    domain: aml
+    meaning: "Suspicious transaction report: the same obligation in other jurisdictions."
+    synonyms: [suspicious transaction report]
+    command: AMLRP
+  - term: PEP
+    domain: aml
+    meaning: "Politically exposed person: a flag the bank supplies for a customer."
+    synonyms: [politically exposed person]
+  - term: Four eyes
+    domain: aml
+    meaning: A decision made by one person and checked by a different one.
+    synonyms: [maker-checker]
+    command: AMLDC
+  - {term: Structuring, domain: aml, meaning: A monitoring scenario for amounts kept just under a reporting threshold.}

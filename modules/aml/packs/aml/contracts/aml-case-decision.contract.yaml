@@ -1,0 +1,78 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: aml-case-decision
+mnemonic: AMLDC
+pack: aml
+version: "1.0"
+class: fundamental
+status: active
+title: Case decision
+description: A decision on a case made by one person and checked by another (four eyes).
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per case decision per business date, keyed by DECISION_ID."
+key: [DECISION_ID]
+id-pattern: [^ADC-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: aml.aml-case-decision
+  partition: [business_date]
+  test-data: [data/testdata/aml/aml-case-decision]
+audit: every-view
+masking: "personal fields are masked by default; the site's roles and row rules decide who sees them"
+fields:
+  - {name: DECISION_ID, type: id, presence: required, description: "Decision id: ADC- and a number", example: ADC-000003, pattern: ^ADC-}
+  - {name: CASE_ID, type: id, presence: required, description: Case the decision is about (link to aml-case), example: ACS-000002, link: aml-case}
+  - name: DECISION_TYPE
+    type: text
+    presence: required
+    description: "REQUEST_INFO, ESCALATE, FILE_REPORT or CLOSE_NO_ACTION (one of REQUEST_INFO, ESCALATE, FILE_REPORT, CLOSE_NO_ACTION)"
+    example: REQUEST_INFO
+    enum: [REQUEST_INFO, ESCALATE, FILE_REPORT, CLOSE_NO_ACTION]
+  - {name: MAKER_ID, type: text, presence: required, description: The person who made (proposed) the decision, example: INV-04}
+  - {name: MADE_AT, type: timestamp, presence: required, description: When it was made (UTC), example: "2026-11-27T07:52:00Z"}
+  - {name: CHECKER_ID, type: text, presence: optional, description: The second person who checked it, example: SUP-01}
+  - {name: CHECKED_AT, type: timestamp, presence: optional, description: When it was checked (UTC), example: "2026-11-27T22:33:00Z"}
+  - name: DECISION_STATUS
+    type: text
+    presence: required
+    description: "PENDING_CHECK, APPROVED or REJECTED (one of PENDING_CHECK, APPROVED, REJECTED)"
+    example: APPROVED
+    enum: [PENDING_CHECK, APPROVED, REJECTED]
+  - name: RATIONALE
+    type: text
+    presence: optional
+    mask: redact
+    sensitivity: personal
+    description: "Free-text reason (fictitious in the sample) (personal, masked by default (redact))"
+    example: Synthetic rationale ADC-000003
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: CASE_ID, kind: aml-case}
+validation:
+  - rule: required
+    fields: [DECISION_ID, CASE_ID, DECISION_TYPE, MAKER_ID, MADE_AT, DECISION_STATUS, business_date, source]
+  - rule: unique
+    key: [DECISION_ID]
+    per: business_date
+  - {rule: pattern, field: DECISION_ID, pattern: ^ADC-}
+  - rule: enum
+    field: DECISION_TYPE
+    values: [REQUEST_INFO, ESCALATE, FILE_REPORT, CLOSE_NO_ACTION]
+  - rule: enum
+    field: DECISION_STATUS
+    values: [PENDING_CHECK, APPROVED, REJECTED]
+  - {rule: link, field: CASE_ID, kind: aml-case}
+notes: []
+review: []

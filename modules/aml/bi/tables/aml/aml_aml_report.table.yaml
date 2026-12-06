@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.aml_aml_report
+version: "1.0.0"
+title: "Anti-money laundering: Suspicious activity report"
+description: "Suspicious activity report: A suspicious activity or transaction report (SAR or STR) prepared for a regulator and its filing state."
+tags: [aml]
+from:
+  kind: aml-report
+columns:
+  REPORT_TYPE:
+    path: $.REPORT_TYPE
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  JURISDICTION:
+    path: $.JURISDICTION
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

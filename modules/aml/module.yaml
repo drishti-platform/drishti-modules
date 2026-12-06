@@ -1,0 +1,74 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 1
+id: aml
+version: "0.1.0"
+title: Anti-money laundering
+about: "Transaction monitoring data, alerts, cases, customer risk ratings and the SAR/STR workflow; scores and alerts are shown as supplied"
+domain: aml
+origin: first-party
+publisher:
+  id: drishti
+  name: Ashutosh Sinha
+licence:
+  feature: aml
+kernel: ">=0.2 <1.0"
+rachana: ">=1.0"
+contracts: ">=1.0"
+plugin-api: ">=2.0"
+elements: ">=3.6 <4"
+landing: "home:aml"
+requires:
+  optional:
+    reference-data: ">=1.0 <2"
+    watchlists: ">=0.1 <1"
+    geography: ">=0.1 <1"
+provides:
+  kinds:
+    aml: [aml-customer, aml-account, aml-transaction, aml-alert, aml-case, aml-case-decision, aml-report]
+packs:
+  folder: packs
+  list: [aml]
+data:
+  needs: data/needs.yaml
+console:
+  plugin: console/plugin.yaml
+  pivot-presets: console/pivot-presets.yaml
+functions:
+  - {word: AMLCU}
+  - {word: AMLAC}
+  - {word: AMLTX}
+  - {word: AMLAL}
+  - {word: AMLCS}
+  - {word: AMLDC}
+  - {word: AMLRP}
+cli: [cli/aml_cli.py]
+lenses: lenses/aml.yaml
+home:
+  home: aml
+  file: homes/aml.home.yaml
+docs:
+  readme: README.md
+  help: docs/help.yaml
+  guides: [docs/GUIDE.md, docs/DATA_GUIDE.md]
+  tutorials: [docs/TUTORIAL.md]
+  knowledge: docs/knowledge/aml.md
+  glossary: docs/knowledge/glossary.yaml
+resources:
+  memory-mb: 64
+
+commands:                       # documented in README and GUIDE; this SDK pins no schema for it, so a conformance run stages a copy without it
+  words: [AMLCU, AMLAC, AMLTX, AMLAL, AMLCS, AMLDC, AMLRP]       # each a kind's record page and search word
+  pivot-words: [AMLSCN, AMLBRD, AMLFLW]
+  cli: aml                  # drishti.py aml kinds|lookup|build|verify|tally
+  functions: [aml_alert_conversion, aml_case_age_days, aml_amount_usd]       # calc/functions.yaml
+  api:
+    - GET /m/aml/api/<kind>/{id}
+  genui: genui/tools.yaml

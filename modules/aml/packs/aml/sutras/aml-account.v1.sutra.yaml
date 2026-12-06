@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: aml-account
+version: 1
+libraries: ["core@1"]
+description: "An account of a customer, with its type, currency and status."
+doc:
+  summary: "An account of a customer, with its type, currency and status."
+  description: "An account of a customer, with its type, currency and status. One row per aml account per business date, keyed by ACCOUNT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/aml-account/AAC-0000001, AMLAC AAC-0000001]
+  category: Anti-money laundering
+  tags: [aml, aml-account, record]
+  use-when: "You have one aml account (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One aml-account record; the page reads ACCOUNT_ID, CUSTOMER_ID, ACCOUNT_TYPE, CURRENCY, OPENED_ON, STATUS, BRANCH_COUNTRY, ACCOUNT_NUMBER and more."
+    sample-row:
+      ACCOUNT_ID: AAC-0000001
+      CUSTOMER_ID: ACU-000001
+      ACCOUNT_TYPE: CURRENT
+      CURRENCY: EUR
+      OPENED_ON: "2020-07-24"
+      STATUS: ACTIVE
+      BRANCH_COUNTRY: FR
+      ACCOUNT_NUMBER: "3508167977"
+      business_date: "2026-11-23"
+  example: AMLAC AAC-0000001
+  see-also: [aml-customer, aml-transaction]
+  keywords: [aml, aml-account]
+  since: "0.1.0"
+match:
+  kind: aml-account
+  priority: 10
+title:
+  pill: Anti-money laundering · AML account
+  id: $.ACCOUNT_ID
+  with: $.ACCOUNT_NUMBER
+strip:
+  - {label: Account type, bind: $.ACCOUNT_TYPE, emphasis: true}
+  - {label: Currency, bind: $.CURRENCY}
+  - {label: Opened on, bind: $.OPENED_ON, fmt: date}
+  - {label: Status, bind: $.STATUS}
+  - {label: Branch country, bind: $.BRANCH_COUNTRY}
+panels:
+  - id: detail
+    kind: kv
+    title: AML account
+    columns:
+      - {label: Account id, bind: $.ACCOUNT_ID}
+      - {label: Customer id, bind: $.CUSTOMER_ID}
+      - {label: Account type, bind: $.ACCOUNT_TYPE}
+      - {label: Currency, bind: $.CURRENCY}
+      - {label: Opened on, bind: $.OPENED_ON}
+      - {label: Status, bind: $.STATUS}
+      - {label: Branch country, bind: $.BRANCH_COUNTRY}
+      - {label: Account number, bind: $.ACCOUNT_NUMBER}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

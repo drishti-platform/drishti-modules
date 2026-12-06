@@ -1,0 +1,74 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: aml-transaction
+version: 1
+libraries: ["core@1"]
+description: "One monetary transaction of an account, as the core system booked it."
+doc:
+  summary: "One monetary transaction of an account, as the core system booked it."
+  description: "One monetary transaction of an account, as the core system booked it. One row per aml transaction per business date, keyed by TXN_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/aml-transaction/ATX-20261123-00001, AMLTX ATX-20261123-00001]
+  category: Anti-money laundering
+  tags: [aml, aml-transaction, record]
+  use-when: "You have one aml transaction (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One aml-transaction record; the page reads TXN_ID, ACCOUNT_ID, TXN_TS, TXN_TYPE, DIRECTION, AMOUNT, CURRENCY, AMOUNT_USD and more."
+    sample-row:
+      TXN_ID: ATX-20261123-00001
+      ACCOUNT_ID: AAC-0000079
+      TXN_TS: "2026-11-23T17:35:00Z"
+      TXN_TYPE: CARD
+      DIRECTION: OUT
+      AMOUNT: 63.32
+      CURRENCY: SGD
+      AMOUNT_USD: 47.49
+      CHANNEL: CARD
+      business_date: "2026-11-23"
+  example: AMLTX ATX-20261123-00001
+  see-also: [aml-account, aml-alert]
+  keywords: [aml, aml-transaction]
+  since: "0.1.0"
+match:
+  kind: aml-transaction
+  priority: 10
+title:
+  pill: Anti-money laundering · AML transaction
+  id: $.TXN_ID
+  with: $.TXN_TYPE
+strip:
+  - {label: Txn type, bind: $.TXN_TYPE, emphasis: true}
+  - {label: Direction, bind: $.DIRECTION}
+  - {label: Amount, bind: $.AMOUNT, fmt: amount2}
+  - {label: Currency, bind: $.CURRENCY}
+  - {label: Amount usd, bind: $.AMOUNT_USD, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: AML transaction
+    columns:
+      - {label: Txn id, bind: $.TXN_ID}
+      - {label: Account id, bind: $.ACCOUNT_ID}
+      - {label: Txn ts, bind: $.TXN_TS}
+      - {label: Txn type, bind: $.TXN_TYPE}
+      - {label: Direction, bind: $.DIRECTION}
+      - {label: Amount, bind: $.AMOUNT}
+      - {label: Currency, bind: $.CURRENCY}
+      - {label: Amount usd, bind: $.AMOUNT_USD}
+      - {label: Counterparty name, bind: $.COUNTERPARTY_NAME}
+      - {label: Counterparty country, bind: $.COUNTERPARTY_COUNTRY}
+      - {label: Channel, bind: $.CHANNEL}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

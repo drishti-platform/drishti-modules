@@ -1,0 +1,112 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: aml-customer
+mnemonic: AMLCU
+pack: aml
+version: "1.0"
+class: fundamental
+status: active
+title: AML customer
+description: "A customer under monitoring with the risk rating the bank's own process supplied."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per aml customer per business date, keyed by CUSTOMER_ID."
+key: [CUSTOMER_ID]
+id-pattern: [^ACU-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: aml.aml-customer
+  partition: [business_date]
+  test-data: [data/testdata/aml/aml-customer]
+audit: every-view
+masking: "personal fields are masked by default; the site's roles and row rules decide who sees them"
+fields:
+  - {name: CUSTOMER_ID, type: id, presence: required, description: "Customer id: ACU- and a number", example: ACU-000001, pattern: ^ACU-}
+  - name: NAME
+    type: text
+    presence: required
+    mask: redact
+    sensitivity: personal
+    description: "Customer name (fictitious in the sample) (personal, masked by default (redact))"
+    example: Ullswater Kingsmere
+  - name: CUSTOMER_TYPE
+    type: text
+    presence: required
+    description: "PERSON or ENTITY (one of PERSON, ENTITY)"
+    example: PERSON
+    enum: [PERSON, ENTITY]
+  - {name: COUNTRY_ISO2, type: text, presence: required, description: Country of residence or registration (ISO 3166-1 alpha-2; joins to geography), example: FR}
+  - name: REGION
+    type: text
+    presence: required
+    description: "The bank's region of the customer (the row-rule field) (one of NA, EMEA, APAC, LATAM)"
+    example: EMEA
+    enum: [NA, EMEA, APAC, LATAM]
+  - name: SEGMENT
+    type: text
+    presence: required
+    description: "Business segment (one of RETAIL, SME, CORPORATE, PRIVATE)"
+    example: SME
+    enum: [RETAIL, SME, CORPORATE, PRIVATE]
+  - {name: ONBOARDED_ON, type: date, presence: required, description: Date the relationship started, example: "2020-07-24"}
+  - name: RISK_RATING
+    type: text
+    presence: required
+    description: "Customer risk rating as supplied by the bank's rating process; never recomputed here (one of LOW, MEDIUM, HIGH)"
+    example: LOW
+    enum: [LOW, MEDIUM, HIGH]
+  - {name: RATING_DATE, type: date, presence: required, description: Date of that rating, example: "2026-08-21"}
+  - {name: PEP_FLAG, type: boolean, presence: required, description: "Politically exposed person, as supplied", example: false}
+  - {name: PARTY_REF, type: id, presence: optional, description: Link to the reference-data party (optional module), example: PARTY-SYN-00001}
+  - name: DATE_OF_BIRTH
+    type: date
+    presence: optional
+    mask: band
+    sensitivity: personal
+    description: "Date of birth of a person (shown as a band) (personal, masked by default (band))"
+    example: "1981-11-11"
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields:
+      - CUSTOMER_ID
+      - NAME
+      - CUSTOMER_TYPE
+      - COUNTRY_ISO2
+      - REGION
+      - SEGMENT
+      - ONBOARDED_ON
+      - RISK_RATING
+      - RATING_DATE
+      - PEP_FLAG
+      - business_date
+      - source
+  - rule: unique
+    key: [CUSTOMER_ID]
+    per: business_date
+  - {rule: pattern, field: CUSTOMER_ID, pattern: ^ACU-}
+  - rule: enum
+    field: CUSTOMER_TYPE
+    values: [PERSON, ENTITY]
+  - rule: enum
+    field: REGION
+    values: [NA, EMEA, APAC, LATAM]
+  - rule: enum
+    field: SEGMENT
+    values: [RETAIL, SME, CORPORATE, PRIVATE]
+  - rule: enum
+    field: RISK_RATING
+    values: [LOW, MEDIUM, HIGH]
+notes: []
+review: []
