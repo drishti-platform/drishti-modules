@@ -38,6 +38,13 @@ packs:
   list: [watchlists]
 data:
   needs: data/needs.yaml
+java:
+  jars:
+  - watchlists.jar
+  lib: []
+  entry: com.ash.drishti.modules.watchlists.WatchlistsModule
+  spring:
+  - com.ash.drishti.modules.watchlists.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml
@@ -66,7 +73,7 @@ commands:                       # documented in README and GUIDE; this SDK pins 
   words: [WLLST, WLENT, WLIDN, WLALS, WLMAT]       # each a kind's record page and search word
   pivot-words: [WLENTP, WLIDNP, WLMATP]
   cli: watchlists                  # drishti.py watchlists kinds|lookup|build|verify|tally|match
-  functions: [wl_normalise_key, wl_days_since_published, wl_keys_equal]       # calc/functions.yaml
+  functions: [wl_normalise_key, wl_days_since_published, wl_keys_equal]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
   api:
     - GET /m/watchlists/api/<kind>/{id}
   genui: genui/tools.yaml

@@ -128,13 +128,17 @@ python tools/drishti.py watchlists tally watchlist-entry --by STATUS
 python tools/drishti.py watchlists match --parties parties.jsonl
 ```
 
-**Calc functions** (`calc/functions.yaml`; plain arithmetic on supplied figures, never a model; declared now and bound by the framework's calc seam):
+**Calc functions** (the module's Java `FunctionProvider`, `java/watchlists/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
 
-| Function | What | Example |
-|---|---|---|
-| `wl_normalise_key(value)` | upper case, letters and digits only: the matching key | `wl_normalise_key(ID_VALUE)` |
-| `wl_days_since_published(published_on, as_of_date)` | whole days since a list version was published | `wl_days_since_published(PUBLISHED_ON, TODAY)` |
-| `wl_keys_equal(a, b)` | true when two identifiers have the same normalised key | `wl_keys_equal(ID_VALUE, PARTY_ID_VALUE)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `wl_normalise_key` | `value` | the matching key: trimmed, upper case, letters and digits only (spaces and punctuation removed); null when the value is missing | `wl_normalise_key(ID_VALUE)` | `wl_normalise_key(' Smith, J. #42 ') = 'SMITHJ42'` |
+| `wl_days_since_published` | `published_on, as_of_date` | whole days since a list version was published: as-of date minus publication date; null when either is missing or not a date | `wl_days_since_published(PUBLISHED_ON, TODAY)` | `wl_days_since_published('2026-02-01', '2026-03-01') = 28` |
+| `wl_keys_equal` | `a, b` | true when two identifiers have the same normalised key (see wl_normalise_key); null when either is missing or has an empty key | `wl_keys_equal(ID_VALUE, PARTY_ID_VALUE)` | `wl_keys_equal('ab-12', 'AB 12') = true` |
+
+<!-- calc-functions:end -->
 
 **Rachana:** joins to the other modules by key: `join aml-alert to watchlists.watchlist-entry on LIST_ENTRY_REF`; `join party-listing to reference-data.party on PARTY_ID`.
 

@@ -46,7 +46,7 @@ A set of five kinds with a lens, a Home and BI models: `watchlist`, `watchlist-e
 | Pivot presets | `WLENTP` entries by list and type, `WLIDNP` identifiers by type, `WLMATP` party listings by review state | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `watchlists` (`cli/watchlists_cli.py`) | built |
-| Calc functions | `wl_normalise_key`, `wl_days_since_published`, `wl_keys_equal` (`calc/functions.yaml`, plain arithmetic on supplied figures) | declared |
+| Calc functions | `wl_normalise_key`, `wl_days_since_published`, `wl_keys_equal` (Java `FunctionProvider` in `java/watchlists/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
 | GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 
