@@ -11,7 +11,7 @@
 # energy_markets: data guide
 
 > **Built in 0.1.0** (contracts, synthetic test data and its generator, lake form, connector); the **real-source refresh scripts are
-> planned**. The tables below are the shipped contracts (`packs/energy_markets/contracts/`), generated from them. General rules (JSONL then
+> written but not yet run against the live sources**. The tables below are the shipped contracts (`packs/energy_markets/contracts/`), generated from them. General rules (JSONL then
 > Delta then connector, `business_date`, as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
 **Domain folder:** `energy`. **Lake tables:** `energy.energy-hub`, `energy.power-price`, `energy.power-load`,
@@ -130,10 +130,10 @@ Time columns: `DELIVERY_DATE` (the local market date) and `HOUR_ENDING` (1 to 24
 | Source | Kinds | Script | State | Cadence | Key needed |
 |---|---|---|---|---|---|
 | Synthetic generator | all seven | `tools/generate_data.py` (seeded, JSONL.gz) | **built** | on demand | none |
-| EIA Open Data | power-load, generation-mix, power-price (where published), gas-price, gas-storage | `tools/refresh_eia.py` | planned | daily; storage weekly | `EIA_API_KEY` |
-| ENTSO-E | power-load, generation-mix, power-price, outage | `tools/refresh_entsoe.py` | planned | daily | `ENTSOE_TOKEN` |
-| AESO | power-price, power-load, generation-mix | `tools/refresh_aeso.py` | planned | daily | to be confirmed |
-| IESO | power-price, power-load, generation-mix | `tools/refresh_ieso.py` | planned | daily | none expected |
+| EIA Open Data | power-load, generation-mix, gas-price, gas-storage (EIA publishes no nodal prices) | `tools/refresh_eia.py` | written, untested | daily; storage weekly | `EIA_API_KEY` |
+| ENTSO-E | power-load, generation-mix, power-price, outage | `tools/refresh_entsoe.py` | written, untested | daily | `ENTSOE_TOKEN` |
+| AESO | power-price, power-load, generation-mix | `tools/refresh_aeso.py` | written, untested | daily | `AESO_API_KEY` |
+| IESO | power-price, power-load, generation-mix | `tools/refresh_ieso.py` | written, untested | daily | none expected |
 
 ## Loading
 

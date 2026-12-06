@@ -78,7 +78,7 @@ GWh). The BI models are "Power market day", "Gas storage review" and "Outage lis
 python modules/energy_markets/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
-The same seed gives the same rows. Real-source scripts (EIA, ENTSO-E, AESO, IESO) are planned; their keys go in the site's
+The same seed gives the same rows. Real-source scripts (EIA, ENTSO-E, AESO, IESO) are written and not yet run against the live sources; their keys go in the site's
 `secrets.env`, never in the module.
 
 ## What to try next

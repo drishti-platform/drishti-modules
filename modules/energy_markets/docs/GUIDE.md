@@ -58,7 +58,7 @@ python tools/drishti.py energy_markets build --lake energy --only power-price --
 python tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
-Real feeds (EIA key `EIA_API_KEY`, ENTSO-E token `ENTSOE_TOKEN`, kept in the site's `secrets.env`) are **planned**: one script per source,
+Real feeds (EIA key `EIA_API_KEY`, ENTSO-E token `ENTSOE_TOKEN`, kept in the site's `secrets.env`) have **one script per source, written and not yet run against the live sources**:
 `tools/refresh_eia.py`, `refresh_entsoe.py`, `refresh_aeso.py`, `refresh_ieso.py`, each writing the same test-data layout.
 
 ## 5. Use it

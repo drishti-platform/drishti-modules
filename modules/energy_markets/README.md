@@ -22,7 +22,7 @@ The first non-finance domain with real public data, and close to the commodity a
 
 > **Status: built, first version `0.1.0` (coding done; full testing comes later).** **Built** means the file exists in this folder,
 > parses and the data loads; **planned** means designed and not built. Nothing here has run on a server yet; the committed data is
-> **synthetic**. The four refresh scripts for real sources (EIA, ENTSO-E, AESO, IESO) are **planned**.
+> **synthetic**. The four refresh scripts for real sources (EIA, ENTSO-E, AESO, IESO) are **written, not yet run live**.
 
 ## What it is
 
@@ -44,7 +44,7 @@ forecast (day-ahead load forecast, day-ahead price), that is data like any other
 | Pivot presets | `ENPRICE` price by hub by hour, `ENMIX` generation by area and fuel, `ENOUT` outages by fuel and type | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary (LMP, hub, day-ahead, real-time, hour ending, MW, MWh, MMBtu, Bcf, outage) | built |
 | CLI | command group `energy_markets` (`cli/energy_markets_cli.py`) | built |
-| Feeds and refresh scripts for EIA, ENTSO-E, AESO, IESO | | **planned** |
+| Refresh scripts for EIA, ENTSO-E, AESO, IESO (`tools/refresh_<source>.py`) | | built, not yet run live; feeds **planned** |
 | Hub map, price and load time-series panels, mix stack, storage band (Elements) | | **planned** |
 
 ## COMMANDS
@@ -74,9 +74,9 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 | Source | Gives | Terms (to be re-checked in the public-data audit) |
 |---|---|---|
 | Synthetic generator (`tools/generate_data.py`) | every committed test row: look-alike zone names, invented figures, fixed seed | proprietary, part of Drishti |
-| US EIA Open Data (planned script) | US demand, generation, prices, gas storage, Henry Hub | public domain; free API key in `EIA_API_KEY`, never committed |
-| ENTSO-E Transparency Platform (planned script) | European load, generation, day-ahead prices, outages | attribution under the platform's terms; token in `ENTSOE_TOKEN`; internal-only until confirmed |
-| AESO, IESO (planned scripts) | Alberta and Ontario price, load, generation | terms to be checked; internal-only until confirmed |
+| US EIA Open Data (`tools/refresh_eia.py`) | US demand, generation, prices, gas storage, Henry Hub | public domain; free API key in `EIA_API_KEY`, never committed |
+| ENTSO-E Transparency Platform (`tools/refresh_entsoe.py`) | European load, generation, day-ahead prices, outages | attribution under the platform's terms; token in `ENTSOE_TOKEN`; internal-only until confirmed |
+| AESO, IESO (`tools/refresh_aeso.py`, `tools/refresh_ieso.py`) | Alberta and Ontario price, load, generation | terms to be checked; internal-only until confirmed |
 
 No customer data. Committed volumes (all under 10,000 rows per table): 9 hubs; 14 days of hourly prices (4,704 rows), load (2,352) and
 generation mix for four areas (8,064); gas price 20; storage 156 (26 weeks, 6 regions); outages 296. Details:
@@ -94,7 +94,7 @@ generated content: `python modules/energy_markets/tools/build_content.py`.
 |---|---|
 | README, GUIDE, DATA_GUIDE | written, kept in step with the build |
 | Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
-| Real-source refresh scripts and feeds, time-series panels and map | planned |
+| Live runs of the refresh scripts, feeds, time-series panels and map | planned |
 | Conformance C1 to C14, install and run on a server, browser tests | not yet run (testing phase) |
 
 ## Landing page
