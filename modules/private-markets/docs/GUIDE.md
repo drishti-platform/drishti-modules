@@ -127,15 +127,19 @@ python tools/drishti.py private-markets verify --only pm-fund
 python tools/drishti.py private-markets tally pm-commitment --by STATUS --sum UNFUNDED_USD
 ```
 
-**Calc functions** (`calc/functions.yaml`; plain arithmetic on supplied figures, never a model; declared now and bound by the framework's calc seam):
+**Calc functions** (the module's Java `FunctionProvider`, `java/private-markets/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
 
-| Function | What | Example |
-|---|---|---|
-| `pm_unfunded(committed, called)` | committed minus called (a check on the reported unfunded amount) | `pm_unfunded(COMMITTED_USD, CALLED_USD)` |
-| `pm_dpi(distributions, paid_in)` | distributions over paid-in capital | `pm_dpi(DISTRIBUTED_USD, PAID_IN_USD)` |
-| `pm_days_stale(report_date, received_on)` | days between the quarter-end and receipt | `pm_days_stale(REPORT_DATE, RECEIVED_ON)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
 
-**Rachana:** no function of its own; calls join to commitments: `join pm-capital-call to pm-commitment on COMMITMENT_ID`.
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `pm_unfunded` | `committed, called` | committed minus called (a check on the reported unfunded amount); null when either is missing | `pm_unfunded(COMMITTED_USD, CALLED_USD)` | `pm_unfunded(100, 60) = 40` |
+| `pm_dpi` | `distributions, paid_in` | distributions over paid-in capital; null when paid-in is zero or either is missing | `pm_dpi(DISTRIBUTED_USD, PAID_IN_USD)` | `pm_dpi(45, 60) = 0.75` |
+| `pm_days_stale` | `report_date, received_on` | days between the quarter-end (report date) and receipt: received date minus report date; null when either is missing or not a date | `pm_days_stale(REPORT_DATE, RECEIVED_ON)` | `pm_days_stale('2025-12-31', '2026-02-14') = 45` |
+
+<!-- calc-functions:end -->
+
+**Rachana:** its functions are the calc functions above; calls join to commitments: `join pm-capital-call to pm-commitment on COMMITMENT_ID`.
 
 **API** (console proxy rules in `console/plugin.yaml`; no server part, so they reach the framework's generic record API):
 

@@ -45,7 +45,7 @@ A set of seven kinds with a lens, a Home and BI models. A reader moves from a fu
 | Pivot presets | `PMKCCP` calls by purpose and status, `PMKPCP` companies by sector and status, `PMKNVP` reported navs by status | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `private-markets` (`cli/private_markets_cli.py`) | built |
-| Calc functions | `pm_unfunded`, `pm_dpi`, `pm_days_stale` (`calc/functions.yaml`, plain arithmetic on supplied figures) | declared |
+| Calc functions | `pm_unfunded`, `pm_dpi`, `pm_days_stale` (Java `FunctionProvider` in `java/private-markets/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
 | GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 

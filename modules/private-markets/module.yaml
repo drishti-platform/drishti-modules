@@ -45,6 +45,13 @@ packs:
   list: [private-markets]
 data:
   needs: data/needs.yaml
+java:
+  jars:
+  - private-markets.jar
+  lib: []
+  entry: com.ash.drishti.modules.private_markets.PrivateMarketsModule
+  spring:
+  - com.ash.drishti.modules.private_markets.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml
@@ -75,7 +82,7 @@ commands:                       # documented in README and GUIDE; this SDK pins 
   words: [PMKFD, PMKCM, PMKCC, PMKDS, PMKNV, PMKPC, PMKPF]       # each a kind's record page and search word
   pivot-words: [PMKCCP, PMKPCP, PMKNVP]
   cli: private-markets                  # drishti.py private-markets kinds|lookup|build|verify|tally
-  functions: [pm_unfunded, pm_dpi, pm_days_stale]       # calc/functions.yaml
+  functions: [pm_unfunded, pm_dpi, pm_days_stale]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
   api:
     - GET /m/private-markets/api/<kind>/{id}
   genui: genui/tools.yaml
