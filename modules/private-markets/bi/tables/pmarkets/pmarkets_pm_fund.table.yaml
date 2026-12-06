@@ -11,7 +11,7 @@ rachana: 3
 table: bi.pmarkets_pm_fund
 version: "1.0.0"
 title: "Private markets: Private fund"
-description: "Private fund: A private-markets fund with its strategy, vintage, general partner and size."
+description: "Private fund: A private markets fund with its strategy, vintage, general partner and size."
 tags: [private-markets]
 from:
   kind: pm-fund

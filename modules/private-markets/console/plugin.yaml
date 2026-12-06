@@ -25,7 +25,7 @@ menus:
     params:
       id: PFD-0001
     icon: building
-    desc: "A private-markets fund with its strategy, vintage, general partner and size."
+    desc: "A private markets fund with its strategy, vintage, general partner and size."
   - menu: pmarkets
     label: Commitment
     route: pmkcm

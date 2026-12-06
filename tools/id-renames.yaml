@@ -56,6 +56,7 @@ derived:
   private-markets-store: private_markets_store
   public-finance-overview: public_finance_overview
   public-finance-store: public_finance_store
+  retail-sales-by-region-category: retail_sales_by_region_category
   public-health-store: public_health_store
   retail-sales-module: retail_sales_module
   retail-sales-store: retail_sales_store

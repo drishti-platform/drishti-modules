@@ -12,7 +12,7 @@ domain: pmarkets
 version: "0.1.0"
 code: PMK
 title: Private markets
-description: "Funds, commitments, capital calls, distributions and reported NAV and fair values of private-markets investments, as supplied"
+description: "Funds, commitments, capital calls, distributions and reported NAV and fair values of private markets investments, as supplied"
 kinds:
   - pm-fund
   - pm-commitment

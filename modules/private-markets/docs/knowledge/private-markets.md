@@ -1,10 +1,10 @@
 # Private markets
 
-Funds, commitments, capital calls, distributions and reported NAV and fair values of private-markets investments, as supplied
+Funds, commitments, capital calls, distributions and reported NAV and fair values of private markets investments, as supplied
 
 ## Kinds
 
-- **Private fund** (`PMKFD`, kind `pm-fund`): A private-markets fund with its strategy, vintage, general partner and size.
+- **Private fund** (`PMKFD`, kind `pm-fund`): A private markets fund with its strategy, vintage, general partner and size.
 - **Commitment** (`PMKCM`, kind `pm-commitment`): An investor's commitment to a fund, with the unfunded amount as the administrator reported it.
 - **Capital call** (`PMKCC`, kind `pm-capital-call`): A notice that calls part of a commitment, with its due date, purpose and funding status.
 - **Distribution** (`PMKDS`, kind `pm-distribution`): A distribution paid to an investor from a commitment, with its type.

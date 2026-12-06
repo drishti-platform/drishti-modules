@@ -9,7 +9,7 @@
 
 edition: public-health
 title: Drishti Health
-description: "Open public-health data in one shape: indicator definitions and values by country and year, weekly disease counts by region, and vaccination coverage."
+description: "Open public health data in one shape: indicator definitions and values by country and year, weekly disease counts by region, and vaccination coverage."
 menus:
   top: [public-health, views, bi, admin, help]
   views: [terminal, search, forms, functions, datamap, data, reports]

@@ -31,7 +31,7 @@ doc:
       NAME: Life expectancy at birth (synthetic)
       THEME: MORTALITY
       UNIT: years
-      DEFINITION: Synthetic stand-in for an open public-health indicator.
+      DEFINITION: Synthetic stand-in for an open public health indicator.
       SOURCE_URL: null
       business_date: "2026-11-30"
   example: PHIN PH-I-SYN_LIFE_EXP

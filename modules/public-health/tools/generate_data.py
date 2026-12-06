@@ -43,7 +43,7 @@ VACC = ["DTP3", "MCV1", "HPV", "PCV3", "POL3"]
 
 
 def build(rnd):
-    ind = [{"INDICATOR_ID": "PH-I-" + c, "INDICATOR_CODE": c, "NAME": n, "THEME": th, "UNIT": u, "DEFINITION": "Synthetic stand-in for an open public-health indicator.", "SOURCE_URL": None}
+    ind = [{"INDICATOR_ID": "PH-I-" + c, "INDICATOR_CODE": c, "NAME": n, "THEME": th, "UNIT": u, "DEFINITION": "Synthetic stand-in for an open public health indicator.", "SOURCE_URL": None}
            for c, n, th, u, lo, hi in INDS]
     vals = []
     for c, n, th, u, lo, hi in INDS:

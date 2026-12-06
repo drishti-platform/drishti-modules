@@ -30,6 +30,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DEFAULT_MAP = HERE / "id-renames.yaml"
 SKIP_DIRS = {".git", "target", "__pycache__", "node_modules", ".idea", ".pytest_cache"}
+# the tool, its map and its test hold the old ids on purpose (the map is old: new, the test plants old ids as fixtures)
+SKIP_FILES = {"tools/id-renames.yaml", "tools/rename_ids.py", "tools/test_rename_ids.py"}
 NEW_ID = re.compile(r"(?=.*[a-z])[a-z0-9_]+")
 PROSE_SUFFIX = {".md", ".txt", ".rst"}
 FREE_TEXT_KEYS = {"title", "about", "summary", "description", "text", "body", "note", "label", "help", "intro", "tagline"}
@@ -75,7 +77,7 @@ def list_files(root: Path) -> list[Path]:
     try:
         out = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "-c", "-o", "--exclude-standard"], check=True, capture_output=True).stdout
         for rel in out.decode("utf-8", "surrogateescape").split("\0"):
-            if rel and (root / rel).is_file() and not (set(Path(rel).parts) & SKIP_DIRS):
+            if rel and (root / rel).is_file() and not (set(Path(rel).parts) & SKIP_DIRS) and rel not in SKIP_FILES:
                 files.append(Path(rel))
         return sorted(set(files))
     except (subprocess.CalledProcessError, FileNotFoundError):

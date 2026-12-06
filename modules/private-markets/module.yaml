@@ -11,7 +11,7 @@ format: 1
 id: private-markets
 version: "0.1.0"
 title: Private markets
-about: "Funds, commitments, capital calls, distributions and reported NAV and fair values of private-markets investments, as supplied"
+about: "Funds, commitments, capital calls, distributions and reported NAV and fair values of private markets investments, as supplied"
 domain: pmarkets
 origin: first-party
 publisher:

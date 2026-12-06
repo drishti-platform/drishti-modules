@@ -17,4 +17,4 @@ terms:
   - {term: surveillance-count, domain: public-health, meaning: weekly disease counts by region, command: PHSC}
   - {term: vaccination, domain: public-health, meaning: vaccination coverage by region and year, command: PHVC}
   - {term: Surveillance count, domain: public-health, meaning: Weekly reported cases and deaths of a disease by region., command: PHSC}
-  - {term: Indicator, domain: public-health, meaning: A published public-health measure by country and period., command: PHIN}
+  - {term: Indicator, domain: public-health, meaning: A published public health measure by country and period., command: PHIN}

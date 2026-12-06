@@ -17,7 +17,7 @@ Presence: R required, O optional. System columns on every table: `business_date`
 
 ## pm-fund (key FUND_ID; id `PFD-<...>`; dated snapshot)
 
-A private-markets fund with its strategy, vintage, general partner and size. One row per private fund per business date, keyed by FUND_ID.
+A private markets fund with its strategy, vintage, general partner and size. One row per private fund per business date, keyed by FUND_ID.
 
 | Column | Type | Presence | Meaning |
 |---|---|---|---|

@@ -3,7 +3,7 @@ module: private-markets
 title: Private markets
 domain: pmarkets
 version: 0.1.0
-summary: Funds, commitments, capital calls, distributions and reported NAV and fair values of private-markets investments, as supplied
+summary: Funds, commitments, capital calls, distributions and reported NAV and fair values of private markets investments, as supplied
 ---
 <!--
   Project Drishti · Any data. Any domain. One grammar.

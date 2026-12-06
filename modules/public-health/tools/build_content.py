@@ -34,7 +34,7 @@ S = {'id': 'public-health',
  'home_about': 'Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography: '
                'freshness by table and what needs you',
  'lens_title': 'Drishti Health',
- 'lens_about': 'Open public-health data in one shape: indicator definitions and values by country and year, weekly disease counts by region, and '
+ 'lens_about': 'Open public health data in one shape: indicator definitions and values by country and year, weekly disease counts by region, and '
                'vaccination coverage.',
  'placeholder': 'PHIN <id>, PHIV <id>  then <GO>',
  'stale_days': 3,
@@ -75,7 +75,7 @@ S = {'id': 'public-health',
               ('surveillance-count', 'weekly disease counts by region', [], 'PHSC'),
               ('vaccination', 'vaccination coverage by region and year', [], 'PHVC'),
               ('Surveillance count', 'Weekly reported cases and deaths of a disease by region.', [], 'PHSC'),
-              ('Indicator', 'A published public-health measure by country and period.', [], 'PHIN')],
+              ('Indicator', 'A published public health measure by country and period.', [], 'PHIN')],
  'kinds': {'indicator': {'mnemonic': 'PHIN',
                          'label': 'An indicator definition',
                          'id_field': 'INDICATOR_ID',

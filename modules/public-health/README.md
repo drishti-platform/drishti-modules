@@ -23,7 +23,7 @@ Public indicators (who and cdc style open data), disease surveillance counts and
 
 ## What it is
 
-Open public-health data in one shape: indicator definitions and values by country and year, weekly disease counts by region, and vaccination coverage. Everything is aggregate and public; it adds health context to maps and to the operational modules.
+Open public health data in one shape: indicator definitions and values by country and year, weekly disease counts by region, and vaccination coverage. Everything is aggregate and public; it adds health context to maps and to the operational modules.
 
 **Shell versus add-on:** **Add-on** (`use: add-on`). It is only useful with `geography` installed; activating it activates what it requires.
 

@@ -11,10 +11,10 @@ rachana: 1.3
 sutra: pm-fund
 version: 1
 libraries: ["core@1"]
-description: "A private-markets fund with its strategy, vintage, general partner and size."
+description: "A private markets fund with its strategy, vintage, general partner and size."
 doc:
-  summary: "A private-markets fund with its strategy, vintage, general partner and size."
-  description: "A private-markets fund with its strategy, vintage, general partner and size. One row per private fund per business date, keyed by FUND_ID."
+  summary: "A private markets fund with its strategy, vintage, general partner and size."
+  description: "A private markets fund with its strategy, vintage, general partner and size. One row per private fund per business date, keyed by FUND_ID."
   params: {}
   emits: []
   expects: []

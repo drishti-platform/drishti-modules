@@ -21,7 +21,7 @@ import modgen_fin as mf  # noqa: E402
 from modgen_fin import K  # noqa: E402
 
 K_ = {
-    "pm-fund": K("PMKFD", "Private fund", "A private-markets fund with its strategy, vintage, general partner and size.", "FUND_ID", "PFD", """
+    "pm-fund": K("PMKFD", "Private fund", "A private markets fund with its strategy, vintage, general partner and size.", "FUND_ID", "PFD", """
 FUND_ID id R Fund id: PFD- and a number
 NAME text R Fund name (invented in the sample)
 STRATEGY code R BUYOUT, VENTURE, GROWTH, REAL_ESTATE, INFRASTRUCTURE or PRIVATE_CREDIT
@@ -95,7 +95,7 @@ SOURCE text R Who reported it
 }
 
 S = {
-    "id": "private-markets", "domain": "pmarkets", "code": "PMK", "title": "Private markets", "menu": "pmarkets", "icon": "building",     "about": "Funds, commitments, capital calls, distributions and reported NAV and fair values of private-markets investments, as supplied",
+    "id": "private-markets", "domain": "pmarkets", "code": "PMK", "title": "Private markets", "menu": "pmarkets", "icon": "building",     "about": "Funds, commitments, capital calls, distributions and reported NAV and fair values of private markets investments, as supplied",
     "intro": "Private funds and the commitments to them, capital calls and distributions, the NAVs and fair values general partners report, and fund multiples. "
              "**The module does not value anything.** Reported NAV, fair value, TVPI, DPI, RVPI and IRR are as the general partner or administrator reported them; the module shows, explains and routes.",
     "what": "A set of seven kinds with a lens, a Home and BI models. A reader moves from a fund to the commitments to it, from a commitment to its calls, distributions and reported NAVs (with how stale each is), and from a fund to its portfolio companies and reported multiples. "
