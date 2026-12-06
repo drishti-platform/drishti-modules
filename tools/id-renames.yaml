@@ -1,0 +1,81 @@
+# Module id renames for i9f: old id -> new id. New standard: ids contain only [a-z0-9_] with at least one letter; pure-Python modules end in _py.
+# NOT applied until i9f. Used by tools/rename_ids.py (--plan to preview). The trailing comment is the repository the module belongs to.
+# Ids without a hyphen are already valid and are listed under unchanged:.
+format: 1
+renames:
+  asset-management: asset_management   # repo: drishti-modules
+  cat-exposure: cat_exposure   # repo: drishti-modules
+  climate-and-emissions: climate_and_emissions   # repo: drishti-modules
+  clinical-trials: clinical_trials   # repo: drishti-modules
+  compliance-controls: compliance_controls   # repo: drishti-modules
+  credit-portfolio: credit_portfolio   # repo: drishti-modules
+  data-quality-rules: data_quality_rules   # repo: framework (i9e-int modules/; catalogue row only)
+  document-intelligence: document_intelligence   # repo: drishti-modules
+  energy-analytics-py: energy_analytics_py   # repo: drishti-modules
+  energy-markets: energy_markets   # repo: drishti-modules
+  external-data: external_data   # repo: framework (i9e-int modules/)
+  hospital-operations: hospital_operations   # repo: drishti-modules
+  it-operations: it_operations   # repo: drishti-modules
+  lab-operations: lab_operations   # repo: drishti-modules
+  listed-companies: listed_companies   # repo: drishti-modules
+  market-data: market_data   # repo: framework (i9e-int modules/)
+  news-and-events: news_and_events   # repo: framework (i9e-int modules/)
+  private-markets: private_markets   # repo: drishti-modules
+  public-finance: public_finance   # repo: drishti-modules
+  public-health: public_health   # repo: drishti-modules
+  reference-data: reference_data   # repo: framework (i9e-int modules/)
+  retail-sales: retail_sales   # repo: drishti-modules
+  source-calypso: source_calypso   # repo: drishti-modules
+  source-endur: source_endur   # repo: drishti-modules
+  source-ici: source_ici   # repo: drishti-modules
+  source-murex: source_murex   # repo: drishti-modules
+  source-swapone: source_swapone   # repo: drishti-modules
+  source-wss: source_wss   # repo: drishti-modules
+  supply-chain: supply_chain   # repo: drishti-modules
+  trading-systems: trading_systems   # repo: drishti-banking
+  treasury-liquidity: treasury_liquidity   # repo: drishti-modules
+  energy-analytics: energy_analytics_py   # repo: drishti-modules (old name, in case the rename lane has not finished)
+
+# Derived ids that embed a module id (lens, home, pack, table ids): add each after reviewing the ambiguity report of --plan.
+derived:
+  asset-management-store: asset_management_store
+  cat-exposure-store: cat_exposure_store
+  clinical-trials-store: clinical_trials_store
+  compliance-controls-store: compliance_controls_store
+  credit-portfolio-store: credit_portfolio_store
+  drishti-it-operations: drishti_it_operations
+  drishti-retail-sales: drishti_retail_sales
+  energy-analytics-py-results: energy_analytics_py_results
+  energy-analytics-py-store: energy_analytics_py_store
+  energy-markets-store: energy_markets_store
+  hospital-operations-store: hospital_operations_store
+  it-operations-module: it_operations_module
+  it-operations-store: it_operations_store
+  lab-operations-store: lab_operations_store
+  pack-energy-markets: pack_energy_markets
+  private-markets-store: private_markets_store
+  public-finance-overview: public_finance_overview
+  public-finance-store: public_finance_store
+  public-health-store: public_health_store
+  retail-sales-module: retail_sales_module
+  retail-sales-store: retail_sales_store
+  supply-chain-overview: supply_chain_overview
+  supply-chain-store: supply_chain_store
+  treasury-liquidity-store: treasury_liquidity_store
+
+unchanged:
+  aml   # repo: drishti-modules
+  banking   # repo: drishti-banking
+  economics   # repo: drishti-modules
+  fcu   # repo: drishti-modules
+  fraud   # repo: drishti-modules
+  genomics   # repo: drishti-genomics
+  geography   # repo: drishti-modules
+  identifiers   # repo: framework (i9e-int modules/; catalogue row only)
+  insurance   # repo: drishti-modules
+  limits   # repo: drishti-modules
+  payments   # repo: drishti-modules
+  reconciliation   # repo: framework (i9e-int modules/; catalogue row only)
+  trades   # repo: drishti-modules
+  watchlists   # repo: drishti-modules
+  workforce   # repo: drishti-modules
