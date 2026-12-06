@@ -1,0 +1,69 @@
+<!--
+  Project Drishti · Any data. Any domain. One grammar.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL.
+
+  See the LICENSE file in the root of this repository for the full terms.
+-->
+# public-health
+
+Public indicators (who and cdc style open data), disease surveillance counts and vaccination coverage, joined to geography. Add-on: needs another module (see Dependencies).
+
+> **Status: planned (documents first; code follows).** Version `0.1.0` is the target of the first build.
+
+## What it is
+
+Open public-health data in one shape: indicator definitions and values by country and year, weekly disease counts by region, and vaccination coverage. Everything is aggregate and public; it adds health context to maps and to the operational modules.
+
+**Shell versus add-on:** **Add-on** (`use: add-on`). It is only useful with `geography` installed; activating it activates what it requires.
+
+## What it contributes
+
+| Part | Content |
+|---|---|
+| Pack and kinds | pack `public-health`, domain `phealth`: `indicator`, `indicator-value`, `surveillance-count`, `vaccination` |
+| Mnemonics | `PHIN` indicator, `PHIV` indicator value, `PHSC` surveillance count, `PHVC` vaccination coverage |
+| Lenses and homes | lens `Health`; home `phealth-overview` (indicator map, disease trend, coverage by region) |
+| BI models and reports | model `phealth-overview`; reports "Indicator by country", "Weekly cases by region" |
+| Map bindings | indicator values and surveillance counts colour the geography maps by `COUNTRY_ISO2` and `ADMIN1_ISO` |
+| Engines | none |
+| Console parts | a browser for the kinds (grid and map, built only from Drishti Elements) |
+| Knowledge | glossary; README per kind |
+
+## Dependencies
+
+- **Framework:** the pinned SDK (`kernel`, `rachana`, `contracts`, `elements`); the delta connector; Elements charts and maps (vendored, no CDN).
+- **Other modules:** required: `geography`; optional: none. A missing optional kind switches off only the feature that needs it, and that feature says which data was not found.
+
+## Data sources
+
+| Source | Gives | Licence and terms (to be re-checked in the public-data audit) |
+|---|---|---|
+| WHO Global Health Observatory OData API | indicator definitions and values by country and year | CC BY-NC-SA 3.0 IGO: attribution, non-commercial, share-alike. **Internal demos only** until the owner decides; raised before any external or client use |
+| CDC open data (data.cdc.gov) | US surveillance counts, vaccination coverage | US government data, generally public domain; each dataset's licence field must be read in the audit |
+| Our World in Data vaccination series, optional | vaccination coverage | CC BY 4.0 for most series; attribution; re-check |
+| Synthetic generator (seeded) | a small stand-in so demos run offline and WHO data stays out of shipped bundles | generated |
+
+## Sensitive data
+
+Aggregate public data only; no individual-level data of any kind. Small counts (below 5) in a source are kept as published and flagged in `SUPPRESSED`; the module never tries to reconstruct a suppressed figure. The WHO licence is the only access concern (non-commercial): WHO-sourced rows carry `source=who-gho` so a bundle can exclude them.
+
+Details, columns, masks and refresh cadence: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
+
+## Install
+
+Administrators install `public-health-<version>.dmod` from a catalogue release; users activate it. See [docs/GUIDE.md](docs/GUIDE.md).
+
+## Status
+
+| Item | State |
+|---|---|
+| README, GUIDE, DATA_GUIDE | written (planned design) |
+| Pack, contracts, test data, generator | planned in the code step of this batch |
+
+## Landing page (planned; framework support comes in i9f)
+
+`module.yaml` declares `landing: home:phealth-overview   # the Public health overview`. `module public-health` (command line or the console's command box) and the UI module switcher open it, respecting per-user activation and entitlements.
