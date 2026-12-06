@@ -397,6 +397,23 @@ def checked(module: Path, build) -> int:
     return 1 if diff else 0
 
 
+def catalogue(S: dict, module: Path) -> dict:
+    """The authored sections of the module's functions.yaml, from the specification and the module's own CLI file (calc and engines come from the code)."""
+    code = modlib.code(S["id"])
+    cli = module / "cli" / f"{code}_cli.py"
+    cmds = []
+    for c in re.findall(r'(?<!groups)\.add_parser\(\s*"([^"]+)"', cli.read_text(encoding="utf-8") if cli.is_file() else ""):
+        if c not in cmds and c != S["id"]:
+            cmds.append(c)
+    doc = {"functions": [{"word": K["mnemonic"], "about": K["label"], "opens": f"kind:{k}"} for k, K in S["kinds"].items()],
+           "pivot-words": [p["word"] for p in S.get("presets", [])],
+           "cli": {"group": S["id"], "file": f"cli/{code}_cli.py", "commands": cmds},
+           "api": [f"GET /m/{S['id']}/api/<kind>/{{id}}"]}
+    if S.get("tools"):
+        doc["tools"] = S["tools"]
+    return doc
+
+
 def standard_names(S: dict) -> dict:
     """The standard's two names (docs/MODULE_STANDARD.md, section 3): the pack, lens, Home and landing take the id, the lake form the domain."""
     S["pack"], S["home"], S["lake"] = S["id"], S["id"], S["domain"]
@@ -431,6 +448,8 @@ def generate(S: dict, module: Path, guide: Path, sdk_pin: str) -> None:
     modlib.write_poms(S["id"], S["version"])
     (module / "cli").mkdir(exist_ok=True)
     (module / "cli" / f"{S['id'].replace('-', '_')}_cli.py").write_text(cli_py(S), encoding="utf-8")
+    import functions_doc
+    functions_doc.sync(S["id"], catalogue(S, module))
 
 
 CLI_TEMPLATE = '''"""The ``@ID@`` command group of the @ID@ module (module.yaml ``cli:``): the module's kinds and command words, one record, the module's
@@ -506,7 +525,7 @@ def register(groups, srv, ctx):
             for k in kinds:
                 files = sorted((MODULE / "data" / "testdata" / DOMAIN / k).glob("*.jsonl*"))
                 for f in files:
-                    date = re.match(r"(\\d{4}-\\d{2}-\\d{2})", f.name).group(1)
+                    date = re.search(r"(\\d{4}-\\d{2}-\\d{2})", f.name).group(1)
                     cmd_l = [sys.executable, str(drishti), "lake", "build", "--from", str(f), "--lake", a.lake, "--new-table", "--domain", DOMAIN,
                              "--kind", k, "--table", k, "--key", KINDS[k][1].split("+")[0], "--as-of", date, "--mode", "overwrite-dates", "-q"]
                     print(" ".join(cmd_l) if a.dry_run else f"{k} {date}")

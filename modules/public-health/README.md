@@ -40,71 +40,32 @@ Open public-health data in one shape: indicator definitions and values by countr
 | Console parts | a browser for the kinds (grid and map, built only from Drishti Elements) |
 | Knowledge | glossary; README per kind |
 
-## Commands
+## COMMANDS
 
-Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml` (the same names as the Java provider), `docs/genui-tools.yaml` and `cli/public_health_cli.py`; the calc functions are implemented by the module's Java `FunctionProvider` in `java/public-health/`; the pinned manifest has no field for GenUI tools yet, so those travel as a document in `docs/`).
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
-**Command-bar words (mnemonics).** Type the word, then an id, then `<GO>`. The landing page has no word of its own: open it with `module public-health` or the module switcher.
-
-| Word | Opens | Example |
-|---|---|---|
-| `PHIN` | the `indicator` record page | `PHIN PH-I-SYN_LIFE_EXP` |
-| `PHIV` | the `indicator-value` record page | `PHIV PH-V-SYN_LIFE_EXP-US-2018-ALL` |
-| `PHSC` | the `surveillance-count` record page | `PHSC PH-C-MEASLES-US-2026-11-30` |
-| `PHVC` | the `vaccination` record page | `PHVC PH-A-DTP3-US-2019` |
-| `PHCASE` | pivot preset: Cases by country | `PHCASE` |
-| `PHCOV` | pivot preset: Coverage by vaccine | `PHCOV` |
-
-**Command line** (the `public-health` group, loaded from the installed module's `cli/`):
-
-```
-python tools/drishti.py public-health kinds                       # the kinds, their words and keys
-python tools/drishti.py public-health lookup indicator PH-I-SYN_LIFE_EXP
-python tools/drishti.py public-health build --lake phealth --dry-run   # JSONL test data -> Delta (a lake declared in your .ini)
-python tools/drishti.py public-health verify                      # keys, business_date and source
-python <module-dir>/tools/generate_public_health.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
-```
-
-**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model. They are implemented by the module's Java `FunctionProvider` (`java/public-health/`); a missing argument or a zero denominator gives null. The table is generated from the provider by `tools/calcjava.py`.
-
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+| Surface | What |
+|---|---|
+| Command-bar words | `PHIN`, `PHIV`, `PHSC`, `PHVC` |
+| Pivot words | `PHCASE`, `PHCOV` |
+| CLI group | `python tools/drishti.py public-health <command>`: `kinds`, `lookup`, `build`, `verify` |
+| API | `GET /m/public-health/api/<kind>/{id}` |
+| Calc functions | `rate_per_100k`, `change_pct` |
+| GenUI / MCP tools | `phealth_indicator`, `phealth_cases` |
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
 | `rate_per_100k` | `cases, population` | cases per 100,000 people: cases / population * 100000; the population comes from the caller or an indicator; null when it is zero or either is missing | `rate_per_100k(CASES, population)` | `rate_per_100k(50, 200000) = 25` |
 | `change_pct` | `value, previous` | relative change between two supplied values, in percent: (value - previous) / previous * 100; null when previous is zero or either is missing | `change_pct(VALUE, previous)` | `change_pct(110, 100) = 10` |
 
-<!-- calc-functions:end -->
+| Tool | What | Kinds |
+|---|---|---|
+| `phealth_indicator` | an indicator by country and period |  |
+| `phealth_cases` | weekly counts of a disease by region |  |
 
-Rachana example: `surveillance-count | filter DISEASE_CODE = "MEASLES" | group by COUNTRY_ISO2 | sum CASES`
+<!-- commands:end -->
 
-Pivot presets: cases by COUNTRY_ISO2 and WEEK_START; coverage by VACCINE_CODE and YEAR. BI measures (model `public-health`):
-
-| Measure | Expression |
-|---|---|
-| Indicators | `count(indicator)` |
-| Indicator values | `count(indicator_value)` |
-| Cases | `sum(surveillance_count.CASES)` |
-| Deaths | `sum(surveillance_count.DEATHS)` |
-| Average coverage % | `avg(vaccination.COVERAGE_PCT)` |
-
-**API endpoints** (`/m/public-health/api/...`, forwarded as the person to `/api/v1/views/...`; read only):
-
-| Method and path | Returns |
-|---|---|
-| `GET /indicator/{id}` | one `indicator` record (sensitive columns masked unless entitled) |
-| `GET /indicator-value/{id}` | one `indicator-value` record (sensitive columns masked unless entitled) |
-| `GET /surveillance-count/{id}` | one `surveillance-count` record (sensitive columns masked unless entitled) |
-| `GET /vaccination/{id}` | one `vaccination` record (sensitive columns masked unless entitled) |
-
-Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/views/indicator/PH-I-SYN_LIFE_EXP"`
-
-**GenUI and MCP tools** (read only, suggestions in `docs/genui-tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
-
-| Tool | Purpose |
-|---|---|
-| `phealth_indicator` | an indicator by country and period |
-| `phealth_cases` | weekly counts of a disease by region |
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Dependencies
 

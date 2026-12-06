@@ -9,7 +9,7 @@
 
 about: 1
 intro:
-  refresh: tools/generate_public_health.py; tools/refresh_who_gho.py
+  refresh: tools/generate_data.py; tools/refresh_who_gho.py
   sources:
     - {name: WHO Global Health Observatory OData API, licence: "CC BY-NC-SA 3.0 IGO: attribution, non-commercial, share-alike. **Internal demos only** until the owner decides; raised before any external or client use", internal-only: true, used-for: indicator definitions and values by country and year}
     - {name: CDC open data (data.cdc.gov), licence: "US government data, generally public domain; each dataset's licence field must be read in the audit", internal-only: false, used-for: "US surveillance counts, vaccination coverage"}

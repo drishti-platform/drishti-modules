@@ -9,7 +9,7 @@
 """Refresh `indicator` and `indicator-value` from the WHO Global Health Observatory OData API.
 
 WHO data is CC BY-NC-SA 3.0 IGO: internal demos only until the owner decides (rows carry source=who-gho so a bundle can exclude them).
-Writes JSONL only, into <out>/phealth/<kind>/<YYYY-MM-DD>.jsonl.gz. Not run in the build (needs the network); UNTESTED against the live API.
+Writes JSONL only, into <out>/phealth/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz. Not run in the build (needs the network); UNTESTED against the live API.
 
     python refresh_who_gho.py --out <module>/data/testdata --indicator WHOSIS_000001
 """
@@ -41,7 +41,7 @@ def main():
                      "VALUE": v.get("NumericValue"), "LOW": v.get("Low"), "HIGH": v.get("High"), "SUPPRESSED": False, "business_date": day, "source": "who-gho"})
     for kind, rs in (("indicator", ind), ("indicator-value", vals)):
         d = os.path.join(a.out, "phealth", kind); os.makedirs(d, exist_ok=True)
-        with gzip.open(os.path.join(d, day + ".jsonl.gz"), "wt", encoding="utf-8", newline="\n") as f:
+        with gzip.open(os.path.join(d, kind + "." + day + ".jsonl.gz"), "wt", encoding="utf-8", newline="\n") as f:
             for r in rs[:10000]:
                 f.write(json.dumps(r, separators=(",", ":")) + "\n")
 

@@ -9,7 +9,7 @@
 
 about: 1
 intro:
-  refresh: tools/generate_insurance.py
+  refresh: tools/generate_data.py
   sources:
     - {name: Synthetic generator (seeded), licence: generated; the committed sample, internal-only: false, used-for: all kinds}
     - {name: "Customer policy, claims and treaty extracts", licence: "customer data, never committed; a source module can map a system later", internal-only: false, used-for: all kinds}

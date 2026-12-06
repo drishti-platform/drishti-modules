@@ -18,22 +18,19 @@ MODULE = Path(__file__).resolve().parent.parent
 REPO = MODULE.parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 import calcjava  # noqa: E402
+import functions_doc  # noqa: E402
 import modgen  # noqa: E402
 
 S = {'id': 'insurance',
- 'pack': 'insurance',
  'domain': 'insurance',
  'version': '0.1.0',
  'code': 'INSR',
  'category': 'Insurance',
  'title': 'Insurance',
- 'lake': 'insurance',
  'word': 'INSBOOK',
  'menu': 'insurance',
  'icon': 'shield-check',
  'about': 'Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties',
- 'landing': 'home:insurance',
- 'home': 'insurance',
  'home_about': 'Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties: freshness by table and '
                'what needs you',
  'lens_title': 'Drishti Insurance',
@@ -41,7 +38,7 @@ S = {'id': 'insurance',
                'triangles built by aggregating the supplied claim movements.',
  'placeholder': 'INPL <id>, INEX <id>  then <GO>',
  'stale_days': 3,
- 'refresh_scripts': ['generate_insurance.py'],
+ 'refresh_scripts': ['generate_data.py'],
  'sources': [('Synthetic generator (seeded)', 'generated; the committed sample', False, 'all kinds'),
              ('Customer policy, claims and treaty extracts',
               'customer data, never committed; a source module can map a system later',
@@ -434,12 +431,8 @@ EXTRAS = {'tools': [('insurance_claims', 'claims and movements by line, period o
           'loss-triangle': {'LINE_OF_BUSINESS': ('commercial', 'row rule'), 'AMOUNT': ('commercial', 'row rule')}}}
 
 def apply_extras() -> None:
-    """The module's own files beside the generated ones: calc functions, GenUI tools, the sensitivity tags of the contracts."""
+    """The sensitivity tags of the contracts (the calc functions and the GenUI tools are in functions.yaml)."""
     q = modgen._scalar
-    calc = [{"name": n, "signature": sig, "about": ab, "example": ex} for n, sig, ab, ex in calcjava.calc_tuples(MODULE.name)]   # the Java provider is the one home
-    modgen.put(MODULE / "docs" / "calc-functions.yaml", "# Calc functions of this module: plain arithmetic on supplied figures; none is a model, forecast or valuation.\n" + modgen.dump({"functions": calc}))
-    tools = [{"name": n, "about": ab, "access": "read", "calls": "GET /api/v1/views/{kind}/{id}", "mask-sensitive": True} for n, ab in EXTRAS["tools"]]
-    modgen.put(MODULE / "docs" / "genui-tools.yaml", "# GenUI / MCP tool suggestions of this module (read only; offered as sajhamcpserver plugin tools). Personal fields stay masked.\n" + modgen.dump({"tools": tools}))
     for kind, cols in EXTRAS["sens"].items():
         p = MODULE / "packs" / S["pack"] / "contracts" / f"{kind}.contract.yaml"
         out = []
@@ -450,14 +443,13 @@ def apply_extras() -> None:
                 line = line[:-1] + f", sensitivity: {tag}, mask: {q(mask)}}}"
             out.append(line)
         p.write_text("\n".join(out) + "\n", encoding="utf-8")
-    pp = MODULE / "pom.xml"
-    pp.write_text(pp.read_text(encoding="utf-8").replace("so no --jar:", "so no jar argument:"), encoding="utf-8")   # a double dash is not allowed inside an XML comment
 
 
 if __name__ == "__main__":
     pin = (REPO / "sdk.pin").read_text(encoding="utf-8").strip()
+    S["tools"] = [{"name": n, "about": ab, "access": "read", "calls": "GET /api/v1/views/{kind}/{id}", "mask-sensitive": True} for n, ab in EXTRAS["tools"]]
     modgen.generate(S, MODULE, MODULE / "docs" / "DATA_GUIDE.md", pin)
     apply_extras()
     calcjava.scaffold(MODULE.name)        # java/<id>/ boilerplate, the two poms, the java: section of module.yaml (never the provider or its tests)
-    calcjava.docs([MODULE.name], check=False)
+    functions_doc.run([MODULE.name], check=False)
     print("insurance: content written")

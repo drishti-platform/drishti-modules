@@ -9,7 +9,7 @@
 
 about: 1
 intro:
-  refresh: tools/generate_hospital_operations.py
+  refresh: tools/generate_data.py
   sources:
     - {name: Synthetic generator (seeded), licence: generated; the committed sample, internal-only: false, used-for: all kinds}
     - {name: "Public statistics, optional (for example NHS England waiting-time and bed-availability releases, Open Government Licence)", licence: Open Government Licence v3.0; attribution; re-check in the audit, internal-only: false, used-for: "facility-level aggregates for `waiting-time` and `bed-census`"}

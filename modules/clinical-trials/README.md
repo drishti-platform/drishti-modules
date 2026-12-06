@@ -40,71 +40,32 @@ The public registry of clinical studies, their sites and arms, plus the enrolmen
 | Console parts | a browser for the kinds (grid and map, built only from Drishti Elements) |
 | Knowledge | glossary; README per kind |
 
-## Commands
+## COMMANDS
 
-Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml` (the same names as the Java provider), `docs/genui-tools.yaml` and `cli/clinical_trials_cli.py`; the calc functions are implemented by the module's Java `FunctionProvider` in `java/clinical-trials/`; the pinned manifest has no field for GenUI tools yet, so those travel as a document in `docs/`).
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
-**Command-bar words (mnemonics).** Type the word, then an id, then `<GO>`. The landing page has no word of its own: open it with `module clinical-trials` or the module switcher.
-
-| Word | Opens | Example |
-|---|---|---|
-| `CTST` | the `study` record page | `CTST TRL-S-NCT10000000` |
-| `CTSI` | the `site` record page | `CTSI TRL-L-NCT10000000-01` |
-| `CTAR` | the `arm` record page | `CTAR TRL-A-NCT10000000-01` |
-| `CTEN` | the `enrolment` record page | `CTEN TRL-E-NCT10000000-01-2026-12-01` |
-| `CTPHASE` | pivot preset: Studies by phase and status | `CTPHASE` |
-| `CTENROL` | pivot preset: Enrolment by study | `CTENROL` |
-
-**Command line** (the `clinical-trials` group, loaded from the installed module's `cli/`):
-
-```
-python tools/drishti.py clinical-trials kinds                       # the kinds, their words and keys
-python tools/drishti.py clinical-trials lookup study TRL-S-NCT10000000
-python tools/drishti.py clinical-trials build --lake trials --dry-run   # JSONL test data -> Delta (a lake declared in your .ini)
-python tools/drishti.py clinical-trials verify                      # keys, business_date and source
-python <module-dir>/tools/generate_clinical_trials.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
-```
-
-**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model. They are implemented by the module's Java `FunctionProvider` (`java/clinical-trials/`); a missing argument or a zero denominator gives null. The table is generated from the provider by `tools/calcjava.py`.
-
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+| Surface | What |
+|---|---|
+| Command-bar words | `CTST`, `CTSI`, `CTAR`, `CTEN` |
+| Pivot words | `CTPHASE`, `CTENROL` |
+| CLI group | `python tools/drishti.py clinical-trials <command>`: `kinds`, `lookup`, `build`, `verify` |
+| API | `GET /m/clinical-trials/api/<kind>/{id}` |
+| Calc functions | `enrolment_pct`, `days_to_completion` |
+| GenUI / MCP tools | `trials_find`, `trials_recruitment` |
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
 | `enrolment_pct` | `enrolled, target` | enrolled over target, as a fraction; null when the target is zero or missing | `enrolment_pct(ENROLLED, SITE_TARGET)` | `enrolment_pct(45, 60) = 0.75` |
 | `days_to_completion` | `primary_completion_date, as_of` | days from the business date to the registered primary completion date: completion date minus as-of date (negative when past); null when either is missing or not a date | `days_to_completion(PRIMARY_COMPLETION_DATE, business_date)` | `days_to_completion('2026-09-30', '2026-09-01') = 29` |
 
-<!-- calc-functions:end -->
+| Tool | What | Kinds |
+|---|---|---|
+| `trials_find` | find studies by condition, phase, status, sponsor or country |  |
+| `trials_recruitment` | enrolment against target for a study, by site |  |
 
-Rachana example: `study | filter STATUS = "RECRUITING" | group by PHASE | count`
+<!-- commands:end -->
 
-Pivot presets: studies by PHASE and STATUS; enrolled against target by COUNTRY_ISO2. BI measures (model `clinical-trials`):
-
-| Measure | Expression |
-|---|---|
-| Studies | `count(study)` |
-| Sites | `count(site)` |
-| Enrolled | `sum(enrolment.ENROLLED)` |
-| Site target | `sum(enrolment.SITE_TARGET)` |
-| Enrolment % | `ratio(sum(enrolment.ENROLLED), sum(enrolment.SITE_TARGET))` |
-
-**API endpoints** (`/m/clinical-trials/api/...`, forwarded as the person to `/api/v1/views/...`; read only):
-
-| Method and path | Returns |
-|---|---|
-| `GET /study/{id}` | one `study` record (sensitive columns masked unless entitled) |
-| `GET /site/{id}` | one `site` record (sensitive columns masked unless entitled) |
-| `GET /arm/{id}` | one `arm` record (sensitive columns masked unless entitled) |
-| `GET /enrolment/{id}` | one `enrolment` record (sensitive columns masked unless entitled) |
-
-Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/views/study/TRL-S-NCT10000000"`
-
-**GenUI and MCP tools** (read only, suggestions in `docs/genui-tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
-
-| Tool | Purpose |
-|---|---|
-| `trials_find` | find studies by condition, phase, status, sponsor or country |
-| `trials_recruitment` | enrolment against target for a study, by site |
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Dependencies
 

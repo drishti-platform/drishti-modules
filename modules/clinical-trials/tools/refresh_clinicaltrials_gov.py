@@ -8,7 +8,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 """Refresh the `study` and `site` kinds from the public ClinicalTrials.gov API v2 (state the source and retrieval date when showing the data).
 
-Writes JSONL only, into <out>/trials/<kind>/<YYYY-MM-DD>.jsonl.gz. Not run in the build (needs the network); UNTESTED against the live API.
+Writes JSONL only, into <out>/trials/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz. Not run in the build (needs the network); UNTESTED against the live API.
 
     python refresh_clinicaltrials_gov.py --out <module>/data/testdata --max 500 --condition diabetes
 """
@@ -62,7 +62,7 @@ def main():
     st, si = rows(fetch(a.condition, a.max), day)
     for kind, rs in (("study", st), ("site", si)):
         d = os.path.join(a.out, "trials", kind); os.makedirs(d, exist_ok=True)
-        with gzip.open(os.path.join(d, day + ".jsonl.gz"), "wt", encoding="utf-8", newline="\n") as f:
+        with gzip.open(os.path.join(d, kind + "." + day + ".jsonl.gz"), "wt", encoding="utf-8", newline="\n") as f:
             for r in rs[:10000]:
                 f.write(json.dumps(r, separators=(",", ":")) + "\n")
 

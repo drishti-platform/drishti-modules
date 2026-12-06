@@ -10,19 +10,14 @@
 # The rules a module may still fail (<module>: [rule ids]). The list may only shrink: a test fails when an allowance is no longer needed or
 # when the total is above `ceiling`. A new module never gains a line here.
 format: 1
-ceiling: 81
+ceiling: 56
 allow:
   climate-and-emissions: [L04, L08, L09, L10, L11, L12]
-  clinical-trials: [L04, L08, L09, L11, L12]
   energy-analytics-py: [L04, L07, L08, L09, L10, L11, L12]
   energy-markets: [L04, L08, L09, L10, L11, L12]
   geography: [L04, L08, L09, L10, L11, L12]
-  hospital-operations: [L04, L08, L09, L11, L12]
-  insurance: [L04, L08, L09, L11, L12]
   it-operations: [L04, L06, L08, L09, L10, L11, L12]
-  lab-operations: [L04, L08, L09, L11, L12]
   public-finance: [L04, L08, L09, L10, L11, L12]
-  public-health: [L04, L08, L09, L11, L12]
   retail-sales: [L04, L06, L08, L09, L10, L12]
   supply-chain: [L04, L08, L09, L10, L11, L12]
   workforce: [L04, L08, L09, L10, L11, L12]

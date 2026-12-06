@@ -40,72 +40,32 @@ How a laboratory is running: which samples came in, which assays and instruments
 | Console parts | a browser for the kinds (grid and map, built only from Drishti Elements) |
 | Knowledge | glossary; README per kind |
 
-## Commands
+## COMMANDS
 
-Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml` (the same names as the Java provider), `docs/genui-tools.yaml` and `cli/lab_operations_cli.py`; the calc functions are implemented by the module's Java `FunctionProvider` in `java/lab-operations/`; the pinned manifest has no field for GenUI tools yet, so those travel as a document in `docs/`).
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
-**Command-bar words (mnemonics).** Type the word, then an id, then `<GO>`. The landing page has no word of its own: open it with `module lab-operations` or the module switcher.
-
-| Word | Opens | Example |
-|---|---|---|
-| `LBIN` | the `instrument` record page | `LBIN LAB-I-I01` |
-| `LBAS` | the `assay` record page | `LBAS LAB-A-GLU` |
-| `LBSM` | the `sample` record page | `LBSM LAB-S-0000001` |
-| `LBRN` | the `run` record page | `LBRN LAB-R-0000001` |
-| `LBQC` | the `qc-result` record page | `LBQC LAB-Q-0000001` |
-| `LBSAMP` | pivot preset: Samples by type and status | `LBSAMP` |
-| `LBQCI` | pivot preset: QC results by instrument | `LBQCI` |
-
-**Command line** (the `lab-operations` group, loaded from the installed module's `cli/`):
-
-```
-python tools/drishti.py lab-operations kinds                       # the kinds, their words and keys
-python tools/drishti.py lab-operations lookup instrument LAB-I-I01
-python tools/drishti.py lab-operations build --lake lab --dry-run   # JSONL test data -> Delta (a lake declared in your .ini)
-python tools/drishti.py lab-operations verify                      # keys, business_date and source
-python <module-dir>/tools/generate_lab_operations.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
-```
-
-**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model. They are implemented by the module's Java `FunctionProvider` (`java/lab-operations/`); a missing argument or a zero denominator gives null. The table is generated from the provider by `tools/calcjava.py`.
-
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+| Surface | What |
+|---|---|
+| Command-bar words | `LBIN`, `LBAS`, `LBSM`, `LBRN`, `LBQC` |
+| Pivot words | `LBSAMP`, `LBQCI` |
+| CLI group | `python tools/drishti.py lab-operations <command>`: `kinds`, `lookup`, `build`, `verify` |
+| API | `GET /m/lab-operations/api/<kind>/{id}` |
+| Calc functions | `z_score`, `tat_hours` |
+| GenUI / MCP tools | `lab_throughput`, `lab_qc` |
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
 | `z_score` | `measured, target, sd` | how many standard deviations a QC measurement is from its supplied target: (measured - target) / sd; null when sd is zero or any is missing | `z_score(MEASURED, TARGET, SD)` | `z_score(10.5, 10, 0.25) = 2` |
 | `tat_hours` | `received_ts, reported_ts` | hours from the received timestamp to the reported timestamp (negative when reversed); timestamps without an offset are read as UTC; null when either is missing or not a timestamp | `tat_hours(RECEIVED_TS, END_TS)` | `tat_hours('2026-03-01T08:00:00Z', '2026-03-01T14:30:00Z') = 6.5` |
 
-<!-- calc-functions:end -->
+| Tool | What | Kinds |
+|---|---|---|
+| `lab_throughput` | samples received, runs and turnaround by assay and date |  |
+| `lab_qc` | QC results of an instrument and assay with their z-scores |  |
 
-Rachana example: `qc-result | filter RESULT = "FAIL" | group by INSTRUMENT_ID | count`
+<!-- commands:end -->
 
-Pivot presets: samples by SAMPLE_TYPE and STATUS; QC results by INSTRUMENT_ID and RESULT. BI measures (model `lab-operations`):
-
-| Measure | Expression |
-|---|---|
-| Samples | `count(sample)` |
-| Runs | `count(run)` |
-| Samples in runs | `sum(run.SAMPLE_COUNT)` |
-| QC results | `count(qc_result)` |
-
-**API endpoints** (`/m/lab-operations/api/...`, forwarded as the person to `/api/v1/views/...`; read only):
-
-| Method and path | Returns |
-|---|---|
-| `GET /instrument/{id}` | one `instrument` record (sensitive columns masked unless entitled) |
-| `GET /assay/{id}` | one `assay` record (sensitive columns masked unless entitled) |
-| `GET /sample/{id}` | one `sample` record (sensitive columns masked unless entitled) |
-| `GET /run/{id}` | one `run` record (sensitive columns masked unless entitled) |
-| `GET /qc-result/{id}` | one `qc-result` record (sensitive columns masked unless entitled) |
-
-Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/views/instrument/LAB-I-I01"`
-
-**GenUI and MCP tools** (read only, suggestions in `docs/genui-tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
-
-| Tool | Purpose |
-|---|---|
-| `lab_throughput` | samples received, runs and turnaround by assay and date |
-| `lab_qc` | QC results of an instrument and assay with their z-scores |
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Dependencies
 

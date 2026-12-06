@@ -51,7 +51,7 @@ Every key is a planned setting and will appear in the generated CONFIGURATION do
 ## 5. Load the data
 
 ```
-python <module-dir>/tools/generate_lab_operations.py --out <module-dir>/data/testdata --days 3 --seed 1   # synthetic JSONL (seeded, deterministic)
+python <module-dir>/tools/generate_data.py --out <module-dir>/data/testdata --days 3 --seed 1   # synthetic JSONL (seeded, deterministic)
 python tools/drishti.py lab-operations build --lake lab          # JSONL test data -> Delta (one file per kind and business date, loaded with --as-of)
 python tools/drishti.py lab-operations verify                      # keys, business_date and source
 ```
@@ -62,7 +62,7 @@ Public sources have their own `refresh` step (see the DATA_GUIDE); customer data
 
 **In the UI.** Open the module (`module lab-operations` or the module switcher) and switch to the `Lab` lens. Pivot any kind, open the BI model `lab-operations`, and read a record with its command word.
 
-The full list of words, CLI commands, functions, endpoints and tools is in section 8.
+The full list of words, CLI commands, functions, endpoints and tools is in the COMMANDS section.
 
 ## 7. Screens it adds
 
@@ -72,9 +72,9 @@ The full list of words, CLI commands, functions, endpoints and tools is in secti
 | Kind browser | grid of each kind with an as-of date picker; sensitive columns masked |
 | Binding map (Admin, shared page) | kind, connector, table path, exists, rows, to confirm the lake is bound |
 
-## 8. Commands
+## COMMANDS
 
-Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml` (the same names as the Java provider), `docs/genui-tools.yaml` and `cli/lab_operations_cli.py`; the calc functions are implemented by the module's Java `FunctionProvider` in `java/lab-operations/`; the pinned manifest has no field for GenUI tools yet, so those travel as a document in `docs/`).
+Every word, group, function and endpoint the module exposes, from `functions.yaml` (the command catalogue; its calc rows are generated from the module's code).
 
 **Command-bar words (mnemonics).** Type the word, then an id, then `<GO>`. The landing page has no word of its own: open it with `module lab-operations` or the module switcher.
 
@@ -95,19 +95,19 @@ python tools/drishti.py lab-operations kinds                       # the kinds, 
 python tools/drishti.py lab-operations lookup instrument LAB-I-I01
 python tools/drishti.py lab-operations build --lake lab --dry-run   # JSONL test data -> Delta (a lake declared in your .ini)
 python tools/drishti.py lab-operations verify                      # keys, business_date and source
-python <module-dir>/tools/generate_lab_operations.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
+python <module-dir>/tools/generate_data.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
 ```
 
 **Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model. They are implemented by the module's Java `FunctionProvider` (`java/lab-operations/`); a missing argument or a zero denominator gives null. The table is generated from the provider by `tools/calcjava.py`.
 
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
 | `z_score` | `measured, target, sd` | how many standard deviations a QC measurement is from its supplied target: (measured - target) / sd; null when sd is zero or any is missing | `z_score(MEASURED, TARGET, SD)` | `z_score(10.5, 10, 0.25) = 2` |
 | `tat_hours` | `received_ts, reported_ts` | hours from the received timestamp to the reported timestamp (negative when reversed); timestamps without an offset are read as UTC; null when either is missing or not a timestamp | `tat_hours(RECEIVED_TS, END_TS)` | `tat_hours('2026-03-01T08:00:00Z', '2026-03-01T14:30:00Z') = 6.5` |
 
-<!-- calc-functions:end -->
+<!-- commands:end -->
 
 Rachana example: `qc-result | filter RESULT = "FAIL" | group by INSTRUMENT_ID | count`
 
@@ -132,7 +132,7 @@ Pivot presets: samples by SAMPLE_TYPE and STATUS; QC results by INSTRUMENT_ID an
 
 Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/views/instrument/LAB-I-I01"`
 
-**GenUI and MCP tools** (read only, suggestions in `docs/genui-tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
+**GenUI and MCP tools** (read only, suggestions in `functions.yaml` `tools:`; offered as sajhamcpserver plugin tools, personal fields stay masked):
 
 | Tool | Purpose |
 |---|---|

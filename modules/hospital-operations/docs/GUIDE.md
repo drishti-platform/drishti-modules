@@ -51,7 +51,7 @@ Every key is a planned setting and will appear in the generated CONFIGURATION do
 ## 5. Load the data
 
 ```
-python <module-dir>/tools/generate_hospital_operations.py --out <module-dir>/data/testdata --days 3 --seed 1   # synthetic JSONL (seeded, deterministic)
+python <module-dir>/tools/generate_data.py --out <module-dir>/data/testdata --days 3 --seed 1   # synthetic JSONL (seeded, deterministic)
 python tools/drishti.py hospital-operations build --lake hospital          # JSONL test data -> Delta (one file per kind and business date, loaded with --as-of)
 python tools/drishti.py hospital-operations verify                      # keys, business_date and source
 ```
@@ -62,7 +62,7 @@ Public sources have their own `refresh` step (see the DATA_GUIDE); customer data
 
 **In the UI.** Open the module (`module hospital-operations` or the module switcher) and switch to the `Hospital` lens. Pivot any kind, open the BI model `hospital-operations`, and read a record with its command word.
 
-The full list of words, CLI commands, functions, endpoints and tools is in section 8.
+The full list of words, CLI commands, functions, endpoints and tools is in the COMMANDS section.
 
 ## 7. Screens it adds
 
@@ -72,9 +72,9 @@ The full list of words, CLI commands, functions, endpoints and tools is in secti
 | Kind browser | grid of each kind with an as-of date picker; sensitive columns masked |
 | Binding map (Admin, shared page) | kind, connector, table path, exists, rows, to confirm the lake is bound |
 
-## 8. Commands
+## COMMANDS
 
-Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml` (the same names as the Java provider), `docs/genui-tools.yaml` and `cli/hospital_operations_cli.py`; the calc functions are implemented by the module's Java `FunctionProvider` in `java/hospital-operations/`; the pinned manifest has no field for GenUI tools yet, so those travel as a document in `docs/`).
+Every word, group, function and endpoint the module exposes, from `functions.yaml` (the command catalogue; its calc rows are generated from the module's code).
 
 **Command-bar words (mnemonics).** Type the word, then an id, then `<GO>`. The landing page has no word of its own: open it with `module hospital-operations` or the module switcher.
 
@@ -97,12 +97,12 @@ python tools/drishti.py hospital-operations kinds                       # the ki
 python tools/drishti.py hospital-operations lookup facility HOS-F-H01
 python tools/drishti.py hospital-operations build --lake hospital --dry-run   # JSONL test data -> Delta (a lake declared in your .ini)
 python tools/drishti.py hospital-operations verify                      # keys, business_date and source
-python <module-dir>/tools/generate_hospital_operations.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
+python <module-dir>/tools/generate_data.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
 ```
 
 **Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model. They are implemented by the module's Java `FunctionProvider` (`java/hospital-operations/`); a missing argument or a zero denominator gives null. The table is generated from the provider by `tools/calcjava.py`.
 
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -110,7 +110,7 @@ python <module-dir>/tools/generate_hospital_operations.py --out <module-dir>/dat
 | `staffing_cover` | `actual_fte, planned_fte` | actual over planned FTE, as a fraction; null when planned is zero or either is missing | `staffing_cover(ACTUAL_FTE, PLANNED_FTE)` | `staffing_cover(18, 20) = 0.9` |
 | `theatre_utilisation` | `used_min, planned_min` | minutes used over minutes planned, as a fraction; null when planned is zero or either is missing | `theatre_utilisation(USED_MIN, PLANNED_MIN)` | `theatre_utilisation(420, 480) = 0.875` |
 
-<!-- calc-functions:end -->
+<!-- commands:end -->
 
 Rachana example: `bed-census | group by WARD_ID | sum BEDS_OCCUPIED, BEDS_OPEN`
 
@@ -139,7 +139,7 @@ Pivot presets: occupancy by facility and ward; waiting by specialty and pathway.
 
 Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/views/facility/HOS-F-H01"`
 
-**GenUI and MCP tools** (read only, suggestions in `docs/genui-tools.yaml`; offered as sajhamcpserver plugin tools, personal fields stay masked):
+**GenUI and MCP tools** (read only, suggestions in `functions.yaml` `tools:`; offered as sajhamcpserver plugin tools, personal fields stay masked):
 
 | Tool | Purpose |
 |---|---|

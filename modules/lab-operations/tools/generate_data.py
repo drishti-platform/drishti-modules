@@ -9,10 +9,10 @@
 """lab-operations synthetic data generator
 
 Seeded and deterministic: the same --seed and --start give the same files. Writes JSONL only
-(one gzip file per kind and business date) into <out>/<domain>/<kind>/<YYYY-MM-DD>.jsonl.gz, never more than
+(one gzip file per kind and business date) into <out>/<domain>/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz, never more than
 MAX_ROWS rows per file. Every row is synthetic: invented names and figures, no real person, patient or customer.
 
-    python generate_lab_operations.py --out <module>/data/testdata --days 3 --seed 1
+    python generate_data.py --out <module>/data/testdata --days 3 --seed 1
 """
 import argparse, datetime as dt, gzip, json, os, random
 
@@ -27,7 +27,7 @@ def write(out, kind, date, rows):
     d = os.path.join(out, DOMAIN, kind)
     os.makedirs(d, exist_ok=True)
     loaded = dt.datetime.combine(date, dt.time(6, 0)).isoformat() + "Z"
-    with gzip.open(os.path.join(d, date.isoformat() + ".jsonl.gz"), "wt", encoding="utf-8", newline="\n") as f:
+    with gzip.open(os.path.join(d, kind + "." + date.isoformat() + ".jsonl.gz"), "wt", encoding="utf-8", newline="\n") as f:
         for r in rows:
             r = dict(r, business_date=date.isoformat(), source=SOURCE, loaded_at=loaded)
             f.write(json.dumps(r, separators=(",", ":"), sort_keys=False) + "\n")

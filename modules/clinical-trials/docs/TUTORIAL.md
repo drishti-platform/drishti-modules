@@ -17,7 +17,7 @@ A hands-on walk from an empty site to a first answer, with the synthetic sample.
 **CLI**
 
 ```
-python <module-dir>/tools/generate_clinical_trials.py --out <module-dir>/data/testdata --days 3 --seed 1
+python <module-dir>/tools/generate_data.py --out <module-dir>/data/testdata --days 3 --seed 1
 python tools/drishti.py clinical-trials build --lake trials
 python tools/drishti.py clinical-trials verify
 ```

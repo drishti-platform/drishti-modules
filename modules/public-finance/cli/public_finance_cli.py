@@ -105,7 +105,7 @@ def register(groups, srv, ctx):
             for k in kinds:
                 files = sorted((MODULE / "data" / "testdata" / DOMAIN / k).glob("*.jsonl*"))
                 for f in files:
-                    date = re.match(r"(\d{4}-\d{2}-\d{2})", f.name).group(1)
+                    date = re.search(r"(\d{4}-\d{2}-\d{2})", f.name).group(1)
                     cmd_l = [sys.executable, str(drishti), "lake", "build", "--from", str(f), "--lake", a.lake, "--new-table", "--domain", DOMAIN,
                              "--kind", k, "--table", k, "--key", KINDS[k][1].split("+")[0], "--as-of", date, "--mode", "overwrite-dates", "-q"]
                     print(" ".join(cmd_l) if a.dry_run else f"{k} {date}")

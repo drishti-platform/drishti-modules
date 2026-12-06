@@ -433,16 +433,9 @@ def cli_py(S: dict) -> str:
     return HEADER.rstrip("\n") + "\n" + t
 
 
-def authored(S: dict) -> dict:
-    """The authored sections of the module's functions.yaml (the calc and engines sections are generated from the code, tools/functions_doc.py)."""
-    code = S["id"].replace("-", "_")
-    names = ["kinds", "lookup", "build", "verify", "tally"] + list((S.get("cli_extra") or {}).get("names", []))
-    return {"functions": [{"word": K_["mnemonic"], "about": K_["label"], "opens": f"kind:{k}"} for k, K_ in S["kinds"].items()],
-            "pivot-words": [p["word"] for p in S["presets"]],
-            "cli": {"group": S["id"], "file": f"cli/{code}_cli.py", "commands": names},
-            "api": [f"GET /m/{S['id']}/api/<kind>/{{id}}"],
-            "tools": [{"name": n, "about": about, "access": "read", "calls": "GET /api/v1/views/{kind}/{id}", "kinds": ks, "mask-sensitive": True,
-                       **({"audit": "every-view"} if S.get("fincrime") else {})} for n, about, ks in S["genui"]]}
+def tools_of(S: dict) -> list[dict]:
+    return [{"name": n, "about": about, "access": "read", "calls": "GET /api/v1/views/{kind}/{id}", "kinds": ks, "mask-sensitive": True,
+             **({"audit": "every-view"} if S.get("fincrime") else {})} for n, about, ks in S["genui"]]
 
 
 # ---------------------------------------------------------------- the word and prefix checks
@@ -557,12 +550,13 @@ def run(S: dict, module: Path, gen_module, argv=None) -> None:
     write_data_guide(S, module)
     finalize(S, module)
     pin = (REPO / "sdk.pin").read_text(encoding="utf-8").strip()
+    S["tools"] = tools_of(S)
     modgen.generate(S, module, module / "docs" / "DATA_GUIDE.md", pin)
-    functions_doc.sync(S["id"], authored(S))   # functions.yaml first: the README and GUIDE tables are drawn from it
+    (module / "cli" / f"{S['id'].replace('-', '_')}_cli.py").write_text(cli_py(S), encoding="utf-8")
+    functions_doc.sync(S["id"], modgen.catalogue(S, module))   # functions.yaml first: the README and GUIDE tables are drawn from it
     (module / "README.md").write_text(readme(S, module), encoding="utf-8")
     (module / "docs" / "GUIDE.md").write_text(guide(S, module), encoding="utf-8")
     (module / "docs" / "TUTORIAL.md").write_text(tutorial(S, module), encoding="utf-8")
-    (module / "cli" / f"{S['id'].replace('-', '_')}_cli.py").write_text(cli_py(S), encoding="utf-8")
     calcjava.scaffold(S["id"])        # java/<id>/ boilerplate, the two poms, the java: section of module.yaml (never the provider or its tests)
     functions_doc.run([S["id"]], check=False)   # the generated COMMANDS tables of the README and GUIDE
     bad = check_sample(S, module)

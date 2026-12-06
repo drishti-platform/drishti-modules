@@ -9,7 +9,7 @@
 
 about: 1
 intro:
-  refresh: tools/generate_clinical_trials.py; tools/refresh_clinicaltrials_gov.py
+  refresh: tools/generate_data.py; tools/refresh_clinicaltrials_gov.py
   sources:
     - {name: ClinicalTrials.gov API v2 (US National Library of Medicine), licence: US government work; the site asks that the source and retrieval date are stated. Re-check in the audit., internal-only: false, used-for: "studies, sites, arms, interventions, enrolment as registered"}
     - {name: Sponsor enrolment feed (customer), licence: "customer data, never committed; the synthetic generator stands in", internal-only: false, used-for: "actual enrolment per site per date for the sponsor's own studies"}
