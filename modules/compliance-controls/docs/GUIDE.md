@@ -51,7 +51,7 @@ python tools/drishti.py compliance-controls build --lake compliance --only cc-ob
 `build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):
 
 ```
-python modules/compliance-controls/tools/gen_compliance_controls_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/compliance-controls/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 
@@ -95,7 +95,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 | Screen | State |
 |---|---|
-| Compliance controls Home (`home:compliance`) | built (platform panels) |
+| Compliance controls Home (`home:compliance-controls`) | built (platform panels) |
 | Record page per kind | built |
 | Domain panels and charts | planned |
 
@@ -103,7 +103,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 "compliance.cc-obligation not found for date ...": the lake is not bound or has no snapshot on or before that date: run `compliance-controls verify`, then `build`, and check the module's data binding in Admin. A missing figure says which data and attributes were not found; nothing is estimated.
 
-## 9. Commands
+## COMMANDS
 
 **Command-bar words** (type, then `<GO>`):
 
@@ -121,7 +121,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd CMPOB --filter "OBLIGATION_ID=OBG-0001"`; `python tools/drishti.py cmd CMPCT --filter "CONTROL_ID=CTL-0001"`; `python tools/drishti.py cmd CMPTS --filter "TEST_ID=TST-00020"`.
 
-**CLI group `compliance-controls`** (`cli:` in `module.yaml`):
+**CLI group `compliance-controls`** (`cli:` in `functions.yaml`):
 
 ```
 python tools/drishti.py compliance-controls kinds
@@ -131,9 +131,9 @@ python tools/drishti.py compliance-controls verify --only cc-obligation
 python tools/drishti.py compliance-controls tally cc-test --by RESULT
 ```
 
-**Calc functions** (the module's Java `FunctionProvider`, `java/compliance-controls/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
+**Calc functions** (the module's Java `FunctionProvider`, `java/compliance-controls/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/functions_doc.py`):
 
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -141,7 +141,7 @@ python tools/drishti.py compliance-controls tally cc-test --by RESULT
 | `cc_days_overdue` | `due_date, as_of_date` | whole days past a due date: as-of date minus due date, 0 when not yet due; null when either is missing or not a date | `cc_days_overdue(DUE_DATE, TODAY)` | `cc_days_overdue('2026-03-01', '2026-03-11') = 10` |
 | `cc_hash_matches` | `stored_sha256, supplied_sha256` | true when two hex digests are equal (case-insensitive, blanks trimmed), compared in constant time; null when either is missing or blank | `cc_hash_matches(SHA256, CHECK_SHA256)` | `cc_hash_matches('ABCDEF0123', 'abcdef0123') = true` |
 
-<!-- calc-functions:end -->
+<!-- commands:end -->
 
 **Rachana:** its functions are the calc functions above; controls join to obligations: `join cc-control to cc-obligation on OBLIGATION_ID`.
 
@@ -152,7 +152,7 @@ GET /m/compliance-controls/api/cc-obligation/{id}      ->  /api/v1/views/cc-obli
 (every other kind of the module likewise)
 ```
 
-**GenUI and MCP tools** (`genui/tools.yaml`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
+**GenUI and MCP tools** (`functions.yaml` `tools:`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
 
 | Tool | What | Kinds |
 |---|---|---|
@@ -162,4 +162,4 @@ GET /m/compliance-controls/api/cc-obligation/{id}      ->  /api/v1/views/cc-obli
 
 ## Landing page
 
-`module.yaml` carries `landing: home:compliance`. UI: pick `compliance-controls` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module compliance-controls`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module compliance-controls` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:compliance-controls`. UI: pick `compliance-controls` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module compliance-controls`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module compliance-controls` says why. The framework reads `landing:` from i9f.

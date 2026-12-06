@@ -16,7 +16,7 @@ from pathlib import Path
 MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 sys.path.insert(0, str(MODULE / "tools"))
-import gen_limits_sample as gen  # noqa: E402
+import generate_data as gen  # noqa: E402
 import modgen_fin as mf  # noqa: E402
 from modgen_fin import K  # noqa: E402
 
@@ -87,8 +87,7 @@ EXPIRES_ON date O When a temporary change ends
 ALLK = list(K_)
 
 S = {
-    "id": "limits", "domain": "limits", "code": "LMT", "title": "Limits", "menu": "limits", "icon": "speedometer2", "home": "limits",
-    "about": "A limit on any measure at any scope: utilisation, headroom and breaches, with four-eyes limit requests",
+    "id": "limits", "domain": "limits", "code": "LMT", "title": "Limits", "menu": "limits", "icon": "speedometer2",     "about": "A limit on any measure at any scope: utilisation, headroom and breaches, with four-eyes limit requests",
     "intro": "A limit on any measure at any scope: the scope tree, the limit definitions, the daily utilisation and headroom, the breaches and the requests to change or exceed a limit. "
              "**The module does not measure anything.** The measured value, the utilisation and the status come from the system that measures; the module shows them against the limit, explains them and routes the follow-up.",
     "what": "A set of five kinds with a lens, a Home and BI models, for any domain with measures (market risk, credit exposure, liquidity, concentration). A limit names the measure as the measuring system names it, "

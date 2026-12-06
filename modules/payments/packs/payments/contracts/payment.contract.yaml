@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Payment
 description: "One payment with its rail, direction, amount, parties, status and cut-off; the fraud score is as the fraud engine supplied it."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per payment per business date, keyed by PAYMENT_ID."
 key: [PAYMENT_ID]
 id-pattern: [^PMT-]

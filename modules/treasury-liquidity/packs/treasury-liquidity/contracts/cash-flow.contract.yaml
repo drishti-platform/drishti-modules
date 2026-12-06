@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Cash flow
 description: "A cash movement on an account for a value date, with its category and settlement status."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per cash flow per business date, keyed by FLOW_ID."
 key: [FLOW_ID]
 id-pattern: [^TCF-]

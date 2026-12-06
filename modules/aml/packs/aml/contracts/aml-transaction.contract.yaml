@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: AML transaction
 description: "One monetary transaction of an account, as the core system booked it."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per aml transaction per business date, keyed by TXN_ID."
 key: [TXN_ID]
 id-pattern: [^ATX-]

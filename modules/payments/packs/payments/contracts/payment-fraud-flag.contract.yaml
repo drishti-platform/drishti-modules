@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Payment fraud flag
 description: "A flag the fraud engine put on a payment with its score, reason and disposition, all as supplied."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per payment fraud flag per business date, keyed by FLAG_ID."
 key: [FLAG_ID]
 id-pattern: [^PFF-]

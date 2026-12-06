@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 
-import calcjava
+import functions_doc as fd
 
 from modgen_fin import read_rows
 
@@ -143,27 +143,21 @@ def readme(S, module) -> str:
           f"| Contracts and Sutras | one contract and one record page per kind (`packs/{S['pack']}/contracts/`, `sutras/`); personal fields carry `mask:`" + ("; audited kinds carry `audit: every-view`" if _audited(S) else "") + " | built |",
           f"| Mnemonics | {words} | built |",
           f"| Lake | the named lake form `lakes/{S['lake']}.yaml`; the delta connector `{S['id']}-store` | built |",
-          f"| Test data | synthetic JSONL.gz (`data/testdata/{S['domain']}/<kind>/<kind>.<date>.jsonl.gz`), {tot:,} rows, seeded generator `tools/gen_{S['id'].replace('-', '_')}_sample.py` | built |",
+          f"| Test data | synthetic JSONL.gz (`data/testdata/{S['domain']}/<kind>/<kind>.<date>.jsonl.gz`), {tot:,} rows, seeded generator `tools/generate_data.py` | built |",
           f"| Lens and Home | lens `lenses/{S['id']}.yaml`; Home `{S['home']}` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |",
           f"| BI | tables in `bi/tables/{S['domain']}/`; models " + ", ".join(f"\"{m['title']}\"" for m in S["bi"]["models"]) + " | built |",
           f"| Pivot presets | " + ", ".join(f"`{p['word']}` {p['title'].lower()}" for p in S["presets"]) + " | built (pivot source names confirmed at install) |",
           "| Console | routes, menu, Home cards; knowledge page and glossary | built |",
           f"| CLI | command group `{S['id']}` (`cli/{S['id'].replace('-', '_')}_cli.py`) | built |",
           f"| Calc functions | " + ", ".join(f"`{c[0]}`" for c in S["calc"]) + " (Java `FunctionProvider` in `java/" + S['id'] + "/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |",
-          "| GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |",
+          "| GenUI / MCP tool suggestions | `functions.yaml` `tools:`, read only, masked | declared |",
           S["planned_row"], "",
-          "## Commands and functions", "", "| Surface | What | Example |", "|---|---|---|",
-          f"| Command-bar words | {words} | `{ex0['mnemonic']} {ex0['example_id']}` |",
-          f"| Pivot words | {pv} | `{S['presets'][0]['word']} BY {S['presets'][0]['rows'][0]}` |",
-          f"| CLI group (`cli:` in `module.yaml`) | `{S['id']} " + "`, `".join(_cli_names(S)) + f"` | `python tools/drishti.py {S['id']} verify` |",
-          "| Calc functions | " + ", ".join(f"`{c[0]}`" for c in S["calc"]) + f" | `{S['calc'][0][3]}` |",
-          f"| API (console proxy) | `GET /m/{S['id']}/api/<kind>/{{id}}` to the framework's `/api/v1/views/<kind>/{{id}}`; no server part | `/m/{S['id']}/api/{ex0['mnemonic'] and next(iter(S['kinds']))}/{ex0['example_id']}` |",
-          "| GenUI / MCP tools | " + ", ".join(f"`{g[0]}`" for g in S["genui"]) + " (read only, masked) | see the GUIDE, section 9 |", "",
-          "Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.", "",
+          "## COMMANDS", "", fd.block(S["id"], "README.md"), "",
+          "Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.", "",
           "## Dependencies", "", f"- **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.", f"- **Required modules:** {S['dep_required']}",
           f"- **Optional modules:** {S['dep_optional']}", "",
           "## Data sources", "", "| Source | Gives | Terms |", "|---|---|---|",
-          f"| Synthetic generator (`tools/gen_{S['id'].replace('-', '_')}_sample.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |",
+          f"| Synthetic generator (`tools/generate_data.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |",
           f"| {S['customer_source']} | the real data of a site | the site's own |", "",
           f"No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): {_vol_line(S, module)}. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).", "",
           "## Install and build", "",
@@ -172,13 +166,13 @@ def readme(S, module) -> str:
           "## Status", "", "| Item | State |", "|---|---|",
           "| README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |",
           "| Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |",
-          "| Conformance C1 to C15 | passed on the package (manifest staged without `landing:` and `commands:`" + S.get("conf_extra", "") + "); a Delta load of one table proven |",
+          "| Conformance C1 to C15 | passed on the package (manifest staged without `landing:`" + S.get("conf_extra", "") + "); a Delta load of one table proven |",
           f"| {S['planned_status']} | planned |",
           "| Install and run on a server, browser tests | not yet run (testing phase) |", "",
           "## Landing page", "",
           f"`module.yaml` declares `landing: {S['landing']}` (the {S['title']} Home). `module {S['id']}` (command line or command box) and the UI module "
           "switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned "
-          "to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it (and without `commands:`).", ""]
+          "to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.", ""]
     return "\n".join(L)
 
 
@@ -236,7 +230,7 @@ def guide(S, module) -> str:
          f"The module ships synthetic data ({_vol_line(S, module)}). Load it into the lake as Delta:", "",
          "```", f"{cli0} verify", f"{cli0} build --lake <lake folder>", f"{cli0} build --lake {S['lake']} --only {k0} --dry-run", "```", "",
          "`build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):", "",
-         "```", f"python modules/{S['id']}/tools/gen_{S['id'].replace('-', '_')}_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206", "```", "",
+         "```", f"python modules/{S['id']}/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206", "```", "",
          S["load_note"], "",
          "## 5. Use it", "",
          f"**In the UI.** Switch to the {S['lens_title']} lens or type `module {S['id']}`: the Home shows table freshness, loads and what needs you (**built**); "
@@ -249,18 +243,18 @@ def guide(S, module) -> str:
     L += ["## 7. Screens it adds", "", "| Screen | State |", "|---|---|", f"| {S['title']} Home (`home:{S['home']}`) | built (platform panels) |",
           "| Record page per kind | built |", f"| {S['planned_screens']} | planned |", "",
           "## 8. Troubleshooting", "", S["troubleshooting"], "",
-          "## 9. Commands", "", "**Command-bar words** (type, then `<GO>`):", "", "| Word | Opens | Example |", "|---|---|---|", *_words_rows(S),
+          "## COMMANDS", "", "**Command-bar words** (type, then `<GO>`):", "", "| Word | Opens | Example |", "|---|---|---|", *_words_rows(S),
           *[f"| `{p['word']}` | pivot preset: {p['title'].lower()} | `{p['word']} BY {', '.join(p['rows'])}` |" for p in S["presets"]], "",
           "Listing from the command line (the framework's generic reader): " + "; ".join(
               f"`python tools/drishti.py cmd {K['mnemonic']} --filter \"{S['filter_examples'].get(k, K['id_field'] + '=' + K['example_id'])}\"`" for k, K in list(S["kinds"].items())[:3]) + ".", "",
-         f"**CLI group `{S['id']}`** (`cli:` in `module.yaml`):", "", "```", f"{cli0} kinds", f"{cli0} lookup {k0} {ex0['example_id']} --json", f"{cli0} build --lake <folder>",
+         f"**CLI group `{S['id']}`** (`cli:` in `functions.yaml`):", "", "```", f"{cli0} kinds", f"{cli0} lookup {k0} {ex0['example_id']} --json", f"{cli0} build --lake <folder>",
          f"{cli0} verify --only {k0}", f"{cli0} tally {S['tally'][0]} --by {S['tally'][1]}" + (f" --sum {S['tally'][2]}" if len(S['tally']) > 2 else ""), *S.get("cli_extra", {}).get("examples", []), "```", "",
-         "**Calc functions** (the module's Java `FunctionProvider`, `java/" + S['id'] + "/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):", "",
-         calcjava.block(S['id']), "",
+         "**Calc functions** (the module's Java `FunctionProvider`, `java/" + S['id'] + "/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/functions_doc.py`):", "",
+         fd.block(S["id"], "docs/GUIDE.md"), "",
          f"**Rachana:** {S['rachana_text']}", "",
          "**API** (console proxy rules in `console/plugin.yaml`; no server part, so they reach the framework's generic record API):", "", "```",
          f"GET /m/{S['id']}/api/{k0}/{{id}}      ->  /api/v1/views/{k0}/{{id}}", "(every other kind of the module likewise)", "```", "",
-         "**GenUI and MCP tools** (`genui/tools.yaml`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):", "",
+         "**GenUI and MCP tools** (`functions.yaml` `tools:`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):", "",
          "| Tool | What | Kinds |", "|---|---|---|", *[f"| `{g[0]}` | {g[1]} | " + ", ".join(f"`{x}`" for x in g[2]) + " |" for g in S["genui"]], "",
          "## Landing page", "",
          f"`module.yaml` carries `landing: {S['landing']}`. UI: pick `{S['id']}` in the module switcher (it lists only modules you are entitled to and have activated). "
@@ -295,7 +289,7 @@ def tutorial(S, module) -> str:
           "Open a pivot preset: " + "; ".join(f"`{p['word']}` ({p['detail'].lower()})" for p in S["presets"]) + ". The BI models are "
           + ", ".join(f"\"{m['title']}\"" for m in S["bi"]["models"]) + f" (`bi/tables/{S['domain']}/`).", "",
           f"## Step {n + 1}. Regenerate the sample (build-time)", "", "```",
-          f"python modules/{S['id']}/tools/gen_{S['id'].replace('-', '_')}_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206", "```", "",
+          f"python modules/{S['id']}/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206", "```", "",
           "The same seed gives the same rows.", "",
           "## What to try next", "", S["next_text"], ""]
     return "\n".join(L)

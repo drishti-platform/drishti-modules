@@ -85,7 +85,7 @@ Open a pivot preset: `LMTUTP` (utilisation records by status); `LMTBRP` (breache
 ## Step 8. Regenerate the sample (build-time)
 
 ```
-python modules/limits/tools/gen_limits_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/limits/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows.

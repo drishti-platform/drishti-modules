@@ -84,7 +84,7 @@ Open a pivot preset: `TLQLDP` (ladder gaps by bucket); `TLQCFP` (flows by catego
 ## Step 8. Regenerate the sample (build-time)
 
 ```
-python modules/treasury-liquidity/tools/gen_treasury_liquidity_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/treasury-liquidity/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows.

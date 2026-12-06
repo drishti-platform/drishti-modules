@@ -51,7 +51,7 @@ python tools/drishti.py fraud build --lake fraud --only fraud-event --dry-run
 `build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):
 
 ```
-python modules/fraud/tools/gen_fraud_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/fraud/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 Customer references are hashed and card numbers reduced to four digits already in the sample; masks still apply to every reader without the `raw` permission.
@@ -104,7 +104,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 "fraud.fraud-event not found for date ...": the lake is not bound or has no snapshot on or before that date: run `fraud verify`, then `build`, and check the module's data binding in Admin. A missing figure says which data and attributes were not found; nothing is estimated.
 
-## 9. Commands
+## COMMANDS
 
 **Command-bar words** (type, then `<GO>`):
 
@@ -122,7 +122,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd FRDEV --filter "EVENT_ID=FEV-20261123-00001"`; `python tools/drishti.py cmd FRDAL --filter "ALERT_ID=FAL-000001"`; `python tools/drishti.py cmd FRDRH --filter "HIT_ID=FRH-000001"`.
 
-**CLI group `fraud`** (`cli:` in `module.yaml`):
+**CLI group `fraud`** (`cli:` in `functions.yaml`):
 
 ```
 python tools/drishti.py fraud kinds
@@ -132,9 +132,9 @@ python tools/drishti.py fraud verify --only fraud-event
 python tools/drishti.py fraud tally fraud-event --by EVENT_TYPE --sum AMOUNT_USD
 ```
 
-**Calc functions** (the module's Java `FunctionProvider`, `java/fraud/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
+**Calc functions** (the module's Java `FunctionProvider`, `java/fraud/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/functions_doc.py`):
 
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -142,7 +142,7 @@ python tools/drishti.py fraud tally fraud-event --by EVENT_TYPE --sum AMOUNT_USD
 | `fraud_alert_precision` | `confirmed, alerts` | confirmed alerts over alerts, as a fraction; null when alerts is zero or either is missing | `fraud_alert_precision(CONFIRMED, ALERTS)` | `fraud_alert_precision(30, 120) = 0.25` |
 | `fraud_minutes_to_sla` | `raised_ts, now_ts, sla_minutes` | minutes left before the queue's target: sla_minutes minus the minutes from raised_ts to now_ts (negative when past); timestamps without an offset are read as UTC; null when any is missing or not a timestamp | `fraud_minutes_to_sla(RAISED_AT, NOW, SLA_MINUTES)` | `fraud_minutes_to_sla('2026-03-01T10:00:00Z', '2026-03-01T10:20:00Z', 60) = 40` |
 
-<!-- calc-functions:end -->
+<!-- commands:end -->
 
 **Rachana:** its functions are the calc functions above; events join to watch-list entries when `watchlists` is installed: `join fraud-event to watchlists.watchlist-entry on LIST_ENTRY_REF`.
 
@@ -153,7 +153,7 @@ GET /m/fraud/api/fraud-event/{id}      ->  /api/v1/views/fraud-event/{id}
 (every other kind of the module likewise)
 ```
 
-**GenUI and MCP tools** (`genui/tools.yaml`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
+**GenUI and MCP tools** (`functions.yaml` `tools:`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
 
 | Tool | What | Kinds |
 |---|---|---|

@@ -17,7 +17,7 @@ menus:
   footer: [help, about, release-notes]
   placeholder: "CATLC <location id>, CATZN <zone id>, CATAC <accumulation id>  then <GO>"
 home:
-  home: cat
+  home: cat-exposure
   sections:
     stats: off
     grammar: off

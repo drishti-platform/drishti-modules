@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Limit
 description: "A limit on a named measure at a scope: its value, type, owner and validity."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per limit per business date, keyed by LIMIT_ID."
 key: [LIMIT_ID]
 id-pattern: [^LDF-]

@@ -16,7 +16,7 @@ from pathlib import Path
 MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 sys.path.insert(0, str(MODULE / "tools"))
-import gen_private_markets_sample as gen  # noqa: E402
+import generate_data as gen  # noqa: E402
 import modgen_fin as mf  # noqa: E402
 from modgen_fin import K  # noqa: E402
 
@@ -95,8 +95,7 @@ SOURCE text R Who reported it
 }
 
 S = {
-    "id": "private-markets", "domain": "pmarkets", "code": "PMK", "title": "Private markets", "menu": "pmarkets", "icon": "building", "home": "pmarkets",
-    "about": "Funds, commitments, capital calls, distributions and reported NAV and fair values of private-markets investments, as supplied",
+    "id": "private-markets", "domain": "pmarkets", "code": "PMK", "title": "Private markets", "menu": "pmarkets", "icon": "building",     "about": "Funds, commitments, capital calls, distributions and reported NAV and fair values of private-markets investments, as supplied",
     "intro": "Private funds and the commitments to them, capital calls and distributions, the NAVs and fair values general partners report, and fund multiples. "
              "**The module does not value anything.** Reported NAV, fair value, TVPI, DPI, RVPI and IRR are as the general partner or administrator reported them; the module shows, explains and routes.",
     "what": "A set of seven kinds with a lens, a Home and BI models. A reader moves from a fund to the commitments to it, from a commitment to its calls, distributions and reported NAVs (with how stale each is), and from a fund to its portfolio companies and reported multiples. "

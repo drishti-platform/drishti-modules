@@ -51,7 +51,7 @@ python tools/drishti.py aml build --lake aml --only aml-customer --dry-run
 `build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):
 
 ```
-python modules/aml/tools/gen_aml_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/aml/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 Personal fields (names, counterparty names, date of birth, account number, free-text rationale) are fictitious in the sample and masked for every reader without the `raw` permission.
@@ -108,7 +108,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 "aml.aml-alert not found for date ...": the lake is not bound or has no rows on or before that date: run `aml verify`, then `build`, and check the module's data binding in Admin. A masked field shows `•••`: that is the default for a reader without the `raw` permission. A missing score says it was not supplied.
 
-## 9. Commands
+## COMMANDS
 
 **Command-bar words** (type, then `<GO>`):
 
@@ -127,7 +127,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd AMLCU --filter "CUSTOMER_ID=ACU-000001"`; `python tools/drishti.py cmd AMLAC --filter "ACCOUNT_ID=AAC-0000001"`; `python tools/drishti.py cmd AMLTX --filter "TXN_ID=ATX-20261123-00001"`.
 
-**CLI group `aml`** (`cli:` in `module.yaml`):
+**CLI group `aml`** (`cli:` in `functions.yaml`):
 
 ```
 python tools/drishti.py aml kinds
@@ -137,9 +137,9 @@ python tools/drishti.py aml verify --only aml-customer
 python tools/drishti.py aml tally aml-alert --by SCENARIO --sum TOTAL_AMOUNT_USD
 ```
 
-**Calc functions** (the module's Java `FunctionProvider`, `java/aml/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
+**Calc functions** (the module's Java `FunctionProvider`, `java/aml/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/functions_doc.py`):
 
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -147,7 +147,7 @@ python tools/drishti.py aml tally aml-alert --by SCENARIO --sum TOTAL_AMOUNT_USD
 | `aml_case_age_days` | `opened_date, as_of_date` | whole days a case has been open: as-of date minus opening date (negative when the as-of date is earlier); ISO dates or timestamps; null when either is missing or not a date | `aml_case_age_days(OPENED_AT, TODAY)` | `aml_case_age_days('2026-01-01', '2026-01-31') = 30` |
 | `aml_amount_usd` | `amount, rate` | an amount at a supplied rate: amount times rate; null when either is missing | `aml_amount_usd(AMOUNT, RATE)` | `aml_amount_usd(1000, 1.25) = 1250` |
 
-<!-- calc-functions:end -->
+<!-- commands:end -->
 
 **Rachana:** its functions are the calc functions above; alerts join to watch-list entries when `watchlists` is installed: `join aml-alert to watchlists.watchlist-entry on LIST_ENTRY_REF`.
 
@@ -158,7 +158,7 @@ GET /m/aml/api/aml-customer/{id}      ->  /api/v1/views/aml-customer/{id}
 (every other kind of the module likewise)
 ```
 
-**GenUI and MCP tools** (`genui/tools.yaml`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
+**GenUI and MCP tools** (`functions.yaml` `tools:`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
 
 | Tool | What | Kinds |
 |---|---|---|

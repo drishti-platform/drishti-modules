@@ -7,7 +7,8 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""The shared function-docs generator: each module's functions table, written into its README and GUIDE from the ONE source, the code.
+"""The shared command-catalogue generator: each module's ``functions.yaml`` (calc and engines rows) and the generated part of the COMMANDS section of its
+README and GUIDE, both written from the ONE source, the code.
 
 Sources (read without running anything):
 
@@ -18,24 +19,22 @@ Sources (read without running anything):
 * Python engines: ``python/<pkg>/engines.py``: the classes of ``ENGINES``; each carries ``kind``, ``word``, ``reads`` as literals and its first
   docstring line as the description.
 
-Output, between markers (the heading stays the module's own COMMANDS section; the folder standard's ``functions.yaml`` ``calc:`` / ``engines:``
-rows come from the same readers, ``rows(<id>)``):
-
-    <!-- calc-functions:begin ... -->  the functions table   (Java or Python)
-    <!-- engines:begin ... -->         the engines table     (Python)
+Output: the ``calc:`` and ``engines:`` sections of ``functions.yaml`` (``rows(<id>)``; the other sections are authored and kept), and, between
+``<!-- commands:begin ... -->`` and ``<!-- commands:end -->`` under the ``## COMMANDS`` heading, the tables drawn from ``functions.yaml``.
 
     python tools/functions_doc.py                 # write every module that has code (README.md and docs/GUIDE.md)
     python tools/functions_doc.py <id>...         # only these
     python tools/functions_doc.py --check         # compare only; exit 1 on a difference (tools/test_functions_doc.py runs this)
 
 How another module adopts it: give the code its ``EXAMPLES`` and ``WORKED`` (Java: constants of ``<Cls>Functions``; Python: ``functions.py``),
-put the two markers (or the old function table, which is replaced once) in the README and the GUIDE, run the tool, and add a test that
+put the two markers under ``## COMMANDS`` in the README and the GUIDE, run the tool, and add a test that
 runs every WORKED line (Java: ``<Cls>FunctionsDocsTest`` and ``WorkedCheck`` from ``calcjava.py scaffold``; Python: see
 ``energy-analytics-py/tests``). ``--check`` then fails whenever code and docs differ.
 """
 from __future__ import annotations
 
 import ast
+import json
 import re
 import sys
 from pathlib import Path
@@ -46,12 +45,24 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import calcjava  # noqa: E402
 
 MODULES = calcjava.MODULES
-CALC_BEGIN, CALC_END = calcjava.BEGIN, calcjava.END
-ENG_BEGIN = "<!-- engines:begin (generated from the module's python/<package>/engines.py by tools/functions_doc.py; do not edit by hand) -->"
-ENG_END = "<!-- engines:end -->"
-ENG_MARKED = re.compile(re.escape(ENG_BEGIN.split(" (")[0]) + r".*?" + re.escape(ENG_END), re.S)
-COMMANDS_HEADING = re.compile(r"(?im)^##\s+(?:\d+\.\s+)?(?:commands.*)$")
+BEGIN = "<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->"
+END = "<!-- commands:end -->"
+MARKED = re.compile(re.escape(BEGIN.split(" (")[0]) + r".*?" + re.escape(END), re.S)
+HEADING = "## COMMANDS"
 TARGETS = ("README.md", "docs/GUIDE.md")
+HEADER = """# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The command catalogue of this module (docs/MODULE_STANDARD.md, section 4). The calc: and engines: sections are GENERATED from the code
+# (python tools/functions_doc.py <id>) and never edited; the other sections are authored.
+"""
+SECTIONS = ("functions", "pivot-words", "cli", "api", "calc", "engines", "tools")
 
 
 # ----------------------------------------------------------------------------------------------------------- readers
@@ -130,76 +141,152 @@ def rows(mid: str) -> dict:
             "engines": [{k: e[k] for k in ("name", "entry", "kind", "word", "reads", "about")} for e in py_engines(mid)]}
 
 
-# ---------------------------------------------------------------------------------------------------------- tables
-def calc_block(mid: str) -> str | None:
-    if calcjava.load(mid):
-        return calcjava.block(mid)
-    fns = py_functions(mid)
-    if not fns:
-        return None
-    t = ["| Function | Arguments | What it does | Example | Worked value |", "|---|---|---|---|---|"]
-    for f in fns:
-        t.append(f"| `{f['name']}` | `{f['args']}` | {f['about']} | `{f['example']}` | " + "; ".join(f"`{w}`" for w in f["worked"][:1]) + " |")
-    return CALC_BEGIN.replace("Java FunctionProvider by tools/calcjava.py", "python/<package>/functions.py by tools/functions_doc.py") \
-        + "\n\n" + "\n".join(t) + "\n\n" + CALC_END
+# ----------------------------------------------------------------------------------------------------- the catalogue file
+def _flow(v) -> str:
+    if isinstance(v, dict):
+        return "{" + ", ".join(f"{k}: {_flow(x)}" for k, x in v.items()) + "}"
+    if isinstance(v, (list, tuple)):
+        return "[" + ", ".join(_flow(x) for x in v) + "]"
+    if isinstance(v, str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.-]*", v) and v not in ("true", "false", "null", "yes", "no"):
+        return v
+    return json.dumps(v, ensure_ascii=False)
 
 
-def engines_block(mid: str) -> str | None:
-    es = py_engines(mid)
-    if not es:
-        return None
-    t = ["| Engine | Word | Kind it writes | Reads (energy-markets tables) | What it does |", "|---|---|---|---|---|"]
-    for e in es:
-        t.append(f"| `{e['name']}` | `{e['word']}` | `{e['kind']}` | {', '.join('`' + r + '`' for r in e['reads'])} | {e['about']} |")
-    return ENG_BEGIN + "\n\n" + "\n".join(t) + "\n\n" + ENG_END
-
-
-def _insert(text: str, block: str) -> str:
-    """Puts a new block at the end of the COMMANDS section (before the next ``## `` heading), or at the end of the text."""
-    m = COMMANDS_HEADING.search(text)
-    if not m:
-        return text.rstrip("\n") + "\n\n## COMMANDS\n\n" + block + "\n"
-    nxt = re.search(r"(?m)^## ", text[m.end():])
-    if not nxt:
-        return text.rstrip("\n") + "\n\n" + block + "\n"
-    at = m.end() + nxt.start()
-    return text[:at].rstrip("\n") + "\n\n" + block + "\n\n" + text[at:]
-
-
-def patched(text: str, mid: str) -> str:
-    calc, eng = calc_block(mid), engines_block(mid)
-    if calc:
-        if calcjava.MARKED.search(text):
-            text = calcjava.MARKED.sub(lambda _: calc, text, count=1)
-        elif calcjava.LEGACY_TABLE.search(text):
-            text = calcjava.patch(text, mid) if calcjava.load(mid) else calcjava.LEGACY_TABLE.sub(lambda _: calc + "\n", text, count=1)
+def render(doc: dict) -> str:
+    """The text of a functions.yaml: fixed section order, one flow-style row per line."""
+    out = [HEADER, "format: 1"]
+    for s in SECTIONS:
+        v = doc.get(s)
+        if not v:
+            continue
+        if isinstance(v, dict):
+            out.append(f"{s}: {_flow(v)}")
+        elif s == "pivot-words":
+            out.append(f"{s}: {_flow(v)}")
         else:
-            text = _insert(text, calc)
-    if eng:
-        text = ENG_MARKED.sub(lambda _: eng, text, count=1) if ENG_MARKED.search(text) else _insert(text, eng)
-    return text
+            out.append(f"{s}:")
+            out += [f"  - {_flow(r)}" for r in v]
+    return "\n".join(out) + "\n"
+
+
+def catalogue(mid: str) -> dict:
+    p = MODULES / mid / "functions.yaml"
+    return (yaml.safe_load(p.read_text(encoding="utf-8")) or {}) if p.is_file() else {}
+
+
+def _class_of(mid: str) -> str:
+    f = calcjava.provider_file(mid)
+    return f"java:com.ash.drishti.modules.{calcjava.pkg(mid)}.{f.stem}" if f else f"python:{mid}"
+
+
+def sync(mid: str, authored: dict | None = None, check: bool = False) -> bool:
+    """Writes functions.yaml (the authored sections, then calc and engines from the code); True when the file changed (check: would change)."""
+    doc = dict(authored if authored is not None else catalogue(mid))
+    r = rows(mid)
+    impl = _class_of(mid)
+    doc["calc"] = [{**c, "implemented-by": impl} for c in r["calc"]]
+    doc["engines"] = r["engines"]
+    text = render(doc)
+    p = MODULES / mid / "functions.yaml"
+    old = p.read_text(encoding="utf-8") if p.is_file() else None
+    if old == text:
+        return False
+    if not check:
+        p.write_text(text, encoding="utf-8")
+    return True
+
+
+# ---------------------------------------------------------------------------------------------------------- tables
+def _calc_table(doc: dict) -> list[str]:
+    if not doc.get("calc"):
+        return []
+    t = ["| Function | Arguments | What it does | Example | Worked value |", "|---|---|---|---|---|"]
+    for c in doc["calc"]:
+        args = c["signature"][c["signature"].index("(") + 1:-1]
+        t.append(f"| `{c['name']}` | `{args}` | {c['about']} | `{c['example']}` | " + (f"`{c['worked']}`" if c.get("worked") else "") + " |")
+    return t
+
+
+def _engines_table(doc: dict) -> list[str]:
+    if not doc.get("engines"):
+        return []
+    t = ["| Engine | Word | Kind it writes | Reads | What it does |", "|---|---|---|---|---|"]
+    for e in doc["engines"]:
+        t.append(f"| `{e['name']}` | `{e.get('word')}` | `{e.get('kind')}` | {', '.join('`' + r + '`' for r in e.get('reads') or [])} | {e['about']} |")
+    return t
+
+
+def _tools_table(doc: dict) -> list[str]:
+    if not doc.get("tools"):
+        return []
+    t = ["| Tool | What | Kinds |", "|---|---|---|"]
+    for x in doc["tools"]:
+        t.append(f"| `{x['name']}` | {x['about']} | " + ", ".join(f"`{k}`" for k in x.get("kinds") or []) + " |")
+    return t
+
+
+def _surface(mid: str, doc: dict) -> list[str]:
+    words = [w["word"] if isinstance(w, dict) else w for w in doc.get("functions") or []]
+    cli = doc.get("cli") or {}
+    s = ["| Surface | What |", "|---|---|"]
+    if words:
+        s.append("| Command-bar words | " + ", ".join(f"`{w}`" for w in words) + " |")
+    if doc.get("pivot-words"):
+        s.append("| Pivot words | " + ", ".join(f"`{w}`" for w in doc["pivot-words"]) + " |")
+    if cli:
+        s.append(f"| CLI group | `python tools/drishti.py {cli.get('group')} <command>`: " + ", ".join(f"`{c}`" for c in cli.get("commands") or []) + " |")
+    for a in doc.get("api") or []:
+        s.append(f"| API | `{a}` |")
+    if doc.get("calc"):
+        s.append("| Calc functions | " + ", ".join(f"`{c['name']}`" for c in doc["calc"]) + " |")
+    if doc.get("engines"):
+        s.append("| Engines | " + ", ".join(f"`{e['name']}`" for e in doc["engines"]) + " |")
+    if doc.get("tools"):
+        s.append("| GenUI / MCP tools | " + ", ".join(f"`{x['name']}`" for x in doc["tools"]) + " |")
+    return s
+
+
+def block(mid: str, rel: str) -> str:
+    """The generated part of the COMMANDS section: README gets the surface table and the tables, GUIDE the function and engine tables."""
+    doc = catalogue(mid)
+    parts = []
+    if rel == "README.md":
+        parts.append(_surface(mid, doc))
+    parts += [_calc_table(doc), _engines_table(doc)]
+    if rel == "README.md":
+        parts.append(_tools_table(doc))
+    return BEGIN + "\n\n" + "\n\n".join("\n".join(p) for p in parts if p) + "\n\n" + END
+
+
+def patched(text: str, mid: str, rel: str) -> str | None:
+    """The text with the block between the markers replaced; None when the text has no markers."""
+    if not MARKED.search(text):
+        return None
+    new = block(mid, rel)
+    return MARKED.sub(lambda _: new, text, count=1)
 
 
 def module_ids() -> list[str]:
-    return sorted(p.name for p in MODULES.iterdir()
-                  if (p / "module.yaml").is_file() and (calcjava.load(p.name) or py_functions(p.name) or py_engines(p.name)))
+    return sorted(p.name for p in MODULES.iterdir() if (p / "module.yaml").is_file())
 
 
 def run(ids: list[str], check: bool) -> int:
     bad = 0
     for mid in ids:
-        f = calcjava.provider_file(mid)
-        if f is not None and "EXAMPLES" not in f.read_text(encoding="utf-8"):
-            continue                                   # a provider that does not yet carry EXAMPLES / WORKED
+        if not (MODULES / mid / "functions.yaml").is_file():
+            continue                                   # not yet on the standard (the layout guard says so)
+        if sync(mid, check=check):
+            print(f"{mid}: functions.yaml is out of step with the code (run: python tools/functions_doc.py {mid})" if check else f"{mid}: wrote functions.yaml")
+            bad += 1 if check else 0
         for rel in TARGETS:
             p = MODULES / mid / rel
             if not p.is_file():
                 continue
             t = p.read_text(encoding="utf-8")
-            new = patched(t, mid)
-            if new != t:
+            new = patched(t, mid, rel)
+            if new is not None and new != t:
                 if check:
-                    print(f"{mid}: {rel} is out of step with the code (run: python tools/functions_doc.py {mid})")
+                    print(f"{mid}: {rel} is out of step with functions.yaml (run: python tools/functions_doc.py {mid})")
                     bad += 1
                 else:
                     p.write_text(new, encoding="utf-8")

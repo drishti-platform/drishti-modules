@@ -33,7 +33,7 @@ import pytest
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import calcjava  # noqa: E402
+import functions_doc  # noqa: E402
 
 MODULES = Path(__file__).resolve().parent.parent / "modules"
 
@@ -424,14 +424,15 @@ def structure(c: Ctx) -> list[str]:
             doc = "".join(c.docs.values())
             if f"`{n}`" not in doc:
                 bad.append(f"{mid}: calc {n} -> implemented but not documented in README/GUIDE")
-        if "EXAMPLES" in read(c.java_providers[0]):
-            for rel in ("README.md", "docs/GUIDE.md"):
-                t = c.docs.get(rel, "")
-                new = calcjava.patch(t, mid) if t else None
-                if new is not None and new != t:
-                    bad.append(f"{mid}: docs {rel} -> function table out of step with the provider (python tools/functions_doc.py {mid})")
-                if new is None and rel.endswith("GUIDE.md"):
-                    bad.append(f"{mid}: docs {rel} -> has no generated function table")
+        if c.catalogue:
+            import contextlib
+            import io
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                stale = functions_doc.run([mid], check=True)
+            if stale:
+                bad.append(f"{mid}: docs -> functions.yaml or the COMMANDS tables are out of step with the provider ({out.getvalue().strip()}; python tools/functions_doc.py {mid})")
+            if not functions_doc.MARKED.search(c.docs.get("docs/GUIDE.md", "")):
+                bad.append(f"{mid}: docs docs/GUIDE.md -> has no generated COMMANDS tables")
     for rel in ("README.md", "docs/GUIDE.md"):
         for hit in DECLARED_ONLY.finditer(c.docs.get(rel, "")):
             bad.append(f"{mid}: docs {rel} -> says '{hit.group(0)}' (the module's words, functions and CLI are built; the doc must not call them planned or declared)")

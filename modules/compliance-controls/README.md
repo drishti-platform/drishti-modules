@@ -40,30 +40,28 @@ A set of six kinds with a lens, a Home and BI models. A reader moves from an obl
 | Contracts and Sutras | one contract and one record page per kind (`packs/compliance-controls/contracts/`, `sutras/`); personal fields carry `mask:` | built |
 | Mnemonics | `CMPOB`, `CMPCT`, `CMPTS`, `CMPFN`, `CMPAT`, `CMPEV` | built |
 | Lake | the named lake form `lakes/compliance.yaml`; the delta connector `compliance-controls-store` | built |
-| Test data | synthetic JSONL.gz (`data/testdata/compliance/<kind>/<kind>.<date>.jsonl.gz`), 217 rows, seeded generator `tools/gen_compliance_controls_sample.py` | built |
-| Lens and Home | lens `lenses/compliance-controls.yaml`; Home `compliance` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
+| Test data | synthetic JSONL.gz (`data/testdata/compliance/<kind>/<kind>.<date>.jsonl.gz`), 217 rows, seeded generator `tools/generate_data.py` | built |
+| Lens and Home | lens `lenses/compliance-controls.yaml`; Home `compliance-controls` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `bi/tables/compliance/`; models "Control library", "Testing review", "Findings and attestations" | built |
 | Pivot presets | `CMPTSP` tests by result, `CMPFNP` findings by severity and status, `CMPCTP` controls by type and risk level | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `compliance-controls` (`cli/compliance_controls_cli.py`) | built |
 | Calc functions | `cc_exception_rate`, `cc_days_overdue`, `cc_hash_matches` (Java `FunctionProvider` in `java/compliance-controls/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
-| GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
+| GenUI / MCP tool suggestions | `functions.yaml` `tools:`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 
-## Commands and functions
+## COMMANDS
 
-| Surface | What | Example |
-|---|---|---|
-| Command-bar words | `CMPOB`, `CMPCT`, `CMPTS`, `CMPFN`, `CMPAT`, `CMPEV` | `CMPOB OBG-0001` |
-| Pivot words | `CMPTSP`, `CMPFNP`, `CMPCTP` | `CMPTSP BY RESULT` |
-| CLI group (`cli:` in `module.yaml`) | `compliance-controls kinds`, `lookup`, `build`, `verify`, `tally` | `python tools/drishti.py compliance-controls verify` |
-| Calc functions | `cc_exception_rate`, `cc_days_overdue`, `cc_hash_matches` | `cc_exception_rate(EXCEPTIONS_FOUND, SAMPLE_SIZE)` |
-| API (console proxy) | `GET /m/compliance-controls/api/<kind>/{id}` to the framework's `/api/v1/views/<kind>/{id}`; no server part | `/m/compliance-controls/api/cc-obligation/OBG-0001` |
-| GenUI / MCP tools | `compliance_control_view`, `compliance_obligations`, `compliance_evidence` (read only, masked) | see the GUIDE, section 9 |
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
-Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
-
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+| Surface | What |
+|---|---|
+| Command-bar words | `CMPOB`, `CMPCT`, `CMPTS`, `CMPFN`, `CMPAT`, `CMPEV` |
+| Pivot words | `CMPTSP`, `CMPFNP`, `CMPCTP` |
+| CLI group | `python tools/drishti.py compliance-controls <command>`: `kinds`, `lookup`, `build`, `verify`, `tally` |
+| API | `GET /m/compliance-controls/api/<kind>/{id}` |
+| Calc functions | `cc_exception_rate`, `cc_days_overdue`, `cc_hash_matches` |
+| GenUI / MCP tools | `compliance_control_view`, `compliance_obligations`, `compliance_evidence` |
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -71,7 +69,15 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same lis
 | `cc_days_overdue` | `due_date, as_of_date` | whole days past a due date: as-of date minus due date, 0 when not yet due; null when either is missing or not a date | `cc_days_overdue(DUE_DATE, TODAY)` | `cc_days_overdue('2026-03-01', '2026-03-11') = 10` |
 | `cc_hash_matches` | `stored_sha256, supplied_sha256` | true when two hex digests are equal (case-insensitive, blanks trimmed), compared in constant time; null when either is missing or blank | `cc_hash_matches(SHA256, CHECK_SHA256)` | `cc_hash_matches('ABCDEF0123', 'abcdef0123') = true` |
 
-<!-- calc-functions:end -->
+| Tool | What | Kinds |
+|---|---|---|
+| `compliance_control_view` | a control with its tests, findings and attestations | `cc-control`, `cc-test`, `cc-finding`, `cc-attestation` |
+| `compliance_obligations` | obligations and the controls that meet them | `cc-obligation`, `cc-control` |
+| `compliance_evidence` | evidence references of a test | `cc-evidence` |
+
+<!-- commands:end -->
+
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Dependencies
 
@@ -83,7 +89,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same lis
 
 | Source | Gives | Terms |
 |---|---|---|
-| Synthetic generator (`tools/gen_compliance_controls_sample.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
+| Synthetic generator (`tools/generate_data.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
 | The GRC (governance, risk and compliance) tool, the testing workbooks and the evidence vault (exports as JSONL) | the real data of a site | the site's own |
 
 No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): cc-obligation 30; cc-control 60; cc-test 53; cc-finding 14; cc-attestation 22; cc-evidence 38. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
@@ -98,10 +104,10 @@ Installed by administrators from a catalogue release; activated per user. See [d
 |---|---|
 | README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |
 | Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
-| Conformance C1 to C15 | passed on the package (manifest staged without `landing:` and `commands:`); a Delta load of one table proven |
+| Conformance C1 to C15 | passed on the package (manifest staged without `landing:`); a Delta load of one table proven |
 | Domain panels and charts (Elements) | planned |
 | Install and run on a server, browser tests | not yet run (testing phase) |
 
 ## Landing page
 
-`module.yaml` declares `landing: home:compliance` (the Compliance controls Home). `module compliance-controls` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it (and without `commands:`).
+`module.yaml` declares `landing: home:compliance-controls` (the Compliance controls Home). `module compliance-controls` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.

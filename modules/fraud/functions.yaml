@@ -1,0 +1,32 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The command catalogue of this module (docs/MODULE_STANDARD.md, section 4). The calc: and engines: sections are GENERATED from the code
+# (python tools/functions_doc.py <id>) and never edited; the other sections are authored.
+
+format: 1
+functions:
+  - {word: FRDEV, about: "Fraud event", opens: "kind:fraud-event"}
+  - {word: FRDAL, about: "Fraud alert", opens: "kind:fraud-alert"}
+  - {word: FRDRH, about: "Rule hit", opens: "kind:fraud-rule-hit"}
+  - {word: FRDQU, about: "Investigator queue", opens: "kind:fraud-queue"}
+  - {word: FRDCB, about: Chargeback, opens: "kind:fraud-chargeback"}
+  - {word: FRDLS, about: "Fraud loss", opens: "kind:fraud-loss"}
+pivot-words: [FRDTYP, FRDQST, FRDLOS]
+cli: {group: fraud, file: "cli/fraud_cli.py", commands: [kinds, lookup, build, verify, tally]}
+api:
+  - "GET /m/fraud/api/<kind>/{id}"
+calc:
+  - {name: fraud_loss_rate_bps, signature: "fraud_loss_rate_bps(loss, volume)", about: "booked loss over transaction volume, in basis points (loss / volume * 10000); null when volume is zero or either is missing", example: "fraud_loss_rate_bps(LOSS_USD, VOLUME_USD)", worked: "fraud_loss_rate_bps(12.5, 100000) = 1.25", implemented-by: "java:com.ash.drishti.modules.fraud.FraudFunctions"}
+  - {name: fraud_alert_precision, signature: "fraud_alert_precision(confirmed, alerts)", about: "confirmed alerts over alerts, as a fraction; null when alerts is zero or either is missing", example: "fraud_alert_precision(CONFIRMED, ALERTS)", worked: "fraud_alert_precision(30, 120) = 0.25", implemented-by: "java:com.ash.drishti.modules.fraud.FraudFunctions"}
+  - {name: fraud_minutes_to_sla, signature: "fraud_minutes_to_sla(raised_ts, now_ts, sla_minutes)", about: "minutes left before the queue's target: sla_minutes minus the minutes from raised_ts to now_ts (negative when past); timestamps without an offset are read as UTC; null when any is missing or not a timestamp", example: "fraud_minutes_to_sla(RAISED_AT, NOW, SLA_MINUTES)", worked: "fraud_minutes_to_sla('2026-03-01T10:00:00Z', '2026-03-01T10:20:00Z', 60) = 40", implemented-by: "java:com.ash.drishti.modules.fraud.FraudFunctions"}
+tools:
+  - {name: fraud_event_review, about: "an event with its score as supplied, alert, rule hits", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [fraud-event, fraud-alert, fraud-rule-hit], mask-sensitive: true, audit: every-view}
+  - {name: fraud_queue_status, about: "a queue and its alerts against the service level", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [fraud-queue, fraud-alert], mask-sensitive: true, audit: every-view}
+  - {name: fraud_loss_view, about: "chargebacks and booked losses of an event", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [fraud-chargeback, fraud-loss], mask-sensitive: true, audit: every-view}

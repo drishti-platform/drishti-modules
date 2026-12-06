@@ -51,7 +51,7 @@ python tools/drishti.py credit-portfolio build --lake credit --only credit-oblig
 `build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):
 
 ```
-python modules/credit-portfolio/tools/gen_credit_portfolio_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/credit-portfolio/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 
@@ -91,7 +91,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 | Screen | State |
 |---|---|
-| Credit portfolio Home (`home:credit`) | built (platform panels) |
+| Credit portfolio Home (`home:credit-portfolio`) | built (platform panels) |
 | Record page per kind | built |
 | Domain panels and charts | planned |
 
@@ -99,7 +99,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 "credit.credit-obligor not found for date ...": the lake is not bound or has no snapshot on or before that date: run `credit-portfolio verify`, then `build`, and check the module's data binding in Admin. A missing figure says which data and attributes were not found; nothing is estimated.
 
-## 9. Commands
+## COMMANDS
 
 **Command-bar words** (type, then `<GO>`):
 
@@ -117,7 +117,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd CRPOB --filter "OBLIGOR_ID=COB-00001"`; `python tools/drishti.py cmd CRPFC --filter "FACILITY_ID=CFC-00001"`; `python tools/drishti.py cmd CRPBL --filter "BALANCE_ID=CBL-00001-20261123"`.
 
-**CLI group `credit-portfolio`** (`cli:` in `module.yaml`):
+**CLI group `credit-portfolio`** (`cli:` in `functions.yaml`):
 
 ```
 python tools/drishti.py credit-portfolio kinds
@@ -127,9 +127,9 @@ python tools/drishti.py credit-portfolio verify --only credit-obligor
 python tools/drishti.py credit-portfolio tally credit-balance --by STAGE --sum OUTSTANDING_USD
 ```
 
-**Calc functions** (the module's Java `FunctionProvider`, `java/credit-portfolio/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
+**Calc functions** (the module's Java `FunctionProvider`, `java/credit-portfolio/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/functions_doc.py`):
 
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -137,7 +137,7 @@ python tools/drishti.py credit-portfolio tally credit-balance --by STAGE --sum O
 | `credit_coverage` | `ecl, exposure` | provision over exposure, as a fraction; null when exposure is zero or either is missing | `credit_coverage(ECL_USD, EAD_USD)` | `credit_coverage(9000, 1000000) = 0.009` |
 | `credit_ltv` | `exposure, collateral_value` | exposure over collateral value, as a fraction; null when the collateral value is zero or either is missing | `credit_ltv(OUTSTANDING_USD, VALUE_USD)` | `credit_ltv(800, 1000) = 0.8` |
 
-<!-- calc-functions:end -->
+<!-- commands:end -->
 
 **Rachana:** its functions are the calc functions above; a balance joins to its facility and obligor: `join credit-balance to credit-facility on FACILITY_ID`.
 
@@ -148,7 +148,7 @@ GET /m/credit-portfolio/api/credit-obligor/{id}      ->  /api/v1/views/credit-ob
 (every other kind of the module likewise)
 ```
 
-**GenUI and MCP tools** (`genui/tools.yaml`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
+**GenUI and MCP tools** (`functions.yaml` `tools:`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
 
 | Tool | What | Kinds |
 |---|---|---|
@@ -158,4 +158,4 @@ GET /m/credit-portfolio/api/credit-obligor/{id}      ->  /api/v1/views/credit-ob
 
 ## Landing page
 
-`module.yaml` carries `landing: home:credit`. UI: pick `credit-portfolio` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module credit-portfolio`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module credit-portfolio` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:credit-portfolio`. UI: pick `credit-portfolio` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module credit-portfolio`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module credit-portfolio` says why. The framework reads `landing:` from i9f.

@@ -16,7 +16,7 @@ from pathlib import Path
 MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 sys.path.insert(0, str(MODULE / "tools"))
-import gen_watchlists_sample as gen  # noqa: E402
+import generate_data as gen  # noqa: E402
 import modgen_fin as mf  # noqa: E402
 from modgen_fin import K  # noqa: E402
 
@@ -101,7 +101,7 @@ EXTRA = {
 }
 
 S = {
-    "id": "watchlists", "domain": "watchlists", "code": "WLS", "title": "Watch lists", "menu": "watchlists", "icon": "list-check", "home": "watchlists", "fincrime": True, "personal": False,
+    "id": "watchlists", "domain": "watchlists", "code": "WLS", "title": "Watch lists", "menu": "watchlists", "icon": "list-check", "fincrime": True, "personal": False,
     "about": "Sanctions, politically-exposed-person and internal watch lists as data, joined to parties by supplied identifier; keyed matching only, no fuzzy matching",
     "intro": "Sanctions, PEP and internal watch lists as data: the lists, their entries, identifiers and aliases, and a 'listed?' answer for parties. "
              "**A party is matched to an entry on a supplied identifier only (an exact, normalised key). Names are displayed, never matched; there is no fuzzy matching.**",

@@ -1,0 +1,33 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The command catalogue of this module (docs/MODULE_STANDARD.md, section 4). The calc: and engines: sections are GENERATED from the code
+# (python tools/functions_doc.py <id>) and never edited; the other sections are authored.
+
+format: 1
+functions:
+  - {word: PMKFD, about: "Private fund", opens: "kind:pm-fund"}
+  - {word: PMKCM, about: Commitment, opens: "kind:pm-commitment"}
+  - {word: PMKCC, about: "Capital call", opens: "kind:pm-capital-call"}
+  - {word: PMKDS, about: Distribution, opens: "kind:pm-distribution"}
+  - {word: PMKNV, about: "Reported NAV", opens: "kind:pm-nav-report"}
+  - {word: PMKPC, about: "Portfolio company", opens: "kind:pm-portfolio-company"}
+  - {word: PMKPF, about: "Fund performance", opens: "kind:pm-performance"}
+pivot-words: [PMKCCP, PMKPCP, PMKNVP]
+cli: {group: private-markets, file: "cli/private_markets_cli.py", commands: [kinds, lookup, build, verify, tally]}
+api:
+  - "GET /m/private-markets/api/<kind>/{id}"
+calc:
+  - {name: pm_unfunded, signature: "pm_unfunded(committed, called)", about: "committed minus called (a check on the reported unfunded amount); null when either is missing", example: "pm_unfunded(COMMITTED_USD, CALLED_USD)", worked: "pm_unfunded(100, 60) = 40", implemented-by: "java:com.ash.drishti.modules.private_markets.PrivateMarketsFunctions"}
+  - {name: pm_dpi, signature: "pm_dpi(distributions, paid_in)", about: "distributions over paid-in capital; null when paid-in is zero or either is missing", example: "pm_dpi(DISTRIBUTED_USD, PAID_IN_USD)", worked: "pm_dpi(45, 60) = 0.75", implemented-by: "java:com.ash.drishti.modules.private_markets.PrivateMarketsFunctions"}
+  - {name: pm_days_stale, signature: "pm_days_stale(report_date, received_on)", about: "days between the quarter-end (report date) and receipt: received date minus report date; null when either is missing or not a date", example: "pm_days_stale(REPORT_DATE, RECEIVED_ON)", worked: "pm_days_stale('2025-12-31', '2026-02-14') = 45", implemented-by: "java:com.ash.drishti.modules.private_markets.PrivateMarketsFunctions"}
+tools:
+  - {name: pm_commitment_view, about: "a commitment with its calls, distributions and reported NAVs", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [pm-commitment, pm-capital-call, pm-distribution, pm-nav-report], mask-sensitive: true}
+  - {name: pm_fund_view, about: "a fund with its companies and reported multiples", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [pm-fund, pm-portfolio-company, pm-performance], mask-sensitive: true}
+  - {name: pm_calls_due, about: "capital calls due or overdue", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [pm-capital-call], mask-sensitive: true}

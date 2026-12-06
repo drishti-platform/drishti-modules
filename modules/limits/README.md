@@ -39,30 +39,28 @@ A set of five kinds with a lens, a Home and BI models, for any domain with measu
 | Contracts and Sutras | one contract and one record page per kind (`packs/limits/contracts/`, `sutras/`); personal fields carry `mask:` | built |
 | Mnemonics | `LMTSC`, `LMTDF`, `LMTUT`, `LMTBR`, `LMTRQ` | built |
 | Lake | the named lake form `lakes/limits.yaml`; the delta connector `limits-store` | built |
-| Test data | synthetic JSONL.gz (`data/testdata/limits/<kind>/<kind>.<date>.jsonl.gz`), 334 rows, seeded generator `tools/gen_limits_sample.py` | built |
+| Test data | synthetic JSONL.gz (`data/testdata/limits/<kind>/<kind>.<date>.jsonl.gz`), 334 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/limits.yaml`; Home `limits` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `bi/tables/limits/`; models "Limit usage", "Breach follow-up", "Limit set" | built |
 | Pivot presets | `LMTUTP` utilisation by limit and status, `LMTBRP` breaches by owner and status, `LMTDFP` limits by scope type | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `limits` (`cli/limits_cli.py`) | built |
 | Calc functions | `lim_utilisation`, `lim_headroom`, `lim_percent_over` (Java `FunctionProvider` in `java/limits/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
-| GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
+| GenUI / MCP tool suggestions | `functions.yaml` `tools:`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 
-## Commands and functions
+## COMMANDS
 
-| Surface | What | Example |
-|---|---|---|
-| Command-bar words | `LMTSC`, `LMTDF`, `LMTUT`, `LMTBR`, `LMTRQ` | `LMTSC LSC-FIRM-ALL` |
-| Pivot words | `LMTUTP`, `LMTBRP`, `LMTDFP` | `LMTUTP BY LIMIT_ID` |
-| CLI group (`cli:` in `module.yaml`) | `limits kinds`, `lookup`, `build`, `verify`, `tally` | `python tools/drishti.py limits verify` |
-| Calc functions | `lim_utilisation`, `lim_headroom`, `lim_percent_over` | `lim_utilisation(MEASURE_VALUE, LIMIT_VALUE)` |
-| API (console proxy) | `GET /m/limits/api/<kind>/{id}` to the framework's `/api/v1/views/<kind>/{id}`; no server part | `/m/limits/api/limit-scope/LSC-FIRM-ALL` |
-| GenUI / MCP tools | `limit_status`, `limit_breaches`, `limit_requests` (read only, masked) | see the GUIDE, section 9 |
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
-Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
-
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+| Surface | What |
+|---|---|
+| Command-bar words | `LMTSC`, `LMTDF`, `LMTUT`, `LMTBR`, `LMTRQ` |
+| Pivot words | `LMTUTP`, `LMTBRP`, `LMTDFP` |
+| CLI group | `python tools/drishti.py limits <command>`: `kinds`, `lookup`, `build`, `verify`, `tally` |
+| API | `GET /m/limits/api/<kind>/{id}` |
+| Calc functions | `lim_utilisation`, `lim_headroom`, `lim_percent_over` |
+| GenUI / MCP tools | `limit_status`, `limit_breaches`, `limit_requests` |
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -70,7 +68,15 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same lis
 | `lim_headroom` | `measure, limit` | limit minus measure (negative when over); null when either is missing | `lim_headroom(MEASURE_VALUE, LIMIT_VALUE)` | `lim_headroom(75, 100) = 25` |
 | `lim_percent_over` | `measure, limit` | excess of measure over limit in percent of the limit; 0 when not over; null when the limit is zero or either is missing | `lim_percent_over(MEASURE_VALUE, LIMIT_VALUE)` | `lim_percent_over(120, 100) = 20` |
 
-<!-- calc-functions:end -->
+| Tool | What | Kinds |
+|---|---|---|
+| `limit_status` | a limit with its latest utilisation and headroom as supplied | `limit-definition`, `limit-utilisation` |
+| `limit_breaches` | open breaches and their owners | `limit-breach` |
+| `limit_requests` | pending limit requests | `limit-request` |
+
+<!-- commands:end -->
+
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Dependencies
 
@@ -82,7 +88,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same lis
 
 | Source | Gives | Terms |
 |---|---|---|
-| Synthetic generator (`tools/gen_limits_sample.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
+| Synthetic generator (`tools/generate_data.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
 | The measuring systems (risk, exposure, liquidity, concentration) and the limit-management system (exports as JSONL) | the real data of a site | the site's own |
 
 No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): limit-scope 24; limit-definition 48; limit-utilisation 240; limit-breach 11; limit-request 11. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
@@ -97,10 +103,10 @@ Installed by administrators from a catalogue release; activated per user. See [d
 |---|---|
 | README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |
 | Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
-| Conformance C1 to C15 | passed on the package (manifest staged without `landing:` and `commands:`); a Delta load of one table proven |
+| Conformance C1 to C15 | passed on the package (manifest staged without `landing:`); a Delta load of one table proven |
 | Domain panels and charts (Elements) | planned |
 | Install and run on a server, browser tests | not yet run (testing phase) |
 
 ## Landing page
 
-`module.yaml` declares `landing: home:limits` (the Limits Home). `module limits` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it (and without `commands:`).
+`module.yaml` declares `landing: home:limits` (the Limits Home). `module limits` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.

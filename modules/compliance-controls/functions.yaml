@@ -1,0 +1,32 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The command catalogue of this module (docs/MODULE_STANDARD.md, section 4). The calc: and engines: sections are GENERATED from the code
+# (python tools/functions_doc.py <id>) and never edited; the other sections are authored.
+
+format: 1
+functions:
+  - {word: CMPOB, about: Obligation, opens: "kind:cc-obligation"}
+  - {word: CMPCT, about: Control, opens: "kind:cc-control"}
+  - {word: CMPTS, about: "Control test", opens: "kind:cc-test"}
+  - {word: CMPFN, about: Finding, opens: "kind:cc-finding"}
+  - {word: CMPAT, about: Attestation, opens: "kind:cc-attestation"}
+  - {word: CMPEV, about: "Control evidence", opens: "kind:cc-evidence"}
+pivot-words: [CMPTSP, CMPFNP, CMPCTP]
+cli: {group: compliance-controls, file: "cli/compliance_controls_cli.py", commands: [kinds, lookup, build, verify, tally]}
+api:
+  - "GET /m/compliance-controls/api/<kind>/{id}"
+calc:
+  - {name: cc_exception_rate, signature: "cc_exception_rate(exceptions, sample)", about: "exceptions over sample, as a fraction; null when the sample is zero or either is missing", example: "cc_exception_rate(EXCEPTIONS_FOUND, SAMPLE_SIZE)", worked: "cc_exception_rate(3, 60) = 0.05", implemented-by: "java:com.ash.drishti.modules.compliance_controls.ComplianceControlsFunctions"}
+  - {name: cc_days_overdue, signature: "cc_days_overdue(due_date, as_of_date)", about: "whole days past a due date: as-of date minus due date, 0 when not yet due; null when either is missing or not a date", example: "cc_days_overdue(DUE_DATE, TODAY)", worked: "cc_days_overdue('2026-03-01', '2026-03-11') = 10", implemented-by: "java:com.ash.drishti.modules.compliance_controls.ComplianceControlsFunctions"}
+  - {name: cc_hash_matches, signature: "cc_hash_matches(stored_sha256, supplied_sha256)", about: "true when two hex digests are equal (case-insensitive, blanks trimmed), compared in constant time; null when either is missing or blank", example: "cc_hash_matches(SHA256, CHECK_SHA256)", worked: "cc_hash_matches('ABCDEF0123', 'abcdef0123') = true", implemented-by: "java:com.ash.drishti.modules.compliance_controls.ComplianceControlsFunctions"}
+tools:
+  - {name: compliance_control_view, about: "a control with its tests, findings and attestations", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [cc-control, cc-test, cc-finding, cc-attestation], mask-sensitive: true}
+  - {name: compliance_obligations, about: "obligations and the controls that meet them", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [cc-obligation, cc-control], mask-sensitive: true}
+  - {name: compliance_evidence, about: "evidence references of a test", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [cc-evidence], mask-sensitive: true}

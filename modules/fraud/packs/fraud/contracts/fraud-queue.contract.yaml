@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Investigator queue
 description: "A work queue of fraud alerts with its team, skill and service-level target."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per investigator queue per business date, keyed by QUEUE_ID."
 key: [QUEUE_ID]
 id-pattern: [^FQU-]

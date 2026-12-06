@@ -51,7 +51,7 @@ python tools/drishti.py limits build --lake limits --only limit-scope --dry-run
 `build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):
 
 ```
-python modules/limits/tools/gen_limits_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/limits/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 
@@ -102,7 +102,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 "limits.limit-scope not found for date ...": the lake is not bound or has no snapshot on or before that date: run `limits verify`, then `build`, and check the module's data binding in Admin. A missing figure says which data and attributes were not found; nothing is estimated.
 
-## 9. Commands
+## COMMANDS
 
 **Command-bar words** (type, then `<GO>`):
 
@@ -119,7 +119,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd LMTSC --filter "SCOPE_ID=LSC-FIRM-ALL"`; `python tools/drishti.py cmd LMTDF --filter "LIMIT_ID=LDF-00001"`; `python tools/drishti.py cmd LMTUT --filter "UTIL_ID=LUT-00001-20261123"`.
 
-**CLI group `limits`** (`cli:` in `module.yaml`):
+**CLI group `limits`** (`cli:` in `functions.yaml`):
 
 ```
 python tools/drishti.py limits kinds
@@ -129,9 +129,9 @@ python tools/drishti.py limits verify --only limit-scope
 python tools/drishti.py limits tally limit-utilisation --by STATUS
 ```
 
-**Calc functions** (the module's Java `FunctionProvider`, `java/limits/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
+**Calc functions** (the module's Java `FunctionProvider`, `java/limits/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/functions_doc.py`):
 
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -139,7 +139,7 @@ python tools/drishti.py limits tally limit-utilisation --by STATUS
 | `lim_headroom` | `measure, limit` | limit minus measure (negative when over); null when either is missing | `lim_headroom(MEASURE_VALUE, LIMIT_VALUE)` | `lim_headroom(75, 100) = 25` |
 | `lim_percent_over` | `measure, limit` | excess of measure over limit in percent of the limit; 0 when not over; null when the limit is zero or either is missing | `lim_percent_over(MEASURE_VALUE, LIMIT_VALUE)` | `lim_percent_over(120, 100) = 20` |
 
-<!-- calc-functions:end -->
+<!-- commands:end -->
 
 **Rachana:** its functions are the calc functions above; a limit's utilisation joins to its definition: `join limit-utilisation to limit-definition on LIMIT_ID`.
 
@@ -150,7 +150,7 @@ GET /m/limits/api/limit-scope/{id}      ->  /api/v1/views/limit-scope/{id}
 (every other kind of the module likewise)
 ```
 
-**GenUI and MCP tools** (`genui/tools.yaml`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
+**GenUI and MCP tools** (`functions.yaml` `tools:`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
 
 | Tool | What | Kinds |
 |---|---|---|

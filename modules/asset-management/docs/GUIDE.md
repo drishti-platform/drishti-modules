@@ -51,7 +51,7 @@ python tools/drishti.py asset-management build --lake assets --only am-benchmark
 `build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):
 
 ```
-python modules/asset-management/tools/gen_asset_management_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/asset-management/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 
@@ -92,7 +92,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 | Screen | State |
 |---|---|
-| Asset management Home (`home:assets`) | built (platform panels) |
+| Asset management Home (`home:asset-management`) | built (platform panels) |
 | Record page per kind | built |
 | Domain panels and charts | planned |
 
@@ -100,7 +100,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 "assets.am-benchmark not found for date ...": the lake is not bound or has no snapshot on or before that date: run `asset-management verify`, then `build`, and check the module's data binding in Admin. A missing figure says which data and attributes were not found; nothing is estimated.
 
-## 9. Commands
+## COMMANDS
 
 **Command-bar words** (type, then `<GO>`):
 
@@ -120,7 +120,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd AMGBM --filter "BENCHMARK_ID=ABM-001"`; `python tools/drishti.py cmd AMGFD --filter "FUND_ID=AFD-0001"`; `python tools/drishti.py cmd AMGHD --filter "HOLDING_ID=AHD-000001"`.
 
-**CLI group `asset-management`** (`cli:` in `module.yaml`):
+**CLI group `asset-management`** (`cli:` in `functions.yaml`):
 
 ```
 python tools/drishti.py asset-management kinds
@@ -130,9 +130,9 @@ python tools/drishti.py asset-management verify --only am-benchmark
 python tools/drishti.py asset-management tally am-holding --by SECTOR --sum MARKET_VALUE
 ```
 
-**Calc functions** (the module's Java `FunctionProvider`, `java/asset-management/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
+**Calc functions** (the module's Java `FunctionProvider`, `java/asset-management/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/functions_doc.py`):
 
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -140,7 +140,7 @@ python tools/drishti.py asset-management tally am-holding --by SECTOR --sum MARK
 | `am_active_return` | `fund_return, benchmark_return` | fund return minus benchmark return, in the units supplied; null when either is missing | `am_active_return(FUND_RETURN_PCT, BENCHMARK_RETURN_PCT)` | `am_active_return(7.2, 6.5) = 0.7` |
 | `am_weight` | `value, total` | a value as a share of a total, in percent; null when the total is zero or either is missing | `am_weight(MARKET_VALUE, FUND_TOTAL)` | `am_weight(25, 200) = 12.5` |
 
-<!-- calc-functions:end -->
+<!-- commands:end -->
 
 **Rachana:** its functions are the calc functions above; holdings join to funds: `join am-holding to am-fund on FUND_ID`.
 
@@ -151,7 +151,7 @@ GET /m/asset-management/api/am-benchmark/{id}      ->  /api/v1/views/am-benchmar
 (every other kind of the module likewise)
 ```
 
-**GenUI and MCP tools** (`genui/tools.yaml`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
+**GenUI and MCP tools** (`functions.yaml` `tools:`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
 
 | Tool | What | Kinds |
 |---|---|---|
@@ -161,4 +161,4 @@ GET /m/asset-management/api/am-benchmark/{id}      ->  /api/v1/views/am-benchmar
 
 ## Landing page
 
-`module.yaml` carries `landing: home:assets`. UI: pick `asset-management` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module asset-management`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module asset-management` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:asset-management`. UI: pick `asset-management` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module asset-management`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module asset-management` says why. The framework reads `landing:` from i9f.

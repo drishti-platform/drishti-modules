@@ -16,7 +16,7 @@ from pathlib import Path
 MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 sys.path.insert(0, str(MODULE / "tools"))
-import gen_aml_sample as gen  # noqa: E402
+import generate_data as gen  # noqa: E402
 import modgen_fin as mf  # noqa: E402
 from modgen_fin import K  # noqa: E402
 
@@ -132,7 +132,7 @@ REGULATOR_REF text O The reference the regulator returned
 }
 
 S = {
-    "id": "aml", "domain": "aml", "code": "AML", "title": "Anti-money laundering", "menu": "aml", "icon": "shield-check", "home": "aml", "fincrime": True, "personal": True,
+    "id": "aml", "domain": "aml", "code": "AML", "title": "Anti-money laundering", "menu": "aml", "icon": "shield-check", "fincrime": True, "personal": True,
     "about": "Transaction monitoring data, alerts, cases, customer risk ratings and the SAR/STR workflow; scores and alerts are shown as supplied",
     "intro": "Transaction monitoring data, alerts, cases, customer risk ratings and the suspicious-activity reporting workflow of an anti-money-laundering function. "
              "**Drishti shows, explains and routes; it never scores.** Every score, alert and rating is as the monitoring engine or the bank's own rules over supplied data produced it.",

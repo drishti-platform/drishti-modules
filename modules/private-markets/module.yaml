@@ -24,7 +24,7 @@ rachana: ">=1.0"
 contracts: ">=1.0"
 plugin-api: ">=2.0"
 elements: ">=3.6 <4"
-landing: "home:pmarkets"
+landing: "home:private-markets"
 requires:
   optional:
     geography: ">=0.1 <1"
@@ -66,8 +66,8 @@ functions:
 cli: [cli/private_markets_cli.py]
 lenses: lenses/private-markets.yaml
 home:
-  home: pmarkets
-  file: homes/pmarkets.home.yaml
+  home: private-markets
+  file: homes/private-markets.home.yaml
 docs:
   readme: README.md
   help: docs/help.yaml
@@ -77,12 +77,3 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
-
-commands:                       # documented in README and GUIDE; this SDK pins no schema for it, so a conformance run stages a copy without it
-  words: [PMKFD, PMKCM, PMKCC, PMKDS, PMKNV, PMKPC, PMKPF]       # each a kind's record page and search word
-  pivot-words: [PMKCCP, PMKPCP, PMKNVP]
-  cli: private-markets                  # drishti.py private-markets kinds|lookup|build|verify|tally
-  functions: [pm_unfunded, pm_dpi, pm_days_stale]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
-  api:
-    - GET /m/private-markets/api/<kind>/{id}
-  genui: genui/tools.yaml

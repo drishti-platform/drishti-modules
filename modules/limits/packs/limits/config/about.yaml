@@ -9,9 +9,9 @@
 
 about: 1
 intro:
-  refresh: tools/gen_limits_sample.py
+  refresh: tools/generate_data.py
   sources:
-    - {name: Synthetic generator (tools/gen_limits_sample.py), licence: Proprietary (part of Drishti); fictitious figures and names, internal-only: false, used-for: every committed test file}
+    - {name: Synthetic generator (tools/generate_data.py), licence: Proprietary (part of Drishti); fictitious figures and names, internal-only: false, used-for: every committed test file}
 sections:
   What it is: "A limit on any measure at any scope: utilisation, headroom and breaches, with four-eyes limit requests"
   Data sources and licences: "The committed test data is synthetic: fictitious names and invented figures from a seeded generator, so tests need no key or network. A site supplies its own data through its own sources; nothing real is committed."

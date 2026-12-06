@@ -51,7 +51,7 @@ python tools/drishti.py treasury-liquidity build --lake treasury --only liquidit
 `build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):
 
 ```
-python modules/treasury-liquidity/tools/gen_treasury_liquidity_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/treasury-liquidity/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 
@@ -90,7 +90,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 | Screen | State |
 |---|---|
-| Treasury and liquidity Home (`home:treasury`) | built (platform panels) |
+| Treasury and liquidity Home (`home:treasury-liquidity`) | built (platform panels) |
 | Record page per kind | built |
 | Domain panels and charts | planned |
 
@@ -98,7 +98,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 "treasury.liquidity-account not found for date ...": the lake is not bound or has no snapshot on or before that date: run `treasury-liquidity verify`, then `build`, and check the module's data binding in Admin. A missing figure says which data and attributes were not found; nothing is estimated.
 
-## 9. Commands
+## COMMANDS
 
 **Command-bar words** (type, then `<GO>`):
 
@@ -117,7 +117,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd TLQAC --filter "ACCOUNT_ID=TAC-0001"`; `python tools/drishti.py cmd TLQCP --filter "POSITION_ID=TCP-0001-20261123"`; `python tools/drishti.py cmd TLQCF --filter "FLOW_ID=TCF-20261123-00001"`.
 
-**CLI group `treasury-liquidity`** (`cli:` in `module.yaml`):
+**CLI group `treasury-liquidity`** (`cli:` in `functions.yaml`):
 
 ```
 python tools/drishti.py treasury-liquidity kinds
@@ -127,9 +127,9 @@ python tools/drishti.py treasury-liquidity verify --only liquidity-account
 python tools/drishti.py treasury-liquidity tally cash-flow --by STATUS --sum AMOUNT_USD
 ```
 
-**Calc functions** (the module's Java `FunctionProvider`, `java/treasury-liquidity/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
+**Calc functions** (the module's Java `FunctionProvider`, `java/treasury-liquidity/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/functions_doc.py`):
 
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -137,7 +137,7 @@ python tools/drishti.py treasury-liquidity tally cash-flow --by STATUS --sum AMO
 | `liq_gap` | `inflows, outflows` | inflows minus outflows; null when either is missing | `liq_gap(INFLOWS_USD, OUTFLOWS_USD)` | `liq_gap(80, 120) = -40` |
 | `liq_after_haircut` | `value, haircut_pct` | value after a supplied haircut: value * (1 - haircut_pct / 100); null when either is missing | `liq_after_haircut(MARKET_VALUE_USD, HAIRCUT_PCT)` | `liq_after_haircut(1000, 15) = 850` |
 
-<!-- calc-functions:end -->
+<!-- commands:end -->
 
 **Rachana:** its functions are the calc functions above; flows join to accounts: `join cash-flow to liquidity-account on ACCOUNT_ID`.
 
@@ -148,7 +148,7 @@ GET /m/treasury-liquidity/api/liquidity-account/{id}      ->  /api/v1/views/liqu
 (every other kind of the module likewise)
 ```
 
-**GenUI and MCP tools** (`genui/tools.yaml`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
+**GenUI and MCP tools** (`functions.yaml` `tools:`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
 
 | Tool | What | Kinds |
 |---|---|---|
@@ -158,4 +158,4 @@ GET /m/treasury-liquidity/api/liquidity-account/{id}      ->  /api/v1/views/liqu
 
 ## Landing page
 
-`module.yaml` carries `landing: home:treasury`. UI: pick `treasury-liquidity` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module treasury-liquidity`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module treasury-liquidity` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:treasury-liquidity`. UI: pick `treasury-liquidity` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module treasury-liquidity`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module treasury-liquidity` says why. The framework reads `landing:` from i9f.

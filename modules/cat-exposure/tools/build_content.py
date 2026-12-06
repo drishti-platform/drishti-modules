@@ -16,7 +16,7 @@ from pathlib import Path
 MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 sys.path.insert(0, str(MODULE / "tools"))
-import gen_cat_exposure_sample as gen  # noqa: E402
+import generate_data as gen  # noqa: E402
 import modgen_fin as mf  # noqa: E402
 from modgen_fin import K  # noqa: E402
 
@@ -88,8 +88,7 @@ STATUS code R ACTIVE or CLOSED
 }
 
 S = {
-    "id": "cat-exposure", "domain": "cat", "code": "CAT", "title": "Catastrophe exposure", "menu": "cat", "icon": "geo-alt", "home": "cat",
-    "about": "Insured locations by peril zone on maps, accumulation against capacity, and model losses shown as supplied",
+    "id": "cat-exposure", "domain": "cat", "code": "CAT", "title": "Catastrophe exposure", "menu": "cat", "icon": "geo-alt",     "about": "Insured locations by peril zone on maps, accumulation against capacity, and model losses shown as supplied",
     "intro": "Insured locations placed in the peril zones a hazard-data provider supplies, the accumulation of insured values by zone against capacity, the events, and the losses a catastrophe model produced elsewhere. "
              "**The module does not model catastrophes.** Hazard classes, zone assignments and model losses are as the providers and the model supplied them; the module shows, explains and routes.",
     "what": "A set of six kinds with a lens, a Home and BI models, an add-on of `insurance` and `geography`. Locations carry coordinates and country and region codes that join to geography; zones carry a reference to a geography boundary; "

@@ -16,7 +16,7 @@ from pathlib import Path
 MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 sys.path.insert(0, str(MODULE / "tools"))
-import gen_fcu_sample as gen  # noqa: E402
+import generate_data as gen  # noqa: E402
 import modgen_fin as mf  # noqa: E402
 from modgen_fin import K  # noqa: E402
 
@@ -118,7 +118,7 @@ REGULATOR_REF text O The reference the regulator returned
 ALLK = list(K_)
 
 S = {
-    "id": "fcu", "domain": "fcu", "code": "FCU", "title": "Financial crime unit", "menu": "fcu", "icon": "briefcase", "home": "fcu", "fincrime": True, "personal": True,
+    "id": "fcu", "domain": "fcu", "code": "FCU", "title": "Financial crime unit", "menu": "fcu", "icon": "briefcase", "fincrime": True, "personal": True,
     "about": "Investigations, subjects, evidence, link analysis, decisions and regulator reporting of a financial crime unit",
     "intro": "The case-management view of a financial crime unit: investigations that may start from an AML case or a fraud alert, their subjects, the supplied links between them (the link graph), "
              "evidence with hashes and custody, tasks, four-eyes decisions and regulator reports. **Drishti shows, explains and routes; it never scores or concludes.**",

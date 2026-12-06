@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Finding
 description: "A weakness found in a control test, with severity, owner, due date and remediation status."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per finding per business date, keyed by FINDING_ID."
 key: [FINDING_ID]
 id-pattern: [^FND-]

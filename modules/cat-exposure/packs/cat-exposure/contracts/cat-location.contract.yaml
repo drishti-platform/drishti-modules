@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Insured location
 description: "An insured location with its coordinates, occupancy, construction and total insured value as the policy system supplied them."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per insured location per business date, keyed by LOCATION_ID."
 key: [LOCATION_ID]
 id-pattern: [^CLC-]

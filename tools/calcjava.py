@@ -11,11 +11,11 @@
 A module's calc functions live in ONE place: its Java ``FunctionProvider`` (``java/<id>/src/main/java/.../<Cls>Functions.java``). Nothing
 else declares them. This tool
 
-* ``scaffold <id>...``  writes the boilerplate around the provider the way ``retail-sales`` has it: the aggregator ``pom.xml``, the project
-  ``java/<id>/pom.xml``, ``<Cls>Module``, ``ModuleConfig``, ``Figures`` (null-safe arithmetic and date helpers) and the test helpers; it
+* ``scaffold <id>...``  writes the boilerplate around the provider the way ``retail-sales`` has it: the module ``pom.xml`` and the project
+  ``java/<id>/pom.xml`` (templates of ``tools/modlib.py``), ``<Cls>Module``, ``ModuleConfig``, ``Figures`` (null-safe arithmetic and date helpers) and the test helpers; it
   never touches ``<Cls>Functions.java`` or its tests, which are written by hand; and it adds the ``java:`` section to ``module.yaml``;
-* ``docs [--check] [<id>...]``  regenerates the function table of each module's README and GUIDE from the provider (between the
-  ``calc-functions`` markers); ``--check`` only compares and exits 1 on a difference.
+* ``docs [--check] [<id>...]``  is ``tools/functions_doc.py``: regenerates ``functions.yaml`` (calc rows) and the COMMANDS tables from the provider;
+  ``--check`` only compares and exits 1 on a difference.
 
 The provider carries, besides its ``Provided`` entries, two constants that the docs are generated from and the tests run:
 ``EXAMPLES`` (function -> an expression over the module's columns) and ``WORKED`` (``name(arguments) = result`` lines, evaluated by the
@@ -30,10 +30,11 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import modlib  # noqa: E402
+
 REPO = Path(__file__).resolve().parent.parent
 MODULES = REPO / "modules"
-BEGIN = "<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->"
-END = "<!-- calc-functions:end -->"
 JAVA_HEADER = """/*
  * Project Drishti · Any data. Any domain. One grammar.
  *
@@ -445,48 +446,6 @@ class @CLS@FunctionsDocsTest {
 }
 '''
 
-AGG_POM = XML_HEADER + '''<!-- The @ID@ module: its .dmod content at the top (module.yaml, packs/, bi/, lenses/, homes/, console/, docs/, data/) and its Rachana functions as one Maven
-     project under java/. This pom only aggregates it: `mvn verify -Ddrishti.home=<install>` here builds java/@ID@, packs the .dmod and runs the
-     conformance checks. Group com.ash.drishti.modules is the modules repository's own (the framework never names it). -->
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-  <groupId>com.ash.drishti.modules</groupId>
-  <artifactId>@ID@-module</artifactId>
-  <version>@VER@</version>
-  <packaging>pom</packaging>
-  <name>@ID@-module</name>
-  <modules>
-    <module>java/@ID@</module>
-  </modules>
-</project>
-'''
-
-JAVA_POM = XML_HEADER + '''<!-- The @ID@ module's Maven project (java/@ID@): the module's .dmod content is two folders up (module.yaml, packs/, bi/, lenses/, ...); this
-     project holds the module's Rachana functions (a FunctionProvider). `mvn verify` (with -Ddrishti.home=<install>) packs target/dmod/@ID@-@VER@.dmod and runs the
-     conformance checks. The parent is the framework's published SDK, pinned (sdk.pin). -->
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-  <parent>
-    <groupId>com.ash.drishti</groupId>
-    <artifactId>drishti-module-parent</artifactId>
-    <version>@PIN@</version>
-    <relativePath/>
-  </parent>
-  <groupId>com.ash.drishti.modules</groupId>
-  <artifactId>@ID@</artifactId>
-  <version>@VER@</version>
-  <name>@ID@</name>
-  <build>
-    <plugins>
-      <plugin>
-        <groupId>org.codehaus.mojo</groupId>
-        <artifactId>exec-maven-plugin</artifactId>
-      </plugin>
-    </plugins>
-  </build>
-</project>
-'''
-
 JAVA_SECTION = """java:
   jars:
   - @ID@.jar
@@ -537,10 +496,10 @@ def add_java_section(mid: str) -> bool:
 def scaffold(mid: str) -> None:
     """The boilerplate around the provider (always rewritten) and the java: section; never <Cls>Functions.java or its tests."""
     ver = version_of(mid)
-    pin = (REPO / "sdk.pin").read_text(encoding="utf-8").strip()
     base = MODULES / mid
-    _write(base / "pom.xml", fill(AGG_POM, mid, ver))
-    _write(base / "java" / mid / "pom.xml", fill(JAVA_POM, mid, ver, pin))
+    if provider_file(mid) is None:
+        return                       # no provider, no Java part: a module with none is a content module
+    modlib.write_poms(mid, ver)      # the three template poms (tools/modlib.py)
     main, test = java_root(mid), java_root(mid, test=True)
     _write(main / f"{cls(mid)}Module.java", JAVA_HEADER + fill(MODULE_CLASS, mid))
     _write(main / "ModuleConfig.java", JAVA_HEADER + fill(MODULE_CONFIG, mid))
@@ -588,54 +547,10 @@ def calc_tuples(mid: str) -> list[tuple[str, str, str, str]]:
     return [(f["name"], f"{f['name']}({f['args']})", f["about"], f["example"]) for f in load(mid)]
 
 
-def table(mid: str) -> str:
-    fns = load(mid)
-    rows = ["| Function | Arguments | What it does | Example | Worked value |", "|---|---|---|---|---|"]
-    for f in fns:
-        rows.append(f"| `{f['name']}` | `{f['args']}` | {f['about']} | `{f['example']}` | " + "; ".join(f"`{w}`" for w in f["worked"][:1]) + " |")
-    return "\n".join(rows)
-
-
-def block(mid: str) -> str:
-    return BEGIN + "\n\n" + table(mid) + "\n\n" + END
-
-
-LEGACY_TABLE = re.compile(r"(?:^\| Function \|[^\n]*\n\|[-| ]+\|\n(?:\|[^\n]*\n?)+)", re.M)
-MARKED = re.compile(re.escape(BEGIN.split(" (")[0]) + r".*?" + re.escape(END), re.S)
-
-
-def patch(text: str, mid: str) -> str | None:
-    """The text with its function table replaced by the generated block; None when the text has no table or markers."""
-    if MARKED.search(text):
-        return MARKED.sub(lambda _: block(mid), text, count=1)
-    m = LEGACY_TABLE.search(text)
-    if m:
-        tail = "\n" if m.group(0).endswith("\n") else ""
-        return text[:m.start()] + block(mid) + tail + text[m.end():]
-    return None
-
-
 def docs(ids: list[str], check: bool) -> int:
-    bad = 0
-    for mid in ids:
-        f = provider_file(mid)
-        if f is None or "EXAMPLES" not in f.read_text(encoding="utf-8"):
-            continue   # no provider, or one written before the docs were generated from it (retail-sales, it-operations)
-        for rel in ("README.md", "docs/GUIDE.md"):
-            p = MODULES / mid / rel
-            t = p.read_text(encoding="utf-8")
-            new = patch(t, mid)
-            if new is None:
-                if rel.endswith("GUIDE.md"):
-                    print(f"{mid}: {rel} has no function table or markers")
-                    bad += 1
-            elif new != t:
-                if check:
-                    print(f"{mid}: {rel} is out of step with the provider (run: python tools/calcjava.py docs {mid})")
-                    bad += 1
-                else:
-                    p.write_text(new, encoding="utf-8")
-    return bad
+    """The function tables of the README and GUIDE are generated from functions.yaml, which is generated from the provider (tools/functions_doc.py)."""
+    import functions_doc
+    return functions_doc.run(ids, check)
 
 
 def main(argv: list[str]) -> int:

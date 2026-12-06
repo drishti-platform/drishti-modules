@@ -24,7 +24,7 @@ rachana: ">=1.0"
 contracts: ">=1.0"
 plugin-api: ">=2.0"
 elements: ">=3.6 <4"
-landing: "home:cat"
+landing: "home:cat-exposure"
 requires:
   insurance: ">=0.1 <1"
   geography: ">=0.1 <1"
@@ -58,8 +58,8 @@ functions:
 cli: [cli/cat_exposure_cli.py]
 lenses: lenses/cat-exposure.yaml
 home:
-  home: cat
-  file: homes/cat.home.yaml
+  home: cat-exposure
+  file: homes/cat-exposure.home.yaml
 docs:
   readme: README.md
   help: docs/help.yaml
@@ -69,12 +69,3 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
-
-commands:                       # documented in README and GUIDE; this SDK pins no schema for it, so a conformance run stages a copy without it
-  words: [CATLC, CATZN, CATLZ, CATAC, CATML, CATEV]       # each a kind's record page and search word
-  pivot-words: [CATACP, CATLCP, CATMLP]
-  cli: cat-exposure                  # drishti.py cat-exposure kinds|lookup|build|verify|tally
-  functions: [cat_utilisation, cat_tiv_share, cat_headroom]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
-  api:
-    - GET /m/cat-exposure/api/<kind>/{id}
-  genui: genui/tools.yaml

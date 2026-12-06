@@ -85,7 +85,7 @@ Open a pivot preset: `CATACP` (insured value by peril); `CATLCP` (insured value 
 ## Step 8. Regenerate the sample (build-time)
 
 ```
-python modules/cat-exposure/tools/gen_cat_exposure_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/cat-exposure/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows.

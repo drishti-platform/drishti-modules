@@ -17,7 +17,7 @@ menus:
   footer: [help, about, release-notes]
   placeholder: "AMGFD <fund id>, AMGHD <holding id>, AMGPF <performance id>  then <GO>"
 home:
-  home: assets
+  home: asset-management
   sections:
     stats: off
     grammar: off

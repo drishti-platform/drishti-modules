@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: AML customer
 description: "A customer under monitoring with the risk rating the bank's own process supplied."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per aml customer per business date, keyed by CUSTOMER_ID."
 key: [CUSTOMER_ID]
 id-pattern: [^ACU-]

@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Commitment
 description: "An investor's commitment to a fund, with the unfunded amount as the administrator reported it."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per commitment per business date, keyed by COMMITMENT_ID."
 key: [COMMITMENT_ID]
 id-pattern: [^PCM-]

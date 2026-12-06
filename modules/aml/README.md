@@ -41,30 +41,28 @@ A set of AML data kinds with a lens, a Home and BI models: customers and account
 | Contracts and Sutras | one contract and one record page per kind (`packs/aml/contracts/`, `sutras/`); personal fields carry `mask:`; audited kinds carry `audit: every-view` | built |
 | Mnemonics | `AMLCU`, `AMLAC`, `AMLTX`, `AMLAL`, `AMLCS`, `AMLDC`, `AMLRP` | built |
 | Lake | the named lake form `lakes/aml.yaml`; the delta connector `aml-store` | built |
-| Test data | synthetic JSONL.gz (`data/testdata/aml/<kind>/<kind>.<date>.jsonl.gz`), 1,627 rows, seeded generator `tools/gen_aml_sample.py` | built |
+| Test data | synthetic JSONL.gz (`data/testdata/aml/<kind>/<kind>.<date>.jsonl.gz`), 1,627 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/aml.yaml`; Home `aml` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `bi/tables/aml/`; models "Alert review", "Case board", "Transaction mix", "Decision and report flow" | built |
 | Pivot presets | `AMLSCN` alerts by scenario and severity, `AMLBRD` cases by status and region, `AMLFLW` transaction value by type and channel | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `aml` (`cli/aml_cli.py`) | built |
 | Calc functions | `aml_alert_conversion`, `aml_case_age_days`, `aml_amount_usd` (Java `FunctionProvider` in `java/aml/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
-| GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
+| GenUI / MCP tool suggestions | `functions.yaml` `tools:`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 
-## Commands and functions
+## COMMANDS
 
-| Surface | What | Example |
-|---|---|---|
-| Command-bar words | `AMLCU`, `AMLAC`, `AMLTX`, `AMLAL`, `AMLCS`, `AMLDC`, `AMLRP` | `AMLCU ACU-000001` |
-| Pivot words | `AMLSCN`, `AMLBRD`, `AMLFLW` | `AMLSCN BY SCENARIO` |
-| CLI group (`cli:` in `module.yaml`) | `aml kinds`, `lookup`, `build`, `verify`, `tally` | `python tools/drishti.py aml verify` |
-| Calc functions | `aml_alert_conversion`, `aml_case_age_days`, `aml_amount_usd` | `aml_alert_conversion(CASES_FROM_ALERTS, ALERTS)` |
-| API (console proxy) | `GET /m/aml/api/<kind>/{id}` to the framework's `/api/v1/views/<kind>/{id}`; no server part | `/m/aml/api/aml-customer/ACU-000001` |
-| GenUI / MCP tools | `aml_alert_review`, `aml_case_status`, `aml_customer_view` (read only, masked) | see the GUIDE, section 9 |
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
-Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
-
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+| Surface | What |
+|---|---|
+| Command-bar words | `AMLCU`, `AMLAC`, `AMLTX`, `AMLAL`, `AMLCS`, `AMLDC`, `AMLRP` |
+| Pivot words | `AMLSCN`, `AMLBRD`, `AMLFLW` |
+| CLI group | `python tools/drishti.py aml <command>`: `kinds`, `lookup`, `build`, `verify`, `tally` |
+| API | `GET /m/aml/api/<kind>/{id}` |
+| Calc functions | `aml_alert_conversion`, `aml_case_age_days`, `aml_amount_usd` |
+| GenUI / MCP tools | `aml_alert_review`, `aml_case_status`, `aml_customer_view` |
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -72,7 +70,15 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same lis
 | `aml_case_age_days` | `opened_date, as_of_date` | whole days a case has been open: as-of date minus opening date (negative when the as-of date is earlier); ISO dates or timestamps; null when either is missing or not a date | `aml_case_age_days(OPENED_AT, TODAY)` | `aml_case_age_days('2026-01-01', '2026-01-31') = 30` |
 | `aml_amount_usd` | `amount, rate` | an amount at a supplied rate: amount times rate; null when either is missing | `aml_amount_usd(AMOUNT, RATE)` | `aml_amount_usd(1000, 1.25) = 1250` |
 
-<!-- calc-functions:end -->
+| Tool | What | Kinds |
+|---|---|---|
+| `aml_alert_review` | an alert with its score as supplied, its scenario and linked case | `aml-alert`, `aml-case` |
+| `aml_case_status` | a case, its decisions and who made and checked them | `aml-case`, `aml-case-decision`, `aml-report` |
+| `aml_customer_view` | a customer's rating as supplied and their accounts (masked) | `aml-customer`, `aml-account` |
+
+<!-- commands:end -->
+
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Dependencies
 
@@ -84,7 +90,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same lis
 
 | Source | Gives | Terms |
 |---|---|---|
-| Synthetic generator (`tools/gen_aml_sample.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
+| Synthetic generator (`tools/generate_data.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
 | The bank's monitoring engine, core banking and case system (exports as JSONL) | the real data of a site | the site's own |
 
 No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): aml-customer 120; aml-account 236; aml-transaction 1,062; aml-alert 132; aml-case 24; aml-case-decision 52; aml-report 1. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
@@ -99,10 +105,10 @@ Installed by administrators from a catalogue release; activated per user. See [d
 |---|---|
 | README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |
 | Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
-| Conformance C1 to C15 | passed on the package (manifest staged without `landing:` and `commands:`); a Delta load of one table proven |
+| Conformance C1 to C15 | passed on the package (manifest staged without `landing:`); a Delta load of one table proven |
 | Domain panels and charts (Elements) | planned |
 | Install and run on a server, browser tests | not yet run (testing phase) |
 
 ## Landing page
 
-`module.yaml` declares `landing: home:aml` (the Anti-money laundering Home). `module aml` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it (and without `commands:`).
+`module.yaml` declares `landing: home:aml` (the Anti-money laundering Home). `module aml` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.

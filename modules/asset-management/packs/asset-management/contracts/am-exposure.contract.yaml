@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Exposure breakdown
 description: "A fund's weight by sector, country, asset class or currency, as the reporting system supplied it."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per exposure breakdown per business date, keyed by EXPOSURE_ID."
 key: [EXPOSURE_ID]
 id-pattern: [^AEX-]

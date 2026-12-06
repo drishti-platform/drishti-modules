@@ -17,7 +17,7 @@ menus:
   footer: [help, about, release-notes]
   placeholder: "CMPCT <control id>, CMPTS <test id>, CMPFN <finding id>  then <GO>"
 home:
-  home: compliance
+  home: compliance-controls
   sections:
     stats: off
     grammar: off

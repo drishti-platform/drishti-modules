@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Payment settlement
 description: "A settlement system's gross and net position for a day, in US dollars as supplied."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per payment settlement per business date, keyed by SETTLEMENT_ID."
 key: [SETTLEMENT_ID]
 id-pattern: [^PST-]

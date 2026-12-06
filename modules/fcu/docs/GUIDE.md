@@ -51,7 +51,7 @@ python tools/drishti.py fcu build --lake fcu --only fcu-investigation --dry-run
 `build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):
 
 ```
-python modules/fcu/tools/gen_fcu_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/fcu/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 Names, identifiers, evidence descriptions and rationales are masked for every reader without the `raw` permission; the evidence item itself is never in the lake, only its hash and storage reference.
@@ -105,7 +105,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 "fcu.fcu-investigation not found for date ...": the lake is not bound or has no snapshot on or before that date: run `fcu verify`, then `build`, and check the module's data binding in Admin. A missing figure says which data and attributes were not found; nothing is estimated.
 
-## 9. Commands
+## COMMANDS
 
 **Command-bar words** (type, then `<GO>`):
 
@@ -124,7 +124,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd FCUIN --filter "INVESTIGATION_ID=FIV-00016"`; `python tools/drishti.py cmd FCUSB --filter "SUBJECT_ID=FSB-000050"`; `python tools/drishti.py cmd FCULK --filter "LINK_ID=FLK-000047"`.
 
-**CLI group `fcu`** (`cli:` in `module.yaml`):
+**CLI group `fcu`** (`cli:` in `functions.yaml`):
 
 ```
 python tools/drishti.py fcu kinds
@@ -134,9 +134,9 @@ python tools/drishti.py fcu verify --only fcu-investigation
 python tools/drishti.py fcu tally fcu-investigation --by INVESTIGATION_TYPE --sum ESTIMATED_LOSS_USD
 ```
 
-**Calc functions** (the module's Java `FunctionProvider`, `java/fcu/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
+**Calc functions** (the module's Java `FunctionProvider`, `java/fcu/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/functions_doc.py`):
 
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -144,7 +144,7 @@ python tools/drishti.py fcu tally fcu-investigation --by INVESTIGATION_TYPE --su
 | `fcu_open_age_days` | `opened_on, as_of_date` | whole days a matter has been open: as-of date minus opening date; null when either is missing or not a date | `fcu_open_age_days(OPENED_ON, TODAY)` | `fcu_open_age_days('2026-01-01', '2026-02-01') = 31` |
 | `fcu_hash_matches` | `stored_sha256, supplied_sha256` | true when two hex digests are equal (case-insensitive, blanks trimmed), compared in constant time; null when either is missing or blank | `fcu_hash_matches(SHA256, CHECK_SHA256)` | `fcu_hash_matches('ABCDEF0123', 'abcdef0123') = true` |
 
-<!-- calc-functions:end -->
+<!-- commands:end -->
 
 **Rachana:** its functions are the calc functions above; subjects join to reference-data parties: `join fcu-subject to reference-data.party on PARTY_REF`.
 
@@ -155,7 +155,7 @@ GET /m/fcu/api/fcu-investigation/{id}      ->  /api/v1/views/fcu-investigation/{
 (every other kind of the module likewise)
 ```
 
-**GenUI and MCP tools** (`genui/tools.yaml`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
+**GenUI and MCP tools** (`functions.yaml` `tools:`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
 
 | Tool | What | Kinds |
 |---|---|---|

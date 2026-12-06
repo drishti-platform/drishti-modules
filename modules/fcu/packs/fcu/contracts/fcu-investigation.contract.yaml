@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Investigation
 description: "A financial-crime investigation with its type, lead, priority and outcome; it may start from an AML case or a fraud alert."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per investigation per business date, keyed by INVESTIGATION_ID."
 key: [INVESTIGATION_ID]
 id-pattern: [^FIV-]

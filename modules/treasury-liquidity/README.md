@@ -38,30 +38,28 @@ A set of seven kinds with a lens, a Home and BI models. Accounts, positions and 
 | Contracts and Sutras | one contract and one record page per kind (`packs/treasury-liquidity/contracts/`, `sutras/`); personal fields carry `mask:` | built |
 | Mnemonics | `TLQAC`, `TLQCP`, `TLQCF`, `TLQFN`, `TLQLD`, `TLQHQ`, `TLQRT` | built |
 | Lake | the named lake form `lakes/treasury.yaml`; the delta connector `treasury-liquidity-store` | built |
-| Test data | synthetic JSONL.gz (`data/testdata/treasury/<kind>/<kind>.<date>.jsonl.gz`), 449 rows, seeded generator `tools/gen_treasury_liquidity_sample.py` | built |
-| Lens and Home | lens `lenses/treasury-liquidity.yaml`; Home `treasury` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
+| Test data | synthetic JSONL.gz (`data/testdata/treasury/<kind>/<kind>.<date>.jsonl.gz`), 449 rows, seeded generator `tools/generate_data.py` | built |
+| Lens and Home | lens `lenses/treasury-liquidity.yaml`; Home `treasury-liquidity` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `bi/tables/treasury/`; models "Cash picture", "Ladder review", "Buffer and ratios" | built |
 | Pivot presets | `TLQLDP` ladder by bucket, `TLQCFP` flows by category and status, `TLQHQP` hqla by level | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `treasury-liquidity` (`cli/treasury_liquidity_cli.py`) | built |
 | Calc functions | `liq_lcr_pct`, `liq_gap`, `liq_after_haircut` (Java `FunctionProvider` in `java/treasury-liquidity/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
-| GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
+| GenUI / MCP tool suggestions | `functions.yaml` `tools:`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 
-## Commands and functions
+## COMMANDS
 
-| Surface | What | Example |
-|---|---|---|
-| Command-bar words | `TLQAC`, `TLQCP`, `TLQCF`, `TLQFN`, `TLQLD`, `TLQHQ`, `TLQRT` | `TLQAC TAC-0001` |
-| Pivot words | `TLQLDP`, `TLQCFP`, `TLQHQP` | `TLQLDP BY BUCKET` |
-| CLI group (`cli:` in `module.yaml`) | `treasury-liquidity kinds`, `lookup`, `build`, `verify`, `tally` | `python tools/drishti.py treasury-liquidity verify` |
-| Calc functions | `liq_lcr_pct`, `liq_gap`, `liq_after_haircut` | `liq_lcr_pct(NUMERATOR_USD, DENOMINATOR_USD)` |
-| API (console proxy) | `GET /m/treasury-liquidity/api/<kind>/{id}` to the framework's `/api/v1/views/<kind>/{id}`; no server part | `/m/treasury-liquidity/api/liquidity-account/TAC-0001` |
-| GenUI / MCP tools | `treasury_cash_view`, `treasury_ladder`, `treasury_ratios` (read only, masked) | see the GUIDE, section 9 |
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
-Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
-
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+| Surface | What |
+|---|---|
+| Command-bar words | `TLQAC`, `TLQCP`, `TLQCF`, `TLQFN`, `TLQLD`, `TLQHQ`, `TLQRT` |
+| Pivot words | `TLQLDP`, `TLQCFP`, `TLQHQP` |
+| CLI group | `python tools/drishti.py treasury-liquidity <command>`: `kinds`, `lookup`, `build`, `verify`, `tally` |
+| API | `GET /m/treasury-liquidity/api/<kind>/{id}` |
+| Calc functions | `liq_lcr_pct`, `liq_gap`, `liq_after_haircut` |
+| GenUI / MCP tools | `treasury_cash_view`, `treasury_ladder`, `treasury_ratios` |
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -69,7 +67,15 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same lis
 | `liq_gap` | `inflows, outflows` | inflows minus outflows; null when either is missing | `liq_gap(INFLOWS_USD, OUTFLOWS_USD)` | `liq_gap(80, 120) = -40` |
 | `liq_after_haircut` | `value, haircut_pct` | value after a supplied haircut: value * (1 - haircut_pct / 100); null when either is missing | `liq_after_haircut(MARKET_VALUE_USD, HAIRCUT_PCT)` | `liq_after_haircut(1000, 15) = 850` |
 
-<!-- calc-functions:end -->
+| Tool | What | Kinds |
+|---|---|---|
+| `treasury_cash_view` | an account's position and flows | `liquidity-account`, `cash-position`, `cash-flow` |
+| `treasury_ladder` | the liquidity ladder by bucket as supplied | `liquidity-ladder` |
+| `treasury_ratios` | LCR and NSFR with inputs as supplied | `regulatory-ratio`, `hqla-holding` |
+
+<!-- commands:end -->
+
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Dependencies
 
@@ -81,7 +87,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same lis
 
 | Source | Gives | Terms |
 |---|---|---|
-| Synthetic generator (`tools/gen_treasury_liquidity_sample.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
+| Synthetic generator (`tools/generate_data.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
 | The treasury management, cash-management and regulatory-reporting systems (exports as JSONL) | the real data of a site | the site's own |
 
 No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): liquidity-account 20; cash-position 100; cash-flow 187; funding-instrument 28; liquidity-ladder 70; hqla-holding 24; regulatory-ratio 20. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
@@ -96,10 +102,10 @@ Installed by administrators from a catalogue release; activated per user. See [d
 |---|---|
 | README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |
 | Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
-| Conformance C1 to C15 | passed on the package (manifest staged without `landing:` and `commands:`); a Delta load of one table proven |
+| Conformance C1 to C15 | passed on the package (manifest staged without `landing:`); a Delta load of one table proven |
 | Domain panels and charts (Elements) | planned |
 | Install and run on a server, browser tests | not yet run (testing phase) |
 
 ## Landing page
 
-`module.yaml` declares `landing: home:treasury` (the Treasury and liquidity Home). `module treasury-liquidity` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it (and without `commands:`).
+`module.yaml` declares `landing: home:treasury-liquidity` (the Treasury and liquidity Home). `module treasury-liquidity` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.

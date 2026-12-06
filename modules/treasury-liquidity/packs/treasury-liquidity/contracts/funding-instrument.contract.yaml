@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Funding instrument
 description: "A deposit, repo, commercial paper, bond or central-bank facility with its notional, maturity and rate as supplied."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per funding instrument per business date, keyed by FUNDING_ID."
 key: [FUNDING_ID]
 id-pattern: [^TFN-]

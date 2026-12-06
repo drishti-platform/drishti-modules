@@ -51,7 +51,7 @@ python tools/drishti.py payments build --lake payments --only payment-cutoff --d
 `build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):
 
 ```
-python modules/payments/tools/gen_payments_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/payments/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 
@@ -101,7 +101,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 "payments.payment-cutoff not found for date ...": the lake is not bound or has no snapshot on or before that date: run `payments verify`, then `build`, and check the module's data binding in Admin. A missing figure says which data and attributes were not found; nothing is estimated.
 
-## 9. Commands
+## COMMANDS
 
 **Command-bar words** (type, then `<GO>`):
 
@@ -119,7 +119,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd PAYCT --filter "CUTOFF_ID=PCT-WIRE-USD"`; `python tools/drishti.py cmd PAYPM --filter "PAYMENT_ID=PMT-20261123-00001"`; `python tools/drishti.py cmd PAYEX --filter "EXCEPTION_ID=PEX-000001"`.
 
-**CLI group `payments`** (`cli:` in `module.yaml`):
+**CLI group `payments`** (`cli:` in `functions.yaml`):
 
 ```
 python tools/drishti.py payments kinds
@@ -129,9 +129,9 @@ python tools/drishti.py payments verify --only payment-cutoff
 python tools/drishti.py payments tally payment --by STATUS --sum AMOUNT_USD
 ```
 
-**Calc functions** (the module's Java `FunctionProvider`, `java/payments/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
+**Calc functions** (the module's Java `FunctionProvider`, `java/payments/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/functions_doc.py`):
 
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -139,7 +139,7 @@ python tools/drishti.py payments tally payment --by STATUS --sum AMOUNT_USD
 | `pay_net_position` | `gross_in, gross_out` | inflows minus outflows; null when either is missing | `pay_net_position(GROSS_IN_USD, GROSS_OUT_USD)` | `pay_net_position(500, 650) = -150` |
 | `pay_minutes_to_cutoff` | `now_local, cutoff_time` | minutes left before the cut-off (negative when missed); the cut-off is a time of day ('16:00') or a full timestamp; the clock times are local, no zone is applied; null when either is missing or not a time | `pay_minutes_to_cutoff(NOW, CUTOFF_TIME)` | `pay_minutes_to_cutoff('2026-03-02T14:30:00', '16:00') = 90` |
 
-<!-- calc-functions:end -->
+<!-- commands:end -->
 
 **Rachana:** its functions are the calc functions above; exceptions join to payments: `join payment-exception to payment on PAYMENT_ID`.
 
@@ -150,7 +150,7 @@ GET /m/payments/api/payment-cutoff/{id}      ->  /api/v1/views/payment-cutoff/{i
 (every other kind of the module likewise)
 ```
 
-**GenUI and MCP tools** (`genui/tools.yaml`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
+**GenUI and MCP tools** (`functions.yaml` `tools:`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
 
 | Tool | What | Kinds |
 |---|---|---|

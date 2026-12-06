@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Regulatory ratio
 description: A liquidity ratio (LCR or NSFR) with its numerator and denominator inputs and the ratio as the regulatory-reporting system supplied it.
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per regulatory ratio per business date, keyed by RATIO_ID."
 key: [RATIO_ID]
 id-pattern: [^TRT-]

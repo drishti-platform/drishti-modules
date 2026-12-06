@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: AML alert
 description: "An alert raised by the monitoring engine, with its score as the engine supplied it and its state in the review."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per aml alert per business date, keyed by ALERT_ID."
 key: [ALERT_ID]
 id-pattern: [^AAL-]

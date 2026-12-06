@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Watch list
 description: "A published list (sanctions, politically exposed persons, internal) with its authority, version and publication date."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per watch list per business date, keyed by LIST_ID."
 key: [LIST_ID]
 id-pattern: [^WLS-]

@@ -16,7 +16,7 @@ from pathlib import Path
 MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 sys.path.insert(0, str(MODULE / "tools"))
-import gen_compliance_controls_sample as gen  # noqa: E402
+import generate_data as gen  # noqa: E402
 import modgen_fin as mf  # noqa: E402
 from modgen_fin import K  # noqa: E402
 
@@ -93,8 +93,7 @@ COLLECTED_ON date R Date collected
 }
 
 S = {
-    "id": "compliance-controls", "domain": "compliance", "code": "CMP", "title": "Compliance controls", "menu": "compliance", "icon": "clipboard-check", "home": "compliance",
-    "about": "Obligations, controls, control tests, attestations, findings and evidence references",
+    "id": "compliance-controls", "domain": "compliance", "code": "CMP", "title": "Compliance controls", "menu": "compliance", "icon": "clipboard-check",     "about": "Obligations, controls, control tests, attestations, findings and evidence references",
     "intro": "Obligations and the controls that meet them, the tests of those controls, the owners' attestations, the findings that come out and the evidence they rest on. "
              "**The module does not assess compliance.** Test results, risk levels and attestation statements are as the testers and owners supplied them; the module shows, explains and routes.",
     "what": "A set of six kinds with a lens, a Home and BI models. A reader moves from an obligation to the controls that meet it, from a control to its tests, attestations and findings, and from a test to its evidence reference. "

@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Suspicious activity report
 description: A suspicious activity or transaction report (SAR or STR) prepared for a regulator and its filing state.
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per suspicious activity report per business date, keyed by REPORT_ID."
 key: [REPORT_ID]
 id-pattern: [^ARP-]

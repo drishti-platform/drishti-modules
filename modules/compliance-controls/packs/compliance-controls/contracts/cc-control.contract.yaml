@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Control
 description: "A control that meets an obligation, with its type, frequency, owner, automation and the risk level as assessed."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per control per business date, keyed by CONTROL_ID."
 key: [CONTROL_ID]
 id-pattern: [^CTL-]

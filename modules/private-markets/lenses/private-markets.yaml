@@ -17,7 +17,7 @@ menus:
   footer: [help, about, release-notes]
   placeholder: "PMKFD <fund id>, PMKCM <commitment id>, PMKCC <call id>  then <GO>"
 home:
-  home: pmarkets
+  home: private-markets
   sections:
     stats: off
     grammar: off

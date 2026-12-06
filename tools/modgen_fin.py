@@ -9,9 +9,9 @@
 """Builder of the finance and financial-crime modules (batch 4), on top of ``modgen.py`` (build-time only; the output is committed).
 
 A module of this batch keeps one specification (``modules/<id>/tools/build_content.py``: kinds written as small field tables) and one
-seeded generator (``modules/<id>/tools/gen_<id>_sample.py``). ``run(S, module, gen)`` does, in order: the sample data (when absent),
+seeded generator (``modules/<id>/tools/generate_data.py``). ``run(S, module, gen)`` does, in order: the sample data (when absent),
 the module's documents (README, GUIDE, DATA_GUIDE, TUTORIAL) from the specification, then every generated file through ``modgen``, the
-CLI group with its checks, the GenUI tool suggestions, the calc functions (read from the Java provider) and the ``commands:`` block of ``module.yaml``, and finally
+CLI group with its checks and ``functions.yaml`` (the command catalogue: authored sections from the specification, calc rows from the Java provider), and finally
 checks the sample against its own contracts (required fields, enums, ranges, links, four-eyes and order rules).
 
     python modules/<id>/tools/build_content.py [--regen]
@@ -28,11 +28,12 @@ from datetime import date, timedelta
 from pathlib import Path
 
 import calcjava
+import functions_doc
 import modgen
 from modgen import HEADER, dump, put
 
 REPO = Path(__file__).resolve().parent.parent
-FIN_SOURCE = "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+FIN_SOURCE = "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 TYPE_WORDS = {"id", "text", "code", "date", "timestamp", "amount", "integer", "flag", "geometry"}
 BI_TYPES = {"id": "string", "text": "string", "code": "string", "date": "date", "amount": "decimal", "integer": "integer"}
 
@@ -432,27 +433,16 @@ def cli_py(S: dict) -> str:
     return HEADER.rstrip("\n") + "\n" + t
 
 
-def genui_yaml(S: dict) -> str:
-    tools = [{"name": n, "about": about, "access": "read", "calls": "GET /api/v1/views/{kind}/{id}", "kinds": ks, "mask-sensitive": True,
-              **({"audit": "every-view"} if S.get("fincrime") else {})} for n, about, ks in S["genui"]]
-    return HEADER + "# GenUI / MCP tool suggestions of the " + S["id"] + " module (read only; offered as sajhamcpserver plugin tools; the reader's own roles, row rules and masks apply).\n" + dump({"tools": tools}) + "\n"
-
-
-def calc_yaml(S: dict) -> str:
-    fn = [{"name": n, "signature": sig, "about": about, "example": ex} for n, sig, about, ex in S["calc"]]
-    return HEADER + f"# Calc functions of the {S['id']} module: plain arithmetic on supplied figures; none is a model, a score, a forecast or a valuation.\n" + dump({"functions": fn}) + "\n"
-
-
-def commands_block(S: dict) -> str:
-    words = [K_["mnemonic"] for K_ in S["kinds"].values()]
-    lines = ["", "commands:                       # documented in README and GUIDE; this SDK pins no schema for it, so a conformance run stages a copy without it",
-             f"  words: [{', '.join(words)}]       # each a kind's record page and search word",
-             f"  pivot-words: [{', '.join(p['word'] for p in S['presets'])}]",
-             f"  cli: {S['id']}                  # drishti.py {S['id']} kinds|lookup|build|verify|tally" + ("|" + "|".join(S["cli_extra"]["names"]) if S.get("cli_extra") else ""),
-             f"  functions: [{', '.join(c[0] for c in S['calc'])}]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)",
-             "  api:", *[f"    - GET /m/{S['id']}/api/<kind>/{{id}}"],
-             "  genui: genui/tools.yaml"]
-    return "\n".join(lines) + "\n"
+def authored(S: dict) -> dict:
+    """The authored sections of the module's functions.yaml (the calc and engines sections are generated from the code, tools/functions_doc.py)."""
+    code = S["id"].replace("-", "_")
+    names = ["kinds", "lookup", "build", "verify", "tally"] + list((S.get("cli_extra") or {}).get("names", []))
+    return {"functions": [{"word": K_["mnemonic"], "about": K_["label"], "opens": f"kind:{k}"} for k, K_ in S["kinds"].items()],
+            "pivot-words": [p["word"] for p in S["presets"]],
+            "cli": {"group": S["id"], "file": f"cli/{code}_cli.py", "commands": names},
+            "api": [f"GET /m/{S['id']}/api/<kind>/{{id}}"],
+            "tools": [{"name": n, "about": about, "access": "read", "calls": "GET /api/v1/views/{kind}/{id}", "kinds": ks, "mask-sensitive": True,
+                       **({"audit": "every-view"} if S.get("fincrime") else {})} for n, about, ks in S["genui"]]}
 
 
 # ---------------------------------------------------------------- the word and prefix checks
@@ -491,6 +481,7 @@ def check_words(S: dict, module: Path) -> list[str]:
 # ---------------------------------------------------------------- defaults for the boilerplate keys
 
 def defaults(S: dict) -> dict:
+    modgen.standard_names(S)
     i, dom = S["id"], S["domain"]
     first = next(iter(S["kinds"].values()))
     opt = S.get("optional") or {}
@@ -504,8 +495,8 @@ def defaults(S: dict) -> dict:
     S.setdefault("stale_days", 3)
     S.setdefault("placeholder", f"{first['mnemonic']} <id>, then <GO>")
     S.setdefault("optional_kinds", {})
-    S.setdefault("refresh_scripts", [f"gen_{i.replace('-', '_')}_sample.py"])
-    S.setdefault("sources", [(f"Synthetic generator (tools/gen_{i.replace('-', '_')}_sample.py)", "Proprietary (part of Drishti); fictitious figures and names", False, "every committed test file")])
+    S.setdefault("refresh_scripts", ["generate_data.py"])
+    S.setdefault("sources", [(f"Synthetic generator (tools/generate_data.py)", "Proprietary (part of Drishti); fictitious figures and names", False, "every committed test file")])
     S.setdefault("licences", "The committed test data is synthetic: fictitious names and invented figures from a seeded generator, so tests need no key or network. "
                  "A site supplies its own data through its own sources; nothing real is committed.")
     S.setdefault("data_note", "")
@@ -547,6 +538,8 @@ def defaults(S: dict) -> dict:
 def run(S: dict, module: Path, gen_module, argv=None) -> None:
     from docgen_fin import readme, guide, tutorial
     argv = argv if argv is not None else sys.argv[1:]
+    if "--check" in argv:
+        raise SystemExit(modgen.checked(module, lambda: run(S, module, gen_module, [a for a in argv if a != "--check"])))
     modgen.contract = _build_contract
     defaults(S)
     S["calc"] = calcjava.calc_tuples(S["id"])   # the Java FunctionProvider is the one home of the functions (java/<id>/..., tools/calcjava.py)
@@ -565,17 +558,13 @@ def run(S: dict, module: Path, gen_module, argv=None) -> None:
     finalize(S, module)
     pin = (REPO / "sdk.pin").read_text(encoding="utf-8").strip()
     modgen.generate(S, module, module / "docs" / "DATA_GUIDE.md", pin)
+    functions_doc.sync(S["id"], authored(S))   # functions.yaml first: the README and GUIDE tables are drawn from it
     (module / "README.md").write_text(readme(S, module), encoding="utf-8")
     (module / "docs" / "GUIDE.md").write_text(guide(S, module), encoding="utf-8")
     (module / "docs" / "TUTORIAL.md").write_text(tutorial(S, module), encoding="utf-8")
     (module / "cli" / f"{S['id'].replace('-', '_')}_cli.py").write_text(cli_py(S), encoding="utf-8")
-    put(module / "genui" / "tools.yaml", genui_yaml(S)[len(HEADER):])
-    put(module / "calc" / "functions.yaml", calc_yaml(S)[len(HEADER):])
-    my = module / "module.yaml"
-    txt = my.read_text(encoding="utf-8").rstrip("\n") + "\n" + commands_block(S)
-    my.write_text(txt, encoding="utf-8")
     calcjava.scaffold(S["id"])        # java/<id>/ boilerplate, the two poms, the java: section of module.yaml (never the provider or its tests)
-    calcjava.docs([S["id"]], check=False)
+    functions_doc.run([S["id"]], check=False)   # the generated COMMANDS tables of the README and GUIDE
     bad = check_sample(S, module)
     if bad:
         raise SystemExit("sample data problems:\n" + "\n".join(bad))

@@ -16,7 +16,7 @@ from pathlib import Path
 MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 sys.path.insert(0, str(MODULE / "tools"))
-import gen_asset_management_sample as gen  # noqa: E402
+import generate_data as gen  # noqa: E402
 import modgen_fin as mf  # noqa: E402
 from modgen_fin import K  # noqa: E402
 
@@ -102,8 +102,7 @@ SOURCE_SYSTEM text R The performance system that supplied it
 }
 
 S = {
-    "id": "asset-management", "domain": "assets", "code": "AMG", "title": "Asset management", "menu": "assets", "icon": "pie-chart", "home": "assets",
-    "about": "Funds, benchmarks, holdings, exposure breakdowns, look-through, NAV and performance as supplied",
+    "id": "asset-management", "domain": "assets", "code": "AMG", "title": "Asset management", "menu": "assets", "icon": "pie-chart",     "about": "Funds, benchmarks, holdings, exposure breakdowns, look-through, NAV and performance as supplied",
     "intro": "Funds and benchmarks, their holdings and constituents, exposure breakdowns by sector, country and asset class, look-through from funds that hold funds, NAV and performance. "
              "**The module does not price, calculate performance or compute NAV.** Market values, NAVs and returns are as fund accounting, the index provider and the performance system supplied them.",
     "what": "A set of eight kinds with a lens, a Home and BI models. A reader moves from a fund to its holdings, its exposure breakdowns, its benchmark and constituents, its parent or underlying funds (look-through) and its NAV and performance history. "

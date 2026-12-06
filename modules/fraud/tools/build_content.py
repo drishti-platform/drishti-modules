@@ -16,7 +16,7 @@ from pathlib import Path
 MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 sys.path.insert(0, str(MODULE / "tools"))
-import gen_fraud_sample as gen  # noqa: E402
+import generate_data as gen  # noqa: E402
 import modgen_fin as mf  # noqa: E402
 from modgen_fin import K  # noqa: E402
 
@@ -101,7 +101,7 @@ CATEGORY code R The fraud type of the event
 ROLES_KINDS = list(K_)
 
 S = {
-    "id": "fraud", "domain": "fraud", "code": "FRD", "title": "Fraud", "menu": "fraud", "icon": "exclamation-diamond", "home": "fraud", "fincrime": True, "personal": True,
+    "id": "fraud", "domain": "fraud", "code": "FRD", "title": "Fraud", "menu": "fraud", "icon": "exclamation-diamond", "fincrime": True, "personal": True,
     "about": "Fraud events, alerts, rule hits, investigator queues, chargebacks and losses for card, account, application and payment fraud; scores as supplied",
     "intro": "Card, account-takeover, application, payment-scam and cheque fraud: the events a fraud engine scored, the alerts and rule hits it raised, the investigator queues, chargebacks and booked losses. "
              "**Drishti shows, explains and routes; it never scores.** Scores, dispositions and rule actions are as the engine and the analysts supplied them.",

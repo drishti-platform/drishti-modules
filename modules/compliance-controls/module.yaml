@@ -24,7 +24,7 @@ rachana: ">=1.0"
 contracts: ">=1.0"
 plugin-api: ">=2.0"
 elements: ">=3.6 <4"
-landing: "home:compliance"
+landing: "home:compliance-controls"
 requires:
   optional:
     aml: ">=0.1 <1"
@@ -57,8 +57,8 @@ functions:
 cli: [cli/compliance_controls_cli.py]
 lenses: lenses/compliance-controls.yaml
 home:
-  home: compliance
-  file: homes/compliance.home.yaml
+  home: compliance-controls
+  file: homes/compliance-controls.home.yaml
 docs:
   readme: README.md
   help: docs/help.yaml
@@ -68,12 +68,3 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
-
-commands:                       # documented in README and GUIDE; this SDK pins no schema for it, so a conformance run stages a copy without it
-  words: [CMPOB, CMPCT, CMPTS, CMPFN, CMPAT, CMPEV]       # each a kind's record page and search word
-  pivot-words: [CMPTSP, CMPFNP, CMPCTP]
-  cli: compliance-controls                  # drishti.py compliance-controls kinds|lookup|build|verify|tally
-  functions: [cc_exception_rate, cc_days_overdue, cc_hash_matches]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
-  api:
-    - GET /m/compliance-controls/api/<kind>/{id}
-  genui: genui/tools.yaml

@@ -86,7 +86,7 @@ Open a pivot preset: `AMLSCN` (alerts and amount by scenario and severity); `AML
 ## Step 8. Regenerate the sample (build-time)
 
 ```
-python modules/aml/tools/gen_aml_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/aml/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows.

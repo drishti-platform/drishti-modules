@@ -39,30 +39,28 @@ A set of six kinds with a lens, a Home and BI models, an add-on of `insurance` a
 | Contracts and Sutras | one contract and one record page per kind (`packs/cat-exposure/contracts/`, `sutras/`); personal fields carry `mask:` | built |
 | Mnemonics | `CATLC`, `CATZN`, `CATLZ`, `CATAC`, `CATML`, `CATEV` | built |
 | Lake | the named lake form `lakes/cat.yaml`; the delta connector `cat-exposure-store` | built |
-| Test data | synthetic JSONL.gz (`data/testdata/cat/<kind>/<kind>.<date>.jsonl.gz`), 1,174 rows, seeded generator `tools/gen_cat_exposure_sample.py` | built |
-| Lens and Home | lens `lenses/cat-exposure.yaml`; Home `cat` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
+| Test data | synthetic JSONL.gz (`data/testdata/cat/<kind>/<kind>.<date>.jsonl.gz`), 1,174 rows, seeded generator `tools/generate_data.py` | built |
+| Lens and Home | lens `lenses/cat-exposure.yaml`; Home `cat-exposure` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `bi/tables/cat/`; models "Location schedule", "Zone accumulation", "Model loss review" | built |
 | Pivot presets | `CATACP` accumulation by peril, `CATLCP` locations by region and occupancy, `CATMLP` model loss by peril and return period | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `cat-exposure` (`cli/cat_exposure_cli.py`) | built |
 | Calc functions | `cat_utilisation`, `cat_tiv_share`, `cat_headroom` (Java `FunctionProvider` in `java/cat-exposure/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
-| GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
+| GenUI / MCP tool suggestions | `functions.yaml` `tools:`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 
-## Commands and functions
+## COMMANDS
 
-| Surface | What | Example |
-|---|---|---|
-| Command-bar words | `CATLC`, `CATZN`, `CATLZ`, `CATAC`, `CATML`, `CATEV` | `CATLC CLC-00001` |
-| Pivot words | `CATACP`, `CATLCP`, `CATMLP` | `CATACP BY PERIL` |
-| CLI group (`cli:` in `module.yaml`) | `cat-exposure kinds`, `lookup`, `build`, `verify`, `tally` | `python tools/drishti.py cat-exposure verify` |
-| Calc functions | `cat_utilisation`, `cat_tiv_share`, `cat_headroom` | `cat_utilisation(TIV_USD, CAPACITY_USD)` |
-| API (console proxy) | `GET /m/cat-exposure/api/<kind>/{id}` to the framework's `/api/v1/views/<kind>/{id}`; no server part | `/m/cat-exposure/api/cat-location/CLC-00001` |
-| GenUI / MCP tools | `cat_location_view`, `cat_accumulation`, `cat_model_losses` (read only, masked) | see the GUIDE, section 9 |
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
-Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
-
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+| Surface | What |
+|---|---|
+| Command-bar words | `CATLC`, `CATZN`, `CATLZ`, `CATAC`, `CATML`, `CATEV` |
+| Pivot words | `CATACP`, `CATLCP`, `CATMLP` |
+| CLI group | `python tools/drishti.py cat-exposure <command>`: `kinds`, `lookup`, `build`, `verify`, `tally` |
+| API | `GET /m/cat-exposure/api/<kind>/{id}` |
+| Calc functions | `cat_utilisation`, `cat_tiv_share`, `cat_headroom` |
+| GenUI / MCP tools | `cat_location_view`, `cat_accumulation`, `cat_model_losses` |
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -70,7 +68,15 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same lis
 | `cat_tiv_share` | `zone_tiv, total_tiv` | a zone's share of the total insured value, in percent; null when the total is zero or either is missing | `cat_tiv_share(TIV_USD, TOTAL_TIV_USD)` | `cat_tiv_share(250, 1000) = 25` |
 | `cat_headroom` | `capacity, accumulation` | capacity minus accumulation (negative when over); null when either is missing | `cat_headroom(CAPACITY_USD, TIV_USD)` | `cat_headroom(1000, 750) = 250` |
 
-<!-- calc-functions:end -->
+| Tool | What | Kinds |
+|---|---|---|
+| `cat_location_view` | a location with its zone assignments | `cat-location`, `cat-location-zone`, `cat-peril-zone` |
+| `cat_accumulation` | accumulation against capacity by zone | `cat-accumulation`, `cat-peril-zone` |
+| `cat_model_losses` | model losses as supplied | `cat-model-loss`, `cat-event` |
+
+<!-- commands:end -->
+
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Dependencies
 
@@ -82,7 +88,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same lis
 
 | Source | Gives | Terms |
 |---|---|---|
-| Synthetic generator (`tools/gen_cat_exposure_sample.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
+| Synthetic generator (`tools/generate_data.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
 | The policy and exposure system, the hazard-data provider's zones and the catastrophe model's result files (exports as JSONL) | the real data of a site | the site's own |
 
 No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): cat-location 320; cat-peril-zone 114; cat-location-zone 600; cat-accumulation 114; cat-model-loss 20; cat-event 6. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
@@ -97,10 +103,10 @@ Installed by administrators from a catalogue release; activated per user. See [d
 |---|---|
 | README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |
 | Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
-| Conformance C1 to C15 | passed on the package (manifest staged without `landing:` and `commands:`, with the `insurance` and `geography` packages beside it); a Delta load of one table proven |
+| Conformance C1 to C15 | passed on the package (manifest staged without `landing:`, with the `insurance` and `geography` packages beside it); a Delta load of one table proven |
 | Domain panels and charts (Elements) | planned |
 | Install and run on a server, browser tests | not yet run (testing phase) |
 
 ## Landing page
 
-`module.yaml` declares `landing: home:cat` (the Catastrophe exposure Home). `module cat-exposure` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it (and without `commands:`).
+`module.yaml` declares `landing: home:cat-exposure` (the Catastrophe exposure Home). `module cat-exposure` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.

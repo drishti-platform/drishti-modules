@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Liquidity ladder bucket
 description: "One time bucket of the liquidity ladder: inflows, outflows and gaps in US dollars, as the treasury system supplied them."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per liquidity ladder bucket per business date, keyed by LADDER_ID."
 key: [LADDER_ID]
 id-pattern: [^TLD-]

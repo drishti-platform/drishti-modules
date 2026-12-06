@@ -40,30 +40,28 @@ A set of five kinds with a lens, a Home and BI models: `watchlist`, `watchlist-e
 | Contracts and Sutras | one contract and one record page per kind (`packs/watchlists/contracts/`, `sutras/`); personal fields carry `mask:`; audited kinds carry `audit: every-view` | built |
 | Mnemonics | `WLLST`, `WLENT`, `WLIDN`, `WLALS`, `WLMAT` | built |
 | Lake | the named lake form `lakes/watchlists.yaml`; the delta connector `watchlists-store` | built |
-| Test data | synthetic JSONL.gz (`data/testdata/watchlists/<kind>/<kind>.<date>.jsonl.gz`), 490 rows, seeded generator `tools/gen_watchlists_sample.py` | built |
+| Test data | synthetic JSONL.gz (`data/testdata/watchlists/<kind>/<kind>.<date>.jsonl.gz`), 490 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/watchlists.yaml`; Home `watchlists` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `bi/tables/watchlists/`; models "List content", "Screening review" | built |
 | Pivot presets | `WLENTP` entries by list and type, `WLIDNP` identifiers by type, `WLMATP` party listings by review state | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `watchlists` (`cli/watchlists_cli.py`) | built |
 | Calc functions | `wl_normalise_key`, `wl_days_since_published`, `wl_keys_equal` (Java `FunctionProvider` in `java/watchlists/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
-| GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
+| GenUI / MCP tool suggestions | `functions.yaml` `tools:`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 
-## Commands and functions
+## COMMANDS
 
-| Surface | What | Example |
-|---|---|---|
-| Command-bar words | `WLLST`, `WLENT`, `WLIDN`, `WLALS`, `WLMAT` | `WLLST WLS-SANC-A` |
-| Pivot words | `WLENTP`, `WLIDNP`, `WLMATP` | `WLENTP BY ENTRY_TYPE` |
-| CLI group (`cli:` in `module.yaml`) | `watchlists kinds`, `lookup`, `build`, `verify`, `tally`, `match` | `python tools/drishti.py watchlists verify` |
-| Calc functions | `wl_normalise_key`, `wl_days_since_published`, `wl_keys_equal` | `wl_normalise_key(ID_VALUE)` |
-| API (console proxy) | `GET /m/watchlists/api/<kind>/{id}` to the framework's `/api/v1/views/<kind>/{id}`; no server part | `/m/watchlists/api/watchlist/WLS-SANC-A` |
-| GenUI / MCP tools | `watchlist_entry_view`, `watchlist_party_status`, `watchlist_list_status` (read only, masked) | see the GUIDE, section 9 |
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
-Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
-
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+| Surface | What |
+|---|---|
+| Command-bar words | `WLLST`, `WLENT`, `WLIDN`, `WLALS`, `WLMAT` |
+| Pivot words | `WLENTP`, `WLIDNP`, `WLMATP` |
+| CLI group | `python tools/drishti.py watchlists <command>`: `kinds`, `lookup`, `build`, `verify`, `tally`, `match` |
+| API | `GET /m/watchlists/api/<kind>/{id}` |
+| Calc functions | `wl_normalise_key`, `wl_days_since_published`, `wl_keys_equal` |
+| GenUI / MCP tools | `watchlist_entry_view`, `watchlist_party_status`, `watchlist_list_status` |
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -71,7 +69,15 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same lis
 | `wl_days_since_published` | `published_on, as_of_date` | whole days since a list version was published: as-of date minus publication date; null when either is missing or not a date | `wl_days_since_published(PUBLISHED_ON, TODAY)` | `wl_days_since_published('2026-02-01', '2026-03-01') = 28` |
 | `wl_keys_equal` | `a, b` | true when two identifiers have the same normalised key (see wl_normalise_key); null when either is missing or has an empty key | `wl_keys_equal(ID_VALUE, PARTY_ID_VALUE)` | `wl_keys_equal('ab-12', 'AB 12') = true` |
 
-<!-- calc-functions:end -->
+| Tool | What | Kinds |
+|---|---|---|
+| `watchlist_entry_view` | an entry with its identifiers and aliases | `watchlist-entry`, `watchlist-identifier`, `watchlist-alias` |
+| `watchlist_party_status` | the 'listed?' rows of a party and their review state | `party-listing` |
+| `watchlist_list_status` | lists, versions and publication dates | `watchlist` |
+
+<!-- commands:end -->
+
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Dependencies
 
@@ -83,7 +89,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same lis
 
 | Source | Gives | Terms |
 |---|---|---|
-| Synthetic generator (`tools/gen_watchlists_sample.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
+| Synthetic generator (`tools/generate_data.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
 | The publishing authorities' lists (sanctions, PEP) and the bank's internal list, loaded as JSONL; the party identifiers come from reference-data or the customer system | the real data of a site | the site's own |
 
 No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): watchlist 10; watchlist-entry 120; watchlist-identifier 178; watchlist-alias 124; party-listing 58. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
@@ -98,10 +104,10 @@ Installed by administrators from a catalogue release; activated per user. See [d
 |---|---|
 | README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |
 | Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
-| Conformance C1 to C15 | passed on the package (manifest staged without `landing:` and `commands:`); a Delta load of one table proven |
+| Conformance C1 to C15 | passed on the package (manifest staged without `landing:`); a Delta load of one table proven |
 | Domain panels and charts (Elements) | planned |
 | Install and run on a server, browser tests | not yet run (testing phase) |
 
 ## Landing page
 
-`module.yaml` declares `landing: home:watchlists` (the Watch lists Home). `module watchlists` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it (and without `commands:`).
+`module.yaml` declares `landing: home:watchlists` (the Watch lists Home). `module watchlists` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.

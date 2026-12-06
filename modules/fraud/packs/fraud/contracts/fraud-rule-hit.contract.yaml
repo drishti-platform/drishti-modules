@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Rule hit
 description: "One rule that fired on an alert, with the weight and action the rule engine supplied."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per rule hit per business date, keyed by HIT_ID."
 key: [HIT_ID]
 id-pattern: [^FRH-]

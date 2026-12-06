@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Payment cut-off
 description: The daily cut-off time of a rail and currency at its settlement system.
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per payment cut-off per business date, keyed by CUTOFF_ID."
 key: [CUTOFF_ID]
 id-pattern: [^PCT-]

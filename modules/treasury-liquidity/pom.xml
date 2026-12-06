@@ -1,20 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <!--
   Project Drishti · Any data. Any domain. One grammar.
+
   Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
   All rights reserved.
+
   PROPRIETARY AND CONFIDENTIAL.
+
   See the LICENSE file in the root of this repository for the full terms.
 -->
-<!-- The treasury-liquidity module: its .dmod content at the top (module.yaml, packs/, bi/, lenses/, homes/, console/, docs/, data/) and its Rachana functions as one Maven
-     project under java/. This pom only aggregates it: `mvn verify -Ddrishti.home=<install>` here builds java/treasury-liquidity, packs the .dmod and runs the
-     conformance checks. Group com.ash.drishti.modules is the modules repository's own (the framework never names it). -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>com.ash.drishti.modules</groupId>
-  <artifactId>treasury-liquidity-module</artifactId>
-  <version>0.1.0</version>
-  <packaging>pom</packaging>
-  <name>treasury-liquidity-module</name>
+  <parent><groupId>com.ash.drishti.modules</groupId><artifactId>drishti-modules-parent</artifactId><version>1</version><relativePath>../../pom.xml</relativePath></parent>
+  <artifactId>treasury-liquidity-module</artifactId><version>0.1.0</version><packaging>pom</packaging>
   <modules>
     <module>java/treasury-liquidity</module>
   </modules>

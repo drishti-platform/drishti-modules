@@ -85,7 +85,7 @@ Open a pivot preset: `FCUTYP` (matters by type and status); `FCULNK` (links by t
 ## Step 8. Regenerate the sample (build-time)
 
 ```
-python modules/fcu/tools/gen_fcu_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/fcu/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows.

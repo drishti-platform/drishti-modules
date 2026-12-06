@@ -85,7 +85,7 @@ Open a pivot preset: `FRDTYP` (events and value by type and channel); `FRDQST` (
 ## Step 8. Regenerate the sample (build-time)
 
 ```
-python modules/fraud/tools/gen_fraud_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/fraud/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows.

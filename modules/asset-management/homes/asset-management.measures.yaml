@@ -1,0 +1,35 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+home: asset-management
+reference:
+  cut-off: "17:00"
+  zone: site
+  day: previous-business-day
+kpis:
+  - {label: Tables tracked, engine: platform, measure: KINDS, fmt: count, open: LOADS}
+  - {label: Tables behind, engine: platform, measure: KINDS_BEHIND, of: KINDS, fmt: count, open: LOADS}
+  - {label: Loads today, engine: platform, measure: LOADS_TODAY, fmt: count, open: LOADS}
+  - {label: Failed today, engine: platform, measure: LOADS_FAILED, fmt: count, open: LOADS}
+follow: []
+events: [load]
+exceptions:
+  - {when: load-failed, severity: high, text: "{subject} failed the load check", open: LOADS}
+  - {when: kind-gap, severity: low, text: "{subject} misses {value} business days", open: "LOADS {subject}"}
+  - {when: kind-behind, severity: low, text: "{subject} is {value} business days behind", open: "LOADS {subject}"}
+mnemonics:
+  - {mnemonic: AMGBM, about: Benchmark}
+  - {mnemonic: AMGFD, about: Fund}
+  - {mnemonic: AMGHD, about: Holding}
+  - {mnemonic: AMGBC, about: Benchmark constituent}
+  - {mnemonic: AMGEX, about: Exposure breakdown}
+  - {mnemonic: AMGLT, about: Look-through link}
+  - {mnemonic: AMGNV, about: Net asset value}
+  - {mnemonic: AMGPF, about: Performance}
+  - {mnemonic: LOADS, about: Data loads and their state}

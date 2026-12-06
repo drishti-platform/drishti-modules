@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: List alias
 description: "A name an entry is also known by, for display only: the module never matches on a name."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per list alias per business date, keyed by ALIAS_ID."
 key: [ALIAS_ID]
 id-pattern: [^WLA-]

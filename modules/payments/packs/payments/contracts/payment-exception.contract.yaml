@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Payment exception
 description: "A payment that needs attention: missed cut-off, repair, hold, funds, duplicate or format error, with its owner and age."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per payment exception per business date, keyed by EXCEPTION_ID."
 key: [EXCEPTION_ID]
 id-pattern: [^PEX-]

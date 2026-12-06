@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: List entry
 description: "One listed person, entity, vessel or aircraft with its programme and status."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per list entry per business date, keyed by ENTRY_ID."
 key: [ENTRY_ID]
 id-pattern: [^WLE-]

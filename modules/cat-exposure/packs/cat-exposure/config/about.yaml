@@ -9,9 +9,9 @@
 
 about: 1
 intro:
-  refresh: tools/gen_cat_exposure_sample.py
+  refresh: tools/generate_data.py
   sources:
-    - {name: Synthetic generator (tools/gen_cat_exposure_sample.py), licence: Proprietary (part of Drishti); fictitious figures and names, internal-only: false, used-for: every committed test file}
+    - {name: Synthetic generator (tools/generate_data.py), licence: Proprietary (part of Drishti); fictitious figures and names, internal-only: false, used-for: every committed test file}
 sections:
   What it is: "Insured locations by peril zone on maps, accumulation against capacity, and model losses shown as supplied"
   Data sources and licences: "The committed test data is synthetic: fictitious names and invented figures from a seeded generator, so tests need no key or network. A site supplies its own data through its own sources; nothing real is committed."

@@ -16,7 +16,7 @@ from pathlib import Path
 MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 sys.path.insert(0, str(MODULE / "tools"))
-import gen_credit_portfolio_sample as gen  # noqa: E402
+import generate_data as gen  # noqa: E402
 import modgen_fin as mf  # noqa: E402
 from modgen_fin import K  # noqa: E402
 
@@ -90,7 +90,7 @@ VALUATION_DATE date R Date of the appraisal
 }
 
 S = {
-    "id": "credit-portfolio", "domain": "credit", "code": "CRP", "title": "Credit portfolio", "menu": "credit", "icon": "bank", "home": "credit", "personal": True,
+    "id": "credit-portfolio", "domain": "credit", "code": "CRP", "title": "Credit portfolio", "menu": "credit", "icon": "bank", "personal": True,
     "about": "Loans, ratings, collateral, delinquency and provision inputs as supplied: obligors, facilities, balances, rating events, expected credit loss",
     "intro": "The credit book as the credit systems supply it: obligors and their ratings, facilities, daily balances with arrears and stage, rating events, collateral, and the expected-credit-loss inputs and result. "
              "**The module does not rate, stage or model.** Ratings, stages, PD, LGD and ECL are as the rating and provisioning systems supplied them; the module shows, explains and routes.",

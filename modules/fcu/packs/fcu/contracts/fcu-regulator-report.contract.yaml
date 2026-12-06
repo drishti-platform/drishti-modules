@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Regulator report
 description: "A report to a regulator or authority with its due date, filing state and the reference returned."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per regulator report per business date, keyed by REPORT_ID."
 key: [REPORT_ID]
 id-pattern: [^FRG-]

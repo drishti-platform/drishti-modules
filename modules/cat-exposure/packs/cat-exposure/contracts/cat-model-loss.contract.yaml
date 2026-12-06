@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Model loss
 description: "A loss at a return period as a catastrophe model produced it elsewhere and supplied it; shown, never modelled here."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per model loss per business date, keyed by MODEL_LOSS_ID."
 key: [MODEL_LOSS_ID]
 id-pattern: [^CML-]

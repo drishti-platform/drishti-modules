@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Chargeback
 description: "A chargeback received against a fraud event, with its reason code, deadline and status."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per chargeback per business date, keyed by CHARGEBACK_ID."
 key: [CHARGEBACK_ID]
 id-pattern: [^FCB-]

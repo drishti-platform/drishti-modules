@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Fraud loss
 description: "A booked loss against a confirmed fraud event, as the finance system supplied it."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per fraud loss per business date, keyed by LOSS_ID."
 key: [LOSS_ID]
 id-pattern: [^FLS-]

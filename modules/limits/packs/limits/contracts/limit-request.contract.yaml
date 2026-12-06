@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Limit request
 description: "A request to raise, lower or temporarily exceed a limit, made by one person and approved by another (four eyes)."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per limit request per business date, keyed by REQUEST_ID."
 key: [REQUEST_ID]
 id-pattern: [^LAP-]

@@ -51,7 +51,7 @@ python tools/drishti.py watchlists build --lake watchlists --only watchlist --dr
 `build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):
 
 ```
-python modules/watchlists/tools/gen_watchlists_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/watchlists/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 The shipped lists, entries, identifiers and names are invented; no real listing is committed.
@@ -100,7 +100,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 "watchlists.watchlist not found for date ...": the lake is not bound or has no snapshot on or before that date: run `watchlists verify`, then `build`, and check the module's data binding in Admin. A missing figure says which data and attributes were not found; nothing is estimated.
 
-## 9. Commands
+## COMMANDS
 
 **Command-bar words** (type, then `<GO>`):
 
@@ -117,7 +117,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd WLLST --filter "LIST_ID=WLS-SANC-A"`; `python tools/drishti.py cmd WLENT --filter "ENTRY_ID=WLE-00001"`; `python tools/drishti.py cmd WLIDN --filter "IDENTIFIER_ID=WLI-000001"`.
 
-**CLI group `watchlists`** (`cli:` in `module.yaml`):
+**CLI group `watchlists`** (`cli:` in `functions.yaml`):
 
 ```
 python tools/drishti.py watchlists kinds
@@ -128,9 +128,9 @@ python tools/drishti.py watchlists tally watchlist-entry --by STATUS
 python tools/drishti.py watchlists match --parties parties.jsonl
 ```
 
-**Calc functions** (the module's Java `FunctionProvider`, `java/watchlists/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
+**Calc functions** (the module's Java `FunctionProvider`, `java/watchlists/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/functions_doc.py`):
 
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -138,7 +138,7 @@ python tools/drishti.py watchlists match --parties parties.jsonl
 | `wl_days_since_published` | `published_on, as_of_date` | whole days since a list version was published: as-of date minus publication date; null when either is missing or not a date | `wl_days_since_published(PUBLISHED_ON, TODAY)` | `wl_days_since_published('2026-02-01', '2026-03-01') = 28` |
 | `wl_keys_equal` | `a, b` | true when two identifiers have the same normalised key (see wl_normalise_key); null when either is missing or has an empty key | `wl_keys_equal(ID_VALUE, PARTY_ID_VALUE)` | `wl_keys_equal('ab-12', 'AB 12') = true` |
 
-<!-- calc-functions:end -->
+<!-- commands:end -->
 
 **Rachana:** joins to the other modules by key: `join aml-alert to watchlists.watchlist-entry on LIST_ENTRY_REF`; `join party-listing to reference-data.party on PARTY_ID`.
 
@@ -149,7 +149,7 @@ GET /m/watchlists/api/watchlist/{id}      ->  /api/v1/views/watchlist/{id}
 (every other kind of the module likewise)
 ```
 
-**GenUI and MCP tools** (`genui/tools.yaml`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
+**GenUI and MCP tools** (`functions.yaml` `tools:`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
 
 | Tool | What | Kinds |
 |---|---|---|

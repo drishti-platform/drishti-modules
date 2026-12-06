@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Attestation
 description: "An owner's statement that a control worked for a period, and whether it was accepted."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per attestation per business date, keyed by ATTESTATION_ID."
 key: [ATTESTATION_ID]
 id-pattern: [^ATT-]

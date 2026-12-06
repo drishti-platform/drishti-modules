@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Credit collateral
 description: "A piece of collateral or a guarantee securing a facility, with the value as appraised and supplied."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per credit collateral per business date, keyed by COLLATERAL_ID."
 key: [COLLATERAL_ID]
 id-pattern: [^CCL-]

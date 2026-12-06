@@ -1,0 +1,31 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The command catalogue of this module (docs/MODULE_STANDARD.md, section 4). The calc: and engines: sections are GENERATED from the code
+# (python tools/functions_doc.py <id>) and never edited; the other sections are authored.
+
+format: 1
+functions:
+  - {word: LMTSC, about: "Limit scope", opens: "kind:limit-scope"}
+  - {word: LMTDF, about: Limit, opens: "kind:limit-definition"}
+  - {word: LMTUT, about: "Limit utilisation", opens: "kind:limit-utilisation"}
+  - {word: LMTBR, about: "Limit breach", opens: "kind:limit-breach"}
+  - {word: LMTRQ, about: "Limit request", opens: "kind:limit-request"}
+pivot-words: [LMTUTP, LMTBRP, LMTDFP]
+cli: {group: limits, file: "cli/limits_cli.py", commands: [kinds, lookup, build, verify, tally]}
+api:
+  - "GET /m/limits/api/<kind>/{id}"
+calc:
+  - {name: lim_utilisation, signature: "lim_utilisation(measure, limit)", about: "measure over limit, as a fraction; null when the limit is zero or either is missing", example: "lim_utilisation(MEASURE_VALUE, LIMIT_VALUE)", worked: "lim_utilisation(75, 100) = 0.75", implemented-by: "java:com.ash.drishti.modules.limits.LimitsFunctions"}
+  - {name: lim_headroom, signature: "lim_headroom(measure, limit)", about: "limit minus measure (negative when over); null when either is missing", example: "lim_headroom(MEASURE_VALUE, LIMIT_VALUE)", worked: "lim_headroom(75, 100) = 25", implemented-by: "java:com.ash.drishti.modules.limits.LimitsFunctions"}
+  - {name: lim_percent_over, signature: "lim_percent_over(measure, limit)", about: "excess of measure over limit in percent of the limit; 0 when not over; null when the limit is zero or either is missing", example: "lim_percent_over(MEASURE_VALUE, LIMIT_VALUE)", worked: "lim_percent_over(120, 100) = 20", implemented-by: "java:com.ash.drishti.modules.limits.LimitsFunctions"}
+tools:
+  - {name: limit_status, about: "a limit with its latest utilisation and headroom as supplied", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [limit-definition, limit-utilisation], mask-sensitive: true}
+  - {name: limit_breaches, about: "open breaches and their owners", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [limit-breach], mask-sensitive: true}
+  - {name: limit_requests, about: "pending limit requests", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [limit-request], mask-sensitive: true}

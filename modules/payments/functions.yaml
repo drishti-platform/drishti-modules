@@ -1,0 +1,32 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The command catalogue of this module (docs/MODULE_STANDARD.md, section 4). The calc: and engines: sections are GENERATED from the code
+# (python tools/functions_doc.py <id>) and never edited; the other sections are authored.
+
+format: 1
+functions:
+  - {word: PAYCT, about: "Payment cut-off", opens: "kind:payment-cutoff"}
+  - {word: PAYPM, about: Payment, opens: "kind:payment"}
+  - {word: PAYEX, about: "Payment exception", opens: "kind:payment-exception"}
+  - {word: PAYFR, about: "Payment fraud flag", opens: "kind:payment-fraud-flag"}
+  - {word: PAYFL, about: "Payment flow", opens: "kind:payment-flow"}
+  - {word: PAYST, about: "Payment settlement", opens: "kind:payment-settlement"}
+pivot-words: [PAYPMP, PAYEXP, PAYSTP]
+cli: {group: payments, file: "cli/payments_cli.py", commands: [kinds, lookup, build, verify, tally]}
+api:
+  - "GET /m/payments/api/<kind>/{id}"
+calc:
+  - {name: pay_stp_rate, signature: "pay_stp_rate(total, exceptions)", about: "payments without an exception over all payments, in percent: (total - exceptions) / total * 100; null when total is zero or either is missing", example: "pay_stp_rate(PAYMENT_COUNT, REJECT_COUNT)", worked: "pay_stp_rate(200, 10) = 95", implemented-by: "java:com.ash.drishti.modules.payments.PaymentsFunctions"}
+  - {name: pay_net_position, signature: "pay_net_position(gross_in, gross_out)", about: "inflows minus outflows; null when either is missing", example: "pay_net_position(GROSS_IN_USD, GROSS_OUT_USD)", worked: "pay_net_position(500, 650) = -150", implemented-by: "java:com.ash.drishti.modules.payments.PaymentsFunctions"}
+  - {name: pay_minutes_to_cutoff, signature: "pay_minutes_to_cutoff(now_local, cutoff_time)", about: "minutes left before the cut-off (negative when missed); the cut-off is a time of day ('16:00') or a full timestamp; the clock times are local, no zone is applied; null when either is missing or not a time", example: "pay_minutes_to_cutoff(NOW, CUTOFF_TIME)", worked: "pay_minutes_to_cutoff('2026-03-02T14:30:00', '16:00') = 90", implemented-by: "java:com.ash.drishti.modules.payments.PaymentsFunctions"}
+tools:
+  - {name: payment_status, about: "a payment with its cut-off and exceptions (masked)", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [payment, payment-cutoff, payment-exception], mask-sensitive: true}
+  - {name: payment_flows, about: "daily flows and STP rates by rail", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [payment-flow], mask-sensitive: true}
+  - {name: payment_fraud_flags, about: "fraud flags with their supplied scores", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [payment-fraud-flag], mask-sensitive: true}

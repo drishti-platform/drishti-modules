@@ -22,7 +22,11 @@ from __future__ import annotations
 import gzip
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import modlib  # noqa: E402
 
 HEADER = """# Project Drishti · Any data. Any domain. One grammar.
 #
@@ -370,63 +374,38 @@ def module_yaml(S: dict) -> str:
     return HEADER + dump(doc)
 
 
-def pom(S: dict, sdk_pin: str) -> str:
-    return f"""<?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Project Drishti · Any data. Any domain. One grammar.
+def checked(module: Path, build) -> int:
+    """``--check``: runs the build, lists every file it would change (path, added, removed), puts the module back as it was, returns 1 on a difference."""
+    def snap():
+        return {p.relative_to(module).as_posix(): p.read_bytes() for p in module.rglob("*")
+                if p.is_file() and "__pycache__" not in p.parts and "target" not in p.parts}
+    before = snap()
+    try:
+        build()
+        after = snap()
+    finally:
+        now = snap()
+        for k in set(now) - set(before):
+            (module / k).unlink()
+        for k, v in before.items():
+            if now.get(k) != v:
+                (module / k).parent.mkdir(parents=True, exist_ok=True)
+                (module / k).write_bytes(v)
+    diff = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
+    for k in diff:
+        print(f"{module.name}: {k} is out of step with tools/build_content.py")
+    return 1 if diff else 0
 
-  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-  All rights reserved.
 
-  PROPRIETARY AND CONFIDENTIAL.
-
-  See the LICENSE file in the root of this repository for the full terms.
--->
-<!-- The module project of {S['id']}: a content-only module (no java/ part). Its parent is the framework's drishti-module-parent at the version
-     pinned in sdk.pin of this repository (resolved from the SDK's Maven repository: mvn -s <home>/sdk/settings.xml verify -Ddrishti.home=<home>).
-     The parent's executions pack this folder into target/dmod/{S['id']}-{S['version']}.dmod and run the conformance checks C1-C14. -->
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-  <parent>
-    <groupId>com.ash.drishti</groupId>
-    <artifactId>drishti-module-parent</artifactId>
-    <version>{sdk_pin}</version>
-    <relativePath/>
-  </parent>
-  <groupId>com.ash.drishti.modules</groupId>
-  <artifactId>{S['id']}</artifactId>
-  <version>{S['version']}</version>
-  <packaging>pom</packaging>
-  <name>{S['id']}</name>
-  <properties>
-    <!-- a content-only module: its .dmod content is this folder itself (the parent's default is two folders up, for java/<project>) -->
-    <drishti.dmod.source>${{project.basedir}}</drishti.dmod.source>
-  </properties>
-  <build>
-    <plugins>
-      <plugin>
-        <groupId>org.codehaus.mojo</groupId>
-        <artifactId>exec-maven-plugin</artifactId>
-        <executions>
-          <!-- no java/ part, so no jar option: the packer packs this folder alone -->
-          <execution>
-            <id>drishti-assemble</id>
-            <configuration>
-              <arguments>
-                <argument>-jar</argument><argument>${{drishti.server.jar}}</argument><argument>module</argument><argument>pack</argument>
-                <argument>${{drishti.dmod.source}}</argument><argument>--out</argument><argument>${{project.build.directory}}/dmod</argument>
-              </arguments>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-    </plugins>
-  </build>
-</project>
-"""
+def standard_names(S: dict) -> dict:
+    """The standard's two names (docs/MODULE_STANDARD.md, section 3): the pack, lens, Home and landing take the id, the lake form the domain."""
+    S["pack"], S["home"], S["lake"] = S["id"], S["id"], S["domain"]
+    S["landing"] = f"home:{S['id']}"
+    return S
 
 
 def generate(S: dict, module: Path, guide: Path, sdk_pin: str) -> None:
+    standard_names(S)
     fields = parse_guide(guide, list(S["kinds"]))
     pk = module / "packs" / S["pack"]
     for k, K in S["kinds"].items():
@@ -449,7 +428,7 @@ def generate(S: dict, module: Path, guide: Path, sdk_pin: str) -> None:
     put(module / "docs" / "help.yaml", help_yaml(S)[len(HEADER):])
     put(module / "tests" / f"{S['id']}.acceptance.yaml", acceptance(S)[len(HEADER):])
     put(module / "module.yaml", module_yaml(S)[len(HEADER):])
-    (module / "pom.xml").write_text(pom(S, sdk_pin), encoding="utf-8")
+    modlib.write_poms(S["id"], S["version"])
     (module / "cli").mkdir(exist_ok=True)
     (module / "cli" / f"{S['id'].replace('-', '_')}_cli.py").write_text(cli_py(S), encoding="utf-8")
 

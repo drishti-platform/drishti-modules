@@ -17,7 +17,7 @@ menus:
   footer: [help, about, release-notes]
   placeholder: "CRPOB <obligor id>, CRPFC <facility id>, CRPPV <provision id>  then <GO>"
 home:
-  home: credit
+  home: credit-portfolio
   sections:
     stats: off
     grammar: off

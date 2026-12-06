@@ -85,7 +85,7 @@ Open a pivot preset: `AMGHDP` (market value by fund and sector); `AMGEXP` (weigh
 ## Step 8. Regenerate the sample (build-time)
 
 ```
-python modules/asset-management/tools/gen_asset_management_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/asset-management/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows.

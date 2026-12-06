@@ -85,7 +85,7 @@ Open a pivot preset: `PMKCCP` (called amount by purpose and status); `PMKPCP` (r
 ## Step 8. Regenerate the sample (build-time)
 
 ```
-python modules/private-markets/tools/gen_private_markets_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/private-markets/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows.

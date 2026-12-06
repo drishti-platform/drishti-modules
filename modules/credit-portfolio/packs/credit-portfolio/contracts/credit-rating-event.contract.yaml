@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Rating event
 description: "A change of an obligor's rating, with the old and new grade as supplied."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per rating event per business date, keyed by RATING_EVENT_ID."
 key: [RATING_EVENT_ID]
 id-pattern: [^CRE-]

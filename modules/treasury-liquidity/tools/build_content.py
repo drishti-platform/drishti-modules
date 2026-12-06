@@ -16,7 +16,7 @@ from pathlib import Path
 MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 sys.path.insert(0, str(MODULE / "tools"))
-import gen_treasury_liquidity_sample as gen  # noqa: E402
+import generate_data as gen  # noqa: E402
 import modgen_fin as mf  # noqa: E402
 from modgen_fin import K  # noqa: E402
 
@@ -103,8 +103,7 @@ STATUS code R ABOVE_MINIMUM or BELOW_MINIMUM as supplied
 ALLK = list(K_)
 
 S = {
-    "id": "treasury-liquidity", "domain": "treasury", "code": "TLQ", "title": "Treasury and liquidity", "menu": "treasury", "icon": "cash-stack", "home": "treasury",
-    "about": "Cash positions, flows, funding, the liquidity ladder, HQLA and LCR/NSFR inputs as supplied",
+    "id": "treasury-liquidity", "domain": "treasury", "code": "TLQ", "title": "Treasury and liquidity", "menu": "treasury", "icon": "cash-stack",     "about": "Cash positions, flows, funding, the liquidity ladder, HQLA and LCR/NSFR inputs as supplied",
     "intro": "Cash positions and flows by account, funding instruments, the liquidity ladder, the buffer of high-quality liquid assets and the LCR and NSFR inputs of a treasury. "
              "**The module does not model liquidity.** Balances, gaps, haircuts and ratios are as the treasury and regulatory-reporting systems supplied them; the module shows, explains and routes.",
     "what": "A set of seven kinds with a lens, a Home and BI models. Accounts, positions and flows give the cash picture by value date; funding instruments and the ladder give the maturity profile; "

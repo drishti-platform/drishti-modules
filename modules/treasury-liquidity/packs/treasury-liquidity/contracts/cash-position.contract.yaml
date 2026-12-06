@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Cash position
 description: "An account's opening and closing balance for a value date, and the projected balance the treasury system supplied."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per cash position per business date, keyed by POSITION_ID."
 key: [POSITION_ID]
 id-pattern: [^TCP-]

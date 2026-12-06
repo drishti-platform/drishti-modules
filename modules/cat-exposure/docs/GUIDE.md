@@ -51,7 +51,7 @@ python tools/drishti.py cat-exposure build --lake cat --only cat-location --dry-
 `build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):
 
 ```
-python modules/cat-exposure/tools/gen_cat_exposure_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/cat-exposure/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 
@@ -90,7 +90,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 | Screen | State |
 |---|---|
-| Catastrophe exposure Home (`home:cat`) | built (platform panels) |
+| Catastrophe exposure Home (`home:cat-exposure`) | built (platform panels) |
 | Record page per kind | built |
 | Domain panels and charts | planned |
 
@@ -98,7 +98,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 "cat.cat-location not found for date ...": the lake is not bound or has no snapshot on or before that date: run `cat-exposure verify`, then `build`, and check the module's data binding in Admin. A missing figure says which data and attributes were not found; nothing is estimated.
 
-## 9. Commands
+## COMMANDS
 
 **Command-bar words** (type, then `<GO>`):
 
@@ -116,7 +116,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd CATLC --filter "LOCATION_ID=CLC-00001"`; `python tools/drishti.py cmd CATZN --filter "ZONE_ID=CZN-0001"`; `python tools/drishti.py cmd CATLZ --filter "ASSIGNMENT_ID=CLZ-00001"`.
 
-**CLI group `cat-exposure`** (`cli:` in `module.yaml`):
+**CLI group `cat-exposure`** (`cli:` in `functions.yaml`):
 
 ```
 python tools/drishti.py cat-exposure kinds
@@ -126,9 +126,9 @@ python tools/drishti.py cat-exposure verify --only cat-location
 python tools/drishti.py cat-exposure tally cat-location --by COUNTRY_ISO2 --sum TIV_USD
 ```
 
-**Calc functions** (the module's Java `FunctionProvider`, `java/cat-exposure/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
+**Calc functions** (the module's Java `FunctionProvider`, `java/cat-exposure/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/functions_doc.py`):
 
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -136,7 +136,7 @@ python tools/drishti.py cat-exposure tally cat-location --by COUNTRY_ISO2 --sum 
 | `cat_tiv_share` | `zone_tiv, total_tiv` | a zone's share of the total insured value, in percent; null when the total is zero or either is missing | `cat_tiv_share(TIV_USD, TOTAL_TIV_USD)` | `cat_tiv_share(250, 1000) = 25` |
 | `cat_headroom` | `capacity, accumulation` | capacity minus accumulation (negative when over); null when either is missing | `cat_headroom(CAPACITY_USD, TIV_USD)` | `cat_headroom(1000, 750) = 250` |
 
-<!-- calc-functions:end -->
+<!-- commands:end -->
 
 **Rachana:** locations join to geography and insurance: `join cat-location to geography.admin1 on ADMIN1_ISO`; `join cat-location to insurance.policy on POLICY_ID`.
 
@@ -147,7 +147,7 @@ GET /m/cat-exposure/api/cat-location/{id}      ->  /api/v1/views/cat-location/{i
 (every other kind of the module likewise)
 ```
 
-**GenUI and MCP tools** (`genui/tools.yaml`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
+**GenUI and MCP tools** (`functions.yaml` `tools:`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
 
 | Tool | What | Kinds |
 |---|---|---|
@@ -157,4 +157,4 @@ GET /m/cat-exposure/api/cat-location/{id}      ->  /api/v1/views/cat-location/{i
 
 ## Landing page
 
-`module.yaml` carries `landing: home:cat`. UI: pick `cat-exposure` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module cat-exposure`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module cat-exposure` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:cat-exposure`. UI: pick `cat-exposure` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module cat-exposure`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module cat-exposure` says why. The framework reads `landing:` from i9f.

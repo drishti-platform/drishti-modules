@@ -17,7 +17,7 @@ menus:
   footer: [help, about, release-notes]
   placeholder: "TLQAC <account id>, TLQCP <position id>, TLQRT <ratio id>  then <GO>"
 home:
-  home: treasury
+  home: treasury-liquidity
   sections:
     stats: off
     grammar: off

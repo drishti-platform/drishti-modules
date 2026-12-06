@@ -51,7 +51,7 @@ python tools/drishti.py private-markets build --lake pmarkets --only pm-fund --d
 `build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):
 
 ```
-python modules/private-markets/tools/gen_private_markets_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/private-markets/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 
@@ -90,7 +90,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 | Screen | State |
 |---|---|
-| Private markets Home (`home:pmarkets`) | built (platform panels) |
+| Private markets Home (`home:private-markets`) | built (platform panels) |
 | Record page per kind | built |
 | Domain panels and charts | planned |
 
@@ -98,7 +98,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 "pmarkets.pm-fund not found for date ...": the lake is not bound or has no snapshot on or before that date: run `private-markets verify`, then `build`, and check the module's data binding in Admin. A missing figure says which data and attributes were not found; nothing is estimated.
 
-## 9. Commands
+## COMMANDS
 
 **Command-bar words** (type, then `<GO>`):
 
@@ -117,7 +117,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd PMKFD --filter "FUND_ID=PFD-0001"`; `python tools/drishti.py cmd PMKCM --filter "COMMITMENT_ID=PCM-00001"`; `python tools/drishti.py cmd PMKCC --filter "CALL_ID=PCC-00009"`.
 
-**CLI group `private-markets`** (`cli:` in `module.yaml`):
+**CLI group `private-markets`** (`cli:` in `functions.yaml`):
 
 ```
 python tools/drishti.py private-markets kinds
@@ -127,9 +127,9 @@ python tools/drishti.py private-markets verify --only pm-fund
 python tools/drishti.py private-markets tally pm-commitment --by STATUS --sum UNFUNDED_USD
 ```
 
-**Calc functions** (the module's Java `FunctionProvider`, `java/private-markets/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
+**Calc functions** (the module's Java `FunctionProvider`, `java/private-markets/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/functions_doc.py`):
 
-<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 
 | Function | Arguments | What it does | Example | Worked value |
 |---|---|---|---|---|
@@ -137,7 +137,7 @@ python tools/drishti.py private-markets tally pm-commitment --by STATUS --sum UN
 | `pm_dpi` | `distributions, paid_in` | distributions over paid-in capital; null when paid-in is zero or either is missing | `pm_dpi(DISTRIBUTED_USD, PAID_IN_USD)` | `pm_dpi(45, 60) = 0.75` |
 | `pm_days_stale` | `report_date, received_on` | days between the quarter-end (report date) and receipt: received date minus report date; null when either is missing or not a date | `pm_days_stale(REPORT_DATE, RECEIVED_ON)` | `pm_days_stale('2025-12-31', '2026-02-14') = 45` |
 
-<!-- calc-functions:end -->
+<!-- commands:end -->
 
 **Rachana:** its functions are the calc functions above; calls join to commitments: `join pm-capital-call to pm-commitment on COMMITMENT_ID`.
 
@@ -148,7 +148,7 @@ GET /m/private-markets/api/pm-fund/{id}      ->  /api/v1/views/pm-fund/{id}
 (every other kind of the module likewise)
 ```
 
-**GenUI and MCP tools** (`genui/tools.yaml`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
+**GenUI and MCP tools** (`functions.yaml` `tools:`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
 
 | Tool | What | Kinds |
 |---|---|---|
@@ -158,4 +158,4 @@ GET /m/private-markets/api/pm-fund/{id}      ->  /api/v1/views/pm-fund/{id}
 
 ## Landing page
 
-`module.yaml` carries `landing: home:pmarkets`. UI: pick `private-markets` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module private-markets`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module private-markets` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:private-markets`. UI: pick `private-markets` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module private-markets`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module private-markets` says why. The framework reads `landing:` from i9f.

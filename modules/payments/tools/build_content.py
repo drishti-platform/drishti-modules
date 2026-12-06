@@ -16,7 +16,7 @@ from pathlib import Path
 MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 sys.path.insert(0, str(MODULE / "tools"))
-import gen_payments_sample as gen  # noqa: E402
+import generate_data as gen  # noqa: E402
 import modgen_fin as mf  # noqa: E402
 from modgen_fin import K  # noqa: E402
 
@@ -98,7 +98,7 @@ STATUS code R PENDING or SETTLED
 }
 
 S = {
-    "id": "payments", "domain": "payments", "code": "PAY", "title": "Payments", "menu": "payments", "icon": "arrow-left-right", "home": "payments", "personal": True,
+    "id": "payments", "domain": "payments", "code": "PAY", "title": "Payments", "menu": "payments", "icon": "arrow-left-right", "personal": True,
     "about": "Payment flows, cut-offs, exceptions, settlement positions and fraud flags as supplied",
     "intro": "Payments as the operations systems supply them: individual payments with their status and cut-off, the exceptions that need repair, the fraud flags with their scores, daily flows by rail and currency, and the settlement positions. "
              "**The module does not score, route or repair.** Fraud scores and dispositions are the fraud engine's; the module shows, explains and routes.",

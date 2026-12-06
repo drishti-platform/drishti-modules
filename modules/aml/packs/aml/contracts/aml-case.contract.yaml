@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: AML case
 description: "An investigation of a customer, grouping alerts, with its owner, priority and outcome."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per aml case per business date, keyed by CASE_ID."
 key: [CASE_ID]
 id-pattern: [^ACS-]

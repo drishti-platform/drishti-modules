@@ -66,12 +66,3 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
-
-commands:                       # documented in README and GUIDE; this SDK pins no schema for it, so a conformance run stages a copy without it
-  words: [LMTSC, LMTDF, LMTUT, LMTBR, LMTRQ]       # each a kind's record page and search word
-  pivot-words: [LMTUTP, LMTBRP, LMTDFP]
-  cli: limits                  # drishti.py limits kinds|lookup|build|verify|tally
-  functions: [lim_utilisation, lim_headroom, lim_percent_over]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
-  api:
-    - GET /m/limits/api/<kind>/{id}
-  genui: genui/tools.yaml

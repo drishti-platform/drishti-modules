@@ -68,12 +68,3 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
-
-commands:                       # documented in README and GUIDE; this SDK pins no schema for it, so a conformance run stages a copy without it
-  words: [WLLST, WLENT, WLIDN, WLALS, WLMAT]       # each a kind's record page and search word
-  pivot-words: [WLENTP, WLIDNP, WLMATP]
-  cli: watchlists                  # drishti.py watchlists kinds|lookup|build|verify|tally|match
-  functions: [wl_normalise_key, wl_days_since_published, wl_keys_equal]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
-  api:
-    - GET /m/watchlists/api/<kind>/{id}
-  genui: genui/tools.yaml

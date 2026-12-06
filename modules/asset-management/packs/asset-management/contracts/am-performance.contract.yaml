@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Performance
 description: "A fund's return over a period against its benchmark's, as the performance system supplied it."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per performance per business date, keyed by PERFORMANCE_ID."
 key: [PERFORMANCE_ID]
 id-pattern: [^APF-]

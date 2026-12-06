@@ -1,0 +1,33 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The command catalogue of this module (docs/MODULE_STANDARD.md, section 4). The calc: and engines: sections are GENERATED from the code
+# (python tools/functions_doc.py <id>) and never edited; the other sections are authored.
+
+format: 1
+functions:
+  - {word: AMLCU, about: "AML customer", opens: "kind:aml-customer"}
+  - {word: AMLAC, about: "AML account", opens: "kind:aml-account"}
+  - {word: AMLTX, about: "AML transaction", opens: "kind:aml-transaction"}
+  - {word: AMLAL, about: "AML alert", opens: "kind:aml-alert"}
+  - {word: AMLCS, about: "AML case", opens: "kind:aml-case"}
+  - {word: AMLDC, about: "Case decision", opens: "kind:aml-case-decision"}
+  - {word: AMLRP, about: "Suspicious activity report", opens: "kind:aml-report"}
+pivot-words: [AMLSCN, AMLBRD, AMLFLW]
+cli: {group: aml, file: "cli/aml_cli.py", commands: [kinds, lookup, build, verify, tally]}
+api:
+  - "GET /m/aml/api/<kind>/{id}"
+calc:
+  - {name: aml_alert_conversion, signature: "aml_alert_conversion(alerts_to_case, alerts)", about: "the share of alerts that became a case, as a fraction (alerts_to_case / alerts); null when alerts is zero or either is missing", example: "aml_alert_conversion(CASES_FROM_ALERTS, ALERTS)", worked: "aml_alert_conversion(25, 100) = 0.25", implemented-by: "java:com.ash.drishti.modules.aml.AmlFunctions"}
+  - {name: aml_case_age_days, signature: "aml_case_age_days(opened_date, as_of_date)", about: "whole days a case has been open: as-of date minus opening date (negative when the as-of date is earlier); ISO dates or timestamps; null when either is missing or not a date", example: "aml_case_age_days(OPENED_AT, TODAY)", worked: "aml_case_age_days('2026-01-01', '2026-01-31') = 30", implemented-by: "java:com.ash.drishti.modules.aml.AmlFunctions"}
+  - {name: aml_amount_usd, signature: "aml_amount_usd(amount, rate)", about: "an amount at a supplied rate: amount times rate; null when either is missing", example: "aml_amount_usd(AMOUNT, RATE)", worked: "aml_amount_usd(1000, 1.25) = 1250", implemented-by: "java:com.ash.drishti.modules.aml.AmlFunctions"}
+tools:
+  - {name: aml_alert_review, about: "an alert with its score as supplied, its scenario and linked case", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [aml-alert, aml-case], mask-sensitive: true, audit: every-view}
+  - {name: aml_case_status, about: "a case, its decisions and who made and checked them", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [aml-case, aml-case-decision, aml-report], mask-sensitive: true, audit: every-view}
+  - {name: aml_customer_view, about: "a customer's rating as supplied and their accounts (masked)", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [aml-customer, aml-account], mask-sensitive: true, audit: every-view}

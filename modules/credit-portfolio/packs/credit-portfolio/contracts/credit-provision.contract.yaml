@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Credit provision
 description: "The expected credit loss of a facility with its inputs (exposure, probability of default, loss given default) exactly as the provisioning engine supplied them."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per credit provision per business date, keyed by PROVISION_ID."
 key: [PROVISION_ID]
 id-pattern: [^CPR-]

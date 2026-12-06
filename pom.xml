@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Project Drishti · Any data. Any domain. One grammar.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL.
+
+  See the LICENSE file in the root of this repository for the full terms.
+-->
+<!-- The parent and aggregator of every module of this repository (docs/MODULE_STANDARD.md, section 7). Its parent is the framework's
+     drishti-module-parent at the version in sdk.pin (resolved from the SDK's Maven repository: mvn -s <home>/sdk/settings.xml ...). A module's pom
+     holds only its id and version. Build one module with: mvn -f modules/<id>/pom.xml verify -Ddrishti.home=<home>. Written by tools/modlib.py. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.ash.drishti</groupId>
+    <artifactId>drishti-module-parent</artifactId>
+    <version>2.9.11.i9e</version>
+    <relativePath/>
+  </parent>
+  <groupId>com.ash.drishti.modules</groupId>
+  <artifactId>drishti-modules-parent</artifactId>
+  <version>1</version>
+  <packaging>pom</packaging>
+  <name>drishti-modules-parent</name>
+  <modules>
+    <module>modules/aml</module>
+    <module>modules/asset-management</module>
+    <module>modules/cat-exposure</module>
+    <module>modules/climate-and-emissions</module>
+    <module>modules/clinical-trials</module>
+    <module>modules/compliance-controls</module>
+    <module>modules/credit-portfolio</module>
+    <module>modules/energy-analytics-py</module>
+    <module>modules/energy-markets</module>
+    <module>modules/fcu</module>
+    <module>modules/fraud</module>
+    <module>modules/geography</module>
+    <module>modules/hospital-operations</module>
+    <module>modules/insurance</module>
+    <module>modules/it-operations</module>
+    <module>modules/lab-operations</module>
+    <module>modules/limits</module>
+    <module>modules/payments</module>
+    <module>modules/private-markets</module>
+    <module>modules/public-finance</module>
+    <module>modules/public-health</module>
+    <module>modules/retail-sales</module>
+    <module>modules/supply-chain</module>
+    <module>modules/treasury-liquidity</module>
+    <module>modules/watchlists</module>
+    <module>modules/workforce</module>
+  </modules>
+  <profiles>
+    <!-- a module folder with no java/ part: the .dmod content is the module folder itself and the packer packs it alone, with no jar option -->
+    <profile>
+      <id>content-module</id>
+      <activation>
+        <file><missing>${basedir}/java</missing></file>
+      </activation>
+      <properties>
+        <drishti.dmod.source>${project.basedir}</drishti.dmod.source>
+      </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>drishti-assemble</id>
+                <configuration>
+                  <arguments>
+                    <argument>-jar</argument><argument>${drishti.server.jar}</argument><argument>module</argument><argument>pack</argument>
+                    <argument>${drishti.dmod.source}</argument><argument>--out</argument><argument>${project.build.directory}/dmod</argument>
+                  </arguments>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>
