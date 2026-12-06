@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: holdings-review
+version: "1.0.0"
+title: Holdings review
+description: "Holdings by fund, asset class, sector and country."
+tags: [asset-management]
+tables:
+  hold:
+    table: bi.assets_am_holding
+    role: fact
+measures:
+  Market value:
+    expr: sum(hold.MARKET_VALUE)
+    format: amount0
+    description: Sum of the supplied market values.
+  Positions:
+    expr: count(hold)
+    description: How many positions.
+  Average weight (%):
+    expr: avg(hold.WEIGHT_PCT)
+    description: Simple average of the supplied weights.

@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  holdings-by-sector:
+    title: Holdings by fund and sector
+    word: AMGHDP
+    source: bi.assets_am_holding
+    view: holdings-by-sector-default
+    views:
+      - id: holdings-by-sector-default
+        name: Holdings by fund and sector
+        detail: Market value by fund and sector
+        rows: [FUND_ID]
+        columns: [SECTOR]
+        values:
+          - {measure: Market value, as: Market value}
+  exposure-by-bucket:
+    title: Exposure by dimension
+    word: AMGEXP
+    source: bi.assets_am_exposure
+    view: exposure-by-bucket-default
+    views:
+      - id: exposure-by-bucket-default
+        name: Exposure by dimension
+        detail: Weight by dimension and bucket
+        rows: [DIMENSION, BUCKET]
+        columns: []
+        values:
+          - {measure: "Average weight (%)", as: "Average weight (%)"}
+  performance-by-fund:
+    title: Performance by fund and period
+    word: AMGPFP
+    source: bi.assets_am_performance
+    view: performance-by-fund-default
+    views:
+      - id: performance-by-fund-default
+        name: Performance by fund and period
+        detail: Returns as supplied by fund and period
+        rows: [FUND_ID]
+        columns: [PERIOD]
+        values:
+          - {measure: "Fund return (%)", as: "Fund return (%)"}

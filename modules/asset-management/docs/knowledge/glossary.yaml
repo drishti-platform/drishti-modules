@@ -1,0 +1,33 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  asset-management:
+    page: asset-management.md
+    title: Asset management
+terms:
+  - term: NAV
+    domain: asset-management
+    meaning: "Net asset value of a fund, as fund accounting supplies it."
+    synonyms: [net asset value]
+    command: AMGNV
+  - term: Benchmark
+    domain: asset-management
+    meaning: The index a fund is measured against.
+    synonyms: [index]
+    command: AMGBM
+  - {term: Look-through, domain: asset-management, meaning: Seeing the holdings of the funds a fund holds., command: AMGLT}
+  - term: Active return
+    domain: asset-management
+    meaning: "Fund return minus benchmark return, as supplied."
+    synonyms: [excess return]
+    command: AMGPF
+  - {term: Weight, domain: asset-management, meaning: "A holding's share of a fund, in percent."}
+  - {term: Strategy, domain: asset-management, meaning: "A fund's investment style: equity, fixed income, multi-asset, money market."}
+  - {term: Mandate, domain: asset-management, meaning: A segregated account managed for a client.}

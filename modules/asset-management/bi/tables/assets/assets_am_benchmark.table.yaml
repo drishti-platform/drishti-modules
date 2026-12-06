@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.assets_am_benchmark
+version: "1.0.0"
+title: "Asset management: Benchmark"
+description: "Benchmark: A reference index a fund is measured against, with its provider and currency."
+tags: [asset-management]
+from:
+  kind: am-benchmark
+columns:
+  ASSET_CLASS:
+    path: $.ASSET_CLASS
+    type: string
+  CURRENCY:
+    path: $.CURRENCY
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

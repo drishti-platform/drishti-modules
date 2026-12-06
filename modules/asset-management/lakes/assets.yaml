@@ -1,0 +1,78 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: assets
+format: delta
+defaults:
+  load-mode: overwrite-dates
+tables:
+  assets.am-benchmark:
+    uri: "${lake.root}/assets/am-benchmark"
+    format: delta
+    contract: "am-benchmark@1"
+    id: BENCHMARK_ID
+    promote: [BENCHMARK_ID, NAME, PROVIDER, ASSET_CLASS, CURRENCY]
+    retention: 40
+  assets.am-fund:
+    uri: "${lake.root}/assets/am-fund"
+    format: delta
+    contract: "am-fund@1"
+    id: FUND_ID
+    promote: [FUND_ID, NAME, STRATEGY, BASE_CURRENCY, DOMICILE, INCEPTION_DATE, BENCHMARK_ID, MANAGER_ID]
+    retention: 40
+  assets.am-holding:
+    uri: "${lake.root}/assets/am-holding"
+    format: delta
+    contract: "am-holding@1"
+    id: HOLDING_ID
+    promote: [HOLDING_ID, FUND_ID, AS_OF_DATE, SECURITY_ID, SECURITY_NAME, ASSET_CLASS, SECTOR, COUNTRY_ISO2]
+    retention: 400
+  assets.am-benchmark-constituent:
+    uri: "${lake.root}/assets/am-benchmark-constituent"
+    format: delta
+    contract: "am-benchmark-constituent@1"
+    id: CONSTITUENT_ID
+    promote: [CONSTITUENT_ID, BENCHMARK_ID, AS_OF_DATE, SECURITY_ID, WEIGHT_PCT]
+    retention: 400
+  assets.am-exposure:
+    uri: "${lake.root}/assets/am-exposure"
+    format: delta
+    contract: "am-exposure@1"
+    id: EXPOSURE_ID
+    promote: [EXPOSURE_ID, FUND_ID, AS_OF_DATE, DIMENSION, BUCKET, WEIGHT_PCT, VALUE]
+    retention: 400
+  assets.am-lookthrough:
+    uri: "${lake.root}/assets/am-lookthrough"
+    format: delta
+    contract: "am-lookthrough@1"
+    id: LOOKTHROUGH_ID
+    promote: [LOOKTHROUGH_ID, FUND_ID, AS_OF_DATE, UNDERLYING_FUND_ID, WEIGHT_PCT]
+    retention: 400
+  assets.am-nav:
+    uri: "${lake.root}/assets/am-nav"
+    format: delta
+    contract: "am-nav@1"
+    id: NAV_ID
+    promote: [NAV_ID, FUND_ID, AS_OF_DATE, NAV_TOTAL, UNITS, NAV_PER_UNIT, CURRENCY]
+    retention: 400
+  assets.am-performance:
+    uri: "${lake.root}/assets/am-performance"
+    format: delta
+    contract: "am-performance@1"
+    id: PERFORMANCE_ID
+    promote:
+      - PERFORMANCE_ID
+      - FUND_ID
+      - AS_OF_DATE
+      - PERIOD
+      - FUND_RETURN_PCT
+      - BENCHMARK_RETURN_PCT
+      - ACTIVE_RETURN_PCT
+      - SOURCE_SYSTEM
+    retention: 400

@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# GenUI / MCP tool suggestions of the asset-management module (read only; offered as sajhamcpserver plugin tools; the reader's own roles, row rules and masks apply).
+tools:
+  - name: am_fund_view
+    about: "a fund with its benchmark, NAV and latest performance"
+    access: read
+    calls: "GET /api/v1/views/{kind}/{id}"
+    kinds: [am-fund, am-benchmark, am-nav, am-performance]
+    mask-sensitive: true
+  - name: am_holdings
+    about: "a fund's holdings and exposure breakdowns"
+    access: read
+    calls: "GET /api/v1/views/{kind}/{id}"
+    kinds: [am-holding, am-exposure]
+    mask-sensitive: true
+  - name: am_lookthrough
+    about: funds held by funds
+    access: read
+    calls: "GET /api/v1/views/{kind}/{id}"
+    kinds: [am-lookthrough]
+    mask-sensitive: true

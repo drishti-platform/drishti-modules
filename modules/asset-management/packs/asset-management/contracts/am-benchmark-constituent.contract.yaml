@@ -1,0 +1,51 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: am-benchmark-constituent
+mnemonic: AMGBC
+pack: asset-management
+version: "1.0"
+class: fundamental
+status: active
+title: Benchmark constituent
+description: A member of a benchmark with its weight as the index provider supplied it.
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per benchmark constituent per business date, keyed by CONSTITUENT_ID."
+key: [CONSTITUENT_ID]
+id-pattern: [^ABC-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: assets.am-benchmark-constituent
+  partition: [business_date]
+  test-data: [data/testdata/assets/am-benchmark-constituent]
+fields:
+  - {name: CONSTITUENT_ID, type: id, presence: required, description: "Constituent id: ABC- and a number", example: ABC-000001, pattern: ^ABC-}
+  - {name: BENCHMARK_ID, type: id, presence: required, description: The benchmark (link to am-benchmark), example: ABM-001, link: am-benchmark}
+  - {name: AS_OF_DATE, type: date, presence: required, description: The business date, example: "2026-11-23"}
+  - {name: SECURITY_ID, type: text, presence: required, description: "The security's identifier", example: SYN304266659}
+  - {name: WEIGHT_PCT, type: amount, presence: required, description: Weight in percent as supplied, example: 4.3965}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: BENCHMARK_ID, kind: am-benchmark}
+validation:
+  - rule: required
+    fields: [CONSTITUENT_ID, BENCHMARK_ID, AS_OF_DATE, SECURITY_ID, WEIGHT_PCT, business_date, source]
+  - rule: unique
+    key: [CONSTITUENT_ID]
+    per: business_date
+  - {rule: pattern, field: CONSTITUENT_ID, pattern: ^ABC-}
+  - {rule: link, field: BENCHMARK_ID, kind: am-benchmark}
+  - {rule: range, field: WEIGHT_PCT, min: 0, max: 100}
+notes: []
+review: []

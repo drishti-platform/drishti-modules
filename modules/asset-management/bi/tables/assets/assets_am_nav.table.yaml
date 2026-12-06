@@ -1,0 +1,35 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.assets_am_nav
+version: "1.0.0"
+title: "Asset management: Net asset value"
+description: "Net asset value: A fund's NAV, units and NAV per unit for a business date, as fund accounting supplied them."
+tags: [asset-management]
+from:
+  kind: am-nav
+columns:
+  FUND_ID:
+    path: $.FUND_ID
+    type: string
+  AS_OF_DATE:
+    path: $.AS_OF_DATE
+    type: date
+  NAV_TOTAL:
+    path: $.NAV_TOTAL
+    type: decimal
+    format: amount0
+  NAV_PER_UNIT:
+    path: $.NAV_PER_UNIT
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

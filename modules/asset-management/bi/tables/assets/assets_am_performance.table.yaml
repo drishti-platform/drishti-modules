@@ -1,0 +1,39 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.assets_am_performance
+version: "1.0.0"
+title: "Asset management: Performance"
+description: "Performance: A fund's return over a period against its benchmark's, as the performance system supplied it."
+tags: [asset-management]
+from:
+  kind: am-performance
+columns:
+  FUND_ID:
+    path: $.FUND_ID
+    type: string
+  PERIOD:
+    path: $.PERIOD
+    type: string
+  FUND_RETURN_PCT:
+    path: $.FUND_RETURN_PCT
+    type: decimal
+    format: amount0
+  BENCHMARK_RETURN_PCT:
+    path: $.BENCHMARK_RETURN_PCT
+    type: decimal
+    format: amount0
+  ACTIVE_RETURN_PCT:
+    path: $.ACTIVE_RETURN_PCT
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

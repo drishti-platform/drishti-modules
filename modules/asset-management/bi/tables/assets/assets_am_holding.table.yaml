@@ -1,0 +1,41 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.assets_am_holding
+version: "1.0.0"
+title: "Asset management: Holding"
+description: "Holding: A position of a fund at a business date with its market value and weight as the accounting system supplied them."
+tags: [asset-management]
+from:
+  kind: am-holding
+columns:
+  FUND_ID:
+    path: $.FUND_ID
+    type: string
+  ASSET_CLASS:
+    path: $.ASSET_CLASS
+    type: string
+  SECTOR:
+    path: $.SECTOR
+    type: string
+  COUNTRY_ISO2:
+    path: $.COUNTRY_ISO2
+    type: string
+  MARKET_VALUE:
+    path: $.MARKET_VALUE
+    type: decimal
+    format: amount0
+  WEIGHT_PCT:
+    path: $.WEIGHT_PCT
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

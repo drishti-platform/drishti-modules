@@ -1,0 +1,53 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: am-lookthrough
+mnemonic: AMGLT
+pack: asset-management
+version: "1.0"
+class: fundamental
+status: active
+title: Look-through link
+description: "A fund that holds another fund, with the weight of the underlying fund in the parent."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per look-through link per business date, keyed by LOOKTHROUGH_ID."
+key: [LOOKTHROUGH_ID]
+id-pattern: [^ALT-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: assets.am-lookthrough
+  partition: [business_date]
+  test-data: [data/testdata/assets/am-lookthrough]
+fields:
+  - {name: LOOKTHROUGH_ID, type: id, presence: required, description: "Look-through id: ALT- and a number", example: ALT-00001, pattern: ^ALT-}
+  - {name: FUND_ID, type: id, presence: required, description: The parent fund (link to am-fund), example: AFD-0004, link: am-fund}
+  - {name: AS_OF_DATE, type: date, presence: required, description: The business date, example: "2026-11-23"}
+  - {name: UNDERLYING_FUND_ID, type: id, presence: required, description: The fund it holds (link to am-fund), example: AFD-0001, link: am-fund}
+  - {name: WEIGHT_PCT, type: amount, presence: required, description: "Weight of the underlying fund in the parent, as supplied", example: 35.04}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: FUND_ID, kind: am-fund}
+  - {field: UNDERLYING_FUND_ID, kind: am-fund}
+validation:
+  - rule: required
+    fields: [LOOKTHROUGH_ID, FUND_ID, AS_OF_DATE, UNDERLYING_FUND_ID, WEIGHT_PCT, business_date, source]
+  - rule: unique
+    key: [LOOKTHROUGH_ID]
+    per: business_date
+  - {rule: pattern, field: LOOKTHROUGH_ID, pattern: ^ALT-}
+  - {rule: link, field: FUND_ID, kind: am-fund}
+  - {rule: link, field: UNDERLYING_FUND_ID, kind: am-fund}
+  - {rule: range, field: WEIGHT_PCT, min: 0, max: 100}
+notes: []
+review: []

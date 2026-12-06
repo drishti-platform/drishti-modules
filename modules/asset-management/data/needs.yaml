@@ -1,0 +1,21 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# What the module reads: kinds and contract ranges, never where they live (the site binds them).
+#   country: kinds of the geography module (optional: the features that join to them say which data was not found)
+needs:
+  - {kind: am-benchmark, contract: ">=1.0 <2", required: false}
+  - {kind: am-fund, contract: ">=1.0 <2", required: false}
+  - {kind: am-holding, contract: ">=1.0 <2", required: false}
+  - {kind: am-benchmark-constituent, contract: ">=1.0 <2", required: false}
+  - {kind: am-exposure, contract: ">=1.0 <2", required: false}
+  - {kind: am-lookthrough, contract: ">=1.0 <2", required: false}
+  - {kind: am-nav, contract: ">=1.0 <2", required: false}
+  - {kind: am-performance, contract: ">=1.0 <2", required: false}
+  - {kind: country, contract: ">=1.0 <2", required: false}

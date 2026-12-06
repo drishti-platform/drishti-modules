@@ -1,0 +1,61 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: am-lookthrough
+version: 1
+libraries: ["core@1"]
+description: "A fund that holds another fund, with the weight of the underlying fund in the parent."
+doc:
+  summary: "A fund that holds another fund, with the weight of the underlying fund in the parent."
+  description: "A fund that holds another fund, with the weight of the underlying fund in the parent. One row per look-through link per business date, keyed by LOOKTHROUGH_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/am-lookthrough/ALT-00001, AMGLT ALT-00001]
+  category: Asset management
+  tags: [asset-management, am-lookthrough, record]
+  use-when: "You have one look-through link (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One am-lookthrough record; the page reads LOOKTHROUGH_ID, FUND_ID, AS_OF_DATE, UNDERLYING_FUND_ID, WEIGHT_PCT and more."
+    sample-row:
+      LOOKTHROUGH_ID: ALT-00001
+      FUND_ID: AFD-0004
+      AS_OF_DATE: "2026-11-23"
+      UNDERLYING_FUND_ID: AFD-0001
+      WEIGHT_PCT: 35.04
+      business_date: "2026-11-23"
+  example: AMGLT ALT-00001
+  see-also: [am-fund, am-holding]
+  keywords: [asset-management, am-lookthrough]
+  since: "0.1.0"
+match:
+  kind: am-lookthrough
+  priority: 10
+title:
+  pill: Asset management · Look-through link
+  id: $.LOOKTHROUGH_ID
+  with: $.UNDERLYING_FUND_ID
+strip:
+  - {label: As of date, bind: $.AS_OF_DATE, fmt: date, emphasis: true}
+  - {label: Weight pct, bind: $.WEIGHT_PCT, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: Look-through link
+    columns:
+      - {label: Lookthrough id, bind: $.LOOKTHROUGH_ID}
+      - {label: Fund id, bind: $.FUND_ID}
+      - {label: As of date, bind: $.AS_OF_DATE}
+      - {label: Underlying fund id, bind: $.UNDERLYING_FUND_ID}
+      - {label: Weight pct, bind: $.WEIGHT_PCT}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

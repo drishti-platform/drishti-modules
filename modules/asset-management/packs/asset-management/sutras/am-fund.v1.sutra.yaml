@@ -1,0 +1,72 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: am-fund
+version: 1
+libraries: ["core@1"]
+description: "A fund or mandate with its strategy, base currency, domicile, benchmark and manager."
+doc:
+  summary: "A fund or mandate with its strategy, base currency, domicile, benchmark and manager."
+  description: "A fund or mandate with its strategy, base currency, domicile, benchmark and manager. One row per fund per business date, keyed by FUND_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/am-fund/AFD-0001, AMGFD AFD-0001]
+  category: Asset management
+  tags: [asset-management, am-fund, record]
+  use-when: "You have one fund (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One am-fund record; the page reads FUND_ID, NAME, STRATEGY, BASE_CURRENCY, DOMICILE, INCEPTION_DATE, BENCHMARK_ID, MANAGER_ID and more."
+    sample-row:
+      FUND_ID: AFD-0001
+      NAME: Synthetic Equity Fund 1
+      STRATEGY: EQUITY
+      BASE_CURRENCY: USD
+      DOMICILE: IE
+      INCEPTION_DATE: "2020-05-01"
+      BENCHMARK_ID: ABM-003
+      MANAGER_ID: AM-PM-03
+      STATUS: OPEN
+      business_date: "2026-11-23"
+  example: AMGFD AFD-0001
+  see-also: [am-holding, am-nav, am-performance]
+  keywords: [asset-management, am-fund]
+  since: "0.1.0"
+match:
+  kind: am-fund
+  priority: 10
+title:
+  pill: Asset management · Fund
+  id: $.FUND_ID
+  with: $.NAME
+strip:
+  - {label: Name, bind: $.NAME, emphasis: true}
+  - {label: Strategy, bind: $.STRATEGY}
+  - {label: Base currency, bind: $.BASE_CURRENCY}
+  - {label: Domicile, bind: $.DOMICILE}
+  - {label: Inception date, bind: $.INCEPTION_DATE, fmt: date}
+panels:
+  - id: detail
+    kind: kv
+    title: Fund
+    columns:
+      - {label: Fund id, bind: $.FUND_ID}
+      - {label: Name, bind: $.NAME}
+      - {label: Strategy, bind: $.STRATEGY}
+      - {label: Base currency, bind: $.BASE_CURRENCY}
+      - {label: Domicile, bind: $.DOMICILE}
+      - {label: Inception date, bind: $.INCEPTION_DATE}
+      - {label: Benchmark id, bind: $.BENCHMARK_ID}
+      - {label: Manager id, bind: $.MANAGER_ID}
+      - {label: Status, bind: $.STATUS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw
