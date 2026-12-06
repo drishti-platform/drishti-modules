@@ -7,15 +7,8 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# The rules a module may still fail (<module>: [rule ids]). The list may only shrink: a test fails when an allowance is no longer needed or
+# The rules a module may still fail (<module>: [rule ids]). The list is empty and stays empty: a test fails when an allowance is no longer needed or
 # when the total is above `ceiling`. A new module never gains a line here.
 format: 1
-ceiling: 8
-allow:
-  climate_and_emissions: [L12]
-  energy_markets: [L12]
-  it_operations: [L11, L12]
-  public_finance: [L12]
-  retail_sales: [L12]
-  supply_chain: [L12]
-  workforce: [L12]
+ceiling: 0
+allow: {}

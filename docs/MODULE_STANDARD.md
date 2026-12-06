@@ -142,7 +142,7 @@ No other file. Shared helpers live in the repository's `tools/`, never in a modu
 
 `python tools/test_module_layout.py --report` prints module by rule; `--fix-plan` prints the `git mv` and delete commands and changes nothing;
 `pytest tools/test_module_layout.py` runs one test per module and rule (ids such as `aml-L03`). The rules are in `tools/module-standard.yaml`;
-`tools/module-standard-allowances.yaml` lists the rules a module is still allowed to fail and may only shrink.
+`tools/module-standard-allowances.yaml` is empty: no module is allowed to fail a rule, and a new module never gains a line there.
 
 | Rule | Check |
 |---|---|

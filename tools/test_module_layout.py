@@ -8,7 +8,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 """The layout guard of the module folder standard (docs/MODULE_STANDARD.md): rules L01 to L14 over what git tracks (and what is not ignored).
 
-The rules are in tools/module-standard.yaml; tools/module-standard-allowances.yaml lists the rules a module may still fail and may only shrink.
+The rules are in tools/module-standard.yaml; tools/module-standard-allowances.yaml is empty: no module may fail a rule.
 
     python tools/test_module_layout.py --report      # the table module x rule, with totals
     python tools/test_module_layout.py --fix-plan    # the git mv / delete commands; changes nothing
