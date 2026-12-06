@@ -38,6 +38,13 @@ packs:
   list: [cat-exposure]
 data:
   needs: data/needs.yaml
+java:
+  jars:
+  - cat-exposure.jar
+  lib: []
+  entry: com.ash.drishti.modules.cat_exposure.CatExposureModule
+  spring:
+  - com.ash.drishti.modules.cat_exposure.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml
@@ -67,7 +74,7 @@ commands:                       # documented in README and GUIDE; this SDK pins 
   words: [CATLC, CATZN, CATLZ, CATAC, CATML, CATEV]       # each a kind's record page and search word
   pivot-words: [CATACP, CATLCP, CATMLP]
   cli: cat-exposure                  # drishti.py cat-exposure kinds|lookup|build|verify|tally
-  functions: [cat_utilisation, cat_tiv_share, cat_headroom]       # calc/functions.yaml
+  functions: [cat_utilisation, cat_tiv_share, cat_headroom]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
   api:
     - GET /m/cat-exposure/api/<kind>/{id}
   genui: genui/tools.yaml

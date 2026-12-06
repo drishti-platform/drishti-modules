@@ -126,13 +126,17 @@ python tools/drishti.py cat-exposure verify --only cat-location
 python tools/drishti.py cat-exposure tally cat-location --by COUNTRY_ISO2 --sum TIV_USD
 ```
 
-**Calc functions** (`calc/functions.yaml`; plain arithmetic on supplied figures, never a model; declared now and bound by the framework's calc seam):
+**Calc functions** (the module's Java `FunctionProvider`, `java/cat-exposure/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
 
-| Function | What | Example |
-|---|---|---|
-| `cat_utilisation(accumulation, capacity)` | accumulation over capacity, in percent | `cat_utilisation(TIV_USD, CAPACITY_USD)` |
-| `cat_tiv_share(zone_tiv, total_tiv)` | a zone's share of the total insured value, in percent | `cat_tiv_share(TIV_USD, TOTAL_TIV_USD)` |
-| `cat_headroom(capacity, accumulation)` | capacity minus accumulation | `cat_headroom(CAPACITY_USD, TIV_USD)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `cat_utilisation` | `accumulation, capacity` | accumulation over capacity, in percent; null when capacity is zero or either is missing | `cat_utilisation(TIV_USD, CAPACITY_USD)` | `cat_utilisation(750, 1000) = 75` |
+| `cat_tiv_share` | `zone_tiv, total_tiv` | a zone's share of the total insured value, in percent; null when the total is zero or either is missing | `cat_tiv_share(TIV_USD, TOTAL_TIV_USD)` | `cat_tiv_share(250, 1000) = 25` |
+| `cat_headroom` | `capacity, accumulation` | capacity minus accumulation (negative when over); null when either is missing | `cat_headroom(CAPACITY_USD, TIV_USD)` | `cat_headroom(1000, 750) = 250` |
+
+<!-- calc-functions:end -->
 
 **Rachana:** locations join to geography and insurance: `join cat-location to geography.admin1 on ADMIN1_ISO`; `join cat-location to insurance.policy on POLICY_ID`.
 

@@ -45,7 +45,7 @@ A set of six kinds with a lens, a Home and BI models, an add-on of `insurance` a
 | Pivot presets | `CATACP` accumulation by peril, `CATLCP` locations by region and occupancy, `CATMLP` model loss by peril and return period | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `cat-exposure` (`cli/cat_exposure_cli.py`) | built |
-| Calc functions | `cat_utilisation`, `cat_tiv_share`, `cat_headroom` (`calc/functions.yaml`, plain arithmetic on supplied figures) | declared |
+| Calc functions | `cat_utilisation`, `cat_tiv_share`, `cat_headroom` (Java `FunctionProvider` in `java/cat-exposure/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
 | GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 
