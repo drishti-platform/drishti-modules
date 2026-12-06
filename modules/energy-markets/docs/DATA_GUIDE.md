@@ -138,7 +138,7 @@ Time columns: `DELIVERY_DATE` (the local market date) and `HOUR_ENDING` (1 to 24
 ## Loading
 
 The generator and (later) each refresh script write `<test-data folder>/energy/<kind>/<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in
-`${module.dir}/data/testdata/energy/<kind>/`. `python tools/drishti.py energy-markets build --lake <name> --lake-root <folder>` loads Delta
+`${module.dir}/data/testdata/energy/<kind>/`. `python tools/drishti.py energy-markets build --lake <folder>` loads Delta
 tables `energy.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `energy-markets-store` serves them. Tested
 with the demo connector off. Example line (`power-price`, from the shipped data):
 

@@ -48,11 +48,11 @@ The module ships its test data (real public data, JSONL.gz). Load it into the na
 
 ```
 python tools/drishti.py geography verify                                     # keys present and unique, business_date and source set
-python tools/drishti.py geography build --lake geo --lake-root <lake folder>  # JSONL -> Delta, one table per kind
+python tools/drishti.py geography build --lake <lake folder>  # JSONL -> Delta, one table per kind
 python tools/drishti.py geography build --lake geo --only country --dry-run   # print the lake build commands only
 ```
 
-`build` runs the framework's `drishti.py lake build` once per kind and date (`--new-table --domain geography --mode overwrite-dates`).
+`build` runs the framework's `drishti.py lake build` once per kind and date (`--new-table --domain geography --as-of <file date> --mode overwrite-dates`).
 The pack's delta connector `geography-store` then serves the tables; run with the demo connector off.
 
 To refresh from the sources (build-time scripts in the module's `tools/` folder, run from a checkout of this repository):
@@ -118,7 +118,7 @@ From the command line the framework's generic reader lists a kind: `python tools
 ```
 python tools/drishti.py geography kinds                                  # kinds, words and keys
 python tools/drishti.py geography lookup country GEO-C-CA --json         # one record, as you (a running server)
-python tools/drishti.py geography build --lake geo --lake-root <folder>  # load the test data
+python tools/drishti.py geography build --lake <folder>  # load the test data
 python tools/drishti.py geography verify --only city                     # check the test data
 ```
 

@@ -11,7 +11,7 @@ test data loaded into a Delta lake, and a check of that data against the module'
 
     drishti.py geography kinds
     drishti.py geography lookup <kind> <id> [--json]
-    drishti.py geography build --lake <name> [--lake-root <folder>] [--only <kind>] [--dry-run]
+    drishti.py geography build --lake <name or folder> [--only <kind>] [--dry-run]
     drishti.py geography verify [--only <kind>]
 
 Nothing here names a folder: the module's own folder is where this file is installed, the lake is the one you name.
@@ -112,9 +112,7 @@ def register(groups, srv, ctx):
                 for f in files:
                     date = re.match(r"(\d{4}-\d{2}-\d{2})", f.name).group(1)
                     cmd_l = [sys.executable, str(drishti), "lake", "build", "--from", str(f), "--lake", a.lake, "--new-table", "--domain", DOMAIN,
-                             "--kind", k, "--table", k, "--key", KINDS[k][1].split("+")[0], "--mode", "overwrite-dates", "-q"]
-                    if a.lake_root:
-                        cmd_l += ["--lake-root", a.lake_root]
+                             "--kind", k, "--table", k, "--key", KINDS[k][1].split("+")[0], "--as-of", date, "--mode", "overwrite-dates", "-q"]
                     print(" ".join(cmd_l) if a.dry_run else f"{k} {date}")
                     if not a.dry_run:
                         rc = subprocess.run(cmd_l).returncode
@@ -132,8 +130,7 @@ def register(groups, srv, ctx):
     lk.add_argument("id")
     lk.add_argument("--json", action="store_true")
     b = sub.add_parser("build", help="load the module's JSONL test data into Delta tables of a lake (drishti.py lake build)")
-    b.add_argument("--lake", required=True, help="the named lake ([lake.<name>] of your .ini)")
-    b.add_argument("--lake-root")
+    b.add_argument("--lake", required=True, help="the named lake ([lake.<name>] of your .ini) or a lake folder")
     b.add_argument("--only", choices=list(KINDS))
     b.add_argument("--dry-run", action="store_true")
     v = sub.add_parser("verify", help="check the test data: keys present and unique, business_date and source set")

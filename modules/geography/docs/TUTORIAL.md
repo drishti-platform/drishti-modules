@@ -31,7 +31,7 @@ You should see `geography 0.1.0` listed as installed.
 
 ```
 python tools/drishti.py geography verify
-python tools/drishti.py geography build --lake geo --lake-root <lake folder>
+python tools/drishti.py geography build --lake <lake folder>
 ```
 
 `verify` prints one line per kind (245 countries, 293 admin-1 regions, 3,194 cities, 4,157 postal areas, 418 time zones, 468 boundaries)

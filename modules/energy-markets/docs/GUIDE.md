@@ -48,7 +48,7 @@ The module ships 14 days of synthetic data. Load it into the lake as Delta:
 
 ```
 python tools/drishti.py energy-markets verify
-python tools/drishti.py energy-markets build --lake energy --lake-root <lake folder>
+python tools/drishti.py energy-markets build --lake <lake folder>
 python tools/drishti.py energy-markets build --lake energy --only power-price --dry-run
 ```
 
@@ -112,7 +112,7 @@ Listing from the command line (the framework's generic reader): `python tools/dr
 ```
 python tools/drishti.py energy-markets kinds
 python tools/drishti.py energy-markets lookup energy-hub EHUB-ERCOT-HB-NORTH --json
-python tools/drishti.py energy-markets build --lake energy --lake-root <folder>
+python tools/drishti.py energy-markets build --lake <folder>
 python tools/drishti.py energy-markets verify --only outage
 ```
 

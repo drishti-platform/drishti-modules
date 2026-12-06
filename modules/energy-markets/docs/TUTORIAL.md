@@ -29,7 +29,7 @@ python tools/drishti.py module list
 
 ```
 python tools/drishti.py energy-markets verify
-python tools/drishti.py energy-markets build --lake energy --lake-root <lake folder>
+python tools/drishti.py energy-markets build --lake <lake folder>
 ```
 
 ```ini
