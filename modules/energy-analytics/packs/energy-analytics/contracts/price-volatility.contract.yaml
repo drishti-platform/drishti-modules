@@ -1,0 +1,82 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: price-volatility
+mnemonic: PVOL
+pack: energy-analytics
+version: "1.0"
+class: fundamental
+status: active
+title: Price volatility
+description: "Per hub, the annualised volatility of the daily log changes of the daily average price over a rolling window."
+source: "computed by the energy-analytics worker (python -m energy_analytics run) from the energy-markets tables; statistics on supplied data, nothing priced or forecast"
+grain: One row per hub and price type for the day the run is for.
+key: [HUB_ID, PRICE_TYPE]
+id-pattern: [^PVL-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: "daily, after the energy-markets load of the business day"
+binding-hint:
+  lake-table: energy-analytics.price-volatility
+  partition: [business_date]
+  test-data: [data/testdata/energy-analytics/price-volatility]
+fields:
+  - {name: VOL_ID, type: id, presence: required, description: PVL- + hub code + date + price type (^PVL-), example: PVL-ERCOT-HB-NORTH-20261206-DAY_AHEAD, pattern: ^PVL-}
+  - {name: HUB_ID, type: id, presence: required, description: link to energy-hub, link: energy-hub}
+  - name: PRICE_TYPE
+    type: text
+    presence: required
+    description: the price series (default DAY_AHEAD)
+    enum: [DAY_AHEAD, REAL_TIME, SETTLEMENT]
+  - {name: WINDOW_DAYS, type: integer, presence: required, description: the window length in calendar days (30)}
+  - {name: WINDOW_FROM, type: date, presence: required, description: the first and last day with data inside the window}
+  - {name: WINDOW_TO, type: date, presence: required, description: the first and last day with data inside the window}
+  - {name: OBSERVATIONS, type: integer, presence: required, description: "daily log changes in the window (at least 5: below that no row is written)"}
+  - {name: DAILY_VOLATILITY, type: amount, presence: required, description: sample standard deviation (ddof 1) of the daily log changes}
+  - {name: VOLATILITY, type: amount, presence: required, description: DAILY_VOLATILITY times the square root of ANNUALISATION_DAYS; a ratio (0.35 = 35 percent a year)}
+  - {name: ANNUALISATION_DAYS, type: integer, presence: required, description: "365: power trades every day"}
+  - {name: MEAN_LOG_CHANGE, type: amount, presence: required, description: mean of the daily log changes}
+  - {name: METHOD, type: text, presence: required, description: the statistic and its constants in words}
+  - {name: INPUTS, type: text, presence: required, description: "the energy-markets tables, price type, dates and row counts the figure was computed from"}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: HUB_ID, kind: energy-hub}
+validation:
+  - rule: required
+    fields:
+      - VOL_ID
+      - HUB_ID
+      - PRICE_TYPE
+      - WINDOW_DAYS
+      - WINDOW_FROM
+      - WINDOW_TO
+      - OBSERVATIONS
+      - DAILY_VOLATILITY
+      - VOLATILITY
+      - ANNUALISATION_DAYS
+      - MEAN_LOG_CHANGE
+      - METHOD
+      - INPUTS
+      - business_date
+      - source
+  - rule: unique
+    key: [HUB_ID, PRICE_TYPE]
+    per: business_date
+  - {rule: pattern, field: VOL_ID, pattern: ^PVL-}
+  - rule: enum
+    field: PRICE_TYPE
+    values: [DAY_AHEAD, REAL_TIME, SETTLEMENT]
+  - {rule: link, field: HUB_ID, kind: energy-hub}
+  - {rule: range, field: OBSERVATIONS, min: 5}
+  - {rule: range, field: VOLATILITY, min: 0}
+notes: []
+review: []

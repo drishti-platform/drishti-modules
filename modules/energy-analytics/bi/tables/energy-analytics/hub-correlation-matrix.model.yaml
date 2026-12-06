@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: hub-correlation-matrix
+version: "1.0.0"
+title: Hub correlation matrix
+description: "Correlation of daily prices, hub against hub."
+tags: [energy-analytics]
+tables:
+  corr:
+    table: bi.energy_hub_correlation
+    role: fact
+measures:
+  Correlation:
+    expr: avg(corr.CORRELATION)
+    format: price2
+    description: "Pearson coefficient of the daily average prices, -1 to 1."
+  Common days:
+    expr: avg(corr.OBSERVATIONS)
+    description: Days both hubs have a price.

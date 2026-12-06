@@ -1,0 +1,36 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  mix-by-area-fuel:
+    title: Mix share by area and fuel
+    word: EAMIX
+    source: bi.energy_mix_share
+    view: mix-by-area-fuel-default
+    views:
+      - id: mix-by-area-fuel-default
+        name: Mix share by area and fuel
+        detail: "Fuel share of the area's generation"
+        rows: [AREA_ID, FUEL]
+        columns: []
+        values:
+          - {measure: "Fuel share %", as: "Fuel share %"}
+  hub-correlation-matrix:
+    title: Hub correlation matrix
+    word: EACORR
+    source: bi.energy_hub_correlation
+    view: hub-correlation-matrix-default
+    views:
+      - id: hub-correlation-matrix-default
+        name: Hub correlation matrix
+        detail: "Correlation of daily prices, hub against hub"
+        rows: [HUB_A]
+        columns: [HUB_B]
+        values:
+          - {measure: Correlation, as: Correlation}

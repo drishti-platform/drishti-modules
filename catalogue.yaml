@@ -17,6 +17,7 @@ modules:
   # First four: documents written in this repository
   - {id: geography,        family: cross-domain,  state: built, version: 0.1.0, use: add-on, data: public,           requires: [],                      about: "Countries, admin-1 regions, cities, postal areas, time zones: the join keys of every map"}
   - {id: energy-markets,   family: energy,        state: built, version: 0.1.0, use: shell,  data: public,           requires: [],                      optional: [geography, market-data], about: "Power and gas prices, load, generation mix, storage, outages"}
+  - {id: energy-analytics, family: energy,       state: code-written, version: 0.1.0, use: add-on, data: derived, requires: [energy-markets], language: python, about: "Statistics on the energy-markets tables: price profile, volatility, hub correlation, price duration, mix share, load-price fit, storage band; the first module written entirely in Python"}
   - {id: it-operations,    family: operations,    state: built, version: 0.1.0, use: shell,  data: customer+synthetic, requires: [],                  optional: [geography], about: "Services, hosts, incidents, changes, service levels, cloud cost, capacity of a Drishti install"}
   - {id: retail-sales,     family: retail,        state: built, version: 0.1.0, use: shell,  data: customer+synthetic, requires: [geography],          about: "Sales, baskets, stores, products, promotions, stock; like-for-like"}
   # Moves from the framework after i9f (pure move)

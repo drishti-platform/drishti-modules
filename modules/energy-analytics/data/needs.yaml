@@ -1,0 +1,16 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# What the module reads: kinds and contract ranges of the energy-markets module, never where they live (the site binds them).
+needs:
+  - {kind: energy-hub, contract: ">=1.0 <2", required: true}
+  - {kind: power-price, contract: ">=1.0 <2", required: true}
+  - {kind: power-load, contract: ">=1.0 <2", required: true}
+  - {kind: generation-mix, contract: ">=1.0 <2", required: true}
+  - {kind: gas-storage, contract: ">=1.0 <2", required: true}

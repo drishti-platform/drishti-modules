@@ -1,0 +1,38 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.energy_load_price_fit
+version: "1.0.0"
+title: "Energy analytics: load price fit"
+description: Load against price by hub and month.
+tags: [energy-analytics]
+from:
+  kind: load-price-fit
+columns:
+  HUB_ID:
+    path: $.HUB_ID
+    type: string
+  MONTH:
+    path: $.MONTH
+    type: string
+  SLOPE:
+    path: $.SLOPE
+    type: decimal
+    format: price2
+  R_SQUARED:
+    path: $.R_SQUARED
+    type: decimal
+    format: price2
+  OBSERVATIONS:
+    path: $.OBSERVATIONS
+    type: integer
+refresh:
+  on-load: true
+materialize: on-load
