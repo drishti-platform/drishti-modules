@@ -1,0 +1,87 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's pages (a Sutra page per kind, under /m/retail-sales/), its menu entries, Home cards and the API calls its pages may make.
+format: 2
+module: retail-sales
+title: Retail sales
+routes:
+- id: rsto
+  path: /retail-sales/store/{id}
+  sutra: retail-sales/store
+  function: RSTO
+  title: Store
+- id: rprd
+  path: /retail-sales/product/{id}
+  sutra: retail-sales/product
+  function: RPRD
+  title: Product
+- id: rcus
+  path: /retail-sales/customer/{id}
+  sutra: retail-sales/customer
+  function: RCUS
+  title: Customer
+- id: rsal
+  path: /retail-sales/sales-line/{id}
+  sutra: retail-sales/sales-line
+  function: RSAL
+  title: Sales line
+- id: rprm
+  path: /retail-sales/promotion/{id}
+  sutra: retail-sales/promotion
+  function: RPRM
+  title: Promotion
+- id: rstk
+  path: /retail-sales/stock-position/{id}
+  sutra: retail-sales/stock-position
+  function: RSTK
+  title: Stock position
+- id: rcal
+  path: /retail-sales/retail-calendar/{id}
+  sutra: retail-sales/retail-calendar
+  function: RCAL
+  title: Retail calendar
+menus:
+- menu: retail-sales
+  label: Store
+  route: rsto
+  params:
+    id: RSTO-0002
+  icon: shop
+  desc: 'A store or an online channel: where sales happen.'
+- menu: retail-sales
+  label: Product
+  route: rprd
+  params:
+    id: RPRD-100001
+  icon: box-seam
+  desc: A stock-keeping unit with its three-level category.
+- menu: retail-sales
+  label: Promotion
+  route: rprm
+  params:
+    id: RPRM-0001
+  icon: tag
+  desc: A promotion and what it applies to.
+home:
+  cards:
+  - title: Retail home
+    route: rsto
+    params:
+      id: RSTO-0002
+    cmd: RSTO RSTO-0002
+api:
+  proxy:
+  - GET /about
+  - GET /commands
+in-context:
+  /m/retail-sales/customer/{id}: a customer link from a sales page
+  /m/retail-sales/sales-line/{id}: a sales line link from a sales page
+  /m/retail-sales/stock-position/{id}: a stock position link from a sales page
+  /m/retail-sales/retail-calendar/{id}: a retail calendar link from a sales page

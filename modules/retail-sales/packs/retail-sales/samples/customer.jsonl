@@ -1,0 +1,5 @@
+{"CUSTOMER_ID":"RCUS-000001","LOYALTY_TIER":"platinum","JOINED_ON":"2023-09-16","HOME_STORE_ID":"RSTO-0005","AGE_BAND":"25-34","business_date":"2026-11-24","source":"synthetic"}
+{"CUSTOMER_ID":"RCUS-000002","LOYALTY_TIER":"silver","JOINED_ON":"2023-04-22","HOME_STORE_ID":"RSTO-0005","AGE_BAND":"45-54","business_date":"2026-11-24","source":"synthetic"}
+{"CUSTOMER_ID":"RCUS-000003","LOYALTY_TIER":"gold","JOINED_ON":"2026-04-20","HOME_STORE_ID":"RSTO-0006","AGE_BAND":"55-64","business_date":"2026-11-24","source":"synthetic"}
+{"CUSTOMER_ID":"RCUS-000004","LOYALTY_TIER":"gold","JOINED_ON":"2020-06-19","HOME_STORE_ID":"RSTO-0005","AGE_BAND":"55-64","business_date":"2026-11-24","source":"synthetic"}
+{"CUSTOMER_ID":"RCUS-000005","LOYALTY_TIER":"platinum","JOINED_ON":"2022-01-08","HOME_STORE_ID":"RSTO-0004","AGE_BAND":"45-54","business_date":"2026-11-24","source":"synthetic"}

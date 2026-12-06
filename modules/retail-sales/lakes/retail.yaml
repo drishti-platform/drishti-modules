@@ -1,0 +1,104 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The retail lake of the retail-sales module: tables only. The location is the site's: a [lake.retail] section of the app's .ini (lake.root); nothing is fixed here.
+lake: retail
+format: delta
+root: ${lake.root}
+defaults:
+  load-mode: append
+tables:
+  retail.store:
+    uri: ${lake.root}/retail/store
+    format: delta
+    contract: store@1
+    id: STORE_ID
+    promote:
+    - NAME
+    - FORMAT
+    - COUNTRY_ISO2
+    - ADMIN1_ISO
+    - OPENED_ON
+    - CLOSED_ON
+    - COMPARABLE_FROM
+    retention: 30
+  retail.product:
+    uri: ${lake.root}/retail/product
+    format: delta
+    contract: product@1
+    id: SKU
+    promote:
+    - NAME
+    - BRAND
+    - CATEGORY_L1
+    - CATEGORY_L2
+    - CATEGORY_L3
+    - LIST_PRICE
+    retention: 30
+  retail.customer:
+    uri: ${lake.root}/retail/customer
+    format: delta
+    contract: customer@1
+    id: CUSTOMER_ID
+    promote:
+    - LOYALTY_TIER
+    - HOME_STORE_ID
+    - AGE_BAND
+    retention: 30
+  retail.sales-line:
+    uri: ${lake.root}/retail/sales-line
+    format: delta
+    contract: sales-line@1
+    id: ROW_ID
+    promote:
+    - TXN_ID
+    - STORE_ID
+    - SKU
+    - SALE_DATE
+    - CHANNEL
+    - QTY
+    - NET_AMOUNT
+    - PROMO_ID
+    retention: 800
+  retail.promotion:
+    uri: ${lake.root}/retail/promotion
+    format: delta
+    contract: promotion@1
+    id: PROMO_ID
+    promote:
+    - NAME
+    - MECHANIC
+    - START_DATE
+    - END_DATE
+    - SCOPE_TYPE
+    retention: 30
+  retail.stock-position:
+    uri: ${lake.root}/retail/stock-position
+    format: delta
+    contract: stock-position@1
+    id: ROW_ID
+    promote:
+    - STORE_ID
+    - SKU
+    - SNAPSHOT_DATE
+    - ON_HAND
+    - IS_OUT_OF_STOCK
+    retention: 400
+  retail.retail-calendar:
+    uri: ${lake.root}/retail/retail-calendar
+    format: delta
+    contract: retail-calendar@1
+    id: CAL_DATE
+    promote:
+    - FISCAL_YEAR
+    - FISCAL_PERIOD
+    - FISCAL_WEEK
+    - SAME_DAY_LAST_YEAR
+    - SAME_DAY_NEXT_YEAR
+    retention: 30

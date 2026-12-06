@@ -1,0 +1,113 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: retail-calendar
+mnemonic: RCAL
+pack: retail-sales
+version: '1.0'
+class: fundamental
+status: active
+title: Retail calendar
+description: Calendar days with fiscal period and the like-for-like comparators.
+source: Synthetic generator (seeded); a customer's till and stock exports in the same shape
+grain: One row per calendar date, keyed by CAL_DATE.
+key: &id001
+- CAL_DATE
+dated-by: business_date
+cadence:
+  frequency: static
+  due: annual
+binding-hint:
+  lake-table: retail.retail-calendar
+  test-data:
+  - data/testdata/retail/retail-calendar
+fields:
+- name: CAL_DATE
+  type: date
+  presence: required
+  description: The date.
+  example: '2026-11-28'
+- name: DAY_OF_WEEK
+  type: integer
+  presence: required
+  description: 1 (Monday) to 7 (Sunday).
+  example: 6
+- name: ISO_WEEK
+  type: integer
+  presence: required
+  description: ISO week number.
+  example: 48
+- name: MONTH
+  type: integer
+  presence: required
+  description: Calendar month.
+  example: 11
+- name: FISCAL_YEAR
+  type: integer
+  presence: required
+  description: Fiscal year, from the fiscal-year-start setting.
+  example: 2026
+- name: FISCAL_PERIOD
+  type: integer
+  presence: required
+  description: Fiscal period (month) of the fiscal year, 1 to 12.
+  example: 10
+- name: FISCAL_WEEK
+  type: integer
+  presence: required
+  description: Fiscal week of the fiscal year.
+  example: 43
+- name: SAME_DAY_LAST_YEAR
+  type: date
+  presence: required
+  description: 'The date 364 days earlier (weekday aligned): the like-for-like comparator.'
+  example: '2025-11-29'
+- name: SAME_DAY_NEXT_YEAR
+  type: date
+  presence: required
+  description: The date 364 days later (weekday aligned).
+  example: '2027-11-27'
+- name: IS_HOLIDAY
+  type: boolean
+  presence: required
+  description: A holiday in the module's country list.
+  example: false
+- name: HOLIDAY_NAME
+  type: text
+  presence: optional
+  description: Name of the holiday.
+- name: business_date
+  type: date
+  presence: required
+  description: The business date the row belongs to; the partition column of the lake table.
+  example: '2026-11-30'
+- name: source
+  type: text
+  presence: optional
+  description: Where the row came from (for example synthetic, or the customer's system).
+  example: synthetic
+validation:
+- rule: required
+  fields:
+  - CAL_DATE
+  - DAY_OF_WEEK
+  - ISO_WEEK
+  - MONTH
+  - FISCAL_YEAR
+  - FISCAL_PERIOD
+  - FISCAL_WEEK
+  - SAME_DAY_LAST_YEAR
+  - SAME_DAY_NEXT_YEAR
+  - IS_HOLIDAY
+  - business_date
+- rule: unique
+  key: *id001
+  per: business_date
+review:
+- Built from the module's DATA_GUIDE; check each field against the first real export before release.

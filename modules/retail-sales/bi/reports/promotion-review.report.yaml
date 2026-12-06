@@ -1,0 +1,93 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Report promotion-review: bound to the retail-sales model.
+rachana: 2
+report: promotion-review
+version: 1
+title: Promotion review
+description: What was sold on promotion and what it cost in discount, from the supplied sales.
+sample: true
+endorsement: promoted
+tags:
+- retail
+model: retail-sales@1
+theme:
+  palette: default
+pages:
+- id: promotions
+  title: Promotion review
+  visuals:
+  - id: ps
+    type: card
+    title: Promotion sales
+    at:
+      x: 0
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Promotion sales
+  - id: psh
+    type: card
+    title: Promotion share
+    at:
+      x: 2
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Promotion share
+  - id: dc
+    type: card
+    title: Discount
+    at:
+      x: 4
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Discount
+  - id: mech
+    type: bar
+    title: Discount by mechanic
+    at:
+      x: 0
+      y: 2
+      w: 6
+      h: 8
+    wells:
+      axis:
+      - promotions.MECHANIC
+      values:
+      - Discount
+      - Promotion sales
+    alt: Bars of discount and promotion sales by mechanic
+  - id: ptab
+    type: table
+    title: Promotions
+    at:
+      x: 6
+      y: 2
+      w: 6
+      h: 8
+    wells:
+      columns:
+      - promotions.NAME
+      - promotions.MECHANIC
+      - Promotion sales
+      - Discount
+      - Units
+    sort:
+      by: Promotion sales
+      desc: true
+    limit: 100

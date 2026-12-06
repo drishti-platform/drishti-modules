@@ -1,0 +1,82 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Report stock-out-list: bound to the retail-sales model.
+rachana: 2
+report: stock-out-list
+version: 1
+title: Stock-out list
+description: Out-of-stock positions by store and product.
+sample: true
+endorsement: promoted
+tags:
+- retail
+model: retail-sales@1
+theme:
+  palette: default
+pages:
+- id: stock
+  title: Stock-out list
+  visuals:
+  - id: oh
+    type: card
+    title: On hand
+    at:
+      x: 0
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - On hand
+  - id: oos
+    type: card
+    title: Out-of-stock lines
+    at:
+      x: 2
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Out-of-stock lines
+  - id: rate
+    type: card
+    title: Stock-out rate
+    at:
+      x: 4
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Stock-out rate
+  - id: ostab
+    type: table
+    title: Stock-outs by store and product
+    at:
+      x: 0
+      y: 2
+      w: 12
+      h: 10
+    wells:
+      columns:
+      - stores.NAME
+      - products.NAME
+      - products.CATEGORY_L1
+      - Out-of-stock lines
+      - On hand
+    filters:
+    - field: stock.IS_OUT_OF_STOCK
+      op: eq
+      value: true
+    sort:
+      by: Out-of-stock lines
+      desc: true
+    limit: 250

@@ -1,0 +1,74 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's Home panels: each a table over a BI table of the module, read as the person (docs/architecture/ROLE_HOME_SUTRAS.md section 7 of the framework).
+panels:
+  retail-stores:
+    place:
+      rows: 8
+    sutra:
+      kind: table
+      title: Stores
+      search: false
+      source:
+        table: retail.store_dim
+        limit: 50
+      empty: No stores are loaded
+      columns:
+      - label: Store
+        bind: '@.STORE_ID'
+      - label: Name
+        bind: '@.NAME'
+      - label: Format
+        bind: '@.FORMAT'
+      - label: Region
+        bind: '@.ADMIN1_ISO'
+  retail-promotions:
+    place:
+      rows: 8
+    sutra:
+      kind: table
+      title: Promotions
+      search: false
+      source:
+        table: retail.promo_dim
+        limit: 50
+      empty: No promotions are loaded
+      columns:
+      - label: Promotion
+        bind: '@.PROMO_ID'
+      - label: Name
+        bind: '@.NAME'
+      - label: Mechanic
+        bind: '@.MECHANIC'
+      - label: From
+        bind: '@.START_DATE'
+      - label: To
+        bind: '@.END_DATE'
+  retail-stock-outs:
+    place:
+      rows: 8
+    sutra:
+      kind: table
+      title: Stock-outs
+      search: false
+      source:
+        table: retail.stock_fact
+        limit: 50
+        where: '@.IS_OUT_OF_STOCK == true'
+      empty: No product is out of stock
+      columns:
+      - label: Store
+        bind: '@.STORE_ID'
+      - label: Product
+        bind: '@.SKU'
+      - label: Date
+        bind: '@.SNAPSHOT_DATE'
+      - label: On order
+        bind: '@.ON_ORDER'

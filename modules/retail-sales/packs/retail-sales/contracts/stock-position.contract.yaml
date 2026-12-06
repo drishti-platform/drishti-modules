@@ -1,0 +1,110 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: stock-position
+mnemonic: RSTK
+pack: retail-sales
+version: '1.0'
+class: fundamental
+status: active
+title: Stock position
+description: Closing stock of a product in a store on a day.
+source: Synthetic generator (seeded); a customer's till and stock exports in the same shape
+grain: One row per store, SKU and snapshot date.
+key:
+- STORE_ID
+- SKU
+- SNAPSHOT_DATE
+id-pattern:
+- ^RSTK-
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: end of trading day
+binding-hint:
+  lake-table: retail.stock-position
+  test-data:
+  - data/testdata/retail/stock-position
+fields:
+- name: ROW_ID
+  type: id
+  presence: required
+  description: 'The loader''s row id: RSTK-, store, SKU and snapshot date joined with hyphens.'
+  pattern: ^RSTK-
+  example: RSTK-0042-104522-20261128
+- name: STORE_ID
+  type: id
+  presence: required
+  description: The store.
+  link: store
+- name: SKU
+  type: id
+  presence: required
+  description: The product.
+  link: product
+- name: SNAPSHOT_DATE
+  type: date
+  presence: required
+  description: Equals business_date.
+- name: ON_HAND
+  type: amount
+  presence: required
+  description: Units at close.
+  unit: units
+  example: 14.0
+- name: ON_ORDER
+  type: amount
+  presence: optional
+  description: Units on order.
+  unit: units
+- name: IS_OUT_OF_STOCK
+  type: boolean
+  presence: required
+  description: As supplied.
+  example: false
+- name: business_date
+  type: date
+  presence: required
+  description: The business date the row belongs to; the partition column of the lake table.
+  example: '2026-11-30'
+- name: source
+  type: text
+  presence: optional
+  description: Where the row came from (for example synthetic, or the customer's system).
+  example: synthetic
+links:
+- field: STORE_ID
+  kind: store
+- field: SKU
+  kind: product
+validation:
+- rule: required
+  fields:
+  - ROW_ID
+  - STORE_ID
+  - SKU
+  - SNAPSHOT_DATE
+  - ON_HAND
+  - IS_OUT_OF_STOCK
+  - business_date
+- rule: unique
+  key:
+  - ROW_ID
+  per: business_date
+- rule: pattern
+  field: ROW_ID
+  pattern: ^RSTK-
+- rule: link
+  field: STORE_ID
+  kind: store
+- rule: link
+  field: SKU
+  kind: product
+review:
+- Built from the module's DATA_GUIDE; check each field against the first real export before release.

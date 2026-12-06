@@ -1,0 +1,56 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The Retail Home (landing: home:retail). Panels are defined in retail.panels.yaml.
+home: retail
+title: Retail
+description: Stores, the promotions running, stock-outs, what loaded and what needs attention
+modules:
+- retail-sales
+template: home@1
+arrange: allow
+measures: retail.measures.yaml
+layout: board
+layouts:
+  board:
+    columns:
+    - 5
+    - 4
+    - 3
+    areas:
+    - stores promos attention
+    - stockouts promos freshness
+    - days days visit
+    large:
+      columns:
+      - 5
+      - 4
+      - 3
+      - 4
+      areas:
+      - stores promos attention visit
+      - stockouts promos freshness visit
+      - days days days days
+    panels:
+      stores:
+      - retail-stores
+      promos:
+      - retail-promotions
+      attention:
+      - exceptions
+      - needs
+      stockouts:
+      - retail-stock-outs
+      freshness:
+      - health
+      days:
+      - table-days
+      visit:
+      - activity
+      - watchlist

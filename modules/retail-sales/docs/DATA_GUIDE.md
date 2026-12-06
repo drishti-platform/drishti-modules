@@ -10,12 +10,13 @@
 -->
 # retail-sales: data guide
 
-> **Planned design.** General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in
+> **Built in version 0.1.0** (contracts, generator, loader wrapper, sample, BI tables). General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in
 > [../../../docs/DATA_CONVENTIONS.md](../../../docs/DATA_CONVENTIONS.md).
 
-**Domain folder:** `retail`. **Lake tables:** `retail.store`, `retail.product`, `retail.customer`, `retail.sales-line`,
+**Domain folder:** `retail`. File names follow the framework's loader rule: `<kind>.<YYYY-MM-DD>.jsonl.gz` (the table name, then the business date). **Lake tables:** `retail.store`, `retail.product`, `retail.customer`, `retail.sales-line`,
 `retail.promotion`, `retail.stock-position`, `retail.retail-calendar`.
-Presence: R required, O optional. System columns on every table: `business_date`, `source`, `loaded_at`.
+Presence: R required, O optional. System columns on every table: `business_date`, `source`, `loaded_at` (the loader writes `loaded_at`). In the contract files a flag is the type `boolean`, a code is `text` with its `enum`.
+**Row id.** The loader keeps one row per id, so a kind whose key has several columns (`sales-line`, `stock-position`) carries `ROW_ID`, the key columns joined with hyphens, as its lake id.
 
 ## store (reference, dated snapshot; key STORE_ID; id `RSTO-<number>`)
 
@@ -31,6 +32,7 @@ Presence: R required, O optional. System columns on every table: `business_date`
 | LAT, LON | amount | O | |
 | SELLING_AREA_M2 | amount | O | |
 | OPENED_ON, CLOSED_ON | date | R, O | trading window (drives like-for-like) |
+| COMPARABLE_FROM | date | O | first date the store counts as comparable: `OPENED_ON` plus `like-for-like-min-trading-days` (set by the loader when the supplier gives none) |
 | REGION_MANAGER | text | O | for row rules |
 
 ## product (reference, dated snapshot; key SKU; id `RPRD-<number>`)
@@ -62,12 +64,13 @@ No names, addresses or contact data exist in this kind.
 
 | Column | Type | Presence | Meaning |
 |---|---|---|---|
+| ROW_ID | id | R | the loader's row id: `TXN_ID`-`LINE_NO` |
 | TXN_ID | id | R | basket (transaction) id, `RSAL-` + store + date + number |
 | LINE_NO | integer | R | position in the basket |
 | STORE_ID | id | R | link |
 | SKU | id | R | link |
 | CUSTOMER_ID | id | O | link (null for anonymous baskets) |
-| SALE_TS | timestamp | R | local store time |
+| SALE_TS | timestamp | R | local store time with its UTC offset |
 | SALE_DATE | date | R | equals `business_date` |
 | CHANNEL | code | R | `store`, `online`, `click_collect` |
 | QTY | amount | R | negative for a return |
@@ -95,6 +98,7 @@ A **basket** is the set of lines sharing TXN_ID (a model grouping, not a stored 
 
 | Column | Type | Presence | Meaning |
 |---|---|---|---|
+| ROW_ID | id | R | the loader's row id: `RSTK-` store, SKU and date |
 | STORE_ID, SKU | id | R | links |
 | SNAPSHOT_DATE | date | R | equals `business_date` |
 | ON_HAND | amount | R | units at close |
@@ -109,6 +113,7 @@ A **basket** is the set of lines sharing TXN_ID (a model grouping, not a stored 
 | DAY_OF_WEEK, ISO_WEEK, MONTH | integer | R | |
 | FISCAL_YEAR, FISCAL_PERIOD, FISCAL_WEEK | integer | R | from the `fiscal-year-start` setting |
 | SAME_DAY_LAST_YEAR | date | R | the date 364 days earlier (weekday aligned), the like-for-like comparator |
+| SAME_DAY_NEXT_YEAR | date | R | the date 364 days later (weekday aligned); marks last year's rows of stores that are comparable this year |
 | IS_HOLIDAY, HOLIDAY_NAME | flag, text | R, O | by country list kept in the module |
 
 ## Keys, partitioning, history and contracts
@@ -121,7 +126,9 @@ A **basket** is the set of lines sharing TXN_ID (a model grouping, not a stored 
 - **Contracts** (class `fundamental`): `NET_AMOUNT = GROSS_AMOUNT - DISCOUNT_AMOUNT` within a cent (review point, not a rejection);
   `QTY` non-zero; every `STORE_ID`, `SKU`, `PROMO_ID` exists in its reference kind (relationship check, reported); `SALE_DATE`
   inside the store's trading window.
-- **Like-for-like and baskets** are model measures over these tables, defined in the BI model, not stored columns.
+- **Like-for-like and baskets** are model measures over these tables, defined in the BI model (`bi/tables/retail/retail-sales.model.yaml`), not stored columns. The model
+  flags each sales line from `store.COMPARABLE_FROM` and the calendar's `SAME_DAY_NEXT_YEAR` and filters comparable stores in `LFL sales`, `LFL sales last year` and `LFL growth`.
+  *Planned:* the `Sales last year` measure shifts one calendar year (`same_period_last_year`); aligning it to the weekday comparator needs calendar-driven time intelligence.
 
 ## Joins to other modules
 
@@ -132,26 +139,30 @@ A **basket** is the set of lines sharing TXN_ID (a model grouping, not a stored 
 
 ## Sources and refresh
 
-Synthetic only: `tools/gen_retail_sample.py` (seeded, JSONL out; profiles below). A customer who loads real data supplies JSONL
+Synthetic only: `tools/gen_retail_sample.py` (seeded, JSONL out; profiles below; the output folder is `--out` or `DRISHTI_RETAIL_OUT`), checked by `tools/verify_data.py` and loaded by `tools/build_lake.py`. A customer who loads real data supplies JSONL
 for the same kinds from their own systems; CSV is accepted on its deprecation path and converted to JSONL.
 
 ## Loading
 
-Generator writes `${module.dir}/data/testdata/retail/<kind>/<YYYY-MM-DD>.jsonl.gz`; `module data retail-sales build` loads Delta
-`retail.<kind>` under the named lake; the pack's delta connector (layout columns `business_date`, `STORE_ID`) serves them; tested
+Generator writes `${module.dir}/data/testdata/retail/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; `tools/build_lake.py` (planned framework form: `module data retail-sales build`) loads Delta
+`retail.<kind>` under the named lake (document rows with the promoted columns of `lakes/retail.yaml`); the pack's delta connector (layout columns `business_date`, `STORE_ID`) serves them; tested
 with the demo connector off. Example (`sales-line`):
 
 ```json
-{"TXN_ID":"RSAL-0042-20261128-000731","LINE_NO":2,"STORE_ID":"RSTO-0042","SKU":"RPRD-104522","SALE_TS":"2026-11-28T11:42:10","SALE_DATE":"2026-11-28","CHANNEL":"store","QTY":2,"GROSS_AMOUNT":7.98,"DISCOUNT_AMOUNT":0.80,"NET_AMOUNT":7.18,"PROMO_ID":"RPRM-0031","CURRENCY":"USD","business_date":"2026-11-28","source":"synthetic"}
+{"ROW_ID":"RSAL-0042-20261128-000731-2","TXN_ID":"RSAL-0042-20261128-000731","LINE_NO":2,"STORE_ID":"RSTO-0042","SKU":"RPRD-104522","SALE_TS":"2026-11-28T11:42:10-05:00","SALE_DATE":"2026-11-28","CHANNEL":"store","QTY":2,"GROSS_AMOUNT":7.98,"DISCOUNT_AMOUNT":0.80,"NET_AMOUNT":7.18,"PROMO_ID":"RPRM-0031","CURRENCY":"USD","business_date":"2026-11-28","source":"synthetic"}
 ```
 
 ## Sample data plan, public versus internal
 
+Each profile generates a **current window** of days ending 2026-11-30 and, for like-for-like, a **prior window** of 7 days 364 days earlier. The reference
+kinds are dated snapshots at the start of each window.
+
 | Profile | Stores | SKUs | Customers | Days | Sales lines | Committed |
 |---|---|---|---|---|---|---|
-| small (tests, tutorials) | 40 | 1,500 | 5,000 | 28 | about 300K | yes, about 10 MB compressed |
-| standard (demo) | 200 | 5,000 | 50,000 | 90 | about 6M | no, generated on demand |
-| large (benchmarks) | 600 | 20,000 | 500,000 | 365 | tens of millions | no, never on a laptop; run once, on a lane that allows heavy jobs |
+| sample (tests, tutorials, the repository) | 6 | 60 | 200 | 7 + 7 prior | 3,996 (stock 1,920) | yes: 236 KB; every table under 10,000 rows |
+| small | 40 | 1,500 | 5,000 | 28 + 7 prior | about 300K | no, generated on demand |
+| standard (demo) | 200 | 5,000 | 50,000 | 90 + 7 prior | about 6M | no, generated on demand |
+| large (benchmarks) | 600 | 20,000 | 500,000 | 365 + 7 prior | tens of millions | no, never on a laptop; run once, on a lane that allows heavy jobs |
 
 Stores are placed in real countries and admin-1 regions using geography keys (US, CA, GB by default). Everything is **synthetic**;
 nothing is public data or internal-only. Customer exports a site loads are the customer's and never committed.

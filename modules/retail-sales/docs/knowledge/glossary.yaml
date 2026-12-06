@@ -1,0 +1,75 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's glossary, in the kernel's format (term, name, synonyms, domain, meaning, command). WHAT <term> opens an entry.
+domains:
+  retail:
+    page: retail.md
+    title: Retail sales
+terms:
+- term: basket
+  name: transaction
+  synonyms:
+  - transaction
+  - txn
+  meaning: 'The sales lines that share one TXN_ID: one customer''s purchase. A basket is a grouping in the model, not a stored table.'
+  command: RSAL
+  domain: retail
+- term: units per transaction
+  synonyms:
+  - upt
+  - items per basket
+  meaning: Units sold divided by the number of baskets.
+  command: RSAL
+  domain: retail
+- term: like-for-like
+  name: like-for-like growth
+  synonyms:
+  - lfl
+  - comparable sales
+  - same-store sales
+  meaning: 'Sales growth over comparable stores only: stores that traded for the whole of both periods and for the minimum number of trading days.
+    An aggregation of supplied sales, not a forecast.'
+  command: RSTO
+  domain: retail
+- term: comparable store
+  synonyms:
+  - comp store
+  - mature store
+  meaning: A store open for at least the like-for-like minimum trading days (default 364); its COMPARABLE_FROM date says from when.
+  command: RSTO
+  domain: retail
+- term: markdown
+  synonyms:
+  - discount
+  - price reduction
+  meaning: 'The discount taken on a sales line: DISCOUNT_AMOUNT, the difference between gross and net.'
+  command: RSAL
+  domain: retail
+- term: cover
+  name: stock cover
+  synonyms:
+  - days of cover
+  meaning: How long on-hand stock lasts at the recent sales rate. Shown from supplied stock and sales, never forecast.
+  command: RSTK
+  domain: retail
+- term: out of stock
+  synonyms:
+  - stock-out
+  - oos
+  meaning: A store and product with nothing on hand at close (IS_OUT_OF_STOCK, as supplied).
+  command: RSTK where IS_OUT_OF_STOCK == true
+  domain: retail
+- term: promotion uplift
+  synonyms:
+  - promo uplift
+  meaning: 'In this module only what the supplied sales show: sales on promotion against the same products off promotion. No model estimates what
+    would have sold otherwise.'
+  command: RPRM
+  domain: retail

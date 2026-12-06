@@ -1,0 +1,47 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# BI table retail.promo_dim: read from the kind through the pack's delta connector. Edit here; `drishti.py tables check` verifies it.
+rachana: 3
+table: retail.promo_dim
+version: 1.0.0
+title: Promotions
+description: 'Promotions: the retail-sales module''s promotion kind as a BI table.'
+sample: true
+endorsement: promoted
+tags:
+- retail
+- retail-sales
+from:
+  kind: promotion
+keys:
+- PROMO_ID
+columns:
+  PROMO_ID:
+    path: $.PROMO_ID
+    type: string
+  NAME:
+    path: $.NAME
+    type: string
+  MECHANIC:
+    path: $.MECHANIC
+    type: string
+  SCOPE_TYPE:
+    path: $.SCOPE_TYPE
+    type: string
+  START_DATE:
+    path: $.START_DATE
+    type: date
+  END_DATE:
+    path: $.END_DATE
+    type: date
+  DISCOUNT_PCT:
+    path: $.DISCOUNT_PCT
+    type: decimal
+materialize: none

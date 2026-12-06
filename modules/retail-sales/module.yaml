@@ -1,0 +1,93 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The retail-sales module's manifest (docs/architecture/KERNEL_AND_MODULES.md section 3.3 of the framework). Version 0.1.0 is the first build; see README.md for what is built and what is planned.
+# commands: documents the command words, CLI group, functions and API endpoints (README and GUIDE, COMMANDS).
+format: 1
+id: retail-sales
+version: 0.1.0
+title: Retail sales
+about: Sales lines and baskets, stores, products, customers, promotions, stock positions and the retail calendar, with like-for-like growth. All
+  data is synthetic; figures are aggregations of the supplied sales, never forecasts or prices.
+domain: retail
+origin: first-party
+publisher:
+  id: drishti
+  name: Ashutosh Sinha
+licence:
+  feature: retail-sales
+kernel: '>=0.7 <1.0'
+rachana: '>=1.0'
+contracts: '>=1.0'
+plugin-api: '>=2.0'
+elements: '>=3.6 <4'
+landing: home:retail
+requires:
+  geography: '>=0.1 <1'
+provides:
+  kinds:
+    retail-sales:
+    - store
+    - product
+    - customer
+    - sales-line
+    - promotion
+    - stock-position
+    - retail-calendar
+packs:
+  folder: packs
+  list:
+  - retail-sales
+data:
+  needs: data/needs.yaml
+java:
+  jars:
+  - drishti-retail-sales.jar
+  lib: []
+  entry: com.ash.drishti.modules.retailsales.RetailSalesModule
+  spring:
+  - com.ash.drishti.modules.retailsales.ModuleConfig
+api:
+  prefix: retail-sales
+console:
+  plugin: console/plugin.yaml
+functions:
+- RSTO
+- RPRD
+- RCUS
+- RSAL
+- RPRM
+- RSTK
+- RCAL
+cli:
+- cli/retailcli.py
+lenses: lenses/retail.yaml
+bi:
+  folders:
+  - bi
+docs:
+  readme: README.md
+  help: docs/help.yaml
+  guides:
+  - docs/GUIDE.md
+  - docs/DATA_GUIDE.md
+  glossary: docs/knowledge/glossary.yaml
+commands:
+  words: RSTO RPRD RCUS RSAL RPRM RSTK RCAL (each a kind's page and search word)
+  cli: retail
+  functions:
+  - retail_growth
+  - retail_lfl_flag
+  - retail_basket_value
+  api:
+  - GET /api/v1/retail-sales/about
+  - GET /api/v1/retail-sales/commands
+  mcp: none in 0.1.0
+resources:
+  memory-mb: 64

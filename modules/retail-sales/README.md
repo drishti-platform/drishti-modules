@@ -13,7 +13,9 @@
 Sales, baskets, stores, products, promotions and stock, with like-for-like. The showcase everyone understands, and the proof that
 "BI-like on any domain" works: a full model, map boards, a lens and a home, from synthetic data.
 
-> **Status: planned (documents only).** Target first version `0.1.0`. Nothing here is built.
+> **Status: version 0.1.0, coded (first build).** The module's content, commands and synthetic data are written and its static checks
+> pass; the Maven project compiles against the framework's pinned SDK (see Status for the exact results). Full testing on a running
+> server comes later, so items marked *planned* below are not built.
 
 ## What it is
 
@@ -23,43 +25,118 @@ module that exercises the framework's BI, pivot and maps most fully. No forecast
 
 ## What it contributes
 
-| Part | Content |
+| Part | Content | State |
+|---|---|---|
+| Pack and kinds | pack `retail-sales`, domain `retail`: `store`, `product`, `customer`, `sales-line`, `promotion`, `stock-position`, `retail-calendar`; a contract and a Sutra page for each | built |
+| Mnemonics | `RSTO`, `RPRD`, `RCUS`, `RSAL`, `RPRM`, `RSTK`, `RCAL` | built |
+| Lens and Home | the Retail lens (`lenses/retail.yaml`); the Retail Home (`homes/retail/`): stores, promotions running, stock-outs, what loaded and what needs attention | built; KPI tiles with today-against-last-year need a measure source (an engine), *planned* |
+| BI model and tables | model `retail-sales` (facts: sales line, stock; dimensions: store, product, customer, calendar, promotion), 7 tables in `bi/tables/retail/`, 21 measures, 4 hierarchies | built |
+| BI reports | weekly trading, promotion review, stock-out list (`bi/reports/`) | built |
+| Console parts | pages for every kind, menu entries, Home card, pivot presets (`console/`), Knowledge page and glossary (`docs/knowledge/`) | built |
+| Console parts, richer | store map page, basket explorer and like-for-like waterfall as module pages | *planned* (the maps and charts are in the reports today) |
+| Server part | `RetailController` (`/api/v1/retail-sales/about`, `/commands`) and three Rachana functions; no engine | built |
+| Data | seeded generator, loader wrapper, verifier, committed sample (`data/testdata/retail/`, 236 KB) | built |
+
+## COMMANDS
+
+Everything the module adds to the command line, the command bar, Rachana and the API. Examples run against a server with the module installed
+and the sample loaded (GUIDE section 5).
+
+**Command-bar words (mnemonics).** Each opens a record's page; with `where` it searches the kind.
+
+| Word | Kind | Example |
+|---|---|---|
+| `RSTO` | store | `RSTO RSTO-0002` · `RSTO where COUNTRY_ISO2 == 'US'` |
+| `RPRD` | product | `RPRD RPRD-100001` · `RPRD where CATEGORY_L1 == 'Grocery'` |
+| `RCUS` | customer | `RCUS RCUS-000001` |
+| `RSAL` | sales line | `RSAL where STORE_ID == 'RSTO-0002' and SALE_DATE == '2026-11-28'` |
+| `RPRM` | promotion | `RPRM RPRM-0001` · `RPRM where MECHANIC == 'percent_off'` |
+| `RSTK` | stock position | `RSTK where IS_OUT_OF_STOCK == true` |
+| `RCAL` | retail calendar | `RCAL 2026-11-28` |
+
+**Command line (`python tools/drishti.py retail ...`, the module's `cli/retailcli.py`).** Reads the server's public API as the signed-in person.
+
+```
+python tools/drishti.py retail about
+python tools/drishti.py retail stores --country US --format super
+python tools/drishti.py retail products --category Grocery
+python tools/drishti.py retail promotions --mechanic percent_off
+python tools/drishti.py retail sales --store RSTO-0002 --date 2026-11-28 --limit 20
+python tools/drishti.py retail stock-outs --store RSTO-0002
+python tools/drishti.py retail show store RSTO-0002
+```
+
+Data tools (not part of the CLI group; they live in `tools/` and are never packed): `gen_retail_sample.py`, `build_lake.py`, `verify_data.py` (GUIDE section 5).
+`module data retail-sales generate|build|verify` is the planned framework form of the same three steps.
+
+**Rachana functions** (registered by the module's server part; they only do arithmetic on figures passed in):
+
+| Function | Meaning | Example |
+|---|---|---|
+| `retail_growth(current, prior)` | (current - prior) / prior; null when prior is zero | `retail_growth(1100, 1000)` is 0.1 |
+| `retail_lfl_flag(saleDate, comparableFrom)` | true when the sale date is on or after the store's comparable-from date | `retail_lfl_flag('2026-11-28', '2025-05-01')` |
+| `retail_basket_value(netAmount, baskets)` | net amount per basket | `retail_basket_value(7180, 410)` |
+
+**BI and pivot functions** used by the model's measures: `sum`, `distinct`, `ratio`, `calc(..., where = ...)`, `same_period_last_year`, `fiscal_ytd`
+(see the framework's FUNCTIONS guide). Pivot presets: `retail-sales-by-region-category`, `retail-promotion-view`, `retail-stock-cover`
+(`/pivot?preset=<name>`).
+
+**API endpoints** (the module's own, at `/api/v1/retail-sales/`; its pages reach them at `/m/retail-sales/api/` through the console's proxy):
+
+| Call | Answer |
 |---|---|
-| Pack and kinds | pack `retail-sales`, domain `retail`: `store`, `product`, `customer`, `sales-line`, `promotion`, `stock-position`, `retail-calendar` |
-| Mnemonics (planned) | `RSTO`, `RPRD`, `RCUS`, `RSAL`, `RPRM`, `RSTK`, `RCAL` |
-| Lenses and homes | the Retail lens; a Retail home: today against last year, top and bottom stores, category mix, promotions running, stock-outs |
-| BI models and reports | the full model "retail sales" (facts: sales line, stock; dimensions: store, product, customer, calendar, promotion; measures: sales, units, baskets, average basket, discount, like-for-like); reports: weekly trading, promotion review, stock-out list |
-| Console parts | store map (needs `geography`), basket explorer, like-for-like waterfall (built only from Drishti Elements) |
-| Pivot presets | sales by region and category; promotion uplift view; stock cover by store |
-| Engines | none |
-| Knowledge | glossary (basket, units per transaction, like-for-like, comparable store, markdown, cover) |
+| `GET /api/v1/retail-sales/about` | `{id, version, landing, kinds, status}` |
+| `GET /api/v1/retail-sales/commands` | `{words, cli, functions, api}`: this section as data |
+
+The module's data is read through the framework's generic calls, not module endpoints: `GET /api/v1/search?q=RSAL where STORE_ID == 'RSTO-0002'`,
+`GET /api/v1/entities/store/RSTO-0002/raw`, and the BI calls (`/api/v1/bi/models`, model `retail-sales`).
+
+**GenUI and MCP tools.** None in 0.1.0 (planned: a Retail tool pack for the MCP server: store search, sales by category for a date, like-for-like for a week).
 
 ## Dependencies
 
-- **Framework:** pinned SDK; delta connector; BI and pivot; Elements maps and charts; live tables optional for a live till feed.
-- **Required module:** `geography` (store location keys and the store map).
+- **Framework:** pinned SDK (`drishti-module-parent`); delta connector; BI and pivot; Elements maps and charts; live tables optional for a live till feed.
+- **Required module:** `geography` (store location keys: country and admin-1; the store map shades `ADMIN1_ISO`).
 - **Optional:** none.
+- **One way:** the module refers to the framework's published SDK only; the framework never refers to the module.
 
 ## Data sources
 
-All data is **synthetic**, from a seeded generator; real customer sales data is customer data and never committed. Calendar
-facts (week numbers, fiscal periods) are generated; public holidays used in the calendar are computed from simple published rules
-or entered by hand, not copied from a licensed dataset. No public source, nothing internal-only except any customer export a site
-loads. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
+All data is **synthetic**, from a seeded generator (`tools/gen_retail_sample.py`); real customer sales data is customer data and never committed.
+Calendar facts (week numbers, fiscal periods) are generated; the few holidays are entered by hand, not copied from a licensed dataset. No public
+source, nothing internal-only except any customer export a site loads. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
 
 ## Install
 
 Administrators install it (it pulls in `geography`); users activate it. See [docs/GUIDE.md](docs/GUIDE.md).
 
+## Layout
+
+```
+module.yaml  pom.xml  java/retail-sales/        manifest; Maven project (entry class, functions, API)
+packs/retail-sales/    pack.yaml, contracts/, sutras/, samples/, config/
+lakes/retail.yaml      lake tables (no location: the site's [lake.retail])
+bi/tables/retail/      7 BI tables and the model; bi/reports/  3 reports
+lenses/  homes/retail/  console/  cli/  docs/knowledge/  data/needs.yaml  tests/
+data/testdata/retail/  committed sample (JSONL, gzip)       tools/  generator, loader wrapper, verifier
+```
+
 ## Status
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE | written (planned design) |
-| Pack, contracts, generator, model | not started; fourth in build order |
+| README, GUIDE, DATA_GUIDE | written, kept in step with the code |
+| Pack, contracts (7), Sutras (7), lake file, needs | built; contracts pass the Lake contract checker |
+| Generator, loader wrapper, verifier, sample data | built; sample loads into Delta with the Lake Python loader; checks pass |
+| BI model, 7 tables, 3 reports | built; `drishti.py tables check` and a preview of the sales table pass |
+| Lens, Home, console plugin, pivot presets, glossary | built; not yet run on a server |
+| CLI group, functions, API | built; not yet run on a server |
+| Like-for-like prior period | the measure `Sales last year` shifts one calendar year (`same_period_last_year`); the weekday-aligned 364-day comparator (`SAME_DAY_LAST_YEAR`) is in the data and *planned* for the measure |
+| Module pages (store map, basket explorer, waterfall), KPI tiles, MCP tools | *planned* |
+| Full testing on a server, acceptance run, row rules | later |
 
-## Landing page (planned; framework support comes in i9f)
+## Landing page (framework support comes in i9f)
 
-`module.yaml` declares a `landing:` entry: the Sutra, route or Home that opens first for this module. Here: `landing: home:retail   # the Retail home`.
-`module retail-sales` (command line or the console's command box) and the UI module switcher open it. Both respect per-user activation and
-entitlements: a user who has not activated the module, or is not entitled to it, is told so and nothing opens.
+`module.yaml` declares `landing: home:retail`, the Home that opens first for this module. `module retail-sales` (command line or the console's
+command box) and the UI module switcher open it. Both respect per-user activation and entitlements: a user who has not activated the module, or
+is not entitled to it, is told so and nothing opens.
