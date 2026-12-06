@@ -1,0 +1,123 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the order-line kind (command SCOL).
+kind: order-line
+mnemonic: SCOL
+pack: supply-chain
+version: '1.0'
+class: transactional
+status: draft
+title: Order line
+description: "One line of an order with its promised and delivered dates and quantities."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per order-line per business date, keyed by ORDER_LINE_ID.
+key:
+- ORDER_LINE_ID
+id-pattern:
+- ^OL-
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: review
+binding-hint:
+  lake-table: supply-chain.order-line
+  test-data:
+  - data/testdata/supply-chain/order-line
+fields:
+- name: ORDER_LINE_ID
+  type: id
+  presence: required
+  description: "OL- with the order and line number."
+  example: "OL-PO1000-1"
+  pattern: "^OL-"
+- name: ORDER_ID
+  type: text
+  presence: required
+  description: "The customer order number."
+  example: "PO1000"
+- name: LINE_NO
+  type: integer
+  presence: required
+  description: "Line number."
+  example: 1
+- name: ORDER_TYPE
+  type: code
+  presence: required
+  description: "purchase, sales or transfer."
+  example: "purchase"
+- name: SUPPLIER_ID
+  type: id
+  presence: optional
+  description: "Supplier."
+  example: "SUP-0005"
+  link: "supplier"
+- name: ITEM_ID
+  type: id
+  presence: required
+  description: "Item."
+  example: "ITM-0313"
+  link: "item"
+- name: SHIP_FROM_NODE_ID
+  type: id
+  presence: required
+  description: "Origin node."
+  example: "ND-024"
+  link: "node"
+- name: SHIP_TO_NODE_ID
+  type: id
+  presence: required
+  description: "Destination node."
+  example: "ND-028"
+  link: "node"
+- name: ORDER_DATE
+  type: date
+  presence: required
+  description: "Date ordered."
+  example: "2026-10-31"
+- name: PROMISED_DATE
+  type: date
+  presence: optional
+  description: "Date committed; without it the line is not measurable for OTIF."
+  example: "2026-11-17"
+- name: ORDERED_QTY
+  type: amount
+  presence: required
+  description: "Quantity ordered."
+  example: 1000
+- name: DELIVERED_QTY
+  type: amount
+  presence: optional
+  description: "Quantity received, as supplied."
+  example: 1000
+- name: DELIVERED_DATE
+  type: date
+  presence: optional
+  description: "Date of the full or last receipt."
+  example: "2026-11-17"
+- name: STATUS
+  type: code
+  presence: required
+  description: "open, partial, delivered or cancelled."
+  example: "delivered"
+- name: UNIT_PRICE
+  type: amount
+  presence: optional
+  description: "Supplied price."
+  example: 6.77
+- name: PRICE_CCY
+  type: code
+  presence: optional
+  description: "Price currency."
+  example: "USD"
+- name: INCOTERM
+  type: code
+  presence: optional
+  description: "Incoterm."
+  example: "FOB"

@@ -1,0 +1,33 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.climate_corporate_emission
+version: 1.0.0
+title: "Climate and emissions: Corporate emissions"
+description: "Emissions a company reports for one year and scope, as supplied."
+endorsement: draft
+tags: [climate, corporate-emission]
+from: { kind: corporate-emission, connector: climate-store }
+columns:
+  CE_ID: { path: "$.CE_ID", type: string }
+  PARTY_ID: { path: "$.PARTY_ID", type: string }
+  PARTY_NAME: { path: "$.PARTY_NAME", type: string }
+  PERIOD_YEAR: { path: "$.PERIOD_YEAR", type: integer }
+  SCOPE: { path: "$.SCOPE", type: string }
+  SCOPE3_CATEGORY: { path: "$.SCOPE3_CATEGORY", type: integer }
+  EMISSIONS_TCO2E: { path: "$.EMISSIONS_TCO2E", type: decimal, format: amount2 }
+  ASSURANCE: { path: "$.ASSURANCE", type: string }
+  BOUNDARY_NOTE: { path: "$.BOUNDARY_NOTE", type: string }
+  REVENUE_AMOUNT: { path: "$.REVENUE_AMOUNT", type: decimal, format: amount2 }
+  REVENUE_CCY: { path: "$.REVENUE_CCY", type: string }
+  SECTOR: { path: "$.SECTOR", type: string }
+  COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
+refresh: { on-load: true }
+materialize: on-load

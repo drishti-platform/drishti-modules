@@ -1,0 +1,26 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's panel for the Home template: the first kind's rows, as supplied (the table is the module's BI table).
+panels:
+  summary:
+    tables: [ climate_emission_country ]
+    place: { rows: 12, open: "CLEC" }
+    sutra:
+      kind: table
+      title: "Country emissions · ${size($.climate_emission_country)}"
+      search: false
+      rows: "$.climate_emission_country"
+      empty: "No country emissions rows are loaded"
+      columns:
+        - { label: "Country Iso2", bind: "@.COUNTRY_ISO2" }
+        - { label: "Sector", bind: "@.SECTOR" }
+        - { label: "Gas", bind: "@.GAS" }
+        - { label: "Year", bind: "@.YEAR" }
+        - { label: "Emissions Kt", bind: "@.EMISSIONS_KT" }

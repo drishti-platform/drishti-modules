@@ -1,0 +1,117 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The public-finance module's manifest (docs/GUIDE.md): content (packs, lenses, homes, BI, console parts) and a thin Java entry; no server logic.
+format: 1
+id: public-finance
+version: 0.1.0
+title: Public finance
+about: "Government budgets, spending, debt and procurement awards from open-government sources, as published"
+domain: public-finance
+origin: first-party
+publisher:
+  id: drishti
+  name: Ashutosh Sinha
+licence:
+  feature: public-finance
+kernel: '>=0.2 <1.0'
+rachana: '>=1.0'
+contracts: '>=1.0'
+plugin-api: '>=2.0'
+elements: '>=3.6 <4'
+landing: home:public-finance-overview   # the Home that opens first for `module public-finance` and in the module switcher (framework support comes in i9f)
+optional:
+  economics: ">=1.0"
+  geography: ">=0.1 <1"
+provides:
+  kinds:
+    public-finance:
+    - jurisdiction
+    - budget-line
+    - spending
+    - debt
+    - award
+packs:
+  folder: packs
+  list:
+  - public-finance
+data:
+  needs: data/needs.yaml
+java:
+  jars:
+  - public-finance.jar
+  lib: []
+  entry: com.ash.drishti.modules.publicfinance.PublicFinanceModule
+api:
+  prefix: public-finance
+cli:
+- cli/public_finance_cli.py
+lenses: lenses/public-finance.yaml
+bi:
+  folders:
+  - bi
+commands:
+  words: PFJU PFBL PFSP PFDB PFAW (each a kind's page and search word); PFN opens the pack overview
+  cli: public-finance
+  functions: none
+  api: none (no server part; data is read through the framework's /api/v1/search)
+  mcp: none in 0.1.0
+console:
+  plugin: console/plugin.yaml
+  menus:
+  - id: public-finance
+    domain: public-finance
+    label: Public finance
+    icon: bank
+    subject: true
+    columns:
+    - title: Public finance
+      items:
+      - id: pfju
+        cmd: PFJU
+        icon: table
+        label: Jurisdiction
+        desc: A government whose finances are shown.
+      - id: pfbl
+        cmd: PFBL
+        icon: table
+        label: Budget line
+        desc: A budget amount by function, year and type, as published.
+      - id: pfsp
+        cmd: PFSP
+        icon: table
+        label: Spending
+        desc: Spending of an agency in a month, as published.
+      - id: pfdb
+        cmd: PFDB
+        icon: table
+        label: Debt
+        desc: Debt outstanding of a jurisdiction by instrument at a date.
+      - id: pfaw
+        cmd: PFAW
+        icon: table
+        label: Award
+        desc: A procurement or grant award, one row per original and per modification.
+functions:
+- PFJU
+- PFBL
+- PFSP
+- PFDB
+- PFAW
+docs:
+  readme: README.md
+  help: docs/help.yaml
+  glossary: docs/knowledge/glossary.yaml
+  guides:
+  - docs/GUIDE.md
+  - docs/DATA_GUIDE.md
+  domains:
+  - public-finance
+resources:
+  memory-mb: 32

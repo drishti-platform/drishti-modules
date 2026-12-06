@@ -1,0 +1,107 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the headcount kind (command WFHC).
+kind: headcount
+mnemonic: WFHC
+pack: workforce
+version: '1.0'
+class: transactional
+status: draft
+title: Headcount
+description: "One person (pseudonymous) on one month end."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per headcount per business date, keyed by HC_ID.
+key:
+- HC_ID
+id-pattern:
+- ^WF-HC-
+dated-by: business_date
+cadence:
+  frequency: monthly
+  due: review
+binding-hint:
+  lake-table: workforce.headcount
+  test-data:
+  - data/testdata/workforce/headcount
+fields:
+- name: HC_ID
+  type: id
+  presence: required
+  description: "WF-HC- with the key and month."
+  example: "WF-HC-E00000-202611"
+  pattern: "^WF-HC-"
+- name: EMPLOYEE_KEY
+  type: id
+  presence: required
+  description: "Pseudonymous key, no link to a real person."
+  example: "E00000"
+- name: ORG_UNIT_ID
+  type: id
+  presence: required
+  description: "Unit."
+  example: "OU-D3-P2"
+  link: "org-unit"
+- name: JOB_FAMILY
+  type: code
+  presence: required
+  description: "Job family."
+  example: "finance"
+- name: GRADE
+  type: code
+  presence: optional
+  description: "Grade."
+  example: "G3"
+- name: PAY_BAND_ID
+  type: id
+  presence: optional
+  description: "Pay band."
+  example: "PB-G3-US"
+  link: "pay-band"
+- name: EMPLOYMENT_TYPE
+  type: code
+  presence: required
+  description: "permanent, fixed-term or contractor."
+  example: "permanent"
+- name: FTE
+  type: amount
+  presence: required
+  description: "0 to 1."
+  example: 1.0
+- name: WORK_COUNTRY_ISO2
+  type: code
+  presence: optional
+  description: "Work country."
+  example: "US"
+  link: "country"
+- name: WORK_ADMIN1_ISO
+  type: code
+  presence: optional
+  description: "Work region."
+  link: "admin1"
+- name: AGE_BAND
+  type: code
+  presence: optional
+  description: "Age band (never a birth date)."
+  example: "<25"
+- name: TENURE_YEARS
+  type: amount
+  presence: optional
+  description: "Whole years, supplied."
+  example: 2
+- name: START_DATE
+  type: date
+  presence: optional
+  description: "Month of joining, first of the month."
+  example: "2024-11-01"
+- name: MANAGER_KEY
+  type: id
+  presence: optional
+  description: "EMPLOYEE_KEY of the manager."
+  example: "E00032"

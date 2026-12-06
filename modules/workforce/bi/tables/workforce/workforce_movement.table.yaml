@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.workforce_movement
+version: 1.0.0
+title: "Workforce: Movement"
+description: "A join, leave, transfer or promotion."
+endorsement: draft
+tags: [workforce, movement]
+from: { kind: movement, connector: workforce-store }
+columns:
+  MV_ID: { path: "$.MV_ID", type: string }
+  EMPLOYEE_KEY: { path: "$.EMPLOYEE_KEY", type: string }
+  MOVEMENT_TYPE: { path: "$.MOVEMENT_TYPE", type: string }
+  EVENT_DATE: { path: "$.EVENT_DATE", type: date }
+  FROM_UNIT_ID: { path: "$.FROM_UNIT_ID", type: string }
+  TO_UNIT_ID: { path: "$.TO_UNIT_ID", type: string }
+  LEAVE_REASON: { path: "$.LEAVE_REASON", type: string }
+refresh: { on-load: true }
+materialize: on-load

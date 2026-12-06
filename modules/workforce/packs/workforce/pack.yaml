@@ -1,0 +1,58 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Workforce pack of the workforce module: Headcount, organisation, joiners and leavers, absence and pay bands as aggregations of supplied counts; synthetic data only, no personal details.
+pack: workforce
+domain: workforce
+version: 0.1.0
+code: WRK
+title: Workforce
+description: "Headcount, organisation, joiners and leavers, absence and pay bands as aggregations of supplied counts; synthetic data only, no personal details"
+kinds:
+- org-unit
+- headcount
+- movement
+- absence
+- pay-band
+sutras: sutras
+mnemonics:
+  WFOU:
+    kind: org-unit
+    label: Organisation unit
+  WFHC:
+    kind: headcount
+    label: Headcount
+  WFMV:
+    kind: movement
+    label: Movement
+  WFAB:
+    kind: absence
+    label: Absence
+  WFPB:
+    kind: pay-band
+    label: Pay band
+connectors:
+  workforce-store:
+    plugin: delta
+    enabled: ${DRISHTI_LAKE_ENABLED:true}
+    kinds: [org-unit, headcount, movement, absence, pay-band]
+    settings:
+      layout:
+        org-unit: { search: true }
+        headcount: { search: true }
+        movement: { search: true }
+        absence: { search: true }
+        pay-band: { search: true }
+      lake: workforcelake
+      lake-tables: workforce.org-unit,workforce.headcount,workforce.movement,workforce.absence,workforce.pay-band
+      mode.org-unit: effective
+      mode.headcount: effective
+      mode.movement: effective
+      mode.absence: effective
+      mode.pay-band: effective

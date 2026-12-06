@@ -122,10 +122,10 @@ Example line (`headcount`):
 
 | Kind | Rows (synthetic, seeded) |
 |---|---|
-| org-unit | about 60 (three levels) |
-| headcount | about 6,000 (500 people, 12 months) |
-| movement | about 400 |
-| absence | about 2,500 |
-| pay-band | about 40 |
+| org-unit | 26 (three levels) |
+| headcount | about 500 (500 people, the latest month end; the generator can write more) |
+| movement | 300 |
+| absence | about 2,000 |
+| pay-band | 24 |
 
 All **synthetic**; no real personal data is ever committed. Nothing internal-only. Sizes are estimates, measured at build.

@@ -1,0 +1,71 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the jurisdiction kind (command PFJU).
+kind: jurisdiction
+mnemonic: PFJU
+pack: public-finance
+version: '1.0'
+class: fundamental
+status: draft
+title: Jurisdiction
+description: "A government whose finances are shown."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per jurisdiction per business date, keyed by JURISDICTION_ID.
+key:
+- JURISDICTION_ID
+id-pattern:
+- ^PF-J-
+dated-by: business_date
+cadence:
+  frequency: annual
+  due: review
+binding-hint:
+  lake-table: public-finance.jurisdiction
+  test-data:
+  - data/testdata/public-finance/jurisdiction
+fields:
+- name: JURISDICTION_ID
+  type: id
+  presence: required
+  description: "PF-J- and the code."
+  example: "PF-J-US-FED"
+  pattern: "^PF-J-"
+- name: NAME
+  type: text
+  presence: required
+  description: "Name."
+  example: "Example federal government (US)"
+- name: LEVEL
+  type: code
+  presence: required
+  description: "national, state-province, local or supranational."
+  example: "national"
+- name: COUNTRY_ISO2
+  type: code
+  presence: required
+  description: "Country."
+  example: "US"
+  pattern: "^[A-Z]{2}$"
+  link: "country"
+- name: ADMIN1_ISO
+  type: code
+  presence: optional
+  description: "Region."
+  link: "admin1"
+- name: CURRENCY
+  type: code
+  presence: required
+  description: "Reporting currency."
+  example: "USD"
+- name: FISCAL_YEAR_START_MMDD
+  type: text
+  presence: required
+  description: "Fiscal year start, for example 1001."
+  example: "1001"

@@ -1,0 +1,41 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The kinds the module reads (its own, then those of the modules it joins to); the site binds each to its own connectors (config/bindings.yaml).
+needs:
+- kind: supplier
+  contract: '>=1.0 <2'
+  required: false
+- kind: item
+  contract: '>=1.0 <2'
+  required: false
+- kind: node
+  contract: '>=1.0 <2'
+  required: false
+- kind: order-line
+  contract: '>=1.0 <2'
+  required: false
+- kind: shipment
+  contract: '>=1.0 <2'
+  required: false
+- kind: stock
+  contract: '>=1.0 <2'
+  required: false
+- kind: country
+  module: geography
+  contract: '>=1.0 <2'
+  required: true
+- kind: admin1
+  module: geography
+  contract: '>=1.0 <2'
+  required: true
+- kind: city
+  module: geography
+  contract: '>=1.0 <2'
+  required: false

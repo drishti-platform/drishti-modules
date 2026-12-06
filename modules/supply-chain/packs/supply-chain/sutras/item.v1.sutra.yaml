@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Built from the Drishti UI kit only: no screen code of its own.
+rachana: 1.3
+sutra: item
+version: 1
+libraries: [core@1]
+description: "A stock item."
+doc:
+  summary: "A stock item."
+  description: "One page per item: a strip of its main figures, as supplied. Nothing on the page is computed by Drishti beyond sums and counts."
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "SCIT <id>"
+  category: "Supply chain"
+  tags: ["item", "supply-chain", "record"]
+  use-when: "You have one item and want to read it in full."
+  avoid-when: "You want many records side by side: use the BI pivot; this page shows one."
+  data:
+    in-words: "One item record; the page reads DESCRIPTION, ITEM_GROUP, UOM, UNIT_COST, COST_CCY, SHELF_LIFE_DAYS."
+  example: "SCIT <id>"
+  see-also: []
+  keywords: ["item", "supply-chain"]
+  since: "0.1.0"
+match: { kind: item, priority: 10 }
+title: { pill: "Supply chain · Item", id: $.ITEM_ID, with: $.ITEM_ID }
+strip:
+  - { label: "Description", bind: $.DESCRIPTION }
+  - { label: "Item Group", bind: $.ITEM_GROUP }
+  - { label: "Uom", bind: $.UOM }
+  - { label: "Unit Cost", bind: $.UNIT_COST, fmt: amount2 }
+  - { label: "Cost Ccy", bind: $.COST_CCY }
+  - { label: "Shelf Life Days", bind: $.SHELF_LIFE_DAYS }
+panels:
+  - { use: source-footer@1 }
+keys: { F9: raw }

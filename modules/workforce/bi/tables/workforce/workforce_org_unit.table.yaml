@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.workforce_org_unit
+version: 1.0.0
+title: "Workforce: Organisation unit"
+description: "A unit of the organisation tree."
+endorsement: draft
+tags: [workforce, org-unit]
+from: { kind: org-unit, connector: workforce-store }
+columns:
+  ORG_UNIT_ID: { path: "$.ORG_UNIT_ID", type: string }
+  NAME: { path: "$.NAME", type: string }
+  PARENT_UNIT_ID: { path: "$.PARENT_UNIT_ID", type: string }
+  LEVEL_NO: { path: "$.LEVEL_NO", type: integer }
+  LEGAL_ENTITY_ID: { path: "$.LEGAL_ENTITY_ID", type: string }
+  COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
+  ADMIN1_ISO: { path: "$.ADMIN1_ISO", type: string }
+  COST_CENTRE: { path: "$.COST_CENTRE", type: string }
+  VALID_FROM: { path: "$.VALID_FROM", type: date }
+  VALID_TO: { path: "$.VALID_TO", type: date }
+refresh: { on-load: true }
+materialize: on-load

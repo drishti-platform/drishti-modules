@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the absence kind (command WFAB).
+kind: absence
+mnemonic: WFAB
+pack: workforce
+version: '1.0'
+class: transactional
+status: draft
+title: Absence
+description: "A period of absence (coarse type only, no medical detail)."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per absence per business date, keyed by AB_ID.
+key:
+- AB_ID
+id-pattern:
+- ^WF-AB-
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: review
+binding-hint:
+  lake-table: workforce.absence
+  test-data:
+  - data/testdata/workforce/absence
+fields:
+- name: AB_ID
+  type: id
+  presence: required
+  description: "WF-AB- with key, start and type."
+  example: "WF-AB-E00268-2026-03-12-annual"
+  pattern: "^WF-AB-"
+- name: EMPLOYEE_KEY
+  type: id
+  presence: required
+  description: "Pseudonymous key."
+  example: "E00268"
+- name: ABSENCE_TYPE
+  type: code
+  presence: required
+  description: "annual, sick, parental, unpaid or other."
+  example: "annual"
+- name: START_DATE
+  type: date
+  presence: required
+  description: "First day."
+  example: "2026-03-12"
+- name: END_DATE
+  type: date
+  presence: optional
+  description: "Last day; empty while open."
+  example: "2026-03-12"
+- name: DAYS
+  type: amount
+  presence: required
+  description: "Working days in the record."
+  example: 1.0
+- name: ORG_UNIT_ID
+  type: id
+  presence: required
+  description: "Unit at the time."
+  example: "OU-D3-P2"
+  link: "org-unit"

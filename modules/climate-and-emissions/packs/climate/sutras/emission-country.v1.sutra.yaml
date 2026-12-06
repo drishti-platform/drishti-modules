@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Built from the Drishti UI kit only: no screen code of its own.
+rachana: 1.3
+sutra: emission-country
+version: 1
+libraries: [core@1]
+description: "Emissions of one country, sector, gas and year as published by an inventory."
+doc:
+  summary: "Emissions of one country, sector, gas and year as published by an inventory."
+  description: "One page per country emissions: a strip of its main figures, as supplied. Nothing on the page is computed by Drishti beyond sums and counts."
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "CLEC <id>"
+  category: "Climate and emissions"
+  tags: ["emission-country", "climate", "record"]
+  use-when: "You have one country emissions and want to read it in full."
+  avoid-when: "You want many records side by side: use the BI pivot; this page shows one."
+  data:
+    in-words: "One emission-country record; the page reads COUNTRY_ISO2, YEAR, SECTOR, GAS, EMISSIONS_KT, SOURCE_VERSION."
+  example: "CLEC <id>"
+  see-also: []
+  keywords: ["emission-country", "climate"]
+  since: "0.1.0"
+match: { kind: emission-country, priority: 10 }
+title: { pill: "Climate and emissions · Country emissions", id: $.EC_ID, with: $.EC_ID }
+strip:
+  - { label: "Country Iso2", bind: $.COUNTRY_ISO2 }
+  - { label: "Year", bind: $.YEAR }
+  - { label: "Sector", bind: $.SECTOR }
+  - { label: "Gas", bind: $.GAS }
+  - { label: "Emissions Kt", bind: $.EMISSIONS_KT, fmt: amount2 }
+  - { label: "Source Version", bind: $.SOURCE_VERSION }
+panels:
+  - { use: source-footer@1 }
+keys: { F9: raw }

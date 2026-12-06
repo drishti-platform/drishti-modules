@@ -1,0 +1,26 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.workforce_pay_band
+version: 1.0.0
+title: "Workforce: Pay band"
+description: "A pay band limits table (policy, not a person pay)."
+endorsement: draft
+tags: [workforce, pay-band]
+from: { kind: pay-band, connector: workforce-store }
+columns:
+  PAY_BAND_ID: { path: "$.PAY_BAND_ID", type: string }
+  GRADE: { path: "$.GRADE", type: string }
+  BAND_MIN: { path: "$.BAND_MIN", type: decimal, format: amount2 }
+  BAND_MAX: { path: "$.BAND_MAX", type: decimal, format: amount2 }
+  CURRENCY: { path: "$.CURRENCY", type: string }
+  COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
+refresh: { on-load: true }
+materialize: on-load

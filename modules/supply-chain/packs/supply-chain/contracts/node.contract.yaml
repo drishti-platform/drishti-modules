@@ -1,0 +1,87 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the node kind (command SCND).
+kind: node
+mnemonic: SCND
+pack: supply-chain
+version: '1.0'
+class: fundamental
+status: draft
+title: Network node
+description: "A plant, warehouse, store, port or site of the network."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per node per business date, keyed by NODE_ID.
+key:
+- NODE_ID
+id-pattern:
+- ^ND-
+dated-by: business_date
+cadence:
+  frequency: monthly
+  due: review
+binding-hint:
+  lake-table: supply-chain.node
+  test-data:
+  - data/testdata/supply-chain/node
+fields:
+- name: NODE_ID
+  type: id
+  presence: required
+  description: "ND- and the code."
+  example: "ND-000"
+  pattern: "^ND-"
+- name: NAME
+  type: text
+  presence: required
+  description: "Node name."
+  example: "Node 0"
+- name: NODE_TYPE
+  type: code
+  presence: required
+  description: "plant, dc, store, port, supplier-site or customer."
+  example: "port"
+- name: COUNTRY_ISO2
+  type: code
+  presence: required
+  description: "Country."
+  example: "CL"
+  pattern: "^[A-Z]{2}$"
+  link: "country"
+- name: ADMIN1_ISO
+  type: code
+  presence: optional
+  description: "Region."
+  example: "CL-RM"
+  link: "admin1"
+- name: CITY_ID
+  type: id
+  presence: optional
+  description: "City."
+  link: "city"
+- name: LAT
+  type: amount
+  presence: optional
+  description: "Latitude in degrees."
+  example: 19.06
+  unit: "degrees"
+- name: LON
+  type: amount
+  presence: optional
+  description: "Longitude in degrees."
+  example: -99.26
+  unit: "degrees"
+- name: TZ_NAME
+  type: text
+  presence: optional
+  description: "IANA time zone."
+- name: UNLOCODE
+  type: code
+  presence: optional
+  description: "UN/LOCODE for ports."

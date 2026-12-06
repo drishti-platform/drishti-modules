@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Built from the Drishti UI kit only: no screen code of its own.
+rachana: 1.3
+sutra: financed-emission
+version: 1
+libraries: [core@1]
+description: "Financed emissions of one exposure at a date; attribution and tonnes are supplied, never computed here."
+doc:
+  summary: "Financed emissions of one exposure at a date; attribution and tonnes are supplied, never computed here."
+  description: "One page per financed emissions: a strip of its main figures, as supplied. Nothing on the page is computed by Drishti beyond sums and counts."
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "CLFE <id>"
+  category: "Climate and emissions"
+  tags: ["financed-emission", "climate", "record"]
+  use-when: "You have one financed emissions and want to read it in full."
+  avoid-when: "You want many records side by side: use the BI pivot; this page shows one."
+  data:
+    in-words: "One financed-emission record; the page reads PORTFOLIO_ID, COUNTERPARTY_ID, AS_OF, ASSET_CLASS, SECTOR, COUNTRY_ISO2."
+  example: "CLFE <id>"
+  see-also: []
+  keywords: ["financed-emission", "climate"]
+  since: "0.1.0"
+match: { kind: financed-emission, priority: 10 }
+title: { pill: "Climate and emissions · Financed emissions", id: $.FE_ID, with: $.FE_ID }
+strip:
+  - { label: "Portfolio Id", bind: $.PORTFOLIO_ID }
+  - { label: "Counterparty Id", bind: $.COUNTERPARTY_ID }
+  - { label: "As Of", bind: $.AS_OF }
+  - { label: "Asset Class", bind: $.ASSET_CLASS }
+  - { label: "Sector", bind: $.SECTOR }
+  - { label: "Country Iso2", bind: $.COUNTRY_ISO2 }
+panels:
+  - { use: source-footer@1 }
+keys: { F9: raw }

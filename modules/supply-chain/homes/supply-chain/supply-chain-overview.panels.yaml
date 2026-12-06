@@ -1,0 +1,26 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's panel for the Home template: the first kind's rows, as supplied (the table is the module's BI table).
+panels:
+  summary:
+    tables: [ supply_chain_supplier ]
+    place: { rows: 12, open: "SCSU" }
+    sutra:
+      kind: table
+      title: "Supplier · ${size($.supply_chain_supplier)}"
+      search: false
+      rows: "$.supply_chain_supplier"
+      empty: "No supplier rows are loaded"
+      columns:
+        - { label: "Name", bind: "@.NAME" }
+        - { label: "Country Iso2", bind: "@.COUNTRY_ISO2" }
+        - { label: "Tier", bind: "@.TIER" }
+        - { label: "Category", bind: "@.CATEGORY" }
+        - { label: "Active Flag", bind: "@.ACTIVE_FLAG" }

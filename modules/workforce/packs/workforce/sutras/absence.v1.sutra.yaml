@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Built from the Drishti UI kit only: no screen code of its own.
+rachana: 1.3
+sutra: absence
+version: 1
+libraries: [core@1]
+description: "A period of absence (coarse type only, no medical detail)."
+doc:
+  summary: "A period of absence (coarse type only, no medical detail)."
+  description: "One page per absence: a strip of its main figures, as supplied. Nothing on the page is computed by Drishti beyond sums and counts."
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "WFAB <id>"
+  category: "Workforce"
+  tags: ["absence", "workforce", "record"]
+  use-when: "You have one absence and want to read it in full."
+  avoid-when: "You want many records side by side: use the BI pivot; this page shows one."
+  data:
+    in-words: "One absence record; the page reads EMPLOYEE_KEY, ABSENCE_TYPE, START_DATE, END_DATE, DAYS, ORG_UNIT_ID."
+  example: "WFAB <id>"
+  see-also: []
+  keywords: ["absence", "workforce"]
+  since: "0.1.0"
+match: { kind: absence, priority: 10 }
+title: { pill: "Workforce · Absence", id: $.AB_ID, with: $.AB_ID }
+strip:
+  - { label: "Employee Key", bind: $.EMPLOYEE_KEY }
+  - { label: "Absence Type", bind: $.ABSENCE_TYPE }
+  - { label: "Start Date", bind: $.START_DATE }
+  - { label: "End Date", bind: $.END_DATE }
+  - { label: "Days", bind: $.DAYS, fmt: amount2 }
+  - { label: "Org Unit Id", bind: $.ORG_UNIT_ID }
+panels:
+  - { use: source-footer@1 }
+keys: { F9: raw }

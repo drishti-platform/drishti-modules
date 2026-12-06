@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.public_finance_jurisdiction
+version: 1.0.0
+title: "Public finance: Jurisdiction"
+description: "A government whose finances are shown."
+endorsement: draft
+tags: [public-finance, jurisdiction]
+from: { kind: jurisdiction, connector: public-finance-store }
+columns:
+  JURISDICTION_ID: { path: "$.JURISDICTION_ID", type: string }
+  NAME: { path: "$.NAME", type: string }
+  LEVEL: { path: "$.LEVEL", type: string }
+  COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
+  ADMIN1_ISO: { path: "$.ADMIN1_ISO", type: string }
+  CURRENCY: { path: "$.CURRENCY", type: string }
+  FISCAL_YEAR_START_MMDD: { path: "$.FISCAL_YEAR_START_MMDD", type: string }
+refresh: { on-load: true }
+materialize: on-load

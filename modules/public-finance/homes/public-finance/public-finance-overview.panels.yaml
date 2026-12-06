@@ -1,0 +1,26 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's panel for the Home template: the first kind's rows, as supplied (the table is the module's BI table).
+panels:
+  summary:
+    tables: [ public_finance_jurisdiction ]
+    place: { rows: 12, open: "PFJU" }
+    sutra:
+      kind: table
+      title: "Jurisdiction · ${size($.public_finance_jurisdiction)}"
+      search: false
+      rows: "$.public_finance_jurisdiction"
+      empty: "No jurisdiction rows are loaded"
+      columns:
+        - { label: "Name", bind: "@.NAME" }
+        - { label: "Level", bind: "@.LEVEL" }
+        - { label: "Country Iso2", bind: "@.COUNTRY_ISO2" }
+        - { label: "Admin1 Iso", bind: "@.ADMIN1_ISO" }
+        - { label: "Currency", bind: "@.CURRENCY" }

@@ -1,0 +1,65 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the pay-band kind (command WFPB).
+kind: pay-band
+mnemonic: WFPB
+pack: workforce
+version: '1.0'
+class: fundamental
+status: draft
+title: Pay band
+description: "A pay band limits table (policy, not a person pay)."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per pay-band per business date, keyed by PAY_BAND_ID.
+key:
+- PAY_BAND_ID
+id-pattern:
+- ^PB-
+dated-by: business_date
+cadence:
+  frequency: annual
+  due: review
+binding-hint:
+  lake-table: workforce.pay-band
+  test-data:
+  - data/testdata/workforce/pay-band
+fields:
+- name: PAY_BAND_ID
+  type: id
+  presence: required
+  description: "PB- and the code."
+  example: "PB-G1-US"
+  pattern: "^PB-"
+- name: GRADE
+  type: code
+  presence: required
+  description: "Grade."
+  example: "G1"
+- name: BAND_MIN
+  type: amount
+  presence: required
+  description: "Lower limit as supplied."
+  example: 39000
+- name: BAND_MAX
+  type: amount
+  presence: required
+  description: "Upper limit as supplied."
+  example: 53000
+- name: CURRENCY
+  type: code
+  presence: required
+  description: "Currency."
+  example: "USD"
+- name: COUNTRY_ISO2
+  type: code
+  presence: optional
+  description: "Country of the band."
+  example: "US"
+  link: "country"

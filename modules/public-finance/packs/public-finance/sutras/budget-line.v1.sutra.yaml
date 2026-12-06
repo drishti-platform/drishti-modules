@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Built from the Drishti UI kit only: no screen code of its own.
+rachana: 1.3
+sutra: budget-line
+version: 1
+libraries: [core@1]
+description: "A budget amount by function, year and type, as published."
+doc:
+  summary: "A budget amount by function, year and type, as published."
+  description: "One page per budget line: a strip of its main figures, as supplied. Nothing on the page is computed by Drishti beyond sums and counts."
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "PFBL <id>"
+  category: "Public finance"
+  tags: ["budget-line", "public-finance", "record"]
+  use-when: "You have one budget line and want to read it in full."
+  avoid-when: "You want many records side by side: use the BI pivot; this page shows one."
+  data:
+    in-words: "One budget-line record; the page reads JURISDICTION_ID, FISCAL_YEAR, FUNCTION_CODE, FUNCTION_NAME, LINE_TYPE, VERSION."
+  example: "PFBL <id>"
+  see-also: []
+  keywords: ["budget-line", "public-finance"]
+  since: "0.1.0"
+match: { kind: budget-line, priority: 10 }
+title: { pill: "Public finance · Budget line", id: $.BL_ID, with: $.BL_ID }
+strip:
+  - { label: "Jurisdiction Id", bind: $.JURISDICTION_ID }
+  - { label: "Fiscal Year", bind: $.FISCAL_YEAR }
+  - { label: "Function Code", bind: $.FUNCTION_CODE }
+  - { label: "Function Name", bind: $.FUNCTION_NAME }
+  - { label: "Line Type", bind: $.LINE_TYPE }
+  - { label: "Version", bind: $.VERSION }
+panels:
+  - { use: source-footer@1 }
+keys: { F9: raw }

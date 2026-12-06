@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the movement kind (command WFMV).
+kind: movement
+mnemonic: WFMV
+pack: workforce
+version: '1.0'
+class: transactional
+status: draft
+title: Movement
+description: "A join, leave, transfer or promotion."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per movement per business date, keyed by MV_ID.
+key:
+- MV_ID
+id-pattern:
+- ^WF-MV-
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: review
+binding-hint:
+  lake-table: workforce.movement
+  test-data:
+  - data/testdata/workforce/movement
+fields:
+- name: MV_ID
+  type: id
+  presence: required
+  description: "WF-MV- with key, date and type."
+  example: "WF-MV-E00213-2026-02-21-leave"
+  pattern: "^WF-MV-"
+- name: EMPLOYEE_KEY
+  type: id
+  presence: required
+  description: "Pseudonymous key."
+  example: "E00213"
+- name: MOVEMENT_TYPE
+  type: code
+  presence: required
+  description: "join, leave, transfer or promotion."
+  example: "leave"
+- name: EVENT_DATE
+  type: date
+  presence: required
+  description: "Date of the event."
+  example: "2026-02-21"
+- name: FROM_UNIT_ID
+  type: id
+  presence: optional
+  description: "Unit left."
+  example: "OU-D1-P4"
+  link: "org-unit"
+- name: TO_UNIT_ID
+  type: id
+  presence: optional
+  description: "Unit joined."
+  link: "org-unit"
+- name: LEAVE_REASON
+  type: code
+  presence: optional
+  description: "voluntary, involuntary, retirement, end-of-contract or other."
+  example: "end-of-contract"

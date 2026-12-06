@@ -1,0 +1,44 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Built from the Drishti UI kit only: no screen code of its own.
+rachana: 1.3
+sutra: pay-band
+version: 1
+libraries: [core@1]
+description: "A pay band limits table (policy, not a person pay)."
+doc:
+  summary: "A pay band limits table (policy, not a person pay)."
+  description: "One page per pay band: a strip of its main figures, as supplied. Nothing on the page is computed by Drishti beyond sums and counts."
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "WFPB <id>"
+  category: "Workforce"
+  tags: ["pay-band", "workforce", "record"]
+  use-when: "You have one pay band and want to read it in full."
+  avoid-when: "You want many records side by side: use the BI pivot; this page shows one."
+  data:
+    in-words: "One pay-band record; the page reads GRADE, BAND_MIN, BAND_MAX, CURRENCY, COUNTRY_ISO2."
+  example: "WFPB <id>"
+  see-also: []
+  keywords: ["pay-band", "workforce"]
+  since: "0.1.0"
+match: { kind: pay-band, priority: 10 }
+title: { pill: "Workforce · Pay band", id: $.PAY_BAND_ID, with: $.PAY_BAND_ID }
+strip:
+  - { label: "Grade", bind: $.GRADE }
+  - { label: "Band Min", bind: $.BAND_MIN, fmt: amount2 }
+  - { label: "Band Max", bind: $.BAND_MAX, fmt: amount2 }
+  - { label: "Currency", bind: $.CURRENCY }
+  - { label: "Country Iso2", bind: $.COUNTRY_ISO2 }
+panels:
+  - { use: source-footer@1 }
+keys: { F9: raw }

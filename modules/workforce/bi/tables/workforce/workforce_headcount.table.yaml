@@ -1,0 +1,34 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.workforce_headcount
+version: 1.0.0
+title: "Workforce: Headcount"
+description: "One person (pseudonymous) on one month end."
+endorsement: draft
+tags: [workforce, headcount]
+from: { kind: headcount, connector: workforce-store }
+columns:
+  HC_ID: { path: "$.HC_ID", type: string }
+  EMPLOYEE_KEY: { path: "$.EMPLOYEE_KEY", type: string }
+  ORG_UNIT_ID: { path: "$.ORG_UNIT_ID", type: string }
+  JOB_FAMILY: { path: "$.JOB_FAMILY", type: string }
+  GRADE: { path: "$.GRADE", type: string }
+  PAY_BAND_ID: { path: "$.PAY_BAND_ID", type: string }
+  EMPLOYMENT_TYPE: { path: "$.EMPLOYMENT_TYPE", type: string }
+  FTE: { path: "$.FTE", type: decimal, format: amount2 }
+  WORK_COUNTRY_ISO2: { path: "$.WORK_COUNTRY_ISO2", type: string }
+  WORK_ADMIN1_ISO: { path: "$.WORK_ADMIN1_ISO", type: string }
+  AGE_BAND: { path: "$.AGE_BAND", type: string }
+  TENURE_YEARS: { path: "$.TENURE_YEARS", type: decimal, format: amount2 }
+  START_DATE: { path: "$.START_DATE", type: date }
+  MANAGER_KEY: { path: "$.MANAGER_KEY", type: string }
+refresh: { on-load: true }
+materialize: on-load

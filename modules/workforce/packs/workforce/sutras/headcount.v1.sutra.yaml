@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Built from the Drishti UI kit only: no screen code of its own.
+rachana: 1.3
+sutra: headcount
+version: 1
+libraries: [core@1]
+description: "One person (pseudonymous) on one month end."
+doc:
+  summary: "One person (pseudonymous) on one month end."
+  description: "One page per headcount: a strip of its main figures, as supplied. Nothing on the page is computed by Drishti beyond sums and counts."
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "WFHC <id>"
+  category: "Workforce"
+  tags: ["headcount", "workforce", "record"]
+  use-when: "You have one headcount and want to read it in full."
+  avoid-when: "You want many records side by side: use the BI pivot; this page shows one."
+  data:
+    in-words: "One headcount record; the page reads EMPLOYEE_KEY, ORG_UNIT_ID, JOB_FAMILY, GRADE, PAY_BAND_ID, EMPLOYMENT_TYPE."
+  example: "WFHC <id>"
+  see-also: []
+  keywords: ["headcount", "workforce"]
+  since: "0.1.0"
+match: { kind: headcount, priority: 10 }
+title: { pill: "Workforce · Headcount", id: $.HC_ID, with: $.HC_ID }
+strip:
+  - { label: "Employee Key", bind: $.EMPLOYEE_KEY }
+  - { label: "Org Unit Id", bind: $.ORG_UNIT_ID }
+  - { label: "Job Family", bind: $.JOB_FAMILY }
+  - { label: "Grade", bind: $.GRADE }
+  - { label: "Pay Band Id", bind: $.PAY_BAND_ID }
+  - { label: "Employment Type", bind: $.EMPLOYMENT_TYPE }
+panels:
+  - { use: source-footer@1 }
+keys: { F9: raw }

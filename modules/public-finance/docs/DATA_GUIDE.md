@@ -66,11 +66,12 @@ debt is a daily series. Presence: R required, O optional. Common columns: `busin
 | OUTSTANDING_AMOUNT | amount | R | face value outstanding, as published |
 | CURRENCY | code | R | |
 
-## award (key AWARD_ID + MODIFICATION_NO)
+## award (key AWARD_KEY = AWARD_ID + MODIFICATION_NO)
 
 | Column | Type | Presence | Meaning |
 |---|---|---|---|
-| AWARD_ID | id | R | `PF-AW-` + source id |
+| AWARD_KEY | id | R | `PF-AW-<source id>-<MODIFICATION_NO>` (pattern `^PF-AW-`) |
+| AWARD_ID | text | R | the source's award id |
 | MODIFICATION_NO | integer | R | 0 for the original, then amendments (each its own row) |
 | JURISDICTION_ID | id | R | link |
 | AWARD_DATE | date | R | |
@@ -121,17 +122,17 @@ JSONL at `${module.dir}/data/testdata/public-finance/<kind>/<YYYY-MM-DD>.jsonl.g
 Example line (`award`):
 
 ```json
-{"AWARD_ID":"PF-AW-SYN-000123","MODIFICATION_NO":0,"JURISDICTION_ID":"US-FED","AWARD_DATE":"2026-09-14","AWARD_YEAR":2026,"AGENCY_CODE":"AGY-07","AGENCY_NAME":"Synthetic Transport Agency","AWARDEE_NAME":"Example Roadworks Ltd","AWARD_CLASS":"contract","PLACE_COUNTRY_ISO2":"US","PLACE_ADMIN1_ISO":"US-OH","AMOUNT":2450000.0,"CURRENCY":"USD","business_date":"2026-09-14","source":"synthetic"}
+{"AWARD_KEY":"PF-AW-SYN-000123-0","AWARD_ID":"SYN-000123","MODIFICATION_NO":0,"JURISDICTION_ID":"US-FED","AWARD_DATE":"2026-09-14","AWARD_YEAR":2026,"AGENCY_CODE":"AGY-07","AGENCY_NAME":"Synthetic Transport Agency","AWARDEE_NAME":"Example Roadworks Ltd","AWARD_CLASS":"contract","PLACE_COUNTRY_ISO2":"US","PLACE_ADMIN1_ISO":"US-OH","AMOUNT":2450000.0,"CURRENCY":"USD","business_date":"2026-09-14","source":"synthetic"}
 ```
 
 ## Sample data plan
 
 | Kind | Committed sample | Rows |
 |---|---|---|
-| jurisdiction | synthetic plus a few real codes | about 20 |
-| budget-line | synthetic | about 1,500 |
-| spending | synthetic | about 4,000 |
-| debt | synthetic | about 1,500 |
-| award | synthetic first; a small real extract only after the audit | about 8,000 |
+| jurisdiction | synthetic | 10 |
+| budget-line | synthetic | 660 |
+| spending | synthetic | 360 |
+| debt | synthetic | 100 |
+| award | synthetic first; a small real extract only after the audit | about 3,750 |
 
 Synthetic names are clearly fictional. Public data: audit pending, nothing internal-only in use. Sizes are estimates, measured at build.

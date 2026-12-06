@@ -1,0 +1,94 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the shipment kind (command SCSH).
+kind: shipment
+mnemonic: SCSH
+pack: supply-chain
+version: '1.0'
+class: transactional
+status: draft
+title: Shipment
+description: "One shipment (or the part of it for one order line)."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per shipment per business date, keyed by SHIPMENT_ID.
+key:
+- SHIPMENT_ID
+id-pattern:
+- ^SH-
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: review
+binding-hint:
+  lake-table: supply-chain.shipment
+  test-data:
+  - data/testdata/supply-chain/shipment
+fields:
+- name: SHIPMENT_ID
+  type: id
+  presence: required
+  description: "SH- and the code."
+  example: "SH-00000"
+  pattern: "^SH-"
+- name: ORDER_LINE_ID
+  type: id
+  presence: optional
+  description: "Order line."
+  example: "OL-PO1000-1"
+  link: "order-line"
+- name: CARRIER
+  type: text
+  presence: optional
+  description: "Carrier."
+  example: "Carrier 7"
+- name: MODE
+  type: code
+  presence: required
+  description: "road, rail, sea or air."
+  example: "air"
+- name: ORIGIN_NODE_ID
+  type: id
+  presence: required
+  description: "Origin."
+  example: "ND-024"
+  link: "node"
+- name: DEST_NODE_ID
+  type: id
+  presence: required
+  description: "Destination."
+  example: "ND-028"
+  link: "node"
+- name: DEPARTED_AT
+  type: timestamp
+  presence: optional
+  description: "Departure time."
+  example: "2026-11-08T08:00:00Z"
+- name: ETA_AT
+  type: timestamp
+  presence: optional
+  description: "The carrier ETA (supplied, not computed)."
+- name: ARRIVED_AT
+  type: timestamp
+  presence: optional
+  description: "Arrival time."
+- name: SHIPPED_QTY
+  type: amount
+  presence: optional
+  description: "Quantity shipped."
+  example: 1000
+- name: STATUS
+  type: code
+  presence: required
+  description: "planned, in-transit, arrived or exception."
+  example: "arrived"
+- name: EXCEPTION_NOTE
+  type: text
+  presence: optional
+  description: "Exception note."

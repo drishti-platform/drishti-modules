@@ -13,7 +13,7 @@
 Orders, shipments, inventory, suppliers and lead times, with **on-time-in-full (OTIF)** and stock cover worked out as plain
 aggregations of what the customer supplies, on maps and in one lens. Shell module.
 
-> **Status: planned (documents only).** Version `0.1.0` is the target of the first build.
+> **Status: built as code, not released.** Version `0.1.0`: documents and code are written, compiled only; nothing is tested against a running server and the Home panels are unverified. Items marked planned below are still to do.
 
 ## What it is
 
@@ -38,7 +38,7 @@ supplied, the line is reported as "not measurable" with the missing attribute na
 ## Dependencies
 
 - **Framework:** the pinned SDK; the delta connector; Elements maps, grid and charts.
-- **Required:** none by the code. **Optional:** `geography` (country, admin-1, city keys for nodes and suppliers; maps need it; the module starts without it and the map says what is missing).
+- **Required:** `geography` (country, admin-1 and city keys of nodes and suppliers; every map). **Optional:** `reference-data` (a supplier's party).
 - **Use:** **Shell** (alone). It can also feed a trade-finance or risk view later; not an add-on today.
 
 ## Data sources
@@ -60,9 +60,56 @@ Administrators install `supply-chain-<version>.dmod`; users activate it. See [do
 | Item | State |
 |---|---|
 | README, GUIDE, DATA_GUIDE | written (planned design) |
-| Maven project, `module.yaml`, pack, contracts, generator, sample JSONL | planned (code step of batch 2) |
-| BI, lens, home, console parts | planned (code step of batch 2) |
+| Maven project, `module.yaml` (landing, commands), pack, contracts, Sutras, generator, sample JSONL, lake file | **built (compile only; not tested, not packed)** |
+| BI tables and model, lens, Home, console plugin, glossary and Knowledge page, CLI group | **built (declared; not run against a server)** |
 | Live tables | planned later |
+
+<!-- commands:begin -->
+## Commands
+
+Everything the module exposes. The module has no server part, so it adds no REST endpoints, no Rachana functions and no MCP tools of its own in `0.1.0`; the words, the CLI group and the BI measures below are declared in `module.yaml` and `console/plugin.yaml`.
+
+### Command-bar words
+
+Type the word in the console's command box, then `<GO>`; with an id it opens that record, with `where` it filters.
+
+| Word | Kind | Opens |
+|---|---|---|
+| `SCSU` | `supplier` | Supplier: A supplier of the customer. |
+| `SCIT` | `item` | Item: A stock item. |
+| `SCND` | `node` | Network node: A plant, warehouse, store, port or site of the network. |
+| `SCOL` | `order-line` | Order line: One line of an order with its promised and delivered dates and quantities. |
+| `SCSH` | `shipment` | Shipment: One shipment (or the part of it for one order line). |
+| `SCST` | `stock` | Stock position: Stock of one item at one node on one day. |
+| `SCH` | pack | the pack overview |
+
+Examples: `SCSU`, `SCIT where ITEM_GROUP = ...`.
+
+### Command line (`cli:` in `module.yaml`)
+
+```
+python tools/drishti.py supply-chain kinds
+python tools/drishti.py supply-chain show SCSU
+python tools/drishti.py supply-chain show SCIT --where "ITEM_GROUP is not null" --date 2026-12-01
+```
+
+`supply-chain kinds` lists the words (no server needed); `supply-chain show WORD` reads the kind through the server's search as the signed-in person. Data loading is the framework's `module data supply-chain build|refresh|verify` (planned in the module tool).
+
+### Rachana, pivot and calc functions
+
+- Rachana: no function of its own. The kinds join to others by their link columns, for example `join supplier to supply-chain.item on SUPPLIER_ID` where a link exists.
+- Pivot: the BI model `supply-chain` (`bi/tables/supply-chain/`) gives sums and counts such as `Supplier · Suppliers`, `Item · Items`, `Network node · Nodes`, `Order line · Ordered qty`, `Shipment · Shipped qty`, `Stock position · On hand`; pivot any column of its tables.
+- Calc: none; the module only sums, counts and compares supplied figures.
+
+### API
+
+No endpoint of its own (`api.proxy` is empty in `console/plugin.yaml`; `api.prefix` is `supply-chain`). Its data is read through the framework's `GET /api/v1/search?q=SCSU` and `GET /api/v1/views/supplier/{id}`.
+
+### GenUI and MCP tools
+
+None specific to this module in `0.1.0`. Once installed, its kinds are reachable by the framework's generic Rachana tool pack like any kind; module-specific tools are planned only if a need appears.
+
+<!-- commands:end -->
 
 ## Landing page (planned; framework support comes in i9f)
 

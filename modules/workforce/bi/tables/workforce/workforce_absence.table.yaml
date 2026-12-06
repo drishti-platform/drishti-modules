@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.workforce_absence
+version: 1.0.0
+title: "Workforce: Absence"
+description: "A period of absence (coarse type only, no medical detail)."
+endorsement: draft
+tags: [workforce, absence]
+from: { kind: absence, connector: workforce-store }
+columns:
+  AB_ID: { path: "$.AB_ID", type: string }
+  EMPLOYEE_KEY: { path: "$.EMPLOYEE_KEY", type: string }
+  ABSENCE_TYPE: { path: "$.ABSENCE_TYPE", type: string }
+  START_DATE: { path: "$.START_DATE", type: date }
+  END_DATE: { path: "$.END_DATE", type: date }
+  DAYS: { path: "$.DAYS", type: decimal, format: amount2 }
+  ORG_UNIT_ID: { path: "$.ORG_UNIT_ID", type: string }
+refresh: { on-load: true }
+materialize: on-load

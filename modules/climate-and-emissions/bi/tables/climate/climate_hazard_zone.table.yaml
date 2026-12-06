@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.climate_hazard_zone
+version: 1.0.0
+title: "Climate and emissions: Hazard zone"
+description: "A hazard rating of a country or region for one peril, scenario and horizon, as published by an index."
+endorsement: draft
+tags: [climate, hazard-zone]
+from: { kind: hazard-zone, connector: climate-store }
+columns:
+  HZ_ID: { path: "$.HZ_ID", type: string }
+  COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
+  ADMIN1_ISO: { path: "$.ADMIN1_ISO", type: string }
+  PERIL: { path: "$.PERIL", type: string }
+  SCENARIO: { path: "$.SCENARIO", type: string }
+  HORIZON_YEAR: { path: "$.HORIZON_YEAR", type: integer }
+  RATING: { path: "$.RATING", type: decimal, format: amount2 }
+  RATING_SCALE: { path: "$.RATING_SCALE", type: string }
+  INDEX_NAME: { path: "$.INDEX_NAME", type: string }
+refresh: { on-load: true }
+materialize: on-load

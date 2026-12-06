@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: workforce
+version: 1.0.0
+title: Workforce
+description: "Sums and counts of the supplied figures of workforce. Nothing is priced or modelled."
+tags: [workforce]
+tables:
+  org_unit: { table: bi.workforce_org_unit, role: fact }
+  headcount: { table: bi.workforce_headcount, role: fact }
+  movement: { table: bi.workforce_movement, role: fact }
+  absence: { table: bi.workforce_absence, role: fact }
+  pay_band: { table: bi.workforce_pay_band, role: fact }
+measures:
+  Organisation unit · Units: { expr: "count(org_unit)" }
+  Headcount · Headcount: { expr: "count(headcount)" }
+  Headcount · FTE: { expr: "sum(headcount.FTE)", format: price2 }
+  Movement · Movements: { expr: "count(movement)" }
+  Absence · Absence days: { expr: "sum(absence.DAYS)", format: price2 }
+  Absence · Absences: { expr: "count(absence)" }
+  Pay band · Bands: { expr: "count(pay_band)" }

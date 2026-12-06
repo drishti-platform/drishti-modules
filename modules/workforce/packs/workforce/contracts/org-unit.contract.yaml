@@ -1,0 +1,81 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the org-unit kind (command WFOU).
+kind: org-unit
+mnemonic: WFOU
+pack: workforce
+version: '1.0'
+class: fundamental
+status: draft
+title: Organisation unit
+description: "A unit of the organisation tree."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per org-unit per business date, keyed by ORG_UNIT_ID.
+key:
+- ORG_UNIT_ID
+id-pattern:
+- ^OU-
+dated-by: business_date
+cadence:
+  frequency: monthly
+  due: review
+binding-hint:
+  lake-table: workforce.org-unit
+  test-data:
+  - data/testdata/workforce/org-unit
+fields:
+- name: ORG_UNIT_ID
+  type: id
+  presence: required
+  description: "OU- and the code."
+  example: "OU-ROOT"
+  pattern: "^OU-"
+- name: NAME
+  type: text
+  presence: required
+  description: "Unit name."
+  example: "Example Group"
+- name: PARENT_UNIT_ID
+  type: id
+  presence: optional
+  description: "Parent unit; empty at the root."
+  link: "org-unit"
+- name: LEVEL_NO
+  type: integer
+  presence: required
+  description: "1 is the top."
+  example: 1
+- name: LEGAL_ENTITY_ID
+  type: id
+  presence: optional
+  description: "Optional reference-data party."
+- name: COUNTRY_ISO2
+  type: code
+  presence: optional
+  description: "Base country."
+  link: "country"
+- name: ADMIN1_ISO
+  type: code
+  presence: optional
+  description: "Base region."
+  link: "admin1"
+- name: COST_CENTRE
+  type: text
+  presence: optional
+  description: "Cost centre."
+- name: VALID_FROM
+  type: date
+  presence: required
+  description: "Start of validity."
+  example: "2020-01-01"
+- name: VALID_TO
+  type: date
+  presence: optional
+  description: "End of validity; empty is open."

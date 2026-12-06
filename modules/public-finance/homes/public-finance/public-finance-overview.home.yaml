@@ -1,0 +1,36 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's landing Home (module.yaml landing), made from the generic Home template (docs/architecture/ROLE_HOME_SUTRAS.md 7).
+home: public-finance-overview
+title: Public finance overview
+description: "Budget by function, spending, debt and awards on the map"
+modules: [ public-finance ]
+template: home@1
+arrange: allow
+measures: public-finance-overview.measures.yaml
+layout: cockpit
+layouts:
+  cockpit:
+    columns: [6, 6]
+    areas:
+      - "summary summary"
+      - "health attention"
+      - "days log"
+    large:
+      columns: [6, 6, 4]
+      areas:
+        - "summary summary attention"
+        - "health days log"
+    panels:
+      summary: [ summary ]
+      attention: [ exceptions, needs ]
+      health: [ health, watchlist ]
+      days: [ table-days ]
+      log: [ load-log ]

@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.public_finance_budget_line
+version: 1.0.0
+title: "Public finance: Budget line"
+description: "A budget amount by function, year and type, as published."
+endorsement: draft
+tags: [public-finance, budget-line]
+from: { kind: budget-line, connector: public-finance-store }
+columns:
+  BL_ID: { path: "$.BL_ID", type: string }
+  JURISDICTION_ID: { path: "$.JURISDICTION_ID", type: string }
+  FISCAL_YEAR: { path: "$.FISCAL_YEAR", type: integer }
+  FUNCTION_CODE: { path: "$.FUNCTION_CODE", type: string }
+  FUNCTION_NAME: { path: "$.FUNCTION_NAME", type: string }
+  LINE_TYPE: { path: "$.LINE_TYPE", type: string }
+  VERSION: { path: "$.VERSION", type: string }
+  AMOUNT: { path: "$.AMOUNT", type: decimal, format: amount2 }
+  CURRENCY: { path: "$.CURRENCY", type: string }
+refresh: { on-load: true }
+materialize: on-load

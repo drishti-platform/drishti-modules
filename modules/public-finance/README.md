@@ -13,7 +13,7 @@
 Government **budgets, spending, debt and procurement awards** from open-government sources, with maps and one lens beside the World lens.
 Shell module. Public data.
 
-> **Status: planned (documents only).** Version `0.1.0` is the target of the first build.
+> **Status: built as code, not released.** Version `0.1.0`: documents and code are written, compiled only; nothing is tested against a running server and the Home panels are unverified. Items marked planned below are still to do.
 
 ## What it is
 
@@ -62,9 +62,55 @@ Administrators install `public-finance-<version>.dmod`; users activate it. See [
 | Item | State |
 |---|---|
 | README, GUIDE, DATA_GUIDE | written (planned design) |
-| Maven project, `module.yaml`, pack, contracts, generator, sample JSONL | planned (code step of batch 2) |
-| BI, lens, home, console parts | planned (code step of batch 2) |
+| Maven project, `module.yaml` (landing, commands), pack, contracts, Sutras, generator, sample JSONL, lake file | **built (compile only; not tested, not packed)** |
+| BI tables and model, lens, Home, console plugin, glossary and Knowledge page, CLI group | **built (declared; not run against a server)** |
 | Real refresh scripts | not started (audit first) |
+
+<!-- commands:begin -->
+## Commands
+
+Everything the module exposes. The module has no server part, so it adds no REST endpoints, no Rachana functions and no MCP tools of its own in `0.1.0`; the words, the CLI group and the BI measures below are declared in `module.yaml` and `console/plugin.yaml`.
+
+### Command-bar words
+
+Type the word in the console's command box, then `<GO>`; with an id it opens that record, with `where` it filters.
+
+| Word | Kind | Opens |
+|---|---|---|
+| `PFJU` | `jurisdiction` | Jurisdiction: A government whose finances are shown. |
+| `PFBL` | `budget-line` | Budget line: A budget amount by function, year and type, as published. |
+| `PFSP` | `spending` | Spending: Spending of an agency in a month, as published. |
+| `PFDB` | `debt` | Debt: Debt outstanding of a jurisdiction by instrument at a date. |
+| `PFAW` | `award` | Award: A procurement or grant award, one row per original and per modification. |
+| `PFN` | pack | the pack overview |
+
+Examples: `PFJU`, `PFBL where FISCAL_YEAR = ...`.
+
+### Command line (`cli:` in `module.yaml`)
+
+```
+python tools/drishti.py public-finance kinds
+python tools/drishti.py public-finance show PFJU
+python tools/drishti.py public-finance show PFBL --where "FISCAL_YEAR is not null" --date 2026-12-01
+```
+
+`public-finance kinds` lists the words (no server needed); `public-finance show WORD` reads the kind through the server's search as the signed-in person. Data loading is the framework's `module data public-finance build|refresh|verify` (planned in the module tool).
+
+### Rachana, pivot and calc functions
+
+- Rachana: no function of its own. The kinds join to others by their link columns, for example `join jurisdiction to public-finance.budget-line on JURISDICTION_ID` where a link exists.
+- Pivot: the BI model `public-finance` (`bi/tables/public-finance/`) gives sums and counts such as `Jurisdiction · Jurisdictions`, `Budget line · Budget amount`, `Spending · Obligated`, `Debt · Outstanding`, `Award · Awarded`; pivot any column of its tables.
+- Calc: none; the module only sums, counts and compares supplied figures.
+
+### API
+
+No endpoint of its own (`api.proxy` is empty in `console/plugin.yaml`; `api.prefix` is `public-finance`). Its data is read through the framework's `GET /api/v1/search?q=PFJU` and `GET /api/v1/views/jurisdiction/{id}`.
+
+### GenUI and MCP tools
+
+None specific to this module in `0.1.0`. Once installed, its kinds are reachable by the framework's generic Rachana tool pack like any kind; module-specific tools are planned only if a need appears.
+
+<!-- commands:end -->
 
 ## Landing page (planned; framework support comes in i9f)
 

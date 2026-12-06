@@ -145,8 +145,8 @@ Example line (`order-line`):
 | Kind | Rows (synthetic, seeded) |
 |---|---|
 | supplier / item / node | 60 / 400 / 40 |
-| order-line | about 8,000 (over 90 days) |
-| shipment | about 6,000 |
-| stock | about 10,000 (a few snapshot days) |
+| order-line | about 5,000 (over 90 days) |
+| shipment | about 3,900 |
+| stock | 8,000 (one snapshot day) |
 
 All **synthetic**; no customer data, nothing internal-only. Sizes are estimates, measured at build.

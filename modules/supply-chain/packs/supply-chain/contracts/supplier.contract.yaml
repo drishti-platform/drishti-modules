@@ -1,0 +1,81 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the supplier kind (command SCSU).
+kind: supplier
+mnemonic: SCSU
+pack: supply-chain
+version: '1.0'
+class: fundamental
+status: draft
+title: Supplier
+description: "A supplier of the customer."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per supplier per business date, keyed by SUPPLIER_ID.
+key:
+- SUPPLIER_ID
+id-pattern:
+- ^SUP-
+dated-by: business_date
+cadence:
+  frequency: monthly
+  due: review
+binding-hint:
+  lake-table: supply-chain.supplier
+  test-data:
+  - data/testdata/supply-chain/supplier
+fields:
+- name: SUPPLIER_ID
+  type: id
+  presence: required
+  description: "SUP- and the customer code."
+  example: "SUP-0000"
+  pattern: "^SUP-"
+- name: NAME
+  type: text
+  presence: required
+  description: "Supplier name."
+  example: "Example Supplier 0"
+- name: COUNTRY_ISO2
+  type: code
+  presence: optional
+  description: "Country."
+  example: "GB"
+  pattern: "^[A-Z]{2}$"
+  link: "country"
+- name: ADMIN1_ISO
+  type: code
+  presence: optional
+  description: "Region."
+  example: "GB-SCT"
+  link: "admin1"
+- name: CITY_ID
+  type: id
+  presence: optional
+  description: "City."
+  link: "city"
+- name: TIER
+  type: integer
+  presence: optional
+  description: "1 direct, 2 sub-supplier."
+  example: 1
+- name: CATEGORY
+  type: code
+  presence: optional
+  description: "What it supplies."
+  example: "components"
+- name: PARTY_ID
+  type: id
+  presence: optional
+  description: "Optional reference-data party."
+- name: ACTIVE_FLAG
+  type: flag
+  presence: required
+  description: "In use."
+  example: true

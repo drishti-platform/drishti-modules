@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Built from the Drishti UI kit only: no screen code of its own.
+rachana: 1.3
+sutra: emission-asset
+version: 1
+libraries: [core@1]
+description: "Emissions of one facility, month and gas as estimated by the source; shown as supplied."
+doc:
+  summary: "Emissions of one facility, month and gas as estimated by the source; shown as supplied."
+  description: "One page per facility emissions: a strip of its main figures, as supplied. Nothing on the page is computed by Drishti beyond sums and counts."
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "CLEA <id>"
+  category: "Climate and emissions"
+  tags: ["emission-asset", "climate", "record"]
+  use-when: "You have one facility emissions and want to read it in full."
+  avoid-when: "You want many records side by side: use the BI pivot; this page shows one."
+  data:
+    in-words: "One emission-asset record; the page reads ASSET_ID, NAME, SECTOR, SUBSECTOR, COUNTRY_ISO2, ADMIN1_ISO."
+  example: "CLEA <id>"
+  see-also: []
+  keywords: ["emission-asset", "climate"]
+  since: "0.1.0"
+match: { kind: emission-asset, priority: 10 }
+title: { pill: "Climate and emissions · Facility emissions", id: $.EA_ID, with: $.NAME }
+strip:
+  - { label: "Asset Id", bind: $.ASSET_ID }
+  - { label: "Name", bind: $.NAME }
+  - { label: "Sector", bind: $.SECTOR }
+  - { label: "Subsector", bind: $.SUBSECTOR }
+  - { label: "Country Iso2", bind: $.COUNTRY_ISO2 }
+  - { label: "Admin1 Iso", bind: $.ADMIN1_ISO }
+panels:
+  - { use: source-footer@1 }
+keys: { F9: raw }

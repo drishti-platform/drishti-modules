@@ -1,0 +1,64 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Supply chain pack of the supply-chain module: Orders, shipments, stock, suppliers, items and network nodes, with on-time-in-full worked out as plain aggregation of supplied dates and quantities.
+pack: supply-chain
+domain: supply-chain
+version: 0.1.0
+code: SCH
+title: Supply chain
+description: "Orders, shipments, stock, suppliers, items and network nodes, with on-time-in-full worked out as plain aggregation of supplied dates and quantities"
+kinds:
+- supplier
+- item
+- node
+- order-line
+- shipment
+- stock
+sutras: sutras
+mnemonics:
+  SCSU:
+    kind: supplier
+    label: Supplier
+  SCIT:
+    kind: item
+    label: Item
+  SCND:
+    kind: node
+    label: Network node
+  SCOL:
+    kind: order-line
+    label: Order line
+  SCSH:
+    kind: shipment
+    label: Shipment
+  SCST:
+    kind: stock
+    label: Stock position
+connectors:
+  supply-chain-store:
+    plugin: delta
+    enabled: ${DRISHTI_LAKE_ENABLED:true}
+    kinds: [supplier, item, node, order-line, shipment, stock]
+    settings:
+      layout:
+        supplier: { search: true }
+        item: { search: true }
+        node: { search: true }
+        order-line: { search: true }
+        shipment: { search: true }
+        stock: { search: true }
+      lake: supplylake
+      lake-tables: supply-chain.supplier,supply-chain.item,supply-chain.node,supply-chain.order-line,supply-chain.shipment,supply-chain.stock
+      mode.supplier: effective
+      mode.item: effective
+      mode.node: effective
+      mode.order-line: effective
+      mode.shipment: effective
+      mode.stock: effective

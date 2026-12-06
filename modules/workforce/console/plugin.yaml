@@ -1,0 +1,44 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's pages: a Sutra page per function, under /m/workforce/. The landing page is the module's Home (module.yaml landing).
+format: 2
+module: workforce
+title: Workforce
+routes:
+- id: wfou
+  path: /workforce/org-unit/{id}
+  sutra: workforce/org-unit
+  function: WFOU
+  title: Organisation unit
+- id: wfhc
+  path: /workforce/headcount/{id}
+  sutra: workforce/headcount
+  function: WFHC
+  title: Headcount
+- id: wfmv
+  path: /workforce/movement/{id}
+  sutra: workforce/movement
+  function: WFMV
+  title: Movement
+- id: wfab
+  path: /workforce/absence/{id}
+  sutra: workforce/absence
+  function: WFAB
+  title: Absence
+- id: wfpb
+  path: /workforce/pay-band/{id}
+  sutra: workforce/pay-band
+  function: WFPB
+  title: Pay band
+home:
+  cards:
+  - {title: "Workforce", route: wfou, cmd: "WFOU"}
+api:                         # the endpoints its pages may call at /m/workforce/api/..., forwarded to /api/v1/workforce/... as the person; this module has no server part, so none
+  proxy: []

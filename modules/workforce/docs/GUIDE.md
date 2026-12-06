@@ -83,6 +83,52 @@ python tools/drishti.py cmd WFMV --filter "MOVEMENT_TYPE=leave,YEAR=2026"
 An empty unit means no snapshot on or before the date: the message names the date and kind. Groups under the minimum size are suppressed
 (planned). The module never ranks, scores or predicts individuals.
 
+<!-- commands:begin -->
+## Commands
+
+Everything the module exposes. The module has no server part, so it adds no REST endpoints, no Rachana functions and no MCP tools of its own in `0.1.0`; the words, the CLI group and the BI measures below are declared in `module.yaml` and `console/plugin.yaml`.
+
+### Command-bar words
+
+Type the word in the console's command box, then `<GO>`; with an id it opens that record, with `where` it filters.
+
+| Word | Kind | Opens |
+|---|---|---|
+| `WFOU` | `org-unit` | Organisation unit: A unit of the organisation tree. |
+| `WFHC` | `headcount` | Headcount: One person (pseudonymous) on one month end. |
+| `WFMV` | `movement` | Movement: A join, leave, transfer or promotion. |
+| `WFAB` | `absence` | Absence: A period of absence (coarse type only, no medical detail). |
+| `WFPB` | `pay-band` | Pay band: A pay band limits table (policy, not a person pay). |
+| `WRK` | pack | the pack overview |
+
+Examples: `WFOU`, `WFHC where JOB_FAMILY = ...`.
+
+### Command line (`cli:` in `module.yaml`)
+
+```
+python tools/drishti.py workforce kinds
+python tools/drishti.py workforce show WFOU
+python tools/drishti.py workforce show WFHC --where "JOB_FAMILY is not null" --date 2026-12-01
+```
+
+`workforce kinds` lists the words (no server needed); `workforce show WORD` reads the kind through the server's search as the signed-in person. Data loading is the framework's `module data workforce build|refresh|verify` (planned in the module tool).
+
+### Rachana, pivot and calc functions
+
+- Rachana: no function of its own. The kinds join to others by their link columns, for example `join org-unit to workforce.headcount on ORG_UNIT_ID` where a link exists.
+- Pivot: the BI model `workforce` (`bi/tables/workforce/`) gives sums and counts such as `Organisation unit · Units`, `Headcount · Headcount`, `Movement · Movements`, `Absence · Absence days`, `Pay band · Bands`; pivot any column of its tables.
+- Calc: none; the module only sums, counts and compares supplied figures.
+
+### API
+
+No endpoint of its own (`api.proxy` is empty in `console/plugin.yaml`; `api.prefix` is `workforce`). Its data is read through the framework's `GET /api/v1/search?q=WFOU` and `GET /api/v1/views/org-unit/{id}`.
+
+### GenUI and MCP tools
+
+None specific to this module in `0.1.0`. Once installed, its kinds are reachable by the framework's generic Rachana tool pack like any kind; module-specific tools are planned only if a need appears.
+
+<!-- commands:end -->
+
 ## Landing page (planned; framework support comes in i9f)
 
 `landing: home:workforce-overview`. UI: module switcher. CLI: `module workforce`. If not installed, not entitled or not activated, the reason is given.

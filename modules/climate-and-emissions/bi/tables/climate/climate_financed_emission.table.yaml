@@ -1,0 +1,33 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.climate_financed_emission
+version: 1.0.0
+title: "Climate and emissions: Financed emissions"
+description: "Financed emissions of one exposure at a date; attribution and tonnes are supplied, never computed here."
+endorsement: draft
+tags: [climate, financed-emission]
+from: { kind: financed-emission, connector: climate-store }
+columns:
+  FE_ID: { path: "$.FE_ID", type: string }
+  PORTFOLIO_ID: { path: "$.PORTFOLIO_ID", type: string }
+  COUNTERPARTY_ID: { path: "$.COUNTERPARTY_ID", type: string }
+  AS_OF: { path: "$.AS_OF", type: date }
+  ASSET_CLASS: { path: "$.ASSET_CLASS", type: string }
+  SECTOR: { path: "$.SECTOR", type: string }
+  COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
+  OUTSTANDING_AMOUNT: { path: "$.OUTSTANDING_AMOUNT", type: decimal, format: amount2 }
+  CURRENCY: { path: "$.CURRENCY", type: string }
+  ATTRIBUTION_FACTOR: { path: "$.ATTRIBUTION_FACTOR", type: decimal, format: amount2 }
+  FINANCED_TCO2E: { path: "$.FINANCED_TCO2E", type: decimal, format: amount2 }
+  DATA_QUALITY_SCORE: { path: "$.DATA_QUALITY_SCORE", type: integer }
+  METHOD_NOTE: { path: "$.METHOD_NOTE", type: string }
+refresh: { on-load: true }
+materialize: on-load

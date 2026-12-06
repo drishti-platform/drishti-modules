@@ -30,11 +30,12 @@ the supplied values; the module only sums, groups and compares them.
 | EMISSIONS_KT | amount (kilotonnes) | R | as published |
 | SOURCE_VERSION | text | R | the inventory release (for example an EDGAR edition) |
 
-## emission-asset (key ASSET_ID + PERIOD + GAS; id `CLM-EA-<asset>`) - public, series
+## emission-asset (key EA_ID = ASSET_ID + PERIOD + GAS) - public, series
 
 | Column | Type | Presence | Meaning |
 |---|---|---|---|
-| ASSET_ID | id | R | the source's asset id, prefixed `CLM-EA-` |
+| EA_ID | id | R | `CLM-EA-<asset>-<YYYYMM>-<gas>` (pattern `^CLM-EA-`) |
+| ASSET_ID | text | R | the source's asset id |
 | NAME | text | R | facility name as published |
 | SECTOR, SUBSECTOR | code | R, O | for example `power`, `coal` |
 | COUNTRY_ISO2 | code | R | link to country |
@@ -46,7 +47,7 @@ the supplied values; the module only sums, groups and compares them.
 | EMISSIONS_T | amount (tonnes) | R | as published (an estimate by the source, shown as supplied) |
 | CONFIDENCE | code | O | the source's confidence class |
 
-## hazard-zone (key REGION_KEY + PERIL + SCENARIO + HORIZON_YEAR) - public, reference snapshot
+## hazard-zone (key HZ_ID = place + PERIL + SCENARIO + HORIZON_YEAR) - public, reference snapshot
 
 | Column | Type | Presence | Meaning |
 |---|---|---|---|
@@ -141,11 +142,11 @@ Example line (`financed-emission`):
 
 | Kind | Committed sample | Rows (rough) |
 |---|---|---|
-| emission-country | real public subset (about 60 countries, 8 sectors, 3 gases, 3 years) | about 4,000 |
-| emission-asset | real public subset or synthetic placeholder, 4 sectors | up to 10,000 |
-| hazard-zone | public, country level | about 2,000 |
-| corporate-emission | synthetic, seeded | about 3,000 |
-| financed-emission | synthetic, seeded | about 5,000 |
+| emission-country | synthetic placeholder (30 countries, 6 sectors, 3 gases, 3 years); a real public subset only after the audit | 1,620 |
+| emission-asset | synthetic placeholder (500 facilities, 4 months, 4 sectors) | 2,000 |
+| hazard-zone | synthetic placeholder (30 countries, 7 perils, 2 scenarios, some regions) | about 490 |
+| corporate-emission | synthetic, seeded (150 parties, 3 years) | 2,700 |
+| financed-emission | synthetic, seeded (3 portfolios) | about 360 |
 
-Public kinds: licences to be audited, none internal-only so far. Customer kinds: **synthetic only in the repository**; real customer files are never committed.
+Version 0.1.0 commits **synthetic placeholders for the public kinds too** (the real public data waits for the audit). Public kinds: licences to be audited, none internal-only so far. Customer kinds: **synthetic only in the repository**; real customer files are never committed.
 Sizes are estimates, to be measured at build.

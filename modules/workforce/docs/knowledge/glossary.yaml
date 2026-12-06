@@ -1,0 +1,31 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's glossary: one entry per term (same entry form as the platform's Knowledge glossary); the module's Knowledge page shows them.
+domains:
+  workforce: { page: workforce.md, title: Workforce }
+terms:
+  - term: Headcount
+    domain: workforce
+    meaning: "The number of people on the month-end snapshot, counted from the supplied rows."
+  - term: FTE
+    domain: workforce
+    meaning: "Full-time equivalent: the sum of the supplied FTE values."
+  - term: Attrition
+    domain: workforce
+    meaning: "Leavers in a period over the average of opening and closing headcount: a ratio of supplied counts."
+  - term: Pay band
+    domain: workforce
+    meaning: "A grade limits table (a minimum and maximum), a policy and not a person pay."
+  - term: Absence rate
+    domain: workforce
+    meaning: "Absence days over working days of headcount, from supplied counts."
+  - term: Minimum group size
+    domain: workforce
+    meaning: "Groups smaller than this are shown as \"fewer than N\" (planned, with masks)."

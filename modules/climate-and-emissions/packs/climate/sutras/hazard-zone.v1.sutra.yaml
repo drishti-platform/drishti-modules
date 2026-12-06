@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Built from the Drishti UI kit only: no screen code of its own.
+rachana: 1.3
+sutra: hazard-zone
+version: 1
+libraries: [core@1]
+description: "A hazard rating of a country or region for one peril, scenario and horizon, as published by an index."
+doc:
+  summary: "A hazard rating of a country or region for one peril, scenario and horizon, as published by an index."
+  description: "One page per hazard zone: a strip of its main figures, as supplied. Nothing on the page is computed by Drishti beyond sums and counts."
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "CLHZ <id>"
+  category: "Climate and emissions"
+  tags: ["hazard-zone", "climate", "record"]
+  use-when: "You have one hazard zone and want to read it in full."
+  avoid-when: "You want many records side by side: use the BI pivot; this page shows one."
+  data:
+    in-words: "One hazard-zone record; the page reads COUNTRY_ISO2, ADMIN1_ISO, PERIL, SCENARIO, HORIZON_YEAR, RATING."
+  example: "CLHZ <id>"
+  see-also: []
+  keywords: ["hazard-zone", "climate"]
+  since: "0.1.0"
+match: { kind: hazard-zone, priority: 10 }
+title: { pill: "Climate and emissions · Hazard zone", id: $.HZ_ID, with: $.HZ_ID }
+strip:
+  - { label: "Country Iso2", bind: $.COUNTRY_ISO2 }
+  - { label: "Admin1 Iso", bind: $.ADMIN1_ISO }
+  - { label: "Peril", bind: $.PERIL }
+  - { label: "Scenario", bind: $.SCENARIO }
+  - { label: "Horizon Year", bind: $.HORIZON_YEAR }
+  - { label: "Rating", bind: $.RATING, fmt: amount2 }
+panels:
+  - { use: source-footer@1 }
+keys: { F9: raw }

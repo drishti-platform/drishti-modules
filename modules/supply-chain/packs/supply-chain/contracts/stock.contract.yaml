@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the stock kind (command SCST).
+kind: stock
+mnemonic: SCST
+pack: supply-chain
+version: '1.0'
+class: transactional
+status: draft
+title: Stock position
+description: "Stock of one item at one node on one day."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per stock per business date, keyed by STOCK_ID.
+key:
+- STOCK_ID
+id-pattern:
+- ^ST-
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: review
+binding-hint:
+  lake-table: supply-chain.stock
+  test-data:
+  - data/testdata/supply-chain/stock
+fields:
+- name: STOCK_ID
+  type: id
+  presence: required
+  description: "ST- with node and item."
+  example: "ST-ND-000-ITM-0157"
+  pattern: "^ST-"
+- name: NODE_ID
+  type: id
+  presence: required
+  description: "Node."
+  example: "ND-000"
+  link: "node"
+- name: ITEM_ID
+  type: id
+  presence: required
+  description: "Item."
+  example: "ITM-0157"
+  link: "item"
+- name: ON_HAND_QTY
+  type: amount
+  presence: required
+  description: "On hand."
+  example: 1070.0
+- name: ON_ORDER_QTY
+  type: amount
+  presence: optional
+  description: "On order."
+  example: 0
+- name: RESERVED_QTY
+  type: amount
+  presence: optional
+  description: "Reserved."
+- name: DAILY_DEMAND_QTY
+  type: amount
+  presence: optional
+  description: "Supplied average daily demand; stock cover is shown only when supplied."
+  example: 29.8

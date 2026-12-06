@@ -1,0 +1,100 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the corporate-emission kind (command CLCO).
+kind: corporate-emission
+mnemonic: CLCO
+pack: climate
+version: '1.0'
+class: transactional
+status: draft
+title: Corporate emissions
+description: "Emissions a company reports for one year and scope, as supplied."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per corporate-emission per business date, keyed by CE_ID.
+key:
+- CE_ID
+id-pattern:
+- ^CLM-CE-
+dated-by: business_date
+cadence:
+  frequency: annual
+  due: review
+binding-hint:
+  lake-table: climate.corporate-emission
+  test-data:
+  - data/testdata/climate/corporate-emission
+fields:
+- name: CE_ID
+  type: id
+  presence: required
+  description: "CLM-CE- with party, year, scope and category."
+  example: "CLM-CE-CP0000-2023-1"
+  pattern: "^CLM-CE-"
+- name: PARTY_ID
+  type: id
+  presence: required
+  description: "The reporting party (a reference-data party when bound)."
+  example: "CP0000"
+  link: "party"
+- name: PARTY_NAME
+  type: text
+  presence: optional
+  description: "Name for display when the party is unbound."
+  example: "Example Corp 0"
+- name: PERIOD_YEAR
+  type: integer
+  presence: required
+  description: "Reporting year."
+  example: 2023
+- name: SCOPE
+  type: code
+  presence: required
+  description: "1, 2-LOCATION, 2-MARKET or 3."
+  example: "1"
+- name: SCOPE3_CATEGORY
+  type: integer
+  presence: optional
+  description: "1 to 15, only when SCOPE is 3."
+- name: EMISSIONS_TCO2E
+  type: amount
+  presence: required
+  description: "Tonnes CO2e, as reported."
+  example: 391803.1
+  unit: "tCO2e"
+- name: ASSURANCE
+  type: code
+  presence: optional
+  description: "none, limited or reasonable."
+  example: "reasonable"
+- name: BOUNDARY_NOTE
+  type: text
+  presence: optional
+  description: "The reporting boundary as stated."
+- name: REVENUE_AMOUNT
+  type: amount
+  presence: optional
+  description: "Revenue as supplied, for an intensity shown beside the total."
+  example: 12363849048.0
+- name: REVENUE_CCY
+  type: code
+  presence: optional
+  description: "Revenue currency."
+  example: "USD"
+- name: SECTOR
+  type: code
+  presence: optional
+  description: "Sector label as supplied."
+  example: "power"
+- name: COUNTRY_ISO2
+  type: code
+  presence: optional
+  description: "Domicile."
+  example: "PL"
+  link: "country"

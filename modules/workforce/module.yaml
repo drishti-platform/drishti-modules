@@ -1,0 +1,117 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The workforce module's manifest (docs/GUIDE.md): content (packs, lenses, homes, BI, console parts) and a thin Java entry; no server logic.
+format: 1
+id: workforce
+version: 0.1.0
+title: Workforce
+about: "Headcount, organisation, joiners and leavers, absence and pay bands as aggregations of supplied counts; synthetic data only, no personal details"
+domain: workforce
+origin: first-party
+publisher:
+  id: drishti
+  name: Ashutosh Sinha
+licence:
+  feature: workforce
+kernel: '>=0.2 <1.0'
+rachana: '>=1.0'
+contracts: '>=1.0'
+plugin-api: '>=2.0'
+elements: '>=3.6 <4'
+landing: home:workforce-overview   # the Home that opens first for `module workforce` and in the module switcher (framework support comes in i9f)
+optional:
+  geography: ">=0.1 <1"
+  reference-data: ">=1.0 <2"
+provides:
+  kinds:
+    workforce:
+    - org-unit
+    - headcount
+    - movement
+    - absence
+    - pay-band
+packs:
+  folder: packs
+  list:
+  - workforce
+data:
+  needs: data/needs.yaml
+java:
+  jars:
+  - workforce.jar
+  lib: []
+  entry: com.ash.drishti.modules.workforce.WorkforceModule
+api:
+  prefix: workforce
+cli:
+- cli/workforce_cli.py
+lenses: lenses/workforce.yaml
+bi:
+  folders:
+  - bi
+commands:
+  words: WFOU WFHC WFMV WFAB WFPB (each a kind's page and search word); WRK opens the pack overview
+  cli: workforce
+  functions: none
+  api: none (no server part; data is read through the framework's /api/v1/search)
+  mcp: none in 0.1.0
+console:
+  plugin: console/plugin.yaml
+  menus:
+  - id: workforce
+    domain: workforce
+    label: Workforce
+    icon: people
+    subject: true
+    columns:
+    - title: Workforce
+      items:
+      - id: wfou
+        cmd: WFOU
+        icon: table
+        label: Organisation unit
+        desc: A unit of the organisation tree.
+      - id: wfhc
+        cmd: WFHC
+        icon: table
+        label: Headcount
+        desc: One person (pseudonymous) on one month end.
+      - id: wfmv
+        cmd: WFMV
+        icon: table
+        label: Movement
+        desc: A join, leave, transfer or promotion.
+      - id: wfab
+        cmd: WFAB
+        icon: table
+        label: Absence
+        desc: A period of absence (coarse type only, no medical detail).
+      - id: wfpb
+        cmd: WFPB
+        icon: table
+        label: Pay band
+        desc: A pay band limits table (policy, not a person pay).
+functions:
+- WFOU
+- WFHC
+- WFMV
+- WFAB
+- WFPB
+docs:
+  readme: README.md
+  help: docs/help.yaml
+  glossary: docs/knowledge/glossary.yaml
+  guides:
+  - docs/GUIDE.md
+  - docs/DATA_GUIDE.md
+  domains:
+  - workforce
+resources:
+  memory-mb: 32

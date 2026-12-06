@@ -9,7 +9,7 @@
 
 # The catalogue of Drishti first-party modules. Hand-kept while this repository holds documents only;
 # generated from the released module.yaml files (and external.yaml for modules built in other repositories) once code exists.
-# state: documents (README, GUIDE, DATA_GUIDE written; nothing built) | planned | exists-elsewhere
+# state: code-written (documents and code, compiled only) | documents (README, GUIDE, DATA_GUIDE written; nothing built) | planned | exists-elsewhere
 # repository: drishti-modules unless said otherwise. use: shell (useful alone) | add-on (needs another module).
 format: 1
 catalogue-release: none
@@ -33,7 +33,7 @@ modules:
   - {id: source-swapone,   family: finance,       state: planned, requires: [trades], about: "SwapOne export mapped onto the trade kind"}
   - {id: source-ici,       family: finance,       state: planned, requires: [trades], about: "ICI export mapped onto the trade kind"}
   # New, after the first four
-  - {id: climate-and-emissions, family: climate,  state: planned, requires: [geography], about: "Emissions by country and sector, hazard zones"}
+  - {id: climate-and-emissions, family: climate,  state: code-written, requires: [geography], about: "Emissions by country and sector, hazard zones"}
   - {id: identifiers,      family: cross-domain,  state: planned, after: "framework D3 identity map", about: "Cross-references as supplied data"}
   - {id: data-quality-rules, family: cross-domain, state: planned, after: "framework D1", about: "Ready check sets per kind family"}
   - {id: reconciliation,   family: cross-domain,  state: planned, after: "framework D2", about: "Ready comparisons and the break board"}
@@ -43,13 +43,13 @@ modules:
   - {id: asset-management, family: finance,       state: planned, about: "Holdings, benchmarks, look-through, performance as supplied"}
   - {id: insurance,        family: insurance,     state: documents, use: shell, data: customer+synthetic, requires: [], optional: [geography], about: "Policies, exposures, claims, loss triangles as aggregations of supplied claims, treaties; never actuarial modelling"}
   - {id: cat-exposure,     family: insurance,     state: planned, requires: [insurance, geography], about: "Insured locations by peril zone"}
-  - {id: public-finance,   family: public-sector, state: planned, about: "Budgets, spending, debt, procurement awards"}
+  - {id: public-finance,   family: public-sector, state: code-written, about: "Budgets, spending, debt, procurement awards"}
   - {id: public-health,    family: health,        state: documents, use: add-on, data: public+synthetic, requires: [geography], about: "WHO/CDC-style public indicators, surveillance counts, vaccination coverage"}
   - {id: clinical-trials,  family: health,        state: documents, use: shell, data: public+customer+synthetic, requires: [], optional: [geography], about: "Trial registry (ClinicalTrials.gov), sites, enrolment, arms"}
   - {id: hospital-operations, family: health,     state: documents, use: shell, data: synthetic, requires: [], optional: [geography], about: "Admissions, beds, waiting times, theatres, staffing (synthetic data only; personal fields masked)"}
   - {id: lab-operations,   family: health,        state: documents, use: shell, data: customer+synthetic, requires: [], optional: [genomics, clinical-trials], about: "Samples, assays, instruments, runs, QC"}
-  - {id: supply-chain,     family: logistics,     state: planned, requires: [geography], about: "Orders, shipments, inventory, suppliers, on-time-in-full"}
-  - {id: workforce,        family: people,        state: planned, about: "Headcount, organisation, absence (synthetic only until masks exist)"}
+  - {id: supply-chain,     family: logistics,     state: code-written, requires: [geography], about: "Orders, shipments, inventory, suppliers, on-time-in-full"}
+  - {id: workforce,        family: people,        state: code-written, about: "Headcount, organisation, absence (synthetic only until masks exist)"}
   - {id: watchlists,       family: compliance,    state: planned, requires: [reference-data, identifiers], about: "Sanctions and watch lists, keyed matching only"}
   - {id: compliance-controls, family: compliance, state: planned, about: "Obligations, controls, tests, findings, evidence"}
 stays-in-application-repositories:

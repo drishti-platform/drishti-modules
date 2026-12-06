@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Built from the Drishti UI kit only: no screen code of its own.
+rachana: 1.3
+sutra: movement
+version: 1
+libraries: [core@1]
+description: "A join, leave, transfer or promotion."
+doc:
+  summary: "A join, leave, transfer or promotion."
+  description: "One page per movement: a strip of its main figures, as supplied. Nothing on the page is computed by Drishti beyond sums and counts."
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "WFMV <id>"
+  category: "Workforce"
+  tags: ["movement", "workforce", "record"]
+  use-when: "You have one movement and want to read it in full."
+  avoid-when: "You want many records side by side: use the BI pivot; this page shows one."
+  data:
+    in-words: "One movement record; the page reads EMPLOYEE_KEY, MOVEMENT_TYPE, EVENT_DATE, FROM_UNIT_ID, TO_UNIT_ID, LEAVE_REASON."
+  example: "WFMV <id>"
+  see-also: []
+  keywords: ["movement", "workforce"]
+  since: "0.1.0"
+match: { kind: movement, priority: 10 }
+title: { pill: "Workforce · Movement", id: $.MV_ID, with: $.MV_ID }
+strip:
+  - { label: "Employee Key", bind: $.EMPLOYEE_KEY }
+  - { label: "Movement Type", bind: $.MOVEMENT_TYPE }
+  - { label: "Event Date", bind: $.EVENT_DATE }
+  - { label: "From Unit Id", bind: $.FROM_UNIT_ID }
+  - { label: "To Unit Id", bind: $.TO_UNIT_ID }
+  - { label: "Leave Reason", bind: $.LEAVE_REASON }
+panels:
+  - { use: source-footer@1 }
+keys: { F9: raw }

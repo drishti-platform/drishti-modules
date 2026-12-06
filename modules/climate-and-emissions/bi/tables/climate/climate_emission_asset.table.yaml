@@ -1,0 +1,34 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.climate_emission_asset
+version: 1.0.0
+title: "Climate and emissions: Facility emissions"
+description: "Emissions of one facility, month and gas as estimated by the source; shown as supplied."
+endorsement: draft
+tags: [climate, emission-asset]
+from: { kind: emission-asset, connector: climate-store }
+columns:
+  EA_ID: { path: "$.EA_ID", type: string }
+  ASSET_ID: { path: "$.ASSET_ID", type: string }
+  NAME: { path: "$.NAME", type: string }
+  SECTOR: { path: "$.SECTOR", type: string }
+  SUBSECTOR: { path: "$.SUBSECTOR", type: string }
+  COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
+  ADMIN1_ISO: { path: "$.ADMIN1_ISO", type: string }
+  LAT: { path: "$.LAT", type: decimal, format: amount2 }
+  LON: { path: "$.LON", type: decimal, format: amount2 }
+  OWNER_NAME: { path: "$.OWNER_NAME", type: string }
+  PERIOD: { path: "$.PERIOD", type: date }
+  GAS: { path: "$.GAS", type: string }
+  EMISSIONS_T: { path: "$.EMISSIONS_T", type: decimal, format: amount2 }
+  CONFIDENCE: { path: "$.CONFIDENCE", type: string }
+refresh: { on-load: true }
+materialize: on-load

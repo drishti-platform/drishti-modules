@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.supply_chain_stock
+version: 1.0.0
+title: "Supply chain: Stock position"
+description: "Stock of one item at one node on one day."
+endorsement: draft
+tags: [supply-chain, stock]
+from: { kind: stock, connector: supply-chain-store }
+columns:
+  STOCK_ID: { path: "$.STOCK_ID", type: string }
+  NODE_ID: { path: "$.NODE_ID", type: string }
+  ITEM_ID: { path: "$.ITEM_ID", type: string }
+  ON_HAND_QTY: { path: "$.ON_HAND_QTY", type: decimal, format: amount2 }
+  ON_ORDER_QTY: { path: "$.ON_ORDER_QTY", type: decimal, format: amount2 }
+  RESERVED_QTY: { path: "$.RESERVED_QTY", type: decimal, format: amount2 }
+  DAILY_DEMAND_QTY: { path: "$.DAILY_DEMAND_QTY", type: decimal, format: amount2 }
+refresh: { on-load: true }
+materialize: on-load

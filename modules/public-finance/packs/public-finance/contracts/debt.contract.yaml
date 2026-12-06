@@ -1,0 +1,65 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the debt kind (command PFDB).
+kind: debt
+mnemonic: PFDB
+pack: public-finance
+version: '1.0'
+class: transactional
+status: draft
+title: Debt
+description: "Debt outstanding of a jurisdiction by instrument at a date."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per debt per business date, keyed by DEBT_ID.
+key:
+- DEBT_ID
+id-pattern:
+- ^PF-DB-
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: review
+binding-hint:
+  lake-table: public-finance.debt
+  test-data:
+  - data/testdata/public-finance/debt
+fields:
+- name: DEBT_ID
+  type: id
+  presence: required
+  description: "PF-DB- with jurisdiction, instrument and date."
+  example: "PF-DB-US-FED-bills-2026-12-01"
+  pattern: "^PF-DB-"
+- name: JURISDICTION_ID
+  type: id
+  presence: required
+  description: "Jurisdiction."
+  example: "PF-J-US-FED"
+  link: "jurisdiction"
+- name: INSTRUMENT
+  type: code
+  presence: required
+  description: "bills, notes, bonds, inflation-linked, savings or other."
+  example: "bills"
+- name: HOLDER_CLASS
+  type: code
+  presence: optional
+  description: "public, intragovernmental or total."
+  example: "total"
+- name: OUTSTANDING_AMOUNT
+  type: amount
+  presence: required
+  description: "Face value outstanding, as published."
+  example: 4367124244278.0
+- name: CURRENCY
+  type: code
+  presence: required
+  description: "Currency."
+  example: "USD"

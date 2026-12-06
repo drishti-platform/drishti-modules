@@ -1,0 +1,34 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The kinds the module reads (its own, then those of the modules it joins to); the site binds each to its own connectors (config/bindings.yaml).
+needs:
+- kind: org-unit
+  contract: '>=1.0 <2'
+  required: false
+- kind: headcount
+  contract: '>=1.0 <2'
+  required: false
+- kind: movement
+  contract: '>=1.0 <2'
+  required: false
+- kind: absence
+  contract: '>=1.0 <2'
+  required: false
+- kind: pay-band
+  contract: '>=1.0 <2'
+  required: false
+- kind: country
+  module: geography
+  contract: '>=1.0 <2'
+  required: false
+- kind: admin1
+  module: geography
+  contract: '>=1.0 <2'
+  required: false

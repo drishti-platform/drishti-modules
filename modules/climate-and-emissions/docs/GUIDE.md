@@ -88,6 +88,52 @@ python tools/drishti.py cmd CLFE --filter "PORTFOLIO_ID=CORP-BOOK" --pivot SECTO
 `corporate-emission SCOPE3_CATEGORY 11 for PARTY_ID ...`). Drishti does not fill gaps. If `climate.hazard-zone` is not found, run
 `verify` and check the binding map. The module never estimates, converts or extrapolates.
 
+<!-- commands:begin -->
+## Commands
+
+Everything the module exposes. The module has no server part, so it adds no REST endpoints, no Rachana functions and no MCP tools of its own in `0.1.0`; the words, the CLI group and the BI measures below are declared in `module.yaml` and `console/plugin.yaml`.
+
+### Command-bar words
+
+Type the word in the console's command box, then `<GO>`; with an id it opens that record, with `where` it filters.
+
+| Word | Kind | Opens |
+|---|---|---|
+| `CLEC` | `emission-country` | Country emissions: Emissions of one country, sector, gas and year as published by an inventory. |
+| `CLEA` | `emission-asset` | Facility emissions: Emissions of one facility, month and gas as estimated by the source; shown as supplied. |
+| `CLHZ` | `hazard-zone` | Hazard zone: A hazard rating of a country or region for one peril, scenario and horizon, as published by an index. |
+| `CLCO` | `corporate-emission` | Corporate emissions: Emissions a company reports for one year and scope, as supplied. |
+| `CLFE` | `financed-emission` | Financed emissions: Financed emissions of one exposure at a date; attribution and tonnes are supplied, never computed here. |
+| `CLM` | pack | the pack overview |
+
+Examples: `CLEC`, `CLEA where SECTOR = ...`.
+
+### Command line (`cli:` in `module.yaml`)
+
+```
+python tools/drishti.py climate kinds
+python tools/drishti.py climate show CLEC
+python tools/drishti.py climate show CLEA --where "SECTOR is not null" --date 2026-12-01
+```
+
+`climate kinds` lists the words (no server needed); `climate show WORD` reads the kind through the server's search as the signed-in person. Data loading is the framework's `module data climate-and-emissions build|refresh|verify` (planned in the module tool).
+
+### Rachana, pivot and calc functions
+
+- Rachana: no function of its own. The kinds join to others by their link columns, for example `join emission-country to climate.emission-asset on EC_ID` where a link exists.
+- Pivot: the BI model `climate-and-emissions` (`bi/tables/climate/`) gives sums and counts such as `Country emissions · Emissions kt`, `Facility emissions · Facility emissions t`, `Hazard zone · Max rating`, `Corporate emissions · Reported tCO2e`, `Financed emissions · Financed tCO2e`; pivot any column of its tables.
+- Calc: none; the module only sums, counts and compares supplied figures.
+
+### API
+
+No endpoint of its own (`api.proxy` is empty in `console/plugin.yaml`; `api.prefix` is `climate-and-emissions`). Its data is read through the framework's `GET /api/v1/search?q=CLEC` and `GET /api/v1/views/emission-country/{id}`.
+
+### GenUI and MCP tools
+
+None specific to this module in `0.1.0`. Once installed, its kinds are reachable by the framework's generic Rachana tool pack like any kind; module-specific tools are planned only if a need appears.
+
+<!-- commands:end -->
+
 ## Landing page (planned; framework support comes in i9f)
 
 `landing: home:climate-overview`. UI: pick the module in the switcher. Command line: `module climate-and-emissions`. If it is not

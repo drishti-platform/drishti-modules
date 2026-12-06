@@ -13,7 +13,7 @@
 Emissions by country, sector and facility, hazard indicators by place, and the **scope 1, 2 and 3 and financed emissions a company or
 bank supplies**: one climate dataset joined to the maps. Shell module (useful alone) and an add-on for banking and insurance.
 
-> **Status: planned (documents only).** Version `0.1.0` is the target of the first build. Nothing here is built until the status table says so.
+> **Status: built as code, not released.** Version `0.1.0`: documents and code are written, compiled only; nothing is tested against a running server and the Home panels are unverified. Items marked planned below are still to do.
 
 ## What it is
 
@@ -63,9 +63,55 @@ See [docs/GUIDE.md](docs/GUIDE.md).
 | Item | State |
 |---|---|
 | README, GUIDE, DATA_GUIDE | written (planned design) |
-| Maven project, `module.yaml`, pack, contracts, generator, sample JSONL | planned (code step of batch 2) |
-| BI, lens, home, console parts | planned (code step of batch 2) |
+| Maven project, `module.yaml` (landing, commands), pack, contracts, Sutras, generator, sample JSONL, lake file | **built (compile only; not tested, not packed)** |
+| BI tables and model, lens, Home, console plugin, glossary and Knowledge page, CLI group | **built (declared; not run against a server)** |
 | Real public data, refresh scripts | not started |
+
+<!-- commands:begin -->
+## Commands
+
+Everything the module exposes. The module has no server part, so it adds no REST endpoints, no Rachana functions and no MCP tools of its own in `0.1.0`; the words, the CLI group and the BI measures below are declared in `module.yaml` and `console/plugin.yaml`.
+
+### Command-bar words
+
+Type the word in the console's command box, then `<GO>`; with an id it opens that record, with `where` it filters.
+
+| Word | Kind | Opens |
+|---|---|---|
+| `CLEC` | `emission-country` | Country emissions: Emissions of one country, sector, gas and year as published by an inventory. |
+| `CLEA` | `emission-asset` | Facility emissions: Emissions of one facility, month and gas as estimated by the source; shown as supplied. |
+| `CLHZ` | `hazard-zone` | Hazard zone: A hazard rating of a country or region for one peril, scenario and horizon, as published by an index. |
+| `CLCO` | `corporate-emission` | Corporate emissions: Emissions a company reports for one year and scope, as supplied. |
+| `CLFE` | `financed-emission` | Financed emissions: Financed emissions of one exposure at a date; attribution and tonnes are supplied, never computed here. |
+| `CLM` | pack | the pack overview |
+
+Examples: `CLEC`, `CLEA where SECTOR = ...`.
+
+### Command line (`cli:` in `module.yaml`)
+
+```
+python tools/drishti.py climate kinds
+python tools/drishti.py climate show CLEC
+python tools/drishti.py climate show CLEA --where "SECTOR is not null" --date 2026-12-01
+```
+
+`climate kinds` lists the words (no server needed); `climate show WORD` reads the kind through the server's search as the signed-in person. Data loading is the framework's `module data climate-and-emissions build|refresh|verify` (planned in the module tool).
+
+### Rachana, pivot and calc functions
+
+- Rachana: no function of its own. The kinds join to others by their link columns, for example `join emission-country to climate.emission-asset on EC_ID` where a link exists.
+- Pivot: the BI model `climate-and-emissions` (`bi/tables/climate/`) gives sums and counts such as `Country emissions · Emissions kt`, `Facility emissions · Facility emissions t`, `Hazard zone · Max rating`, `Corporate emissions · Reported tCO2e`, `Financed emissions · Financed tCO2e`; pivot any column of its tables.
+- Calc: none; the module only sums, counts and compares supplied figures.
+
+### API
+
+No endpoint of its own (`api.proxy` is empty in `console/plugin.yaml`; `api.prefix` is `climate-and-emissions`). Its data is read through the framework's `GET /api/v1/search?q=CLEC` and `GET /api/v1/views/emission-country/{id}`.
+
+### GenUI and MCP tools
+
+None specific to this module in `0.1.0`. Once installed, its kinds are reachable by the framework's generic Rachana tool pack like any kind; module-specific tools are planned only if a need appears.
+
+<!-- commands:end -->
 
 ## Landing page (planned; framework support comes in i9f)
 

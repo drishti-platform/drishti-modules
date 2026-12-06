@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.climate_emission_country
+version: 1.0.0
+title: "Climate and emissions: Country emissions"
+description: "Emissions of one country, sector, gas and year as published by an inventory."
+endorsement: draft
+tags: [climate, emission-country]
+from: { kind: emission-country, connector: climate-store }
+columns:
+  EC_ID: { path: "$.EC_ID", type: string }
+  COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
+  YEAR: { path: "$.YEAR", type: integer }
+  SECTOR: { path: "$.SECTOR", type: string }
+  GAS: { path: "$.GAS", type: string }
+  EMISSIONS_KT: { path: "$.EMISSIONS_KT", type: decimal, format: amount2 }
+  SOURCE_VERSION: { path: "$.SOURCE_VERSION", type: string }
+refresh: { on-load: true }
+materialize: on-load

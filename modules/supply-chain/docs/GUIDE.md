@@ -14,7 +14,7 @@
 
 ## 1. Prepare your environment
 
-A Drishti install, a running server and a lake section (and, for maps, the `geography` module):
+A Drishti install, a running server and a lake section (the `geography` module is required and is installed with this one):
 
 ```ini
 [lake.supply]
@@ -84,6 +84,53 @@ python tools/drishti.py cmd SCST --filter "NODE_ID=ND-DC-EAST" --date 2026-12-05
 
 "Not measurable" names the missing attribute (for example `PROMISED_DATE` for order line `PO-1001-3`). If the map is empty, check that `geography` is
 installed and that `COUNTRY_ISO2` is present on nodes. Nothing is estimated or filled.
+
+<!-- commands:begin -->
+## Commands
+
+Everything the module exposes. The module has no server part, so it adds no REST endpoints, no Rachana functions and no MCP tools of its own in `0.1.0`; the words, the CLI group and the BI measures below are declared in `module.yaml` and `console/plugin.yaml`.
+
+### Command-bar words
+
+Type the word in the console's command box, then `<GO>`; with an id it opens that record, with `where` it filters.
+
+| Word | Kind | Opens |
+|---|---|---|
+| `SCSU` | `supplier` | Supplier: A supplier of the customer. |
+| `SCIT` | `item` | Item: A stock item. |
+| `SCND` | `node` | Network node: A plant, warehouse, store, port or site of the network. |
+| `SCOL` | `order-line` | Order line: One line of an order with its promised and delivered dates and quantities. |
+| `SCSH` | `shipment` | Shipment: One shipment (or the part of it for one order line). |
+| `SCST` | `stock` | Stock position: Stock of one item at one node on one day. |
+| `SCH` | pack | the pack overview |
+
+Examples: `SCSU`, `SCIT where ITEM_GROUP = ...`.
+
+### Command line (`cli:` in `module.yaml`)
+
+```
+python tools/drishti.py supply-chain kinds
+python tools/drishti.py supply-chain show SCSU
+python tools/drishti.py supply-chain show SCIT --where "ITEM_GROUP is not null" --date 2026-12-01
+```
+
+`supply-chain kinds` lists the words (no server needed); `supply-chain show WORD` reads the kind through the server's search as the signed-in person. Data loading is the framework's `module data supply-chain build|refresh|verify` (planned in the module tool).
+
+### Rachana, pivot and calc functions
+
+- Rachana: no function of its own. The kinds join to others by their link columns, for example `join supplier to supply-chain.item on SUPPLIER_ID` where a link exists.
+- Pivot: the BI model `supply-chain` (`bi/tables/supply-chain/`) gives sums and counts such as `Supplier · Suppliers`, `Item · Items`, `Network node · Nodes`, `Order line · Ordered qty`, `Shipment · Shipped qty`, `Stock position · On hand`; pivot any column of its tables.
+- Calc: none; the module only sums, counts and compares supplied figures.
+
+### API
+
+No endpoint of its own (`api.proxy` is empty in `console/plugin.yaml`; `api.prefix` is `supply-chain`). Its data is read through the framework's `GET /api/v1/search?q=SCSU` and `GET /api/v1/views/supplier/{id}`.
+
+### GenUI and MCP tools
+
+None specific to this module in `0.1.0`. Once installed, its kinds are reachable by the framework's generic Rachana tool pack like any kind; module-specific tools are planned only if a need appears.
+
+<!-- commands:end -->
 
 ## Landing page (planned; framework support comes in i9f)
 

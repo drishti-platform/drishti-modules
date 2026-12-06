@@ -1,0 +1,80 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the budget-line kind (command PFBL).
+kind: budget-line
+mnemonic: PFBL
+pack: public-finance
+version: '1.0'
+class: fundamental
+status: draft
+title: Budget line
+description: "A budget amount by function, year and type, as published."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per budget-line per business date, keyed by BL_ID.
+key:
+- BL_ID
+id-pattern:
+- ^PF-BL-
+dated-by: business_date
+cadence:
+  frequency: annual
+  due: review
+binding-hint:
+  lake-table: public-finance.budget-line
+  test-data:
+  - data/testdata/public-finance/budget-line
+fields:
+- name: BL_ID
+  type: id
+  presence: required
+  description: "PF-BL- with jurisdiction, year, function and type."
+  example: "PF-BL-US-FED-2023-010-appropriation"
+  pattern: "^PF-BL-"
+- name: JURISDICTION_ID
+  type: id
+  presence: required
+  description: "Jurisdiction."
+  example: "PF-J-US-FED"
+  link: "jurisdiction"
+- name: FISCAL_YEAR
+  type: integer
+  presence: required
+  description: "Fiscal year."
+  example: 2023
+- name: FUNCTION_CODE
+  type: code
+  presence: required
+  description: "The source functional code."
+  example: "010"
+- name: FUNCTION_NAME
+  type: text
+  presence: required
+  description: "Function name."
+  example: "General government"
+- name: LINE_TYPE
+  type: code
+  presence: required
+  description: "appropriation, outlay, revenue or estimate."
+  example: "appropriation"
+- name: VERSION
+  type: code
+  presence: required
+  description: "proposed, enacted or actual, as labelled."
+  example: "actual"
+- name: AMOUNT
+  type: amount
+  presence: required
+  description: "As published."
+  example: 3694722795.0
+- name: CURRENCY
+  type: code
+  presence: required
+  description: "Currency."
+  example: "USD"
