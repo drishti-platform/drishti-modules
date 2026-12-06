@@ -123,7 +123,7 @@ Masks: `hash` (stable token), `redact` (value hidden), `band` (kept only as a ba
 | Customer LIMS and instrument exports | all kinds | customer data, never committed |
 | Public assay and ontology code lists (LOINC, optional) | assay code names | LOINC licence terms must be read before any use; the module does not ship them until checked |
 
-Each public source has one standalone refresh script (`tools/refresh_<source>.py`) writing JSONL into the test-data layout; the synthetic generator is `tools/generate_lab_operations.py` (seeded, deterministic). Never one combined script. All licences are the owner's understanding and must be re-checked in the public-data audit before any data is shipped.
+Each public source has one standalone refresh script (`tools/refresh_<source>.py`) writing JSONL into the test-data layout; the synthetic generator is `tools/generate_lab_operations.py` (seeded, deterministic). Never one combined script. Refresh scripts for public sources are written but untested against the live source (none is run by the build). All licences are the owner's understanding and must be re-checked in the public-data audit before any data is shipped.
 
 ## Loading
 

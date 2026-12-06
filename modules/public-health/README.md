@@ -122,7 +122,7 @@ Administrators install `public-health-<version>.dmod` from a catalogue release; 
 | Item | State |
 |---|---|
 | README, GUIDE, DATA_GUIDE | written (planned design) |
-| Pack, contracts, test data, generator | planned in the code step of this batch |
+| Manifest, pack, contracts, lake file, BI, lens, home, console parts, CLI, calc functions, GenUI tools, glossary, seeded generator and sample | written; compile-checked only, not run on a server |
 
 ## Landing page (planned; framework support comes in i9f)
 
