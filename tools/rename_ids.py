@@ -9,7 +9,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 """One-pass rename of module ids to the owner standard: ids contain only [a-z0-9_], at least one letter (i9f).
 
-PREPARED, NOT APPLIED. The framework manifest pattern in the pinned SDK still forbids underscores; --apply refuses until it allows them.
+PREPARED, NOT APPLIED. --apply refuses until the pinned SDK's id rule (ModuleIds, from i9e) allows underscores.
 
     rename_ids.py --root <repo root> [--plan]                     print every change (default); changes nothing
     rename_ids.py --root <repo root> --apply --i-know-the-framework-accepts-underscores [--sdk-root <framework checkout>]
@@ -171,16 +171,26 @@ def path_renames(root: Path, files, tok, mapping):
 
 
 def sdk_allows_underscores(sdk_root: Path, new_ids) -> tuple[bool, str]:
-    cand = sorted(sdk_root.rglob("DmodManifest.java"))
-    if not cand:
-        return False, f"no DmodManifest.java under {sdk_root}"
-    src = cand[0].read_text(encoding="utf-8")
-    m = re.search(r'id\.matches\("([^"]+)"\)', src)
+    """The SDK's id rule: ModuleIds.PATTERN (i9e, with the one-letter rule in isValid), else the older id.matches(...) in DmodManifest."""
+    src_file = sorted(sdk_root.rglob("ModuleIds.java"))
+    letter = True
+    if src_file:
+        src = src_file[0].read_text(encoding="utf-8")
+        m = re.search(r'PATTERN\s*=\s*Pattern\.compile\("([^"]+)"\)', src)
+        letter = "[a-z]" in src and "isValid" in src
+        where = src_file[0]
+    else:
+        cand = sorted(sdk_root.rglob("DmodManifest.java"))
+        if not cand:
+            return False, f"no ModuleIds.java or DmodManifest.java under {sdk_root}"
+        src = cand[0].read_text(encoding="utf-8")
+        m = re.search(r'id\.matches\("([^"]+)"\)', src)
+        where = cand[0]
     if not m:
-        return False, f"no id.matches(...) pattern found in {cand[0]}"
+        return False, f"no id pattern found in {where}"
     pat = re.compile(m.group(1))
-    bad = [i for i in new_ids if not pat.fullmatch(i)]
-    return (not bad), f"{cand[0]}: id pattern {m.group(1)}" + (f"; rejects {len(bad)} new ids, e.g. {bad[0]}" if bad else "")
+    bad = [i for i in new_ids if not pat.fullmatch(i) or (letter and not re.search("[a-z]", i))]
+    return (not bad), f"{where}: id pattern {m.group(1)}" + (f"; rejects {len(bad)} new ids, e.g. {bad[0]}" if bad else "")
 
 
 def main(argv=None) -> int:
