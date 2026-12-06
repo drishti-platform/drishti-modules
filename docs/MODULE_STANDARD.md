@@ -132,7 +132,7 @@ Build one module: `mvn -f modules/<id>/pom.xml verify -Ddrishti.home=<install>`.
 
 | Name | Does | Required |
 |---|---|---|
-| `build_content.py` | the module's spec; writes the generated content | every module |
+| `build_content.py` | the module's spec; writes the generated content (field-table modules through `modgen.py`, the others through `contentgen.py`; `--check` lists any file that differs) | every module |
 | `generate_data.py` | seeded synthetic test data into `data/testdata/` (`--out`, `--seed`, `--as-of`; JSONL only) | modules whose data is synthetic |
 | `refresh_<source>.py` | one public source into `data/testdata/` | one per public source |
 
