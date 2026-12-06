@@ -45,7 +45,7 @@ A set of six kinds with a lens, a Home and BI models. A payment is the centre: i
 | Pivot presets | `PAYPMP` payments by rail and status, `PAYEXP` exceptions by type and status, `PAYSTP` settlement by system | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `payments` (`cli/payments_cli.py`) | built |
-| Calc functions | `pay_stp_rate`, `pay_net_position`, `pay_minutes_to_cutoff` (`calc/functions.yaml`, plain arithmetic on supplied figures) | declared |
+| Calc functions | `pay_stp_rate`, `pay_net_position`, `pay_minutes_to_cutoff` (Java `FunctionProvider` in `java/payments/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
 | GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 

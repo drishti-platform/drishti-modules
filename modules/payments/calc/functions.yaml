@@ -9,6 +9,6 @@
 
 # Calc functions of the payments module: plain arithmetic on supplied figures; none is a model, a score, a forecast or a valuation.
 functions:
-  - {name: pay_stp_rate, signature: "pay_stp_rate(total, exceptions)", about: "payments without an exception over all payments, in percent", example: "pay_stp_rate(PAYMENT_COUNT, REJECT_COUNT)"}
-  - {name: pay_net_position, signature: "pay_net_position(gross_in, gross_out)", about: inflows minus outflows, example: "pay_net_position(GROSS_IN_USD, GROSS_OUT_USD)"}
-  - {name: pay_minutes_to_cutoff, signature: "pay_minutes_to_cutoff(now_local, cutoff_time)", about: minutes left before the cut-off (negative when missed), example: "pay_minutes_to_cutoff(NOW, CUTOFF_TIME)"}
+  - {name: pay_stp_rate, signature: "pay_stp_rate(total, exceptions)", about: "payments without an exception over all payments, in percent: (total - exceptions) / total * 100; null when total is zero or either is missing", example: "pay_stp_rate(PAYMENT_COUNT, REJECT_COUNT)"}
+  - {name: pay_net_position, signature: "pay_net_position(gross_in, gross_out)", about: inflows minus outflows; null when either is missing, example: "pay_net_position(GROSS_IN_USD, GROSS_OUT_USD)"}
+  - {name: pay_minutes_to_cutoff, signature: "pay_minutes_to_cutoff(now_local, cutoff_time)", about: "minutes left before the cut-off (negative when missed); the cut-off is a time of day ('16:00') or a full timestamp; the clock times are local, no zone is applied; null when either is missing or not a time", example: "pay_minutes_to_cutoff(NOW, CUTOFF_TIME)"}

@@ -1,0 +1,31 @@
+<!--
+  Project Drishti · Any data. Any domain. One grammar.
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+  PROPRIETARY AND CONFIDENTIAL.
+  See the LICENSE file in the root of this repository for the full terms.
+-->
+<!-- The payments module's Maven project (java/payments): the module's .dmod content is two folders up (module.yaml, packs/, bi/, lenses/, ...); this
+     project holds the module's Rachana functions (a FunctionProvider). `mvn verify` (with -Ddrishti.home=<install>) packs target/dmod/payments-0.1.0.dmod and runs the
+     conformance checks. The parent is the framework's published SDK, pinned (sdk.pin). -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.ash.drishti</groupId>
+    <artifactId>drishti-module-parent</artifactId>
+    <version>2.9.11.i9e</version>
+    <relativePath/>
+  </parent>
+  <groupId>com.ash.drishti.modules</groupId>
+  <artifactId>payments</artifactId>
+  <version>0.1.0</version>
+  <name>payments</name>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

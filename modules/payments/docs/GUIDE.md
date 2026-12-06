@@ -129,15 +129,19 @@ python tools/drishti.py payments verify --only payment-cutoff
 python tools/drishti.py payments tally payment --by STATUS --sum AMOUNT_USD
 ```
 
-**Calc functions** (`calc/functions.yaml`; plain arithmetic on supplied figures, never a model; declared now and bound by the framework's calc seam):
+**Calc functions** (the module's Java `FunctionProvider`, `java/payments/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
 
-| Function | What | Example |
-|---|---|---|
-| `pay_stp_rate(total, exceptions)` | payments without an exception over all payments, in percent | `pay_stp_rate(PAYMENT_COUNT, REJECT_COUNT)` |
-| `pay_net_position(gross_in, gross_out)` | inflows minus outflows | `pay_net_position(GROSS_IN_USD, GROSS_OUT_USD)` |
-| `pay_minutes_to_cutoff(now_local, cutoff_time)` | minutes left before the cut-off (negative when missed) | `pay_minutes_to_cutoff(NOW, CUTOFF_TIME)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
 
-**Rachana:** no function of its own; exceptions join to payments: `join payment-exception to payment on PAYMENT_ID`.
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `pay_stp_rate` | `total, exceptions` | payments without an exception over all payments, in percent: (total - exceptions) / total * 100; null when total is zero or either is missing | `pay_stp_rate(PAYMENT_COUNT, REJECT_COUNT)` | `pay_stp_rate(200, 10) = 95` |
+| `pay_net_position` | `gross_in, gross_out` | inflows minus outflows; null when either is missing | `pay_net_position(GROSS_IN_USD, GROSS_OUT_USD)` | `pay_net_position(500, 650) = -150` |
+| `pay_minutes_to_cutoff` | `now_local, cutoff_time` | minutes left before the cut-off (negative when missed); the cut-off is a time of day ('16:00') or a full timestamp; the clock times are local, no zone is applied; null when either is missing or not a time | `pay_minutes_to_cutoff(NOW, CUTOFF_TIME)` | `pay_minutes_to_cutoff('2026-03-02T14:30:00', '16:00') = 90` |
+
+<!-- calc-functions:end -->
+
+**Rachana:** its functions are the calc functions above; exceptions join to payments: `join payment-exception to payment on PAYMENT_ID`.
 
 **API** (console proxy rules in `console/plugin.yaml`; no server part, so they reach the framework's generic record API):
 

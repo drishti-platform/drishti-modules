@@ -38,6 +38,13 @@ packs:
   list: [payments]
 data:
   needs: data/needs.yaml
+java:
+  jars:
+  - payments.jar
+  lib: []
+  entry: com.ash.drishti.modules.payments.PaymentsModule
+  spring:
+  - com.ash.drishti.modules.payments.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml
@@ -67,7 +74,7 @@ commands:                       # documented in README and GUIDE; this SDK pins 
   words: [PAYCT, PAYPM, PAYEX, PAYFR, PAYFL, PAYST]       # each a kind's record page and search word
   pivot-words: [PAYPMP, PAYEXP, PAYSTP]
   cli: payments                  # drishti.py payments kinds|lookup|build|verify|tally
-  functions: [pay_stp_rate, pay_net_position, pay_minutes_to_cutoff]       # calc/functions.yaml
+  functions: [pay_stp_rate, pay_net_position, pay_minutes_to_cutoff]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
   api:
     - GET /m/payments/api/<kind>/{id}
   genui: genui/tools.yaml
