@@ -56,21 +56,16 @@ modules/<id>/
   missing figure says exactly which data and attributes were not found.
 - An **engine** (compute) lives in `drishti-engines` or `drishti-risk`; a module may ship a built engine and pin its version.
 
-## Layout (planned)
+## Layout
 
 ```
 drishti-modules/
-  README.md  LICENSE  catalogue.yaml       the index of planned and released modules
-  docs/DATA_CONVENTIONS.md                 the data rules every DATA_GUIDE builds on (one home, no repetition)
-  modules/<id>/
-    README.md                              what it is, contributes, depends on, data sources, install, status
-    docs/GUIDE.md                          hands-on: install, enable, configure, use (UI and CLI)
-    docs/DATA_GUIDE.md                     the Delta lake data it needs: tables, columns, keys, partitions, sources, loading
-    module.yaml  pom.xml  packs/ lenses/ homes/ feeds/ bi/ reports/ lakes/ engines/ console/ data/ tests/ tools/   (later)
-  pom.xml  sdk.pin  tools/modules.py  tests/                                                                        (later)
+  README.md  LICENSE  catalogue.yaml  sdk.pin  pom.xml  pytest.ini     the index, the pinned SDK version, the root parent pom, the one pytest configuration
+  modules/<id>/                                                          one folder per module: the standard tree above, in full in docs/MODULE_STANDARD.md
+  examples/book_library/                                                 the worked example of the Module Developer Guide
+  docs/                  MODULE_STANDARD.md  MODULE_DEVELOPER_GUIDE.md  QUICKSTART.md  DATA_CONVENTIONS.md
+  tools/                 the generators (modgen*, docgen_fin, calcjava, functions_doc, modlib), the layout guard and the other guards, rename_ids.py
 ```
-
-Documents come first: a module's three documents are written and reviewed before its code.
 
 ## Versioning
 
@@ -97,4 +92,4 @@ First four ([geography] and [energy_markets] built at 0.1.0, coded and not yet t
 [it_operations](modules/it_operations/README.md) (with `capacity`), [retail_sales](modules/retail_sales/README.md).
 **Naming rule:** module ids use only lower-case letters, digits and `_`, with at least one letter; a module whose logic is entirely Python has an id ending in `_py` (e.g. `energy_analytics_py`) and its catalogue row carries `language: python`. Existing ids still carry hyphens until the one-pass rename (`tools/rename_ids.py`).
 The full catalogue of planned modules is in [catalogue.yaml](catalogue.yaml). Pace is deliberately slow: one module at a time.
-**Id rename (i9e):** module ids become lower case with only `[a-z0-9_]` (for example `energy_markets`; pure-Python modules end in `_py`); `tools/rename_ids.py` and `tools/id-renames.yaml` prepare the one-pass rename and are applied in i9e once the framework accepts underscores (stock, Banking and Genomics modules follow in i9f).
+**Ids:** module ids are lower case with only `[a-z0-9_]` (the rename of 2026-12-06 is applied; `tools/rename_ids.py` and `tools/id-renames.yaml` stay for the other repositories).

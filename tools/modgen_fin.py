@@ -535,8 +535,8 @@ def run(S: dict, module: Path, gen_module, argv=None) -> None:
         raise SystemExit(modgen.checked(module, lambda: run(S, module, gen_module, [a for a in argv if a != "--check"])))
     modgen.contract = _build_contract
     defaults(S)
-    S["calc"] = calcjava.calc_tuples(S["id"])   # the Java FunctionProvider is the one home of the functions (java/<id>/..., tools/calcjava.py)
-    if not S["calc"]:
+    S["calc"] = [] if S.get("content_only") else calcjava.calc_tuples(S["id"])   # the Java FunctionProvider is the one home of the functions (java/<id>/..., tools/calcjava.py)
+    if not S["calc"] and not S.get("content_only"):
         raise SystemExit(f"{S['id']}: no Java FunctionProvider with functions under java/")
     problems = check_words(S, module)
     if problems:

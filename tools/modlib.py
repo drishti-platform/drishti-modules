@@ -128,10 +128,12 @@ def java_pom(mid: str, ver: str) -> str:
 """
 
 
-def write_poms(mid: str, ver: str) -> None:
-    base = MODULES / mid
+def write_poms(mid: str, ver: str, base: Path | None = None) -> None:
+    """Writes the module's poms; the root pom too, when the module is one of this repository's modules/ (not for an example elsewhere)."""
+    base = base or MODULES / mid
     java = (base / "java").is_dir()
     (base / "pom.xml").write_text(module_pom(mid, ver, java), encoding="utf-8")
     if java:
         (base / "java" / mid / "pom.xml").write_text(java_pom(mid, ver), encoding="utf-8")
-    (REPO / "pom.xml").write_text(root_pom(sdk_pin(), module_ids()), encoding="utf-8")
+    if base.parent == MODULES:
+        (REPO / "pom.xml").write_text(root_pom(sdk_pin(), module_ids()), encoding="utf-8")

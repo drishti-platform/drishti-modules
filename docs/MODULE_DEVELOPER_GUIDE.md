@@ -19,18 +19,17 @@ You read this guide once, then you can **create a module, check it and deploy it
 read from the framework's code or documents (named in each chapter) or was run for this guide. Where something was **run**, it says so;
 where it is **verified against a document only**, it says that; where the framework does not do it yet, it says **planned (i9f)**.
 
-> **What was run for this guide (2026-12-06).** The worked example (chapter 16) was created in a scratch folder with this repository's
-> generator, the unstaged manifest was refused by the SDK's verifier (the refusal texts in chapter 4 and 15 are real), and the example
-> was staged, packed and checked with `mvn verify` against the SDK `2.9.11.i9e` (result in section 16.6). **Not run:** nothing was installed
-> into a server and no server was started (a rehearsal was using the machine). The deploy chapter (12) is *verified against the
-> framework's deployment, operations and admin guides; to be walked on a server in i9f.*
+> **What was run for this guide.** The worked example (chapter 16) was created with this repository's generator, the unstaged manifest was refused by the SDK's verifier (the
+> refusal texts in chapters 4 and 15 are real), and the example was staged, packed and checked with `mvn verify` against the SDK `2.9.11.i9e` on the layout before the folder standard.
+> **Not run since the folder standard and the underscore ids:** that Maven build (it is queued for after the i9e drill), any server, console or deploy. The generators, the layout guard
+> and the pytest suites of the repository run and pass. The deploy chapter (12) is *verified against the framework's deployment, operations and admin guides; to be walked on a server in i9f.*
 
 Contents: 1 What a module is · 2 Prepare your environment · 3 Naming · 4 Create a module · 5 Data · 6 BI · 7 UI · 8 Commands ·
 9 Pure-Python modules · 10 Documents every module needs · 11 Build, pack and check · 12 Deploy into an install · 13 Test · 14 Release ·
-15 Troubleshooting · 16 Worked example: `book-library` · 17 Gaps found in the framework documents.
+15 Troubleshooting · 16 Worked example: `book_library` · 17 Gaps found in the framework documents.
 
 Ten-step short form: [QUICKSTART.md](QUICKSTART.md). The files of the example, complete: [EXAMPLE_BOOK_LIBRARY_FILES.md](EXAMPLE_BOOK_LIBRARY_FILES.md) and
-`examples/book-library/`.
+`examples/book_library/`.
 
 ---
 
@@ -44,7 +43,7 @@ restarting; it is removed by taking the file out. The framework (the kernel) nev
 
 | Kind | What it holds | Example here | How its code runs |
 |---|---|---|---|
-| **Content module** | YAML, data, docs only: pack (kinds, contracts, Sutras), lake form, lens, Home, BI, console plugin, glossary, a CLI group file | `geography`, `energy_markets`, `book-library` | no module code on the server; the kernel draws the pages and the connector reads the data |
+| **Content module** | YAML, data, docs only: pack (kinds, contracts, Sutras), lake form, lens, Home, BI, console plugin, glossary, a CLI group file | `geography`, `energy_markets`, `book_library` | no module code on the server; the kernel draws the pages and the connector reads the data |
 | **Module with Java** | the above plus `java/<project>/` (a Maven project): the `DrishtiModule` entry class, REST controllers, engines, `KindProvider`s | the framework's stock `market_data` | its own class loader in the server; manifest section `java:` |
 | **Module with Python** | the above plus Python packages the kernel's worker pool runs (`python:` section: vendored pure-Python wheels only) or, today, a worker the operator or a schedule starts | `energy_analytics_py` | see chapter 9 |
 
@@ -54,7 +53,7 @@ Most modules are content modules. Start there: a module with no code can still h
 
 Each catalogue row (`catalogue.yaml`) says `use: shell` or `use: add-on`.
 
-- A **shell** module is useful alone in an empty Drishti (the *Drishti Shell*, the framework's empty distribution): `geography`, `energy_markets`, `book-library`.
+- A **shell** module is useful alone in an empty Drishti (the *Drishti Shell*, the framework's empty distribution): `geography`, `energy_markets`, `book_library`.
 - An **add-on** needs another module's data: `energy_analytics_py` requires `energy_markets` (`requires:` in `module.yaml`).
   A hard `requires:` means the module is refused when the other is missing; an `optional:` entry means "use it when present": the module starts
   without it and the feature that needs it says which data was not found.
@@ -112,29 +111,21 @@ java -jar $DRISHTI_HOME/lib/drishti-server-*-exec.jar module      # prints the u
 
 ## 3. Naming
 
-### 3.1 The rule today
+### 3.1 The id rule
 
-A module id (`id:` in `module.yaml`, the folder, the class-loader name, the REST prefix `/m/<id>/`, the Maven `artifactId`) is lower case letters, digits and
-hyphens: `[a-z][a-z0-9-]{0,63}` (`DmodManifest`, check V1). The verifier says so in words:
+A module id (`id:` in `module.yaml`, the folder, the class-loader name, the REST prefix `/m/<id>/`, the Maven `artifactId`) matches `^(?=.*[a-z])[a-z0-9_]{1,64}$`: lower case
+letters, digits and underscores, at least one letter (lower case only, for case-insensitive file systems). A pure-Python module's id ends in `_py`; no other id does. Examples:
+`book_library`, `energy_markets`, `energy_analytics_py`. The rule is the framework's one validator, `ModuleIds`, shared by the manifest check (V1) and the folder names; an SDK built
+before the framework's i9e head refuses an underscore (`id must be lower-case letters, digits and dashes`), so build the SDK from the head named in `sdk.pin` or later (section 2).
+The layout guard (`tools/test_module_layout.py`, rule L01) holds this repository to the underscore form.
 
-```
-refused: .../module.yaml: module.yaml: `id` must be lower-case letters, digits and dashes (found Book_Library)
-```
+Names that must be code names follow the id: the Java package is `com.ash.drishti.modules.<id>`, the CLI file `cli/<id>_cli.py`, the pytest files `tests/test_<id>_<topic>.py`.
+The id names the module and everything of the module (pack, lens, Home, CLI group); the **domain** names its data (section 3.3).
 
-(that text was produced by the SDK's verifier for this guide; an underscore is refused today as well).
+### 3.2 Renaming ids
 
-### 3.2 The owner standard, coming with the next framework release
-
-Owner, 2026-12-06: a module name contains only alphanumerics and underscore, with at least one letter: `^(?=.*[a-z])[a-z0-9_]{1,64}$`,
-lower case only (case-insensitive file systems). A pure-Python module ends in `_py`. Today's `energy_analytics_py` becomes `energy_analytics_py`.
-It is **planned**: the pinned SDK (`2.9.11.i9e`) still refuses underscores (the rule is one shared validator, `ModuleIds`, in the framework; this repository's README says the rename is applied once a framework release accepts underscores, the stock, Banking and Genomics modules following in i9f). This repository prepares the one-pass rename:
-
-```bash
-python3 tools/rename_ids.py --root . --plan            # prints every change, changes nothing (the default)
-```
-
-`tools/id-renames.yaml` is the map; `--apply` refuses until the framework accepts underscores. **Name a new module today with a hyphen rule id
-(`book-library`)**; the rename script will change it, and every reference to it, in one pass. Do not add hand-made aliases.
+`tools/rename_ids.py` renames ids in one pass (`--plan` prints every change and changes nothing; `--apply` changes the files and renames the paths) with the map
+`tools/id-renames.yaml`. It was applied to this repository once; a repository of your own with older ids uses it the same way. Do not add hand-made aliases.
 
 ### 3.3 Words, prefixes and other names must be unique
 
@@ -150,7 +141,7 @@ python3 tools/rename_ids.py --root . --plan            # prints every change, ch
 `KERNEL_AND_MODULES.md` section 9.9, and the paths `/t`, `/pivot`, `/bi`, `/build`, `/admin`, `/help`, `/data`, `/static`, `/m`, `/api`, `/embed`,
 `/public`, `/healthz`, `/readyz`. Prefix your words with a short code of the module (`LIB...`).
 
-The **domain** (`domain:`) is separate from the id: `book-library` has domain `library`, so its tables are `library.book` and `library.loan`, in
+The **domain** (`domain:`) is separate from the id: `book_library` has domain `library`, so its tables are `library.book` and `library.loan`, in
 `${lake.root}/library/<kind>/`.
 
 ---
@@ -161,9 +152,9 @@ The **domain** (`domain:`) is separate from the id: `book-library` has domain `l
 
 | Way | For | How |
 |---|---|---|
-| **This repository's generator** | a content module that is data first (most modules) | write a small specification, `modules/<id>/tools/build_content.py` (kinds as field tables) and a seeded sample-data generator; run `python3 modules/<id>/tools/build_content.py`. `tools/modgen.py` is the core (it reads the field tables of `docs/DATA_GUIDE.md` and writes pack, contracts, Sutras, lake form, needs, console plugin, lens, Home, BI, glossary, help, acceptance file, `module.yaml`, `pom.xml`); `tools/modgen_fin.py` + `tools/docgen_fin.py` wrap it, take the field tables as one compact string per kind, write the sample data and the four documents, the CLI group and the `commands:` block, and check the sample against its own contracts. They were written for the finance batch but the wording is neutral; chapter 16 uses them for a library. |
+| **This repository's generator** | a content module that is data first (most modules) | write a small specification, `modules/<id>/tools/build_content.py` (kinds as field tables) and a seeded sample-data generator; run `python3 modules/<id>/tools/build_content.py`. `tools/modgen.py` is the core (it reads the field tables of `docs/DATA_GUIDE.md` and writes pack, contracts, Sutras, lake form, needs, console plugin, lens, Home, BI, glossary, help, acceptance file, `module.yaml`, the poms and `functions.yaml`); `tools/modgen_fin.py` + `tools/docgen_fin.py` wrap it, take the field tables as one compact string per kind, write the sample data and the four documents, the CLI group and the `commands:` block, and check the sample against its own contracts. They were written for the finance batch but the wording is neutral; chapter 16 uses them for a library. |
 | **The framework archetype** | a module with a Java part | `mvn -s <home>/sdk/settings.xml archetype:generate -DarchetypeGroupId=com.ash.drishti -DarchetypeArtifactId=drishti-module-archetype -DarchetypeVersion=<sdk.pin> -DarchetypeRepository=file://<home>/sdk/repo -DgroupId=com.example.greet -DartifactId=greet -Dpackage=com.example.greet` (`DEVELOPER_GUIDE.md` section 1.6). It makes the one layout with `java/<artifactId>/`, a sample kind, page, guide and tests; `mvn verify` is green on the first run. |
-| **By hand** | when you want full control | make the folders of section 4.2 and write the files; keep `docs/README`-level documents and the layout names exact. |
+| **By hand** | when you want full control | make the folders of section 4.2 and write the files; keep the layout names exact and run `python tools/test_module_layout.py --report`: the module passes with no allowance. |
 
 `tools/modules.py new <id>` (one command to scaffold) is in the plan of this repository and **not built**.
 
@@ -179,18 +170,18 @@ The manifest is read by `DmodManifest`: **an unknown top-level key refuses the w
 | Key | Req. | Meaning | Example |
 |---|---|---|---|
 | `format` | yes | manifest format | `format: 1` |
-| `id`, `version`, `title`, `about`, `domain` | yes | identity (section 3); semver; words for Admin and Help | `id: book-library` |
+| `id`, `version`, `title`, `about`, `domain` | yes | identity (section 3); semver; words for Admin and Help | `id: book_library` |
 | `publisher` | yes | `{id, name, contact}` | `publisher: {id: example, name: Example Publisher}` |
-| `licence.feature` | yes | the licence feature that unlocks it; `limits:` it understands | `licence: {feature: book-library}` |
+| `licence.feature` | yes | the licence feature that unlocks it; `limits:` it understands | `licence: {feature: book_library}` |
 | `kernel`, `rachana`, `contracts`, `plugin-api`, `elements` | yes | version ranges it was built for (V3 checks those the host knows) | `kernel: ">=0.2 <1.0"`, `elements: ">=3.6 <4"` |
 | `origin` | no | `first-party` or `third-party` (default). First-party is *claimed*, then verified against the install's `first-party.yaml`; a claim that does not verify loads as third-party | `origin: third-party` |
 | `requires` | no | other modules with ranges; `optional:` ones used when present | `requires: {geography: ">=0.1 <1", optional: {market_data: ">=1.0 <2"}}` |
 | `conflicts` | no | modules it cannot run beside | `conflicts: [old-library]` |
-| `provides.kinds` | no | the kinds it owns, by pack | `provides: {kinds: {book-library: [book, loan]}}` |
-| `packs` | no | `folder:` and `list:` | `packs: {folder: packs, list: [book-library]}` |
+| `provides.kinds` | no | the kinds it owns, by pack | `provides: {kinds: {book_library: [book, loan]}}` |
+| `packs` | no | `folder:` and `list:` | `packs: {folder: packs, list: [book_library]}` |
 | `data.needs` | no | the kinds it reads, with contract ranges | `data: {needs: data/needs.yaml}` |
 | `console` | no | `plugin:`, `pivot-presets:`, `handlers:`, `elements:` | `console: {plugin: console/plugin.yaml, pivot-presets: console/pivot-presets.yaml}` |
-| `functions` | no | its command words (`word:`) | `functions: [{word: LIBBK}]` |
+| `functions` | no | its command words (`word:`), inline; the same words head `functions.yaml` (chapter 8) | `functions: [{word: LIBBK}]` |
 | `lenses`, `home` | no | lens file; `home: {home: <id>, file: homes/<id>.home.yaml}` | see the example |
 | `docs` | no | `readme`, `help`, `guides`, `tutorials`, `knowledge`, `glossary`, `features` | see the example |
 | `cli` | no | list of command-group files for `drishti.py` | `cli: [cli/book_library_cli.py]` |
@@ -200,27 +191,24 @@ The manifest is read by `DmodManifest`: **an unknown top-level key refuses the w
 | `compute`, `feeds`, `bi`, `settings`, `events`, `parts`, `resources`, `health`, `blotters`, `dataload`, `connectors`, `mappings`, `sections`, `kernel-internals`, `kernel-build` | no | engines, feed definitions, BI folders, settings schema and defaults, events, placement parts and resource classes, expected memory (`resources: {memory-mb: 64}`), health checks, ... (`KERNEL_AND_MODULES.md` section 3.3) | |
 | `taint` | never | set by the kernel; a manifest that has it is refused | |
 
-**Keys the pinned SDK refuses today: `landing:`, `commands:`, `calc:`, `genui:`.** The owner decided (2026-12-06) that every module declares a
-landing page and documents its commands; the framework's manifest parser does not accept those keys yet (**planned (i9f)**: `landing:`, `calc:`,
-`genui:` and a commands listing). The refusal, as the SDK's verifier prints it:
+**The key the pinned SDK refuses today: `landing:`.** The owner decided (2026-12-06) that every module declares a landing page; the framework's manifest parser does not accept
+the key yet (**planned (i9f)**). The refusal, as the SDK's verifier prints it:
 
 ```
 refused: .../module.yaml: module.yaml: unknown field `landing`
-refused: .../module.yaml: module.yaml: unknown field `commands`
 ```
 
 How this repository handles it, until i9f:
 
-1. The committed `module.yaml` **keeps** `landing: "home:<home>"` (one line, anywhere) and a `commands:` block (the last block of the file) because they are
-   the owner's required declarations and the framework will read them.
-2. Before `pack` and `verify`, a **staged copy** of the module folder is made with those two removed (command in section 11.1). The package and the
-   conformance run use the staged copy; the committed file is never changed.
-3. `calc:` and `genui:` are not top-level keys here at all: functions belong to `java/` or `python/`; GenUI tool suggestions are the file
-   `docs/genui-tools.yaml`, named inside the `commands:` block.
+1. The committed `module.yaml` **keeps** `landing: "home:<id>"` (one line, anywhere) because it is the owner's required declaration and the framework will read it.
+2. Before `pack` and `verify`, a **staged copy** of the module folder is made without that line (command in section 11.1). The package and the conformance run use the
+   staged copy; the committed file is never changed.
+3. There is no `commands:`, `calc:` or `genui:` key and no `calc/` or `genui/` folder: the module's commands, calc functions, engines and GenUI tool suggestions are the one
+   catalogue `functions.yaml` at the module's top (chapter 8).
 4. A module that **requires another module** is staged without the hard `requires:` too when the SDK jar in use loads one module at a time;
    the jar of the lane used here installs the required modules from the packages beside the one checked (or `--with`), so the requirement can stay.
 
-Order of keys does not matter; the blank line before `commands:` is only habit. **Never** set `taint`; **never** list a key from a newer framework.
+Order of keys does not matter. **Never** set `taint`; **never** list a key from a newer framework.
 
 ---
 
@@ -250,7 +238,7 @@ token** (C9); only a pack's `connectors:` templates may name a plugin, and every
   the `<YYYY-MM-DD>` in the name (or `--as-of`); a name with no date is refused by `lake build --date-from name` and has to be given `--as-of`.
 - **Reference kinds** are dated snapshots (a full set of rows per refresh date; the generator writes the first and last day); **series kinds** are loaded per
   business day. Every row has `business_date` (partition column) and `source`; `loaded_at` is set by the loader. Column names are UPPER_SNAKE.
-- **Seeded generator** `tools/gen_<id>_sample.py` writes the files (fixed seed, deterministic, no network, fewer than 10,000 rows per table). Customer data and
+- **Seeded generator** `tools/generate_data.py` writes the files (fixed seed, deterministic, no network, fewer than 10,000 rows per table). Customer data and
   real personal data are never committed. Public data is refreshed by one script per source (`tools/refresh_<source>.py`), never one combined script.
 
 ### 5.3 Load into Delta and read through the delta connector
@@ -322,9 +310,9 @@ Everything the console shows is declared. Format 1 (`routers:`) is refused.
 
 ```yaml
 format: 2
-module: book-library
+module: book_library
 routes:           # every route: an id, a path inside the module, what draws it (sutra: or page:), the word that opens it
-  - {id: libbk, path: "/book-library/book/{id}", sutra: book-library/book, function: LIBBK, title: Book}
+  - {id: libbk, path: "/book_library/book/{id}", sutra: book_library/book, function: LIBBK, title: Book}
 menus:            # entries merged into the sitemap's menus
   - {menu: library, label: Book, route: libbk, params: {id: BK-00001}, icon: book, desc: "..."}
 home:  {cards: [{title: Book, route: libbk, params: {id: BK-00001}, cmd: "LIBBK BK-00001"}]}
@@ -350,20 +338,25 @@ key-value panel; edit the Sutra by hand for charts, lists and links once the pag
 
 ## 8. Commands
 
-Every module **exposes and documents** its commands (owner, 2026-12-06): a module is not done without it.
+Every module **exposes and documents** its commands (owner, 2026-12-06): a module is not done without it. The one place is **`functions.yaml`** at the module's top
+(the [folder standard](MODULE_STANDARD.md), section 4); the code is the source of a function and everything else is generated from it and checked.
 
-| Surface | Declared in | Notes |
+| Surface | Authored in | Notes |
 |---|---|---|
-| **Command words** (mnemonics) | `functions: [{word: LIBBK}]` and a route with `function: LIBBK` in `console/plugin.yaml` | type the word, then `<GO>`; with an id it opens the record |
-| **Pivot words** | `console/pivot-presets.yaml` | `LIBBRN BY BRANCH` |
-| **CLI group** | `cli:` in `module.yaml`; the file `cli/<id>_cli.py` defines `register(groups, srv, ctx)` | `python tools/drishti.py <id> kinds\|lookup\|build\|verify\|tally` |
-| **Functions** (Rachana, calc) | in `java/` or `python/` (there is no `calc/` folder) | a content module has none of its own; Rachana joins work on any kind |
-| **API proxy** | `api:` in `console/plugin.yaml` | `GET /m/<id>/api/<kind>/{id}` goes to `/api/v1/<prefix>/<kind>/{id}` |
-| **GenUI / MCP tools** | suggestions in `docs/genui-tools.yaml` (read only; the reader's own roles, row rules and masks apply); the tools are offered as plugins of the one MCP server (sajhamcpserver) | the generic Rachana tool pack already reads every kind |
+| **Command words** (mnemonics) | `functions.yaml` `functions:` (the same words as `module.yaml` `functions:`) and a route with `function: LIBBK` in `console/plugin.yaml` | type the word, then `<GO>`; with an id it opens the record |
+| **Pivot words** | `console/pivot-presets.yaml`; listed in `functions.yaml` `pivot-words:` | `LIBBRN BY BRANCH` |
+| **CLI group** | the file `cli/<id>_cli.py` defines `register(groups, srv, ctx)`; `functions.yaml` `cli:` lists it | `python tools/drishti.py <id> kinds\|lookup\|build\|verify\|tally` |
+| **Functions** (Rachana, calc) | in `java/<id>/` (`<Camel>Functions`: the `Provided` entries, `EXAMPLES`, `WORKED`) or `python/<pkg>/functions.py`; **generated** into `functions.yaml` `calc:` | a content module has none of its own; Rachana joins work on any kind |
+| **Engines** (Python modules) | `python/<pkg>/engines.py`; **generated** into `functions.yaml` `engines:` | `<pkg>.engines:<Class>` |
+| **API proxy** | `api:` in `console/plugin.yaml`; listed in `functions.yaml` `api:` | `GET /m/<id>/api/<kind>/{id}` goes to `/api/v1/<prefix>/<kind>/{id}` |
+| **GenUI / MCP tools** | `functions.yaml` `tools:` (read only; the reader's own roles, row rules and masks apply); the tools are offered as plugins of the one MCP server (sajhamcpserver) | the generic Rachana tool pack already reads every kind |
 
-**The COMMANDS requirement.** The module's README **and** GUIDE each carry a *Commands* section (words, pivot words, CLI examples, API, GenUI tools, each with an
-example), and the manifest's `commands:` block lists the same (words, pivot-words, cli, api, genui). They are discoverable at runtime through help, `module <id> commands`
-and the command catalogue (**planned (i9f)** for the runtime listing). The generator writes all three from one specification so they cannot drift.
+**The COMMANDS requirement.** The module's README **and** GUIDE each carry a section headed exactly `## COMMANDS`; its tables sit between
+`<!-- commands:begin ... -->` and `<!-- commands:end -->` and are written from `functions.yaml` by `python tools/functions_doc.py <id>` (the README gets the surface table, the function,
+engine and tool tables; the GUIDE the function and engine tables). Your own examples go outside the markers. `functions_doc.py --check` (run by the layout guard, rule L14, and by
+`tools/test_functions_doc.py`) fails when code, catalogue and docs differ; `tools/test_no_declared_gaps.py` fails when a declared word, function, command or tool has no code or no test.
+The commands are discoverable at runtime through help, `module <id> commands` and the command catalogue (**planned (i9f)**: the kernel reads the file form `functions: functions.yaml` and the
+catalogue's sections).
 
 ---
 
@@ -375,8 +368,7 @@ The module is content plus a Python package, `python/energy_analytics/`, that th
 It reads the lake tables of the module it requires (`energy_markets`), computes statistics (polars, numpy, pandas, scipy) and writes its own kinds as JSONL then
 loads them into Delta with the Lake loader. Beside `module.yaml` it keeps `python/module-python.yaml` (package, entry points, requirement floors, limits, schedule)
 in the shape the framework reads from i9f, because the manifest refuses unknown keys. Its libraries are checked, never installed:
-`python -m energy_analytics check` prints what is missing and the pip command to run yourself. Tests are pytest under `python/tests`. Naming: id ends `-py`
-(`_py` from i9f) and the catalogue row carries `language: python`.
+`python -m energy_analytics check` prints what is missing and the pip command to run yourself. Tests are pytest under the module's `tests/` (`tests/test_<id>_<topic>.py`, run from the repository root). Naming: the id ends `_py` and the catalogue row carries `language: python`.
 
 ### 9.2 The kernel's existing `python:` section and its limits
 
@@ -427,8 +419,9 @@ file outside the module, such as `../../docs/DATA_CONVENTIONS.md`, fails; use pl
 
 ### 11.1 Maven: `mvn verify`
 
-The module's `pom.xml` has `drishti-module-parent` (at the version of `sdk.pin`) as parent and `<packaging>pom</packaging>`; a content module sets
-`drishti.dmod.source` to its own folder. The parent binds three steps to the server jar's `module` tool, run with the Java that runs Maven:
+The module's `pom.xml` is a template: its parent is the repository's root `pom.xml` (`com.ash.drishti.modules:drishti-modules-parent`, whose own parent is the SDK's `drishti-module-parent` at the
+version of `sdk.pin`), and it holds only the id and the version (`<packaging>pom</packaging>`; a Java module's pom aggregates `java/<id>`, whose pom has packaging `jar`). The root pom carries a profile that
+makes a module folder with no `java/` part pack **itself** (`drishti.dmod.source` is the module folder, the packer is called without a jar). The poms are written by the generators (`tools/modlib.py`), never edited by hand. The parent binds three steps to the server jar's `module` tool, run with the Java that runs Maven:
 
 | Phase | Runs | Does |
 |---|---|---|
@@ -436,16 +429,15 @@ The module's `pom.xml` has `drishti-module-parent` (at the version of `sdk.pin`)
 | `package` | `module pack <folder> --out target/dmod` | writes `target/dmod/<id>-<version>.dmod` and its `.sha256`; the same bytes on every run |
 | `verify` | `module verify target/dmod/<id>-<version>.dmod --conformance --project <folder>` | the package rules (V1 to V8) and the checks C1 to C15 |
 
-Because the pinned SDK refuses `landing:` and `commands:` (section 4.3), the build runs on a **staged copy**. From the module's parent folder:
+Because the pinned SDK refuses `landing:` (section 4.3), the build runs on a **staged copy** that keeps the repository's shape (the module pom's parent is `../../pom.xml`). From the repository root:
 
 ```bash
 export JAVA_HOME=<JDK 21 folder>  MAVEN_OPTS="-Dmaven.repo.local=<your own Maven repository folder>"
-rm -rf stage && mkdir stage && cp -r <module folder> stage/<id>
+rm -rf stage && mkdir -p stage/modules && cp pom.xml stage/ && cp -r modules/<id> stage/modules/<id>
 find stage -name __pycache__ -prune -exec rm -rf {} +
-sed -i -e '/^landing:/d' -e '/^commands:/,$d' stage/<id>/module.yaml     # commands: must be the last block of the file
-cd stage/<id>
-mvn -B -s <Drishti home>/sdk/settings.xml verify -Ddrishti.home=<Drishti home>
-# result: target/dmod/<id>-<version>.dmod, then one line per check: "C1 No kernel internals: passed" ... C15
+sed -i -e '/^landing:/d' stage/modules/<id>/module.yaml
+mvn -B -f stage/modules/<id>/pom.xml -s <Drishti home>/sdk/settings.xml verify -Ddrishti.home=<Drishti home>
+# result: stage/modules/<id>/target/dmod/<id>-<version>.dmod, then one line per check: "C1 No kernel internals: passed" ... C15
 ```
 
 Heavy builds in our lanes go through `~/.cache/drishti-lanes/heavy.sh` with one Maven thread (`-T 1`).
@@ -455,8 +447,8 @@ Heavy builds in our lanes go through `~/.cache/drishti-lanes/heavy.sh` with one 
 The same two commands as the build, from the command line (`drishti.py module ...` runs the server jar's tool; `java -jar` runs it directly):
 
 ```bash
-java -jar <home>/lib/drishti-server-<version>-exec.jar module pack stage/<id> --out dist
-java -jar <home>/lib/drishti-server-<version>-exec.jar module verify dist/<id>-<version>.dmod --conformance --project stage/<id>
+java -jar <home>/lib/drishti-server-<version>-exec.jar module pack stage/modules/<id> --out dist
+java -jar <home>/lib/drishti-server-<version>-exec.jar module verify dist/<id>-<version>.dmod --conformance --project stage/modules/<id>
 java -jar <home>/lib/drishti-server-<version>-exec.jar module inspect dist/<id>-<version>.dmod      # what it is and holds; the hash list's verdict
 python3 tools/drishti.py module check dist/<id>-<version>.dmod                                   # = verify --conformance
 ```
@@ -509,7 +501,7 @@ An application keeps its own pieces beside the framework's: Banking installs its
 folders (list-valued `drishti.modules.home`, so an app never writes into the framework install) are **planned (i9f)**; until then the folder is shared.
 
 ```bash
-cp target/dmod/book-library-0.1.0.dmod <Drishti home>/modules/        # or: java -jar <home>/lib/drishti-server-<v>-exec.jar module install target/dmod --into <Drishti home>/modules
+cp target/dmod/book_library-0.1.0.dmod <Drishti home>/modules/        # or: java -jar <home>/lib/drishti-server-<v>-exec.jar module install target/dmod --into <Drishti home>/modules
 python3 tools/drishti.py module list                                   # the .dmod files of the modules folder, from files; no server needed
 ```
 
@@ -529,12 +521,12 @@ drishti.data.dir=<install folder>/data
 drishti.modules.home=<install folder>/modules
 
 drishti.distribution=<your distribution>            # which modules, brand, lenses and Home are offered (config/distributions/drishti.<name>.yaml)
-drishti.modules.book-library.enabled=true            # on by default when the package is there; false switches it off for this run
+drishti.modules.book_library.enabled=true            # on by default when the package is there; false switches it off for this run
 ```
 
 - A module is on when its package is in the folder, it is licensed (none: the development licence, every module), it is enabled (`drishti.modules.<id>.enabled` or
   `DRISHTI_MODULES_<ID>_ENABLED` at launch wins over the default in `config/modules/<id>.yaml` and the Admin switch), and every module it requires is on.
-- **A distribution names modules, it never contains them.** To have the module offered in a product, add `- {id: book-library, required: false}` to the `modules:` list
+- **A distribution names modules, it never contains them.** To have the module offered in a product, add `- {id: book_library, required: false}` to the `modules:` list
   of the distribution file; `required: true` makes Health degraded when it is refused. A distribution cannot widen the licence.
 - Lake roots go in the same file (`[lake.library]`, `root = ${site.dir}/lakes/library`); the module never names a folder.
 
@@ -557,7 +549,7 @@ delta connector as shipped. On a running install the load is also Admin, Data lo
 
 ### 12.6 Verify in the console
 
-1. **Admin, Modules** lists `book-library 0.1.0`, origin, on, loaded (or the refusal and its reason); `python3 tools/drishti.py module list --loaded` says the same.
+1. **Admin, Modules** lists `book_library 0.1.0`, origin, on, loaded (or the refusal and its reason); `python3 tools/drishti.py module list --loaded` says the same.
 2. The module's **lens** is offered, and its **landing** Home opens (today through the lens's Home; `module <id>` and the switcher come with i9f).
 3. Type a **word**: `LIBBK BK-00001` then `<GO>` opens the record page; `LIBBRN` opens the pivot preset.
 4. **Help** has the module's section (guide, tutorial, data guide) and the Knowledge group; `WHAT late fee` finds the glossary term.
@@ -588,7 +580,7 @@ The acceptance file (what this repository's modules ship, which proves only that
 ```yaml
 acceptance:
   checks:
-    - {name: book-library is loaded, get: /api/v1/modules/book-library, via: server}
+    - {name: book_library is loaded, get: /api/v1/modules/book_library, via: server}
 ```
 
 A fuller check names a word and a figure: `open: ["/go?q=LIBBK%20BK-00001"]`, `get: <endpoint>`, `expect: [{label: ..., field: ..., equals: ...}]` (the format Banking's acceptance file uses).
@@ -622,8 +614,8 @@ and from the commits of this repository.
 
 | You see | Cause | Fix |
 |---|---|---|
-| `refused: ...module.yaml: unknown field `landing`` (also `commands`, `calc`, `genui`, or any key not in section 4.3) (*produced by the verifier for this guide*) | the pinned manifest parser knows no such key | stage a copy without `landing:` and `commands:` (section 11.1); never use `calc:`/`genui:` as top-level keys |
-| `` `id` must be lower-case letters, digits and dashes (found book_library) `` (*produced*) | underscore ids are not accepted until i9f | `book-library` today |
+| `refused: ...module.yaml: unknown field `landing`` (or any key not in section 4.3) (*produced by the verifier for this guide*) | the pinned manifest parser knows no such key | stage a copy without `landing:` (section 11.1); the commands are `functions.yaml`, not a manifest key |
+| `` `id` must be lower-case letters, digits and dashes (found book_library) `` (*produced*) | the SDK in use was built before the framework's i9e head, which accepts underscores | rebuild the SDK from the head named in `sdk.pin` (section 2) |
 | `<file> links to <target>, which is not in the package` (C7) | a Markdown link in `docs/` leads outside the module (a repository-level doc, `../README.md`) | link inside `docs/`, or write the name in words, or use a URL with `://` |
 | `<file> has "connector:" outside its connectors: section: a module carries no connector...` (C9) | a BI table (or any yaml) has a key named `connector`, `plugin`, `password`, `token`, ... | `from: {kind: <kind>}`; only a pack's `connectors:` templates may name a plugin |
 | `function LIBHM has no route: give one route in plugin.yaml `function: LIBHM`` (C11) | a word in `functions:` (often a Home word) has no route | the Home opens by landing: drop the word, or add the route |
@@ -639,279 +631,40 @@ and from the commits of this repository.
 
 ---
 
-## 16. Worked example: `book-library`
+## 16. Worked example: `book_library`
 
 A neutral teaching module: **books** and **loans** of a small lending library. Two kinds, one join (`loan.BOOK_ID` to `book`), one masked field (the borrower), two pivot
 presets, a lens and a Home. It uses this repository's generator (section 4.1), so you write two small files and the generator writes the rest. It is stored in
-[`examples/book-library/`](../examples/book-library/) (copy it, rename it, change it); every file of it is listed in full in
-[EXAMPLE_BOOK_LIBRARY_FILES.md](EXAMPLE_BOOK_LIBRARY_FILES.md). The files below are the ones you write or must understand.
+[`examples/book_library/`](../examples/book_library/) (copy it, rename it, change it) and follows the [folder standard](MODULE_STANDARD.md) exactly: id `book_library`, domain `library`,
+one command catalogue `functions.yaml`, the three tool names. Every file of it is listed in full in [EXAMPLE_BOOK_LIBRARY_FILES.md](EXAMPLE_BOOK_LIBRARY_FILES.md)
+(`python tools/example_listing.py` rewrites that file from the folder).
 
-### 16.1 Make the folders
+### 16.1 The two files you write
 
-```bash
-mkdir -p examples/book-library/tools        # in your own repository: modules/<id>/tools
-```
-
-Only `tools/` is needed: `tools/` is a *build* name, never packed. The generator creates every other folder.
-
-### 16.2 The sample-data generator (you write it)
-
-Seeded, standard library plus the repository's `Gen` helper (writes `<out>/library/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`, one file per business date). `tools/gen_book_library_sample.py`:
+- `tools/generate_data.py`: the seeded generator of the sample (standard library plus the repository's `Gen` helper); it writes
+  `<out>/library/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`, one file per business date, fixed seed, fewer than 10,000 rows per table, fictitious names.
+- `tools/build_content.py`: the specification `S` (id, domain, title, command words, the field tables of each kind, the pivot presets, the BI tables and models, the glossary, the GenUI tool
+  suggestions) and `__main__`:
 
 ```python
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-"""Seeded generator of the book-library example's synthetic test data (JSONL.gz only; no network, no key).
-
-Every book title, author and borrower is invented. Writes ``<out>/library/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz``, one file per
-business date: the book list as a dated snapshot on the first and last day, the loans of each day on that day.
-
-    python gen_book_library_sample.py [--out <folder>] [--end YYYY-MM-DD] [--days 7] [--seed 20261206]
-"""
-from __future__ import annotations
-
-import argparse
-import os
-import sys
-from datetime import timedelta
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-from modgen_fin import Gen  # noqa: E402
-
-DOMAIN = "library"
-MODULE = Path(os.environ.get("DRISHTI_MODULE_DIR", Path(__file__).resolve().parent.parent))
-GENRES = ["FICTION", "SCIENCE", "HISTORY", "CHILDREN", "REFERENCE"]
-BRANCHES = ["NORTH", "SOUTH", "EAST"]
-WORDS = ["Lantern", "Harbour", "Orchard", "Compass", "Meadow", "Cinder", "Atlas", "Willow", "Ledger", "Thistle", "Beacon", "Quarry"]
-NOUNS = ["Almanac", "Letters", "Garden", "Voyage", "Tides", "Ember", "Archive", "Season", "Bridge", "Fable"]
-
-
-def generate(out: Path, end: str = "2026-12-06", days: int = 7, seed: int = 20261206) -> dict:
-    g = Gen(DOMAIN, out, seed, end, days)
-    r = g.rng
-    books = []
-    for i in range(1, 41):
-        books.append({"BOOK_ID": f"BK-{i:05d}", "TITLE": f"The {r.choice(WORDS)} {r.choice(NOUNS)}", "AUTHOR": g.person(),
-                      "ISBN": f"978{r.randint(10**9, 10**10 - 1)}" if r.random() < 0.8 else None, "GENRE": g.pick(GENRES, [40, 20, 15, 15, 10]),
-                      "PUBLISHED_YEAR": r.randint(1950, 2026), "COPIES": r.randint(1, 5)})
-    for d in (g.days[0], g.days[-1]):
-        g.write("book", d, books)
-    n = 0
-    for d in g.days:
-        rows = []
-        for _ in range(r.randint(8, 15)):
-            n += 1
-            lent = d
-            due = lent + timedelta(days=14)
-            returned = lent + timedelta(days=r.randint(3, 21)) if r.random() < 0.6 else None
-            if returned is not None and returned > g.days[-1]:
-                returned = None
-            fee = round(0.25 * (returned - due).days, 2) if returned is not None and returned > due else None
-            rows.append({"LOAN_ID": f"LN-{n:06d}", "BOOK_ID": r.choice(books)["BOOK_ID"], "BORROWER_NAME": g.person(), "BRANCH": g.pick(BRANCHES),
-                         "LOANED_ON": lent.isoformat(), "DUE_ON": due.isoformat(), "RETURNED_ON": returned.isoformat() if returned else None, "LATE_FEE": fee})
-        g.write("loan", d, rows)
-    return g.count
-
-
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out", default=os.environ.get("DRISHTI_BOOK_LIBRARY_OUT", str(MODULE / "data" / "testdata")))
-    ap.add_argument("--end", default="2026-12-06")
-    ap.add_argument("--days", type=int, default=7)
-    ap.add_argument("--seed", type=int, default=20261206)
-    a = ap.parse_args()
-    for k, n in generate(Path(a.out), a.end, a.days, a.seed).items():
-        print(f"{k}: {n} rows")
-
-
 if __name__ == "__main__":
-    main()
-```
-
-### 16.3 The specification (you write it)
-
-`tools/build_content.py` holds the kinds as **field tables** (`NAME type R|O[:mask] meaning`, one line per column) and the words, presets, models and glossary. The last two
-functions only correct the install text of the generated documents to today's procedure (section 12) and drop the folders the layout does not have; a new module can skip them.
-
-```python
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-"""The book-library example's specification and its content generator (tools/modgen_fin.py of this repository). Run
-``python examples/book-library/tools/build_content.py [--regen]`` after changing it: it writes the documents, the sample data (when absent) and every generated file.
-The last step corrects the install text of the generated documents to today's way (copy the .dmod, restart) and makes the manifest a third-party one."""
-from __future__ import annotations
-
-import sys
-from pathlib import Path
-
-MODULE = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(MODULE.parent.parent / "tools"))
-sys.path.insert(0, str(MODULE / "tools"))
-import gen_book_library_sample as gen  # noqa: E402
-import modgen_fin as mf  # noqa: E402
-from modgen_fin import K  # noqa: E402
-
-BRANCH = ["NORTH", "SOUTH", "EAST"]
-K_ = {
-    "book": K("LIBBK", "Book", "A title the library holds, with its author, genre and number of copies.", "BOOK_ID", "BK", """
-BOOK_ID id R Book id: BK- and a number
-TITLE text R Title of the book
-AUTHOR text R Author (fictitious in the sample)
-ISBN code O ISBN-13 when the book has one
-GENRE code R FICTION, SCIENCE, HISTORY, CHILDREN or REFERENCE
-PUBLISHED_YEAR integer R Year of first publication
-COPIES integer R Copies the library holds
-""", dated="dated snapshot", freq="daily", enums={"GENRE": ["FICTION", "SCIENCE", "HISTORY", "CHILDREN", "REFERENCE"]}, ranges={"COPIES": (0, None)},
-                  name="TITLE", see=["loan"], bi=["GENRE", "AUTHOR", "PUBLISHED_YEAR", "COPIES"], retention=40),
-    "loan": K("LIBLN", "Loan", "One loan of a book to a borrower, with its due date and, once returned, its return date and late fee.", "LOAN_ID", "LN", """
-LOAN_ID id R Loan id: LN- and a number
-BOOK_ID id R The book lent
-BORROWER_NAME text R:redact Borrower (fictitious in the sample; masked for readers without the raw permission)
-BRANCH code R NORTH, SOUTH or EAST
-LOANED_ON date R Day the book left the library
-DUE_ON date R Day it is due back
-RETURNED_ON date O Day it came back; absent while the loan is open
-LATE_FEE amount(USD) O Fee charged for a late return, as supplied
-""", links={"BOOK_ID": "book"}, enums={"BRANCH": BRANCH}, ranges={"LATE_FEE": (0, None)}, name="BRANCH",
-                  rules=[{"type": "order", "a": "LOANED_ON", "b": "DUE_ON", "text": "a loan is due on or after the day it started"}],
-                  see=["book"], bi=["BRANCH", "LOANED_ON", "RETURNED_ON", "LATE_FEE"]),
-}
-
-S = {
-    "id": "book-library", "domain": "library", "code": "LIB", "title": "Book library", "menu": "library", "icon": "book", "home": "library",
-    "about": "Books and loans of a small lending library: what is on the shelf, what is out, what is late",
-    "intro": "Books and loans of a lending library, as the library's own system supplies them. A teaching module: it shows how a Drishti module is made, packed, checked and deployed. "
-             "**Drishti adds up and compares; it does not decide anything.** A late fee is as supplied, never calculated here.",
-    "what": "Two data kinds with a lens, a Home and a BI model: the book list (a dated snapshot) and the loans (one row per loan per business date). "
-            "A site binds its library system's export to these kinds. The loan's borrower name is personal and masked by default.",
-    "lens_title": "Drishti Library", "lens_about": "Books and loans as the library system supplies them. Nothing is decided here; borrower names are masked",
-    "home_about": "Loans by branch, books on loan, late returns: freshness by table and what needs you",
-    "placeholder": "LIBBK <book id>, LIBLN <loan id>  then <GO>",
-    "optional": {}, "optional_kinds": {},
-    "customer_source": "The library's lending system (exports as JSONL)",
-    "sources_text": "No public source. A site loads its lending system's books and loans, one JSONL file per table and business date. The module's generator makes the synthetic sample only.",
-    "joins": "None. `loan.BOOK_ID` joins to `book` inside the module.",
-    "as_supplied": "LATE_FEE is the library system's own figure; the module never calculates it. A figure that is not supplied is shown as missing.",
-    "load_note": "BORROWER_NAME is fictitious in the sample and masked for every reader without the `raw` permission.",
-    "safety": ["**Fees are as supplied.** The module shows and adds up; it does not charge, waive or decide.",
-               "**Borrower names are masked by default** (`mask: redact` in the loan contract) and row rules at the site decide who sees them.",
-               "**Synthetic data only** is committed: invented titles and names."],
-    "roles": [("library-staff", ["book", "loan"], {}), ("library-manager", ["book", "loan"], {})],
-    "use_text": "**Reading a loan.** `LIBLN <loan id>` shows the book, the branch, the day it left, the due day, the return day if any and the late fee as supplied. "
-                "The borrower's name is `•••` until your role has `raw`. **Reading a book** (`LIBBK`) shows its author, genre and copies.",
-    "troubleshooting": "\"library.loan not found for date ...\": the lake is not bound or has no rows on or before that date: run `book-library verify`, then `build`, and check the module's data binding in Admin. "
-                       "A masked field shows `•••`: that is the default for a reader without the `raw` permission.",
-    "tutorial_goal": "follow a loan to its book.",
-    "scenarios": [
-        ("Open a loan", "**UI:** `LIBLN` with a loan id from the search opens the loan: book, branch, dates, late fee as supplied. The borrower's name is `•••` until your role has `raw`.",
-         "python tools/drishti.py book-library tally loan --by BRANCH\npython tools/drishti.py book-library lookup loan <loan id> --json"),
-        ("From the loan to the book", "From a loan, follow `BOOK_ID` to the book (`LIBBK <book id>`): title, author, genre and copies.",
-         "python tools/drishti.py book-library lookup book <book id> --json"),
-    ],
-    "next_text": "Bind your own lending system's export to the two kinds and load a day of real data in place of the sample.",
-    "tally": ("loan", "BRANCH", "LATE_FEE"),
-    "rachana_text": "no function of its own; a loan joins to its book: `join loan to library.book on BOOK_ID`.",
-    "genui": [("library_loan_view", "a loan with its book and late fee as supplied", ["loan", "book"])],
-    "calc": [("library_days_late", "library_days_late(due_date, returned_date)", "unused: the example ships no calc function", "library_days_late(DUE_ON, RETURNED_ON)")],
-    "presets": [{"id": "loans-by-branch", "title": "Loans by branch", "word": "LIBBRN", "source": "bi.library_loan", "detail": "Loans and late fees by branch",
-                 "rows": ["BRANCH"], "values": ["Loans"]},
-                {"id": "books-by-genre", "title": "Books by genre", "word": "LIBGEN", "source": "bi.library_book", "detail": "Titles and copies by genre",
-                 "rows": ["GENRE"], "values": ["Titles", "Copies"]}],
-    "models": [
-        {"name": "lending", "title": "Lending", "description": "Loans by branch with the late fees as supplied.",
-         "tables": [("loans", "library_loan", "fact")],
-         "measures": [("Loans", "count(loans)", None, "How many loans."), ("Late fees (USD)", "sum(loans.LATE_FEE)", "amount0", "Sum of the fees as supplied.")]},
-        {"name": "holdings", "title": "Holdings", "description": "Titles and copies by genre.",
-         "tables": [("books", "library_book", "fact")],
-         "measures": [("Titles", "count(books)", None, "How many titles."), ("Copies", "sum(books.COPIES)", None, "Copies held.")]}],
-    "glossary": [("Loan", "One book lent to one borrower for a period.", [], "LIBLN"),
-                 ("Due date", "The day a loaned book is expected back.", ["due"], None),
-                 ("Late fee", "A charge for a book returned after its due date, as the library system supplies it.", [], None)],
-    "kinds": K_,
-}
-
-
-def fix_install_text() -> None:
-    """The generator's documents describe the install of the planned Shell. Today a module is a file in the modules folder and a restart."""
-    for rel in ("docs/GUIDE.md", "docs/TUTORIAL.md"):
-        p = MODULE / rel
-        t = p.read_text(encoding="utf-8")
-        t = t.replace('**UI:** Admin, Modules, "Available" tab, pick the catalogue release, select `book-library`, Install (nothing restarts).',
-                      "Copy the package into the server's modules folder (`drishti.modules.home`) and restart the server; Admin, Modules then lists it.")
-        t = t.replace("**UI:** Admin, Modules, Available, `book-library`, Install; then switch it on in your module list.",
-                      "Copy the package into the server's modules folder (`drishti.modules.home`) and restart the server; Admin, Modules then lists it, and the module is on unless a setting says otherwise.")
-        t = t.replace("python tools/drishti.py module install --file book-library-0.1.0.dmod\n", "cp target/dmod/book-library-0.1.0.dmod <modules folder>/        # then restart the server\n")
-        t = t.replace("Administrators entitle roles (Admin, Modules, book-library, Roles); each entitled user switches the module on. The Drishti Library lens and Home then appear.",
-                      "The module is on when its package is in the modules folder and `drishti.modules.book-library.enabled` is not false. The Drishti Library lens and Home then appear.")
-        p.write_text(t, encoding="utf-8")
-    p = MODULE / "module.yaml"
-    t = p.read_text(encoding="utf-8")
-    t = t.replace("origin: first-party", "origin: third-party").replace("  id: drishti\n  name: Ashutosh Sinha", "  id: example\n  name: Example Publisher")
-    p.write_text(t, encoding="utf-8")
-    p = MODULE / "README.md"
-    t = p.read_text(encoding="utf-8")
-    t = t.replace("Installed by administrators from a catalogue release; activated per user.", "Installed by copying `book-library-0.1.0.dmod` into the server's modules folder and restarting.")
-    p.write_text(t, encoding="utf-8")
-
-
-def drop_calc_and_genui() -> None:
-    """The module layout (the kernel's module-layout.yaml) has no calc/ or genui/ folder: a module has no calc functions of its own here (functions
-    belong to java/ or python/) and its GenUI tool suggestions are the file docs/genui-tools.yaml."""
-    import re
-    import shutil
-    g = MODULE / "genui" / "tools.yaml"
-    if g.exists():
-        (MODULE / "docs").mkdir(exist_ok=True)
-        shutil.move(str(g), str(MODULE / "docs" / "genui-tools.yaml"))
-    for d in ("genui", "calc"):
-        shutil.rmtree(MODULE / d, ignore_errors=True)
-    m = MODULE / "module.yaml"
-    t = m.read_text(encoding="utf-8")
-    t = re.sub(r"  functions: \[[^\n]*\n", "", t).replace("genui: genui/tools.yaml", "genui: docs/genui-tools.yaml")
-    m.write_text(t, encoding="utf-8")
-    r = MODULE / "README.md"
-    t = "".join(l for l in r.read_text(encoding="utf-8").splitlines(True) if not l.startswith("| Calc functions"))
-    r.write_text(t.replace("`genui/tools.yaml`", "`docs/genui-tools.yaml`"), encoding="utf-8")
-    g = MODULE / "docs" / "GUIDE.md"
-    t = g.read_text(encoding="utf-8")
-    t = re.sub(r"\*\*Calc functions\*\*.*?(?=\*\*Rachana)", "", t, flags=re.S).replace("`genui/tools.yaml`", "`docs/genui-tools.yaml`")
-    g.write_text(t, encoding="utf-8")
-
-
-if __name__ == "__main__":
-    # The generator takes the calc functions of a module from its Java FunctionProvider and refuses a module with none. This example is a content
-    # module with no function, so it hands the generator one placeholder row, and drop_calc_and_genui() removes every trace of it again.
-    mf.calcjava.calc_tuples = lambda _id: S["calc"]
-    mf.calcjava.scaffold = lambda _id: None          # no java/ part for this module
-    mf.calcjava.docs = lambda *a, **k: None
+    import calcjava
+    import functions_doc
+    functions_doc.MODULES = calcjava.MODULES = MODULE.parent      # this example lives in examples/, beside no other module
     mf.run(S, MODULE, gen)
     fix_install_text()
-    drop_calc_and_genui()
 ```
 
-**About the three lines under `__main__`.** The repository's generator (`tools/modgen_fin.py`, since commit `00e948a`) takes a module's functions from a Java `FunctionProvider` under `java/<id>/`, scaffolds that
-project and refuses a module with none. `book-library` is a content module with no function, so it gives the generator one placeholder row and switches the scaffold off, and `drop_calc_and_genui()` removes every trace
-of the placeholder again. A module of yours **with** functions needs none of this: write the provider in `java/<id>/` and the generator documents it (see `modules/insurance`). The generator is still changing
-(the `calc/` and `genui/` folders it writes are being removed); the example's output was checked against the generator as it stood at commit `f9b8aef` and against the one used for the run in 16.6, with identical results.
+`"content_only": True` in `S` tells the generator that the module has no Java provider and so no calc functions. A module **with** functions needs no such line: write the provider
+in `java/<id>/` and the generator documents it (see `modules/insurance`). `fix_install_text()` corrects the generated install text to today's way (copy the package, restart) and makes the
+manifest third-party; a module of this repository needs neither.
 
-### 16.4 Run it
+### 16.2 Run it
 
 ```bash
-python3 examples/book-library/tools/build_content.py
-# book-library: content written, sample checked (159 rows)
+python3 examples/book_library/tools/build_content.py
+# book_library: content written, sample checked (159 rows)
+python3 examples/book_library/tools/build_content.py --check      # lists every file the generator would change; exit 1 on a difference
 ```
 
 It first checks that the words and id prefixes clash with no other module of the repository, writes the sample (when `data/testdata/library` is absent; `--regen` rewrites it),
@@ -919,758 +672,75 @@ then the documents, then every generated file, then checks the sample against it
 either file: it rewrites generated files and nothing else. The result:
 
 ```
-book-library/
-  README.md
-  bi/
-    tables/
-      library/
-        holdings.model.yaml
-        lending.model.yaml
-        library_book.table.yaml
-        library_loan.table.yaml
-  cli/
-    book_library_cli.py
-  console/
-    pivot-presets.yaml
-    plugin.yaml
-  data/
-    needs.yaml
-    testdata/
-      library/
-        book/
-        loan/
-  docs/
-    DATA_GUIDE.md
-    GUIDE.md
-    TUTORIAL.md
-    genui-tools.yaml
-    help.yaml
-    knowledge/
-      book-library.md
-      glossary.yaml
-  homes/
-    library.home.yaml
-    library.measures.yaml
-  lakes/
-    library.yaml
-  lenses/
-    book-library.yaml
+book_library/
+  bi/tables/library/holdings.model.yaml
+  bi/tables/library/lending.model.yaml
+  bi/tables/library/library_book.table.yaml
+  bi/tables/library/library_loan.table.yaml
+  cli/book_library_cli.py
+  console/pivot-presets.yaml
+  console/plugin.yaml
+  data/needs.yaml
+  docs/DATA_GUIDE.md
+  docs/GUIDE.md
+  docs/help.yaml
+  docs/knowledge/book_library.md
+  docs/knowledge/glossary.yaml
+  docs/TUTORIAL.md
+  functions.yaml
+  homes/book_library.home.yaml
+  homes/book_library.measures.yaml
+  lakes/library.yaml
+  lenses/book_library.yaml
   module.yaml
-  packs/
-    book-library/
-      config/
-        about.yaml
-      contracts/
-        book.contract.yaml
-        loan.contract.yaml
-      pack.yaml
-      sutras/
-        book.v1.sutra.yaml
-        loan.v1.sutra.yaml
+  packs/book_library/config/about.yaml
+  packs/book_library/contracts/book.contract.yaml
+  packs/book_library/contracts/loan.contract.yaml
+  packs/book_library/pack.yaml
+  packs/book_library/sutras/book.v1.sutra.yaml
+  packs/book_library/sutras/loan.v1.sutra.yaml
   pom.xml
-  tests/
-    book-library.acceptance.yaml
-  tools/
-    build_content.py
-    gen_book_library_sample.py
+  README.md
+  tests/book_library.acceptance.yaml
+  tools/build_content.py
+  tools/generate_data.py
+  data/testdata/library/book/book.<date>.jsonl.gz, loan/loan.<date>.jsonl.gz
 ```
 
-(the seven loan files and two book files under `data/testdata/library/` are left out of the listing)
-
-### 16.5 What was generated, file by file
-
-**`module.yaml`**: the manifest (section 4.3). The `landing:` line and the `commands:` block are what the pinned SDK refuses; they are staged out for the build.
+`functions.yaml` is the module's command catalogue: its words, pivot words, CLI group, API line and GenUI tool suggestions are written from the specification, and its README and GUIDE
+carry the `## COMMANDS` tables between the generated markers (chapter 8). Its first lines:
 
 ```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
 format: 1
-id: book-library
-version: "0.1.0"
-title: Book library
-about: "Books and loans of a small lending library: what is on the shelf, what is out, what is late"
-domain: library
-origin: third-party
-publisher:
-  id: example
-  name: Example Publisher
-licence:
-  feature: book-library
-kernel: ">=0.2 <1.0"
-rachana: ">=1.0"
-contracts: ">=1.0"
-plugin-api: ">=2.0"
-elements: ">=3.6 <4"
-landing: "home:library"
-provides:
-  kinds:
-    book-library: [book, loan]
-packs:
-  folder: packs
-  list: [book-library]
-data:
-  needs: data/needs.yaml
-console:
-  plugin: console/plugin.yaml
-  pivot-presets: console/pivot-presets.yaml
 functions:
-  - {word: LIBBK}
-  - {word: LIBLN}
-cli: [cli/book_library_cli.py]
-lenses: lenses/book-library.yaml
-home:
-  home: library
-  file: homes/library.home.yaml
-docs:
-  readme: README.md
-  help: docs/help.yaml
-  guides: [docs/GUIDE.md, docs/DATA_GUIDE.md]
-  tutorials: [docs/TUTORIAL.md]
-  knowledge: docs/knowledge/book-library.md
-  glossary: docs/knowledge/glossary.yaml
-resources:
-  memory-mb: 64
-
-commands:                       # documented in README and GUIDE; this SDK pins no schema for it, so a conformance run stages a copy without it
-  words: [LIBBK, LIBLN]       # each a kind's record page and search word
-  pivot-words: [LIBBRN, LIBGEN]
-  cli: book-library                  # drishti.py book-library kinds|lookup|build|verify|tally
-  api:
-    - GET /m/book-library/api/<kind>/{id}
-  genui: docs/genui-tools.yaml
+  - {word: LIBBK, about: Book, opens: "kind:book"}
+  - {word: LIBLN, about: Loan, opens: "kind:loan"}
+pivot-words: [LIBBRN, LIBGEN]
+cli: {group: book_library, file: "cli/book_library_cli.py", commands: [kinds, lookup, build, verify, tally]}
 ```
 
-**`pom.xml`**: parent `drishti-module-parent` at the `sdk.pin` version; the module's own folder is the `.dmod` content; the packer is called without a jar (no `java/` part).
+### 16.3 Pack and check
 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Project Drishti · Any data. Any domain. One grammar.
+The build is the one of section 11.1, run on a staged copy of the example. The example was packed and checked (C1 to C15 passed) on the layout before the folder standard; **it has not been
+run on the standard layout yet**: the build is one of the heavy runs listed for after the i9e drill (`modules-post-drill-verify`), so this guide shows no output for it.
 
-  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-  All rights reserved.
-
-  PROPRIETARY AND CONFIDENTIAL.
-
-  See the LICENSE file in the root of this repository for the full terms.
--->
-<!-- The module project of book-library: a content-only module (no java/ part). Its parent is the framework's drishti-module-parent at the version
-     pinned in sdk.pin of this repository (resolved from the SDK's Maven repository: mvn -s <home>/sdk/settings.xml verify -Ddrishti.home=<home>).
-     The parent's executions pack this folder into target/dmod/book-library-0.1.0.dmod and run the conformance checks C1-C14. -->
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-  <parent>
-    <groupId>com.ash.drishti</groupId>
-    <artifactId>drishti-module-parent</artifactId>
-    <version>2.9.11.i9e</version>
-    <relativePath/>
-  </parent>
-  <groupId>com.ash.drishti.modules</groupId>
-  <artifactId>book-library</artifactId>
-  <version>0.1.0</version>
-  <packaging>pom</packaging>
-  <name>book-library</name>
-  <properties>
-    <!-- a content-only module: its .dmod content is this folder itself (the parent's default is two folders up, for java/<project>) -->
-    <drishti.dmod.source>${project.basedir}</drishti.dmod.source>
-  </properties>
-  <build>
-    <plugins>
-      <plugin>
-        <groupId>org.codehaus.mojo</groupId>
-        <artifactId>exec-maven-plugin</artifactId>
-        <executions>
-          <!-- no java/ part, so no jar option: the packer packs this folder alone -->
-          <execution>
-            <id>drishti-assemble</id>
-            <configuration>
-              <arguments>
-                <argument>-jar</argument><argument>${drishti.server.jar}</argument><argument>module</argument><argument>pack</argument>
-                <argument>${drishti.dmod.source}</argument><argument>--out</argument><argument>${project.build.directory}/dmod</argument>
-              </arguments>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-    </plugins>
-  </build>
-</project>
+```bash
+mvn -B -s <Drishti home>/sdk/settings.xml verify -Ddrishti.home=<Drishti home>      # in the staged copy of examples/book_library
+# expected: manifest ok; packed .../target/dmod/book_library-0.1.0.dmod; verified; C1 ... C15 passed; BUILD SUCCESS
 ```
 
-**`packs/book-library/contracts/loan.contract.yaml`**: the contract (section 5.1). Note `mask: redact` and `sensitivity: personal` on `BORROWER_NAME`, the `link` to `book`, the
-`validation` rules, the `binding-hint`.
+The package holds `module.yaml`, `README.md`, `functions.yaml` and the content folders; **`pom.xml` and `tools/` are not in it** (build names).
 
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-kind: loan
-mnemonic: LIBLN
-pack: book-library
-version: "1.0"
-class: fundamental
-status: active
-title: Loan
-description: "One loan of a book to a borrower, with its due date and, once returned, its return date and late fee."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
-grain: "One row per loan per business date, keyed by LOAN_ID."
-key: [LOAN_ID]
-id-pattern: [^LN-]
-dated-by: business_date
-cadence:
-  frequency: daily
-  due: loaded daily
-binding-hint:
-  lake-table: library.loan
-  partition: [business_date]
-  test-data: [data/testdata/library/loan]
-masking: "personal fields are masked by default; the site's roles and row rules decide who sees them"
-fields:
-  - {name: LOAN_ID, type: id, presence: required, description: "Loan id: LN- and a number", example: LN-000001, pattern: ^LN-}
-  - {name: BOOK_ID, type: id, presence: required, description: The book lent (link to book), example: BK-00003, link: book}
-  - name: BORROWER_NAME
-    type: text
-    presence: required
-    mask: redact
-    sensitivity: personal
-    description: "Borrower (fictitious in the sample; masked for readers without the raw permission) (personal, masked by default (redact))"
-    example: Garland Hartwell
-  - name: BRANCH
-    type: text
-    presence: required
-    description: "NORTH, SOUTH or EAST (one of NORTH, SOUTH, EAST)"
-    example: SOUTH
-    enum: [NORTH, SOUTH, EAST]
-  - {name: LOANED_ON, type: date, presence: required, description: Day the book left the library, example: "2026-11-30"}
-  - {name: DUE_ON, type: date, presence: required, description: Day it is due back, example: "2026-12-14"}
-  - {name: RETURNED_ON, type: date, presence: optional, description: Day it came back; absent while the loan is open}
-  - {name: LATE_FEE, type: amount, presence: optional, unit: USD, description: "Fee charged for a late return, as supplied"}
-  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
-  - {name: source, type: text, presence: required, description: Where the row came from}
-  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
-links:
-  - {field: BOOK_ID, kind: book}
-validation:
-  - rule: required
-    fields: [LOAN_ID, BOOK_ID, BORROWER_NAME, BRANCH, LOANED_ON, DUE_ON, business_date, source]
-  - rule: unique
-    key: [LOAN_ID]
-    per: business_date
-  - {rule: pattern, field: LOAN_ID, pattern: ^LN-}
-  - rule: enum
-    field: BRANCH
-    values: [NORTH, SOUTH, EAST]
-  - {rule: link, field: BOOK_ID, kind: book}
-  - {rule: range, field: LATE_FEE, min: 0}
-notes: []
-review: []
-```
-
-**`packs/book-library/pack.yaml`**: kinds, mnemonics (`LIBBK`, `LIBLN`), the id-pattern graph (so `BK-00001` is recognised as a book anywhere), the `delta` connector template, lake tables, form
-fields for each kind.
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-pack: book-library
-domain: library
-version: "0.1.0"
-code: LIB
-title: Book library
-description: "Books and loans of a small lending library: what is on the shelf, what is out, what is late"
-kinds: [book, loan]
-sutras: sutras
-mnemonics:
-  LIBBK:
-    kind: book
-    label: Book
-  LIBLN:
-    kind: loan
-    label: Loan
-graph:
-  id-patterns:
-    - {pattern: ^BK-, kind: book}
-    - {pattern: ^LN-, kind: loan}
-  fields:
-    BOOK_ID:
-      kind: book
-      label: Book id
-  badges: {}
-connectors:
-  book-library-store:
-    plugin: delta
-    enabled: "${DRISHTI_LAKE_ENABLED:true}"
-    kinds: [book, loan]
-    settings:
-      layout:
-        book:
-          search: true
-        loan:
-          search: true
-      lake: library
-      lake-tables: "library.book,library.loan"
-      mode.book: effective
-      mode.loan: effective
-lake:
-  tables:
-    library.book:
-      id: BOOK_ID
-      promote: [BOOK_ID, TITLE, AUTHOR, ISBN, GENRE, PUBLISHED_YEAR, COPIES]
-      retention: 40
-    library.loan:
-      id: LOAN_ID
-      promote: [LOAN_ID, BOOK_ID, BORROWER_NAME, BRANCH, LOANED_ON, DUE_ON, RETURNED_ON, LATE_FEE]
-      retention: 400
-routes:
-  book: book-library-store
-  loan: book-library-store
-form:
-  book:
-    - {path: BOOK_ID, label: Book id, type: id, group: Identity}
-    - {path: TITLE, label: Title, type: text, group: Identity}
-    - {path: AUTHOR, label: Author, type: text, group: Identity}
-    - {path: ISBN, label: Isbn, type: text, group: Detail}
-    - {path: GENRE, label: Genre, type: enum, group: Detail}
-    - {path: PUBLISHED_YEAR, label: Published year, type: number, group: Detail}
-  loan:
-    - {path: LOAN_ID, label: Loan id, type: id, group: Identity}
-    - {path: BOOK_ID, label: Book id, type: id, group: Identity}
-    - {path: BORROWER_NAME, label: Borrower name, type: text, group: Identity}
-    - {path: BRANCH, label: Branch, type: enum, group: Detail}
-    - {path: LOANED_ON, label: Loaned on, type: date, group: Detail}
-    - {path: DUE_ON, label: Due on, type: date, group: Detail}
-console:
-  examples:
-    - "['LIBBK BK-00001', 'Book BK-00001 (The Thistle Letters)']"
-    - "['LIBLN LN-000001', 'Loan LN-000001 (SOUTH)']"
-```
-
-**`console/plugin.yaml`**: routes, menus, Home cards and the API proxy (section 7.3). Every word of `functions:` has its route here (C11).
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-format: 2
-module: book-library
-title: Book library
-routes:
-  - {id: libbk, path: "/book-library/book/{id}", sutra: book-library/book, function: LIBBK, title: Book}
-  - {id: libln, path: "/book-library/loan/{id}", sutra: book-library/loan, function: LIBLN, title: Loan}
-menus:
-  - menu: library
-    label: Book
-    route: libbk
-    params:
-      id: BK-00001
-    icon: book
-    desc: "A title the library holds, with its author, genre and number of copies."
-  - menu: library
-    label: Loan
-    route: libln
-    params:
-      id: LN-000001
-    icon: book
-    desc: "One loan of a book to a borrower, with its due date and, once returned, its return date and late fee."
-home:
-  cards:
-    - title: Book
-      route: libbk
-      params:
-        id: BK-00001
-      cmd: LIBBK BK-00001
-    - title: Loan
-      route: libln
-      params:
-        id: LN-000001
-      cmd: LIBLN LN-000001
-api:
-  prefix: views
-  proxy: ["GET /book/{id}", "GET /loan/{id}"]
-```
-
-**`lenses/book-library.yaml`** and **`homes/library.home.yaml`**: the lens (menus, command-box placeholder) and the Home page layout.
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-edition: book-library
-title: Drishti Library
-description: Books and loans as the library system supplies them. Nothing is decided here; borrower names are masked
-menus:
-  top: [library, views, bi, admin, help]
-  views: [terminal, search, forms, functions, datamap, data, reports]
-  help: [help-centre, knowledge, about]
-  footer: [help, about, release-notes]
-  placeholder: "LIBBK <book id>, LIBLN <loan id>  then <GO>"
-home:
-  home: library
-  sections:
-    stats: off
-    grammar: off
-    pipeline: off
-    capabilities: off
-    views: off
-quality:
-  stale-days: 3
-```
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-home: library
-title: Book library
-description: "Loans by branch, books on loan, late returns: freshness by table and what needs you"
-modules: [book-library]
-template: "home@1"
-arrange: allow
-measures: library.measures.yaml
-layout: wall
-layouts:
-  wall:
-    columns: [5, 4, 3]
-    areas: [status status attention, days days health, log visit visit]
-    large:
-      columns: [5, 4, 3, 4]
-      areas: [status status attention visit, days days health visit, log log log log]
-    panels:
-      status: [health, watchlist]
-      attention: [exceptions, needs]
-      days: [table-days]
-      health: [health]
-      log: [load-log]
-      visit: [activity]
-```
-
-**`bi/tables/library/library_loan.table.yaml`** and **`lending.model.yaml`**: the BI table reads the kind (`from: {kind: loan}`), the model sums its figures as supplied.
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-rachana: 3
-table: bi.library_loan
-version: "1.0.0"
-title: "Book library: Loan"
-description: "Loan: One loan of a book to a borrower, with its due date and, once returned, its return date and late fee."
-tags: [book-library]
-from:
-  kind: loan
-columns:
-  BRANCH:
-    path: $.BRANCH
-    type: string
-  LOANED_ON:
-    path: $.LOANED_ON
-    type: date
-  RETURNED_ON:
-    path: $.RETURNED_ON
-    type: date
-  LATE_FEE:
-    path: $.LATE_FEE
-    type: decimal
-    format: amount0
-refresh:
-  on-load: true
-materialize: on-load
-```
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-rachana: 3
-model: lending
-version: "1.0.0"
-title: Lending
-description: Loans by branch with the late fees as supplied.
-tags: [book-library]
-tables:
-  loans:
-    table: bi.library_loan
-    role: fact
-measures:
-  Loans:
-    expr: count(loans)
-    description: How many loans.
-  Late fees (USD):
-    expr: sum(loans.LATE_FEE)
-    format: amount0
-    description: Sum of the fees as supplied.
-```
-
-**`data/needs.yaml`**, **`lakes/library.yaml`**, **`console/pivot-presets.yaml`**, **`docs/knowledge/glossary.yaml`**, **`docs/help.yaml`**, **`tests/book-library.acceptance.yaml`**
-and **`docs/genui-tools.yaml`**:
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-# What the module reads: kinds and contract ranges, never where they live (the site binds them).
-needs:
-  - {kind: book, contract: ">=1.0 <2", required: false}
-  - {kind: loan, contract: ">=1.0 <2", required: false}
-```
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-lake: library
-format: delta
-defaults:
-  load-mode: overwrite-dates
-tables:
-  library.book:
-    uri: "${lake.root}/library/book"
-    format: delta
-    contract: "book@1"
-    id: BOOK_ID
-    promote: [BOOK_ID, TITLE, AUTHOR, ISBN, GENRE, PUBLISHED_YEAR, COPIES]
-    retention: 40
-  library.loan:
-    uri: "${lake.root}/library/loan"
-    format: delta
-    contract: "loan@1"
-    id: LOAN_ID
-    promote: [LOAN_ID, BOOK_ID, BORROWER_NAME, BRANCH, LOANED_ON, DUE_ON, RETURNED_ON, LATE_FEE]
-    retention: 400
-```
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-presets:
-  loans-by-branch:
-    title: Loans by branch
-    word: LIBBRN
-    source: bi.library_loan
-    view: loans-by-branch-default
-    views:
-      - id: loans-by-branch-default
-        name: Loans by branch
-        detail: Loans and late fees by branch
-        rows: [BRANCH]
-        columns: []
-        values:
-          - {measure: Loans, as: Loans}
-  books-by-genre:
-    title: Books by genre
-    word: LIBGEN
-    source: bi.library_book
-    view: books-by-genre-default
-    views:
-      - id: books-by-genre-default
-        name: Books by genre
-        detail: Titles and copies by genre
-        rows: [GENRE]
-        columns: []
-        values:
-          - {measure: Titles, as: Titles}
-          - {measure: Copies, as: Copies}
-```
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-domains:
-  book-library:
-    page: book-library.md
-    title: Book library
-terms:
-  - {term: Loan, domain: book-library, meaning: One book lent to one borrower for a period., command: LIBLN}
-  - term: Due date
-    domain: book-library
-    meaning: The day a loaned book is expected back.
-    synonyms: [due]
-  - {term: Late fee, domain: book-library, meaning: "A charge for a book returned after its due date, as the library system supplies it."}
-```
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-sections:
-  - id: book-library
-    title: Book library
-    pages:
-      - {title: "book-library: the guide", file: GUIDE.md}
-      - {title: "book-library: the tutorial", file: TUTORIAL.md}
-      - {title: "book-library: the data guide", file: DATA_GUIDE.md}
-```
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-acceptance:
-  checks:
-    - {name: book-library is loaded, get: /api/v1/modules/book-library, via: server}
-```
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-# GenUI / MCP tool suggestions of the book-library module (read only; offered as sajhamcpserver plugin tools; the reader's own roles, row rules and masks apply).
-tools:
-  - name: library_loan_view
-    about: a loan with its book and late fee as supplied
-    access: read
-    calls: "GET /api/v1/views/{kind}/{id}"
-    kinds: [loan, book]
-    mask-sensitive: true
-```
-
-The remaining files (the two Sutras, `about.yaml`, the measures file, the other contract, table and model, the CLI group, the four documents and the knowledge page) are listed in full in
-[EXAMPLE_BOOK_LIBRARY_FILES.md](EXAMPLE_BOOK_LIBRARY_FILES.md); the data files are `data/testdata/library/{book,loan}/<kind>.<date>.jsonl.gz`.
-
-### 16.6 Pack and check
-
-**Run on 2026-12-06 12:46, once, through the machine's heavy-job gate with one Maven thread** (the job waited for a running rehearsal, then ran in 3 seconds). JDK 21, the SDK folder
-and exec jar of revision `2.9.11.i9e`, a private Maven repository folder, offline. The staged copy of the example (section 11.1) was built with `mvn -o -B -T 1 -s <sdk>/settings.xml verify -Ddrishti.home=<sdk>`:
-
-```
-[INFO] --- exec:3.6.3:exec (drishti-validate) @ book-library ---
-manifest ok: book-library 0.1.0
-[INFO] --- exec:3.6.3:exec (drishti-assemble) @ book-library ---
-packed .../stage/book-library/target/dmod/book-library-0.1.0.dmod (37841 bytes; the hash of every file in META-INF/DMOD.MF)
-[INFO] --- exec:3.6.3:exec (drishti-conformance) @ book-library ---
-verified book-library 0.1.0 (the package rules and API ranges)
-  origin: third-party (declared third-party)
-C1 No kernel internals: passed
-C2 No bespoke UI: passed
-C3 Theme tokens only: passed
-C4 drishti_ asset prefix: passed
-C5 CSP-clean: passed
-C6 Routes namespaced: passed
-C7 Help, guide, tutorial present: passed
-C8 Data contracts present: passed
-C9 No secrets, no connectors, pure Python: passed
-C10 Licence headers: passed
-C11 Functions answer: passed
-C12 Two people at once: passed
-C13 Off means gone: passed
-C14 Absent everywhere: passed
-C15 No thread of its own: passed
-all 15 conformance checks passed
-[INFO] BUILD SUCCESS
-```
-
-`module inspect` of the package (run with `DRISHTI_HOME` set; the tool refuses to run without it) says: 37 files, `origin: third-party (declared third-party)`, `every file matches META-INF/DMOD.MF`.
-The package holds `module.yaml`, `README.md` and the content folders; **`pom.xml` and `tools/` are not in it** (build names). Run **before** staging, the unstaged example is refused with
-`unknown field `landing``, and after removing that line with `unknown field `commands`` (chapter 4).
-
-**Not run:** the Delta load (`book-library build`) and `verify` through `drishti.py` (they need an install with the module's CLI group loaded; the generator checked the sample against its
-contracts), any server, console, page or word, and `module run`.
-
-
-### 16.7 Deploy the example (not run)
+### 16.4 Deploy the example (not run)
 
 *Verified against the deployment guides; to be walked on a server in i9f.*
 
 ```bash
-cp target/dmod/book-library-0.1.0.dmod <Drishti home>/modules/       # the .dmod beside the other modules
-# in <app>.ini:  drishti.modules.book-library.enabled=true  (and name the module in your distribution's modules: list)
-python3 tools/drishti.py start server                                # restart; Admin, Modules lists book-library 0.1.0
-python3 tools/drishti.py book-library verify                         # the test data against the contracts (needs no server)
-python3 tools/drishti.py book-library build --lake <lake folder>     # Delta tables library.book and library.loan
+cp target/dmod/book_library-0.1.0.dmod <Drishti home>/modules/       # the .dmod beside the other modules
+# in <app>.ini:  drishti.modules.book_library.enabled=true  (and name the module in your distribution's modules: list)
+python3 tools/drishti.py start server                                # restart; Admin, Modules lists book_library 0.1.0
+python3 tools/drishti.py book_library verify                         # the test data against the contracts (needs no server)
+python3 tools/drishti.py book_library build --lake <lake folder>     # Delta tables library.book and library.loan
 ```
 
 Then type `LIBLN LN-000001` then `<GO>` in the console, open `LIBBRN`, and read Help, Book library. The borrower name shows as `•••`.
@@ -1683,10 +753,8 @@ Found while reading the framework's documents against its code for this guide (e
 
 1. **C14 versus C15.** `KERNEL_AND_MODULES.md` (8.1, 8.6, 8.7, 8.8), `DEVELOPER_GUIDE.md` (1.6) and `CLI_REFERENCE.md` (`module verify`) say "C1 to C14" or "fourteen checks"; the code
    (`ModuleConformance`, the tool's own usage text) has C15 (no thread of its own). The generated `pom.xml` comments of every module here say C1-C14 too.
-2. **Manifest keys.** The documented key table (`KERNEL_AND_MODULES.md` 3.3) and the parser know no `landing:`, `commands:`, `calc:` or `genui:`, though the owner requires a landing page and a documented
-   command list in every module. Until i9f every build stages a manifest copy, and **no tool does the staging**: each lane did it by hand (section 11.1 is the first written recipe).
-3. **Module layout.** The tree in `KERNEL_AND_MODULES.md` 3.2 omits names the kernel's `module-layout.yaml` holds (`homes/`, `cli/`, `reports/`, `lib/`, `guides/`, `dataload.yaml`) and shows `functions.yaml`
-   and `lenses/lenses.yaml` forms that the modules here do not use. The layout is being aligned with a module folder standard (in design); this guide follows `module-layout.yaml` today.
+2. **Manifest keys.** The documented key table (`KERNEL_AND_MODULES.md` 3.3) and the parser know no `landing:`, though the owner requires a landing page in every module (the command list is `functions.yaml`, which the kernel reads in full from i9f). Until i9f every build stages a manifest copy, and **no tool does the staging**: each lane did it by hand (section 11.1 is the first written recipe).
+3. **Module layout.** The tree in `KERNEL_AND_MODULES.md` 3.2 omits names the kernel's `module-layout.yaml` holds (`homes/`, `cli/`, `reports/`, `lib/`, `guides/`, `dataload.yaml`). This repository follows [MODULE_STANDARD.md](MODULE_STANDARD.md), a strict subset of `module-layout.yaml`, and enforces it with `tools/test_module_layout.py`.
 4. **Schemas.** Section 8.1 lists `module.schema.json`, `needs.schema.json`, `plugin.schema.json` and `distribution.schema.json`; the SDK folder ships only `contract.schema.json` (the text
    itself says the others are not written yet). A module author has no schema for `module.yaml` or `plugin.yaml`.
 5. **Getting the SDK.** `build sdk` needs a framework checkout or release; the guides do not say how a third party who has only a release bundle gets `<home>/sdk/` and the exec jar, or which Maven

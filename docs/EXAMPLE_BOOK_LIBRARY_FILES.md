@@ -1,7 +1,7 @@
 ---
-title: The files of the book-library example
+title: The files of the book_library example
 audience: developers following the Module Developer Guide
-summary: "Every file of examples/book-library, in full, in the order of the folder"
+summary: "Every file of examples/book_library, in full, in the order of the folder"
 ---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
@@ -13,16 +13,16 @@ summary: "Every file of examples/book-library, in full, in the order of the fold
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
-# The files of the `book-library` example
+# The files of the `book_library` example
 
-The complete content of `examples/book-library/`, as [chapter 16 of the Module Developer Guide](MODULE_DEVELOPER_GUIDE.md#16-worked-example-book-library) builds it. The nine data files
-under `data/testdata/library/` are gzip-compressed JSONL (`book.<date>.jsonl.gz`, `loan.<date>.jsonl.gz`) and are not listed; `python3 tools/gen_book_library_sample.py` writes them.
+The complete content of `examples/book_library/`, as [chapter 16 of the Module Developer Guide](MODULE_DEVELOPER_GUIDE.md#16-worked-example-book_library) builds it. The data files
+under `data/testdata/library/` are gzip-compressed JSONL (`<kind>.<date>.jsonl.gz`) and are not listed; `python tools/generate_data.py` writes them.
 
 ## `README.md`
 
 ```markdown
 ---
-module: book-library
+module: book_library
 title: Book library
 domain: library
 version: 0.1.0
@@ -38,7 +38,7 @@ summary: Books and loans of a small lending library: what is on the shelf, what 
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
-# book-library
+# book_library
 
 Books and loans of a lending library, as the library's own system supplies them. A teaching module: it shows how a Drishti module is made, packed, checked and deployed. **Drishti adds up and compares; it does not decide anything.** A late fee is as supplied, never calculated here.
 
@@ -58,30 +58,38 @@ Two data kinds with a lens, a Home and a BI model: the book list (a dated snapsh
 
 | Part | Content | State |
 |---|---|---|
-| Pack and kinds | pack `book-library`, domain `library`: `book`, `loan` | built |
-| Contracts and Sutras | one contract and one record page per kind (`packs/book-library/contracts/`, `sutras/`); personal fields carry `mask:` | built |
+| Pack and kinds | pack `book_library`, domain `library`: `book`, `loan` | built |
+| Contracts and Sutras | one contract and one record page per kind (`packs/book_library/contracts/`, `sutras/`); personal fields carry `mask:` | built |
 | Mnemonics | `LIBBK`, `LIBLN` | built |
-| Lake | the named lake form `lakes/library.yaml`; the delta connector `book-library-store` | built |
-| Test data | synthetic JSONL.gz (`data/testdata/library/<kind>/<kind>.<date>.jsonl.gz`), 159 rows, seeded generator `tools/gen_book_library_sample.py` | built |
-| Lens and Home | lens `lenses/book-library.yaml`; Home `library` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
+| Lake | the named lake form `lakes/library.yaml`; the delta connector `book_library-store` | built |
+| Test data | synthetic JSONL.gz (`data/testdata/library/<kind>/<kind>.<date>.jsonl.gz`), 159 rows, seeded generator `tools/generate_data.py` | built |
+| Lens and Home | lens `lenses/book_library.yaml`; Home `book_library` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `bi/tables/library/`; models "Lending", "Holdings" | built |
 | Pivot presets | `LIBBRN` loans by branch, `LIBGEN` books by genre | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
-| CLI | command group `book-library` (`cli/book_library_cli.py`) | built |
-| GenUI / MCP tool suggestions | `docs/genui-tools.yaml`, read only, masked | declared |
+| CLI | command group `book_library` (`cli/book_library_cli.py`) | built |
+| GenUI / MCP tool suggestions | `functions.yaml` `tools:`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 
-## Commands and functions
+## COMMANDS
 
-| Surface | What | Example |
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
+
+| Surface | What |
+|---|---|
+| Command-bar words | `LIBBK`, `LIBLN` |
+| Pivot words | `LIBBRN`, `LIBGEN` |
+| CLI group | `python tools/drishti.py book_library <command>`: `kinds`, `lookup`, `build`, `verify`, `tally` |
+| API | `GET /m/book_library/api/<kind>/{id}` |
+| GenUI / MCP tools | `library_loan_view` |
+
+| Tool | What | Kinds |
 |---|---|---|
-| Command-bar words | `LIBBK`, `LIBLN` | `LIBBK BK-00001` |
-| Pivot words | `LIBBRN`, `LIBGEN` | `LIBBRN BY BRANCH` |
-| CLI group (`cli:` in `module.yaml`) | `book-library kinds`, `lookup`, `build`, `verify`, `tally` | `python tools/drishti.py book-library verify` |
-| API (console proxy) | `GET /m/book-library/api/<kind>/{id}` to the framework's `/api/v1/views/<kind>/{id}`; no server part | `/m/book-library/api/book/BK-00001` |
-| GenUI / MCP tools | `library_loan_view` (read only, masked) | see the GUIDE, section 9 |
+| `library_loan_view` | a loan with its book and late fee as supplied | `loan`, `book` |
 
-Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
+<!-- commands:end -->
+
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Dependencies
 
@@ -93,14 +101,14 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same lis
 
 | Source | Gives | Terms |
 |---|---|---|
-| Synthetic generator (`tools/gen_book_library_sample.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
+| Synthetic generator (`tools/generate_data.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
 | The library's lending system (exports as JSONL) | the real data of a site | the site's own |
 
 No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): book 80; loan 79. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
 
 ## Install and build
 
-Installed by copying `book-library-0.1.0.dmod` into the server's modules folder and restarting. See [docs/GUIDE.md](docs/GUIDE.md). Build: `mvn -s <home>/sdk/settings.xml verify -Ddrishti.home=<home>`; generated content: `python modules/book-library/tools/build_content.py`.
+Installed by copying `book_library-0.1.0.dmod` into the server's modules folder and restarting. See [docs/GUIDE.md](docs/GUIDE.md). Build: `mvn -s <home>/sdk/settings.xml verify -Ddrishti.home=<home>`; generated content: `python modules/book_library/tools/build_content.py`.
 
 ## Status
 
@@ -108,13 +116,13 @@ Installed by copying `book-library-0.1.0.dmod` into the server's modules folder 
 |---|---|
 | README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |
 | Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
-| Conformance C1 to C15 | passed on the package (manifest staged without `landing:` and `commands:`); a Delta load of one table proven |
+| Conformance C1 to C15 | passed on the package (manifest staged without `landing:`); a Delta load of one table proven |
 | Domain panels and charts (Elements) | planned |
 | Install and run on a server, browser tests | not yet run (testing phase) |
 
 ## Landing page
 
-`module.yaml` declares `landing: home:library` (the Book library Home). `module book-library` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it (and without `commands:`).
+`module.yaml` declares `landing: home:book_library` (the Book library Home). `module book_library` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.
 ```
 
 ## `bi/tables/library/holdings.model.yaml`
@@ -134,7 +142,7 @@ model: holdings
 version: "1.0.0"
 title: Holdings
 description: Titles and copies by genre.
-tags: [book-library]
+tags: [book_library]
 tables:
   books:
     table: bi.library_book
@@ -165,7 +173,7 @@ model: lending
 version: "1.0.0"
 title: Lending
 description: Loans by branch with the late fees as supplied.
-tags: [book-library]
+tags: [book_library]
 tables:
   loans:
     table: bi.library_loan
@@ -197,7 +205,7 @@ table: bi.library_book
 version: "1.0.0"
 title: "Book library: Book"
 description: "Book: A title the library holds, with its author, genre and number of copies."
-tags: [book-library]
+tags: [book_library]
 from:
   kind: book
 columns:
@@ -235,7 +243,7 @@ table: bi.library_loan
 version: "1.0.0"
 title: "Book library: Loan"
 description: "Loan: One loan of a book to a borrower, with its due date and, once returned, its return date and late fee."
-tags: [book-library]
+tags: [book_library]
 from:
   kind: loan
 columns:
@@ -268,14 +276,14 @@ materialize: on-load
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""The ``book-library`` command group of the book-library module (module.yaml ``cli:``): the module's kinds and command words, one record, the module's
+"""The ``book_library`` command group of the book_library module (module.yaml ``cli:``): the module's kinds and command words, one record, the module's
 synthetic test data loaded into a Delta lake, a check of that data against the module's contracts and rules, and a count by a field.
 
-    drishti.py book-library kinds
-    drishti.py book-library lookup <kind> <id> [--json]
-    drishti.py book-library build --lake <name or folder> [--only <kind>] [--dry-run]
-    drishti.py book-library verify [--only <kind>]
-    drishti.py book-library tally <kind> --by <FIELD> [--sum <FIELD>]
+    drishti.py book_library kinds
+    drishti.py book_library lookup <kind> <id> [--json]
+    drishti.py book_library build --lake <name or folder> [--only <kind>] [--dry-run]
+    drishti.py book_library verify [--only <kind>]
+    drishti.py book_library tally <kind> --by <FIELD> [--sum <FIELD>]
 Nothing here names a folder: the module's own folder is where this file is installed, the lake is the one you name.
 """
 import argparse
@@ -403,7 +411,7 @@ def register(groups, srv, ctx):
             return 0
         return 2
 
-    p = groups.add_parser("book-library", help="Book library: its kinds and words, one record, load the module's test data into a lake, verify it",
+    p = groups.add_parser("book_library", help="Book library: its kinds and words, one record, load the module's test data into a lake, verify it",
                           description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="book_library_cmd", required=True)
     sub.add_parser("kinds", help="the module's kinds, command words and keys")
@@ -479,11 +487,11 @@ presets:
 # See the LICENSE file in the root of this repository for the full terms.
 
 format: 2
-module: book-library
+module: book_library
 title: Book library
 routes:
-  - {id: libbk, path: "/book-library/book/{id}", sutra: book-library/book, function: LIBBK, title: Book}
-  - {id: libln, path: "/book-library/loan/{id}", sutra: book-library/loan, function: LIBLN, title: Loan}
+  - {id: libbk, path: "/book_library/book/{id}", sutra: book_library/book, function: LIBBK, title: Book}
+  - {id: libln, path: "/book_library/loan/{id}", sutra: book_library/loan, function: LIBLN, title: Loan}
 menus:
   - menu: library
     label: Book
@@ -547,9 +555,9 @@ needs:
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
-# book-library: data guide
+# book_library: data guide
 
-> **Built in 0.1.0** (contracts, synthetic test data and its generator, lake form, connector). The tables below are the shipped contracts (`packs/book-library/contracts/`), generated from this guide. General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
+> **Built in 0.1.0** (contracts, synthetic test data and its generator, lake form, connector). The tables below are the shipped contracts (`packs/book_library/contracts/`), generated from this guide. General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
 **Domain folder:** `library`. **Lake tables:** `library.book`, `library.loan`.
 Presence: R required, O optional. System columns on every table: `business_date`, `source`, `loaded_at`. Files load as `<table>.<YYYY-MM-DD>.jsonl.gz`, one per business date. 
@@ -602,7 +610,7 @@ No public source. A site loads its lending system's books and loans, one JSONL f
 
 ## Loading
 
-The generator writes `<test-data folder>/library/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/library/<kind>/`. `python tools/drishti.py book-library build --lake <folder>` loads the Delta tables `library.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `book-library-store` serves them. Tested with the demo connector off. Example line (`book`, from the shipped data):
+The generator writes `<test-data folder>/library/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/library/<kind>/`. `python tools/drishti.py book_library build --lake <folder>` loads the Delta tables `library.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `book_library-store` serves them. Tested with the demo connector off. Example line (`book`, from the shipped data):
 
 ```json
 {"BOOK_ID":"BK-00001","TITLE":"The Thistle Letters","AUTHOR":"Ivory Underhill","GENRE":"SCIENCE","PUBLISHED_YEAR":1994,"COPIES":4,"business_date":"2026-11-30","source":"synthetic"}
@@ -631,7 +639,7 @@ Every table stays under 10,000 rows. The data is **synthetic**: fictitious names
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
-# book-library: guide
+# book_library: guide
 
 > **Version 0.1.0, coded and not yet tested on a server.** Sections say **built** or **planned**. The shipped data is synthetic. Locations come from your app's `.ini` or environment variables, never from fixed folders.
 
@@ -651,7 +659,7 @@ Copy the package into the server's modules folder (`drishti.modules.home`) and r
 **Command line:**
 
 ```
-cp target/dmod/book-library-0.1.0.dmod <modules folder>/        # then restart the server
+cp target/dmod/book_library-0.1.0.dmod <modules folder>/        # then restart the server
 python tools/drishti.py module list
 ```
 
@@ -659,29 +667,29 @@ python tools/drishti.py module list
 
 ## 3. Enable per user
 
-The module is on when its package is in the modules folder and `drishti.modules.book-library.enabled` is not false. The Drishti Library lens and Home then appear.
+The module is on when its package is in the modules folder and `drishti.modules.book_library.enabled` is not false. The Drishti Library lens and Home then appear.
 
 ## 4. Load the data
 
 The module ships synthetic data (book 80; loan 79). Load it into the lake as Delta:
 
 ```
-python tools/drishti.py book-library verify
-python tools/drishti.py book-library build --lake <lake folder>
-python tools/drishti.py book-library build --lake library --only book --dry-run
+python tools/drishti.py book_library verify
+python tools/drishti.py book_library build --lake <lake folder>
+python tools/drishti.py book_library build --lake library --only book --dry-run
 ```
 
 `build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):
 
 ```
-python modules/book-library/tools/gen_book_library_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/book_library/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 BORROWER_NAME is fictitious in the sample and masked for every reader without the `raw` permission.
 
 ## 5. Use it
 
-**In the UI.** Switch to the Drishti Library lens or type `module book-library`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Lending", "Holdings" (`bi/tables/library/`); pivot presets `LIBBRN`, `LIBGEN`.
+**In the UI.** Switch to the Drishti Library lens or type `module book_library`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Lending", "Holdings" (`bi/tables/library/`); pivot presets `LIBBRN`, `LIBGEN`.
 
 **Reading a loan.** `LIBLN <loan id>` shows the book, the branch, the day it left, the due day, the return day if any and the late fee as supplied. The borrower's name is `•••` until your role has `raw`. **Reading a book** (`LIBBK`) shows its author, genre and copies.
 
@@ -712,15 +720,15 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 | Screen | State |
 |---|---|
-| Book library Home (`home:library`) | built (platform panels) |
+| Book library Home (`home:book_library`) | built (platform panels) |
 | Record page per kind | built |
 | Domain panels and charts | planned |
 
 ## 8. Troubleshooting
 
-"library.loan not found for date ...": the lake is not bound or has no rows on or before that date: run `book-library verify`, then `build`, and check the module's data binding in Admin. A masked field shows `•••`: that is the default for a reader without the `raw` permission.
+"library.loan not found for date ...": the lake is not bound or has no rows on or before that date: run `book_library verify`, then `build`, and check the module's data binding in Admin. A masked field shows `•••`: that is the default for a reader without the `raw` permission.
 
-## 9. Commands
+## COMMANDS
 
 **Command-bar words** (type, then `<GO>`):
 
@@ -733,26 +741,32 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd LIBBK --filter "BOOK_ID=BK-00001"`; `python tools/drishti.py cmd LIBLN --filter "LOAN_ID=LN-000001"`.
 
-**CLI group `book-library`** (`cli:` in `module.yaml`):
+**CLI group `book_library`** (`cli:` in `functions.yaml`):
 
 ```
-python tools/drishti.py book-library kinds
-python tools/drishti.py book-library lookup book BK-00001 --json
-python tools/drishti.py book-library build --lake <folder>
-python tools/drishti.py book-library verify --only book
-python tools/drishti.py book-library tally loan --by BRANCH --sum LATE_FEE
+python tools/drishti.py book_library kinds
+python tools/drishti.py book_library lookup book BK-00001 --json
+python tools/drishti.py book_library build --lake <folder>
+python tools/drishti.py book_library verify --only book
+python tools/drishti.py book_library tally loan --by BRANCH --sum LATE_FEE
 ```
+
+<!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
+
+This module has no calc functions and no engines of its own.
+
+<!-- commands:end -->
 
 **Rachana:** no function of its own; a loan joins to its book: `join loan to library.book on BOOK_ID`.
 
 **API** (console proxy rules in `console/plugin.yaml`; no server part, so they reach the framework's generic record API):
 
 ```
-GET /m/book-library/api/book/{id}      ->  /api/v1/views/book/{id}
+GET /m/book_library/api/book/{id}      ->  /api/v1/views/book/{id}
 (every other kind of the module likewise)
 ```
 
-**GenUI and MCP tools** (`docs/genui-tools.yaml`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
+**GenUI and MCP tools** (`functions.yaml` `tools:`; read-only suggestions for a sajhamcpserver plugin; masked; the reader's own rights apply):
 
 | Tool | What | Kinds |
 |---|---|---|
@@ -760,7 +774,7 @@ GET /m/book-library/api/book/{id}      ->  /api/v1/views/book/{id}
 
 ## Landing page
 
-`module.yaml` carries `landing: home:library`. UI: pick `book-library` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module book-library`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module book-library` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:book_library`. UI: pick `book_library` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module book_library`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module book_library` says why. The framework reads `landing:` from i9f.
 ````
 
 ## `docs/TUTORIAL.md`
@@ -776,7 +790,7 @@ GET /m/book-library/api/book/{id}      ->  /api/v1/views/book/{id}
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
-# book-library: tutorial
+# book_library: tutorial
 
 Hands on, about twenty minutes: install the module, load its synthetic sample into a lake, and follow a loan to its book. Built in 0.1.0; steps marked planned are not built. The data is synthetic. Every score, rating and amount is shown as supplied; nothing is scored, priced or modelled here.
 
@@ -787,15 +801,15 @@ Copy the package into the server's modules folder (`drishti.modules.home`) and r
 **CLI:**
 
 ```
-cp target/dmod/book-library-0.1.0.dmod <modules folder>/        # then restart the server
+cp target/dmod/book_library-0.1.0.dmod <modules folder>/        # then restart the server
 python tools/drishti.py module list
 ```
 
 ## Step 2. Check and load the sample
 
 ```
-python tools/drishti.py book-library verify
-python tools/drishti.py book-library build --lake <lake folder>
+python tools/drishti.py book_library verify
+python tools/drishti.py book_library build --lake <lake folder>
 ```
 
 ```ini
@@ -812,8 +826,8 @@ root = <lake folder>
 **CLI:**
 
 ```
-python tools/drishti.py book-library tally loan --by BRANCH
-python tools/drishti.py book-library lookup loan <loan id> --json
+python tools/drishti.py book_library tally loan --by BRANCH
+python tools/drishti.py book_library lookup loan <loan id> --json
 ```
 
 ## Step 4. From the loan to the book
@@ -823,7 +837,7 @@ From a loan, follow `BOOK_ID` to the book (`LIBBK <book id>`): title, author, ge
 **CLI:**
 
 ```
-python tools/drishti.py book-library lookup book <book id> --json
+python tools/drishti.py book_library lookup book <book id> --json
 ```
 
 ## Step 5. Pivot and BI
@@ -833,7 +847,7 @@ Open a pivot preset: `LIBBRN` (loans and late fees by branch); `LIBGEN` (titles 
 ## Step 6. Regenerate the sample (build-time)
 
 ```
-python modules/book-library/tools/gen_book_library_sample.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/book_library/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows.
@@ -842,28 +856,6 @@ The same seed gives the same rows.
 
 Bind your own lending system's export to the two kinds and load a day of real data in place of the sample.
 ````
-
-## `docs/genui-tools.yaml`
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-# GenUI / MCP tool suggestions of the book-library module (read only; offered as sajhamcpserver plugin tools; the reader's own roles, row rules and masks apply).
-tools:
-  - name: library_loan_view
-    about: a loan with its book and late fee as supplied
-    access: read
-    calls: "GET /api/v1/views/{kind}/{id}"
-    kinds: [loan, book]
-    mask-sensitive: true
-```
 
 ## `docs/help.yaml`
 
@@ -878,15 +870,15 @@ tools:
 # See the LICENSE file in the root of this repository for the full terms.
 
 sections:
-  - id: book-library
+  - id: book_library
     title: Book library
     pages:
-      - {title: "book-library: the guide", file: GUIDE.md}
-      - {title: "book-library: the tutorial", file: TUTORIAL.md}
-      - {title: "book-library: the data guide", file: DATA_GUIDE.md}
+      - {title: "book_library: the guide", file: GUIDE.md}
+      - {title: "book_library: the tutorial", file: TUTORIAL.md}
+      - {title: "book_library: the data guide", file: DATA_GUIDE.md}
 ```
 
-## `docs/knowledge/book-library.md`
+## `docs/knowledge/book_library.md`
 
 ```markdown
 # Book library
@@ -918,19 +910,19 @@ Books and loans of a small lending library: what is on the shelf, what is out, w
 # See the LICENSE file in the root of this repository for the full terms.
 
 domains:
-  book-library:
-    page: book-library.md
+  book_library:
+    page: book_library.md
     title: Book library
 terms:
-  - {term: Loan, domain: book-library, meaning: One book lent to one borrower for a period., command: LIBLN}
+  - {term: Loan, domain: book_library, meaning: One book lent to one borrower for a period., command: LIBLN}
   - term: Due date
-    domain: book-library
+    domain: book_library
     meaning: The day a loaned book is expected back.
     synonyms: [due]
-  - {term: Late fee, domain: book-library, meaning: "A charge for a book returned after its due date, as the library system supplies it."}
+  - {term: Late fee, domain: book_library, meaning: "A charge for a book returned after its due date, as the library system supplies it."}
 ```
 
-## `homes/library.home.yaml`
+## `functions.yaml`
 
 ```yaml
 # Project Drishti · Any data. Any domain. One grammar.
@@ -942,13 +934,40 @@ terms:
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-home: library
+# The command catalogue of this module (docs/MODULE_STANDARD.md, section 4). The calc: and engines: sections are GENERATED from the code
+# (python tools/functions_doc.py <id>) and never edited; the other sections are authored.
+
+format: 1
+functions:
+  - {word: LIBBK, about: Book, opens: "kind:book"}
+  - {word: LIBLN, about: Loan, opens: "kind:loan"}
+pivot-words: [LIBBRN, LIBGEN]
+cli: {group: book_library, file: "cli/book_library_cli.py", commands: [kinds, lookup, build, verify, tally]}
+api:
+  - "GET /m/book_library/api/<kind>/{id}"
+tools:
+  - {name: library_loan_view, about: "a loan with its book and late fee as supplied", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [loan, book], mask-sensitive: true}
+```
+
+## `homes/book_library.home.yaml`
+
+```yaml
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+home: book_library
 title: Book library
 description: "Loans by branch, books on loan, late returns: freshness by table and what needs you"
-modules: [book-library]
+modules: [book_library]
 template: "home@1"
 arrange: allow
-measures: library.measures.yaml
+measures: book_library.measures.yaml
 layout: wall
 layouts:
   wall:
@@ -966,7 +985,7 @@ layouts:
       visit: [activity]
 ```
 
-## `homes/library.measures.yaml`
+## `homes/book_library.measures.yaml`
 
 ```yaml
 # Project Drishti · Any data. Any domain. One grammar.
@@ -978,7 +997,7 @@ layouts:
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-home: library
+home: book_library
 reference:
   cut-off: "17:00"
   zone: site
@@ -1033,7 +1052,7 @@ tables:
     retention: 400
 ```
 
-## `lenses/book-library.yaml`
+## `lenses/book_library.yaml`
 
 ```yaml
 # Project Drishti · Any data. Any domain. One grammar.
@@ -1045,7 +1064,7 @@ tables:
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-edition: book-library
+edition: book_library
 title: Drishti Library
 description: Books and loans as the library system supplies them. Nothing is decided here; borrower names are masked
 menus:
@@ -1055,7 +1074,7 @@ menus:
   footer: [help, about, release-notes]
   placeholder: "LIBBK <book id>, LIBLN <loan id>  then <GO>"
 home:
-  home: library
+  home: book_library
   sections:
     stats: off
     grammar: off
@@ -1079,7 +1098,7 @@ quality:
 # See the LICENSE file in the root of this repository for the full terms.
 
 format: 1
-id: book-library
+id: book_library
 version: "0.1.0"
 title: Book library
 about: "Books and loans of a small lending library: what is on the shelf, what is out, what is late"
@@ -1089,19 +1108,19 @@ publisher:
   id: example
   name: Example Publisher
 licence:
-  feature: book-library
+  feature: book_library
 kernel: ">=0.2 <1.0"
 rachana: ">=1.0"
 contracts: ">=1.0"
 plugin-api: ">=2.0"
 elements: ">=3.6 <4"
-landing: "home:library"
+landing: "home:book_library"
 provides:
   kinds:
-    book-library: [book, loan]
+    book_library: [book, loan]
 packs:
   folder: packs
-  list: [book-library]
+  list: [book_library]
 data:
   needs: data/needs.yaml
 console:
@@ -1111,30 +1130,22 @@ functions:
   - {word: LIBBK}
   - {word: LIBLN}
 cli: [cli/book_library_cli.py]
-lenses: lenses/book-library.yaml
+lenses: lenses/book_library.yaml
 home:
-  home: library
-  file: homes/library.home.yaml
+  home: book_library
+  file: homes/book_library.home.yaml
 docs:
   readme: README.md
   help: docs/help.yaml
   guides: [docs/GUIDE.md, docs/DATA_GUIDE.md]
   tutorials: [docs/TUTORIAL.md]
-  knowledge: docs/knowledge/book-library.md
+  knowledge: docs/knowledge/book_library.md
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
-
-commands:                       # documented in README and GUIDE; this SDK pins no schema for it, so a conformance run stages a copy without it
-  words: [LIBBK, LIBLN]       # each a kind's record page and search word
-  pivot-words: [LIBBRN, LIBGEN]
-  cli: book-library                  # drishti.py book-library kinds|lookup|build|verify|tally
-  api:
-    - GET /m/book-library/api/<kind>/{id}
-  genui: docs/genui-tools.yaml
 ```
 
-## `packs/book-library/config/about.yaml`
+## `packs/book_library/config/about.yaml`
 
 ```yaml
 # Project Drishti · Any data. Any domain. One grammar.
@@ -1148,15 +1159,15 @@ commands:                       # documented in README and GUIDE; this SDK pins 
 
 about: 1
 intro:
-  refresh: tools/gen_book_library_sample.py
+  refresh: tools/generate_data.py
   sources:
-    - {name: Synthetic generator (tools/gen_book_library_sample.py), licence: Proprietary (part of Drishti); fictitious figures and names, internal-only: false, used-for: every committed test file}
+    - {name: Synthetic generator (tools/generate_data.py), licence: Proprietary (part of Drishti); fictitious figures and names, internal-only: false, used-for: every committed test file}
 sections:
   What it is: "Books and loans of a small lending library: what is on the shelf, what is out, what is late"
   Data sources and licences: "The committed test data is synthetic: fictitious names and invented figures from a seeded generator, so tests need no key or network. A site supplies its own data through its own sources; nothing real is committed."
 ```
 
-## `packs/book-library/contracts/book.contract.yaml`
+## `packs/book_library/contracts/book.contract.yaml`
 
 ```yaml
 # Project Drishti · Any data. Any domain. One grammar.
@@ -1170,13 +1181,13 @@ sections:
 
 kind: book
 mnemonic: LIBBK
-pack: book-library
+pack: book_library
 version: "1.0"
 class: fundamental
 status: active
 title: Book
 description: "A title the library holds, with its author, genre and number of copies."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per book per business date, keyed by BOOK_ID."
 key: [BOOK_ID]
 id-pattern: [^BK-]
@@ -1219,7 +1230,7 @@ notes: []
 review: []
 ```
 
-## `packs/book-library/contracts/loan.contract.yaml`
+## `packs/book_library/contracts/loan.contract.yaml`
 
 ```yaml
 # Project Drishti · Any data. Any domain. One grammar.
@@ -1233,13 +1244,13 @@ review: []
 
 kind: loan
 mnemonic: LIBLN
-pack: book-library
+pack: book_library
 version: "1.0"
 class: fundamental
 status: active
 title: Loan
 description: "One loan of a book to a borrower, with its due date and, once returned, its return date and late fee."
-source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
 grain: "One row per loan per business date, keyed by LOAN_ID."
 key: [LOAN_ID]
 id-pattern: [^LN-]
@@ -1293,7 +1304,7 @@ notes: []
 review: []
 ```
 
-## `packs/book-library/pack.yaml`
+## `packs/book_library/pack.yaml`
 
 ```yaml
 # Project Drishti · Any data. Any domain. One grammar.
@@ -1305,7 +1316,7 @@ review: []
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-pack: book-library
+pack: book_library
 domain: library
 version: "0.1.0"
 code: LIB
@@ -1330,7 +1341,7 @@ graph:
       label: Book id
   badges: {}
 connectors:
-  book-library-store:
+  book_library-store:
     plugin: delta
     enabled: "${DRISHTI_LAKE_ENABLED:true}"
     kinds: [book, loan]
@@ -1355,8 +1366,8 @@ lake:
       promote: [LOAN_ID, BOOK_ID, BORROWER_NAME, BRANCH, LOANED_ON, DUE_ON, RETURNED_ON, LATE_FEE]
       retention: 400
 routes:
-  book: book-library-store
-  loan: book-library-store
+  book: book_library-store
+  loan: book_library-store
 form:
   book:
     - {path: BOOK_ID, label: Book id, type: id, group: Identity}
@@ -1378,7 +1389,7 @@ console:
     - "['LIBLN LN-000001', 'Loan LN-000001 (SOUTH)']"
 ```
 
-## `packs/book-library/sutras/book.v1.sutra.yaml`
+## `packs/book_library/sutras/book.v1.sutra.yaml`
 
 ```yaml
 # Project Drishti · Any data. Any domain. One grammar.
@@ -1403,7 +1414,7 @@ doc:
   expects: []
   examples: [/v/book/BK-00001, LIBBK BK-00001]
   category: Book library
-  tags: [book-library, book, record]
+  tags: [book_library, book, record]
   use-when: "You have one book (its id, or a link from another screen) and want to read it in full."
   avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
   data:
@@ -1418,7 +1429,7 @@ doc:
       business_date: "2026-11-30"
   example: LIBBK BK-00001
   see-also: [loan]
-  keywords: [book-library, book]
+  keywords: [book_library, book]
   since: "0.1.0"
 match:
   kind: book
@@ -1450,7 +1461,7 @@ keys:
   F9: raw
 ```
 
-## `packs/book-library/sutras/loan.v1.sutra.yaml`
+## `packs/book_library/sutras/loan.v1.sutra.yaml`
 
 ```yaml
 # Project Drishti · Any data. Any domain. One grammar.
@@ -1475,7 +1486,7 @@ doc:
   expects: []
   examples: [/v/loan/LN-000001, LIBLN LN-000001]
   category: Book library
-  tags: [book-library, loan, record]
+  tags: [book_library, loan, record]
   use-when: "You have one loan (its id, or a link from another screen) and want to read it in full."
   avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
   data:
@@ -1490,7 +1501,7 @@ doc:
       business_date: "2026-11-30"
   example: LIBLN LN-000001
   see-also: [book]
-  keywords: [book-library, loan]
+  keywords: [book_library, loan]
   since: "0.1.0"
 match:
   kind: loan
@@ -1537,50 +1548,14 @@ keys:
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
-<!-- The module project of book-library: a content-only module (no java/ part). Its parent is the framework's drishti-module-parent at the version
-     pinned in sdk.pin of this repository (resolved from the SDK's Maven repository: mvn -s <home>/sdk/settings.xml verify -Ddrishti.home=<home>).
-     The parent's executions pack this folder into target/dmod/book-library-0.1.0.dmod and run the conformance checks C1-C14. -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <parent>
-    <groupId>com.ash.drishti</groupId>
-    <artifactId>drishti-module-parent</artifactId>
-    <version>2.9.11.i9e</version>
-    <relativePath/>
-  </parent>
-  <groupId>com.ash.drishti.modules</groupId>
-  <artifactId>book-library</artifactId>
-  <version>0.1.0</version>
-  <packaging>pom</packaging>
-  <name>book-library</name>
-  <properties>
-    <!-- a content-only module: its .dmod content is this folder itself (the parent's default is two folders up, for java/<project>) -->
-    <drishti.dmod.source>${project.basedir}</drishti.dmod.source>
-  </properties>
-  <build>
-    <plugins>
-      <plugin>
-        <groupId>org.codehaus.mojo</groupId>
-        <artifactId>exec-maven-plugin</artifactId>
-        <executions>
-          <!-- no java/ part, so no jar option: the packer packs this folder alone -->
-          <execution>
-            <id>drishti-assemble</id>
-            <configuration>
-              <arguments>
-                <argument>-jar</argument><argument>${drishti.server.jar}</argument><argument>module</argument><argument>pack</argument>
-                <argument>${drishti.dmod.source}</argument><argument>--out</argument><argument>${project.build.directory}/dmod</argument>
-              </arguments>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-    </plugins>
-  </build>
+  <parent><groupId>com.ash.drishti.modules</groupId><artifactId>drishti-modules-parent</artifactId><version>1</version><relativePath>../../pom.xml</relativePath></parent>
+  <artifactId>book_library</artifactId><version>0.1.0</version><packaging>pom</packaging>
 </project>
 ```
 
-## `tests/book-library.acceptance.yaml`
+## `tests/book_library.acceptance.yaml`
 
 ```yaml
 # Project Drishti · Any data. Any domain. One grammar.
@@ -1594,7 +1569,7 @@ keys:
 
 acceptance:
   checks:
-    - {name: book-library is loaded, get: /api/v1/modules/book-library, via: server}
+    - {name: book_library is loaded, get: /api/v1/modules/book_library, via: server}
 ```
 
 ## `tools/build_content.py`
@@ -1608,8 +1583,8 @@ acceptance:
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""The book-library example's specification and its content generator (tools/modgen_fin.py of this repository). Run
-``python examples/book-library/tools/build_content.py [--regen]`` after changing it: it writes the documents, the sample data (when absent) and every generated file.
+"""The book_library example's specification and its content generator (tools/modgen_fin.py of this repository). Run
+``python examples/book_library/tools/build_content.py [--regen]`` after changing it: it writes the documents, the sample data (when absent) and every generated file.
 The last step corrects the install text of the generated documents to today's way (copy the .dmod, restart) and makes the manifest a third-party one."""
 from __future__ import annotations
 
@@ -1619,7 +1594,7 @@ from pathlib import Path
 MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 sys.path.insert(0, str(MODULE / "tools"))
-import gen_book_library_sample as gen  # noqa: E402
+import generate_data as gen  # noqa: E402
 import modgen_fin as mf  # noqa: E402
 from modgen_fin import K  # noqa: E402
 
@@ -1650,8 +1625,7 @@ LATE_FEE amount(USD) O Fee charged for a late return, as supplied
 }
 
 S = {
-    "id": "book-library", "domain": "library", "code": "LIB", "title": "Book library", "menu": "library", "icon": "book", "home": "library",
-    "about": "Books and loans of a small lending library: what is on the shelf, what is out, what is late",
+    "id": "book_library", "content_only": True, "domain": "library", "code": "LIB", "title": "Book library", "menu": "library", "icon": "book",     "about": "Books and loans of a small lending library: what is on the shelf, what is out, what is late",
     "intro": "Books and loans of a lending library, as the library's own system supplies them. A teaching module: it shows how a Drishti module is made, packed, checked and deployed. "
              "**Drishti adds up and compares; it does not decide anything.** A late fee is as supplied, never calculated here.",
     "what": "Two data kinds with a lens, a Home and a BI model: the book list (a dated snapshot) and the loans (one row per loan per business date). "
@@ -1671,20 +1645,19 @@ S = {
     "roles": [("library-staff", ["book", "loan"], {}), ("library-manager", ["book", "loan"], {})],
     "use_text": "**Reading a loan.** `LIBLN <loan id>` shows the book, the branch, the day it left, the due day, the return day if any and the late fee as supplied. "
                 "The borrower's name is `•••` until your role has `raw`. **Reading a book** (`LIBBK`) shows its author, genre and copies.",
-    "troubleshooting": "\"library.loan not found for date ...\": the lake is not bound or has no rows on or before that date: run `book-library verify`, then `build`, and check the module's data binding in Admin. "
+    "troubleshooting": "\"library.loan not found for date ...\": the lake is not bound or has no rows on or before that date: run `book_library verify`, then `build`, and check the module's data binding in Admin. "
                        "A masked field shows `•••`: that is the default for a reader without the `raw` permission.",
     "tutorial_goal": "follow a loan to its book.",
     "scenarios": [
         ("Open a loan", "**UI:** `LIBLN` with a loan id from the search opens the loan: book, branch, dates, late fee as supplied. The borrower's name is `•••` until your role has `raw`.",
-         "python tools/drishti.py book-library tally loan --by BRANCH\npython tools/drishti.py book-library lookup loan <loan id> --json"),
+         "python tools/drishti.py book_library tally loan --by BRANCH\npython tools/drishti.py book_library lookup loan <loan id> --json"),
         ("From the loan to the book", "From a loan, follow `BOOK_ID` to the book (`LIBBK <book id>`): title, author, genre and copies.",
-         "python tools/drishti.py book-library lookup book <book id> --json"),
+         "python tools/drishti.py book_library lookup book <book id> --json"),
     ],
     "next_text": "Bind your own lending system's export to the two kinds and load a day of real data in place of the sample.",
     "tally": ("loan", "BRANCH", "LATE_FEE"),
     "rachana_text": "no function of its own; a loan joins to its book: `join loan to library.book on BOOK_ID`.",
     "genui": [("library_loan_view", "a loan with its book and late fee as supplied", ["loan", "book"])],
-    "calc": [("library_days_late", "library_days_late(due_date, returned_date)", "unused: the example ships no calc function", "library_days_late(DUE_ON, RETURNED_ON)")],
     "presets": [{"id": "loans-by-branch", "title": "Loans by branch", "word": "LIBBRN", "source": "bi.library_loan", "detail": "Loans and late fees by branch",
                  "rows": ["BRANCH"], "values": ["Loans"]},
                 {"id": "books-by-genre", "title": "Books by genre", "word": "LIBGEN", "source": "bi.library_book", "detail": "Titles and copies by genre",
@@ -1708,13 +1681,13 @@ def fix_install_text() -> None:
     for rel in ("docs/GUIDE.md", "docs/TUTORIAL.md"):
         p = MODULE / rel
         t = p.read_text(encoding="utf-8")
-        t = t.replace('**UI:** Admin, Modules, "Available" tab, pick the catalogue release, select `book-library`, Install (nothing restarts).',
+        t = t.replace('**UI:** Admin, Modules, "Available" tab, pick the catalogue release, select `book_library`, Install (nothing restarts).',
                       "Copy the package into the server's modules folder (`drishti.modules.home`) and restart the server; Admin, Modules then lists it.")
-        t = t.replace("**UI:** Admin, Modules, Available, `book-library`, Install; then switch it on in your module list.",
+        t = t.replace("**UI:** Admin, Modules, Available, `book_library`, Install; then switch it on in your module list.",
                       "Copy the package into the server's modules folder (`drishti.modules.home`) and restart the server; Admin, Modules then lists it, and the module is on unless a setting says otherwise.")
-        t = t.replace("python tools/drishti.py module install --file book-library-0.1.0.dmod\n", "cp target/dmod/book-library-0.1.0.dmod <modules folder>/        # then restart the server\n")
-        t = t.replace("Administrators entitle roles (Admin, Modules, book-library, Roles); each entitled user switches the module on. The Drishti Library lens and Home then appear.",
-                      "The module is on when its package is in the modules folder and `drishti.modules.book-library.enabled` is not false. The Drishti Library lens and Home then appear.")
+        t = t.replace("python tools/drishti.py module install --file book_library-0.1.0.dmod\n", "cp target/dmod/book_library-0.1.0.dmod <modules folder>/        # then restart the server\n")
+        t = t.replace("Administrators entitle roles (Admin, Modules, book_library, Roles); each entitled user switches the module on. The Drishti Library lens and Home then appear.",
+                      "The module is on when its package is in the modules folder and `drishti.modules.book_library.enabled` is not false. The Drishti Library lens and Home then appear.")
         p.write_text(t, encoding="utf-8")
     p = MODULE / "module.yaml"
     t = p.read_text(encoding="utf-8")
@@ -1722,46 +1695,19 @@ def fix_install_text() -> None:
     p.write_text(t, encoding="utf-8")
     p = MODULE / "README.md"
     t = p.read_text(encoding="utf-8")
-    t = t.replace("Installed by administrators from a catalogue release; activated per user.", "Installed by copying `book-library-0.1.0.dmod` into the server's modules folder and restarting.")
+    t = t.replace("Installed by administrators from a catalogue release; activated per user.", "Installed by copying `book_library-0.1.0.dmod` into the server's modules folder and restarting.")
     p.write_text(t, encoding="utf-8")
 
 
-def drop_calc_and_genui() -> None:
-    """The module layout (the kernel's module-layout.yaml) has no calc/ or genui/ folder: a module has no calc functions of its own here (functions
-    belong to java/ or python/) and its GenUI tool suggestions are the file docs/genui-tools.yaml."""
-    import re
-    import shutil
-    g = MODULE / "genui" / "tools.yaml"
-    if g.exists():
-        (MODULE / "docs").mkdir(exist_ok=True)
-        shutil.move(str(g), str(MODULE / "docs" / "genui-tools.yaml"))
-    for d in ("genui", "calc"):
-        shutil.rmtree(MODULE / d, ignore_errors=True)
-    m = MODULE / "module.yaml"
-    t = m.read_text(encoding="utf-8")
-    t = re.sub(r"  functions: \[[^\n]*\n", "", t).replace("genui: genui/tools.yaml", "genui: docs/genui-tools.yaml")
-    m.write_text(t, encoding="utf-8")
-    r = MODULE / "README.md"
-    t = "".join(l for l in r.read_text(encoding="utf-8").splitlines(True) if not l.startswith("| Calc functions"))
-    r.write_text(t.replace("`genui/tools.yaml`", "`docs/genui-tools.yaml`"), encoding="utf-8")
-    g = MODULE / "docs" / "GUIDE.md"
-    t = g.read_text(encoding="utf-8")
-    t = re.sub(r"\*\*Calc functions\*\*.*?(?=\*\*Rachana)", "", t, flags=re.S).replace("`genui/tools.yaml`", "`docs/genui-tools.yaml`")
-    g.write_text(t, encoding="utf-8")
-
-
 if __name__ == "__main__":
-    # The generator takes the calc functions of a module from its Java FunctionProvider and refuses a module with none. This example is a content
-    # module with no function, so it hands the generator one placeholder row, and drop_calc_and_genui() removes every trace of it again.
-    mf.calcjava.calc_tuples = lambda _id: S["calc"]
-    mf.calcjava.scaffold = lambda _id: None          # no java/ part for this module
-    mf.calcjava.docs = lambda *a, **k: None
+    import calcjava
+    import functions_doc
+    functions_doc.MODULES = calcjava.MODULES = MODULE.parent          # this example lives in examples/, beside no other module
     mf.run(S, MODULE, gen)
     fix_install_text()
-    drop_calc_and_genui()
 ```
 
-## `tools/gen_book_library_sample.py`
+## `tools/generate_data.py`
 
 ```python
 # Project Drishti · Any data. Any domain. One grammar.
@@ -1772,12 +1718,12 @@ if __name__ == "__main__":
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""Seeded generator of the book-library example's synthetic test data (JSONL.gz only; no network, no key).
+"""Seeded generator of the book_library example's synthetic test data (JSONL.gz only; no network, no key).
 
 Every book title, author and borrower is invented. Writes ``<out>/library/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz``, one file per
 business date: the book list as a dated snapshot on the first and last day, the loans of each day on that day.
 
-    python gen_book_library_sample.py [--out <folder>] [--end YYYY-MM-DD] [--days 7] [--seed 20261206]
+    python generate_data.py [--out <folder>] [--end YYYY-MM-DD] [--days 7] [--seed 20261206]
 """
 from __future__ import annotations
 

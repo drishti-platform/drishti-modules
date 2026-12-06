@@ -1,0 +1,34 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.library_loan
+version: "1.0.0"
+title: "Book library: Loan"
+description: "Loan: One loan of a book to a borrower, with its due date and, once returned, its return date and late fee."
+tags: [book_library]
+from:
+  kind: loan
+columns:
+  BRANCH:
+    path: $.BRANCH
+    type: string
+  LOANED_ON:
+    path: $.LOANED_ON
+    type: date
+  RETURNED_ON:
+    path: $.RETURNED_ON
+    type: date
+  LATE_FEE:
+    path: $.LATE_FEE
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

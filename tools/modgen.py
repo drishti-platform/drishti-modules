@@ -445,7 +445,7 @@ def generate(S: dict, module: Path, guide: Path, sdk_pin: str) -> None:
     put(module / "docs" / "help.yaml", help_yaml(S)[len(HEADER):])
     put(module / "tests" / f"{S['id']}.acceptance.yaml", acceptance(S)[len(HEADER):])
     put(module / "module.yaml", module_yaml(S)[len(HEADER):])
-    modlib.write_poms(S["id"], S["version"])
+    modlib.write_poms(S["id"], S["version"], base=module)
     (module / "cli").mkdir(exist_ok=True)
     (module / "cli" / f"{S['id'].replace('-', '_')}_cli.py").write_text(cli_py(S), encoding="utf-8")
     import functions_doc

@@ -1,0 +1,16 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+sections:
+  - id: book_library
+    title: Book library
+    pages:
+      - {title: "book_library: the guide", file: GUIDE.md}
+      - {title: "book_library: the tutorial", file: TUTORIAL.md}
+      - {title: "book_library: the data guide", file: DATA_GUIDE.md}
