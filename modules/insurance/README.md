@@ -42,7 +42,7 @@ The insurer's book as supplied data: policies and what they cover, claims and th
 
 ## Commands
 
-Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml`, `docs/genui-tools.yaml` and `cli/insurance_cli.py`; the pinned manifest has no field for calc functions or GenUI tools yet, so those two travel as documents in `docs/`).
+Every word, group, function and endpoint the module exposes (the words, CLI group, presets and endpoints are declared in `module.yaml`, `console/plugin.yaml`, `console/pivot-presets.yaml`, `docs/calc-functions.yaml` (the same names as the Java provider), `docs/genui-tools.yaml` and `cli/insurance_cli.py`; the calc functions are implemented by the module's Java `FunctionProvider` in `java/insurance/`; the pinned manifest has no field for GenUI tools yet, so those travel as a document in `docs/`).
 
 **Command-bar words (mnemonics).** Type the word, then an id, then `<GO>`. The landing page has no word of its own: open it with `module insurance` or the module switcher.
 
@@ -67,13 +67,17 @@ python tools/drishti.py insurance verify                      # keys, business_d
 python <module-dir>/tools/generate_insurance.py --out <module-dir>/data/testdata --days 3 --seed 1   # seeded synthetic JSONL (a build-time tool, not a CLI command)
 ```
 
-**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model.
+**Rachana, pivot and calc functions.** Calc functions are plain arithmetic on supplied figures; none is a model. They are implemented by the module's Java `FunctionProvider` (`java/insurance/`); a missing argument or a zero denominator gives null. The table is generated from the provider by `tools/calcjava.py`.
 
-| Function | Signature | Does | Example |
-|---|---|---|---|
-| `loss_ratio` | `loss_ratio(incurred, premium)` | supplied incurred over supplied premium, as a fraction (an observed ratio, not a forecast) | `loss_ratio(AMOUNT, GROSS_PREMIUM)` |
-| `age_to_age` | `age_to_age(cell, previous_cell)` | the observed ratio of a triangle cell to the one before it in the same row; no factor is selected or projected | `age_to_age(AMOUNT, previous)` |
-| `cumulate` | `cumulate(amount)` | running total of supplied movements along a period | `cumulate(AMOUNT)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
+
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `loss_ratio` | `incurred, premium` | supplied incurred over supplied premium, as a fraction (an observed ratio, not a forecast); null when premium is zero or either is missing | `loss_ratio(AMOUNT, GROSS_PREMIUM)` | `loss_ratio(650, 1000) = 0.65` |
+| `age_to_age` | `cell, previous_cell` | the observed ratio of a triangle cell to the one before it in the same row; no factor is selected or projected; null when the previous cell is zero or either is missing | `age_to_age(AMOUNT, previous)` | `age_to_age(150, 120) = 1.25` |
+| `cumulate` | `amount` | running total of supplied movements along a period: a list of movements gives the list of running totals (a missing movement gives null at its place and adds nothing), a single number is its own total; null when missing | `cumulate(AMOUNT)` | `cumulate([10, 5, -3]) = [10, 15, 12]` |
+
+<!-- calc-functions:end -->
 
 Rachana example: `loss-triangle | filter BASIS = "PAID" | pivot ACCIDENT_PERIOD by DEVELOPMENT_PERIOD sum AMOUNT`
 

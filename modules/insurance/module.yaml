@@ -36,6 +36,13 @@ packs:
   list: [insurance]
 data:
   needs: data/needs.yaml
+java:
+  jars:
+  - insurance.jar
+  lib: []
+  entry: com.ash.drishti.modules.insurance.InsuranceModule
+  spring:
+  - com.ash.drishti.modules.insurance.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml
