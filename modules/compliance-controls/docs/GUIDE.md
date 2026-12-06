@@ -131,15 +131,19 @@ python tools/drishti.py compliance-controls verify --only cc-obligation
 python tools/drishti.py compliance-controls tally cc-test --by RESULT
 ```
 
-**Calc functions** (`calc/functions.yaml`; plain arithmetic on supplied figures, never a model; declared now and bound by the framework's calc seam):
+**Calc functions** (the module's Java `FunctionProvider`, `java/compliance-controls/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
 
-| Function | What | Example |
-|---|---|---|
-| `cc_exception_rate(exceptions, sample)` | exceptions over sample, as a fraction | `cc_exception_rate(EXCEPTIONS_FOUND, SAMPLE_SIZE)` |
-| `cc_days_overdue(due_date, as_of_date)` | whole days past a due date (0 when not due) | `cc_days_overdue(DUE_DATE, TODAY)` |
-| `cc_hash_matches(stored_sha256, supplied_sha256)` | true when two hashes are equal | `cc_hash_matches(SHA256, CHECK_SHA256)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
 
-**Rachana:** no function of its own; controls join to obligations: `join cc-control to cc-obligation on OBLIGATION_ID`.
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `cc_exception_rate` | `exceptions, sample` | exceptions over sample, as a fraction; null when the sample is zero or either is missing | `cc_exception_rate(EXCEPTIONS_FOUND, SAMPLE_SIZE)` | `cc_exception_rate(3, 60) = 0.05` |
+| `cc_days_overdue` | `due_date, as_of_date` | whole days past a due date: as-of date minus due date, 0 when not yet due; null when either is missing or not a date | `cc_days_overdue(DUE_DATE, TODAY)` | `cc_days_overdue('2026-03-01', '2026-03-11') = 10` |
+| `cc_hash_matches` | `stored_sha256, supplied_sha256` | true when two hex digests are equal (case-insensitive, blanks trimmed), compared in constant time; null when either is missing or blank | `cc_hash_matches(SHA256, CHECK_SHA256)` | `cc_hash_matches('ABCDEF0123', 'abcdef0123') = true` |
+
+<!-- calc-functions:end -->
+
+**Rachana:** its functions are the calc functions above; controls join to obligations: `join cc-control to cc-obligation on OBLIGATION_ID`.
 
 **API** (console proxy rules in `console/plugin.yaml`; no server part, so they reach the framework's generic record API):
 

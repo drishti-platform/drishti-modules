@@ -46,7 +46,7 @@ A set of six kinds with a lens, a Home and BI models. A reader moves from an obl
 | Pivot presets | `CMPTSP` tests by result, `CMPFNP` findings by severity and status, `CMPCTP` controls by type and risk level | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `compliance-controls` (`cli/compliance_controls_cli.py`) | built |
-| Calc functions | `cc_exception_rate`, `cc_days_overdue`, `cc_hash_matches` (`calc/functions.yaml`, plain arithmetic on supplied figures) | declared |
+| Calc functions | `cc_exception_rate`, `cc_days_overdue`, `cc_hash_matches` (Java `FunctionProvider` in `java/compliance-controls/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
 | GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 

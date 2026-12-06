@@ -37,6 +37,13 @@ packs:
   list: [compliance-controls]
 data:
   needs: data/needs.yaml
+java:
+  jars:
+  - compliance-controls.jar
+  lib: []
+  entry: com.ash.drishti.modules.compliance_controls.ComplianceControlsModule
+  spring:
+  - com.ash.drishti.modules.compliance_controls.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml
@@ -66,7 +73,7 @@ commands:                       # documented in README and GUIDE; this SDK pins 
   words: [CMPOB, CMPCT, CMPTS, CMPFN, CMPAT, CMPEV]       # each a kind's record page and search word
   pivot-words: [CMPTSP, CMPFNP, CMPCTP]
   cli: compliance-controls                  # drishti.py compliance-controls kinds|lookup|build|verify|tally
-  functions: [cc_exception_rate, cc_days_overdue, cc_hash_matches]       # calc/functions.yaml
+  functions: [cc_exception_rate, cc_days_overdue, cc_hash_matches]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
   api:
     - GET /m/compliance-controls/api/<kind>/{id}
   genui: genui/tools.yaml
