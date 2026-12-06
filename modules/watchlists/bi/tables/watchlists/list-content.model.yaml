@@ -1,0 +1,35 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: list-content
+version: "1.0.0"
+title: List content
+description: "Lists, entries, identifiers and aliases."
+tags: [watchlists]
+tables:
+  lists:
+    table: bi.watchlists_watchlist
+    role: fact
+  entries:
+    table: bi.watchlists_watchlist_entry
+    role: fact
+  idents:
+    table: bi.watchlists_watchlist_identifier
+    role: fact
+measures:
+  Lists:
+    expr: count(lists)
+    description: How many lists.
+  Entries:
+    expr: count(entries)
+    description: How many entries.
+  Identifiers:
+    expr: count(idents)
+    description: How many identifiers.

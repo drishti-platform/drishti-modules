@@ -1,0 +1,97 @@
+---
+module: watchlists
+title: Watch lists
+domain: watchlists
+version: 0.1.0
+summary: Sanctions, politically-exposed-person and internal watch lists as data, joined to parties by supplied identifier; keyed matching only, no fuzzy matching
+---
+<!--
+  Project Drishti · Any data. Any domain. One grammar.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL.
+
+  See the LICENSE file in the root of this repository for the full terms.
+-->
+# watchlists
+
+Sanctions, PEP and internal watch lists as data: the lists, their entries, identifiers and aliases, and a 'listed?' answer for parties. **A party is matched to an entry on a supplied identifier only (an exact, normalised key). Names are displayed, never matched; there is no fuzzy matching.**
+
+> **Status: built, first version `0.1.0` (coding done; full testing comes later).** **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. Nothing here has run on a server yet; the committed data is **synthetic**. The domain panels and the maps or charts of the lens are **planned**.
+
+## What it is
+
+A set of five kinds with a lens, a Home and BI models: `watchlist`, `watchlist-entry`, `watchlist-identifier`, `watchlist-alias` and `party-listing`. The `party-listing` kind is the 'listed?' column for parties of `reference-data`: one row per party identifier that equals an identifier of an active entry, with the review state the screening team supplied. The AML, fraud and FCU modules carry an `LIST_ENTRY_REF` key into `watchlist-entry`. The committed lists are invented; real lists are loaded by a site from the publishing authorities.
+
+## Safety rules
+
+- **Keyed matching only.** A party is joined to an entry on a supplied identifier (type plus normalised value). Names and aliases are displayed, never matched; there is no fuzzy or phonetic matching.
+- **Absence is not clearance.** A party with no listed identifier is not in `party-listing`; whether the party is clear is the screening team's call.
+- **Every view of a party listing is audited** (`audit: every-view`).
+- **Synthetic data only** is committed; real lists are loaded by a site, with the authority's terms checked first.
+
+## What it contributes
+
+| Part | Content | State |
+|---|---|---|
+| Pack and kinds | pack `watchlists`, domain `watchlists`: `watchlist`, `watchlist-entry`, `watchlist-identifier`, `watchlist-alias`, `party-listing` | built |
+| Contracts and Sutras | one contract and one record page per kind (`packs/watchlists/contracts/`, `sutras/`); personal fields carry `mask:`; audited kinds carry `audit: every-view` | built |
+| Mnemonics | `WLLST`, `WLENT`, `WLIDN`, `WLALS`, `WLMAT` | built |
+| Lake | the named lake form `lakes/watchlists.yaml`; the delta connector `watchlists-store` | built |
+| Test data | synthetic JSONL.gz (`data/testdata/watchlists/<kind>/<kind>.<date>.jsonl.gz`), 490 rows, seeded generator `tools/gen_watchlists_sample.py` | built |
+| Lens and Home | lens `lenses/watchlists.yaml`; Home `watchlists` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
+| BI | tables in `bi/tables/watchlists/`; models "List content", "Screening review" | built |
+| Pivot presets | `WLENTP` entries by list and type, `WLIDNP` identifiers by type, `WLMATP` party listings by review state | built (pivot source names confirmed at install) |
+| Console | routes, menu, Home cards; knowledge page and glossary | built |
+| CLI | command group `watchlists` (`cli/watchlists_cli.py`) | built |
+| Calc functions | `wl_normalise_key`, `wl_days_since_published`, `wl_keys_equal` (`calc/functions.yaml`, plain arithmetic on supplied figures) | declared |
+| GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
+| Domain panels and charts on the Home and lens (Elements) | | **planned** |
+
+## Commands and functions
+
+| Surface | What | Example |
+|---|---|---|
+| Command-bar words | `WLLST`, `WLENT`, `WLIDN`, `WLALS`, `WLMAT` | `WLLST WLS-SANC-A` |
+| Pivot words | `WLENTP`, `WLIDNP`, `WLMATP` | `WLENTP BY ENTRY_TYPE` |
+| CLI group (`cli:` in `module.yaml`) | `watchlists kinds`, `lookup`, `build`, `verify`, `tally`, `match` | `python tools/drishti.py watchlists verify` |
+| Calc functions | `wl_normalise_key`, `wl_days_since_published`, `wl_keys_equal` | `wl_normalise_key(ID_VALUE)` |
+| API (console proxy) | `GET /m/watchlists/api/<kind>/{id}` to the framework's `/api/v1/views/<kind>/{id}`; no server part | `/m/watchlists/api/watchlist/WLS-SANC-A` |
+| GenUI / MCP tools | `watchlist_entry_view`, `watchlist_party_status`, `watchlist_list_status` (read only, masked) | see the GUIDE, section 9 |
+
+Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), section 9. The same list is `commands:` in `module.yaml`.
+
+## Dependencies
+
+- **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.
+- **Required modules:** none.
+- **Optional modules:** `reference-data` (the parties a listing answers for), `identifiers` (cross-references from one identifier to another, when it exists), `geography` (country joins); without them those joins are off and say which data was not found.
+
+## Data sources
+
+| Source | Gives | Terms |
+|---|---|---|
+| Synthetic generator (`tools/gen_watchlists_sample.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
+| The publishing authorities' lists (sanctions, PEP) and the bank's internal list, loaded as JSONL; the party identifiers come from reference-data or the customer system | the real data of a site | the site's own |
+
+No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): watchlist 10; watchlist-entry 120; watchlist-identifier 178; watchlist-alias 124; party-listing 58. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
+
+## Install and build
+
+Installed by administrators from a catalogue release; activated per user. See [docs/GUIDE.md](docs/GUIDE.md). Build: `mvn -s <home>/sdk/settings.xml verify -Ddrishti.home=<home>`; generated content: `python modules/watchlists/tools/build_content.py`.
+
+## Status
+
+| Item | State |
+|---|---|
+| README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |
+| Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
+| Conformance C1 to C15 | passed on the package (manifest staged without `landing:` and `commands:`); a Delta load of one table proven |
+| Domain panels and charts (Elements) | planned |
+| Install and run on a server, browser tests | not yet run (testing phase) |
+
+## Landing page
+
+`module.yaml` declares `landing: home:watchlists` (the Watch lists Home). `module watchlists` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it (and without `commands:`).

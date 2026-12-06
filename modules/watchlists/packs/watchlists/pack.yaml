@@ -1,0 +1,141 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+pack: watchlists
+domain: watchlists
+version: "0.1.0"
+code: WLS
+title: Watch lists
+description: "Sanctions, politically-exposed-person and internal watch lists as data, joined to parties by supplied identifier; keyed matching only, no fuzzy matching"
+kinds: [watchlist, watchlist-entry, watchlist-identifier, watchlist-alias, party-listing]
+sutras: sutras
+mnemonics:
+  WLLST:
+    kind: watchlist
+    label: Watch list
+  WLENT:
+    kind: watchlist-entry
+    label: List entry
+  WLIDN:
+    kind: watchlist-identifier
+    label: List identifier
+  WLALS:
+    kind: watchlist-alias
+    label: List alias
+  WLMAT:
+    kind: party-listing
+    label: Party listing
+graph:
+  id-patterns:
+    - {pattern: ^WLS-, kind: watchlist}
+    - {pattern: ^WLE-, kind: watchlist-entry}
+    - {pattern: ^WLI-, kind: watchlist-identifier}
+    - {pattern: ^WLA-, kind: watchlist-alias}
+    - {pattern: ^WLM-, kind: party-listing}
+  fields:
+    LIST_ID:
+      kind: watchlist
+      label: List id
+    ENTRY_ID:
+      kind: watchlist-entry
+      label: Entry id
+  badges: {}
+connectors:
+  watchlists-store:
+    plugin: delta
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds: [watchlist, watchlist-entry, watchlist-identifier, watchlist-alias, party-listing]
+    settings:
+      layout:
+        watchlist:
+          search: true
+        watchlist-entry:
+          search: true
+        watchlist-identifier:
+          search: true
+        watchlist-alias:
+          search: true
+        party-listing:
+          search: true
+      lake: watchlists
+      lake-tables: "watchlists.watchlist,watchlists.watchlist-entry,watchlists.watchlist-identifier,watchlists.watchlist-alias,watchlists.party-listing"
+      mode.watchlist: effective
+      mode.watchlist-entry: effective
+      mode.watchlist-identifier: effective
+      mode.watchlist-alias: effective
+      mode.party-listing: effective
+lake:
+  tables:
+    watchlists.watchlist:
+      id: LIST_ID
+      promote: [LIST_ID, NAME, LIST_TYPE, AUTHORITY, JURISDICTION, PUBLISHED_ON, VERSION]
+      retention: 40
+    watchlists.watchlist-entry:
+      id: ENTRY_ID
+      promote: [ENTRY_ID, LIST_ID, ENTRY_TYPE, PRIMARY_NAME, PROGRAMME, COUNTRY_ISO2, LISTED_ON, DELISTED_ON]
+      retention: 40
+    watchlists.watchlist-identifier:
+      id: IDENTIFIER_ID
+      promote: [IDENTIFIER_ID, ENTRY_ID, ID_TYPE, ID_VALUE, ID_KEY, ISSUING_COUNTRY]
+      retention: 40
+    watchlists.watchlist-alias:
+      id: ALIAS_ID
+      promote: [ALIAS_ID, ENTRY_ID, ALIAS_NAME, QUALITY]
+      retention: 40
+    watchlists.party-listing:
+      id: MATCH_ID
+      promote: [MATCH_ID, PARTY_ID, ENTRY_ID, ID_TYPE, ID_VALUE, MATCH_BASIS, MATCHED_ON, REVIEW_STATUS]
+      retention: 400
+routes:
+  watchlist: watchlists-store
+  watchlist-entry: watchlists-store
+  watchlist-identifier: watchlists-store
+  watchlist-alias: watchlists-store
+  party-listing: watchlists-store
+form:
+  watchlist:
+    - {path: LIST_ID, label: List id, type: id, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Identity}
+    - {path: LIST_TYPE, label: List type, type: enum, group: Identity}
+    - {path: AUTHORITY, label: Authority, type: text, group: Detail}
+    - {path: JURISDICTION, label: Jurisdiction, type: text, group: Detail}
+    - {path: PUBLISHED_ON, label: Published on, type: date, group: Detail}
+  watchlist-entry:
+    - {path: ENTRY_ID, label: Entry id, type: id, group: Identity}
+    - {path: LIST_ID, label: List id, type: id, group: Identity}
+    - {path: ENTRY_TYPE, label: Entry type, type: enum, group: Identity}
+    - {path: PRIMARY_NAME, label: Primary name, type: text, group: Detail}
+    - {path: PROGRAMME, label: Programme, type: text, group: Detail}
+    - {path: COUNTRY_ISO2, label: Country iso2, type: text, group: Detail}
+  watchlist-identifier:
+    - {path: IDENTIFIER_ID, label: Identifier id, type: id, group: Identity}
+    - {path: ENTRY_ID, label: Entry id, type: id, group: Identity}
+    - {path: ID_TYPE, label: Id type, type: enum, group: Identity}
+    - {path: ID_VALUE, label: Id value, type: text, group: Detail}
+    - {path: ID_KEY, label: Id key, type: text, group: Detail}
+    - {path: ISSUING_COUNTRY, label: Issuing country, type: text, group: Detail}
+  watchlist-alias:
+    - {path: ALIAS_ID, label: Alias id, type: id, group: Identity}
+    - {path: ENTRY_ID, label: Entry id, type: id, group: Identity}
+    - {path: ALIAS_NAME, label: Alias name, type: text, group: Identity}
+    - {path: QUALITY, label: Quality, type: enum, group: Detail}
+  party-listing:
+    - {path: MATCH_ID, label: Match id, type: id, group: Identity}
+    - {path: PARTY_ID, label: Party id, type: text, group: Identity}
+    - {path: ENTRY_ID, label: Entry id, type: id, group: Identity}
+    - {path: ID_TYPE, label: Id type, type: enum, group: Detail}
+    - {path: ID_VALUE, label: Id value, type: text, group: Detail}
+    - {path: MATCH_BASIS, label: Match basis, type: enum, group: Detail}
+console:
+  examples:
+    - "['WLLST WLS-SANC-A', 'Watch list WLS-SANC-A (Synthetic sanctions list A)']"
+    - "['WLENT WLE-00001', 'List entry WLE-00001 (Ivory Eastwick)']"
+    - "['WLIDN WLI-000001', 'List identifier WLI-000001 (XK-640509)']"
+    - "['WLALS WLA-000001', 'List alias WLA-000001 (Quillon Redfern)']"
+    - "['WLMAT WLM-000001', 'Party listing WLM-000001 (PARTY-SYN-00873)']"

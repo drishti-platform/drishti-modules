@@ -1,0 +1,23 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: screening-review
+version: "1.0.0"
+title: Screening review
+description: Party listings by review state and identifier type.
+tags: [watchlists]
+tables:
+  listings:
+    table: bi.watchlists_party_listing
+    role: fact
+measures:
+  Party listings:
+    expr: count(listings)
+    description: How many party listings.

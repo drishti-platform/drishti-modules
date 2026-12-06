@@ -1,0 +1,57 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: watchlist
+mnemonic: WLLST
+pack: watchlists
+version: "1.0"
+class: fundamental
+status: active
+title: Watch list
+description: "A published list (sanctions, politically exposed persons, internal) with its authority, version and publication date."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per watch list per business date, keyed by LIST_ID."
+key: [LIST_ID]
+id-pattern: [^WLS-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: watchlists.watchlist
+  partition: [business_date]
+  test-data: [data/testdata/watchlists/watchlist]
+fields:
+  - {name: LIST_ID, type: id, presence: required, description: "List id: WLS- and a code", example: WLS-SANC-A, pattern: ^WLS-}
+  - {name: NAME, type: text, presence: required, description: List name, example: Synthetic sanctions list A}
+  - name: LIST_TYPE
+    type: text
+    presence: required
+    description: "SANCTIONS, PEP, ADVERSE_MEDIA or INTERNAL (one of SANCTIONS, PEP, ADVERSE_MEDIA, INTERNAL)"
+    example: SANCTIONS
+    enum: [SANCTIONS, PEP, ADVERSE_MEDIA, INTERNAL]
+  - {name: AUTHORITY, type: text, presence: required, description: Who publishes it (invented in the sample), example: Synthetic Authority A}
+  - {name: JURISDICTION, type: text, presence: required, description: Country or bloc of the authority, example: US}
+  - {name: PUBLISHED_ON, type: date, presence: required, description: Date of this version, example: "2026-09-03"}
+  - {name: VERSION, type: text, presence: required, description: "The authority's version label", example: "6.8"}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [LIST_ID, NAME, LIST_TYPE, AUTHORITY, JURISDICTION, PUBLISHED_ON, VERSION, business_date, source]
+  - rule: unique
+    key: [LIST_ID]
+    per: business_date
+  - {rule: pattern, field: LIST_ID, pattern: ^WLS-}
+  - rule: enum
+    field: LIST_TYPE
+    values: [SANCTIONS, PEP, ADVERSE_MEDIA, INTERNAL]
+notes: []
+review: []

@@ -1,0 +1,16 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+sections:
+  - id: watchlists
+    title: Watch lists
+    pages:
+      - {title: "watchlists: the guide", file: GUIDE.md}
+      - {title: "watchlists: the tutorial", file: TUTORIAL.md}
+      - {title: "watchlists: the data guide", file: DATA_GUIDE.md}

@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  entries-by-list:
+    title: Entries by list and type
+    word: WLENTP
+    source: bi.watchlists_watchlist_entry
+    view: entries-by-list-default
+    views:
+      - id: entries-by-list-default
+        name: Entries by list and type
+        detail: Entries by type and status
+        rows: [ENTRY_TYPE]
+        columns: [STATUS]
+        values:
+          - {measure: Entries, as: Entries}
+  identifiers-by-type:
+    title: Identifiers by type
+    word: WLIDNP
+    source: bi.watchlists_watchlist_identifier
+    view: identifiers-by-type-default
+    views:
+      - id: identifiers-by-type-default
+        name: Identifiers by type
+        detail: Identifiers by type
+        rows: [ID_TYPE]
+        columns: []
+        values:
+          - {measure: Identifiers, as: Identifiers}
+  listings-by-status:
+    title: Party listings by review state
+    word: WLMATP
+    source: bi.watchlists_party_listing
+    view: listings-by-status-default
+    views:
+      - id: listings-by-status-default
+        name: Party listings by review state
+        detail: Party listings by review state
+        rows: [REVIEW_STATUS]
+        columns: [ID_TYPE]
+        values:
+          - {measure: Party listings, as: Party listings}

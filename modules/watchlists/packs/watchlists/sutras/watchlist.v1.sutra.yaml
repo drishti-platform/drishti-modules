@@ -1,0 +1,68 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: watchlist
+version: 1
+libraries: ["core@1"]
+description: "A published list (sanctions, politically exposed persons, internal) with its authority, version and publication date."
+doc:
+  summary: "A published list (sanctions, politically exposed persons, internal) with its authority, version and publication date."
+  description: "A published list (sanctions, politically exposed persons, internal) with its authority, version and publication date. One row per watch list per business date, keyed by LIST_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/watchlist/WLS-SANC-A, WLLST WLS-SANC-A]
+  category: Watch lists
+  tags: [watchlists, watchlist, record]
+  use-when: "You have one watch list (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One watchlist record; the page reads LIST_ID, NAME, LIST_TYPE, AUTHORITY, JURISDICTION, PUBLISHED_ON, VERSION and more."
+    sample-row:
+      LIST_ID: WLS-SANC-A
+      NAME: Synthetic sanctions list A
+      LIST_TYPE: SANCTIONS
+      AUTHORITY: Synthetic Authority A
+      JURISDICTION: US
+      PUBLISHED_ON: "2026-09-03"
+      VERSION: "6.8"
+      business_date: "2026-11-23"
+  example: WLLST WLS-SANC-A
+  see-also: [watchlist-entry]
+  keywords: [watchlists, watchlist]
+  since: "0.1.0"
+match:
+  kind: watchlist
+  priority: 10
+title:
+  pill: Watch lists · Watch list
+  id: $.LIST_ID
+  with: $.NAME
+strip:
+  - {label: Name, bind: $.NAME, emphasis: true}
+  - {label: List type, bind: $.LIST_TYPE}
+  - {label: Authority, bind: $.AUTHORITY}
+  - {label: Jurisdiction, bind: $.JURISDICTION}
+  - {label: Published on, bind: $.PUBLISHED_ON, fmt: date}
+panels:
+  - id: detail
+    kind: kv
+    title: Watch list
+    columns:
+      - {label: List id, bind: $.LIST_ID}
+      - {label: Name, bind: $.NAME}
+      - {label: List type, bind: $.LIST_TYPE}
+      - {label: Authority, bind: $.AUTHORITY}
+      - {label: Jurisdiction, bind: $.JURISDICTION}
+      - {label: Published on, bind: $.PUBLISHED_ON}
+      - {label: Version, bind: $.VERSION}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

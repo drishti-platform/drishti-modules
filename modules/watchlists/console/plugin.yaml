@@ -1,0 +1,79 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: watchlists
+title: Watch lists
+routes:
+  - {id: wllst, path: "/watchlists/watchlist/{id}", sutra: watchlists/watchlist, function: WLLST, title: Watch list}
+  - {id: wlent, path: "/watchlists/watchlist-entry/{id}", sutra: watchlists/watchlist-entry, function: WLENT, title: List entry}
+  - {id: wlidn, path: "/watchlists/watchlist-identifier/{id}", sutra: watchlists/watchlist-identifier, function: WLIDN, title: List identifier}
+  - {id: wlals, path: "/watchlists/watchlist-alias/{id}", sutra: watchlists/watchlist-alias, function: WLALS, title: List alias}
+  - {id: wlmat, path: "/watchlists/party-listing/{id}", sutra: watchlists/party-listing, function: WLMAT, title: Party listing}
+menus:
+  - menu: watchlists
+    label: Watch list
+    route: wllst
+    params:
+      id: WLS-SANC-A
+    icon: list-check
+    desc: "A published list (sanctions, politically exposed persons, internal) with its authority, version and publication date."
+  - menu: watchlists
+    label: List entry
+    route: wlent
+    params:
+      id: WLE-00001
+    icon: list-check
+    desc: "One listed person, entity, vessel or aircraft with its programme and status."
+  - menu: watchlists
+    label: List identifier
+    route: wlidn
+    params:
+      id: WLI-000001
+    icon: list-check
+    desc: "An identifier of an entry (passport, national id, LEI, IMO ...) with its normalised key: the only basis on which parties are matched."
+  - menu: watchlists
+    label: List alias
+    route: wlals
+    params:
+      id: WLA-000001
+    icon: list-check
+    desc: "A name an entry is also known by, for display only: the module never matches on a name."
+  - menu: watchlists
+    label: Party listing
+    route: wlmat
+    params:
+      id: WLM-000001
+    icon: list-check
+    desc: "The 'listed?' answer for a party: an exact match of the party's identifier to a list identifier, with the review state supplied by the screening team."
+home:
+  cards:
+    - title: Watch list
+      route: wllst
+      params:
+        id: WLS-SANC-A
+      cmd: WLLST WLS-SANC-A
+    - title: List entry
+      route: wlent
+      params:
+        id: WLE-00001
+      cmd: WLENT WLE-00001
+    - title: List identifier
+      route: wlidn
+      params:
+        id: WLI-000001
+      cmd: WLIDN WLI-000001
+api:
+  prefix: views
+  proxy:
+    - "GET /watchlist/{id}"
+    - "GET /watchlist-entry/{id}"
+    - "GET /watchlist-identifier/{id}"
+    - "GET /watchlist-alias/{id}"
+    - "GET /party-listing/{id}"

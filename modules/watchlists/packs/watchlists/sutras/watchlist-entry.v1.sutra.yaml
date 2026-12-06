@@ -1,0 +1,71 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: watchlist-entry
+version: 1
+libraries: ["core@1"]
+description: "One listed person, entity, vessel or aircraft with its programme and status."
+doc:
+  summary: "One listed person, entity, vessel or aircraft with its programme and status."
+  description: "One listed person, entity, vessel or aircraft with its programme and status. One row per list entry per business date, keyed by ENTRY_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/watchlist-entry/WLE-00001, WLENT WLE-00001]
+  category: Watch lists
+  tags: [watchlists, watchlist-entry, record]
+  use-when: "You have one list entry (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One watchlist-entry record; the page reads ENTRY_ID, LIST_ID, ENTRY_TYPE, PRIMARY_NAME, PROGRAMME, COUNTRY_ISO2, LISTED_ON, DELISTED_ON and more."
+    sample-row:
+      ENTRY_ID: WLE-00001
+      LIST_ID: WLS-SANC-B
+      ENTRY_TYPE: INDIVIDUAL
+      PRIMARY_NAME: Ivory Eastwick
+      PROGRAMME: TERRORISM
+      COUNTRY_ISO2: US
+      LISTED_ON: "2022-01-24"
+      STATUS: ACTIVE
+      business_date: "2026-11-23"
+  example: WLENT WLE-00001
+  see-also: [watchlist-identifier, party-listing]
+  keywords: [watchlists, watchlist-entry]
+  since: "0.1.0"
+match:
+  kind: watchlist-entry
+  priority: 10
+title:
+  pill: Watch lists · List entry
+  id: $.ENTRY_ID
+  with: $.PRIMARY_NAME
+strip:
+  - {label: Entry type, bind: $.ENTRY_TYPE, emphasis: true}
+  - {label: Primary name, bind: $.PRIMARY_NAME}
+  - {label: Programme, bind: $.PROGRAMME}
+  - {label: Country iso2, bind: $.COUNTRY_ISO2}
+  - {label: Listed on, bind: $.LISTED_ON, fmt: date}
+panels:
+  - id: detail
+    kind: kv
+    title: List entry
+    columns:
+      - {label: Entry id, bind: $.ENTRY_ID}
+      - {label: List id, bind: $.LIST_ID}
+      - {label: Entry type, bind: $.ENTRY_TYPE}
+      - {label: Primary name, bind: $.PRIMARY_NAME}
+      - {label: Programme, bind: $.PROGRAMME}
+      - {label: Country iso2, bind: $.COUNTRY_ISO2}
+      - {label: Listed on, bind: $.LISTED_ON}
+      - {label: Delisted on, bind: $.DELISTED_ON}
+      - {label: Status, bind: $.STATUS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

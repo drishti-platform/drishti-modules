@@ -1,0 +1,59 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: watchlist-identifier
+mnemonic: WLIDN
+pack: watchlists
+version: "1.0"
+class: fundamental
+status: active
+title: List identifier
+description: "An identifier of an entry (passport, national id, LEI, IMO ...) with its normalised key: the only basis on which parties are matched."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per list identifier per business date, keyed by IDENTIFIER_ID."
+key: [IDENTIFIER_ID]
+id-pattern: [^WLI-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: watchlists.watchlist-identifier
+  partition: [business_date]
+  test-data: [data/testdata/watchlists/watchlist-identifier]
+fields:
+  - {name: IDENTIFIER_ID, type: id, presence: required, description: "Identifier id: WLI- and a number", example: WLI-000001, pattern: ^WLI-}
+  - {name: ENTRY_ID, type: id, presence: required, description: The entry (link to watchlist-entry), example: WLE-00001, link: watchlist-entry}
+  - name: ID_TYPE
+    type: text
+    presence: required
+    description: "PASSPORT, NATIONAL_ID, LEI, IMO, TAX_ID or REGISTRATION_NO (one of PASSPORT, NATIONAL_ID, LEI, IMO, TAX_ID, REGISTRATION_NO)"
+    example: PASSPORT
+    enum: [PASSPORT, NATIONAL_ID, LEI, IMO, TAX_ID, REGISTRATION_NO]
+  - {name: ID_VALUE, type: text, presence: required, description: The identifier as listed, example: XK-640509}
+  - {name: ID_KEY, type: text, presence: required, description: "The normalised key: upper case, letters and digits only", example: XK640509}
+  - {name: ISSUING_COUNTRY, type: text, presence: optional, description: Country that issued it, example: US}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: ENTRY_ID, kind: watchlist-entry}
+validation:
+  - rule: required
+    fields: [IDENTIFIER_ID, ENTRY_ID, ID_TYPE, ID_VALUE, ID_KEY, business_date, source]
+  - rule: unique
+    key: [IDENTIFIER_ID]
+    per: business_date
+  - {rule: pattern, field: IDENTIFIER_ID, pattern: ^WLI-}
+  - rule: enum
+    field: ID_TYPE
+    values: [PASSPORT, NATIONAL_ID, LEI, IMO, TAX_ID, REGISTRATION_NO]
+  - {rule: link, field: ENTRY_ID, kind: watchlist-entry}
+notes: []
+review: []

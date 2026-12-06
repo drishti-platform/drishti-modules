@@ -1,0 +1,14 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Calc functions of the watchlists module: plain arithmetic on supplied figures; none is a model, a score, a forecast or a valuation.
+functions:
+  - {name: wl_normalise_key, signature: wl_normalise_key(value), about: "upper case, letters and digits only: the matching key", example: wl_normalise_key(ID_VALUE)}
+  - {name: wl_days_since_published, signature: "wl_days_since_published(published_on, as_of_date)", about: whole days since a list version was published, example: "wl_days_since_published(PUBLISHED_ON, TODAY)"}
+  - {name: wl_keys_equal, signature: "wl_keys_equal(a, b)", about: true when two identifiers have the same normalised key, example: "wl_keys_equal(ID_VALUE, PARTY_ID_VALUE)"}

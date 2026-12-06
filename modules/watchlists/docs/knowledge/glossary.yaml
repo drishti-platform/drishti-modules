@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  watchlists:
+    page: watchlists.md
+    title: Watch lists
+terms:
+  - term: Watch list
+    domain: watchlists
+    meaning: "A published list of persons, entities, vessels or aircraft subject to sanctions, extra scrutiny or other restrictions."
+    synonyms: [sanctions list]
+    command: WLLST
+  - {term: Entry, domain: watchlists, meaning: One listed subject., command: WLENT}
+  - {term: Identifier, domain: watchlists, meaning: "A document or registration number of an entry, such as a passport or an LEI.", command: WLIDN}
+  - term: Keyed matching
+    domain: watchlists
+    meaning: Joining a party to an entry on an identifier that is equal after normalisation; no name is compared.
+    synonyms: [exact match]
+  - term: PEP
+    domain: watchlists
+    meaning: Politically exposed person.
+    synonyms: [politically exposed person]
+  - {term: Delisting, domain: watchlists, meaning: The removal of an entry from a list.}

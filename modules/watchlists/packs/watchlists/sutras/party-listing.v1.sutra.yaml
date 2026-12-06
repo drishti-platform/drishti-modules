@@ -1,0 +1,72 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: party-listing
+version: 1
+libraries: ["core@1"]
+description: "The 'listed?' answer for a party: an exact match of the party's identifier to a list identifier, with the review state supplied by the screening team."
+doc:
+  summary: "The 'listed?' answer for a party: an exact match of the party's identifier to a list identifier, with the review state supplied by the screening team."
+  description: "The 'listed?' answer for a party: an exact match of the party's identifier to a list identifier, with the review state supplied by the screening team. One row per party listing per business date, keyed by MATCH_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/party-listing/WLM-000001, WLMAT WLM-000001]
+  category: Watch lists
+  tags: [watchlists, party-listing, record]
+  use-when: "You have one party listing (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One party-listing record; the page reads MATCH_ID, PARTY_ID, ENTRY_ID, ID_TYPE, ID_VALUE, MATCH_BASIS, MATCHED_ON, REVIEW_STATUS and more."
+    sample-row:
+      MATCH_ID: WLM-000001
+      PARTY_ID: PARTY-SYN-00873
+      ENTRY_ID: WLE-00032
+      ID_TYPE: REGISTRATION_NO
+      ID_VALUE: cd 980789
+      MATCH_BASIS: IDENTIFIER_EXACT
+      MATCHED_ON: "2026-11-23"
+      REVIEW_STATUS: CONFIRMED_LISTED
+      REVIEWER_ID: WLR-02
+      business_date: "2026-11-23"
+  example: WLMAT WLM-000001
+  see-also: [watchlist-entry, watchlist-identifier]
+  keywords: [watchlists, party-listing]
+  since: "0.1.0"
+match:
+  kind: party-listing
+  priority: 10
+title:
+  pill: Watch lists · Party listing
+  id: $.MATCH_ID
+  with: $.PARTY_ID
+strip:
+  - {label: Party id, bind: $.PARTY_ID, emphasis: true}
+  - {label: Id type, bind: $.ID_TYPE}
+  - {label: Id value, bind: $.ID_VALUE}
+  - {label: Match basis, bind: $.MATCH_BASIS}
+  - {label: Matched on, bind: $.MATCHED_ON, fmt: date}
+panels:
+  - id: detail
+    kind: kv
+    title: Party listing
+    columns:
+      - {label: Match id, bind: $.MATCH_ID}
+      - {label: Party id, bind: $.PARTY_ID}
+      - {label: Entry id, bind: $.ENTRY_ID}
+      - {label: Id type, bind: $.ID_TYPE}
+      - {label: Id value, bind: $.ID_VALUE}
+      - {label: Match basis, bind: $.MATCH_BASIS}
+      - {label: Matched on, bind: $.MATCHED_ON}
+      - {label: Review status, bind: $.REVIEW_STATUS}
+      - {label: Reviewer id, bind: $.REVIEWER_ID}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

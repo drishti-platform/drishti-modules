@@ -193,7 +193,9 @@ def _roles_block(S) -> list[str]:
     for k, K in S["kinds"].items():
         if K["sensitive"]:
             L.append(f"| `{k}` | " + ", ".join(f"`{f}` ({m})" for f, m in K["sensitive"].items()) + " |")
-    L += ["", "Site settings (`config/application.yaml`):", "", "```yaml", "drishti:", "  security:", "    redact: [" + ", ".join(redact) + "]", "    roles:"]
+    if not redact:
+        L += ["", "No field of this module is personal: it holds public or supplied list data only, so nothing is masked by default."]
+    L += ["", "Site settings (`config/application.yaml`):", "", "```yaml", "drishti:", "  security:", ("    redact: [" + ", ".join(redact) + "]") if redact else "    # no redact entries: no personal field", "    roles:"]
     for name, kinds, rows in S["roles"]:
         L.append(f"      {name}:")
         L.append(f"        kinds: [{', '.join(kinds)}]")

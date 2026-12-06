@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: watchlists
+format: delta
+defaults:
+  load-mode: overwrite-dates
+tables:
+  watchlists.watchlist:
+    uri: "${lake.root}/watchlists/watchlist"
+    format: delta
+    contract: "watchlist@1"
+    id: LIST_ID
+    promote: [LIST_ID, NAME, LIST_TYPE, AUTHORITY, JURISDICTION, PUBLISHED_ON, VERSION]
+    retention: 40
+  watchlists.watchlist-entry:
+    uri: "${lake.root}/watchlists/watchlist-entry"
+    format: delta
+    contract: "watchlist-entry@1"
+    id: ENTRY_ID
+    promote: [ENTRY_ID, LIST_ID, ENTRY_TYPE, PRIMARY_NAME, PROGRAMME, COUNTRY_ISO2, LISTED_ON, DELISTED_ON]
+    retention: 40
+  watchlists.watchlist-identifier:
+    uri: "${lake.root}/watchlists/watchlist-identifier"
+    format: delta
+    contract: "watchlist-identifier@1"
+    id: IDENTIFIER_ID
+    promote: [IDENTIFIER_ID, ENTRY_ID, ID_TYPE, ID_VALUE, ID_KEY, ISSUING_COUNTRY]
+    retention: 40
+  watchlists.watchlist-alias:
+    uri: "${lake.root}/watchlists/watchlist-alias"
+    format: delta
+    contract: "watchlist-alias@1"
+    id: ALIAS_ID
+    promote: [ALIAS_ID, ENTRY_ID, ALIAS_NAME, QUALITY]
+    retention: 40
+  watchlists.party-listing:
+    uri: "${lake.root}/watchlists/party-listing"
+    format: delta
+    contract: "party-listing@1"
+    id: MATCH_ID
+    promote: [MATCH_ID, PARTY_ID, ENTRY_ID, ID_TYPE, ID_VALUE, MATCH_BASIS, MATCHED_ON, REVIEW_STATUS]
+    retention: 400

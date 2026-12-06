@@ -1,0 +1,59 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: watchlist-alias
+version: 1
+libraries: ["core@1"]
+description: "A name an entry is also known by, for display only: the module never matches on a name."
+doc:
+  summary: "A name an entry is also known by, for display only: the module never matches on a name."
+  description: "A name an entry is also known by, for display only: the module never matches on a name. One row per list alias per business date, keyed by ALIAS_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/watchlist-alias/WLA-000001, WLALS WLA-000001]
+  category: Watch lists
+  tags: [watchlists, watchlist-alias, record]
+  use-when: "You have one list alias (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One watchlist-alias record; the page reads ALIAS_ID, ENTRY_ID, ALIAS_NAME, QUALITY and more."
+    sample-row:
+      ALIAS_ID: WLA-000001
+      ENTRY_ID: WLE-00001
+      ALIAS_NAME: Quillon Redfern
+      QUALITY: STRONG
+      business_date: "2026-11-23"
+  example: WLALS WLA-000001
+  see-also: [watchlist-entry]
+  keywords: [watchlists, watchlist-alias]
+  since: "0.1.0"
+match:
+  kind: watchlist-alias
+  priority: 10
+title:
+  pill: Watch lists · List alias
+  id: $.ALIAS_ID
+  with: $.ALIAS_NAME
+strip:
+  - {label: Alias name, bind: $.ALIAS_NAME, emphasis: true}
+  - {label: Quality, bind: $.QUALITY}
+panels:
+  - id: detail
+    kind: kv
+    title: List alias
+    columns:
+      - {label: Alias id, bind: $.ALIAS_ID}
+      - {label: Entry id, bind: $.ENTRY_ID}
+      - {label: Alias name, bind: $.ALIAS_NAME}
+      - {label: Quality, bind: $.QUALITY}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

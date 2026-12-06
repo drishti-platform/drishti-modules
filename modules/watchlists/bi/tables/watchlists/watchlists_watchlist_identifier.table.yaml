@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.watchlists_watchlist_identifier
+version: "1.0.0"
+title: "Watch lists: List identifier"
+description: "List identifier: An identifier of an entry (passport, national id, LEI, IMO ...) with its normalised key: the only basis on which parties are matched."
+tags: [watchlists]
+from:
+  kind: watchlist-identifier
+columns:
+  ID_TYPE:
+    path: $.ID_TYPE
+    type: string
+  ISSUING_COUNTRY:
+    path: $.ISSUING_COUNTRY
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

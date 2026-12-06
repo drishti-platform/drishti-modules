@@ -1,0 +1,89 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: party-listing
+mnemonic: WLMAT
+pack: watchlists
+version: "1.0"
+class: fundamental
+status: active
+title: Party listing
+description: "The 'listed?' answer for a party: an exact match of the party's identifier to a list identifier, with the review state supplied by the screening team."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per party listing per business date, keyed by MATCH_ID."
+key: [MATCH_ID]
+id-pattern: [^WLM-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: watchlists.party-listing
+  partition: [business_date]
+  test-data: [data/testdata/watchlists/party-listing]
+audit: every-view
+fields:
+  - {name: MATCH_ID, type: id, presence: required, description: "Match id: WLM- and a number", example: WLM-000001, pattern: ^WLM-}
+  - {name: PARTY_ID, type: text, presence: required, description: "The party's id in reference-data or the customer system (supplied)", example: PARTY-SYN-00873}
+  - {name: ENTRY_ID, type: id, presence: required, description: The list entry whose identifier matched (link to watchlist-entry), example: WLE-00032, link: watchlist-entry}
+  - name: ID_TYPE
+    type: text
+    presence: required
+    description: "The type of the matched identifier (one of PASSPORT, NATIONAL_ID, LEI, IMO, TAX_ID, REGISTRATION_NO)"
+    example: REGISTRATION_NO
+    enum: [PASSPORT, NATIONAL_ID, LEI, IMO, TAX_ID, REGISTRATION_NO]
+  - {name: ID_VALUE, type: text, presence: required, description: "The party's identifier as supplied", example: cd 980789}
+  - name: MATCH_BASIS
+    type: text
+    presence: required
+    description: "Always IDENTIFIER_EXACT: the module matches on a normalised identifier only (one of IDENTIFIER_EXACT)"
+    example: IDENTIFIER_EXACT
+    enum: [IDENTIFIER_EXACT]
+  - {name: MATCHED_ON, type: date, presence: required, description: Date the match was found, example: "2026-11-23"}
+  - name: REVIEW_STATUS
+    type: text
+    presence: required
+    description: "UNDER_REVIEW, CONFIRMED_LISTED or CLEARED, as the screening team supplied (one of UNDER_REVIEW, CONFIRMED_LISTED, CLEARED)"
+    example: CONFIRMED_LISTED
+    enum: [UNDER_REVIEW, CONFIRMED_LISTED, CLEARED]
+  - {name: REVIEWER_ID, type: text, presence: optional, description: Who reviewed it, example: WLR-02}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: ENTRY_ID, kind: watchlist-entry}
+validation:
+  - rule: required
+    fields:
+      - MATCH_ID
+      - PARTY_ID
+      - ENTRY_ID
+      - ID_TYPE
+      - ID_VALUE
+      - MATCH_BASIS
+      - MATCHED_ON
+      - REVIEW_STATUS
+      - business_date
+      - source
+  - rule: unique
+    key: [MATCH_ID]
+    per: business_date
+  - {rule: pattern, field: MATCH_ID, pattern: ^WLM-}
+  - rule: enum
+    field: ID_TYPE
+    values: [PASSPORT, NATIONAL_ID, LEI, IMO, TAX_ID, REGISTRATION_NO]
+  - rule: enum
+    field: MATCH_BASIS
+    values: [IDENTIFIER_EXACT]
+  - rule: enum
+    field: REVIEW_STATUS
+    values: [UNDER_REVIEW, CONFIRMED_LISTED, CLEARED]
+  - {rule: link, field: ENTRY_ID, kind: watchlist-entry}
+notes: []
+review: []

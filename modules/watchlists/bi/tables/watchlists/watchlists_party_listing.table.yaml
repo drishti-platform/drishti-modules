@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.watchlists_party_listing
+version: "1.0.0"
+title: "Watch lists: Party listing"
+description: "Party listing: The 'listed?' answer for a party: an exact match of the party's identifier to a list identifier, with the review state supplied by the screening team."
+tags: [watchlists]
+from:
+  kind: party-listing
+columns:
+  REVIEW_STATUS:
+    path: $.REVIEW_STATUS
+    type: string
+  ID_TYPE:
+    path: $.ID_TYPE
+    type: string
+  MATCH_BASIS:
+    path: $.MATCH_BASIS
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

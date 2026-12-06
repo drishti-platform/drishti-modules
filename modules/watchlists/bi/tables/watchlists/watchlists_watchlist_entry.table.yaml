@@ -1,0 +1,33 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.watchlists_watchlist_entry
+version: "1.0.0"
+title: "Watch lists: List entry"
+description: "List entry: One listed person, entity, vessel or aircraft with its programme and status."
+tags: [watchlists]
+from:
+  kind: watchlist-entry
+columns:
+  ENTRY_TYPE:
+    path: $.ENTRY_TYPE
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  PROGRAMME:
+    path: $.PROGRAMME
+    type: string
+  COUNTRY_ISO2:
+    path: $.COUNTRY_ISO2
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

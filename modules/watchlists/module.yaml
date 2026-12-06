@@ -1,0 +1,72 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 1
+id: watchlists
+version: "0.1.0"
+title: Watch lists
+about: "Sanctions, politically-exposed-person and internal watch lists as data, joined to parties by supplied identifier; keyed matching only, no fuzzy matching"
+domain: watchlists
+origin: first-party
+publisher:
+  id: drishti
+  name: Ashutosh Sinha
+licence:
+  feature: watchlists
+kernel: ">=0.2 <1.0"
+rachana: ">=1.0"
+contracts: ">=1.0"
+plugin-api: ">=2.0"
+elements: ">=3.6 <4"
+landing: "home:watchlists"
+requires:
+  optional:
+    reference-data: ">=1.0 <2"
+    identifiers: ">=0.1 <1"
+    geography: ">=0.1 <1"
+provides:
+  kinds:
+    watchlists: [watchlist, watchlist-entry, watchlist-identifier, watchlist-alias, party-listing]
+packs:
+  folder: packs
+  list: [watchlists]
+data:
+  needs: data/needs.yaml
+console:
+  plugin: console/plugin.yaml
+  pivot-presets: console/pivot-presets.yaml
+functions:
+  - {word: WLLST}
+  - {word: WLENT}
+  - {word: WLIDN}
+  - {word: WLALS}
+  - {word: WLMAT}
+cli: [cli/watchlists_cli.py]
+lenses: lenses/watchlists.yaml
+home:
+  home: watchlists
+  file: homes/watchlists.home.yaml
+docs:
+  readme: README.md
+  help: docs/help.yaml
+  guides: [docs/GUIDE.md, docs/DATA_GUIDE.md]
+  tutorials: [docs/TUTORIAL.md]
+  knowledge: docs/knowledge/watchlists.md
+  glossary: docs/knowledge/glossary.yaml
+resources:
+  memory-mb: 64
+
+commands:                       # documented in README and GUIDE; this SDK pins no schema for it, so a conformance run stages a copy without it
+  words: [WLLST, WLENT, WLIDN, WLALS, WLMAT]       # each a kind's record page and search word
+  pivot-words: [WLENTP, WLIDNP, WLMATP]
+  cli: watchlists                  # drishti.py watchlists kinds|lookup|build|verify|tally|match
+  functions: [wl_normalise_key, wl_days_since_published, wl_keys_equal]       # calc/functions.yaml
+  api:
+    - GET /m/watchlists/api/<kind>/{id}
+  genui: genui/tools.yaml

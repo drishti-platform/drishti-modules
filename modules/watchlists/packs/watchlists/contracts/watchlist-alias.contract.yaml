@@ -1,0 +1,57 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: watchlist-alias
+mnemonic: WLALS
+pack: watchlists
+version: "1.0"
+class: fundamental
+status: active
+title: List alias
+description: "A name an entry is also known by, for display only: the module never matches on a name."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
+grain: "One row per list alias per business date, keyed by ALIAS_ID."
+key: [ALIAS_ID]
+id-pattern: [^WLA-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: watchlists.watchlist-alias
+  partition: [business_date]
+  test-data: [data/testdata/watchlists/watchlist-alias]
+fields:
+  - {name: ALIAS_ID, type: id, presence: required, description: "Alias id: WLA- and a number", example: WLA-000001, pattern: ^WLA-}
+  - {name: ENTRY_ID, type: id, presence: required, description: The entry (link to watchlist-entry), example: WLE-00001, link: watchlist-entry}
+  - {name: ALIAS_NAME, type: text, presence: required, description: The alias (invented in the sample), example: Quillon Redfern}
+  - name: QUALITY
+    type: text
+    presence: required
+    description: "STRONG or WEAK, as the list says (one of STRONG, WEAK)"
+    example: STRONG
+    enum: [STRONG, WEAK]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: ENTRY_ID, kind: watchlist-entry}
+validation:
+  - rule: required
+    fields: [ALIAS_ID, ENTRY_ID, ALIAS_NAME, QUALITY, business_date, source]
+  - rule: unique
+    key: [ALIAS_ID]
+    per: business_date
+  - {rule: pattern, field: ALIAS_ID, pattern: ^WLA-}
+  - rule: enum
+    field: QUALITY
+    values: [STRONG, WEAK]
+  - {rule: link, field: ENTRY_ID, kind: watchlist-entry}
+notes: []
+review: []
