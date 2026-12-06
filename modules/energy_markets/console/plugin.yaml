@@ -1,0 +1,97 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: energy_markets
+title: Energy markets
+routes:
+  - {id: ehub, path: "/energy_markets/energy-hub/{id}", sutra: energy_markets/energy-hub, function: EHUB, title: Energy hub}
+  - {id: pwr, path: "/energy_markets/power-price/{id}", sutra: energy_markets/power-price, function: PWR, title: Power price}
+  - {id: pload, path: "/energy_markets/power-load/{id}", sutra: energy_markets/power-load, function: PLOAD, title: Power load}
+  - {id: pgen, path: "/energy_markets/generation-mix/{id}", sutra: energy_markets/generation-mix, function: PGEN, title: Generation mix}
+  - {id: gasp, path: "/energy_markets/gas-price/{id}", sutra: energy_markets/gas-price, function: GASP, title: Gas price}
+  - {id: gsto, path: "/energy_markets/gas-storage/{id}", sutra: energy_markets/gas-storage, function: GSTO, title: Gas storage}
+  - {id: outg, path: "/energy_markets/outage/{id}", sutra: energy_markets/outage, function: OUTG, title: Outage}
+menus:
+  - menu: energy
+    label: Energy hub
+    route: ehub
+    params:
+      id: EHUB-ERCOT-HB-NORTH
+    icon: lightning-charge
+    desc: "A power hub, zone or balancing area, or a gas hub, with its market, area code, country, time zone and price unit."
+  - menu: energy
+    label: Power price
+    route: pwr
+    params:
+      id: PWR-ERCOT-HB-NORTH-20261206-07-DA
+    icon: lightning-charge
+    desc: "An hourly power price at a hub, day-ahead or real-time, in the hub's price unit."
+  - menu: energy
+    label: Power load
+    route: pload
+    params:
+      id: LOAD-ERCOT-20261206-07
+    icon: lightning-charge
+    desc: "Hourly demand in an operator area with the operator's own day-ahead forecast beside it."
+  - menu: energy
+    label: Generation mix
+    route: pgen
+    params:
+      id: GEN-DE-LU-20261206-07-wind
+    icon: lightning-charge
+    desc: "Hourly net generation of an area by normalised fuel, with the source's own fuel label kept."
+  - menu: energy
+    label: Gas price
+    route: gasp
+    params:
+      id: GAS-EIA-HENRY-HUB-20261204
+    icon: lightning-charge
+    desc: "A gas hub's daily price, spot or day-ahead."
+  - menu: energy
+    label: Gas storage
+    route: gsto
+    params:
+      id: GST-Lower48-20261203
+    icon: lightning-charge
+    desc: "Weekly working gas in storage by region, with the agency's own five-year band as published."
+  - menu: energy
+    label: Outage
+    route: outg
+    params:
+      id: OUT-PJM-20261206-000
+    icon: lightning-charge
+    desc: "A plant or unit outage with its capacity, unavailable capacity, type and window; one row per version."
+home:
+  cards:
+    - title: Energy hub
+      route: ehub
+      params:
+        id: EHUB-ERCOT-HB-NORTH
+      cmd: EHUB EHUB-ERCOT-HB-NORTH
+    - title: Power price
+      route: pwr
+      params:
+        id: PWR-ERCOT-HB-NORTH-20261206-07-DA
+      cmd: PWR PWR-ERCOT-HB-NORTH-20261206-07-DA
+    - title: Power load
+      route: pload
+      params:
+        id: LOAD-ERCOT-20261206-07
+      cmd: PLOAD LOAD-ERCOT-20261206-07
+api:
+  prefix: views
+  proxy:
+    - "GET /energy-hub/{id}"
+    - "GET /power-price/{id}"
+    - "GET /power-load/{id}"
+    - "GET /generation-mix/{id}"
+    - "GET /gas-price/{id}"
+    - "GET /gas-storage/{id}"
+    - "GET /outage/{id}"

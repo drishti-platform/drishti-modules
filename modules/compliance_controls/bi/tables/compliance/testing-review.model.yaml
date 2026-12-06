@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: testing-review
+version: "1.0.0"
+title: Testing review
+description: Tests by result and the exceptions found.
+tags: [compliance_controls]
+tables:
+  tests:
+    table: bi.compliance_cc_test
+    role: fact
+measures:
+  Tests:
+    expr: count(tests)
+    description: How many tests.
+  Exceptions found:
+    expr: sum(tests.EXCEPTIONS_FOUND)
+    description: Exceptions in the samples.
+  Sample size:
+    expr: sum(tests.SAMPLE_SIZE)
+    description: Items sampled.

@@ -29,7 +29,7 @@ Output: the ``calc:`` and ``engines:`` sections of ``functions.yaml`` (``rows(<i
 How another module adopts it: give the code its ``EXAMPLES`` and ``WORKED`` (Java: constants of ``<Cls>Functions``; Python: ``functions.py``),
 put the two markers under ``## COMMANDS`` in the README and the GUIDE, run the tool, and add a test that
 runs every WORKED line (Java: ``<Cls>FunctionsDocsTest`` and ``WorkedCheck`` from ``calcjava.py scaffold``; Python: see
-``energy-analytics-py/tests``). ``--check`` then fails whenever code and docs differ.
+``energy_analytics_py/tests``). ``--check`` then fails whenever code and docs differ.
 """
 from __future__ import annotations
 

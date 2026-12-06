@@ -1,0 +1,43 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.hospital_admission
+version: "1.0.0"
+title: "Hospital operations: admission"
+description: The admission kind (sensitive columns left out).
+tags: [hospital_operations]
+from:
+  kind: admission
+columns:
+  ADMISSION_ID:
+    path: $.ADMISSION_ID
+    type: string
+  FACILITY_ID:
+    path: $.FACILITY_ID
+    type: string
+  WARD_ID:
+    path: $.WARD_ID
+    type: string
+  ADMIT_TS:
+    path: $.ADMIT_TS
+    type: timestamp
+  DISCHARGE_TS:
+    path: $.DISCHARGE_TS
+    type: timestamp
+  ADMIT_TYPE:
+    path: $.ADMIT_TYPE
+    type: string
+  LENGTH_OF_STAY_H:
+    path: $.LENGTH_OF_STAY_H
+    type: decimal
+    format: amount2
+refresh:
+  on-load: true
+materialize: on-load

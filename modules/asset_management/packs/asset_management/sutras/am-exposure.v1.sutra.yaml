@@ -1,0 +1,68 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: am-exposure
+version: 1
+libraries: ["core@1"]
+description: "A fund's weight by sector, country, asset class or currency, as the reporting system supplied it."
+doc:
+  summary: "A fund's weight by sector, country, asset class or currency, as the reporting system supplied it."
+  description: "A fund's weight by sector, country, asset class or currency, as the reporting system supplied it. One row per exposure breakdown per business date, keyed by EXPOSURE_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/am-exposure/AEX-000001, AMGEX AEX-000001]
+  category: Asset management
+  tags: [asset_management, am-exposure, record]
+  use-when: "You have one exposure breakdown (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One am-exposure record; the page reads EXPOSURE_ID, FUND_ID, AS_OF_DATE, DIMENSION, BUCKET, WEIGHT_PCT, VALUE and more."
+    sample-row:
+      EXPOSURE_ID: AEX-000001
+      FUND_ID: AFD-0001
+      AS_OF_DATE: "2026-11-23"
+      DIMENSION: SECTOR
+      BUCKET: HEALTHCARE
+      WEIGHT_PCT: 26.9262
+      VALUE: 96242316.66
+      business_date: "2026-11-23"
+  example: AMGEX AEX-000001
+  see-also: [am-holding, am-fund]
+  keywords: [asset_management, am-exposure]
+  since: "0.1.0"
+match:
+  kind: am-exposure
+  priority: 10
+title:
+  pill: Asset management · Exposure breakdown
+  id: $.EXPOSURE_ID
+  with: $.BUCKET
+strip:
+  - {label: As of date, bind: $.AS_OF_DATE, fmt: date, emphasis: true}
+  - {label: Dimension, bind: $.DIMENSION}
+  - {label: Bucket, bind: $.BUCKET}
+  - {label: Weight pct, bind: $.WEIGHT_PCT, fmt: amount2}
+  - {label: Value, bind: $.VALUE, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: Exposure breakdown
+    columns:
+      - {label: Exposure id, bind: $.EXPOSURE_ID}
+      - {label: Fund id, bind: $.FUND_ID}
+      - {label: As of date, bind: $.AS_OF_DATE}
+      - {label: Dimension, bind: $.DIMENSION}
+      - {label: Bucket, bind: $.BUCKET}
+      - {label: Weight pct, bind: $.WEIGHT_PCT}
+      - {label: Value, bind: $.VALUE}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

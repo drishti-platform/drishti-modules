@@ -31,7 +31,7 @@ A customer under monitoring with the risk rating the bank's own process supplied
 | RISK_RATING | code | R | Customer risk rating as supplied by the bank's rating process; never recomputed here (one of `LOW`, `MEDIUM`, `HIGH`) |
 | RATING_DATE | date | R | Date of that rating |
 | PEP_FLAG | flag | R | Politically exposed person, as supplied |
-| PARTY_REF | id | O | Link to the reference-data party (optional module) |
+| PARTY_REF | id | O | Link to the reference_data party (optional module) |
 | DATE_OF_BIRTH | date | O | Date of birth of a person (shown as a band) (personal, masked by default (band)) |
 
 ## aml-account (key ACCOUNT_ID; id `AAC-<...>`; dated snapshot; every view audited)
@@ -155,7 +155,7 @@ Rules checked by `verify`: four eyes: the approver must differ from the preparer
 
 ## Joins to other modules
 
-- `aml-customer.PARTY_REF` joins to the `party` kind of `reference-data` (optional).
+- `aml-customer.PARTY_REF` joins to the `party` kind of `reference_data` (optional).
 - `aml-alert.LIST_ENTRY_REF` joins to `watchlist-entry` of `watchlists` by the supplied key; the module does no name matching.
 - `COUNTRY_ISO2`, `COUNTERPARTY_COUNTRY` and `JURISDICTION` are ISO 3166-1 codes and join to `geography.country`.
 

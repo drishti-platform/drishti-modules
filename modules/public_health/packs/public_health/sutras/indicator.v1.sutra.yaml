@@ -1,0 +1,69 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: indicator
+version: 1
+libraries: ["core@1"]
+description: An indicator definition.
+doc:
+  summary: An indicator definition.
+  description: "An indicator definition. One row per indicator per business date, keyed by INDICATOR_CODE."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/indicator/PH-I-SYN_LIFE_EXP, PHIN PH-I-SYN_LIFE_EXP]
+  category: Health
+  tags: [public_health, indicator, record]
+  use-when: "You have one an indicator definition (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One indicator record; the page reads INDICATOR_ID, INDICATOR_CODE, NAME, THEME, UNIT, DEFINITION, SOURCE_URL and more."
+    sample-row:
+      INDICATOR_ID: PH-I-SYN_LIFE_EXP
+      INDICATOR_CODE: SYN_LIFE_EXP
+      NAME: Life expectancy at birth (synthetic)
+      THEME: MORTALITY
+      UNIT: years
+      DEFINITION: Synthetic stand-in for an open public health indicator.
+      SOURCE_URL: null
+      business_date: "2026-11-30"
+  example: PHIN PH-I-SYN_LIFE_EXP
+  see-also: [indicator-value, surveillance-count, vaccination]
+  keywords: [public_health, indicator]
+  since: "0.1.0"
+match:
+  kind: indicator
+  priority: 10
+title:
+  pill: Health · An indicator definition
+  id: $.INDICATOR_ID
+  with: $.NAME
+strip:
+  - {label: Indicator id, bind: $.INDICATOR_ID, emphasis: true}
+  - {label: Indicator code, bind: $.INDICATOR_CODE}
+  - {label: Name, bind: $.NAME}
+  - {label: Theme, bind: $.THEME}
+  - {label: Unit, bind: $.UNIT}
+  - {label: Definition, bind: $.DEFINITION}
+panels:
+  - id: detail
+    kind: kv
+    title: An indicator definition
+    columns:
+      - {label: Indicator id, bind: $.INDICATOR_ID}
+      - {label: Indicator code, bind: $.INDICATOR_CODE}
+      - {label: Name, bind: $.NAME}
+      - {label: Theme, bind: $.THEME}
+      - {label: Unit, bind: $.UNIT}
+      - {label: Definition, bind: $.DEFINITION}
+      - {label: Source url, bind: $.SOURCE_URL}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

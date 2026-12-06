@@ -1,0 +1,124 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: capacity-observation
+mnemonic: CAPO
+pack: it_operations
+version: '1.0'
+class: fundamental
+status: active
+title: Capacity observation
+description: A measured use of one resource on one node of an install, against its limit.
+source: A Drishti cluster's own metrics; customer monitoring, ticketing, change and billing exports; a synthetic generator
+grain: One row per install, node, resource and timestamp.
+key:
+- INSTALL_ID
+- NODE_ID
+- RESOURCE
+- TS_UTC
+id-pattern:
+- ^CAPO-
+dated-by: business_date
+cadence:
+  frequency: intraday
+  due: per minute for the own cluster
+binding-hint:
+  lake-table: ops.capacity-observation
+  test-data:
+  - data/testdata/ops/capacity-observation
+fields:
+- name: ROW_ID
+  type: id
+  presence: required
+  description: 'The loader''s row id: CAPO-, install, node, resource and timestamp joined with hyphens.'
+  pattern: ^CAPO-
+  example: CAPO-demo-n1-heap-20261130T120000Z
+- name: INSTALL_ID
+  type: text
+  presence: required
+  description: The install (a cluster).
+  example: demo
+- name: NODE_ID
+  type: text
+  presence: required
+  description: The node.
+  example: n1
+- name: RESOURCE
+  type: text
+  presence: required
+  description: What is measured.
+  enum: &id001
+  - cpu
+  - heap
+  - disk
+  - lake_bytes
+  - connections
+  example: heap
+- name: TS_UTC
+  type: timestamp
+  presence: required
+  description: When it was measured.
+  example: '2026-11-30T12:00:00Z'
+- name: USED
+  type: amount
+  presence: required
+  description: The amount used.
+  example: 1840.0
+- name: LIMIT
+  type: amount
+  presence: optional
+  description: The limit of the resource, when known.
+  example: 4096.0
+- name: UNIT
+  type: text
+  presence: required
+  description: Unit of USED and LIMIT.
+  enum: &id002
+  - pct
+  - mb
+  - gb
+  - bytes
+  - count
+  example: mb
+- name: business_date
+  type: date
+  presence: required
+  description: The business date the row belongs to; the partition column of the lake table.
+  example: '2026-11-30'
+- name: source
+  type: text
+  presence: optional
+  description: Where the row came from (for example synthetic, or the customer's system).
+  example: synthetic
+validation:
+- rule: required
+  fields:
+  - ROW_ID
+  - INSTALL_ID
+  - NODE_ID
+  - RESOURCE
+  - TS_UTC
+  - USED
+  - UNIT
+  - business_date
+- rule: unique
+  key:
+  - ROW_ID
+  per: business_date
+- rule: pattern
+  field: ROW_ID
+  pattern: ^CAPO-
+- rule: enum
+  field: RESOURCE
+  values: *id001
+- rule: enum
+  field: UNIT
+  values: *id002
+review:
+- Built from the module's DATA_GUIDE; check each field against the first real export before release.

@@ -29,7 +29,7 @@ landing: home:workforce   # the Home that opens first for `module workforce` and
 requires:
   optional:
     geography: ">=0.1 <1"
-    reference-data: ">=1.0 <2"
+    reference_data: ">=1.0 <2"
 provides:
   kinds:
     workforce:

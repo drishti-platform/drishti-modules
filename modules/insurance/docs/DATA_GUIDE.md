@@ -144,7 +144,7 @@ Masks: `hash` (stable token), `redact` (value hidden), `band` (kept only as a ba
 | policy, exposure | COUNTRY_ISO2, ADMIN1_ISO, POSTAL_ID | geography `country`, `admin1`, `postal-area` (optional) |
 | claim | POLICY_NO, EXPOSURE_ID | `policy`, `exposure` |
 | claim-movement | CLAIM_NO, TREATY_ID | `claim`, `treaty` |
-| later: cat-exposure | EXPOSURE_ID, ADMIN1_ISO | insured locations by peril zone |
+| later: cat_exposure | EXPOSURE_ID, ADMIN1_ISO | insured locations by peril zone |
 
 ## Sources and refresh
 

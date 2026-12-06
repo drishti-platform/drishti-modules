@@ -1,0 +1,68 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: pm-nav-report
+version: 1
+libraries: ["core@1"]
+description: "The net asset value of a commitment as the general partner reported it for a quarter-end, with how old it is when received."
+doc:
+  summary: "The net asset value of a commitment as the general partner reported it for a quarter-end, with how old it is when received."
+  description: "The net asset value of a commitment as the general partner reported it for a quarter-end, with how old it is when received. One row per reported nav per business date, keyed by NAV_REPORT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/pm-nav-report/PNV-00009-20261124, PMKNV PNV-00009-20261124]
+  category: Private markets
+  tags: [private_markets, pm-nav-report, record]
+  use-when: "You have one reported nav (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One pm-nav-report record; the page reads NAV_REPORT_ID, COMMITMENT_ID, REPORT_DATE, RECEIVED_ON, REPORTED_NAV_USD, REPORT_STATUS, STALE_DAYS and more."
+    sample-row:
+      NAV_REPORT_ID: PNV-00009-20261124
+      COMMITMENT_ID: PCM-00009
+      REPORT_DATE: "2026-09-30"
+      RECEIVED_ON: "2026-11-24"
+      REPORTED_NAV_USD: 305469167.56
+      REPORT_STATUS: PRELIMINARY
+      STALE_DAYS: 55
+      business_date: "2026-11-24"
+  example: PMKNV PNV-00009-20261124
+  see-also: [pm-commitment, pm-performance]
+  keywords: [private_markets, pm-nav-report]
+  since: "0.1.0"
+match:
+  kind: pm-nav-report
+  priority: 10
+title:
+  pill: Private markets · Reported NAV
+  id: $.NAV_REPORT_ID
+  with: $.REPORT_STATUS
+strip:
+  - {label: Report date, bind: $.REPORT_DATE, fmt: date, emphasis: true}
+  - {label: Received on, bind: $.RECEIVED_ON, fmt: date}
+  - {label: Reported nav usd, bind: $.REPORTED_NAV_USD, fmt: amount2}
+  - {label: Report status, bind: $.REPORT_STATUS}
+  - {label: Stale days, bind: $.STALE_DAYS}
+panels:
+  - id: detail
+    kind: kv
+    title: Reported NAV
+    columns:
+      - {label: Nav report id, bind: $.NAV_REPORT_ID}
+      - {label: Commitment id, bind: $.COMMITMENT_ID}
+      - {label: Report date, bind: $.REPORT_DATE}
+      - {label: Received on, bind: $.RECEIVED_ON}
+      - {label: Reported nav usd, bind: $.REPORTED_NAV_USD}
+      - {label: Report status, bind: $.REPORT_STATUS}
+      - {label: Stale days, bind: $.STALE_DAYS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

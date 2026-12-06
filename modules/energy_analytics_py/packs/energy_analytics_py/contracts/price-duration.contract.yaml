@@ -1,0 +1,76 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: price-duration
+mnemonic: PDUR
+pack: energy_analytics_py
+version: "1.0"
+class: fundamental
+status: active
+title: Price duration
+description: "A price duration curve per hub and month to date: the price at percentiles 0 to 100 in steps of 5."
+source: "computed by the energy_analytics_py worker (python -m energy_analytics run) from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
+grain: "One row per hub, month, price type and percentile."
+key: [HUB_ID, MONTH, PRICE_TYPE, PERCENTILE]
+id-pattern: [^PDC-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: "daily, after the energy_markets load of the business day"
+binding-hint:
+  lake-table: energy_analytics_py.price-duration
+  partition: [business_date]
+  test-data: [data/testdata/energy_analytics_py/price-duration]
+fields:
+  - {name: DUR_ID, type: id, presence: required, description: PDC- + hub code + month + percentile (^PDC-), example: PDC-ERCOT-HB-NORTH-202612-050, pattern: ^PDC-}
+  - {name: HUB_ID, type: id, presence: required, description: link to energy-hub, link: energy-hub}
+  - {name: MONTH, type: text, presence: required, description: "YYYY-MM, the month of the day the run is for (month to date)", example: "2026-12"}
+  - name: PRICE_TYPE
+    type: text
+    presence: required
+    description: the price series
+    enum: [DAY_AHEAD, REAL_TIME, SETTLEMENT]
+  - {name: PERCENTILE, type: integer, presence: required, description: 0 to 100 in steps of 5}
+  - {name: EXCEEDED_PCT, type: amount, presence: required, description: "100 minus PERCENTILE: the share of hours at or above PRICE"}
+  - {name: PRICE, type: amount, presence: required, description: "numpy.percentile (linear interpolation) of the month's hourly prices"}
+  - {name: HOURS, type: integer, presence: required, description: hourly prices in the month so far}
+  - {name: METHOD, type: text, presence: required, description: the statistic and its constants in words}
+  - {name: INPUTS, type: text, presence: required, description: "the energy_markets tables, price type, dates and row counts the figure was computed from"}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: HUB_ID, kind: energy-hub}
+validation:
+  - rule: required
+    fields:
+      - DUR_ID
+      - HUB_ID
+      - MONTH
+      - PRICE_TYPE
+      - PERCENTILE
+      - EXCEEDED_PCT
+      - PRICE
+      - HOURS
+      - METHOD
+      - INPUTS
+      - business_date
+      - source
+  - rule: unique
+    key: [HUB_ID, MONTH, PRICE_TYPE, PERCENTILE]
+    per: business_date
+  - {rule: pattern, field: DUR_ID, pattern: ^PDC-}
+  - rule: enum
+    field: PRICE_TYPE
+    values: [DAY_AHEAD, REAL_TIME, SETTLEMENT]
+  - {rule: link, field: HUB_ID, kind: energy-hub}
+  - {rule: range, field: PERCENTILE, min: 0, max: 100}
+  - {rule: range, field: EXCEEDED_PCT, min: 0, max: 100}
+notes: []
+review: []

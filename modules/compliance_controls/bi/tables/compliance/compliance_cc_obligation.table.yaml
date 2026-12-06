@@ -1,0 +1,33 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.compliance_cc_obligation
+version: "1.0.0"
+title: "Compliance controls: Obligation"
+description: "Obligation: A regulatory or policy obligation with its source, jurisdiction, owner and category."
+tags: [compliance_controls]
+from:
+  kind: cc-obligation
+columns:
+  CATEGORY:
+    path: $.CATEGORY
+    type: string
+  JURISDICTION:
+    path: $.JURISDICTION
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  OWNER_ID:
+    path: $.OWNER_ID
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

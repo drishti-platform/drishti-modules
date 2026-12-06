@@ -1,0 +1,87 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: am-holding
+mnemonic: AMGHD
+pack: asset_management
+version: "1.0"
+class: fundamental
+status: active
+title: Holding
+description: A position of a fund at a business date with its market value and weight as the accounting system supplied them.
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
+grain: "One row per holding per business date, keyed by HOLDING_ID."
+key: [HOLDING_ID]
+id-pattern: [^AHD-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: assets.am-holding
+  partition: [business_date]
+  test-data: [data/testdata/assets/am-holding]
+fields:
+  - {name: HOLDING_ID, type: id, presence: required, description: "Holding id: AHD- and a number", example: AHD-000001, pattern: ^AHD-}
+  - {name: FUND_ID, type: id, presence: required, description: The fund (link to am-fund), example: AFD-0001, link: am-fund}
+  - {name: AS_OF_DATE, type: date, presence: required, description: The business date, example: "2026-11-23"}
+  - {name: SECURITY_ID, type: text, presence: required, description: A synthetic security identifier, example: SYN619775933}
+  - {name: SECURITY_NAME, type: text, presence: required, description: Security name (invented in the sample), example: Verity Textiles}
+  - name: ASSET_CLASS
+    type: text
+    presence: required
+    description: "EQUITY or BOND (one of EQUITY, BOND)"
+    example: EQUITY
+    enum: [EQUITY, BOND]
+  - name: SECTOR
+    type: text
+    presence: required
+    description: "The sector as classified by the data supplier (one of TECHNOLOGY, FINANCIALS, HEALTHCARE, ENERGY, INDUSTRIALS, CONSUMER, UTILITIES, MATERIALS, GOVERNMENT)"
+    example: HEALTHCARE
+    enum: [TECHNOLOGY, FINANCIALS, HEALTHCARE, ENERGY, INDUSTRIALS, CONSUMER, UTILITIES, MATERIALS, GOVERNMENT]
+  - {name: COUNTRY_ISO2, type: text, presence: required, description: Country of risk (joins to geography), example: AU}
+  - {name: CURRENCY, type: text, presence: required, description: ISO 4217 currency of the value, example: USD}
+  - {name: MARKET_VALUE, type: amount, presence: required, description: "Market value in the currency, as supplied by fund accounting; never priced here", example: 22044137.82}
+  - {name: WEIGHT_PCT, type: amount, presence: required, description: Weight in the fund in percent as supplied, example: 6.1674}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: FUND_ID, kind: am-fund}
+validation:
+  - rule: required
+    fields:
+      - HOLDING_ID
+      - FUND_ID
+      - AS_OF_DATE
+      - SECURITY_ID
+      - SECURITY_NAME
+      - ASSET_CLASS
+      - SECTOR
+      - COUNTRY_ISO2
+      - CURRENCY
+      - MARKET_VALUE
+      - WEIGHT_PCT
+      - business_date
+      - source
+  - rule: unique
+    key: [HOLDING_ID]
+    per: business_date
+  - {rule: pattern, field: HOLDING_ID, pattern: ^AHD-}
+  - rule: enum
+    field: ASSET_CLASS
+    values: [EQUITY, BOND]
+  - rule: enum
+    field: SECTOR
+    values: [TECHNOLOGY, FINANCIALS, HEALTHCARE, ENERGY, INDUSTRIALS, CONSUMER, UTILITIES, MATERIALS, GOVERNMENT]
+  - {rule: link, field: FUND_ID, kind: am-fund}
+  - {rule: range, field: WEIGHT_PCT, min: 0, max: 100}
+  - {rule: range, field: MARKET_VALUE, min: 0}
+notes: []
+review: []

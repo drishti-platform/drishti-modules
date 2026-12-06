@@ -32,7 +32,7 @@ python tools/drishti.py module install --file aml-0.1.0.dmod
 python tools/drishti.py module list
 ```
 
-`reference-data`, `watchlists` and `geography` are optional: with them installed the party, list-entry and country joins work; without them those features are off and say which data was not found.
+`reference_data`, `watchlists` and `geography` are optional: with them installed the party, list-entry and country joins work; without them those features are off and say which data was not found.
 
 ## 3. Enable per user
 

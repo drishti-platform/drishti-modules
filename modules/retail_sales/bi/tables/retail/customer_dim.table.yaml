@@ -1,0 +1,38 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# BI table retail.customer_dim: read from the kind through the pack's delta connector. Edit here; `drishti.py tables check` verifies it.
+rachana: 3
+table: retail.customer_dim
+version: 1.0.0
+title: Customers
+description: 'Customers: the retail_sales module''s customer kind as a BI table.'
+sample: true
+endorsement: promoted
+tags:
+- retail
+- retail_sales
+from:
+  kind: customer
+keys:
+- CUSTOMER_ID
+columns:
+  CUSTOMER_ID:
+    path: $.CUSTOMER_ID
+    type: string
+  LOYALTY_TIER:
+    path: $.LOYALTY_TIER
+    type: string
+  HOME_STORE_ID:
+    path: $.HOME_STORE_ID
+    type: string
+  AGE_BAND:
+    path: $.AGE_BAND
+    type: string
+materialize: none

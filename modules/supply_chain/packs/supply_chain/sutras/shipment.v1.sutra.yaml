@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Built from the Drishti UI kit only: no screen code of its own.
+rachana: 1.3
+sutra: shipment
+version: 1
+libraries: [core@1]
+description: "One shipment (or the part of it for one order line)."
+doc:
+  summary: "One shipment (or the part of it for one order line)."
+  description: "One page per shipment: a strip of its main figures, as supplied. Nothing on the page is computed by Drishti beyond sums and counts."
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "SCSH <id>"
+  category: "Supply chain"
+  tags: ["shipment", "supply_chain", "record"]
+  use-when: "You have one shipment and want to read it in full."
+  avoid-when: "You want many records side by side: use the BI pivot; this page shows one."
+  data:
+    in-words: "One shipment record; the page reads ORDER_LINE_ID, CARRIER, MODE, ORIGIN_NODE_ID, DEST_NODE_ID, DEPARTED_AT."
+  example: "SCSH <id>"
+  see-also: []
+  keywords: ["shipment", "supply_chain"]
+  since: "0.1.0"
+match: { kind: shipment, priority: 10 }
+title: { pill: "Supply chain · Shipment", id: $.SHIPMENT_ID, with: $.SHIPMENT_ID }
+strip:
+  - { label: "Order Line Id", bind: $.ORDER_LINE_ID }
+  - { label: "Carrier", bind: $.CARRIER }
+  - { label: "Mode", bind: $.MODE }
+  - { label: "Origin Node Id", bind: $.ORIGIN_NODE_ID }
+  - { label: "Dest Node Id", bind: $.DEST_NODE_ID }
+  - { label: "Departed At", bind: $.DEPARTED_AT }
+panels:
+  - { use: source-footer@1 }
+keys: { F9: raw }

@@ -29,7 +29,7 @@ requires:
   optional:
     fraud: ">=0.1 <1"
     geography: ">=0.1 <1"
-    reference-data: ">=1.0 <2"
+    reference_data: ">=1.0 <2"
 provides:
   kinds:
     payments: [payment-cutoff, payment, payment-exception, payment-fraud-flag, payment-flow, payment-settlement]

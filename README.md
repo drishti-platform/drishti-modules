@@ -16,7 +16,7 @@ The first-party **modules** (`.dmod`) of the Drishti platform: content for a dom
 lenses, homes, BI models and reports, glossary, console parts, and where needed a thin server part) that more than one application,
 or the Drishti Shell alone, can use.
 
-> **Status: first modules built, not yet tested on a server.** `geography` and `energy-markets` (0.1.0) are coded with data; the other
+> **Status: first modules built, not yet tested on a server.** `geography` and `energy_markets` (0.1.0) are coded with data; the other
 > modules are documents only. Each module's README says what is built and what is planned; statements below about behaviour not built
 > in a module are the planned design.
 
@@ -93,8 +93,8 @@ Documents come first: a module's three documents are written and reviewed before
 
 ## Modules in this repository
 
-First four ([geography] and [energy-markets] built at 0.1.0, coded and not yet tested on a server; the other two documents only): [geography](modules/geography/README.md), [energy-markets](modules/energy-markets/README.md),
-[it-operations](modules/it-operations/README.md) (with `capacity`), [retail-sales](modules/retail-sales/README.md).
+First four ([geography] and [energy_markets] built at 0.1.0, coded and not yet tested on a server; the other two documents only): [geography](modules/geography/README.md), [energy_markets](modules/energy_markets/README.md),
+[it_operations](modules/it_operations/README.md) (with `capacity`), [retail_sales](modules/retail_sales/README.md).
 **Naming rule:** module ids use only lower-case letters, digits and `_`, with at least one letter; a module whose logic is entirely Python has an id ending in `_py` (e.g. `energy_analytics_py`) and its catalogue row carries `language: python`. Existing ids still carry hyphens until the one-pass rename (`tools/rename_ids.py`).
 The full catalogue of planned modules is in [catalogue.yaml](catalogue.yaml). Pace is deliberately slow: one module at a time.
 **Id rename (i9e):** module ids become lower case with only `[a-z0-9_]` (for example `energy_markets`; pure-Python modules end in `_py`); `tools/rename_ids.py` and `tools/id-renames.yaml` prepare the one-pass rename and are applied in i9e once the framework accepts underscores (stock, Banking and Genomics modules follow in i9f).

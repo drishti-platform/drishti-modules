@@ -1,0 +1,44 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's pages: a Sutra page per function, under /m/public_finance/. The landing page is the module's Home (module.yaml landing).
+format: 2
+module: public_finance
+title: Public finance
+routes:
+- id: pfju
+  path: /public_finance/jurisdiction/{id}
+  sutra: public_finance/jurisdiction
+  function: PFJU
+  title: Jurisdiction
+- id: pfbl
+  path: /public_finance/budget-line/{id}
+  sutra: public_finance/budget-line
+  function: PFBL
+  title: Budget line
+- id: pfsp
+  path: /public_finance/spending/{id}
+  sutra: public_finance/spending
+  function: PFSP
+  title: Spending
+- id: pfdb
+  path: /public_finance/debt/{id}
+  sutra: public_finance/debt
+  function: PFDB
+  title: Debt
+- id: pfaw
+  path: /public_finance/award/{id}
+  sutra: public_finance/award
+  function: PFAW
+  title: Award
+home:
+  cards:
+  - {title: "Public finance", route: pfju, cmd: "PFJU"}
+api:                         # the endpoints its pages may call at /m/public_finance/api/..., forwarded to /api/v1/public_finance/... as the person; this module has no server part, so none
+  proxy: []

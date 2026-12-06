@@ -1,0 +1,63 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.trials_study
+version: "1.0.0"
+title: "Clinical trials: study"
+description: The study kind (sensitive columns left out).
+tags: [clinical_trials]
+from:
+  kind: study
+columns:
+  STUDY_ID:
+    path: $.STUDY_ID
+    type: string
+  NCT_ID:
+    path: $.NCT_ID
+    type: string
+  TITLE:
+    path: $.TITLE
+    type: string
+  SPONSOR:
+    path: $.SPONSOR
+    type: string
+  SPONSOR_CLASS:
+    path: $.SPONSOR_CLASS
+    type: string
+  PHASE:
+    path: $.PHASE
+    type: string
+  STUDY_TYPE:
+    path: $.STUDY_TYPE
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  CONDITION_MAIN:
+    path: $.CONDITION_MAIN
+    type: string
+  START_DATE:
+    path: $.START_DATE
+    type: date
+  PRIMARY_COMPLETION_DATE:
+    path: $.PRIMARY_COMPLETION_DATE
+    type: date
+  ENROLMENT_TARGET:
+    path: $.ENROLMENT_TARGET
+    type: integer
+  ENROLMENT_TARGET_TYPE:
+    path: $.ENROLMENT_TARGET_TYPE
+    type: string
+  LAST_UPDATE_POSTED:
+    path: $.LAST_UPDATE_POSTED
+    type: date
+refresh:
+  on-load: true
+materialize: on-load

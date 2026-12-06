@@ -1,0 +1,47 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# BI table ops.service_dim. Edit here; `drishti.py tables check` verifies it.
+rachana: 3
+table: ops.service_dim
+version: 1.0.0
+title: Services
+description: 'Services: the it_operations module''s service as a BI table.'
+sample: true
+endorsement: promoted
+tags:
+- operations
+- it_operations
+from:
+  kind: service
+keys:
+- SERVICE_ID
+columns:
+  SERVICE_ID:
+    path: $.SERVICE_ID
+    type: string
+  NAME:
+    path: $.NAME
+    type: string
+  OWNER_TEAM:
+    path: $.OWNER_TEAM
+    type: string
+  TIER:
+    path: $.TIER
+    type: string
+  ENVIRONMENT:
+    path: $.ENVIRONMENT
+    type: string
+  VALID_FROM:
+    path: $.VALID_FROM
+    type: date
+  VALID_TO:
+    path: $.VALID_TO
+    type: date
+materialize: none

@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: assay
+mnemonic: LBAS
+pack: lab_operations
+version: "1.0"
+class: fundamental
+status: active
+title: An assay or test definition
+description: An assay or test definition.
+source: Synthetic generator (seeded); Customer LIMS and instrument exports
+grain: "One row per assay per business date, keyed by ASSAY_CODE."
+key: [ASSAY_ID]
+id-pattern: [^LAB-A-]
+dated-by: business_date
+cadence:
+  frequency: on change
+  due: on change (monthly snapshot)
+binding-hint:
+  lake-table: lab.assay
+  partition: [business_date]
+  test-data: [data/testdata/lab/assay]
+fields:
+  - {name: ASSAY_ID, type: id, presence: required, description: LAB-A- + code, example: LAB-A-GLU, pattern: ^LAB-A-}
+  - {name: ASSAY_CODE, type: text, presence: required, description: local code; business key}
+  - {name: NAME, type: text, presence: required, description: assay name}
+  - {name: CATEGORY, type: text, presence: required, description: "CHEMISTRY, HAEMATOLOGY, MICROBIOLOGY, MOLECULAR, SEQUENCING"}
+  - {name: SAMPLE_TYPE, type: text, presence: required, description: "BLOOD, SERUM, URINE, TISSUE, SWAB, DNA"}
+  - {name: TARGET_TAT_H, type: integer, presence: optional, description: "target turnaround (unit: hour)"}
+  - {name: INSTRUMENT_TYPE, type: text, presence: optional, description: the type that runs it}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [ASSAY_ID, ASSAY_CODE, NAME, CATEGORY, SAMPLE_TYPE, business_date, source]
+  - rule: unique
+    key: [ASSAY_ID]
+    per: business_date
+  - {rule: pattern, field: ASSAY_ID, pattern: ^LAB-A-}
+notes: []
+review: []

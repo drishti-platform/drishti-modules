@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: control-library
+version: "1.0.0"
+title: Control library
+description: "Obligations and controls by category, type, frequency and risk level."
+tags: [compliance_controls]
+tables:
+  obl:
+    table: bi.compliance_cc_obligation
+    role: fact
+  ctl:
+    table: bi.compliance_cc_control
+    role: fact
+measures:
+  Obligations:
+    expr: count(obl)
+    description: How many obligations.
+  Controls:
+    expr: count(ctl)
+    description: How many controls.

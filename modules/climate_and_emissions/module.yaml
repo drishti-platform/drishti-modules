@@ -1,0 +1,105 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The climate_and_emissions module's manifest (docs/GUIDE.md): content (packs, lenses, homes, BI, console parts) and a thin Java entry; no server logic.
+format: 1
+id: climate_and_emissions
+version: 0.1.0
+title: Climate and emissions
+about: "Emissions by country, sector and facility, hazard indicators by place, and the corporate and financed emissions a customer supplies (shown as supplied; nothing is modelled)"
+domain: climate
+origin: first-party
+publisher:
+  id: drishti
+  name: Ashutosh Sinha
+licence:
+  feature: climate_and_emissions
+kernel: '>=0.2 <1.0'
+rachana: '>=1.0'
+contracts: '>=1.0'
+plugin-api: '>=2.0'
+elements: '>=3.6 <4'
+landing: home:climate_and_emissions   # the Home that opens first for `module climate_and_emissions` and in the module switcher (framework support comes in i9f)
+requires:
+  geography: ">=0.1 <1"
+  optional:
+    economics: ">=1.0"
+    reference_data: ">=1.0 <2"
+provides:
+  kinds:
+    climate_and_emissions:
+    - emission-country
+    - emission-asset
+    - hazard-zone
+    - corporate-emission
+    - financed-emission
+packs:
+  folder: packs
+  list:
+  - climate_and_emissions
+data:
+  needs: data/needs.yaml
+cli:
+- cli/climate_and_emissions_cli.py
+lenses: lenses/climate.yaml
+console:
+  plugin: console/plugin.yaml
+  menus:
+  - id: climate
+    domain: climate
+    label: Climate
+    icon: cloud-haze
+    subject: true
+    columns:
+    - title: Climate and emissions
+      items:
+      - id: clec
+        cmd: CLEC
+        icon: table
+        label: Country emissions
+        desc: Emissions of one country, sector, gas and year as published by an inventory.
+      - id: clea
+        cmd: CLEA
+        icon: table
+        label: Facility emissions
+        desc: Emissions of one facility, month and gas as estimated by the source; shown as supplied.
+      - id: clhz
+        cmd: CLHZ
+        icon: table
+        label: Hazard zone
+        desc: A hazard rating of a country or region for one peril, scenario and horizon, as published by an index.
+      - id: clco
+        cmd: CLCO
+        icon: table
+        label: Corporate emissions
+        desc: Emissions a company reports for one year and scope, as supplied.
+      - id: clfe
+        cmd: CLFE
+        icon: table
+        label: Financed emissions
+        desc: Financed emissions of one exposure at a date; attribution and tonnes are supplied, never computed here.
+functions:
+- word: CLEC
+- word: CLEA
+- word: CLHZ
+- word: CLCO
+- word: CLFE
+docs:
+  readme: README.md
+  help: docs/help.yaml
+  glossary: docs/knowledge/glossary.yaml
+  guides:
+  - docs/GUIDE.md
+  - docs/DATA_GUIDE.md
+  tutorials:
+  - docs/TUTORIAL.md
+  domains:
+  - climate
+resources:
+  memory-mb: 32

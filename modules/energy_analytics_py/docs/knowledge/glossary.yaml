@@ -1,0 +1,34 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  energy_analytics_py:
+    page: energy_analytics_py.md
+    title: Energy analytics
+terms:
+  - term: Volatility
+    domain: energy_analytics_py
+    meaning: "Here: the sample standard deviation of daily log price changes times the square root of the days in a year."
+    synonyms: [realised volatility]
+    command: PVOL
+  - {term: Log change, domain: energy_analytics_py, meaning: "The natural log of today's value over yesterday's; for small moves close to the percentage change."}
+  - term: Price duration curve
+    domain: energy_analytics_py
+    meaning: "The prices of a period sorted from high to low, shown against the share of hours each level is reached or exceeded."
+    synonyms: [duration curve]
+    command: PDUR
+  - {term: Peak and off-peak, domain: energy_analytics_py, meaning: "On-peak here: hours ending 7 to 22 Monday to Friday; off-peak: all other hours. No holiday calendar.", command: PPROF}
+  - {term: Correlation, domain: energy_analytics_py, meaning: "Pearson coefficient between two series, from -1 to 1. High correlation of price levels does not mean one drives the other.", command: HCORR}
+  - {term: Low-carbon share, domain: energy_analytics_py, meaning: "The share of generation from nuclear, hydro, wind and solar in an area's day.", command: MIXSH}
+  - term: R squared
+    domain: energy_analytics_py
+    meaning: "The share of the variation of one series a straight-line fit on another accounts for, 0 to 1."
+    synonyms: [r2]
+    command: LPFIT
+  - {term: Storage band, domain: energy_analytics_py, meaning: "The minimum, maximum and average of working gas for the same week of earlier years.", command: SBAND}

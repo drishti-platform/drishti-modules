@@ -1,0 +1,127 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: cloud-cost
+mnemonic: COST
+pack: it_operations
+version: '1.0'
+class: fundamental
+status: active
+title: Cloud cost
+description: A day's cost of one cloud service in one account.
+source: A Drishti cluster's own metrics; customer monitoring, ticketing, change and billing exports; a synthetic generator
+grain: One row per account, usage date, service and SKU.
+key:
+- ACCOUNT_ID
+- USAGE_DATE
+- SERVICE_ID
+- SKU
+id-pattern:
+- ^COST-
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: after the provider's bill for the day
+binding-hint:
+  lake-table: ops.cloud-cost
+  test-data:
+  - data/testdata/ops/cloud-cost
+fields:
+- name: ROW_ID
+  type: id
+  presence: required
+  description: 'The loader''s row id: COST-, account, date and SKU joined with hyphens.'
+  pattern: ^COST-
+  example: COST-acct-prod-20261130-ec2-m5-large
+- name: ACCOUNT_ID
+  type: text
+  presence: required
+  description: Cloud account or subscription.
+  example: acct-prod
+- name: USAGE_DATE
+  type: date
+  presence: required
+  description: The usage day.
+  example: '2026-11-30'
+- name: SERVICE_ID
+  type: id
+  presence: optional
+  description: The service (through allocation tags).
+  link: service
+- name: PROVIDER_SERVICE
+  type: text
+  presence: required
+  description: The provider's service name.
+  example: EC2
+- name: SKU
+  type: text
+  presence: required
+  description: The provider's SKU.
+  example: ec2-m5-large
+- name: COST
+  type: amount
+  presence: required
+  description: The cost, in CURRENCY.
+  unit: currency
+  example: 212.4
+- name: CURRENCY
+  type: text
+  presence: required
+  description: ISO 4217.
+  example: USD
+- name: USAGE_QTY
+  type: amount
+  presence: optional
+  description: Quantity used.
+  example: 24.0
+- name: USAGE_UNIT
+  type: text
+  presence: optional
+  description: Unit of USAGE_QTY.
+  example: hours
+- name: TAGS
+  type: record
+  presence: optional
+  description: Cost allocation tags.
+- name: business_date
+  type: date
+  presence: required
+  description: The business date the row belongs to; the partition column of the lake table.
+  example: '2026-11-30'
+- name: source
+  type: text
+  presence: optional
+  description: Where the row came from (for example synthetic, or the customer's system).
+  example: synthetic
+links:
+- field: SERVICE_ID
+  kind: service
+validation:
+- rule: required
+  fields:
+  - ROW_ID
+  - ACCOUNT_ID
+  - USAGE_DATE
+  - PROVIDER_SERVICE
+  - SKU
+  - COST
+  - CURRENCY
+  - business_date
+- rule: unique
+  key:
+  - ROW_ID
+  per: business_date
+- rule: pattern
+  field: ROW_ID
+  pattern: ^COST-
+- rule: link
+  field: SERVICE_ID
+  kind: service
+review:
+- Built from the module's DATA_GUIDE; check each field against the first real export before release.

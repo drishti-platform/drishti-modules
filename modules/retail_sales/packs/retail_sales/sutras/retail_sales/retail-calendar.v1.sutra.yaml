@@ -1,0 +1,74 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# One page per record of this kind; edit here (hand-written, not generated).
+rachana: 1.3
+sutra: retail-calendar
+version: 1
+description: Calendar days with fiscal period and the like-for-like comparators.
+doc:
+  summary: Calendar days with fiscal period and the like-for-like comparators.
+  description: 'Calendar days with fiscal period and the like-for-like comparators. One page per record of the retail calendar kind: a strip of
+    its main fields, every field, where it came from and the entities it links to.'
+  params: {}
+  emits: []
+  expects: []
+  examples:
+  - /v/retail-calendar/2026-11-28
+  - RCAL 2026-11-28
+  category: Retail sales
+  tags:
+  - retail-calendar
+  - retail_sales
+  use-when: You have one retail calendar (its id, or a link from another screen) and want to read it in full.
+  avoid-when: 'You want many records side by side: use the BI model or the pivot; this page shows one.'
+  data:
+    in-words: One retail calendar record (kind retail-calendar).
+    sample-row: {}
+  example: RCAL 2026-11-28
+  see-also: []
+  keywords:
+  - retail-calendar
+  - retail calendar
+  - retail_sales
+  since: 0.1.0
+match:
+  kind: retail-calendar
+  priority: 10
+title:
+  pill: Retail sales · Retail calendar
+  id: $.CAL_DATE
+strip:
+- label: Cal date
+  bind: $.CAL_DATE
+  fmt: date
+- label: Day of week
+  bind: $.DAY_OF_WEEK
+- label: Iso week
+  bind: $.ISO_WEEK
+- label: Month
+  bind: $.MONTH
+- label: Fiscal year
+  bind: $.FISCAL_YEAR
+- label: Fiscal period
+  bind: $.FISCAL_PERIOD
+- label: Fiscal week
+  bind: $.FISCAL_WEEK
+panels:
+- use: field-list@1
+  with:
+    id: fields
+    title: Fields
+    key: F2
+    rows: $
+- use: data-provenance@1
+- use: linked-entities@1
+keys:
+  F8: impact
+  F9: raw

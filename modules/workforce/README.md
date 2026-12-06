@@ -49,7 +49,7 @@ the repository and the demos contain only synthetic data and real data must not 
 
 - **Framework:** the pinned SDK; the delta connector; Elements grid, tree and charts. Row rules and tag masks are framework capabilities (the
   module uses them where present and says so where absent).
-- **Required:** none. **Optional:** `geography` (work-location country and admin-1 for a map); `reference-data` (the legal entity of a unit).
+- **Required:** none. **Optional:** `geography` (work-location country and admin-1 for a map); `reference_data` (the legal entity of a unit).
 - **Use:** **Shell** (alone).
 
 ## Data sources

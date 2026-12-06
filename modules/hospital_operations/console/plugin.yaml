@@ -1,0 +1,97 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: hospital_operations
+title: Hospital operations
+routes:
+  - {id: hofa, path: "/hospital_operations/facility/{id}", sutra: hospital_operations/facility, function: HOFA, title: A hospital or site}
+  - {id: howd, path: "/hospital_operations/ward/{id}", sutra: hospital_operations/ward, function: HOWD, title: A ward or unit}
+  - {id: hobc, path: "/hospital_operations/bed-census/{id}", sutra: hospital_operations/bed-census, function: HOBC, title: Occupancy per ward per day (midnight and peak)}
+  - {id: hoad, path: "/hospital_operations/admission/{id}", sutra: hospital_operations/admission, function: HOAD, title: One admission (pseudonymous)}
+  - {id: howt, path: "/hospital_operations/waiting-time/{id}", sutra: hospital_operations/waiting-time, function: HOWT, title: Waiting list position summary per specialty}
+  - {id: hots, path: "/hospital_operations/theatre-session/{id}", sutra: hospital_operations/theatre-session, function: HOTS, title: A scheduled theatre session}
+  - {id: hosf, path: "/hospital_operations/staffing/{id}", sutra: hospital_operations/staffing, function: HOSF, title: Staff on duty per ward and shift}
+menus:
+  - menu: hospital_operations
+    label: A hospital or site
+    route: hofa
+    params:
+      id: HOS-F-H01
+    icon: hospital
+    desc: A hospital or site.
+  - menu: hospital_operations
+    label: A ward or unit
+    route: howd
+    params:
+      id: HOS-W-H01-W01
+    icon: hospital
+    desc: A ward or unit.
+  - menu: hospital_operations
+    label: Occupancy per ward per day (midnight and peak)
+    route: hobc
+    params:
+      id: HOS-C-H01-W01-2026-12-01
+    icon: hospital
+    desc: Occupancy per ward per day (midnight and peak).
+  - menu: hospital_operations
+    label: One admission (pseudonymous)
+    route: hoad
+    params:
+      id: HOS-A-0000001
+    icon: hospital
+    desc: One admission (pseudonymous).
+  - menu: hospital_operations
+    label: Waiting list position summary per specialty
+    route: howt
+    params:
+      id: HOS-T-H01-MEDICINE-ELECTIVE-2026-12-01
+    icon: hospital
+    desc: Waiting list position summary per specialty.
+  - menu: hospital_operations
+    label: A scheduled theatre session
+    route: hots
+    params:
+      id: HOS-S-H01-T1-2026-12-01-AM
+    icon: hospital
+    desc: A scheduled theatre session.
+  - menu: hospital_operations
+    label: Staff on duty per ward and shift
+    route: hosf
+    params:
+      id: HOS-R-H01-W01-2026-12-01-DAY-NURSE
+    icon: hospital
+    desc: Staff on duty per ward and shift.
+home:
+  cards:
+    - title: A hospital or site
+      route: hofa
+      params:
+        id: HOS-F-H01
+      cmd: HOFA HOS-F-H01
+    - title: A ward or unit
+      route: howd
+      params:
+        id: HOS-W-H01-W01
+      cmd: HOWD HOS-W-H01-W01
+    - title: Occupancy per ward per day (midnight and peak)
+      route: hobc
+      params:
+        id: HOS-C-H01-W01-2026-12-01
+      cmd: HOBC HOS-C-H01-W01-2026-12-01
+api:
+  prefix: views
+  proxy:
+    - "GET /facility/{id}"
+    - "GET /ward/{id}"
+    - "GET /bed-census/{id}"
+    - "GET /admission/{id}"
+    - "GET /waiting-time/{id}"
+    - "GET /theatre-session/{id}"
+    - "GET /staffing/{id}"

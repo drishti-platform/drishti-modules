@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: power-market-day
+version: "1.0.0"
+title: Power market day
+description: "Price, load and mix by hub or area and hour, as the operators publish them."
+tags: [energy_markets]
+tables:
+  prices:
+    table: bi.energy_power_price
+    role: fact
+  loads:
+    table: bi.energy_power_load
+    role: fact
+  mix:
+    table: bi.energy_generation_mix
+    role: fact
+measures:
+  Average price:
+    expr: avg(prices.PRICE)
+    format: price2
+    description: "The simple average of the published prices, in the hub's price unit."
+  Price hours:
+    expr: count(prices)
+    description: How many hourly prices.
+  Load (GWh):
+    expr: sum(loads.LOAD_MW) / 1000
+    format: amount0
+    description: "Actual load, summed over the hours, in gigawatt-hours."
+  Forecast (GWh):
+    expr: sum(loads.FORECAST_MW) / 1000
+    format: amount0
+    description: "The operator's day-ahead forecast, in gigawatt-hours."
+  Generation (GWh):
+    expr: sum(mix.GENERATION_MW) / 1000
+    format: amount0
+    description: "Net generation, in gigawatt-hours."

@@ -1,0 +1,78 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: cat-location
+version: 1
+libraries: ["core@1"]
+description: "An insured location with its coordinates, occupancy, construction and total insured value as the policy system supplied them."
+doc:
+  summary: "An insured location with its coordinates, occupancy, construction and total insured value as the policy system supplied them."
+  description: "An insured location with its coordinates, occupancy, construction and total insured value as the policy system supplied them. One row per insured location per business date, keyed by LOCATION_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/cat-location/CLC-00001, CATLC CLC-00001]
+  category: Catastrophe exposure
+  tags: [cat_exposure, cat-location, record]
+  use-when: "You have one insured location (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One cat-location record; the page reads LOCATION_ID, POLICY_ID, LOCATION_NAME, COUNTRY_ISO2, ADMIN1_ISO, LAT, LON, OCCUPANCY and more."
+    sample-row:
+      LOCATION_ID: CLC-00001
+      POLICY_ID: INS-P-P9000023
+      LOCATION_NAME: Kestrel Store (invented)
+      COUNTRY_ISO2: US
+      ADMIN1_ISO: US-FL
+      LAT: 28.0358
+      LON: -81.6881
+      OCCUPANCY: INDUSTRIAL
+      CONSTRUCTION: MASONRY
+      YEAR_BUILT: 1995
+      STOREYS: 8
+      TIV_USD: 10780000.0
+      business_date: "2026-11-23"
+  example: CATLC CLC-00001
+  see-also: [cat-location-zone, cat-accumulation]
+  keywords: [cat_exposure, cat-location]
+  since: "0.1.0"
+match:
+  kind: cat-location
+  priority: 10
+title:
+  pill: Catastrophe exposure · Insured location
+  id: $.LOCATION_ID
+  with: $.LOCATION_NAME
+strip:
+  - {label: Policy id, bind: $.POLICY_ID, emphasis: true}
+  - {label: Location name, bind: $.LOCATION_NAME}
+  - {label: Country iso2, bind: $.COUNTRY_ISO2}
+  - {label: Admin1 iso, bind: $.ADMIN1_ISO}
+  - {label: Lat, bind: $.LAT, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: Insured location
+    columns:
+      - {label: Location id, bind: $.LOCATION_ID}
+      - {label: Policy id, bind: $.POLICY_ID}
+      - {label: Location name, bind: $.LOCATION_NAME}
+      - {label: Country iso2, bind: $.COUNTRY_ISO2}
+      - {label: Admin1 iso, bind: $.ADMIN1_ISO}
+      - {label: Lat, bind: $.LAT}
+      - {label: Lon, bind: $.LON}
+      - {label: Occupancy, bind: $.OCCUPANCY}
+      - {label: Construction, bind: $.CONSTRUCTION}
+      - {label: Year built, bind: $.YEAR_BUILT}
+      - {label: Storeys, bind: $.STOREYS}
+      - {label: Tiv usd, bind: $.TIV_USD}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

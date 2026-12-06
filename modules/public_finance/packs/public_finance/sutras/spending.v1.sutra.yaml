@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Built from the Drishti UI kit only: no screen code of its own.
+rachana: 1.3
+sutra: spending
+version: 1
+libraries: [core@1]
+description: "Spending of an agency in a month, as published."
+doc:
+  summary: "Spending of an agency in a month, as published."
+  description: "One page per spending: a strip of its main figures, as supplied. Nothing on the page is computed by Drishti beyond sums and counts."
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "PFSP <id>"
+  category: "Public finance"
+  tags: ["spending", "public_finance", "record"]
+  use-when: "You have one spending and want to read it in full."
+  avoid-when: "You want many records side by side: use the BI pivot; this page shows one."
+  data:
+    in-words: "One spending record; the page reads JURISDICTION_ID, AGENCY_CODE, AGENCY_NAME, PERIOD, FUNCTION_CODE, OBLIGATED_AMOUNT."
+  example: "PFSP <id>"
+  see-also: []
+  keywords: ["spending", "public_finance"]
+  since: "0.1.0"
+match: { kind: spending, priority: 10 }
+title: { pill: "Public finance · Spending", id: $.SPEND_ID, with: $.SPEND_ID }
+strip:
+  - { label: "Jurisdiction Id", bind: $.JURISDICTION_ID }
+  - { label: "Agency Code", bind: $.AGENCY_CODE }
+  - { label: "Agency Name", bind: $.AGENCY_NAME }
+  - { label: "Period", bind: $.PERIOD }
+  - { label: "Function Code", bind: $.FUNCTION_CODE }
+  - { label: "Obligated Amount", bind: $.OBLIGATED_AMOUNT, fmt: amount2 }
+panels:
+  - { use: source-footer@1 }
+keys: { F9: raw }

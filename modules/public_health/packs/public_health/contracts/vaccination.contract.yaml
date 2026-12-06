@@ -1,0 +1,50 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: vaccination
+mnemonic: PHVC
+pack: public_health
+version: "1.0"
+class: fundamental
+status: active
+title: Vaccination coverage by region and year
+description: Vaccination coverage by region and year.
+source: WHO Global Health Observatory OData API; CDC open data (data.cdc.gov)
+grain: "One row per vaccination per business date, keyed by VACCINE_CODE + COUNTRY_ISO2 + ADMIN1_ISO + YEAR."
+key: [VACC_ID]
+id-pattern: [^PH-A-]
+dated-by: business_date
+cadence:
+  frequency: quarterly
+  due: quarterly
+binding-hint:
+  lake-table: phealth.vaccination
+  partition: [business_date]
+  test-data: [data/testdata/phealth/vaccination]
+fields:
+  - {name: VACC_ID, type: id, presence: required, description: PH-A- + vaccine + place + year, example: PH-A-DTP3-US-2019, pattern: ^PH-A-}
+  - {name: VACCINE_CODE, type: text, presence: required, description: "vaccine antigen code (for example DTP3, MCV1, HPV)"}
+  - {name: COUNTRY_ISO2, type: text, presence: required, description: link to geography country}
+  - {name: ADMIN1_ISO, type: text, presence: optional, description: link to geography admin1}
+  - {name: YEAR, type: integer, presence: required, description: year}
+  - {name: COVERAGE_PCT, type: amount, presence: optional, description: "as published (unit: percent)"}
+  - {name: TARGET_POPULATION, type: integer, presence: optional, description: denominator as published}
+  - {name: COVERAGE_SOURCE, type: text, presence: optional, description: "ADMINISTRATIVE, SURVEY, ESTIMATE"}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [VACC_ID, VACCINE_CODE, COUNTRY_ISO2, YEAR, business_date, source]
+  - rule: unique
+    key: [VACC_ID]
+    per: business_date
+  - {rule: pattern, field: VACC_ID, pattern: ^PH-A-}
+notes: []
+review: []

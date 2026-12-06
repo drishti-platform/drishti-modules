@@ -1,0 +1,81 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: energy-hub
+version: 1
+libraries: ["core@1"]
+description: "A power hub, zone or balancing area, or a gas hub, with its market, area code, country, time zone and price unit."
+doc:
+  summary: "A power hub, zone or balancing area, or a gas hub, with its market, area code, country, time zone and price unit."
+  description: "A power hub, zone or balancing area, or a gas hub, with its market, area code, country, time zone and price unit. One row per hub per business date (a dated snapshot), keyed by HUB_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/energy-hub/EHUB-ERCOT-HB-NORTH, EHUB EHUB-ERCOT-HB-NORTH]
+  category: Energy
+  tags: [energy_markets, energy-hub, record]
+  use-when: "You have one energy hub (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One energy-hub record; the page reads HUB_ID, NAME, KIND, MARKET, AREA_ID, COUNTRY_ISO2, ADMIN1_ISO, TZ_NAME and more."
+    sample-row:
+      HUB_ID: EHUB-ERCOT-HB-NORTH
+      NAME: ERCOT North Hub (look-alike)
+      KIND: power-hub
+      MARKET: ERCOT
+      AREA_ID: ERCOT
+      COUNTRY_ISO2: US
+      ADMIN1_ISO: US-TX
+      TZ_NAME: America/Chicago
+      LAT: 32.8
+      LON: -97.0
+      CURRENCY: USD
+      PRICE_UNIT: $/MWh
+      COMMODITY_REF: null
+      business_date: "2026-12-06"
+  example: EHUB EHUB-ERCOT-HB-NORTH
+  see-also: [power-price, power-load, gas-price]
+  keywords: [energy_markets, energy-hub]
+  since: "0.1.0"
+match:
+  kind: energy-hub
+  priority: 10
+title:
+  pill: Energy · Energy hub
+  id: $.HUB_ID
+  with: $.NAME
+strip:
+  - {label: Hub, bind: $.NAME, emphasis: true}
+  - {label: Kind, bind: $.KIND}
+  - {label: Market, bind: $.MARKET}
+  - {label: Area, bind: $.AREA_ID}
+  - {label: Time zone, bind: $.TZ_NAME}
+  - {label: Price unit, bind: $.PRICE_UNIT}
+panels:
+  - id: detail
+    kind: kv
+    title: Energy hub
+    columns:
+      - {label: Hub id, bind: $.HUB_ID}
+      - {label: Name, bind: $.NAME}
+      - {label: Kind, bind: $.KIND}
+      - {label: Market, bind: $.MARKET}
+      - {label: Area id, bind: $.AREA_ID}
+      - {label: Country iso2, bind: $.COUNTRY_ISO2}
+      - {label: Admin1 iso, bind: $.ADMIN1_ISO}
+      - {label: Tz name, bind: $.TZ_NAME}
+      - {label: Lat, bind: $.LAT}
+      - {label: Lon, bind: $.LON}
+      - {label: Currency, bind: $.CURRENCY}
+      - {label: Price unit, bind: $.PRICE_UNIT}
+      - {label: Commodity ref, bind: $.COMMODITY_REF}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

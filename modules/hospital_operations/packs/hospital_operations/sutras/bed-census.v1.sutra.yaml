@@ -1,0 +1,71 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: bed-census
+version: 1
+libraries: ["core@1"]
+description: Occupancy per ward per day (midnight and peak).
+doc:
+  summary: Occupancy per ward per day (midnight and peak).
+  description: "Occupancy per ward per day (midnight and peak). One row per bed-census per business date, keyed by WARD_ID + business_date."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/bed-census/HOS-C-H01-W01-2026-12-01, HOBC HOS-C-H01-W01-2026-12-01]
+  category: Health
+  tags: [hospital_operations, bed-census, record]
+  use-when: "You have one occupancy per ward per day (midnight and peak) (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One bed-census record; the page reads CENSUS_ID, WARD_ID, BEDS_OPEN, BEDS_OCCUPIED, PEAK_OCCUPIED, ADMISSIONS, DISCHARGES, BLOCKED_BEDS and more."
+    sample-row:
+      CENSUS_ID: HOS-C-H01-W01-2026-12-01
+      WARD_ID: HOS-W-H01-W01
+      BEDS_OPEN: 16
+      BEDS_OCCUPIED: 12
+      PEAK_OCCUPIED: 13
+      ADMISSIONS: 4
+      DISCHARGES: 4
+      BLOCKED_BEDS: 0
+      business_date: "2026-12-01"
+  example: HOBC HOS-C-H01-W01-2026-12-01
+  see-also: [facility, ward, admission]
+  keywords: [hospital_operations, bed-census]
+  since: "0.1.0"
+match:
+  kind: bed-census
+  priority: 10
+title:
+  pill: Health · Occupancy per ward per day (midnight and peak)
+  id: $.CENSUS_ID
+  with: $.CENSUS_ID
+strip:
+  - {label: Census id, bind: $.CENSUS_ID, emphasis: true}
+  - {label: Ward id, bind: $.WARD_ID}
+  - {label: Beds open, bind: $.BEDS_OPEN}
+  - {label: Beds occupied, bind: $.BEDS_OCCUPIED}
+  - {label: Peak occupied, bind: $.PEAK_OCCUPIED}
+  - {label: Admissions, bind: $.ADMISSIONS}
+panels:
+  - id: detail
+    kind: kv
+    title: Occupancy per ward per day (midnight and peak)
+    columns:
+      - {label: Census id, bind: $.CENSUS_ID}
+      - {label: Ward id, bind: $.WARD_ID}
+      - {label: Beds open, bind: $.BEDS_OPEN}
+      - {label: Beds occupied, bind: $.BEDS_OCCUPIED}
+      - {label: Peak occupied, bind: $.PEAK_OCCUPIED}
+      - {label: Admissions, bind: $.ADMISSIONS}
+      - {label: Discharges, bind: $.DISCHARGES}
+      - {label: Blocked beds, bind: $.BLOCKED_BEDS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

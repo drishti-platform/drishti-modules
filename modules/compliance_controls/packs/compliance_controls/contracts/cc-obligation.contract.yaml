@@ -1,0 +1,84 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: cc-obligation
+mnemonic: CMPOB
+pack: compliance_controls
+version: "1.0"
+class: fundamental
+status: active
+title: Obligation
+description: "A regulatory or policy obligation with its source, jurisdiction, owner and category."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
+grain: "One row per obligation per business date, keyed by OBLIGATION_ID."
+key: [OBLIGATION_ID]
+id-pattern: [^OBG-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: compliance.cc-obligation
+  partition: [business_date]
+  test-data: [data/testdata/compliance/cc-obligation]
+fields:
+  - {name: OBLIGATION_ID, type: id, presence: required, description: "Obligation id: OBG- and a number", example: OBG-0001, pattern: ^OBG-}
+  - {name: TITLE, type: text, presence: required, description: What is required, example: "Synthetic obligation 01: regulatory reporting"}
+  - {name: SOURCE_REGULATION, type: text, presence: required, description: The regulation or policy it comes from (invented in the sample), example: "Synthetic Act 2, section 49"}
+  - name: JURISDICTION
+    type: text
+    presence: required
+    description: "US, CA, GB or EU (one of US, CA, GB, EU)"
+    example: GB
+    enum: [US, CA, GB, EU]
+  - name: CATEGORY
+    type: text
+    presence: required
+    description: "CONDUCT, PRIVACY, FINANCIAL_CRIME, PRUDENTIAL or REPORTING (one of CONDUCT, PRIVACY, FINANCIAL_CRIME, PRUDENTIAL, REPORTING)"
+    example: PRIVACY
+    enum: [CONDUCT, PRIVACY, FINANCIAL_CRIME, PRUDENTIAL, REPORTING]
+  - {name: OWNER_ID, type: text, presence: required, description: The accountable owner, example: CMP-OWN-06}
+  - {name: EFFECTIVE_DATE, type: date, presence: required, description: Date it takes or took effect, example: "2025-06-01"}
+  - name: STATUS
+    type: text
+    presence: required
+    description: "IN_FORCE, PENDING or REPEALED (one of IN_FORCE, PENDING, REPEALED)"
+    example: IN_FORCE
+    enum: [IN_FORCE, PENDING, REPEALED]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields:
+      - OBLIGATION_ID
+      - TITLE
+      - SOURCE_REGULATION
+      - JURISDICTION
+      - CATEGORY
+      - OWNER_ID
+      - EFFECTIVE_DATE
+      - STATUS
+      - business_date
+      - source
+  - rule: unique
+    key: [OBLIGATION_ID]
+    per: business_date
+  - {rule: pattern, field: OBLIGATION_ID, pattern: ^OBG-}
+  - rule: enum
+    field: JURISDICTION
+    values: [US, CA, GB, EU]
+  - rule: enum
+    field: CATEGORY
+    values: [CONDUCT, PRIVACY, FINANCIAL_CRIME, PRUDENTIAL, REPORTING]
+  - rule: enum
+    field: STATUS
+    values: [IN_FORCE, PENDING, REPEALED]
+notes: []
+review: []

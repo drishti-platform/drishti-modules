@@ -1,0 +1,72 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: funding-instrument
+version: 1
+libraries: ["core@1"]
+description: "A deposit, repo, commercial paper, bond or central-bank facility with its notional, maturity and rate as supplied."
+doc:
+  summary: "A deposit, repo, commercial paper, bond or central-bank facility with its notional, maturity and rate as supplied."
+  description: "A deposit, repo, commercial paper, bond or central-bank facility with its notional, maturity and rate as supplied. One row per funding instrument per business date, keyed by FUNDING_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/funding-instrument/TFN-0001, TLQFN TFN-0001]
+  category: Treasury and liquidity
+  tags: [treasury_liquidity, funding-instrument, record]
+  use-when: "You have one funding instrument (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One funding-instrument record; the page reads FUNDING_ID, INSTRUMENT_TYPE, COUNTERPARTY_NAME, CURRENCY, NOTIONAL, START_DATE, MATURITY_DATE, RATE_PCT and more."
+    sample-row:
+      FUNDING_ID: TFN-0001
+      INSTRUMENT_TYPE: COMMERCIAL_PAPER
+      COUNTERPARTY_NAME: Synthetic Central Bank
+      CURRENCY: GBP
+      NOTIONAL: 309910000.0
+      START_DATE: "2026-11-01"
+      MATURITY_DATE: "2028-10-31"
+      RATE_PCT: 3.503
+      SECURED: false
+      business_date: "2026-11-23"
+  example: TLQFN TFN-0001
+  see-also: [liquidity-ladder]
+  keywords: [treasury_liquidity, funding-instrument]
+  since: "0.1.0"
+match:
+  kind: funding-instrument
+  priority: 10
+title:
+  pill: Treasury and liquidity · Funding instrument
+  id: $.FUNDING_ID
+  with: $.COUNTERPARTY_NAME
+strip:
+  - {label: Instrument type, bind: $.INSTRUMENT_TYPE, emphasis: true}
+  - {label: Counterparty name, bind: $.COUNTERPARTY_NAME}
+  - {label: Currency, bind: $.CURRENCY}
+  - {label: Notional, bind: $.NOTIONAL, fmt: amount2}
+  - {label: Start date, bind: $.START_DATE, fmt: date}
+panels:
+  - id: detail
+    kind: kv
+    title: Funding instrument
+    columns:
+      - {label: Funding id, bind: $.FUNDING_ID}
+      - {label: Instrument type, bind: $.INSTRUMENT_TYPE}
+      - {label: Counterparty name, bind: $.COUNTERPARTY_NAME}
+      - {label: Currency, bind: $.CURRENCY}
+      - {label: Notional, bind: $.NOTIONAL}
+      - {label: Start date, bind: $.START_DATE}
+      - {label: Maturity date, bind: $.MATURITY_DATE}
+      - {label: Rate pct, bind: $.RATE_PCT}
+      - {label: Secured, bind: $.SECURED}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

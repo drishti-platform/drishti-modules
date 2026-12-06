@@ -1,0 +1,83 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: pm-portfolio-company
+mnemonic: PMKPC
+pack: private_markets
+version: "1.0"
+class: fundamental
+status: active
+title: Portfolio company
+description: "A company a fund invested in, with the cost and the fair value the general partner reported."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
+grain: "One row per portfolio company per business date, keyed by COMPANY_ID."
+key: [COMPANY_ID]
+id-pattern: [^PPC-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: pmarkets.pm-portfolio-company
+  partition: [business_date]
+  test-data: [data/testdata/pmarkets/pm-portfolio-company]
+fields:
+  - {name: COMPANY_ID, type: id, presence: required, description: "Company id: PPC- and a number", example: PPC-00001, pattern: ^PPC-}
+  - {name: FUND_ID, type: id, presence: required, description: The fund that holds it (link to pm-fund), example: PFD-0007, link: pm-fund}
+  - {name: NAME, type: text, presence: required, description: Company name (invented in the sample), example: Ravenscar Solar (invented)}
+  - name: SECTOR
+    type: text
+    presence: required
+    description: "Sector (one of SOFTWARE, HEALTHCARE, INDUSTRIALS, CONSUMER, ENERGY_TRANSITION, LOGISTICS, REAL_ASSETS)"
+    example: HEALTHCARE
+    enum: [SOFTWARE, HEALTHCARE, INDUSTRIALS, CONSUMER, ENERGY_TRANSITION, LOGISTICS, REAL_ASSETS]
+  - {name: COUNTRY_ISO2, type: text, presence: required, description: Country (joins to geography), example: FR}
+  - {name: INVESTMENT_DATE, type: date, presence: required, description: Date of the first investment, example: "2025-10-10"}
+  - {name: INVESTED_USD, type: amount, presence: required, unit: USD, description: Cost invested, example: 45770000.0}
+  - {name: FAIR_VALUE_USD, type: amount, presence: required, unit: USD, description: Fair value as reported by the general partner; never valued here, example: 126407501.32}
+  - name: STATUS
+    type: text
+    presence: required
+    description: "HELD, PARTIALLY_REALISED, REALISED or WRITTEN_OFF (one of HELD, PARTIALLY_REALISED, REALISED, WRITTEN_OFF)"
+    example: HELD
+    enum: [HELD, PARTIALLY_REALISED, REALISED, WRITTEN_OFF]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: FUND_ID, kind: pm-fund}
+validation:
+  - rule: required
+    fields:
+      - COMPANY_ID
+      - FUND_ID
+      - NAME
+      - SECTOR
+      - COUNTRY_ISO2
+      - INVESTMENT_DATE
+      - INVESTED_USD
+      - FAIR_VALUE_USD
+      - STATUS
+      - business_date
+      - source
+  - rule: unique
+    key: [COMPANY_ID]
+    per: business_date
+  - {rule: pattern, field: COMPANY_ID, pattern: ^PPC-}
+  - rule: enum
+    field: SECTOR
+    values: [SOFTWARE, HEALTHCARE, INDUSTRIALS, CONSUMER, ENERGY_TRANSITION, LOGISTICS, REAL_ASSETS]
+  - rule: enum
+    field: STATUS
+    values: [HELD, PARTIALLY_REALISED, REALISED, WRITTEN_OFF]
+  - {rule: link, field: FUND_ID, kind: pm-fund}
+  - {rule: range, field: INVESTED_USD, min: 0}
+  - {rule: range, field: FAIR_VALUE_USD, min: 0}
+notes: []
+review: []

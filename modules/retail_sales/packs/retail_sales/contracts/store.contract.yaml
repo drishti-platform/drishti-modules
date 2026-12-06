@@ -1,0 +1,160 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: store
+mnemonic: RSTO
+pack: retail_sales
+version: '1.0'
+class: fundamental
+status: active
+title: Store
+description: 'A store or an online channel: where sales happen.'
+source: Synthetic generator (seeded); a customer's till and stock exports in the same shape
+grain: One row per store per dated snapshot, keyed by STORE_ID.
+key: &id001
+- STORE_ID
+id-pattern:
+- ^RSTO-\d{4}$
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: nightly
+binding-hint:
+  lake-table: retail.store
+  test-data:
+  - data/testdata/retail/store
+fields:
+- name: STORE_ID
+  type: id
+  presence: required
+  description: 'The record''s id: RSTO- and four digits.'
+  pattern: ^RSTO-\d{4}$
+  example: RSTO-0042
+- name: NAME
+  type: text
+  presence: required
+  description: The store's name.
+  example: Riverside Super
+- name: FORMAT
+  type: text
+  presence: required
+  description: The trading format.
+  enum: &id002
+  - hyper
+  - super
+  - convenience
+  - online
+  example: super
+- name: COUNTRY_ISO2
+  type: text
+  presence: required
+  description: Country, ISO 3166-1 alpha-2; a link to the geography kind country.
+  link: country
+  example: US
+- name: ADMIN1_ISO
+  type: text
+  presence: required
+  description: Region (state or province), ISO 3166-2; a link to the geography kind admin1.
+  link: admin1
+  example: US-NY
+- name: CITY_ID
+  type: id
+  presence: optional
+  description: The city, a link to the geography kind city.
+  link: city
+- name: POSTAL_CODE
+  type: text
+  presence: optional
+  description: Postal code as supplied.
+  example: '10001'
+- name: LAT
+  type: amount
+  presence: optional
+  description: Latitude, decimal degrees.
+  unit: degrees
+  example: 40.7506
+- name: LON
+  type: amount
+  presence: optional
+  description: Longitude, decimal degrees.
+  unit: degrees
+  example: -73.9971
+- name: SELLING_AREA_M2
+  type: amount
+  presence: optional
+  description: Selling area.
+  unit: m2
+  example: 2400.0
+- name: OPENED_ON
+  type: date
+  presence: required
+  description: First trading day; drives like-for-like.
+  example: '2019-03-04'
+- name: CLOSED_ON
+  type: date
+  presence: optional
+  description: Last trading day, when closed.
+- name: COMPARABLE_FROM
+  type: date
+  presence: optional
+  description: 'First date from which the store counts as comparable: OPENED_ON plus the like-for-like-min-trading-days setting. Set by the loader
+    when the supplier gives none.'
+  example: '2020-03-03'
+- name: REGION_MANAGER
+  type: text
+  presence: optional
+  description: Manager of the region; the key for row rules.
+  example: R. Alvarez
+- name: business_date
+  type: date
+  presence: required
+  description: The business date the row belongs to; the partition column of the lake table.
+  example: '2026-11-30'
+- name: source
+  type: text
+  presence: optional
+  description: Where the row came from (for example synthetic, or the customer's system).
+  example: synthetic
+links:
+- field: COUNTRY_ISO2
+  kind: country
+- field: ADMIN1_ISO
+  kind: admin1
+- field: CITY_ID
+  kind: city
+validation:
+- rule: required
+  fields:
+  - STORE_ID
+  - NAME
+  - FORMAT
+  - COUNTRY_ISO2
+  - ADMIN1_ISO
+  - OPENED_ON
+  - business_date
+- rule: unique
+  key: *id001
+  per: business_date
+- rule: pattern
+  field: STORE_ID
+  pattern: ^RSTO-\d{4}$
+- rule: enum
+  field: FORMAT
+  values: *id002
+- rule: link
+  field: COUNTRY_ISO2
+  kind: country
+- rule: link
+  field: ADMIN1_ISO
+  kind: admin1
+- rule: link
+  field: CITY_ID
+  kind: city
+review:
+- Built from the module's DATA_GUIDE; check each field against the first real export before release.

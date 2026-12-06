@@ -1,0 +1,20 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's Help section.
+sections:
+- id: it_operations
+  title: IT operations
+  pages:
+  - title: 'IT operations: the guide'
+    file: GUIDE.md
+  - title: 'IT operations: the tutorial'
+    file: TUTORIAL.md
+  - title: 'IT operations: the data guide'
+    file: DATA_GUIDE.md

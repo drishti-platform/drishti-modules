@@ -1,0 +1,37 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.supply_chain_order_line
+version: 1.0.0
+title: "Supply chain: Order line"
+description: "One line of an order with its promised and delivered dates and quantities."
+endorsement: draft
+tags: [supply_chain, order-line]
+from: { kind: order-line }
+columns:
+  ORDER_LINE_ID: { path: "$.ORDER_LINE_ID", type: string }
+  ORDER_ID: { path: "$.ORDER_ID", type: string }
+  LINE_NO: { path: "$.LINE_NO", type: integer }
+  ORDER_TYPE: { path: "$.ORDER_TYPE", type: string }
+  SUPPLIER_ID: { path: "$.SUPPLIER_ID", type: string }
+  ITEM_ID: { path: "$.ITEM_ID", type: string }
+  SHIP_FROM_NODE_ID: { path: "$.SHIP_FROM_NODE_ID", type: string }
+  SHIP_TO_NODE_ID: { path: "$.SHIP_TO_NODE_ID", type: string }
+  ORDER_DATE: { path: "$.ORDER_DATE", type: date }
+  PROMISED_DATE: { path: "$.PROMISED_DATE", type: date }
+  ORDERED_QTY: { path: "$.ORDERED_QTY", type: decimal, format: amount2 }
+  DELIVERED_QTY: { path: "$.DELIVERED_QTY", type: decimal, format: amount2 }
+  DELIVERED_DATE: { path: "$.DELIVERED_DATE", type: date }
+  STATUS: { path: "$.STATUS", type: string }
+  UNIT_PRICE: { path: "$.UNIT_PRICE", type: decimal, format: amount2 }
+  PRICE_CCY: { path: "$.PRICE_CCY", type: string }
+  INCOTERM: { path: "$.INCOTERM", type: string }
+refresh: { on-load: true }
+materialize: on-load

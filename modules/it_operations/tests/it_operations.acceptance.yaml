@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Acceptance checks run by tools/doctor.py --acceptance of the framework against a server with the module installed.
+acceptance:
+  checks:
+  - name: api-about
+    via: server
+    get: /api/v1/it_operations/about
+    expect:
+    - field: id
+    - field: version
+    - field: landing
+  - name: api-commands
+    via: server
+    get: /api/v1/it_operations/surface
+    expect:
+    - field: words
+    - field: functions
+  - name: functions-listed
+    via: server
+    get: /api/v1/functions
+    expect:
+    - field: functions

@@ -32,7 +32,7 @@ python tools/drishti.py module install --file fraud-0.1.0.dmod
 python tools/drishti.py module list
 ```
 
-`reference-data`, `watchlists`, `geography` are optional: with them installed the joins work; without them those features are off and say which data was not found.
+`reference_data`, `watchlists`, `geography` are optional: with them installed the joins work; without them those features are off and say which data was not found.
 
 ## 3. Enable per user
 

@@ -55,7 +55,7 @@ fields:
 - name: LEGAL_ENTITY_ID
   type: id
   presence: optional
-  description: "Optional reference-data party."
+  description: "Optional reference_data party."
 - name: COUNTRY_ISO2
   type: code
   presence: optional

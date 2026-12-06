@@ -1,0 +1,163 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+pack: cat_exposure
+domain: cat
+version: "0.1.0"
+code: CAT
+title: Catastrophe exposure
+description: "Insured locations by peril zone on maps, accumulation against capacity, and model losses shown as supplied"
+kinds: [cat-location, cat-peril-zone, cat-location-zone, cat-accumulation, cat-model-loss, cat-event]
+sutras: sutras
+mnemonics:
+  CATLC:
+    kind: cat-location
+    label: Insured location
+  CATZN:
+    kind: cat-peril-zone
+    label: Peril zone
+  CATLZ:
+    kind: cat-location-zone
+    label: Location zone
+  CATAC:
+    kind: cat-accumulation
+    label: Zone accumulation
+  CATML:
+    kind: cat-model-loss
+    label: Model loss
+  CATEV:
+    kind: cat-event
+    label: Catastrophe event
+graph:
+  id-patterns:
+    - {pattern: ^CLC-, kind: cat-location}
+    - {pattern: ^CZN-, kind: cat-peril-zone}
+    - {pattern: ^CLZ-, kind: cat-location-zone}
+    - {pattern: ^CAC-, kind: cat-accumulation}
+    - {pattern: ^CML-, kind: cat-model-loss}
+    - {pattern: ^CEV-, kind: cat-event}
+  fields:
+    LOCATION_ID:
+      kind: cat-location
+      label: Location id
+    ZONE_ID:
+      kind: cat-peril-zone
+      label: Zone id
+  badges: {}
+connectors:
+  cat_exposure_store:
+    plugin: delta
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds: [cat-location, cat-peril-zone, cat-location-zone, cat-accumulation, cat-model-loss, cat-event]
+    settings:
+      layout:
+        cat-location:
+          search: true
+        cat-peril-zone:
+          search: true
+        cat-location-zone:
+          search: true
+        cat-accumulation:
+          search: true
+        cat-model-loss:
+          search: true
+        cat-event:
+          search: true
+      lake: cat
+      lake-tables: "cat.cat-location,cat.cat-peril-zone,cat.cat-location-zone,cat.cat-accumulation,cat.cat-model-loss,cat.cat-event"
+      mode.cat-location: effective
+      mode.cat-peril-zone: effective
+      mode.cat-location-zone: effective
+      mode.cat-accumulation: effective
+      mode.cat-model-loss: effective
+      mode.cat-event: effective
+lake:
+  tables:
+    cat.cat-location:
+      id: LOCATION_ID
+      promote: [LOCATION_ID, POLICY_ID, LOCATION_NAME, COUNTRY_ISO2, ADMIN1_ISO, LAT, LON, OCCUPANCY]
+      retention: 40
+    cat.cat-peril-zone:
+      id: ZONE_ID
+      promote: [ZONE_ID, PERIL, ZONE_CODE, ZONE_NAME, COUNTRY_ISO2, ADMIN1_ISO, HAZARD_CLASS, HAZARD_SOURCE]
+      retention: 40
+    cat.cat-location-zone:
+      id: ASSIGNMENT_ID
+      promote: [ASSIGNMENT_ID, LOCATION_ID, ZONE_ID, PERIL, ASSIGNED_BY, GEOCODE_QUALITY]
+      retention: 40
+    cat.cat-accumulation:
+      id: ACCUMULATION_ID
+      promote: [ACCUMULATION_ID, AS_OF_DATE, ZONE_ID, PERIL, LOCATION_COUNT, TIV_USD, CAPACITY_USD, UTILISATION_PCT]
+      retention: 400
+    cat.cat-model-loss:
+      id: MODEL_LOSS_ID
+      promote: [MODEL_LOSS_ID, PORTFOLIO, PERIL, MODEL_NAME, RETURN_PERIOD_YEARS, LOSS_USD, RUN_DATE]
+      retention: 400
+    cat.cat-event:
+      id: EVENT_ID
+      promote: [EVENT_ID, NAME, PERIL, EVENT_DATE, ADMIN1_ISO, STATUS]
+      retention: 400
+routes:
+  cat-location: cat_exposure_store
+  cat-peril-zone: cat_exposure_store
+  cat-location-zone: cat_exposure_store
+  cat-accumulation: cat_exposure_store
+  cat-model-loss: cat_exposure_store
+  cat-event: cat_exposure_store
+form:
+  cat-location:
+    - {path: LOCATION_ID, label: Location id, type: id, group: Identity}
+    - {path: POLICY_ID, label: Policy id, type: text, group: Identity}
+    - {path: LOCATION_NAME, label: Location name, type: text, group: Identity}
+    - {path: COUNTRY_ISO2, label: Country iso2, type: text, group: Detail}
+    - {path: ADMIN1_ISO, label: Admin1 iso, type: text, group: Detail}
+    - {path: LAT, label: Lat, type: number, group: Detail}
+  cat-peril-zone:
+    - {path: ZONE_ID, label: Zone id, type: id, group: Identity}
+    - {path: PERIL, label: Peril, type: enum, group: Identity}
+    - {path: ZONE_CODE, label: Zone code, type: text, group: Identity}
+    - {path: ZONE_NAME, label: Zone name, type: text, group: Detail}
+    - {path: COUNTRY_ISO2, label: Country iso2, type: text, group: Detail}
+    - {path: ADMIN1_ISO, label: Admin1 iso, type: text, group: Detail}
+  cat-location-zone:
+    - {path: ASSIGNMENT_ID, label: Assignment id, type: id, group: Identity}
+    - {path: LOCATION_ID, label: Location id, type: id, group: Identity}
+    - {path: ZONE_ID, label: Zone id, type: id, group: Identity}
+    - {path: PERIL, label: Peril, type: enum, group: Detail}
+    - {path: ASSIGNED_BY, label: Assigned by, type: text, group: Detail}
+    - {path: GEOCODE_QUALITY, label: Geocode quality, type: enum, group: Detail}
+  cat-accumulation:
+    - {path: ACCUMULATION_ID, label: Accumulation id, type: id, group: Identity}
+    - {path: AS_OF_DATE, label: As of date, type: date, group: Identity}
+    - {path: ZONE_ID, label: Zone id, type: id, group: Identity}
+    - {path: PERIL, label: Peril, type: enum, group: Detail}
+    - {path: LOCATION_COUNT, label: Location count, type: number, group: Detail}
+    - {path: TIV_USD, label: Tiv usd, type: number, group: Detail}
+  cat-model-loss:
+    - {path: MODEL_LOSS_ID, label: Model loss id, type: id, group: Identity}
+    - {path: PORTFOLIO, label: Portfolio, type: text, group: Identity}
+    - {path: PERIL, label: Peril, type: enum, group: Identity}
+    - {path: MODEL_NAME, label: Model name, type: text, group: Detail}
+    - {path: RETURN_PERIOD_YEARS, label: Return period years, type: number, group: Detail}
+    - {path: LOSS_USD, label: Loss usd, type: number, group: Detail}
+  cat-event:
+    - {path: EVENT_ID, label: Event id, type: id, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Identity}
+    - {path: PERIL, label: Peril, type: enum, group: Identity}
+    - {path: EVENT_DATE, label: Event date, type: date, group: Detail}
+    - {path: ADMIN1_ISO, label: Admin1 iso, type: text, group: Detail}
+    - {path: STATUS, label: Status, type: enum, group: Detail}
+console:
+  examples:
+    - "['CATLC CLC-00001', 'Insured location CLC-00001 (Kestrel Store (invented))']"
+    - "['CATZN CZN-0001', 'Peril zone CZN-0001 (US-FL Flood zone 1 (invented))']"
+    - "['CATLZ CLZ-00001', 'Location zone CLZ-00001 (FLOOD)']"
+    - "['CATAC CAC-0001-20261123', 'Zone accumulation CAC-0001-20261123 (FLOOD)']"
+    - "['CATML CML-00001', 'Model loss CML-00001 (cat-model-a)']"
+    - "['CATEV CEV-0001', 'Catastrophe event CEV-0001 (Synthetic storm Alpha)']"

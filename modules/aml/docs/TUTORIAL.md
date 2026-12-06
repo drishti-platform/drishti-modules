@@ -93,4 +93,4 @@ The same seed gives the same rows.
 
 ## What to try next
 
-Install `watchlists` and `reference-data` and join an alert's `LIST_ENTRY_REF` to its watch-list entry and a customer to its party. Bind your monitoring engine's output to `aml-alert`.
+Install `watchlists` and `reference_data` and join an alert's `LIST_ENTRY_REF` to its watch-list entry and a customer to its party. Bind your monitoring engine's output to `aml-alert`.

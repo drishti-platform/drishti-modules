@@ -1,0 +1,105 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: cc-control
+mnemonic: CMPCT
+pack: compliance_controls
+version: "1.0"
+class: fundamental
+status: active
+title: Control
+description: "A control that meets an obligation, with its type, frequency, owner, automation and the risk level as assessed."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
+grain: "One row per control per business date, keyed by CONTROL_ID."
+key: [CONTROL_ID]
+id-pattern: [^CTL-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: compliance.cc-control
+  partition: [business_date]
+  test-data: [data/testdata/compliance/cc-control]
+fields:
+  - {name: CONTROL_ID, type: id, presence: required, description: "Control id: CTL- and a number", example: CTL-0001, pattern: ^CTL-}
+  - {name: TITLE, type: text, presence: required, description: What the control does, example: Synthetic control 01}
+  - {name: OBLIGATION_ID, type: id, presence: required, description: The obligation it meets (link to cc-obligation), example: OBG-0001, link: cc-obligation}
+  - name: CONTROL_TYPE
+    type: text
+    presence: required
+    description: "PREVENTIVE, DETECTIVE or CORRECTIVE (one of PREVENTIVE, DETECTIVE, CORRECTIVE)"
+    example: PREVENTIVE
+    enum: [PREVENTIVE, DETECTIVE, CORRECTIVE]
+  - name: FREQUENCY
+    type: text
+    presence: required
+    description: "DAILY, WEEKLY, MONTHLY, QUARTERLY or ANNUAL (one of DAILY, WEEKLY, MONTHLY, QUARTERLY, ANNUAL)"
+    example: QUARTERLY
+    enum: [DAILY, WEEKLY, MONTHLY, QUARTERLY, ANNUAL]
+  - {name: OWNER_ID, type: text, presence: required, description: The control owner, example: CMP-OWN-05}
+  - name: AUTOMATION
+    type: text
+    presence: required
+    description: "MANUAL, AUTOMATED or HYBRID (one of MANUAL, AUTOMATED, HYBRID)"
+    example: AUTOMATED
+    enum: [MANUAL, AUTOMATED, HYBRID]
+  - name: RISK_LEVEL
+    type: text
+    presence: required
+    description: "LOW, MEDIUM or HIGH as the risk assessment supplied it; never assessed here (one of LOW, MEDIUM, HIGH)"
+    example: LOW
+    enum: [LOW, MEDIUM, HIGH]
+  - name: STATUS
+    type: text
+    presence: required
+    description: "ACTIVE or RETIRED (one of ACTIVE, RETIRED)"
+    example: ACTIVE
+    enum: [ACTIVE, RETIRED]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: OBLIGATION_ID, kind: cc-obligation}
+validation:
+  - rule: required
+    fields:
+      - CONTROL_ID
+      - TITLE
+      - OBLIGATION_ID
+      - CONTROL_TYPE
+      - FREQUENCY
+      - OWNER_ID
+      - AUTOMATION
+      - RISK_LEVEL
+      - STATUS
+      - business_date
+      - source
+  - rule: unique
+    key: [CONTROL_ID]
+    per: business_date
+  - {rule: pattern, field: CONTROL_ID, pattern: ^CTL-}
+  - rule: enum
+    field: CONTROL_TYPE
+    values: [PREVENTIVE, DETECTIVE, CORRECTIVE]
+  - rule: enum
+    field: FREQUENCY
+    values: [DAILY, WEEKLY, MONTHLY, QUARTERLY, ANNUAL]
+  - rule: enum
+    field: AUTOMATION
+    values: [MANUAL, AUTOMATED, HYBRID]
+  - rule: enum
+    field: RISK_LEVEL
+    values: [LOW, MEDIUM, HIGH]
+  - rule: enum
+    field: STATUS
+    values: [ACTIVE, RETIRED]
+  - {rule: link, field: OBLIGATION_ID, kind: cc-obligation}
+notes: []
+review: []

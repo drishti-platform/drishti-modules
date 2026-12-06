@@ -1,0 +1,71 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: credit-obligor
+version: 1
+libraries: ["core@1"]
+description: "A borrower with its segment, sector, country and the internal and external ratings the rating systems supplied."
+doc:
+  summary: "A borrower with its segment, sector, country and the internal and external ratings the rating systems supplied."
+  description: "A borrower with its segment, sector, country and the internal and external ratings the rating systems supplied. One row per credit obligor per business date, keyed by OBLIGOR_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/credit-obligor/COB-00001, CRPOB COB-00001]
+  category: Credit portfolio
+  tags: [credit_portfolio, credit-obligor, record]
+  use-when: "You have one credit obligor (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One credit-obligor record; the page reads OBLIGOR_ID, NAME, SEGMENT, SECTOR, COUNTRY_ISO2, INTERNAL_RATING, RATING_DATE, EXTERNAL_RATING and more."
+    sample-row:
+      OBLIGOR_ID: COB-00001
+      NAME: Cedar Partners Ltd
+      SEGMENT: SME
+      SECTOR: HEALTHCARE
+      COUNTRY_ISO2: SG
+      INTERNAL_RATING: R04
+      RATING_DATE: "2026-04-01"
+      EXTERNAL_RATING: BB
+      business_date: "2026-11-23"
+  example: CRPOB COB-00001
+  see-also: [credit-facility, credit-rating-event]
+  keywords: [credit_portfolio, credit-obligor]
+  since: "0.1.0"
+match:
+  kind: credit-obligor
+  priority: 10
+title:
+  pill: Credit portfolio · Credit obligor
+  id: $.OBLIGOR_ID
+  with: $.NAME
+strip:
+  - {label: Name, bind: $.NAME, emphasis: true}
+  - {label: Segment, bind: $.SEGMENT}
+  - {label: Sector, bind: $.SECTOR}
+  - {label: Country iso2, bind: $.COUNTRY_ISO2}
+  - {label: Internal rating, bind: $.INTERNAL_RATING}
+panels:
+  - id: detail
+    kind: kv
+    title: Credit obligor
+    columns:
+      - {label: Obligor id, bind: $.OBLIGOR_ID}
+      - {label: Name, bind: $.NAME}
+      - {label: Segment, bind: $.SEGMENT}
+      - {label: Sector, bind: $.SECTOR}
+      - {label: Country iso2, bind: $.COUNTRY_ISO2}
+      - {label: Internal rating, bind: $.INTERNAL_RATING}
+      - {label: Rating date, bind: $.RATING_DATE}
+      - {label: External rating, bind: $.EXTERNAL_RATING}
+      - {label: Party ref, bind: $.PARTY_REF}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

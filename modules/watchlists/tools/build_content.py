@@ -59,7 +59,7 @@ QUALITY code R STRONG or WEAK, as the list says
 """, dated="dated snapshot", links={"ENTRY_ID": "watchlist-entry"}, enums={"QUALITY": ["STRONG", "WEAK"]}, name="ALIAS_NAME", see=["watchlist-entry"], bi=["QUALITY"], retention=40),
     "party-listing": K("WLMAT", "Party listing", "The 'listed?' answer for a party: an exact match of the party's identifier to a list identifier, with the review state supplied by the screening team.", "MATCH_ID", "WLM", """
 MATCH_ID id R Match id: WLM- and a number
-PARTY_ID text R The party's id in reference-data or the customer system (supplied)
+PARTY_ID text R The party's id in reference_data or the customer system (supplied)
 ENTRY_ID id R The list entry whose identifier matched
 ID_TYPE code R The type of the matched identifier
 ID_VALUE text R The party's identifier as supplied
@@ -106,17 +106,17 @@ S = {
     "intro": "Sanctions, PEP and internal watch lists as data: the lists, their entries, identifiers and aliases, and a 'listed?' answer for parties. "
              "**A party is matched to an entry on a supplied identifier only (an exact, normalised key). Names are displayed, never matched; there is no fuzzy matching.**",
     "what": "A set of five kinds with a lens, a Home and BI models: `watchlist`, `watchlist-entry`, `watchlist-identifier`, `watchlist-alias` and `party-listing`. "
-            "The `party-listing` kind is the 'listed?' column for parties of `reference-data`: one row per party identifier that equals an identifier of an active entry, with the review state the screening team supplied. "
+            "The `party-listing` kind is the 'listed?' column for parties of `reference_data`: one row per party identifier that equals an identifier of an active entry, with the review state the screening team supplied. "
             "The AML, fraud and FCU modules carry an `LIST_ENTRY_REF` key into `watchlist-entry`. The committed lists are invented; real lists are loaded by a site from the publishing authorities.",
     "lens_title": "Drishti Watch lists", "lens_about": "Watch lists, their entries and identifiers, and which parties carry a listed identifier. Matching is on supplied identifiers only; every view of a party listing is audited",
     "home_about": "Lists and their versions, active entries, new party listings under review: freshness by table and what needs you",
     "placeholder": "WLLST <list id>, WLENT <entry id>, WLMAT <match id>  then <GO>",
-    "optional": {"reference-data": ">=1.0 <2", "identifiers": ">=0.1 <1", "geography": ">=0.1 <1"}, "optional_kinds": {"reference-data": ["party"], "geography": ["country"]},
-    "dep_optional": "`reference-data` (the parties a listing answers for), `identifiers` (cross-references from one identifier to another, when it exists), `geography` (country joins); without them those joins are off and say which data was not found.",
-    "customer_source": "The publishing authorities' lists (sanctions, PEP) and the bank's internal list, loaded as JSONL; the party identifiers come from reference-data or the customer system",
+    "optional": {"reference_data": ">=1.0 <2", "identifiers": ">=0.1 <1", "geography": ">=0.1 <1"}, "optional_kinds": {"reference_data": ["party"], "geography": ["country"]},
+    "dep_optional": "`reference_data` (the parties a listing answers for), `identifiers` (cross-references from one identifier to another, when it exists), `geography` (country joins); without them those joins are off and say which data was not found.",
+    "customer_source": "The publishing authorities' lists (sanctions, PEP) and the bank's internal list, loaded as JSONL; the party identifiers come from reference_data or the customer system",
     "sources_text": "The authorities publish the real lists (for example the OFAC, UN, EU and OSFI lists); a site loads them as JSONL with its own refresh script. Their terms are to be confirmed in the public-data audit before any real list is committed or shown externally. "
                     "Nothing real is committed here: the generator makes invented lists. The `party-listing` rows come from the module's exact-identifier join (`watchlists match`).",
-    "joins": "- `party-listing.PARTY_ID` is the party id of `reference-data` (or the customer system); the module joins parties to entries by `ID_TYPE` plus the normalised `ID_VALUE` only.\n- `watchlist-entry.ENTRY_ID` is the key the `aml`, `fraud` and `fcu` modules carry in `LIST_ENTRY_REF`.\n- `COUNTRY_ISO2` joins to `geography.country`.",
+    "joins": "- `party-listing.PARTY_ID` is the party id of `reference_data` (or the customer system); the module joins parties to entries by `ID_TYPE` plus the normalised `ID_VALUE` only.\n- `watchlist-entry.ENTRY_ID` is the key the `aml`, `fraud` and `fcu` modules carry in `LIST_ENTRY_REF`.\n- `COUNTRY_ISO2` joins to `geography.country`.",
     "as_supplied": "REVIEW_STATUS is the screening team's; the module decides nothing. A party with no listed identifier is simply absent from `party-listing`; that is not a statement that the party is clear.",
     "load_note": "The shipped lists, entries, identifiers and names are invented; no real listing is committed.",
     "safety": ["**Keyed matching only.** A party is joined to an entry on a supplied identifier (type plus normalised value). Names and aliases are displayed, never matched; there is no fuzzy or phonetic matching.",
@@ -135,7 +135,7 @@ S = {
     "next_text": "Load a real list of your authority with your own refresh script; install `aml`, `fraud` and `fcu` and open the entry an alert matched from its `LIST_ENTRY_REF`.",
     "tally": ("watchlist-entry", "STATUS"),
     "cli_extra": EXTRA,
-    "rachana_text": "joins to the other modules by key: `join aml-alert to watchlists.watchlist-entry on LIST_ENTRY_REF`; `join party-listing to reference-data.party on PARTY_ID`.",
+    "rachana_text": "joins to the other modules by key: `join aml-alert to watchlists.watchlist-entry on LIST_ENTRY_REF`; `join party-listing to reference_data.party on PARTY_ID`.",
     "genui": [("watchlist_entry_view", "an entry with its identifiers and aliases", ["watchlist-entry", "watchlist-identifier", "watchlist-alias"]),
               ("watchlist_party_status", "the 'listed?' rows of a party and their review state", ["party-listing"]),
               ("watchlist_list_status", "lists, versions and publication dates", ["watchlist"])],

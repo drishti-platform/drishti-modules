@@ -47,7 +47,7 @@ DISPLAY_NAME text R:redact Name or label (invented in the sample)
 ROLE code R SUBJECT, WITNESS, VICTIM or ASSOCIATE
 IDENTIFIER_TYPE code R NATIONAL_ID, LEI, ACCOUNT or DEVICE_ID
 IDENTIFIER_VALUE text R:hash The identifier (hashed in the sample; masked for readers)
-PARTY_REF id O Link to the reference-data party (optional module)
+PARTY_REF id O Link to the reference_data party (optional module)
 """, audit=True, links={"INVESTIGATION_ID": "fcu-investigation"}, enums={"SUBJECT_TYPE": ["PERSON", "ENTITY", "ACCOUNT", "DEVICE"], "ROLE": ["SUBJECT", "WITNESS", "VICTIM", "ASSOCIATE"],
                                                                          "IDENTIFIER_TYPE": ["NATIONAL_ID", "LEI", "ACCOUNT", "DEVICE_ID"]}, name="DISPLAY_NAME", see=["fcu-investigation", "fcu-entity-link"],
                  bi=["SUBJECT_TYPE", "ROLE"]),
@@ -124,15 +124,15 @@ S = {
              "evidence with hashes and custody, tasks, four-eyes decisions and regulator reports. **Drishti shows, explains and routes; it never scores or concludes.**",
     "what": "A set of investigation data kinds with a lens, a Home and BI models. Subjects and the links between them form a graph the framework's entity-link view draws: "
             "each link is a row an analyst or a source supplied, with its type and strength as supplied. Evidence rows hold a hash and a storage reference, never the item. "
-            "Decisions and reports carry maker and checker. A matter can point at an `aml` case or a `fraud` alert by id; subjects can point at a reference-data party or a watch-list entry (all optional).",
+            "Decisions and reports carry maker and checker. A matter can point at an `aml` case or a `fraud` alert by id; subjects can point at a reference_data party or a watch-list entry (all optional).",
     "lens_title": "Drishti FCU", "lens_about": "Investigations, subjects, links, evidence and reports as the unit records them. Nothing is scored or concluded here; personal data is masked and every view is audited",
     "home_about": "Open matters by type and priority, tasks past due, decisions waiting for a second pair of eyes, reports near their deadline: freshness by table and what needs you",
     "placeholder": "FCUIN <investigation id>, FCUSB <subject id>, FCURG <report id>  then <GO>",
-    "optional": {"aml": ">=0.1 <1", "fraud": ">=0.1 <1", "reference-data": ">=1.0 <2", "watchlists": ">=0.1 <1"}, "optional_kinds": {"aml": ["aml-case"], "fraud": ["fraud-alert"], "reference-data": ["party"], "watchlists": ["watchlist-entry"]},
-    "dep_optional": "`aml` (the case a matter came from), `fraud` (the alert), `reference-data` (a subject's party), `watchlists` (listed identifiers); without them those joins are off and say which data was not found.",
+    "optional": {"aml": ">=0.1 <1", "fraud": ">=0.1 <1", "reference_data": ">=1.0 <2", "watchlists": ">=0.1 <1"}, "optional_kinds": {"aml": ["aml-case"], "fraud": ["fraud-alert"], "reference_data": ["party"], "watchlists": ["watchlist-entry"]},
+    "dep_optional": "`aml` (the case a matter came from), `fraud` (the alert), `reference_data` (a subject's party), `watchlists` (listed identifiers); without them those joins are off and say which data was not found.",
     "customer_source": "The unit's case-management and evidence systems, and the regulator-filing log (exports as JSONL)",
     "sources_text": "No public source. A site loads its case-management export (investigations, subjects, links, tasks, decisions, reports) and its evidence register, one JSONL file per table and business date.",
-    "joins": "- `fcu-investigation.SOURCE_REF` holds the id of the originating `aml-case` or `fraud-alert` (supplied; the join works when those modules are installed).\n- `fcu-subject.PARTY_REF` joins to the `party` kind of `reference-data`; a subject's `IDENTIFIER_VALUE` joins to a `watchlists` identifier by exact key.\n- Links form the graph: `FROM_SUBJECT_ID` and `TO_SUBJECT_ID` are ids of `fcu-subject`, shown by the framework's entity-link view.",
+    "joins": "- `fcu-investigation.SOURCE_REF` holds the id of the originating `aml-case` or `fraud-alert` (supplied; the join works when those modules are installed).\n- `fcu-subject.PARTY_REF` joins to the `party` kind of `reference_data`; a subject's `IDENTIFIER_VALUE` joins to a `watchlists` identifier by exact key.\n- Links form the graph: `FROM_SUBJECT_ID` and `TO_SUBJECT_ID` are ids of `fcu-subject`, shown by the framework's entity-link view.",
     "as_supplied": "STRENGTH of a link and ESTIMATED_LOSS_USD are supplied by the analysts; the module never infers links, scores a subject or estimates a loss.",
     "load_note": "Names, identifiers, evidence descriptions and rationales are masked for every reader without the `raw` permission; the evidence item itself is never in the lake, only its hash and storage reference.",
     "safety": ["**Links, strengths and loss estimates are as supplied.** The module shows the graph; it does not infer, score or conclude.",
@@ -152,7 +152,7 @@ S = {
     ],
     "next_text": "Install `aml` and `fraud` and open the originating case or alert from a matter's `SOURCE_REF`; bind your case-management export to `fcu-investigation`.",
     "tally": ("fcu-investigation", "INVESTIGATION_TYPE", "ESTIMATED_LOSS_USD"),
-    "rachana_text": "its functions are the calc functions above; subjects join to reference-data parties: `join fcu-subject to reference-data.party on PARTY_REF`.",
+    "rachana_text": "its functions are the calc functions above; subjects join to reference_data parties: `join fcu-subject to reference_data.party on PARTY_REF`.",
     "genui": [("fcu_matter_view", "a matter with its subjects, tasks and decisions (masked)", ["fcu-investigation", "fcu-subject", "fcu-task", "fcu-decision"]),
               ("fcu_link_graph", "the supplied links around a subject", ["fcu-subject", "fcu-entity-link"]),
               ("fcu_report_status", "regulator reports and their deadlines", ["fcu-regulator-report"])],

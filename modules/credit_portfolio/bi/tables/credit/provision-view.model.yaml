@@ -1,0 +1,31 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: provision-view
+version: "1.0.0"
+title: Provision view
+description: "Supplied ECL, exposure, PD and LGD by stage and model."
+tags: [credit_portfolio]
+tables:
+  prov:
+    table: bi.credit_credit_provision
+    role: fact
+measures:
+  ECL (USD):
+    expr: sum(prov.ECL_USD)
+    format: amount0
+    description: Sum of the supplied ECL.
+  EAD (USD):
+    expr: sum(prov.EAD_USD)
+    format: amount0
+    description: Sum of the supplied exposure.
+  Average PD (%):
+    expr: avg(prov.PD_PCT)
+    description: Simple average of the supplied PD.

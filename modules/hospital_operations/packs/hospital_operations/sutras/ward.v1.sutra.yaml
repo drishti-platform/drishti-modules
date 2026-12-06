@@ -1,0 +1,67 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: ward
+version: 1
+libraries: ["core@1"]
+description: A ward or unit.
+doc:
+  summary: A ward or unit.
+  description: "A ward or unit. One row per ward per business date, keyed by WARD_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/ward/HOS-W-H01-W01, HOWD HOS-W-H01-W01]
+  category: Health
+  tags: [hospital_operations, ward, record]
+  use-when: "You have one a ward or unit (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One ward record; the page reads WARD_ID, FACILITY_ID, NAME, SPECIALTY, BED_COUNT, ISOLATION_BEDS and more."
+    sample-row:
+      WARD_ID: HOS-W-H01-W01
+      FACILITY_ID: HOS-F-H01
+      NAME: Medicine 1
+      SPECIALTY: MEDICINE
+      BED_COUNT: 16
+      ISOLATION_BEDS: 2
+      business_date: "2026-12-01"
+  example: HOWD HOS-W-H01-W01
+  see-also: [facility, bed-census, admission]
+  keywords: [hospital_operations, ward]
+  since: "0.1.0"
+match:
+  kind: ward
+  priority: 10
+title:
+  pill: Health · A ward or unit
+  id: $.WARD_ID
+  with: $.NAME
+strip:
+  - {label: Ward id, bind: $.WARD_ID, emphasis: true}
+  - {label: Facility id, bind: $.FACILITY_ID}
+  - {label: Name, bind: $.NAME}
+  - {label: Specialty, bind: $.SPECIALTY}
+  - {label: Bed count, bind: $.BED_COUNT}
+  - {label: Isolation beds, bind: $.ISOLATION_BEDS}
+panels:
+  - id: detail
+    kind: kv
+    title: A ward or unit
+    columns:
+      - {label: Ward id, bind: $.WARD_ID}
+      - {label: Facility id, bind: $.FACILITY_ID}
+      - {label: Name, bind: $.NAME}
+      - {label: Specialty, bind: $.SPECIALTY}
+      - {label: Bed count, bind: $.BED_COUNT}
+      - {label: Isolation beds, bind: $.ISOLATION_BEDS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

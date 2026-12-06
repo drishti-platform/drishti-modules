@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: regulatory-ratio
+version: 1
+libraries: ["core@1"]
+description: A liquidity ratio (LCR or NSFR) with its numerator and denominator inputs and the ratio as the regulatory-reporting system supplied it.
+doc:
+  summary: A liquidity ratio (LCR or NSFR) with its numerator and denominator inputs and the ratio as the regulatory-reporting system supplied it.
+  description: "A liquidity ratio (LCR or NSFR) with its numerator and denominator inputs and the ratio as the regulatory-reporting system supplied it. One row per regulatory ratio per business date, keyed by RATIO_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/regulatory-ratio/TRT-LCR-20261123, TLQRT TRT-LCR-20261123]
+  category: Treasury and liquidity
+  tags: [treasury_liquidity, regulatory-ratio, record]
+  use-when: "You have one regulatory ratio (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One regulatory-ratio record; the page reads RATIO_ID, AS_OF_DATE, RATIO_NAME, NUMERATOR_USD, DENOMINATOR_USD, RATIO_PCT, MINIMUM_PCT, STATUS and more."
+    sample-row:
+      RATIO_ID: TRT-LCR-20261123
+      AS_OF_DATE: "2026-11-23"
+      RATIO_NAME: LCR
+      NUMERATOR_USD: 4131335996.0
+      DENOMINATOR_USD: 2672620000.0
+      RATIO_PCT: 154.58
+      MINIMUM_PCT: 100.0
+      STATUS: ABOVE_MINIMUM
+      business_date: "2026-11-23"
+  example: TLQRT TRT-LCR-20261123
+  see-also: [liquidity-ladder, hqla-holding]
+  keywords: [treasury_liquidity, regulatory-ratio]
+  since: "0.1.0"
+match:
+  kind: regulatory-ratio
+  priority: 10
+title:
+  pill: Treasury and liquidity · Regulatory ratio
+  id: $.RATIO_ID
+  with: $.RATIO_NAME
+strip:
+  - {label: As of date, bind: $.AS_OF_DATE, fmt: date, emphasis: true}
+  - {label: Ratio name, bind: $.RATIO_NAME}
+  - {label: Numerator usd, bind: $.NUMERATOR_USD, fmt: amount2}
+  - {label: Denominator usd, bind: $.DENOMINATOR_USD, fmt: amount2}
+  - {label: Ratio pct, bind: $.RATIO_PCT, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: Regulatory ratio
+    columns:
+      - {label: Ratio id, bind: $.RATIO_ID}
+      - {label: As of date, bind: $.AS_OF_DATE}
+      - {label: Ratio name, bind: $.RATIO_NAME}
+      - {label: Numerator usd, bind: $.NUMERATOR_USD}
+      - {label: Denominator usd, bind: $.DENOMINATOR_USD}
+      - {label: Ratio pct, bind: $.RATIO_PCT}
+      - {label: Minimum pct, bind: $.MINIMUM_PCT}
+      - {label: Status, bind: $.STATUS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

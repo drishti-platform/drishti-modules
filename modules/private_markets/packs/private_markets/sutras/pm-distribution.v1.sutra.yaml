@@ -1,0 +1,62 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: pm-distribution
+version: 1
+libraries: ["core@1"]
+description: "A distribution paid to an investor from a commitment, with its type."
+doc:
+  summary: "A distribution paid to an investor from a commitment, with its type."
+  description: "A distribution paid to an investor from a commitment, with its type. One row per distribution per business date, keyed by DISTRIBUTION_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/pm-distribution/PDS-00004, PMKDS PDS-00004]
+  category: Private markets
+  tags: [private_markets, pm-distribution, record]
+  use-when: "You have one distribution (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One pm-distribution record; the page reads DISTRIBUTION_ID, COMMITMENT_ID, PAYMENT_DATE, AMOUNT_USD, DISTRIBUTION_TYPE and more."
+    sample-row:
+      DISTRIBUTION_ID: PDS-00004
+      COMMITMENT_ID: PCM-00006
+      PAYMENT_DATE: "2026-11-25"
+      AMOUNT_USD: 797585.55
+      DISTRIBUTION_TYPE: INCOME
+      business_date: "2026-11-25"
+  example: PMKDS PDS-00004
+  see-also: [pm-commitment]
+  keywords: [private_markets, pm-distribution]
+  since: "0.1.0"
+match:
+  kind: pm-distribution
+  priority: 10
+title:
+  pill: Private markets · Distribution
+  id: $.DISTRIBUTION_ID
+  with: $.DISTRIBUTION_TYPE
+strip:
+  - {label: Payment date, bind: $.PAYMENT_DATE, fmt: date, emphasis: true}
+  - {label: Amount usd, bind: $.AMOUNT_USD, fmt: amount2}
+  - {label: Distribution type, bind: $.DISTRIBUTION_TYPE}
+panels:
+  - id: detail
+    kind: kv
+    title: Distribution
+    columns:
+      - {label: Distribution id, bind: $.DISTRIBUTION_ID}
+      - {label: Commitment id, bind: $.COMMITMENT_ID}
+      - {label: Payment date, bind: $.PAYMENT_DATE}
+      - {label: Amount usd, bind: $.AMOUNT_USD}
+      - {label: Distribution type, bind: $.DISTRIBUTION_TYPE}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

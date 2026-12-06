@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: pm-performance
+version: 1
+libraries: ["core@1"]
+description: "A fund's multiples and net IRR as the general partner or administrator reported them for a quarter-end."
+doc:
+  summary: "A fund's multiples and net IRR as the general partner or administrator reported them for a quarter-end."
+  description: "A fund's multiples and net IRR as the general partner or administrator reported them for a quarter-end. One row per fund performance per business date, keyed by PERFORMANCE_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/pm-performance/PMP-0001, PMKPF PMP-0001]
+  category: Private markets
+  tags: [private_markets, pm-performance, record]
+  use-when: "You have one fund performance (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One pm-performance record; the page reads PERFORMANCE_ID, FUND_ID, AS_OF_DATE, TVPI, DPI, RVPI, NET_IRR_PCT, SOURCE and more."
+    sample-row:
+      PERFORMANCE_ID: PMP-0001
+      FUND_ID: PFD-0001
+      AS_OF_DATE: "2026-09-30"
+      TVPI: 0.9
+      DPI: 0.52
+      RVPI: 0.34
+      NET_IRR_PCT: 14.2
+      SOURCE: gp-report
+      business_date: "2026-12-06"
+  example: PMKPF PMP-0001
+  see-also: [pm-fund, pm-nav-report]
+  keywords: [private_markets, pm-performance]
+  since: "0.1.0"
+match:
+  kind: pm-performance
+  priority: 10
+title:
+  pill: Private markets · Fund performance
+  id: $.PERFORMANCE_ID
+  with: $.SOURCE
+strip:
+  - {label: As of date, bind: $.AS_OF_DATE, fmt: date, emphasis: true}
+  - {label: Tvpi, bind: $.TVPI, fmt: amount2}
+  - {label: Dpi, bind: $.DPI, fmt: amount2}
+  - {label: Rvpi, bind: $.RVPI, fmt: amount2}
+  - {label: Net irr pct, bind: $.NET_IRR_PCT, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: Fund performance
+    columns:
+      - {label: Performance id, bind: $.PERFORMANCE_ID}
+      - {label: Fund id, bind: $.FUND_ID}
+      - {label: As of date, bind: $.AS_OF_DATE}
+      - {label: Tvpi, bind: $.TVPI}
+      - {label: Dpi, bind: $.DPI}
+      - {label: Rvpi, bind: $.RVPI}
+      - {label: Net irr pct, bind: $.NET_IRR_PCT}
+      - {label: Source, bind: $.SOURCE}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: cash-position
+version: 1
+libraries: ["core@1"]
+description: "An account's opening and closing balance for a value date, and the projected balance the treasury system supplied."
+doc:
+  summary: "An account's opening and closing balance for a value date, and the projected balance the treasury system supplied."
+  description: "An account's opening and closing balance for a value date, and the projected balance the treasury system supplied. One row per cash position per business date, keyed by POSITION_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/cash-position/TCP-0001-20261123, TLQCP TCP-0001-20261123]
+  category: Treasury and liquidity
+  tags: [treasury_liquidity, cash-position, record]
+  use-when: "You have one cash position (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One cash-position record; the page reads POSITION_ID, ACCOUNT_ID, VALUE_DATE, CURRENCY, OPENING_BALANCE, CLOSING_BALANCE, PROJECTED_BALANCE, CLOSING_USD and more."
+    sample-row:
+      POSITION_ID: TCP-0001-20261123
+      ACCOUNT_ID: TAC-0001
+      VALUE_DATE: "2026-11-23"
+      CURRENCY: USD
+      OPENING_BALANCE: 42240000.0
+      CLOSING_BALANCE: 42350000.0
+      PROJECTED_BALANCE: 42640000.0
+      CLOSING_USD: 42350000.0
+      business_date: "2026-11-23"
+  example: TLQCP TCP-0001-20261123
+  see-also: [liquidity-account, cash-flow]
+  keywords: [treasury_liquidity, cash-position]
+  since: "0.1.0"
+match:
+  kind: cash-position
+  priority: 10
+title:
+  pill: Treasury and liquidity · Cash position
+  id: $.POSITION_ID
+  with: $.CURRENCY
+strip:
+  - {label: Value date, bind: $.VALUE_DATE, fmt: date, emphasis: true}
+  - {label: Currency, bind: $.CURRENCY}
+  - {label: Opening balance, bind: $.OPENING_BALANCE, fmt: amount2}
+  - {label: Closing balance, bind: $.CLOSING_BALANCE, fmt: amount2}
+  - {label: Projected balance, bind: $.PROJECTED_BALANCE, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: Cash position
+    columns:
+      - {label: Position id, bind: $.POSITION_ID}
+      - {label: Account id, bind: $.ACCOUNT_ID}
+      - {label: Value date, bind: $.VALUE_DATE}
+      - {label: Currency, bind: $.CURRENCY}
+      - {label: Opening balance, bind: $.OPENING_BALANCE}
+      - {label: Closing balance, bind: $.CLOSING_BALANCE}
+      - {label: Projected balance, bind: $.PROJECTED_BALANCE}
+      - {label: Closing usd, bind: $.CLOSING_USD}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

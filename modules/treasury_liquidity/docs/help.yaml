@@ -1,0 +1,16 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+sections:
+  - id: treasury_liquidity
+    title: Treasury and liquidity
+    pages:
+      - {title: "treasury_liquidity: the guide", file: GUIDE.md}
+      - {title: "treasury_liquidity: the tutorial", file: TUTORIAL.md}
+      - {title: "treasury_liquidity: the data guide", file: DATA_GUIDE.md}

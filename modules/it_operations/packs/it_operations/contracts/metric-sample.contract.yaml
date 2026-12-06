@@ -1,0 +1,121 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: metric-sample
+mnemonic: MET
+pack: it_operations
+version: '1.0'
+class: fundamental
+status: active
+title: Metric sample
+description: One measured value of one metric of one host at one time.
+source: A Drishti cluster's own metrics; customer monitoring, ticketing, change and billing exports; a synthetic generator
+grain: One row per host, metric and timestamp.
+key:
+- HOST_ID
+- METRIC
+- TS_UTC
+id-pattern:
+- ^MET-
+dated-by: business_date
+cadence:
+  frequency: intraday
+  due: hourly micro-batches
+binding-hint:
+  lake-table: ops.metric-sample
+  test-data:
+  - data/testdata/ops/metric-sample
+fields:
+- name: ROW_ID
+  type: id
+  presence: required
+  description: 'The loader''s row id: MET-, host, metric and timestamp joined with hyphens.'
+  pattern: ^MET-
+  example: MET-APP-01-cpu_pct-20261130T120000Z
+- name: HOST_ID
+  type: id
+  presence: required
+  description: The host.
+  link: machine
+  example: HOST-APP-01
+- name: METRIC
+  type: text
+  presence: required
+  description: The metric (extensible).
+  enum: &id001
+  - cpu_pct
+  - heap_used_mb
+  - mem_used_mb
+  - disk_used_gb
+  - load_1m
+  - requests_per_s
+  - p95_latency_ms
+  example: cpu_pct
+- name: TS_UTC
+  type: timestamp
+  presence: required
+  description: When it was measured.
+  example: '2026-11-30T12:00:00Z'
+- name: VALUE
+  type: amount
+  presence: required
+  description: The value, in the metric's unit.
+  example: 41.5
+- name: UNIT
+  type: text
+  presence: required
+  description: The unit of VALUE.
+  enum: &id002
+  - pct
+  - mb
+  - gb
+  - count
+  - ms
+  example: pct
+- name: business_date
+  type: date
+  presence: required
+  description: The business date the row belongs to; the partition column of the lake table.
+  example: '2026-11-30'
+- name: source
+  type: text
+  presence: optional
+  description: Where the row came from (for example synthetic, or the customer's system).
+  example: synthetic
+links:
+- field: HOST_ID
+  kind: machine
+validation:
+- rule: required
+  fields:
+  - ROW_ID
+  - HOST_ID
+  - METRIC
+  - TS_UTC
+  - VALUE
+  - UNIT
+  - business_date
+- rule: unique
+  key:
+  - ROW_ID
+  per: business_date
+- rule: pattern
+  field: ROW_ID
+  pattern: ^MET-
+- rule: link
+  field: HOST_ID
+  kind: machine
+- rule: enum
+  field: METRIC
+  values: *id001
+- rule: enum
+  field: UNIT
+  values: *id002
+review:
+- Built from the module's DATA_GUIDE; check each field against the first real export before release.

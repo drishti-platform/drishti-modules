@@ -1,0 +1,81 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Public finance pack of the public_finance module: Government budgets, spending, debt and procurement awards from open-government sources, as published.
+pack: public_finance
+domain: public_finance
+version: 0.1.0
+code: PFN
+title: Public finance
+description: "Government budgets, spending, debt and procurement awards from open-government sources, as published"
+kinds:
+- jurisdiction
+- budget-line
+- spending
+- debt
+- award
+sutras: sutras
+mnemonics:
+  PFJU:
+    kind: jurisdiction
+    label: Jurisdiction
+  PFBL:
+    kind: budget-line
+    label: Budget line
+  PFSP:
+    kind: spending
+    label: Spending
+  PFDB:
+    kind: debt
+    label: Debt
+  PFAW:
+    kind: award
+    label: Award
+graph:
+  id-patterns:
+    - {pattern: ^PF-J-, kind: jurisdiction}
+    - {pattern: ^PF-BL-, kind: budget-line}
+    - {pattern: ^PF-SP-, kind: spending}
+    - {pattern: ^PF-DB-, kind: debt}
+    - {pattern: ^PF-AW-, kind: award}
+  fields:
+    COUNTRY_ISO2:
+      kind: country
+      label: Country Iso2
+    ADMIN1_ISO:
+      kind: admin1
+      label: Admin1 Iso
+    JURISDICTION_ID:
+      kind: jurisdiction
+      label: Jurisdiction Id
+    PLACE_COUNTRY_ISO2:
+      kind: country
+      label: Place Country Iso2
+    PLACE_ADMIN1_ISO:
+      kind: admin1
+      label: Place Admin1 Iso
+connectors:
+  public_finance_store:
+    plugin: delta
+    enabled: ${DRISHTI_LAKE_ENABLED:true}
+    kinds: [jurisdiction, budget-line, spending, debt, award]
+    settings:
+      layout:
+        jurisdiction: { search: true }
+        budget-line: { search: true }
+        spending: { search: true }
+        debt: { search: true }
+        award: { search: true }
+      lake: public_finance
+      lake-tables: public_finance.jurisdiction,public_finance.budget-line,public_finance.spending,public_finance.debt,public_finance.award
+      mode.jurisdiction: effective
+      mode.budget-line: effective
+      mode.spending: effective
+      mode.debt: effective
+      mode.award: effective

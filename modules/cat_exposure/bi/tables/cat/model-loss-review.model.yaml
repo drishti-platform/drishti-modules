@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: model-loss-review
+version: "1.0.0"
+title: Model loss review
+description: Supplied model losses by peril and return period.
+tags: [cat_exposure]
+tables:
+  ml:
+    table: bi.cat_cat_model_loss
+    role: fact
+measures:
+  Model loss (USD):
+    expr: sum(ml.LOSS_USD)
+    format: amount0
+    description: Sum of the supplied model losses.
+  Runs:
+    expr: count(ml)
+    description: How many loss rows.

@@ -1,0 +1,79 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: admission
+version: 1
+libraries: ["core@1"]
+description: One admission (pseudonymous).
+doc:
+  summary: One admission (pseudonymous).
+  description: "One admission (pseudonymous). One row per admission per business date, keyed by ADMISSION_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/admission/HOS-A-0000001, HOAD HOS-A-0000001]
+  category: Health
+  tags: [hospital_operations, admission, record]
+  use-when: "You have one one admission (pseudonymous) (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One admission record; the page reads ADMISSION_ID, PATIENT_REF, FACILITY_ID, WARD_ID, ADMIT_TS, DISCHARGE_TS, ADMIT_TYPE, AGE_BAND and more."
+    sample-row:
+      ADMISSION_ID: HOS-A-0000001
+      PATIENT_REF: P8a068a2c
+      FACILITY_ID: HOS-F-H01
+      WARD_ID: HOS-W-H01-W11
+      ADMIT_TS: "2026-12-01T18:05:00"
+      DISCHARGE_TS: "2026-12-07T12:05:00"
+      ADMIT_TYPE: TRANSFER
+      AGE_BAND: "0-17"
+      SEX: X
+      RESIDENCE_REGION: US-NY
+      DIAGNOSIS_GROUP: DIGESTIVE
+      LENGTH_OF_STAY_H: 138.0
+      business_date: "2026-12-01"
+  example: HOAD HOS-A-0000001
+  see-also: [facility, ward, bed-census]
+  keywords: [hospital_operations, admission]
+  since: "0.1.0"
+match:
+  kind: admission
+  priority: 10
+title:
+  pill: Health · One admission (pseudonymous)
+  id: $.ADMISSION_ID
+  with: $.ADMISSION_ID
+strip:
+  - {label: Admission id, bind: $.ADMISSION_ID, emphasis: true}
+  - {label: Facility id, bind: $.FACILITY_ID}
+  - {label: Ward id, bind: $.WARD_ID}
+  - {label: Admit ts, bind: $.ADMIT_TS}
+  - {label: Discharge ts, bind: $.DISCHARGE_TS}
+  - {label: Admit type, bind: $.ADMIT_TYPE}
+panels:
+  - id: detail
+    kind: kv
+    title: One admission (pseudonymous)
+    columns:
+      - {label: Admission id, bind: $.ADMISSION_ID}
+      - {label: Patient ref, bind: $.PATIENT_REF}
+      - {label: Facility id, bind: $.FACILITY_ID}
+      - {label: Ward id, bind: $.WARD_ID}
+      - {label: Admit ts, bind: $.ADMIT_TS}
+      - {label: Discharge ts, bind: $.DISCHARGE_TS}
+      - {label: Admit type, bind: $.ADMIT_TYPE}
+      - {label: Age band, bind: $.AGE_BAND}
+      - {label: Sex, bind: $.SEX}
+      - {label: Residence region, bind: $.RESIDENCE_REGION}
+      - {label: Diagnosis group, bind: $.DIAGNOSIS_GROUP}
+      - {label: Length of stay h, bind: $.LENGTH_OF_STAY_H}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

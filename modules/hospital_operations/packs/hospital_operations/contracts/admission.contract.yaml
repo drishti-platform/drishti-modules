@@ -1,0 +1,60 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: admission
+mnemonic: HOAD
+pack: hospital_operations
+version: "1.0"
+class: fundamental
+status: active
+title: One admission (pseudonymous)
+description: One admission (pseudonymous).
+source: "Synthetic generator (seeded); Public statistics, optional (for example NHS England waiting-time and bed-availability releases, Open Government Licence)"
+grain: "One row per admission per business date, keyed by ADMISSION_ID."
+key: [ADMISSION_ID]
+id-pattern: [^HOS-A-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: "daily (admissions of the business date; discharge updates arrive as a new dated row, never an update in place)"
+binding-hint:
+  lake-table: hospital.admission
+  partition: [business_date]
+  test-data: [data/testdata/hospital/admission]
+fields:
+  - {name: ADMISSION_ID, type: id, presence: required, description: HOS-A- + sequence, example: HOS-A-0000001, pattern: ^HOS-A-}
+  - {name: PATIENT_REF, type: id, presence: required, description: "pseudonymous token, stable per patient within the dataset", sensitivity: PII-pseudo, mask: hash}
+  - {name: FACILITY_ID, type: id, presence: required, description: link to facility, link: facility}
+  - {name: WARD_ID, type: id, presence: optional, description: link to ward, link: ward}
+  - {name: ADMIT_TS, type: timestamp, presence: required, description: admission time}
+  - {name: DISCHARGE_TS, type: timestamp, presence: optional, description: discharge time when known}
+  - {name: ADMIT_TYPE, type: text, presence: required, description: "EMERGENCY, ELECTIVE, TRANSFER, MATERNITY"}
+  - {name: AGE_BAND, type: text, presence: required, description: "0-17, 18-39, 40-64, 65-79, 80+; never an age or birth date", sensitivity: PII-pseudo, mask: band}
+  - {name: SEX, type: text, presence: optional, description: "F, M, X, U", sensitivity: PII-pseudo, mask: redact}
+  - {name: RESIDENCE_REGION, type: text, presence: optional, description: ADMIN1_ISO of residence; never a postcode, sensitivity: PII-pseudo, mask: region only}
+  - {name: DIAGNOSIS_GROUP, type: text, presence: optional, description: "broad group (for example CIRCULATORY, RESPIRATORY)", sensitivity: PII-pseudo, mask: redact}
+  - {name: LENGTH_OF_STAY_H, type: amount, presence: optional, description: "hours, derived when discharged (unit: hour)"}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: FACILITY_ID, kind: facility}
+  - {field: WARD_ID, kind: ward}
+validation:
+  - rule: required
+    fields: [ADMISSION_ID, PATIENT_REF, FACILITY_ID, ADMIT_TS, ADMIT_TYPE, AGE_BAND, business_date, source]
+  - rule: unique
+    key: [ADMISSION_ID, business_date]
+    per: business_date
+  - {rule: pattern, field: ADMISSION_ID, pattern: ^HOS-A-}
+  - {rule: link, field: FACILITY_ID, kind: facility}
+  - {rule: link, field: WARD_ID, kind: ward}
+notes: []
+review:
+  - sensitive columns are tagged in the DATA_GUIDE; masks are applied by the pack until the framework tag masks exist

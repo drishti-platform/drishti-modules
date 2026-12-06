@@ -124,7 +124,7 @@ A booked loss against a confirmed fraud event, as the finance system supplied it
 ## Joins to other modules
 
 - `fraud-event.LIST_ENTRY_REF` joins to `watchlist-entry` of `watchlists` by the supplied key (no name matching).
-- `CUSTOMER_REF` is an opaque hash; a site that holds the mapping may join it to the `party` kind of `reference-data`.
+- `CUSTOMER_REF` is an opaque hash; a site that holds the mapping may join it to the `party` kind of `reference_data`.
 - `COUNTRY_ISO2` joins to `geography.country`.
 
 ## Sources and refresh

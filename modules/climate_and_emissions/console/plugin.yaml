@@ -1,0 +1,44 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's pages: a Sutra page per function, under /m/climate_and_emissions/. The landing page is the module's Home (module.yaml landing).
+format: 2
+module: climate_and_emissions
+title: Climate and emissions
+routes:
+- id: clec
+  path: /climate_and_emissions/emission-country/{id}
+  sutra: climate_and_emissions/emission-country
+  function: CLEC
+  title: Country emissions
+- id: clea
+  path: /climate_and_emissions/emission-asset/{id}
+  sutra: climate_and_emissions/emission-asset
+  function: CLEA
+  title: Facility emissions
+- id: clhz
+  path: /climate_and_emissions/hazard-zone/{id}
+  sutra: climate_and_emissions/hazard-zone
+  function: CLHZ
+  title: Hazard zone
+- id: clco
+  path: /climate_and_emissions/corporate-emission/{id}
+  sutra: climate_and_emissions/corporate-emission
+  function: CLCO
+  title: Corporate emissions
+- id: clfe
+  path: /climate_and_emissions/financed-emission/{id}
+  sutra: climate_and_emissions/financed-emission
+  function: CLFE
+  title: Financed emissions
+home:
+  cards:
+  - {title: "Climate and emissions", route: clec, cmd: "CLEC"}
+api:                         # the endpoints its pages may call at /m/climate_and_emissions/api/..., forwarded to /api/v1/climate_and_emissions/... as the person; this module has no server part, so none
+  proxy: []

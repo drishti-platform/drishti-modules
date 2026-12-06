@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.supply_chain_node
+version: 1.0.0
+title: "Supply chain: Network node"
+description: "A plant, warehouse, store, port or site of the network."
+endorsement: draft
+tags: [supply_chain, node]
+from: { kind: node }
+columns:
+  NODE_ID: { path: "$.NODE_ID", type: string }
+  NAME: { path: "$.NAME", type: string }
+  NODE_TYPE: { path: "$.NODE_TYPE", type: string }
+  COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
+  ADMIN1_ISO: { path: "$.ADMIN1_ISO", type: string }
+  CITY_ID: { path: "$.CITY_ID", type: string }
+  LAT: { path: "$.LAT", type: decimal, format: amount2 }
+  LON: { path: "$.LON", type: decimal, format: amount2 }
+  TZ_NAME: { path: "$.TZ_NAME", type: string }
+  UNLOCODE: { path: "$.UNLOCODE", type: string }
+refresh: { on-load: true }
+materialize: on-load

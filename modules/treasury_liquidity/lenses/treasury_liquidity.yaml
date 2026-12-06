@@ -1,0 +1,28 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+edition: treasury_liquidity
+title: Drishti Treasury
+description: "Cash, funding, the liquidity ladder, the HQLA buffer and the LCR and NSFR as the treasury systems supply them. Nothing is modelled here"
+menus:
+  top: [treasury, views, bi, admin, help]
+  views: [terminal, search, forms, functions, datamap, data, reports]
+  help: [help-centre, knowledge, about]
+  footer: [help, about, release-notes]
+  placeholder: "TLQAC <account id>, TLQCP <position id>, TLQRT <ratio id>  then <GO>"
+home:
+  home: treasury_liquidity
+  sections:
+    stats: off
+    grammar: off
+    pipeline: off
+    capabilities: off
+    views: off
+quality:
+  stale-days: 3

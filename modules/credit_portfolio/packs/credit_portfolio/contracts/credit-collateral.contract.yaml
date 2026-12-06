@@ -1,0 +1,59 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: credit-collateral
+mnemonic: CRPCL
+pack: credit_portfolio
+version: "1.0"
+class: fundamental
+status: active
+title: Credit collateral
+description: "A piece of collateral or a guarantee securing a facility, with the value as appraised and supplied."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
+grain: "One row per credit collateral per business date, keyed by COLLATERAL_ID."
+key: [COLLATERAL_ID]
+id-pattern: [^CCL-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: credit.credit-collateral
+  partition: [business_date]
+  test-data: [data/testdata/credit/credit-collateral]
+fields:
+  - {name: COLLATERAL_ID, type: id, presence: required, description: "Collateral id: CCL- and a number", example: CCL-00001, pattern: ^CCL-}
+  - {name: FACILITY_ID, type: id, presence: required, description: The facility it secures (link to credit-facility), example: CFC-00003, link: credit-facility}
+  - name: COLLATERAL_TYPE
+    type: text
+    presence: required
+    description: "REAL_ESTATE, CASH, SECURITIES, GUARANTEE or EQUIPMENT (one of REAL_ESTATE, CASH, SECURITIES, GUARANTEE, EQUIPMENT)"
+    example: GUARANTEE
+    enum: [REAL_ESTATE, CASH, SECURITIES, GUARANTEE, EQUIPMENT]
+  - {name: VALUE_USD, type: amount, presence: required, unit: USD, description: The appraised value in US dollars as supplied, example: 7650180.87}
+  - {name: VALUATION_DATE, type: date, presence: required, description: Date of the appraisal, example: "2026-11-23"}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: FACILITY_ID, kind: credit-facility}
+validation:
+  - rule: required
+    fields: [COLLATERAL_ID, FACILITY_ID, COLLATERAL_TYPE, VALUE_USD, VALUATION_DATE, business_date, source]
+  - rule: unique
+    key: [COLLATERAL_ID]
+    per: business_date
+  - {rule: pattern, field: COLLATERAL_ID, pattern: ^CCL-}
+  - rule: enum
+    field: COLLATERAL_TYPE
+    values: [REAL_ESTATE, CASH, SECURITIES, GUARANTEE, EQUIPMENT]
+  - {rule: link, field: FACILITY_ID, kind: credit-facility}
+  - {rule: range, field: VALUE_USD, min: 0}
+notes: []
+review: []

@@ -1,0 +1,56 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: power-load
+mnemonic: PLOAD
+pack: energy_markets
+version: "1.0"
+class: fundamental
+status: active
+title: Power load
+description: "Hourly demand in an operator area with the operator's own day-ahead forecast beside it."
+source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/generate_data.py)"
+grain: "One row per area, delivery date and hour ending."
+key: [AREA_ID, DELIVERY_DATE, HOUR_ENDING]
+id-pattern: [^LOAD-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily after publication
+binding-hint:
+  lake-table: energy.power-load
+  partition: [business_date]
+  test-data: [data/testdata/energy/power-load]
+fields:
+  - {name: LOAD_ID, type: id, presence: required, description: LOAD- + area + date + hour, example: LOAD-ERCOT-20261206-07, pattern: ^LOAD-}
+  - {name: AREA_ID, type: text, presence: required, description: "operator area; the area's hub row if any", example: ERCOT}
+  - {name: HUB_ID, type: id, presence: optional, description: "operator area; the area's hub row if any", link: energy-hub}
+  - {name: DELIVERY_DATE, type: date, presence: required, description: as above}
+  - {name: HOUR_ENDING, type: integer, presence: required, description: as above}
+  - {name: TS_UTC, type: timestamp, presence: required, description: as above}
+  - {name: LOAD_MW, type: amount, presence: optional, description: actual demand in MW (null while not yet published)}
+  - {name: FORECAST_MW, type: amount, presence: optional, description: "the operator's own day-ahead forecast"}
+  - {name: FORECAST_AS_OF, type: timestamp, presence: optional, description: when that forecast was published}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: HUB_ID, kind: energy-hub}
+validation:
+  - rule: required
+    fields: [LOAD_ID, AREA_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, business_date, source]
+  - rule: unique
+    key: [AREA_ID, DELIVERY_DATE, HOUR_ENDING]
+    per: business_date
+  - {rule: pattern, field: LOAD_ID, pattern: ^LOAD-}
+  - {rule: link, field: HUB_ID, kind: energy-hub}
+  - {rule: range, field: HOUR_ENDING, min: 1, max: 25}
+  - {rule: range, field: LOAD_MW, min: 0}
+notes: []
+review: []

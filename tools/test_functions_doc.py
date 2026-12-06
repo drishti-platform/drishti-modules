@@ -31,7 +31,7 @@ def test_docs_are_in_step_with_the_code(mid: str, capsys) -> None:
 
 
 def test_the_generator_sees_the_modules() -> None:
-    assert "energy-analytics-py" in IDS and "retail-sales" in IDS and "it-operations" in IDS
+    assert "energy_analytics_py" in IDS and "retail_sales" in IDS and "it_operations" in IDS
 
 
 def test_python_functions_are_read_from_functions_py(tmp_path, monkeypatch) -> None:

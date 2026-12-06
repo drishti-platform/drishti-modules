@@ -1,0 +1,33 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  treasury_liquidity:
+    page: treasury_liquidity.md
+    title: Treasury and liquidity
+terms:
+  - term: LCR
+    domain: treasury_liquidity
+    meaning: "Liquidity coverage ratio: high-quality liquid assets over net cash outflows over 30 days, as the reporting system supplies it."
+    synonyms: [liquidity coverage ratio]
+    command: TLQRT
+  - term: NSFR
+    domain: treasury_liquidity
+    meaning: "Net stable funding ratio: available over required stable funding."
+    synonyms: [net stable funding ratio]
+    command: TLQRT
+  - {term: HQLA, domain: treasury_liquidity, meaning: High-quality liquid assets., command: TLQHQ}
+  - term: Ladder
+    domain: treasury_liquidity
+    meaning: Cash inflows and outflows by time bucket.
+    synonyms: [liquidity ladder, maturity ladder]
+    command: TLQLD
+  - {term: Nostro, domain: treasury_liquidity, meaning: An account a bank holds with another bank in a foreign currency., command: TLQAC}
+  - {term: Haircut, domain: treasury_liquidity, meaning: "A reduction applied to an asset's market value for liquidity purposes, as supplied."}
+  - {term: Value date, domain: treasury_liquidity, meaning: The date a cash movement takes effect.}

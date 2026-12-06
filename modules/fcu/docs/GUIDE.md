@@ -32,7 +32,7 @@ python tools/drishti.py module install --file fcu-0.1.0.dmod
 python tools/drishti.py module list
 ```
 
-`aml`, `fraud`, `reference-data`, `watchlists` are optional: with them installed the joins work; without them those features are off and say which data was not found.
+`aml`, `fraud`, `reference_data`, `watchlists` are optional: with them installed the joins work; without them those features are off and say which data was not found.
 
 ## 3. Enable per user
 
@@ -146,7 +146,7 @@ python tools/drishti.py fcu tally fcu-investigation --by INVESTIGATION_TYPE --su
 
 <!-- commands:end -->
 
-**Rachana:** its functions are the calc functions above; subjects join to reference-data parties: `join fcu-subject to reference-data.party on PARTY_REF`.
+**Rachana:** its functions are the calc functions above; subjects join to reference_data parties: `join fcu-subject to reference_data.party on PARTY_REF`.
 
 **API** (console proxy rules in `console/plugin.yaml`; no server part, so they reach the framework's generic record API):
 

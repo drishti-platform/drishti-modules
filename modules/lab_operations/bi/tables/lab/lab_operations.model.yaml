@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: lab_operations
+version: "1.0.0"
+title: Lab operations
+description: "Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional."
+tags: [lab_operations]
+tables:
+  instrument:
+    table: bi.lab_instrument
+    role: dimension
+  assay:
+    table: bi.lab_assay
+    role: dimension
+  sample:
+    table: bi.lab_sample
+    role: fact
+  run:
+    table: bi.lab_run
+    role: fact
+  qc_result:
+    table: bi.lab_qc_result
+    role: fact
+measures:
+  Samples:
+    expr: count(sample)
+    description: How many samples.
+  Runs:
+    expr: count(run)
+    description: How many runs.
+  Samples in runs:
+    expr: sum(run.SAMPLE_COUNT)
+    format: amount0
+    description: Samples in the runs.
+  QC results:
+    expr: count(qc_result)
+    description: How many QC measurements.

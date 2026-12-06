@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 1
+id: compliance_controls
+version: "0.1.0"
+title: Compliance controls
+about: "Obligations, controls, control tests, attestations, findings and evidence references"
+domain: compliance
+origin: first-party
+publisher:
+  id: drishti
+  name: Ashutosh Sinha
+licence:
+  feature: compliance_controls
+kernel: ">=0.2 <1.0"
+rachana: ">=1.0"
+contracts: ">=1.0"
+plugin-api: ">=2.0"
+elements: ">=3.6 <4"
+landing: "home:compliance_controls"
+requires:
+  optional:
+    aml: ">=0.1 <1"
+    fcu: ">=0.1 <1"
+provides:
+  kinds:
+    compliance_controls: [cc-obligation, cc-control, cc-test, cc-finding, cc-attestation, cc-evidence]
+packs:
+  folder: packs
+  list: [compliance_controls]
+data:
+  needs: data/needs.yaml
+java:
+  jars:
+  - compliance_controls.jar
+  lib: []
+  entry: com.ash.drishti.modules.compliance_controls.ComplianceControlsModule
+  spring:
+  - com.ash.drishti.modules.compliance_controls.ModuleConfig
+console:
+  plugin: console/plugin.yaml
+  pivot-presets: console/pivot-presets.yaml
+functions:
+  - {word: CMPOB}
+  - {word: CMPCT}
+  - {word: CMPTS}
+  - {word: CMPFN}
+  - {word: CMPAT}
+  - {word: CMPEV}
+cli: [cli/compliance_controls_cli.py]
+lenses: lenses/compliance_controls.yaml
+home:
+  home: compliance_controls
+  file: homes/compliance_controls.home.yaml
+docs:
+  readme: README.md
+  help: docs/help.yaml
+  guides: [docs/GUIDE.md, docs/DATA_GUIDE.md]
+  tutorials: [docs/TUTORIAL.md]
+  knowledge: docs/knowledge/compliance_controls.md
+  glossary: docs/knowledge/glossary.yaml
+resources:
+  memory-mb: 64

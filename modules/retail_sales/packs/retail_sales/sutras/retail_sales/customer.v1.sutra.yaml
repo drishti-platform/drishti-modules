@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# One page per record of this kind; edit here (hand-written, not generated).
+rachana: 1.3
+sutra: customer
+version: 1
+description: A pseudonymous customer. No names, addresses or contact data exist in this kind.
+doc:
+  summary: A pseudonymous customer. No names, addresses or contact data exist in this kind.
+  description: 'A pseudonymous customer. No names, addresses or contact data exist in this kind. One page per record of the customer kind: a strip
+    of its main fields, every field, where it came from and the entities it links to.'
+  params: {}
+  emits: []
+  expects: []
+  examples:
+  - /v/customer/RCUS-000001
+  - RCUS RCUS-000001
+  category: Retail sales
+  tags:
+  - customer
+  - retail_sales
+  use-when: You have one customer (its id, or a link from another screen) and want to read it in full.
+  avoid-when: 'You want many records side by side: use the BI model or the pivot; this page shows one.'
+  data:
+    in-words: One customer record (kind customer).
+    sample-row: {}
+  example: RCUS RCUS-000001
+  see-also: []
+  keywords:
+  - customer
+  - customer
+  - retail_sales
+  since: 0.1.0
+match:
+  kind: customer
+  priority: 10
+title:
+  pill: Retail sales · Customer
+  id: $.CUSTOMER_ID
+strip:
+- label: Customer id
+  bind: $.CUSTOMER_ID
+- label: Loyalty tier
+  bind: $.LOYALTY_TIER
+- label: Joined on
+  bind: $.JOINED_ON
+  fmt: date
+- label: Home store id
+  bind: $.HOME_STORE_ID
+- label: Age band
+  bind: $.AGE_BAND
+panels:
+- use: field-list@1
+  with:
+    id: fields
+    title: Fields
+    key: F2
+    rows: $
+- use: data-provenance@1
+- use: linked-entities@1
+keys:
+  F8: impact
+  F9: raw

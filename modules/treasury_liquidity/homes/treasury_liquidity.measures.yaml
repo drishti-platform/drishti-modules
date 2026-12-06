@@ -1,0 +1,34 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+home: treasury_liquidity
+reference:
+  cut-off: "17:00"
+  zone: site
+  day: previous-business-day
+kpis:
+  - {label: Tables tracked, engine: platform, measure: KINDS, fmt: count, open: LOADS}
+  - {label: Tables behind, engine: platform, measure: KINDS_BEHIND, of: KINDS, fmt: count, open: LOADS}
+  - {label: Loads today, engine: platform, measure: LOADS_TODAY, fmt: count, open: LOADS}
+  - {label: Failed today, engine: platform, measure: LOADS_FAILED, fmt: count, open: LOADS}
+follow: []
+events: [load]
+exceptions:
+  - {when: load-failed, severity: high, text: "{subject} failed the load check", open: LOADS}
+  - {when: kind-gap, severity: low, text: "{subject} misses {value} business days", open: "LOADS {subject}"}
+  - {when: kind-behind, severity: low, text: "{subject} is {value} business days behind", open: "LOADS {subject}"}
+mnemonics:
+  - {mnemonic: TLQAC, about: Treasury account}
+  - {mnemonic: TLQCP, about: Cash position}
+  - {mnemonic: TLQCF, about: Cash flow}
+  - {mnemonic: TLQFN, about: Funding instrument}
+  - {mnemonic: TLQLD, about: Liquidity ladder bucket}
+  - {mnemonic: TLQHQ, about: HQLA holding}
+  - {mnemonic: TLQRT, about: Regulatory ratio}
+  - {mnemonic: LOADS, about: Data loads and their state}

@@ -1,0 +1,117 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: promotion
+mnemonic: RPRM
+pack: retail_sales
+version: '1.0'
+class: fundamental
+status: active
+title: Promotion
+description: A promotion and what it applies to.
+source: Synthetic generator (seeded); a customer's till and stock exports in the same shape
+grain: One row per promotion per dated snapshot, keyed by PROMO_ID.
+key: &id001
+- PROMO_ID
+id-pattern:
+- ^RPRM-\d+$
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: nightly
+binding-hint:
+  lake-table: retail.promotion
+  test-data:
+  - data/testdata/retail/promotion
+fields:
+- name: PROMO_ID
+  type: id
+  presence: required
+  description: 'The record''s id: RPRM- and digits.'
+  pattern: ^RPRM-\d+$
+  example: RPRM-0031
+- name: NAME
+  type: text
+  presence: required
+  description: The promotion's name.
+  example: Dairy 10% off
+- name: MECHANIC
+  type: text
+  presence: required
+  description: How it works.
+  enum: &id002
+  - percent_off
+  - multibuy
+  - price_cut
+  - coupon
+  example: percent_off
+- name: DISCOUNT_PCT
+  type: amount
+  presence: optional
+  description: Discount, as a percentage.
+  unit: percent
+  example: 10.0
+- name: START_DATE
+  type: date
+  presence: required
+  description: First day.
+  example: '2026-11-24'
+- name: END_DATE
+  type: date
+  presence: required
+  description: Last day.
+  example: '2026-11-30'
+- name: SCOPE_TYPE
+  type: text
+  presence: required
+  description: What SCOPE_REF lists.
+  enum: &id003
+  - sku
+  - category
+  - store_group
+  example: category
+- name: SCOPE_REF
+  type: record list
+  presence: required
+  description: 'The SKUs, categories or stores it applies to: a list of {REF}.'
+- name: business_date
+  type: date
+  presence: required
+  description: The business date the row belongs to; the partition column of the lake table.
+  example: '2026-11-30'
+- name: source
+  type: text
+  presence: optional
+  description: Where the row came from (for example synthetic, or the customer's system).
+  example: synthetic
+validation:
+- rule: required
+  fields:
+  - PROMO_ID
+  - NAME
+  - MECHANIC
+  - START_DATE
+  - END_DATE
+  - SCOPE_TYPE
+  - SCOPE_REF
+  - business_date
+- rule: unique
+  key: *id001
+  per: business_date
+- rule: pattern
+  field: PROMO_ID
+  pattern: ^RPRM-\d+$
+- rule: enum
+  field: MECHANIC
+  values: *id002
+- rule: enum
+  field: SCOPE_TYPE
+  values: *id003
+review:
+- Built from the module's DATA_GUIDE; check each field against the first real export before release.

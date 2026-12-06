@@ -1,0 +1,68 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: cat-model-loss
+mnemonic: CATML
+pack: cat_exposure
+version: "1.0"
+class: fundamental
+status: active
+title: Model loss
+description: "A loss at a return period as a catastrophe model produced it elsewhere and supplied it; shown, never modelled here."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
+grain: "One row per model loss per business date, keyed by MODEL_LOSS_ID."
+key: [MODEL_LOSS_ID]
+id-pattern: [^CML-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: cat.cat-model-loss
+  partition: [business_date]
+  test-data: [data/testdata/cat/cat-model-loss]
+fields:
+  - {name: MODEL_LOSS_ID, type: id, presence: required, description: "Model loss id: CML- and a number", example: CML-00001, pattern: ^CML-}
+  - {name: PORTFOLIO, type: text, presence: required, description: The portfolio the run covered, example: ALL}
+  - name: PERIL
+    type: text
+    presence: required
+    description: "The peril (one of FLOOD, EARTHQUAKE, WINDSTORM, WILDFIRE, HAIL)"
+    example: FLOOD
+    enum: [FLOOD, EARTHQUAKE, WINDSTORM, WILDFIRE, HAIL]
+  - {name: MODEL_NAME, type: text, presence: required, description: The catastrophe model that produced it, example: cat-model-a}
+  - {name: RETURN_PERIOD_YEARS, type: integer, presence: required, description: The return period in years, example: 10}
+  - {name: LOSS_USD, type: amount, presence: required, unit: USD, description: The modelled loss in US dollars as supplied, example: 13711568.84}
+  - {name: RUN_DATE, type: date, presence: required, description: Date of the model run, example: "2026-12-04"}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields:
+      - MODEL_LOSS_ID
+      - PORTFOLIO
+      - PERIL
+      - MODEL_NAME
+      - RETURN_PERIOD_YEARS
+      - LOSS_USD
+      - RUN_DATE
+      - business_date
+      - source
+  - rule: unique
+    key: [MODEL_LOSS_ID]
+    per: business_date
+  - {rule: pattern, field: MODEL_LOSS_ID, pattern: ^CML-}
+  - rule: enum
+    field: PERIL
+    values: [FLOOD, EARTHQUAKE, WINDSTORM, WILDFIRE, HAIL]
+  - {rule: range, field: RETURN_PERIOD_YEARS, min: 1}
+  - {rule: range, field: LOSS_USD, min: 0}
+notes: []
+review: []

@@ -49,7 +49,7 @@ A person, entity, account or device involved in an investigation, with its role.
 | ROLE | code | R | SUBJECT, WITNESS, VICTIM or ASSOCIATE (one of `SUBJECT`, `WITNESS`, `VICTIM`, `ASSOCIATE`) |
 | IDENTIFIER_TYPE | code | R | NATIONAL_ID, LEI, ACCOUNT or DEVICE_ID (one of `NATIONAL_ID`, `LEI`, `ACCOUNT`, `DEVICE_ID`) |
 | IDENTIFIER_VALUE | text | R | The identifier (hashed in the sample; masked for readers) (personal, masked by default (hash)) |
-| PARTY_REF | id | O | Link to the reference-data party (optional module) |
+| PARTY_REF | id | O | Link to the reference_data party (optional module) |
 
 ## fcu-entity-link (key LINK_ID; id `FLK-<...>`; business_date; every view audited)
 
@@ -145,7 +145,7 @@ Rules checked by `verify`: four eyes: the approver must differ from the preparer
 ## Joins to other modules
 
 - `fcu-investigation.SOURCE_REF` holds the id of the originating `aml-case` or `fraud-alert` (supplied; the join works when those modules are installed).
-- `fcu-subject.PARTY_REF` joins to the `party` kind of `reference-data`; a subject's `IDENTIFIER_VALUE` joins to a `watchlists` identifier by exact key.
+- `fcu-subject.PARTY_REF` joins to the `party` kind of `reference_data`; a subject's `IDENTIFIER_VALUE` joins to a `watchlists` identifier by exact key.
 - Links form the graph: `FROM_SUBJECT_ID` and `TO_SUBJECT_ID` are ids of `fcu-subject`, shown by the framework's entity-link view.
 
 ## Sources and refresh

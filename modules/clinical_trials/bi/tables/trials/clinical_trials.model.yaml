@@ -1,0 +1,47 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: clinical_trials
+version: "1.0.0"
+title: Clinical trials
+description: "Trial registry (ClinicalTrials.gov public data), sites, arms, and a sponsor's own enrolment as supplied."
+tags: [clinical_trials]
+tables:
+  study:
+    table: bi.trials_study
+    role: dimension
+  site:
+    table: bi.trials_site
+    role: dimension
+  arm:
+    table: bi.trials_arm
+    role: dimension
+  enrolment:
+    table: bi.trials_enrolment
+    role: fact
+measures:
+  Studies:
+    expr: count(study)
+    description: How many registered studies.
+  Sites:
+    expr: count(site)
+    description: How many study sites.
+  Enrolled:
+    expr: sum(enrolment.ENROLLED)
+    format: amount0
+    description: "Cumulative enrolled, as the sponsor supplied it."
+  Site target:
+    expr: sum(enrolment.SITE_TARGET)
+    format: amount0
+    description: Site targets as supplied.
+  Enrolment %:
+    expr: "ratio(sum(enrolment.ENROLLED), sum(enrolment.SITE_TARGET))"
+    format: pc2
+    description: "Enrolled over target, both as supplied."

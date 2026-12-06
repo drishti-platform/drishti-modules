@@ -1,0 +1,65 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: arm
+version: 1
+libraries: ["core@1"]
+description: An arm of a study with its interventions.
+doc:
+  summary: An arm of a study with its interventions.
+  description: "An arm of a study with its interventions. One row per arm per business date, keyed by ARM_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/arm/TRL-A-NCT10000000-01, CTAR TRL-A-NCT10000000-01]
+  category: Health
+  tags: [clinical_trials, arm, record]
+  use-when: "You have one an arm of a study with its interventions (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One arm record; the page reads ARM_ID, NCT_ID, ARM_LABEL, ARM_TYPE, INTERVENTIONS, ARM_ENROLMENT_TARGET and more."
+    sample-row:
+      ARM_ID: TRL-A-NCT10000000-01
+      NCT_ID: NCT10000000
+      ARM_LABEL: Experimental
+      ARM_TYPE: EXPERIMENTAL
+      INTERVENTIONS:
+        - {type: DRUG, name: Synthetic Experimental}
+      business_date: "2026-12-01"
+  example: CTAR TRL-A-NCT10000000-01
+  see-also: [study, site, enrolment]
+  keywords: [clinical_trials, arm]
+  since: "0.1.0"
+match:
+  kind: arm
+  priority: 10
+title:
+  pill: Health · An arm of a study with its interventions
+  id: $.ARM_ID
+  with: $.ARM_LABEL
+strip:
+  - {label: Arm id, bind: $.ARM_ID, emphasis: true}
+  - {label: Nct id, bind: $.NCT_ID}
+  - {label: Arm label, bind: $.ARM_LABEL}
+  - {label: Arm type, bind: $.ARM_TYPE}
+  - {label: Arm enrolment target, bind: $.ARM_ENROLMENT_TARGET}
+panels:
+  - id: detail
+    kind: kv
+    title: An arm of a study with its interventions
+    columns:
+      - {label: Arm id, bind: $.ARM_ID}
+      - {label: Nct id, bind: $.NCT_ID}
+      - {label: Arm label, bind: $.ARM_LABEL}
+      - {label: Arm type, bind: $.ARM_TYPE}
+      - {label: Arm enrolment target, bind: $.ARM_ENROLMENT_TARGET}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

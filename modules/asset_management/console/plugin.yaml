@@ -1,0 +1,106 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: asset_management
+title: Asset management
+routes:
+  - {id: amgbm, path: "/asset_management/am-benchmark/{id}", sutra: asset_management/am-benchmark, function: AMGBM, title: Benchmark}
+  - {id: amgfd, path: "/asset_management/am-fund/{id}", sutra: asset_management/am-fund, function: AMGFD, title: Fund}
+  - {id: amghd, path: "/asset_management/am-holding/{id}", sutra: asset_management/am-holding, function: AMGHD, title: Holding}
+  - {id: amgbc, path: "/asset_management/am-benchmark-constituent/{id}", sutra: asset_management/am-benchmark-constituent, function: AMGBC, title: Benchmark constituent}
+  - {id: amgex, path: "/asset_management/am-exposure/{id}", sutra: asset_management/am-exposure, function: AMGEX, title: Exposure breakdown}
+  - {id: amglt, path: "/asset_management/am-lookthrough/{id}", sutra: asset_management/am-lookthrough, function: AMGLT, title: Look-through link}
+  - {id: amgnv, path: "/asset_management/am-nav/{id}", sutra: asset_management/am-nav, function: AMGNV, title: Net asset value}
+  - {id: amgpf, path: "/asset_management/am-performance/{id}", sutra: asset_management/am-performance, function: AMGPF, title: Performance}
+menus:
+  - menu: assets
+    label: Benchmark
+    route: amgbm
+    params:
+      id: ABM-001
+    icon: pie-chart
+    desc: "A reference index a fund is measured against, with its provider and currency."
+  - menu: assets
+    label: Fund
+    route: amgfd
+    params:
+      id: AFD-0001
+    icon: pie-chart
+    desc: "A fund or mandate with its strategy, base currency, domicile, benchmark and manager."
+  - menu: assets
+    label: Holding
+    route: amghd
+    params:
+      id: AHD-000001
+    icon: pie-chart
+    desc: A position of a fund at a business date with its market value and weight as the accounting system supplied them.
+  - menu: assets
+    label: Benchmark constituent
+    route: amgbc
+    params:
+      id: ABC-000001
+    icon: pie-chart
+    desc: A member of a benchmark with its weight as the index provider supplied it.
+  - menu: assets
+    label: Exposure breakdown
+    route: amgex
+    params:
+      id: AEX-000001
+    icon: pie-chart
+    desc: "A fund's weight by sector, country, asset class or currency, as the reporting system supplied it."
+  - menu: assets
+    label: Look-through link
+    route: amglt
+    params:
+      id: ALT-00001
+    icon: pie-chart
+    desc: "A fund that holds another fund, with the weight of the underlying fund in the parent."
+  - menu: assets
+    label: Net asset value
+    route: amgnv
+    params:
+      id: ANV-0001-20261123
+    icon: pie-chart
+    desc: "A fund's NAV, units and NAV per unit for a business date, as fund accounting supplied them."
+  - menu: assets
+    label: Performance
+    route: amgpf
+    params:
+      id: APF-000001
+    icon: pie-chart
+    desc: "A fund's return over a period against its benchmark's, as the performance system supplied it."
+home:
+  cards:
+    - title: Benchmark
+      route: amgbm
+      params:
+        id: ABM-001
+      cmd: AMGBM ABM-001
+    - title: Fund
+      route: amgfd
+      params:
+        id: AFD-0001
+      cmd: AMGFD AFD-0001
+    - title: Holding
+      route: amghd
+      params:
+        id: AHD-000001
+      cmd: AMGHD AHD-000001
+api:
+  prefix: views
+  proxy:
+    - "GET /am-benchmark/{id}"
+    - "GET /am-fund/{id}"
+    - "GET /am-holding/{id}"
+    - "GET /am-benchmark-constituent/{id}"
+    - "GET /am-exposure/{id}"
+    - "GET /am-lookthrough/{id}"
+    - "GET /am-nav/{id}"
+    - "GET /am-performance/{id}"

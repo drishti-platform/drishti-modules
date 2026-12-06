@@ -1,0 +1,63 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: energy_analytics_py
+format: delta
+defaults:
+  load-mode: overwrite-dates
+tables:
+  energy_analytics_py.price-profile:
+    uri: "${lake.root}/energy_analytics_py/price-profile"
+    format: delta
+    contract: "price-profile@1"
+    id: PROFILE_ID
+    promote: [HUB_ID, DELIVERY_DATE, PRICE_TYPE, AVG_PRICE, PEAK_PRICE, OFFPEAK_PRICE, HOURS_ABOVE]
+    retention: 400
+  energy_analytics_py.price-volatility:
+    uri: "${lake.root}/energy_analytics_py/price-volatility"
+    format: delta
+    contract: "price-volatility@1"
+    id: VOL_ID
+    promote: [HUB_ID, PRICE_TYPE, OBSERVATIONS, VOLATILITY]
+    retention: 400
+  energy_analytics_py.hub-correlation:
+    uri: "${lake.root}/energy_analytics_py/hub-correlation"
+    format: delta
+    contract: "hub-correlation@1"
+    id: CORR_ID
+    promote: [HUB_A, HUB_B, PRICE_TYPE, OBSERVATIONS, CORRELATION]
+    retention: 400
+  energy_analytics_py.price-duration:
+    uri: "${lake.root}/energy_analytics_py/price-duration"
+    format: delta
+    contract: "price-duration@1"
+    id: DUR_ID
+    promote: [HUB_ID, MONTH, PRICE_TYPE, PERCENTILE, PRICE]
+    retention: 400
+  energy_analytics_py.mix-share:
+    uri: "${lake.root}/energy_analytics_py/mix-share"
+    format: delta
+    contract: "mix-share@1"
+    id: MIX_ID
+    promote: [AREA_ID, DELIVERY_DATE, FUEL, SHARE_PCT, AREA_LOW_CARBON_SHARE_PCT]
+    retention: 400
+  energy_analytics_py.load-price-fit:
+    uri: "${lake.root}/energy_analytics_py/load-price-fit"
+    format: delta
+    contract: "load-price-fit@1"
+    id: FIT_ID
+    promote: [HUB_ID, MONTH, PRICE_TYPE, SLOPE, R_SQUARED]
+    retention: 400
+  energy_analytics_py.storage-band:
+    uri: "${lake.root}/energy_analytics_py/storage-band"
+    format: delta
+    contract: "storage-band@1"
+    id: BAND_ID
+    promote: [REGION, REPORT_DATE, WORKING_GAS_BCF, POSITION]
+    retention: 400

@@ -1,0 +1,111 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's pages (a Sutra page per kind, under /m/it_operations/), its menu entries, Home cards and the API calls its pages may make.
+format: 2
+module: it_operations
+title: IT operations
+routes:
+- id: svc
+  path: /it_operations/service/{id}
+  sutra: it_operations/service
+  function: SVC
+  title: Service
+- id: host
+  path: /it_operations/machine/{id}
+  sutra: it_operations/machine
+  function: HOST
+  title: Host
+- id: met
+  path: /it_operations/metric-sample/{id}
+  sutra: it_operations/metric-sample
+  function: MET
+  title: Metric sample
+- id: inc
+  path: /it_operations/incident/{id}
+  sutra: it_operations/incident
+  function: INC
+  title: Incident
+- id: chg
+  path: /it_operations/change/{id}
+  sutra: it_operations/change
+  function: CHG
+  title: Change
+- id: slo
+  path: /it_operations/slo/{id}
+  sutra: it_operations/slo
+  function: SLO
+  title: Service level objective
+- id: slor
+  path: /it_operations/slo-result/{id}
+  sutra: it_operations/slo-result
+  function: SLOR
+  title: SLO result
+- id: cost
+  path: /it_operations/cloud-cost/{id}
+  sutra: it_operations/cloud-cost
+  function: COST
+  title: Cloud cost
+- id: capo
+  path: /it_operations/capacity-observation/{id}
+  sutra: it_operations/capacity-observation
+  function: CAPO
+  title: Capacity observation
+- id: capp
+  path: /it_operations/capacity-plan/{id}
+  sutra: it_operations/capacity-plan
+  function: CAPP
+  title: Capacity plan
+menus:
+- menu: it_operations
+  label: Service
+  route: svc
+  params:
+    id: SVC-PAYMENTS
+  icon: diagram-3
+  desc: A business or technical service with its owner, tier and dependencies.
+- menu: it_operations
+  label: Incident
+  route: inc
+  params:
+    id: INC-10001
+  icon: exclamation-triangle
+  desc: An operational incident; one row per version.
+- menu: it_operations
+  label: Change
+  route: chg
+  params:
+    id: CHG-2001
+  icon: arrow-repeat
+  desc: A planned or emergency change; one row per version.
+- menu: it_operations
+  label: Service level objective
+  route: slo
+  params:
+    id: SLO-PAYMENTS-AVAIL
+  icon: speedometer2
+  desc: 'A target for a service: for example availability of 99.9 percent over 28 days.'
+home:
+  cards:
+  - title: Operations home
+    route: svc
+    params:
+      id: SVC-PAYMENTS
+    cmd: SVC SVC-PAYMENTS
+api:
+  proxy:
+  - GET /about
+  - GET /surface
+in-context:
+  /m/it_operations/machine/{id}: a host link from an operations page
+  /m/it_operations/metric-sample/{id}: a metric sample link from an operations page
+  /m/it_operations/slo-result/{id}: a slo result link from an operations page
+  /m/it_operations/cloud-cost/{id}: a cloud cost link from an operations page
+  /m/it_operations/capacity-observation/{id}: a capacity observation link from an operations page
+  /m/it_operations/capacity-plan/{id}: a capacity plan link from an operations page

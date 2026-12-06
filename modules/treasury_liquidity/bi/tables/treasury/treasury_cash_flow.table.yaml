@@ -1,0 +1,37 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.treasury_cash_flow
+version: "1.0.0"
+title: "Treasury and liquidity: Cash flow"
+description: "Cash flow: A cash movement on an account for a value date, with its category and settlement status."
+tags: [treasury_liquidity]
+from:
+  kind: cash-flow
+columns:
+  DIRECTION:
+    path: $.DIRECTION
+    type: string
+  CATEGORY:
+    path: $.CATEGORY
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  CURRENCY:
+    path: $.CURRENCY
+    type: string
+  AMOUNT_USD:
+    path: $.AMOUNT_USD
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

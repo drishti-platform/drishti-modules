@@ -1,0 +1,31 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.assets_am_lookthrough
+version: "1.0.0"
+title: "Asset management: Look-through link"
+description: "Look-through link: A fund that holds another fund, with the weight of the underlying fund in the parent."
+tags: [asset_management]
+from:
+  kind: am-lookthrough
+columns:
+  FUND_ID:
+    path: $.FUND_ID
+    type: string
+  UNDERLYING_FUND_ID:
+    path: $.UNDERLYING_FUND_ID
+    type: string
+  WEIGHT_PCT:
+    path: $.WEIGHT_PCT
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

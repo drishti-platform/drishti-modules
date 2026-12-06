@@ -1,0 +1,73 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: cat-accumulation
+mnemonic: CATAC
+pack: cat_exposure
+version: "1.0"
+class: fundamental
+status: active
+title: Zone accumulation
+description: "The sum of the supplied insured values in a zone against its capacity, as the accumulation system supplied it."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
+grain: "One row per zone accumulation per business date, keyed by ACCUMULATION_ID."
+key: [ACCUMULATION_ID]
+id-pattern: [^CAC-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: cat.cat-accumulation
+  partition: [business_date]
+  test-data: [data/testdata/cat/cat-accumulation]
+fields:
+  - {name: ACCUMULATION_ID, type: id, presence: required, description: "Accumulation id: CAC-, the zone number and the date", example: CAC-0001-20261123, pattern: ^CAC-}
+  - {name: AS_OF_DATE, type: date, presence: required, description: The business date, example: "2026-11-23"}
+  - {name: ZONE_ID, type: id, presence: required, description: The zone (link to cat-peril-zone), example: CZN-0001, link: cat-peril-zone}
+  - name: PERIL
+    type: text
+    presence: required
+    description: "The peril (one of FLOOD, EARTHQUAKE, WINDSTORM, WILDFIRE, HAIL)"
+    example: FLOOD
+    enum: [FLOOD, EARTHQUAKE, WINDSTORM, WILDFIRE, HAIL]
+  - {name: LOCATION_COUNT, type: integer, presence: required, description: Locations in the zone, example: 1}
+  - {name: TIV_USD, type: amount, presence: required, unit: USD, description: Sum of the supplied total insured values, example: 1820000.0}
+  - {name: CAPACITY_USD, type: amount, presence: required, unit: USD, description: The capacity or appetite for the zone as set by underwriting, example: 3225626.87}
+  - {name: UTILISATION_PCT, type: amount, presence: required, description: Accumulation over capacity in percent as supplied, example: 56.42}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: ZONE_ID, kind: cat-peril-zone}
+validation:
+  - rule: required
+    fields:
+      - ACCUMULATION_ID
+      - AS_OF_DATE
+      - ZONE_ID
+      - PERIL
+      - LOCATION_COUNT
+      - TIV_USD
+      - CAPACITY_USD
+      - UTILISATION_PCT
+      - business_date
+      - source
+  - rule: unique
+    key: [ACCUMULATION_ID]
+    per: business_date
+  - {rule: pattern, field: ACCUMULATION_ID, pattern: ^CAC-}
+  - rule: enum
+    field: PERIL
+    values: [FLOOD, EARTHQUAKE, WINDSTORM, WILDFIRE, HAIL]
+  - {rule: link, field: ZONE_ID, kind: cat-peril-zone}
+  - {rule: range, field: UTILISATION_PCT, min: 0}
+  - {rule: range, field: TIV_USD, min: 0}
+notes: []
+review: []

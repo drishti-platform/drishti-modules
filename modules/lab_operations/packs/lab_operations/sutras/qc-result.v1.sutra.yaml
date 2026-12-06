@@ -1,0 +1,77 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: qc-result
+version: 1
+libraries: ["core@1"]
+description: A quality-control measurement on a run.
+doc:
+  summary: A quality-control measurement on a run.
+  description: "A quality-control measurement on a run. One row per qc-result per business date, keyed by QC_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/qc-result/LAB-Q-0000001, LBQC LAB-Q-0000001]
+  category: Health
+  tags: [lab_operations, qc-result, record]
+  use-when: "You have one a quality-control measurement on a run (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One qc-result record; the page reads QC_ID, RUN_ID, INSTRUMENT_ID, ASSAY_CODE, CONTROL_LEVEL, MEASURED, TARGET, SD and more."
+    sample-row:
+      QC_ID: LAB-Q-0000001
+      RUN_ID: LAB-R-0000001
+      INSTRUMENT_ID: LAB-I-I16
+      ASSAY_CODE: GLU
+      CONTROL_LEVEL: LOW
+      MEASURED: 9.83
+      TARGET: 10.0
+      SD: 0.3
+      UNIT: mmol/L
+      Z_SCORE: -0.57
+      RESULT: PASS
+      business_date: "2026-12-01"
+  example: LBQC LAB-Q-0000001
+  see-also: [instrument, assay, sample]
+  keywords: [lab_operations, qc-result]
+  since: "0.1.0"
+match:
+  kind: qc-result
+  priority: 10
+title:
+  pill: Health · A quality-control measurement on a run
+  id: $.QC_ID
+  with: $.QC_ID
+strip:
+  - {label: Qc id, bind: $.QC_ID, emphasis: true}
+  - {label: Run id, bind: $.RUN_ID}
+  - {label: Instrument id, bind: $.INSTRUMENT_ID}
+  - {label: Assay code, bind: $.ASSAY_CODE}
+  - {label: Control level, bind: $.CONTROL_LEVEL}
+  - {label: Measured, bind: $.MEASURED}
+panels:
+  - id: detail
+    kind: kv
+    title: A quality-control measurement on a run
+    columns:
+      - {label: Qc id, bind: $.QC_ID}
+      - {label: Run id, bind: $.RUN_ID}
+      - {label: Instrument id, bind: $.INSTRUMENT_ID}
+      - {label: Assay code, bind: $.ASSAY_CODE}
+      - {label: Control level, bind: $.CONTROL_LEVEL}
+      - {label: Measured, bind: $.MEASURED}
+      - {label: Target, bind: $.TARGET}
+      - {label: Sd, bind: $.SD}
+      - {label: Unit, bind: $.UNIT}
+      - {label: Z score, bind: $.Z_SCORE}
+      - {label: Result, bind: $.RESULT}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

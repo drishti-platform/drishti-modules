@@ -10,7 +10,7 @@
 # What the module reads: kinds and contract ranges, never where they live (the site binds them).
 #   aml-case: kinds of the aml module (optional: the features that join to them say which data was not found)
 #   fraud-alert: kinds of the fraud module (optional: the features that join to them say which data was not found)
-#   party: kinds of the reference-data module (optional: the features that join to them say which data was not found)
+#   party: kinds of the reference_data module (optional: the features that join to them say which data was not found)
 #   watchlist-entry: kinds of the watchlists module (optional: the features that join to them say which data was not found)
 needs:
   - {kind: fcu-investigation, contract: ">=1.0 <2", required: false}

@@ -82,7 +82,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 - **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.
 - **Required modules:** none.
-- **Optional modules:** `fraud` (the alert behind a flag), `geography` (country joins), `reference-data` (parties); without them those joins are off and say which data was not found.
+- **Optional modules:** `fraud` (the alert behind a flag), `geography` (country joins), `reference_data` (parties); without them those joins are off and say which data was not found.
 
 ## Data sources
 

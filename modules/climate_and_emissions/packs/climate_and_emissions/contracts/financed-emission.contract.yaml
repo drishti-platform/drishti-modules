@@ -1,0 +1,102 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the financed-emission kind (command CLFE).
+kind: financed-emission
+mnemonic: CLFE
+pack: climate_and_emissions
+version: '1.0'
+class: transactional
+status: draft
+title: Financed emissions
+description: "Financed emissions of one exposure at a date; attribution and tonnes are supplied, never computed here."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per financed-emission per business date, keyed by FE_ID.
+key:
+- FE_ID
+id-pattern:
+- ^CLM-FE-
+dated-by: business_date
+cadence:
+  frequency: quarterly
+  due: review
+binding-hint:
+  lake-table: climate.financed-emission
+  test-data:
+  - data/testdata/climate/financed-emission
+fields:
+- name: FE_ID
+  type: id
+  presence: required
+  description: "CLM-FE- with portfolio, counterparty and as-of date."
+  example: "CLM-FE-CORP-BOOK-CP0000-2026-11-30"
+  pattern: "^CLM-FE-"
+- name: PORTFOLIO_ID
+  type: code
+  presence: required
+  description: "The customer portfolio or book."
+  example: "CORP-BOOK"
+- name: COUNTERPARTY_ID
+  type: id
+  presence: required
+  description: "The counterparty (a reference_data party when bound)."
+  example: "CP0000"
+  link: "party"
+- name: AS_OF
+  type: date
+  presence: required
+  description: "The position date."
+  example: "2026-11-30"
+- name: ASSET_CLASS
+  type: code
+  presence: required
+  description: "loans, bonds, equity, project-finance or mortgages."
+  example: "loans"
+- name: SECTOR
+  type: code
+  presence: optional
+  description: "Sector as supplied."
+  example: "power"
+- name: COUNTRY_ISO2
+  type: code
+  presence: optional
+  description: "Country."
+  example: "PL"
+  link: "country"
+- name: OUTSTANDING_AMOUNT
+  type: amount
+  presence: required
+  description: "The exposure, as supplied."
+  example: 32603952.0
+- name: CURRENCY
+  type: code
+  presence: required
+  description: "Currency of the exposure."
+  example: "USD"
+- name: ATTRIBUTION_FACTOR
+  type: amount
+  presence: optional
+  description: "Share of the counterparty emissions assigned to the lender, as supplied."
+  example: 0.0778
+- name: FINANCED_TCO2E
+  type: amount
+  presence: optional
+  description: "Financed emissions in tonnes CO2e, as supplied."
+  example: 51747.7
+  unit: "tCO2e"
+- name: DATA_QUALITY_SCORE
+  type: integer
+  presence: optional
+  description: "1 to 5, as supplied."
+  example: 5
+- name: METHOD_NOTE
+  type: text
+  presence: optional
+  description: "The customer method reference."
+  example: "synthetic"

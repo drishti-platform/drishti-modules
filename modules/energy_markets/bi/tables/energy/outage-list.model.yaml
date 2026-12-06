@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: outage-list
+version: "1.0.0"
+title: Outage list
+description: "Outages by area, fuel and type."
+tags: [energy_markets]
+tables:
+  outages:
+    table: bi.energy_outage
+    role: fact
+measures:
+  Outages:
+    expr: count(outages)
+    description: How many outage rows.
+  Outage MW:
+    expr: sum(outages.OUTAGE_MW)
+    format: amount0
+    description: "Capacity unavailable, MW."

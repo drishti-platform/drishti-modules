@@ -1,0 +1,120 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the award kind (command PFAW).
+kind: award
+mnemonic: PFAW
+pack: public_finance
+version: '1.0'
+class: transactional
+status: draft
+title: Award
+description: "A procurement or grant award, one row per original and per modification."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per award per business date, keyed by AWARD_KEY.
+key:
+- AWARD_KEY
+id-pattern:
+- ^PF-AW-
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: review
+binding-hint:
+  lake-table: public_finance.award
+  test-data:
+  - data/testdata/public_finance/award
+fields:
+- name: AWARD_KEY
+  type: id
+  presence: required
+  description: "PF-AW- with the award id and modification number."
+  example: "PF-AW-SYN-000000-0"
+  pattern: "^PF-AW-"
+- name: AWARD_ID
+  type: text
+  presence: required
+  description: "The source award id."
+  example: "SYN-000000"
+- name: MODIFICATION_NO
+  type: integer
+  presence: required
+  description: "0 for the original."
+  example: 0
+- name: JURISDICTION_ID
+  type: id
+  presence: required
+  description: "Jurisdiction."
+  example: "PF-J-CA-FED"
+  link: "jurisdiction"
+- name: AWARD_DATE
+  type: date
+  presence: required
+  description: "Award date."
+  example: "2025-02-19"
+- name: AWARD_YEAR
+  type: integer
+  presence: required
+  description: "Award year."
+  example: 2025
+- name: AGENCY_CODE
+  type: code
+  presence: required
+  description: "Buyer code."
+  example: "AGY-08"
+- name: AGENCY_NAME
+  type: text
+  presence: required
+  description: "Buyer name."
+  example: "Synthetic Agency 12"
+- name: AWARDEE_NAME
+  type: text
+  presence: required
+  description: "The organisation as published."
+  example: "Example Roadworks 49 Ltd"
+- name: AWARDEE_ID
+  type: text
+  presence: optional
+  description: "The source identifier as supplied."
+- name: AWARD_CLASS
+  type: code
+  presence: optional
+  description: "contract, grant, loan or other."
+  example: "contract"
+- name: PRODUCT_CODE
+  type: code
+  presence: optional
+  description: "NAICS, PSC or CPV code as published."
+  example: "621111"
+- name: DESCRIPTION
+  type: text
+  presence: optional
+  description: "Description."
+- name: PLACE_COUNTRY_ISO2
+  type: code
+  presence: optional
+  description: "Place of performance country."
+  example: "CA"
+  link: "country"
+- name: PLACE_ADMIN1_ISO
+  type: code
+  presence: optional
+  description: "Place of performance region."
+  example: "CA-QC"
+  link: "admin1"
+- name: AMOUNT
+  type: amount
+  presence: required
+  description: "As published."
+  example: 37156480.0
+- name: CURRENCY
+  type: code
+  presence: required
+  description: "Currency."
+  example: "CAD"

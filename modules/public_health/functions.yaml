@@ -1,0 +1,28 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The command catalogue of this module (docs/MODULE_STANDARD.md, section 4). The calc: and engines: sections are GENERATED from the code
+# (python tools/functions_doc.py <id>) and never edited; the other sections are authored.
+
+format: 1
+functions:
+  - {word: PHIN, about: "An indicator definition", opens: "kind:indicator"}
+  - {word: PHIV, about: "An indicator value for a place and period", opens: "kind:indicator-value"}
+  - {word: PHSC, about: "Weekly disease counts by region", opens: "kind:surveillance-count"}
+  - {word: PHVC, about: "Vaccination coverage by region and year", opens: "kind:vaccination"}
+pivot-words: [PHCASE, PHCOV]
+cli: {group: public_health, file: "cli/public_health_cli.py", commands: [kinds, lookup, build, verify]}
+api:
+  - "GET /m/public_health/api/<kind>/{id}"
+calc:
+  - {name: rate_per_100k, signature: "rate_per_100k(cases, population)", about: "cases per 100,000 people: cases / population * 100000; the population comes from the caller or an indicator; null when it is zero or either is missing", example: "rate_per_100k(CASES, population)", worked: "rate_per_100k(50, 200000) = 25", implemented-by: "java:com.ash.drishti.modules.public_health.PublicHealthFunctions"}
+  - {name: change_pct, signature: "change_pct(value, previous)", about: "relative change between two supplied values, in percent: (value - previous) / previous * 100; null when previous is zero or either is missing", example: "change_pct(VALUE, previous)", worked: "change_pct(110, 100) = 10", implemented-by: "java:com.ash.drishti.modules.public_health.PublicHealthFunctions"}
+tools:
+  - {name: phealth_indicator, about: "an indicator by country and period", access: read, calls: "GET /api/v1/views/{kind}/{id}", mask-sensitive: true}
+  - {name: phealth_cases, about: "weekly counts of a disease by region", access: read, calls: "GET /api/v1/views/{kind}/{id}", mask-sensitive: true}

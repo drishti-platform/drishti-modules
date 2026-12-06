@@ -1,0 +1,75 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: sample
+version: 1
+libraries: ["core@1"]
+description: A received sample (pseudonymous).
+doc:
+  summary: A received sample (pseudonymous).
+  description: "A received sample (pseudonymous). One row per sample per business date, keyed by SAMPLE_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/sample/LAB-S-0000001, LBSM LAB-S-0000001]
+  category: Health
+  tags: [lab_operations, sample, record]
+  use-when: "You have one a received sample (pseudonymous) (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One sample record; the page reads SAMPLE_ID, SUBJECT_REF, STUDY_REF, SAMPLE_TYPE, COLLECTED_DATE, RECEIVED_TS, PRIORITY, STATUS and more."
+    sample-row:
+      SAMPLE_ID: LAB-S-0000001
+      SUBJECT_REF: S18072e8c
+      STUDY_REF: null
+      SAMPLE_TYPE: URINE
+      COLLECTED_DATE: "2026-12-01"
+      RECEIVED_TS: "2026-12-01T18:13:00"
+      PRIORITY: STAT
+      STATUS: RECEIVED
+      REJECT_REASON: null
+      GENOMICS_SAMPLE_ID: null
+      business_date: "2026-12-01"
+  example: LBSM LAB-S-0000001
+  see-also: [instrument, assay, run]
+  keywords: [lab_operations, sample]
+  since: "0.1.0"
+match:
+  kind: sample
+  priority: 10
+title:
+  pill: Health · A received sample (pseudonymous)
+  id: $.SAMPLE_ID
+  with: $.SAMPLE_ID
+strip:
+  - {label: Sample id, bind: $.SAMPLE_ID, emphasis: true}
+  - {label: Study ref, bind: $.STUDY_REF}
+  - {label: Sample type, bind: $.SAMPLE_TYPE}
+  - {label: Collected date, bind: $.COLLECTED_DATE}
+  - {label: Received ts, bind: $.RECEIVED_TS}
+  - {label: Priority, bind: $.PRIORITY}
+panels:
+  - id: detail
+    kind: kv
+    title: A received sample (pseudonymous)
+    columns:
+      - {label: Sample id, bind: $.SAMPLE_ID}
+      - {label: Subject ref, bind: $.SUBJECT_REF}
+      - {label: Study ref, bind: $.STUDY_REF}
+      - {label: Sample type, bind: $.SAMPLE_TYPE}
+      - {label: Collected date, bind: $.COLLECTED_DATE}
+      - {label: Received ts, bind: $.RECEIVED_TS}
+      - {label: Priority, bind: $.PRIORITY}
+      - {label: Status, bind: $.STATUS}
+      - {label: Reject reason, bind: $.REJECT_REASON}
+      - {label: Genomics sample id, bind: $.GENOMICS_SAMPLE_ID}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

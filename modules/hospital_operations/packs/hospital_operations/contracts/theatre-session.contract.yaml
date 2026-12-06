@@ -1,0 +1,55 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: theatre-session
+mnemonic: HOTS
+pack: hospital_operations
+version: "1.0"
+class: fundamental
+status: active
+title: A scheduled theatre session
+description: A scheduled theatre session.
+source: "Synthetic generator (seeded); Public statistics, optional (for example NHS England waiting-time and bed-availability releases, Open Government Licence)"
+grain: "One row per theatre-session per business date, keyed by SESSION_ID."
+key: [SESSION_ID]
+id-pattern: [^HOS-S-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: daily
+binding-hint:
+  lake-table: hospital.theatre-session
+  partition: [business_date]
+  test-data: [data/testdata/hospital/theatre-session]
+fields:
+  - {name: SESSION_ID, type: id, presence: required, description: HOS-S- + facility + theatre + date + slot, example: HOS-S-H01-T1-2026-12-01-AM, pattern: ^HOS-S-}
+  - {name: FACILITY_ID, type: id, presence: required, description: link to facility, link: facility}
+  - {name: THEATRE, type: text, presence: required, description: theatre code}
+  - {name: SESSION_DATE, type: date, presence: required, description: date}
+  - {name: SLOT, type: text, presence: required, description: "AM, PM, EVE"}
+  - {name: PLANNED_MIN, type: integer, presence: required, description: planned minutes}
+  - {name: USED_MIN, type: integer, presence: optional, description: minutes in use (knife to skin to close)}
+  - {name: CASES_PLANNED, type: integer, presence: optional, description: cases scheduled}
+  - {name: CASES_DONE, type: integer, presence: optional, description: cases done}
+  - {name: LATE_START_MIN, type: integer, presence: optional, description: minutes late}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: FACILITY_ID, kind: facility}
+validation:
+  - rule: required
+    fields: [SESSION_ID, FACILITY_ID, THEATRE, SESSION_DATE, SLOT, PLANNED_MIN, business_date, source]
+  - rule: unique
+    key: [SESSION_ID, business_date]
+    per: business_date
+  - {rule: pattern, field: SESSION_ID, pattern: ^HOS-S-}
+  - {rule: link, field: FACILITY_ID, kind: facility}
+notes: []
+review: []

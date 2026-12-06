@@ -1,0 +1,134 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: product
+mnemonic: RPRD
+pack: retail_sales
+version: '1.0'
+class: fundamental
+status: active
+title: Product
+description: A stock-keeping unit with its three-level category.
+source: Synthetic generator (seeded); a customer's till and stock exports in the same shape
+grain: One row per SKU per dated snapshot, keyed by SKU.
+key: &id001
+- SKU
+id-pattern:
+- ^RPRD-\d{6}$
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: nightly
+binding-hint:
+  lake-table: retail.product
+  test-data:
+  - data/testdata/retail/product
+fields:
+- name: SKU
+  type: id
+  presence: required
+  description: 'The record''s id: RPRD- and six digits.'
+  pattern: ^RPRD-\d{6}$
+  example: RPRD-104522
+- name: NAME
+  type: text
+  presence: required
+  description: The product's name.
+  example: Whole milk 2 l
+- name: BRAND
+  type: text
+  presence: optional
+  description: Brand.
+  example: Meadowfield
+- name: SUPPLIER
+  type: text
+  presence: optional
+  description: Supplier.
+- name: CATEGORY_L1
+  type: text
+  presence: required
+  description: Category, level 1 (the top of the BI hierarchy).
+  example: Grocery
+- name: CATEGORY_L2
+  type: text
+  presence: required
+  description: Category, level 2.
+  example: Dairy
+- name: CATEGORY_L3
+  type: text
+  presence: required
+  description: Category, level 3.
+  example: Milk
+- name: LIST_PRICE
+  type: amount
+  presence: required
+  description: List price as supplied, in CURRENCY.
+  unit: currency per unit
+  example: 3.99
+- name: UNIT_COST
+  type: amount
+  presence: optional
+  description: Unit cost as supplied; never derived.
+  unit: currency per unit
+  example: 2.6
+- name: CURRENCY
+  type: text
+  presence: required
+  description: ISO 4217.
+  example: USD
+- name: UOM
+  type: text
+  presence: required
+  description: Unit of measure.
+  enum: &id002
+  - each
+  - kg
+  - l
+  example: each
+- name: LAUNCHED_ON
+  type: date
+  presence: optional
+  description: First day on sale.
+- name: DELISTED_ON
+  type: date
+  presence: optional
+  description: Day the product left the range.
+- name: business_date
+  type: date
+  presence: required
+  description: The business date the row belongs to; the partition column of the lake table.
+  example: '2026-11-30'
+- name: source
+  type: text
+  presence: optional
+  description: Where the row came from (for example synthetic, or the customer's system).
+  example: synthetic
+validation:
+- rule: required
+  fields:
+  - SKU
+  - NAME
+  - CATEGORY_L1
+  - CATEGORY_L2
+  - CATEGORY_L3
+  - LIST_PRICE
+  - CURRENCY
+  - UOM
+  - business_date
+- rule: unique
+  key: *id001
+  per: business_date
+- rule: pattern
+  field: SKU
+  pattern: ^RPRD-\d{6}$
+- rule: enum
+  field: UOM
+  values: *id002
+review:
+- Built from the module's DATA_GUIDE; check each field against the first real export before release.

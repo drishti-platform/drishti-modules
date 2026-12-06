@@ -1,0 +1,106 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Supply chain pack of the supply_chain module: Orders, shipments, stock, suppliers, items and network nodes, with on-time-in-full worked out as plain aggregation of supplied dates and quantities.
+pack: supply_chain
+domain: supply_chain
+version: 0.1.0
+code: SCH
+title: Supply chain
+description: "Orders, shipments, stock, suppliers, items and network nodes, with on-time-in-full worked out as plain aggregation of supplied dates and quantities"
+kinds:
+- supplier
+- item
+- node
+- order-line
+- shipment
+- stock
+sutras: sutras
+mnemonics:
+  SCSU:
+    kind: supplier
+    label: Supplier
+  SCIT:
+    kind: item
+    label: Item
+  SCND:
+    kind: node
+    label: Network node
+  SCOL:
+    kind: order-line
+    label: Order line
+  SCSH:
+    kind: shipment
+    label: Shipment
+  SCST:
+    kind: stock
+    label: Stock position
+graph:
+  id-patterns:
+    - {pattern: ^SUP-, kind: supplier}
+    - {pattern: ^ITM-, kind: item}
+    - {pattern: ^ND-, kind: node}
+    - {pattern: ^OL-, kind: order-line}
+    - {pattern: ^SH-, kind: shipment}
+    - {pattern: ^ST-, kind: stock}
+  fields:
+    COUNTRY_ISO2:
+      kind: country
+      label: Country Iso2
+    ADMIN1_ISO:
+      kind: admin1
+      label: Admin1 Iso
+    CITY_ID:
+      kind: city
+      label: City Id
+    SUPPLIER_ID:
+      kind: supplier
+      label: Supplier Id
+    ITEM_ID:
+      kind: item
+      label: Item Id
+    SHIP_FROM_NODE_ID:
+      kind: node
+      label: Ship From Node Id
+    SHIP_TO_NODE_ID:
+      kind: node
+      label: Ship To Node Id
+    ORDER_LINE_ID:
+      kind: order-line
+      label: Order Line Id
+    ORIGIN_NODE_ID:
+      kind: node
+      label: Origin Node Id
+    DEST_NODE_ID:
+      kind: node
+      label: Dest Node Id
+    NODE_ID:
+      kind: node
+      label: Node Id
+connectors:
+  supply_chain_store:
+    plugin: delta
+    enabled: ${DRISHTI_LAKE_ENABLED:true}
+    kinds: [supplier, item, node, order-line, shipment, stock]
+    settings:
+      layout:
+        supplier: { search: true }
+        item: { search: true }
+        node: { search: true }
+        order-line: { search: true }
+        shipment: { search: true }
+        stock: { search: true }
+      lake: supply_chain
+      lake-tables: supply_chain.supplier,supply_chain.item,supply_chain.node,supply_chain.order-line,supply_chain.shipment,supply_chain.stock
+      mode.supplier: effective
+      mode.item: effective
+      mode.node: effective
+      mode.order-line: effective
+      mode.shipment: effective
+      mode.stock: effective

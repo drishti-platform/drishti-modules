@@ -33,7 +33,7 @@ ONBOARDED_ON date R Date the relationship started
 RISK_RATING code R Customer risk rating as supplied by the bank's rating process; never recomputed here
 RATING_DATE date R Date of that rating
 PEP_FLAG flag R Politically exposed person, as supplied
-PARTY_REF id O Link to the reference-data party (optional module)
+PARTY_REF id O Link to the reference_data party (optional module)
 DATE_OF_BIRTH date O:band Date of birth of a person (shown as a band)
 """, dated="dated snapshot", freq="daily", audit=True, enums={"CUSTOMER_TYPE": ["PERSON", "ENTITY"], "REGION": REG, "SEGMENT": ["RETAIL", "SME", "CORPORATE", "PRIVATE"],
                                                                    "RISK_RATING": ["LOW", "MEDIUM", "HIGH"]}, see=["aml-account", "aml-alert"], bi=["COUNTRY_ISO2", "REGION", "SEGMENT", "RISK_RATING", "CUSTOMER_TYPE"], retention=40),
@@ -139,20 +139,20 @@ S = {
     "what": "A set of AML data kinds with a lens, a Home and BI models: customers and accounts, transactions, alerts with their engine scores, cases, case decisions "
             "with four-eyes fields, and SAR/STR reports with their filing state. A site binds its monitoring engine's output and its case system to these kinds. "
             "The module links an alert to the watch-list entry the engine matched (kind `watchlist-entry` of the `watchlists` module, by supplied key) and a customer to the "
-            "reference-data party; both are optional.",
+            "reference_data party; both are optional.",
     "lens_title": "Drishti AML", "lens_about": "Alerts, cases and reports as the monitoring engine and the case system supply them. Nothing is scored here; personal data is masked and every view is audited",
     "home_about": "Alerts and cases by status and region, decisions waiting for a second pair of eyes, report filing: freshness by table and what needs you",
     "placeholder": "AMLAL <alert id>, AMLCS <case id>, AMLCU <customer id>  then <GO>",
-    "optional": {"reference-data": ">=1.0 <2", "watchlists": ">=0.1 <1", "geography": ">=0.1 <1"},
-    "optional_kinds": {"reference-data": ["party"], "watchlists": ["watchlist-entry"], "geography": ["country"]},
-    "dep_optional": "`reference-data` (a customer's party), `watchlists` (the entry an alert matched), `geography` (country joins); without them those joins are off and say which data was not found.",
+    "optional": {"reference_data": ">=1.0 <2", "watchlists": ">=0.1 <1", "geography": ">=0.1 <1"},
+    "optional_kinds": {"reference_data": ["party"], "watchlists": ["watchlist-entry"], "geography": ["country"]},
+    "dep_optional": "`reference_data` (a customer's party), `watchlists` (the entry an alert matched), `geography` (country joins); without them those joins are off and say which data was not found.",
     "customer_source": "The bank's monitoring engine, core banking and case system (exports as JSONL)",
     "sources_text": "No public source. A site loads the output of its monitoring engine (alerts with scores), core-banking customers, accounts and transactions, and its case system "
                     "(cases, decisions, reports), one JSONL file per table and business date. The module's generator makes the synthetic sample only.",
-    "joins": "- `aml-customer.PARTY_REF` joins to the `party` kind of `reference-data` (optional).\n- `aml-alert.LIST_ENTRY_REF` joins to `watchlist-entry` of `watchlists` by the supplied key; the module does no name matching.\n"
+    "joins": "- `aml-customer.PARTY_REF` joins to the `party` kind of `reference_data` (optional).\n- `aml-alert.LIST_ENTRY_REF` joins to `watchlist-entry` of `watchlists` by the supplied key; the module does no name matching.\n"
              "- `COUNTRY_ISO2`, `COUNTERPARTY_COUNTRY` and `JURISDICTION` are ISO 3166-1 codes and join to `geography.country`.",
     "as_supplied": "SCORE, SEVERITY and RISK_RATING are the engine's and the bank's own; the module never computes, adjusts or re-ranks them. A figure that is not supplied is shown as missing.",
-    "install_note": "`reference-data`, `watchlists` and `geography` are optional: with them installed the party, list-entry and country joins work; without them those features are off and say which data was not found.",
+    "install_note": "`reference_data`, `watchlists` and `geography` are optional: with them installed the party, list-entry and country joins work; without them those features are off and say which data was not found.",
     "load_note": "Personal fields (names, counterparty names, date of birth, account number, free-text rationale) are fictitious in the sample and masked for every reader without the `raw` permission.",
     "safety": ["**Scores, alerts and ratings are as supplied.** The module shows, explains and routes them; it does not score, rate or decide.",
                "**Case decisions use four eyes:** a decision has a maker and a different checker; a report has a preparer and a different approver (contract fields, checked by `verify`; the approval itself goes through the framework's Approvals queue).",
@@ -180,7 +180,7 @@ S = {
         ("Reports", "`AMLRP <report id>` shows a SAR or STR with its jurisdiction, regulator, filing state and the regulator's reference. A report's approver differs from its preparer.",
          "python tools/drishti.py aml tally aml-report --by STATUS"),
     ],
-    "next_text": "Install `watchlists` and `reference-data` and join an alert's `LIST_ENTRY_REF` to its watch-list entry and a customer to its party. Bind your monitoring engine's output to `aml-alert`.",
+    "next_text": "Install `watchlists` and `reference_data` and join an alert's `LIST_ENTRY_REF` to its watch-list entry and a customer to its party. Bind your monitoring engine's output to `aml-alert`.",
     "tally": ("aml-alert", "SCENARIO", "TOTAL_AMOUNT_USD"),
     "rachana_text": "its functions are the calc functions above; alerts join to watch-list entries when `watchlists` is installed: `join aml-alert to watchlists.watchlist-entry on LIST_ENTRY_REF`.",
     "genui": [("aml_alert_review", "an alert with its score as supplied, its scenario and linked case", ["aml-alert", "aml-case"]),

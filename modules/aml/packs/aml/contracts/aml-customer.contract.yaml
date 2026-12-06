@@ -66,7 +66,7 @@ fields:
     enum: [LOW, MEDIUM, HIGH]
   - {name: RATING_DATE, type: date, presence: required, description: Date of that rating, example: "2026-08-21"}
   - {name: PEP_FLAG, type: boolean, presence: required, description: "Politically exposed person, as supplied", example: false}
-  - {name: PARTY_REF, type: id, presence: optional, description: Link to the reference-data party (optional module), example: PARTY-SYN-00001}
+  - {name: PARTY_REF, type: id, presence: optional, description: Link to the reference_data party (optional module), example: PARTY-SYN-00001}
   - name: DATE_OF_BIRTH
     type: date
     presence: optional

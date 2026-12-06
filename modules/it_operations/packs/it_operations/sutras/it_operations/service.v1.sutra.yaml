@@ -1,0 +1,79 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# One page per record of this kind; edit here (hand-written, not generated).
+rachana: 1.3
+sutra: service
+version: 1
+description: A business or technical service with its owner, tier and dependencies.
+doc:
+  summary: A business or technical service with its owner, tier and dependencies.
+  description: 'A business or technical service with its owner, tier and dependencies. One page per record of the service kind: a strip of its
+    main fields, every field, where it came from and the entities it links to.'
+  params: {}
+  emits: []
+  expects: []
+  examples:
+  - /v/service/SVC-PAYMENTS
+  - SVC SVC-PAYMENTS
+  category: IT operations
+  tags:
+  - service
+  - it_operations
+  use-when: You have one service (its id, or a link from another screen) and want to read it in full.
+  avoid-when: 'You want many records side by side: use the BI model or the pivot; this page shows one.'
+  data:
+    in-words: One service record (kind service).
+    sample-row:
+      SERVICE_ID: SVC-PAYMENTS
+      NAME: Payments
+      OWNER_TEAM: Platform
+      TIER: '1'
+  example: SVC SVC-PAYMENTS
+  see-also: []
+  keywords:
+  - service
+  - service
+  - it_operations
+  since: 0.1.0
+match:
+  kind: service
+  priority: 10
+title:
+  pill: IT operations · Service
+  id: $.SERVICE_ID
+strip:
+- label: Service id
+  bind: $.SERVICE_ID
+- label: Name
+  bind: $.NAME
+- label: Owner team
+  bind: $.OWNER_TEAM
+- label: Tier
+  bind: $.TIER
+- label: Environment
+  bind: $.ENVIRONMENT
+- label: Valid from
+  bind: $.VALID_FROM
+  fmt: date
+- label: Valid to
+  bind: $.VALID_TO
+  fmt: date
+panels:
+- use: field-list@1
+  with:
+    id: fields
+    title: Fields
+    key: F2
+    rows: $
+- use: data-provenance@1
+- use: linked-entities@1
+keys:
+  F8: impact
+  F9: raw

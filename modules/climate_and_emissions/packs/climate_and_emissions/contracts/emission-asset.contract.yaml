@@ -1,0 +1,110 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the emission-asset kind (command CLEA).
+kind: emission-asset
+mnemonic: CLEA
+pack: climate_and_emissions
+version: '1.0'
+class: fundamental
+status: draft
+title: Facility emissions
+description: "Emissions of one facility, month and gas as estimated by the source; shown as supplied."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per emission-asset per business date, keyed by EA_ID.
+key:
+- EA_ID
+id-pattern:
+- ^CLM-EA-
+dated-by: business_date
+cadence:
+  frequency: monthly
+  due: review
+binding-hint:
+  lake-table: climate.emission-asset
+  test-data:
+  - data/testdata/climate/emission-asset
+fields:
+- name: EA_ID
+  type: id
+  presence: required
+  description: "CLM-EA- with the asset, period and gas."
+  example: "CLM-EA-A0000-202608-CO2"
+  pattern: "^CLM-EA-"
+- name: ASSET_ID
+  type: text
+  presence: required
+  description: "The source asset id."
+  example: "A0000"
+- name: NAME
+  type: text
+  presence: required
+  description: "Facility name as published."
+  example: "Synthetic power plant 0"
+- name: SECTOR
+  type: code
+  presence: required
+  description: "Sector of the facility."
+  example: "power"
+- name: SUBSECTOR
+  type: code
+  presence: optional
+  description: "Subsector (for example coal, gas)."
+  example: "blast-furnace"
+- name: COUNTRY_ISO2
+  type: code
+  presence: required
+  description: "Country of the facility."
+  example: "CA"
+  pattern: "^[A-Z]{2}$"
+  link: "country"
+- name: ADMIN1_ISO
+  type: code
+  presence: optional
+  description: "ISO 3166-2 region."
+  example: "CA-ON"
+  link: "admin1"
+- name: LAT
+  type: amount
+  presence: required
+  description: "Latitude in degrees."
+  example: -33.581
+  unit: "degrees"
+- name: LON
+  type: amount
+  presence: required
+  description: "Longitude in degrees."
+  example: -6.065
+  unit: "degrees"
+- name: OWNER_NAME
+  type: text
+  presence: optional
+  description: "Owner as published (a name, not matched to a party)."
+  example: "Example Holdings 29"
+- name: PERIOD
+  type: date
+  presence: required
+  description: "First day of the month."
+  example: "2026-08-01"
+- name: GAS
+  type: code
+  presence: required
+  description: "CO2, CH4, N2O or CO2E."
+  example: "CO2"
+- name: EMISSIONS_T
+  type: amount
+  presence: required
+  description: "Emissions in tonnes, as supplied by the source."
+  example: 18034.7
+  unit: "t"
+- name: CONFIDENCE
+  type: code
+  presence: optional
+  description: "The source confidence class."
+  example: "high"

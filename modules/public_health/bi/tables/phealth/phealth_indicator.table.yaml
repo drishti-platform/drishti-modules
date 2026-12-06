@@ -1,0 +1,42 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.phealth_indicator
+version: "1.0.0"
+title: "Public health: indicator"
+description: The indicator kind (sensitive columns left out).
+tags: [public_health]
+from:
+  kind: indicator
+columns:
+  INDICATOR_ID:
+    path: $.INDICATOR_ID
+    type: string
+  INDICATOR_CODE:
+    path: $.INDICATOR_CODE
+    type: string
+  NAME:
+    path: $.NAME
+    type: string
+  THEME:
+    path: $.THEME
+    type: string
+  UNIT:
+    path: $.UNIT
+    type: string
+  DEFINITION:
+    path: $.DEFINITION
+    type: string
+  SOURCE_URL:
+    path: $.SOURCE_URL
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

@@ -23,7 +23,7 @@ Sanctions, PEP and internal watch lists as data: the lists, their entries, ident
 
 ## What it is
 
-A set of five kinds with a lens, a Home and BI models: `watchlist`, `watchlist-entry`, `watchlist-identifier`, `watchlist-alias` and `party-listing`. The `party-listing` kind is the 'listed?' column for parties of `reference-data`: one row per party identifier that equals an identifier of an active entry, with the review state the screening team supplied. The AML, fraud and FCU modules carry an `LIST_ENTRY_REF` key into `watchlist-entry`. The committed lists are invented; real lists are loaded by a site from the publishing authorities.
+A set of five kinds with a lens, a Home and BI models: `watchlist`, `watchlist-entry`, `watchlist-identifier`, `watchlist-alias` and `party-listing`. The `party-listing` kind is the 'listed?' column for parties of `reference_data`: one row per party identifier that equals an identifier of an active entry, with the review state the screening team supplied. The AML, fraud and FCU modules carry an `LIST_ENTRY_REF` key into `watchlist-entry`. The committed lists are invented; real lists are loaded by a site from the publishing authorities.
 
 ## Safety rules
 
@@ -83,14 +83,14 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 - **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.
 - **Required modules:** none.
-- **Optional modules:** `reference-data` (the parties a listing answers for), `identifiers` (cross-references from one identifier to another, when it exists), `geography` (country joins); without them those joins are off and say which data was not found.
+- **Optional modules:** `reference_data` (the parties a listing answers for), `identifiers` (cross-references from one identifier to another, when it exists), `geography` (country joins); without them those joins are off and say which data was not found.
 
 ## Data sources
 
 | Source | Gives | Terms |
 |---|---|---|
 | Synthetic generator (`tools/generate_data.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
-| The publishing authorities' lists (sanctions, PEP) and the bank's internal list, loaded as JSONL; the party identifiers come from reference-data or the customer system | the real data of a site | the site's own |
+| The publishing authorities' lists (sanctions, PEP) and the bank's internal list, loaded as JSONL; the party identifiers come from reference_data or the customer system | the real data of a site | the site's own |
 
 No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): watchlist 10; watchlist-entry 120; watchlist-identifier 178; watchlist-alias 124; party-listing 58. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
 

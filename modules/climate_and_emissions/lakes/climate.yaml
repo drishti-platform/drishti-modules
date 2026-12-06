@@ -1,0 +1,51 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The climate lake of the climate_and_emissions module: Delta tables <domain>/<kind> under the lake root, partitioned by business_date (docs/DATA_GUIDE.md).
+# The root comes from the app's .ini ([lake.*] root) or the data folder; nothing loaded here is committed.
+lake: climate
+format: delta
+root: ${lake.data.dir:${drishti.data.dir}}/delta/climate
+defaults: {load-mode: replace}
+tables:
+  climate.emission-country:
+    uri: "${lake.root}/climate/emission-country"
+    format: delta
+    contract: emission-country@1
+    id: EC_ID
+    promote: [COUNTRY_ISO2, SECTOR, GAS, YEAR, EMISSIONS_KT]
+    retention: 260
+  climate.emission-asset:
+    uri: "${lake.root}/climate/emission-asset"
+    format: delta
+    contract: emission-asset@1
+    id: EA_ID
+    promote: [NAME, SECTOR, COUNTRY_ISO2, PERIOD, GAS, EMISSIONS_T]
+    retention: 260
+  climate.hazard-zone:
+    uri: "${lake.root}/climate/hazard-zone"
+    format: delta
+    contract: hazard-zone@1
+    id: HZ_ID
+    promote: [COUNTRY_ISO2, ADMIN1_ISO, PERIL, SCENARIO, HORIZON_YEAR, RATING]
+    retention: 260
+  climate.corporate-emission:
+    uri: "${lake.root}/climate/corporate-emission"
+    format: delta
+    contract: corporate-emission@1
+    id: CE_ID
+    promote: [PARTY_ID, PARTY_NAME, PERIOD_YEAR, SCOPE, EMISSIONS_TCO2E, SECTOR]
+    retention: 260
+  climate.financed-emission:
+    uri: "${lake.root}/climate/financed-emission"
+    format: delta
+    contract: financed-emission@1
+    id: FE_ID
+    promote: [PORTFOLIO_ID, COUNTERPARTY_ID, ASSET_CLASS, SECTOR, OUTSTANDING_AMOUNT, FINANCED_TCO2E]
+    retention: 260

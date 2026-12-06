@@ -1,0 +1,73 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: power-price
+version: 1
+libraries: ["core@1"]
+description: "An hourly power price at a hub, day-ahead or real-time, in the hub's price unit."
+doc:
+  summary: "An hourly power price at a hub, day-ahead or real-time, in the hub's price unit."
+  description: "An hourly power price at a hub, day-ahead or real-time, in the hub's price unit. One row per hub, delivery date, hour ending and price type."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/power-price/PWR-ERCOT-HB-NORTH-20261206-07-DA, PWR PWR-ERCOT-HB-NORTH-20261206-07-DA]
+  category: Energy
+  tags: [energy_markets, power-price, record]
+  use-when: "You have one power price (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One power-price record; the page reads PRICE_ID, HUB_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, PRICE_TYPE, PRICE, ENERGY_COMPONENT and more."
+    sample-row:
+      PRICE_ID: PWR-ERCOT-HB-NORTH-20261123-01-DA
+      HUB_ID: EHUB-ERCOT-HB-NORTH
+      DELIVERY_DATE: "2026-11-23"
+      HOUR_ENDING: 1
+      TS_UTC: "2026-11-23T06:00:00Z"
+      PRICE_TYPE: DAY_AHEAD
+      PRICE: 38.88
+      IS_REVISED: false
+      business_date: "2026-11-23"
+  example: PWR PWR-ERCOT-HB-NORTH-20261206-07-DA
+  see-also: [energy-hub, power-load]
+  keywords: [energy_markets, power-price]
+  since: "0.1.0"
+match:
+  kind: power-price
+  priority: 10
+title:
+  pill: Energy · Power price
+  id: $.PRICE_ID
+  with: $.PRICE_ID
+strip:
+  - {label: Hub, bind: $.HUB_ID, emphasis: true}
+  - {label: Date, bind: $.DELIVERY_DATE, fmt: date}
+  - {label: Hour ending, bind: $.HOUR_ENDING}
+  - {label: Type, bind: $.PRICE_TYPE}
+  - {label: Price, bind: $.PRICE, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: Power price
+    columns:
+      - {label: Price id, bind: $.PRICE_ID}
+      - {label: Hub id, bind: $.HUB_ID}
+      - {label: Delivery date, bind: $.DELIVERY_DATE}
+      - {label: Hour ending, bind: $.HOUR_ENDING}
+      - {label: Ts utc, bind: $.TS_UTC}
+      - {label: Price type, bind: $.PRICE_TYPE}
+      - {label: Price, bind: $.PRICE}
+      - {label: Energy component, bind: $.ENERGY_COMPONENT}
+      - {label: Congestion component, bind: $.CONGESTION_COMPONENT}
+      - {label: Loss component, bind: $.LOSS_COMPONENT}
+      - {label: Is revised, bind: $.IS_REVISED}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

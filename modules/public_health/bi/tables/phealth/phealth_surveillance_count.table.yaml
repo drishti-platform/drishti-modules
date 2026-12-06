@@ -1,0 +1,51 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.phealth_surveillance_count
+version: "1.0.0"
+title: "Public health: surveillance-count"
+description: The surveillance-count kind (sensitive columns left out).
+tags: [public_health]
+from:
+  kind: surveillance-count
+columns:
+  COUNT_ID:
+    path: $.COUNT_ID
+    type: string
+  DISEASE_CODE:
+    path: $.DISEASE_CODE
+    type: string
+  DISEASE_NAME:
+    path: $.DISEASE_NAME
+    type: string
+  COUNTRY_ISO2:
+    path: $.COUNTRY_ISO2
+    type: string
+  ADMIN1_ISO:
+    path: $.ADMIN1_ISO
+    type: string
+  WEEK_START:
+    path: $.WEEK_START
+    type: date
+  CASES:
+    path: $.CASES
+    type: integer
+  DEATHS:
+    path: $.DEATHS
+    type: integer
+  SUPPRESSED:
+    path: $.SUPPRESSED
+    type: boolean
+  DATA_STATUS:
+    path: $.DATA_STATUS
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

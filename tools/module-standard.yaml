@@ -11,7 +11,7 @@
 format: 1
 # the id rule; hyphens are accepted only while this is false (the i9f rename switches it, one line)
 ids:
-  underscores-only: false
+  underscores-only: true
   pattern: '^(?=.*[a-z])[a-z0-9_]{1,64}$'
   pattern-until-rename: '^(?=.*[a-z])[a-z0-9_-]{1,64}$'
   python-suffix: _py

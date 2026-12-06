@@ -1,0 +1,22 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# What the module reads: kinds and contract ranges, never where they live (the site binds them).
+#   party: kinds of the reference_data module (optional: the features that join to them say which data was not found)
+#   country: kinds of the geography module (optional: the features that join to them say which data was not found)
+needs:
+  - {kind: liquidity-account, contract: ">=1.0 <2", required: false}
+  - {kind: cash-position, contract: ">=1.0 <2", required: false}
+  - {kind: cash-flow, contract: ">=1.0 <2", required: false}
+  - {kind: funding-instrument, contract: ">=1.0 <2", required: false}
+  - {kind: liquidity-ladder, contract: ">=1.0 <2", required: false}
+  - {kind: hqla-holding, contract: ">=1.0 <2", required: false}
+  - {kind: regulatory-ratio, contract: ">=1.0 <2", required: false}
+  - {kind: party, contract: ">=1.0 <2", required: false}
+  - {kind: country, contract: ">=1.0 <2", required: false}

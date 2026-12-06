@@ -1,0 +1,38 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.pmarkets_pm_commitment
+version: "1.0.0"
+title: "Private markets: Commitment"
+description: "Commitment: An investor's commitment to a fund, with the unfunded amount as the administrator reported it."
+tags: [private_markets]
+from:
+  kind: pm-commitment
+columns:
+  FUND_ID:
+    path: $.FUND_ID
+    type: string
+  INVESTOR_NAME:
+    path: $.INVESTOR_NAME
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  COMMITTED_USD:
+    path: $.COMMITTED_USD
+    type: decimal
+    format: amount0
+  UNFUNDED_USD:
+    path: $.UNFUNDED_USD
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

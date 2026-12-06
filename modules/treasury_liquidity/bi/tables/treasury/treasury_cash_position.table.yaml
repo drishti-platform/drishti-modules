@@ -1,0 +1,31 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.treasury_cash_position
+version: "1.0.0"
+title: "Treasury and liquidity: Cash position"
+description: "Cash position: An account's opening and closing balance for a value date, and the projected balance the treasury system supplied."
+tags: [treasury_liquidity]
+from:
+  kind: cash-position
+columns:
+  CURRENCY:
+    path: $.CURRENCY
+    type: string
+  VALUE_DATE:
+    path: $.VALUE_DATE
+    type: date
+  CLOSING_USD:
+    path: $.CLOSING_USD
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

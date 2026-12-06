@@ -1,0 +1,33 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: obligor-mix
+version: "1.0.0"
+title: Obligor mix
+description: "Obligors by segment, sector, country and rating; facilities by type and status."
+tags: [credit_portfolio]
+tables:
+  obl:
+    table: bi.credit_credit_obligor
+    role: fact
+  fac:
+    table: bi.credit_credit_facility
+    role: fact
+measures:
+  Obligors:
+    expr: count(obl)
+    description: How many obligors.
+  Facilities:
+    expr: count(fac)
+    description: How many facilities.
+  Commitment:
+    expr: sum(fac.COMMITMENT)
+    format: amount0
+    description: Sum of commitments in facility currency.

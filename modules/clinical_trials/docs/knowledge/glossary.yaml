@@ -1,0 +1,20 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  clinical_trials:
+    page: clinical_trials.md
+    title: Clinical trials
+terms:
+  - {term: study, domain: clinical_trials, meaning: the registered study, command: CTST}
+  - {term: site, domain: clinical_trials, meaning: a study location, command: CTSI}
+  - {term: arm, domain: clinical_trials, meaning: an arm of a study with its interventions, command: CTAR}
+  - {term: enrolment, domain: clinical_trials, meaning: enrolment count per site and date (sponsor supplied), command: CTEN}
+  - {term: NCT id, domain: clinical_trials, meaning: The ClinicalTrials.gov registry number of a study., command: CTST}
+  - {term: Enrolment, domain: clinical_trials, meaning: Participants counted per site and date as a sponsor supplies it; never participant-level data., command: CTEN}

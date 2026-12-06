@@ -84,7 +84,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 - **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.
 - **Required modules:** none.
-- **Optional modules:** `watchlists` (the entry an event matched), `reference-data` (the party behind a customer reference), `geography` (country joins); without them those joins are off and say which data was not found.
+- **Optional modules:** `watchlists` (the entry an event matched), `reference_data` (the party behind a customer reference), `geography` (country joins); without them those joins are off and say which data was not found.
 
 ## Data sources
 

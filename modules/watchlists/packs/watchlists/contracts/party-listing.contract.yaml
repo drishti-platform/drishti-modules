@@ -30,7 +30,7 @@ binding-hint:
 audit: every-view
 fields:
   - {name: MATCH_ID, type: id, presence: required, description: "Match id: WLM- and a number", example: WLM-000001, pattern: ^WLM-}
-  - {name: PARTY_ID, type: text, presence: required, description: "The party's id in reference-data or the customer system (supplied)", example: PARTY-SYN-00873}
+  - {name: PARTY_ID, type: text, presence: required, description: "The party's id in reference_data or the customer system (supplied)", example: PARTY-SYN-00873}
   - {name: ENTRY_ID, type: id, presence: required, description: The list entry whose identifier matched (link to watchlist-entry), example: WLE-00032, link: watchlist-entry}
   - name: ID_TYPE
     type: text

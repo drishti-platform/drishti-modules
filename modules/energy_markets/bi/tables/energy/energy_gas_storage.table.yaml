@@ -1,0 +1,35 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.energy_gas_storage
+version: "1.0.0"
+title: "Energy: gas storage"
+description: Weekly working gas by region against the five-year band.
+tags: [energy_markets]
+from:
+  kind: gas-storage
+columns:
+  REGION:
+    path: $.REGION
+    type: string
+  REPORT_DATE:
+    path: $.REPORT_DATE
+    type: date
+  WORKING_GAS_BCF:
+    path: $.WORKING_GAS_BCF
+    type: decimal
+    format: amount0
+  FIVE_YEAR_AVG_BCF:
+    path: $.FIVE_YEAR_AVG_BCF
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

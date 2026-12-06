@@ -1,0 +1,32 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The command catalogue of this module (docs/MODULE_STANDARD.md, section 4). The calc: and engines: sections are GENERATED from the code
+# (python tools/functions_doc.py <id>) and never edited; the other sections are authored.
+
+format: 1
+functions:
+  - {word: CATLC, about: "Insured location", opens: "kind:cat-location"}
+  - {word: CATZN, about: "Peril zone", opens: "kind:cat-peril-zone"}
+  - {word: CATLZ, about: "Location zone", opens: "kind:cat-location-zone"}
+  - {word: CATAC, about: "Zone accumulation", opens: "kind:cat-accumulation"}
+  - {word: CATML, about: "Model loss", opens: "kind:cat-model-loss"}
+  - {word: CATEV, about: "Catastrophe event", opens: "kind:cat-event"}
+pivot-words: [CATACP, CATLCP, CATMLP]
+cli: {group: cat_exposure, file: "cli/cat_exposure_cli.py", commands: [kinds, lookup, build, verify, tally]}
+api:
+  - "GET /m/cat_exposure/api/<kind>/{id}"
+calc:
+  - {name: cat_utilisation, signature: "cat_utilisation(accumulation, capacity)", about: "accumulation over capacity, in percent; null when capacity is zero or either is missing", example: "cat_utilisation(TIV_USD, CAPACITY_USD)", worked: "cat_utilisation(750, 1000) = 75", implemented-by: "java:com.ash.drishti.modules.cat_exposure.CatExposureFunctions"}
+  - {name: cat_tiv_share, signature: "cat_tiv_share(zone_tiv, total_tiv)", about: "a zone's share of the total insured value, in percent; null when the total is zero or either is missing", example: "cat_tiv_share(TIV_USD, TOTAL_TIV_USD)", worked: "cat_tiv_share(250, 1000) = 25", implemented-by: "java:com.ash.drishti.modules.cat_exposure.CatExposureFunctions"}
+  - {name: cat_headroom, signature: "cat_headroom(capacity, accumulation)", about: "capacity minus accumulation (negative when over); null when either is missing", example: "cat_headroom(CAPACITY_USD, TIV_USD)", worked: "cat_headroom(1000, 750) = 250", implemented-by: "java:com.ash.drishti.modules.cat_exposure.CatExposureFunctions"}
+tools:
+  - {name: cat_location_view, about: "a location with its zone assignments", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [cat-location, cat-location-zone, cat-peril-zone], mask-sensitive: true}
+  - {name: cat_accumulation, about: "accumulation against capacity by zone", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [cat-accumulation, cat-peril-zone], mask-sensitive: true}
+  - {name: cat_model_losses, about: "model losses as supplied", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [cat-model-loss, cat-event], mask-sensitive: true}

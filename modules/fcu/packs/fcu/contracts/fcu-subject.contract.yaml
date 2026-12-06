@@ -64,7 +64,7 @@ fields:
     sensitivity: personal
     description: "The identifier (hashed in the sample; masked for readers) (personal, masked by default (hash))"
     example: 15c13c2d328676
-  - {name: PARTY_REF, type: id, presence: optional, description: Link to the reference-data party (optional module), example: PARTY-SYN-00024}
+  - {name: PARTY_REF, type: id, presence: optional, description: Link to the reference_data party (optional module), example: PARTY-SYN-00024}
   - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
   - {name: source, type: text, presence: required, description: Where the row came from}
   - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}

@@ -1,0 +1,24 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The Climate and emissions lens: a workspace that arranges what the distribution has (LENSES.md); it never hides anything.
+edition: climate_and_emissions
+title: Drishti Climate
+description: Emissions, hazard and financed emissions on the map, as supplied
+
+menus:
+  top: [views, climate, bi, admin, help]
+  views: [terminal, search, forms, functions, datamap, data, reports, workspaces, monitors, alerts]
+  help: [help-centre, knowledge, install, about]
+  footer: [help, about, release-notes]
+  placeholder: "CLEC <id>, CLEA <id> …  then <GO>"
+
+home:
+  home: climate_and_emissions
+  sections: { stats: off, grammar: off, pipeline: off, capabilities: off, views: off }

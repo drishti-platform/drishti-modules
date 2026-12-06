@@ -11,7 +11,7 @@
 A module's calc functions live in ONE place: its Java ``FunctionProvider`` (``java/<id>/src/main/java/.../<Cls>Functions.java``). Nothing
 else declares them. This tool
 
-* ``scaffold <id>...``  writes the boilerplate around the provider the way ``retail-sales`` has it: the module ``pom.xml`` and the project
+* ``scaffold <id>...``  writes the boilerplate around the provider the way ``retail_sales`` has it: the module ``pom.xml`` and the project
   ``java/<id>/pom.xml`` (templates of ``tools/modlib.py``), ``<Cls>Module``, ``ModuleConfig``, ``Figures`` (null-safe arithmetic and date helpers) and the test helpers; it
   never touches ``<Cls>Functions.java`` or its tests, which are written by hand; and it adds the ``java:`` section to ``module.yaml``;
 * ``docs [--check] [<id>...]``  is ``tools/functions_doc.py``: regenerates ``functions.yaml`` (calc rows) and the COMMANDS tables from the provider;

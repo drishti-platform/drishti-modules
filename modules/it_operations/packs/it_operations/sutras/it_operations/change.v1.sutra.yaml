@@ -1,0 +1,73 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# One page per record of this kind; edit here (hand-written, not generated).
+rachana: 1.3
+sutra: change
+version: 1
+description: A planned or emergency change; one row per version.
+doc:
+  summary: A planned or emergency change; one row per version.
+  description: 'A planned or emergency change; one row per version. One page per record of the change kind: a strip of its main fields, every
+    field, where it came from and the entities it links to.'
+  params: {}
+  emits: []
+  expects: []
+  examples:
+  - /v/change/CHG-2001
+  - CHG CHG-2001
+  category: IT operations
+  tags:
+  - change
+  - it_operations
+  use-when: You have one change (its id, or a link from another screen) and want to read it in full.
+  avoid-when: 'You want many records side by side: use the BI model or the pivot; this page shows one.'
+  data:
+    in-words: One change record (kind change).
+    sample-row: {}
+  example: CHG CHG-2001
+  see-also: []
+  keywords:
+  - change
+  - change
+  - it_operations
+  since: 0.1.0
+match:
+  kind: change
+  priority: 10
+title:
+  pill: IT operations · Change
+  id: $.CHANGE_ID
+strip:
+- label: Change id
+  bind: $.CHANGE_ID
+- label: Service id
+  bind: $.SERVICE_ID
+- label: Type
+  bind: $.TYPE
+- label: State
+  bind: $.STATE
+- label: Planned start
+  bind: $.PLANNED_START
+- label: Planned end
+  bind: $.PLANNED_END
+- label: Actual start
+  bind: $.ACTUAL_START
+panels:
+- use: field-list@1
+  with:
+    id: fields
+    title: Fields
+    key: F2
+    rows: $
+- use: data-provenance@1
+- use: linked-entities@1
+keys:
+  F8: impact
+  F9: raw

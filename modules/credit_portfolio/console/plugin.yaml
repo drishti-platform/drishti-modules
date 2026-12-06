@@ -1,0 +1,88 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: credit_portfolio
+title: Credit portfolio
+routes:
+  - {id: crpob, path: "/credit_portfolio/credit-obligor/{id}", sutra: credit_portfolio/credit-obligor, function: CRPOB, title: Credit obligor}
+  - {id: crpfc, path: "/credit_portfolio/credit-facility/{id}", sutra: credit_portfolio/credit-facility, function: CRPFC, title: Credit facility}
+  - {id: crpbl, path: "/credit_portfolio/credit-balance/{id}", sutra: credit_portfolio/credit-balance, function: CRPBL, title: Credit balance}
+  - {id: crprt, path: "/credit_portfolio/credit-rating-event/{id}", sutra: credit_portfolio/credit-rating-event, function: CRPRT, title: Rating event}
+  - {id: crppv, path: "/credit_portfolio/credit-provision/{id}", sutra: credit_portfolio/credit-provision, function: CRPPV, title: Credit provision}
+  - {id: crpcl, path: "/credit_portfolio/credit-collateral/{id}", sutra: credit_portfolio/credit-collateral, function: CRPCL, title: Credit collateral}
+menus:
+  - menu: credit
+    label: Credit obligor
+    route: crpob
+    params:
+      id: COB-00001
+    icon: bank
+    desc: "A borrower with its segment, sector, country and the internal and external ratings the rating systems supplied."
+  - menu: credit
+    label: Credit facility
+    route: crpfc
+    params:
+      id: CFC-00001
+    icon: bank
+    desc: "A loan, revolver, mortgage, card or other facility with its commitment, term and status."
+  - menu: credit
+    label: Credit balance
+    route: crpbl
+    params:
+      id: CBL-00001-20261123
+    icon: bank
+    desc: "A facility's outstanding balance, arrears and the delinquency bucket and stage as supplied for a business date."
+  - menu: credit
+    label: Rating event
+    route: crprt
+    params:
+      id: CRE-00001
+    icon: bank
+    desc: "A change of an obligor's rating, with the old and new grade as supplied."
+  - menu: credit
+    label: Credit provision
+    route: crppv
+    params:
+      id: CPR-00001-20261123
+    icon: bank
+    desc: "The expected credit loss of a facility with its inputs (exposure, probability of default, loss given default) exactly as the provisioning engine supplied them."
+  - menu: credit
+    label: Credit collateral
+    route: crpcl
+    params:
+      id: CCL-00001
+    icon: bank
+    desc: "A piece of collateral or a guarantee securing a facility, with the value as appraised and supplied."
+home:
+  cards:
+    - title: Credit obligor
+      route: crpob
+      params:
+        id: COB-00001
+      cmd: CRPOB COB-00001
+    - title: Credit facility
+      route: crpfc
+      params:
+        id: CFC-00001
+      cmd: CRPFC CFC-00001
+    - title: Credit balance
+      route: crpbl
+      params:
+        id: CBL-00001-20261123
+      cmd: CRPBL CBL-00001-20261123
+api:
+  prefix: views
+  proxy:
+    - "GET /credit-obligor/{id}"
+    - "GET /credit-facility/{id}"
+    - "GET /credit-balance/{id}"
+    - "GET /credit-rating-event/{id}"
+    - "GET /credit-provision/{id}"
+    - "GET /credit-collateral/{id}"

@@ -1,0 +1,63 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: am-benchmark
+version: 1
+libraries: ["core@1"]
+description: "A reference index a fund is measured against, with its provider and currency."
+doc:
+  summary: "A reference index a fund is measured against, with its provider and currency."
+  description: "A reference index a fund is measured against, with its provider and currency. One row per benchmark per business date, keyed by BENCHMARK_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/am-benchmark/ABM-001, AMGBM ABM-001]
+  category: Asset management
+  tags: [asset_management, am-benchmark, record]
+  use-when: "You have one benchmark (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One am-benchmark record; the page reads BENCHMARK_ID, NAME, PROVIDER, ASSET_CLASS, CURRENCY and more."
+    sample-row:
+      BENCHMARK_ID: ABM-001
+      NAME: Synthetic World Equity Index
+      PROVIDER: Synthetic Index Provider
+      ASSET_CLASS: EQUITY
+      CURRENCY: USD
+      business_date: "2026-11-23"
+  example: AMGBM ABM-001
+  see-also: [am-benchmark-constituent, am-fund]
+  keywords: [asset_management, am-benchmark]
+  since: "0.1.0"
+match:
+  kind: am-benchmark
+  priority: 10
+title:
+  pill: Asset management · Benchmark
+  id: $.BENCHMARK_ID
+  with: $.NAME
+strip:
+  - {label: Name, bind: $.NAME, emphasis: true}
+  - {label: Provider, bind: $.PROVIDER}
+  - {label: Asset class, bind: $.ASSET_CLASS}
+  - {label: Currency, bind: $.CURRENCY}
+panels:
+  - id: detail
+    kind: kv
+    title: Benchmark
+    columns:
+      - {label: Benchmark id, bind: $.BENCHMARK_ID}
+      - {label: Name, bind: $.NAME}
+      - {label: Provider, bind: $.PROVIDER}
+      - {label: Asset class, bind: $.ASSET_CLASS}
+      - {label: Currency, bind: $.CURRENCY}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

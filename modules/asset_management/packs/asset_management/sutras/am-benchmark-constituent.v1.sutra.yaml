@@ -1,0 +1,62 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: am-benchmark-constituent
+version: 1
+libraries: ["core@1"]
+description: A member of a benchmark with its weight as the index provider supplied it.
+doc:
+  summary: A member of a benchmark with its weight as the index provider supplied it.
+  description: "A member of a benchmark with its weight as the index provider supplied it. One row per benchmark constituent per business date, keyed by CONSTITUENT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/am-benchmark-constituent/ABC-000001, AMGBC ABC-000001]
+  category: Asset management
+  tags: [asset_management, am-benchmark-constituent, record]
+  use-when: "You have one benchmark constituent (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One am-benchmark-constituent record; the page reads CONSTITUENT_ID, BENCHMARK_ID, AS_OF_DATE, SECURITY_ID, WEIGHT_PCT and more."
+    sample-row:
+      CONSTITUENT_ID: ABC-000001
+      BENCHMARK_ID: ABM-001
+      AS_OF_DATE: "2026-11-23"
+      SECURITY_ID: SYN304266659
+      WEIGHT_PCT: 4.3965
+      business_date: "2026-11-23"
+  example: AMGBC ABC-000001
+  see-also: [am-benchmark]
+  keywords: [asset_management, am-benchmark-constituent]
+  since: "0.1.0"
+match:
+  kind: am-benchmark-constituent
+  priority: 10
+title:
+  pill: Asset management · Benchmark constituent
+  id: $.CONSTITUENT_ID
+  with: $.SECURITY_ID
+strip:
+  - {label: As of date, bind: $.AS_OF_DATE, fmt: date, emphasis: true}
+  - {label: Security id, bind: $.SECURITY_ID}
+  - {label: Weight pct, bind: $.WEIGHT_PCT, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: Benchmark constituent
+    columns:
+      - {label: Constituent id, bind: $.CONSTITUENT_ID}
+      - {label: Benchmark id, bind: $.BENCHMARK_ID}
+      - {label: As of date, bind: $.AS_OF_DATE}
+      - {label: Security id, bind: $.SECURITY_ID}
+      - {label: Weight pct, bind: $.WEIGHT_PCT}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

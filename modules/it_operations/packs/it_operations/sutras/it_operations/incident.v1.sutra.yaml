@@ -1,0 +1,76 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# One page per record of this kind; edit here (hand-written, not generated).
+rachana: 1.3
+sutra: incident
+version: 1
+description: An operational incident; one row per version.
+doc:
+  summary: An operational incident; one row per version.
+  description: 'An operational incident; one row per version. One page per record of the incident kind: a strip of its main fields, every field,
+    where it came from and the entities it links to.'
+  params: {}
+  emits: []
+  expects: []
+  examples:
+  - /v/incident/INC-10001
+  - INC INC-10001
+  category: IT operations
+  tags:
+  - incident
+  - it_operations
+  use-when: You have one incident (its id, or a link from another screen) and want to read it in full.
+  avoid-when: 'You want many records side by side: use the BI model or the pivot; this page shows one.'
+  data:
+    in-words: One incident record (kind incident).
+    sample-row:
+      INCIDENT_ID: INC-10001
+      SEVERITY: 2
+      STATE: resolved
+  example: INC INC-10001
+  see-also: []
+  keywords:
+  - incident
+  - incident
+  - it_operations
+  since: 0.1.0
+match:
+  kind: incident
+  priority: 10
+title:
+  pill: IT operations · Incident
+  id: $.INCIDENT_ID
+strip:
+- label: Incident id
+  bind: $.INCIDENT_ID
+- label: Service id
+  bind: $.SERVICE_ID
+- label: Severity
+  bind: $.SEVERITY
+- label: State
+  bind: $.STATE
+- label: Opened at
+  bind: $.OPENED_AT
+- label: Resolved at
+  bind: $.RESOLVED_AT
+- label: Title
+  bind: $.TITLE
+panels:
+- use: field-list@1
+  with:
+    id: fields
+    title: Fields
+    key: F2
+    rows: $
+- use: data-provenance@1
+- use: linked-entities@1
+keys:
+  F8: impact
+  F9: raw

@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# BI table retail.stock_fact: read from the kind through the pack's delta connector. Edit here; `drishti.py tables check` verifies it.
+rachana: 3
+table: retail.stock_fact
+version: 1.0.0
+title: Stock positions
+description: 'Stock positions: the retail_sales module''s stock-position kind as a BI table.'
+sample: true
+endorsement: promoted
+tags:
+- retail
+- retail_sales
+from:
+  kind: stock-position
+keys:
+- ROW_ID
+columns:
+  ROW_ID:
+    path: $.ROW_ID
+    type: string
+  STORE_ID:
+    path: $.STORE_ID
+    type: string
+  SKU:
+    path: $.SKU
+    type: string
+  SNAPSHOT_DATE:
+    path: $.SNAPSHOT_DATE
+    type: date
+  IS_OUT_OF_STOCK:
+    path: $.IS_OUT_OF_STOCK
+    type: boolean
+  ON_HAND:
+    path: $.ON_HAND
+    type: decimal
+    format: amount0
+  ON_ORDER:
+    path: $.ON_ORDER
+    type: decimal
+    format: amount0
+materialize: none

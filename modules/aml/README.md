@@ -23,7 +23,7 @@ Transaction monitoring data, alerts, cases, customer risk ratings and the suspic
 
 ## What it is
 
-A set of AML data kinds with a lens, a Home and BI models: customers and accounts, transactions, alerts with their engine scores, cases, case decisions with four-eyes fields, and SAR/STR reports with their filing state. A site binds its monitoring engine's output and its case system to these kinds. The module links an alert to the watch-list entry the engine matched (kind `watchlist-entry` of the `watchlists` module, by supplied key) and a customer to the reference-data party; both are optional.
+A set of AML data kinds with a lens, a Home and BI models: customers and accounts, transactions, alerts with their engine scores, cases, case decisions with four-eyes fields, and SAR/STR reports with their filing state. A site binds its monitoring engine's output and its case system to these kinds. The module links an alert to the watch-list entry the engine matched (kind `watchlist-entry` of the `watchlists` module, by supplied key) and a customer to the reference_data party; both are optional.
 
 ## Safety rules
 
@@ -84,7 +84,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 - **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.
 - **Required modules:** none.
-- **Optional modules:** `reference-data` (a customer's party), `watchlists` (the entry an alert matched), `geography` (country joins); without them those joins are off and say which data was not found.
+- **Optional modules:** `reference_data` (a customer's party), `watchlists` (the entry an alert matched), `geography` (country joins); without them those joins are off and say which data was not found.
 
 ## Data sources
 

@@ -29,7 +29,7 @@ requires:
   optional:
     aml: ">=0.1 <1"
     fraud: ">=0.1 <1"
-    reference-data: ">=1.0 <2"
+    reference_data: ">=1.0 <2"
     watchlists: ">=0.1 <1"
 provides:
   kinds:

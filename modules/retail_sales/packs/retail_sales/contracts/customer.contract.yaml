@@ -1,0 +1,105 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: customer
+mnemonic: RCUS
+pack: retail_sales
+version: '1.0'
+class: fundamental
+status: active
+title: Customer
+description: A pseudonymous customer. No names, addresses or contact data exist in this kind.
+source: Synthetic generator (seeded); a customer's till and stock exports in the same shape
+grain: One row per customer per dated snapshot, keyed by CUSTOMER_ID.
+key: &id001
+- CUSTOMER_ID
+id-pattern:
+- ^RCUS-\d+$
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: nightly
+binding-hint:
+  lake-table: retail.customer
+  test-data:
+  - data/testdata/retail/customer
+fields:
+- name: CUSTOMER_ID
+  type: id
+  presence: required
+  description: 'The record''s id: RCUS- and digits; a random key, never a real identifier.'
+  pattern: ^RCUS-\d+$
+  example: RCUS-000417
+- name: LOYALTY_TIER
+  type: text
+  presence: optional
+  description: Loyalty tier.
+  enum: &id002
+  - none
+  - silver
+  - gold
+  - platinum
+  example: silver
+- name: JOINED_ON
+  type: date
+  presence: optional
+  description: Date the customer joined.
+- name: HOME_STORE_ID
+  type: id
+  presence: optional
+  description: The customer's usual store.
+  link: store
+  example: RSTO-0042
+- name: AGE_BAND
+  type: text
+  presence: optional
+  description: Banded age, never a birth date.
+  enum: &id003
+  - 18-24
+  - 25-34
+  - 35-44
+  - 45-54
+  - 55-64
+  - 65+
+  example: 35-44
+- name: business_date
+  type: date
+  presence: required
+  description: The business date the row belongs to; the partition column of the lake table.
+  example: '2026-11-30'
+- name: source
+  type: text
+  presence: optional
+  description: Where the row came from (for example synthetic, or the customer's system).
+  example: synthetic
+links:
+- field: HOME_STORE_ID
+  kind: store
+validation:
+- rule: required
+  fields:
+  - CUSTOMER_ID
+  - business_date
+- rule: unique
+  key: *id001
+  per: business_date
+- rule: pattern
+  field: CUSTOMER_ID
+  pattern: ^RCUS-\d+$
+- rule: enum
+  field: LOYALTY_TIER
+  values: *id002
+- rule: link
+  field: HOME_STORE_ID
+  kind: store
+- rule: enum
+  field: AGE_BAND
+  values: *id003
+review:
+- Built from the module's DATA_GUIDE; check each field against the first real export before release.

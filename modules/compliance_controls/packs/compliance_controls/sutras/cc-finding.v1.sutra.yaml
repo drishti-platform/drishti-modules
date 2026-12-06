@@ -1,0 +1,73 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: cc-finding
+version: 1
+libraries: ["core@1"]
+description: "A weakness found in a control test, with severity, owner, due date and remediation status."
+doc:
+  summary: "A weakness found in a control test, with severity, owner, due date and remediation status."
+  description: "A weakness found in a control test, with severity, owner, due date and remediation status. One row per finding per business date, keyed by FINDING_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/cc-finding/FND-00005, CMPFN FND-00005]
+  category: Compliance controls
+  tags: [compliance_controls, cc-finding, record]
+  use-when: "You have one finding (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One cc-finding record; the page reads FINDING_ID, CONTROL_ID, TEST_ID, RAISED_ON, SEVERITY, STATUS, OWNER_ID, DUE_DATE and more."
+    sample-row:
+      FINDING_ID: FND-00005
+      CONTROL_ID: CTL-0008
+      TEST_ID: TST-00014
+      RAISED_ON: "2026-11-26"
+      SEVERITY: LOW
+      STATUS: RISK_ACCEPTED
+      OWNER_ID: CMP-OWN-03
+      DUE_DATE: "2026-12-26"
+      DESCRIPTION: Synthetic finding 00005
+      business_date: "2026-11-26"
+  example: CMPFN FND-00005
+  see-also: [cc-test, cc-control]
+  keywords: [compliance_controls, cc-finding]
+  since: "0.1.0"
+match:
+  kind: cc-finding
+  priority: 10
+title:
+  pill: Compliance controls · Finding
+  id: $.FINDING_ID
+  with: $.SEVERITY
+strip:
+  - {label: Raised on, bind: $.RAISED_ON, fmt: date, emphasis: true}
+  - {label: Severity, bind: $.SEVERITY}
+  - {label: Status, bind: $.STATUS}
+  - {label: Owner id, bind: $.OWNER_ID}
+  - {label: Due date, bind: $.DUE_DATE, fmt: date}
+panels:
+  - id: detail
+    kind: kv
+    title: Finding
+    columns:
+      - {label: Finding id, bind: $.FINDING_ID}
+      - {label: Control id, bind: $.CONTROL_ID}
+      - {label: Test id, bind: $.TEST_ID}
+      - {label: Raised on, bind: $.RAISED_ON}
+      - {label: Severity, bind: $.SEVERITY}
+      - {label: Status, bind: $.STATUS}
+      - {label: Owner id, bind: $.OWNER_ID}
+      - {label: Due date, bind: $.DUE_DATE}
+      - {label: Closed on, bind: $.CLOSED_ON}
+      - {label: Description, bind: $.DESCRIPTION}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

@@ -1,0 +1,80 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: load-price-fit
+version: 1
+libraries: ["core@1"]
+description: "Per hub and month to date, the straight-line fit of the hourly price on the hourly load of the hub's area."
+doc:
+  summary: "Per hub and month to date, the straight-line fit of the hourly price on the hourly load of the hub's area."
+  description: "Per hub and month to date, the straight-line fit of the hourly price on the hourly load of the hub's area. One row per hub, month and price type."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/load-price-fit/LPF-ERCOT-HB-NORTH-202612-DAY_AHEAD, LPFIT LPF-ERCOT-HB-NORTH-202612-DAY_AHEAD]
+  category: Energy
+  tags: [energy_analytics_py, load-price-fit, record]
+  use-when: "You have one load price fit (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One load-price-fit record; the page reads FIT_ID, HUB_ID, AREA_ID, MONTH, PRICE_TYPE, OBSERVATIONS, SLOPE, INTERCEPT and more."
+    sample-row:
+      FIT_ID: LPF-AESO-POOL-202612-DAY_AHEAD
+      HUB_ID: EHUB-AESO-POOL
+      AREA_ID: AESO
+      MONTH: "2026-12"
+      PRICE_TYPE: DAY_AHEAD
+      OBSERVATIONS: 96
+      SLOPE: 0.003583
+      INTERCEPT: 26.873859
+      R_SQUARED: 0.603025
+      P_VALUE: 0.0
+      SLOPE_STDERR: 0.0003
+      METHOD: "polars join of the hourly DAY_AHEAD price of a hub to the actual LOAD_MW of the hub's area (the energy-hub AREA_ID) on delivery date and hour ending, for the month up to the day; scipy.stats.linregress of price on load: SLOPE is the price change per MW, R_SQUARED the squared correlation, P_VALUE of the slope; hours without a load are left out; no row below 24 hours. A fit is a description, not a cause"
+      INPUTS: energy.power-price DAY_AHEAD 2026-12-01..2026-12-04 (672 rows); energy.power-load 2026-12-01..2026-12-04 (672 rows); energy.energy-hub (area of each hub); 672 joined hours
+      business_date: "2026-12-04"
+  example: LPFIT LPF-ERCOT-HB-NORTH-202612-DAY_AHEAD
+  see-also: [price-duration, mix-share]
+  keywords: [energy_analytics_py, load-price-fit]
+  since: "0.1.0"
+match:
+  kind: load-price-fit
+  priority: 10
+title:
+  pill: Energy · Load price fit
+  id: $.FIT_ID
+  with: $.HUB_ID
+strip:
+  - {label: Hub, bind: $.HUB_ID, emphasis: true}
+  - {label: Month, bind: $.MONTH}
+  - {label: Observations, bind: $.OBSERVATIONS}
+  - {label: Slope, bind: $.SLOPE, fmt: amount2}
+  - {label: R squared, bind: $.R_SQUARED, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: Load price fit
+    columns:
+      - {label: Fit id, bind: $.FIT_ID}
+      - {label: Hub id, bind: $.HUB_ID}
+      - {label: Area id, bind: $.AREA_ID}
+      - {label: Month, bind: $.MONTH}
+      - {label: Price type, bind: $.PRICE_TYPE}
+      - {label: Observations, bind: $.OBSERVATIONS}
+      - {label: Slope, bind: $.SLOPE}
+      - {label: Intercept, bind: $.INTERCEPT}
+      - {label: R squared, bind: $.R_SQUARED}
+      - {label: P value, bind: $.P_VALUE}
+      - {label: Slope stderr, bind: $.SLOPE_STDERR}
+      - {label: Method, bind: $.METHOD}
+      - {label: Inputs, bind: $.INPUTS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

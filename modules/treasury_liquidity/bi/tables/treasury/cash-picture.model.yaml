@@ -1,0 +1,34 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: cash-picture
+version: "1.0.0"
+title: Cash picture
+description: Closing balances by currency and account type; flows by category and status.
+tags: [treasury_liquidity]
+tables:
+  pos:
+    table: bi.treasury_cash_position
+    role: fact
+  flows:
+    table: bi.treasury_cash_flow
+    role: fact
+measures:
+  Closing balance (USD):
+    expr: sum(pos.CLOSING_USD)
+    format: amount0
+    description: Sum of closing balances in US dollars as supplied.
+  Flow value (USD):
+    expr: sum(flows.AMOUNT_USD)
+    format: amount0
+    description: Sum of flow amounts in US dollars.
+  Flows:
+    expr: count(flows)
+    description: How many flows.

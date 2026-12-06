@@ -1,0 +1,55 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# BI table ops.capacity_fact. Edit here; `drishti.py tables check` verifies it.
+rachana: 3
+table: ops.capacity_fact
+version: 1.0.0
+title: Capacity observations
+description: 'Capacity observations: the it_operations module''s capacity-observation as a BI table.'
+sample: true
+endorsement: promoted
+tags:
+- operations
+- it_operations
+from:
+  kind: capacity-observation
+keys:
+- ROW_ID
+columns:
+  ROW_ID:
+    path: $.ROW_ID
+    type: string
+  INSTALL_ID:
+    path: $.INSTALL_ID
+    type: string
+  NODE_ID:
+    path: $.NODE_ID
+    type: string
+  RESOURCE:
+    path: $.RESOURCE
+    type: string
+  UNIT:
+    path: $.UNIT
+    type: string
+  TS_UTC:
+    path: $.TS_UTC
+    type: timestamp
+  USED:
+    path: $.USED
+    type: decimal
+  LIMIT:
+    path: $.LIMIT
+    type: decimal
+  USED_SHARE:
+    expr: if($.LIMIT == null || $.LIMIT == 0, null, $.USED / $.LIMIT)
+    type: decimal
+    format: pct2
+    meaning: Used over limit.
+materialize: none

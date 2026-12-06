@@ -1,0 +1,31 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+home: credit_portfolio
+title: Credit portfolio
+description: "Balances by delinquency bucket and stage, rating downgrades, provisions: freshness by table and what needs you"
+modules: [credit_portfolio]
+template: "home@1"
+arrange: allow
+measures: credit_portfolio.measures.yaml
+layout: wall
+layouts:
+  wall:
+    columns: [5, 4, 3]
+    areas: [status status attention, days days health, log visit visit]
+    large:
+      columns: [5, 4, 3, 4]
+      areas: [status status attention visit, days days health visit, log log log log]
+    panels:
+      status: [health, watchlist]
+      attention: [exceptions, needs]
+      days: [table-days]
+      health: [health]
+      log: [load-log]
+      visit: [activity]

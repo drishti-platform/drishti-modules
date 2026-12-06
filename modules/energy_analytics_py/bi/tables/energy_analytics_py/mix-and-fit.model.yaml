@@ -1,0 +1,46 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: mix-and-fit
+version: "1.0.0"
+title: Mix and fit
+description: "Generation share, duration curve and load-price fit."
+tags: [energy_analytics_py]
+tables:
+  mix:
+    table: bi.energy_mix_share
+    role: fact
+  dur:
+    table: bi.energy_price_duration
+    role: fact
+  fit:
+    table: bi.energy_load_price_fit
+    role: fact
+measures:
+  Fuel share %:
+    expr: avg(mix.SHARE_PCT)
+    format: price2
+    description: "A fuel's share of the area's generation."
+  Low-carbon share %:
+    expr: avg(mix.AREA_LOW_CARBON_SHARE_PCT)
+    format: price2
+    description: "The area's low-carbon share of the day."
+  Duration price:
+    expr: avg(dur.PRICE)
+    format: price2
+    description: The price at the chosen percentile of the month.
+  Slope:
+    expr: avg(fit.SLOPE)
+    format: price2
+    description: Price change per MW of load.
+  R squared:
+    expr: avg(fit.R_SQUARED)
+    format: price2
+    description: How much of the price variation the load fit accounts for.

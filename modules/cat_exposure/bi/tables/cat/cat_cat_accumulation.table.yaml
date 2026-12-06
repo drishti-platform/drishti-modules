@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.cat_cat_accumulation
+version: "1.0.0"
+title: "Catastrophe exposure: Zone accumulation"
+description: "Zone accumulation: The sum of the supplied insured values in a zone against its capacity, as the accumulation system supplied it."
+tags: [cat_exposure]
+from:
+  kind: cat-accumulation
+columns:
+  PERIL:
+    path: $.PERIL
+    type: string
+  ZONE_ID:
+    path: $.ZONE_ID
+    type: string
+  AS_OF_DATE:
+    path: $.AS_OF_DATE
+    type: date
+  LOCATION_COUNT:
+    path: $.LOCATION_COUNT
+    type: integer
+  TIV_USD:
+    path: $.TIV_USD
+    type: decimal
+    format: amount0
+  CAPACITY_USD:
+    path: $.CAPACITY_USD
+    type: decimal
+    format: amount0
+  UTILISATION_PCT:
+    path: $.UTILISATION_PCT
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

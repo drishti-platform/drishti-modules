@@ -1,0 +1,148 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The ops lake of the it_operations module: tables only. The location is the site's: a [lake.ops] section of the app's .ini (lake.root); nothing is fixed here.
+lake: ops
+format: delta
+root: ${lake.root}
+defaults:
+  load-mode: append
+tables:
+  ops.service:
+    uri: ${lake.root}/ops/service
+    format: delta
+    contract: service@1
+    id: SERVICE_ID
+    promote:
+    - NAME
+    - OWNER_TEAM
+    - TIER
+    - ENVIRONMENT
+    retention: 30
+  ops.machine:
+    uri: ${lake.root}/ops/machine
+    format: delta
+    contract: machine@1
+    id: HOST_ID
+    promote:
+    - SERVICE_ID
+    - OS
+    - CLOUD_PROVIDER
+    - REGION
+    - ROLE
+    - STATUS
+    retention: 30
+  ops.metric-sample:
+    uri: ${lake.root}/ops/metric-sample
+    format: delta
+    contract: metric-sample@1
+    id: ROW_ID
+    promote:
+    - HOST_ID
+    - METRIC
+    - TS_UTC
+    - VALUE
+    - UNIT
+    retention: 30
+  ops.incident:
+    uri: ${lake.root}/ops/incident
+    format: delta
+    contract: incident@1
+    id: INCIDENT_ID
+    latest-by: VERSION
+    promote:
+    - SERVICE_ID
+    - SEVERITY
+    - STATE
+    - OPENED_AT
+    - RESOLVED_AT
+    - VERSION
+    retention: 800
+  ops.change:
+    uri: ${lake.root}/ops/change
+    format: delta
+    contract: change@1
+    id: CHANGE_ID
+    latest-by: VERSION
+    promote:
+    - SERVICE_ID
+    - TYPE
+    - STATE
+    - PLANNED_START
+    - ACTUAL_START
+    - VERSION
+    retention: 800
+  ops.slo:
+    uri: ${lake.root}/ops/slo
+    format: delta
+    contract: slo@1
+    id: SLO_ID
+    promote:
+    - SERVICE_ID
+    - NAME
+    - TARGET
+    - WINDOW_DAYS
+    retention: 30
+  ops.slo-result:
+    uri: ${lake.root}/ops/slo-result
+    format: delta
+    contract: slo-result@1
+    id: ROW_ID
+    promote:
+    - SLO_ID
+    - RESULT_DATE
+    - ATTAINMENT
+    retention: 800
+  ops.cloud-cost:
+    uri: ${lake.root}/ops/cloud-cost
+    format: delta
+    contract: cloud-cost@1
+    id: ROW_ID
+    promote:
+    - ACCOUNT_ID
+    - USAGE_DATE
+    - SERVICE_ID
+    - PROVIDER_SERVICE
+    - COST
+    - CURRENCY
+    retention: 800
+  ops.capacity-observation:
+    uri: ${lake.root}/ops/capacity-observation
+    format: delta
+    contract: capacity-observation@1
+    id: ROW_ID
+    promote:
+    - INSTALL_ID
+    - NODE_ID
+    - RESOURCE
+    - TS_UTC
+    - USED
+    - LIMIT
+    retention: 90
+  ops.capacity-plan:
+    uri: ${lake.root}/ops/capacity-plan
+    format: delta
+    contract: capacity-plan@1
+    id: PLAN_ID
+    promote:
+    - CREATED_AT
+    retention: 800
+  ops.metric-daily:
+    uri: ${lake.root}/ops/metric-daily
+    format: delta
+    id: ROW_ID
+    promote:
+    - HOST_ID
+    - METRIC
+    - MIN
+    - MAX
+    - AVG
+    - P95
+    retention: 800
+    note: 'derived by the loader tool (tools/build_lake.py) from metric-sample: min, max, average and 95th percentile per host, metric and day'

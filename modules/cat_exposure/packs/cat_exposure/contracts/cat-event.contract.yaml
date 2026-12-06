@@ -1,0 +1,64 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: cat-event
+mnemonic: CATEV
+pack: cat_exposure
+version: "1.0"
+class: fundamental
+status: active
+title: Catastrophe event
+description: "A named catastrophe event with its peril, date and region, for filtering locations and losses."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
+grain: "One row per catastrophe event per business date, keyed by EVENT_ID."
+key: [EVENT_ID]
+id-pattern: [^CEV-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: cat.cat-event
+  partition: [business_date]
+  test-data: [data/testdata/cat/cat-event]
+fields:
+  - {name: EVENT_ID, type: id, presence: required, description: "Event id: CEV- and a number", example: CEV-0001, pattern: ^CEV-}
+  - {name: NAME, type: text, presence: required, description: Event name (invented in the sample), example: Synthetic storm Alpha}
+  - name: PERIL
+    type: text
+    presence: required
+    description: "The peril (one of FLOOD, EARTHQUAKE, WINDSTORM, WILDFIRE, HAIL)"
+    example: WINDSTORM
+    enum: [FLOOD, EARTHQUAKE, WINDSTORM, WILDFIRE, HAIL]
+  - {name: EVENT_DATE, type: date, presence: required, description: Date of the event, example: "2026-09-04"}
+  - {name: ADMIN1_ISO, type: text, presence: required, description: The main region affected, example: US-FL}
+  - name: STATUS
+    type: text
+    presence: required
+    description: "ACTIVE or CLOSED (one of ACTIVE, CLOSED)"
+    example: CLOSED
+    enum: [ACTIVE, CLOSED]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [EVENT_ID, NAME, PERIL, EVENT_DATE, ADMIN1_ISO, STATUS, business_date, source]
+  - rule: unique
+    key: [EVENT_ID]
+    per: business_date
+  - {rule: pattern, field: EVENT_ID, pattern: ^CEV-}
+  - rule: enum
+    field: PERIL
+    values: [FLOOD, EARTHQUAKE, WINDSTORM, WILDFIRE, HAIL]
+  - rule: enum
+    field: STATUS
+    values: [ACTIVE, CLOSED]
+notes: []
+review: []

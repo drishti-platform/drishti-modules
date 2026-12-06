@@ -66,7 +66,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 ## Dependencies
 
 - **Framework:** the pinned SDK (`sdk.pin`; the module's parent is `drishti-module-parent`), the delta connector, Elements maps.
-- **Other modules:** none required. Required by `retail-sales`; optional for `energy-markets`, `it-operations` and later modules.
+- **Other modules:** none required. Required by `retail_sales`; optional for `energy_markets`, `it_operations` and later modules.
 
 ## Data and licences
 

@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Built from the Drishti UI kit only: no screen code of its own.
+rachana: 1.3
+sutra: supplier
+version: 1
+libraries: [core@1]
+description: "A supplier of the customer."
+doc:
+  summary: "A supplier of the customer."
+  description: "One page per supplier: a strip of its main figures, as supplied. Nothing on the page is computed by Drishti beyond sums and counts."
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "SCSU <id>"
+  category: "Supply chain"
+  tags: ["supplier", "supply_chain", "record"]
+  use-when: "You have one supplier and want to read it in full."
+  avoid-when: "You want many records side by side: use the BI pivot; this page shows one."
+  data:
+    in-words: "One supplier record; the page reads NAME, COUNTRY_ISO2, ADMIN1_ISO, CITY_ID, TIER, CATEGORY."
+  example: "SCSU <id>"
+  see-also: []
+  keywords: ["supplier", "supply_chain"]
+  since: "0.1.0"
+match: { kind: supplier, priority: 10 }
+title: { pill: "Supply chain · Supplier", id: $.SUPPLIER_ID, with: $.NAME }
+strip:
+  - { label: "Name", bind: $.NAME }
+  - { label: "Country Iso2", bind: $.COUNTRY_ISO2 }
+  - { label: "Admin1 Iso", bind: $.ADMIN1_ISO }
+  - { label: "City Id", bind: $.CITY_ID }
+  - { label: "Tier", bind: $.TIER }
+  - { label: "Category", bind: $.CATEGORY }
+panels:
+  - { use: source-footer@1 }
+keys: { F9: raw }

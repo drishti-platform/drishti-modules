@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: cc-attestation
+version: 1
+libraries: ["core@1"]
+description: "An owner's statement that a control worked for a period, and whether it was accepted."
+doc:
+  summary: "An owner's statement that a control worked for a period, and whether it was accepted."
+  description: "An owner's statement that a control worked for a period, and whether it was accepted. One row per attestation per business date, keyed by ATTESTATION_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/cc-attestation/ATT-00010, CMPAT ATT-00010]
+  category: Compliance controls
+  tags: [compliance_controls, cc-attestation, record]
+  use-when: "You have one attestation (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One cc-attestation record; the page reads ATTESTATION_ID, CONTROL_ID, ATTESTER_ID, PERIOD, ATTESTED_ON, STATEMENT, STATUS, ACCEPTED_BY and more."
+    sample-row:
+      ATTESTATION_ID: ATT-00010
+      CONTROL_ID: CTL-0012
+      ATTESTER_ID: CMP-OWN-06
+      PERIOD: 2026-Q4
+      ATTESTED_ON: "2026-11-24"
+      STATEMENT: EFFECTIVE
+      STATUS: SUBMITTED
+      ACCEPTED_BY: CMP-REV-02
+      business_date: "2026-11-24"
+  example: CMPAT ATT-00010
+  see-also: [cc-control]
+  keywords: [compliance_controls, cc-attestation]
+  since: "0.1.0"
+match:
+  kind: cc-attestation
+  priority: 10
+title:
+  pill: Compliance controls · Attestation
+  id: $.ATTESTATION_ID
+  with: $.STATEMENT
+strip:
+  - {label: Attester id, bind: $.ATTESTER_ID, emphasis: true}
+  - {label: Period, bind: $.PERIOD}
+  - {label: Attested on, bind: $.ATTESTED_ON, fmt: date}
+  - {label: Statement, bind: $.STATEMENT}
+  - {label: Status, bind: $.STATUS}
+panels:
+  - id: detail
+    kind: kv
+    title: Attestation
+    columns:
+      - {label: Attestation id, bind: $.ATTESTATION_ID}
+      - {label: Control id, bind: $.CONTROL_ID}
+      - {label: Attester id, bind: $.ATTESTER_ID}
+      - {label: Period, bind: $.PERIOD}
+      - {label: Attested on, bind: $.ATTESTED_ON}
+      - {label: Statement, bind: $.STATEMENT}
+      - {label: Status, bind: $.STATUS}
+      - {label: Accepted by, bind: $.ACCEPTED_BY}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

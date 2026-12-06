@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.supply_chain_supplier
+version: 1.0.0
+title: "Supply chain: Supplier"
+description: "A supplier of the customer."
+endorsement: draft
+tags: [supply_chain, supplier]
+from: { kind: supplier }
+columns:
+  SUPPLIER_ID: { path: "$.SUPPLIER_ID", type: string }
+  NAME: { path: "$.NAME", type: string }
+  COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
+  ADMIN1_ISO: { path: "$.ADMIN1_ISO", type: string }
+  CITY_ID: { path: "$.CITY_ID", type: string }
+  TIER: { path: "$.TIER", type: integer }
+  CATEGORY: { path: "$.CATEGORY", type: string }
+  PARTY_ID: { path: "$.PARTY_ID", type: string }
+  ACTIVE_FLAG: { path: "$.ACTIVE_FLAG", type: boolean }
+refresh: { on-load: true }
+materialize: on-load

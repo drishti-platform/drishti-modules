@@ -1,0 +1,33 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.cat_cat_peril_zone
+version: "1.0.0"
+title: "Catastrophe exposure: Peril zone"
+description: "Peril zone: A zone of one peril with the hazard class the hazard-data provider supplied and a reference to its boundary."
+tags: [cat_exposure]
+from:
+  kind: cat-peril-zone
+columns:
+  PERIL:
+    path: $.PERIL
+    type: string
+  HAZARD_CLASS:
+    path: $.HAZARD_CLASS
+    type: string
+  ADMIN1_ISO:
+    path: $.ADMIN1_ISO
+    type: string
+  HAZARD_SOURCE:
+    path: $.HAZARD_SOURCE
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

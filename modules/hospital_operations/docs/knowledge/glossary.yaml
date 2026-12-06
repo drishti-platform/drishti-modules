@@ -1,0 +1,23 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  hospital_operations:
+    page: hospital_operations.md
+    title: Hospital operations
+terms:
+  - {term: facility, domain: hospital_operations, meaning: a hospital or site, command: HOFA}
+  - {term: ward, domain: hospital_operations, meaning: a ward or unit, command: HOWD}
+  - {term: bed-census, domain: hospital_operations, meaning: occupancy per ward per day (midnight and peak), command: HOBC}
+  - {term: admission, domain: hospital_operations, meaning: one admission (pseudonymous), command: HOAD}
+  - {term: waiting-time, domain: hospital_operations, meaning: waiting list position summary per specialty, command: HOWT}
+  - {term: theatre-session, domain: hospital_operations, meaning: a scheduled theatre session, command: HOTS}
+  - {term: staffing, domain: hospital_operations, meaning: staff on duty per ward and shift, command: HOSF}
+  - {term: Bed census, domain: hospital_operations, meaning: Beds open and occupied per ward and day., command: HOBC}
+  - {term: Pseudonymous reference, domain: hospital_operations, meaning: A stable token that stands for a person without naming them; masked by default.}

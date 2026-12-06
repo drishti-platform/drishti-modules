@@ -1,0 +1,65 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# One page per record of this kind; edit here (hand-written, not generated).
+rachana: 1.3
+sutra: capacity-plan
+version: 1
+description: The capacity planner's inputs and the outputs it returned, saved.
+doc:
+  summary: The capacity planner's inputs and the outputs it returned, saved.
+  description: 'The capacity planner''s inputs and the outputs it returned, saved. One page per record of the capacity plan kind: a strip of its
+    main fields, every field, where it came from and the entities it links to.'
+  params: {}
+  emits: []
+  expects: []
+  examples:
+  - /v/capacity-plan/CAP-0001
+  - CAPP CAP-0001
+  category: IT operations
+  tags:
+  - capacity-plan
+  - it_operations
+  use-when: You have one capacity plan (its id, or a link from another screen) and want to read it in full.
+  avoid-when: 'You want many records side by side: use the BI model or the pivot; this page shows one.'
+  data:
+    in-words: One capacity plan record (kind capacity-plan).
+    sample-row: {}
+  example: CAPP CAP-0001
+  see-also: []
+  keywords:
+  - capacity-plan
+  - capacity plan
+  - it_operations
+  since: 0.1.0
+match:
+  kind: capacity-plan
+  priority: 10
+title:
+  pill: IT operations · Capacity plan
+  id: $.PLAN_ID
+strip:
+- label: Plan id
+  bind: $.PLAN_ID
+- label: Created at
+  bind: $.CREATED_AT
+- label: Workbook ref
+  bind: $.WORKBOOK_REF
+panels:
+- use: field-list@1
+  with:
+    id: fields
+    title: Fields
+    key: F2
+    rows: $
+- use: data-provenance@1
+- use: linked-entities@1
+keys:
+  F8: impact
+  F9: raw

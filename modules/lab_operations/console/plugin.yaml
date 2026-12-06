@@ -1,0 +1,79 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: lab_operations
+title: Lab operations
+routes:
+  - {id: lbin, path: "/lab_operations/instrument/{id}", sutra: lab_operations/instrument, function: LBIN, title: A lab instrument}
+  - {id: lbas, path: "/lab_operations/assay/{id}", sutra: lab_operations/assay, function: LBAS, title: An assay or test definition}
+  - {id: lbsm, path: "/lab_operations/sample/{id}", sutra: lab_operations/sample, function: LBSM, title: A received sample (pseudonymous)}
+  - {id: lbrn, path: "/lab_operations/run/{id}", sutra: lab_operations/run, function: LBRN, title: An assay run on an instrument}
+  - {id: lbqc, path: "/lab_operations/qc-result/{id}", sutra: lab_operations/qc-result, function: LBQC, title: A quality-control measurement on a run}
+menus:
+  - menu: lab_operations
+    label: A lab instrument
+    route: lbin
+    params:
+      id: LAB-I-I01
+    icon: eyedropper
+    desc: A lab instrument.
+  - menu: lab_operations
+    label: An assay or test definition
+    route: lbas
+    params:
+      id: LAB-A-GLU
+    icon: eyedropper
+    desc: An assay or test definition.
+  - menu: lab_operations
+    label: A received sample (pseudonymous)
+    route: lbsm
+    params:
+      id: LAB-S-0000001
+    icon: eyedropper
+    desc: A received sample (pseudonymous).
+  - menu: lab_operations
+    label: An assay run on an instrument
+    route: lbrn
+    params:
+      id: LAB-R-0000001
+    icon: eyedropper
+    desc: An assay run on an instrument.
+  - menu: lab_operations
+    label: A quality-control measurement on a run
+    route: lbqc
+    params:
+      id: LAB-Q-0000001
+    icon: eyedropper
+    desc: A quality-control measurement on a run.
+home:
+  cards:
+    - title: A lab instrument
+      route: lbin
+      params:
+        id: LAB-I-I01
+      cmd: LBIN LAB-I-I01
+    - title: An assay or test definition
+      route: lbas
+      params:
+        id: LAB-A-GLU
+      cmd: LBAS LAB-A-GLU
+    - title: A received sample (pseudonymous)
+      route: lbsm
+      params:
+        id: LAB-S-0000001
+      cmd: LBSM LAB-S-0000001
+api:
+  prefix: views
+  proxy:
+    - "GET /instrument/{id}"
+    - "GET /assay/{id}"
+    - "GET /sample/{id}"
+    - "GET /run/{id}"
+    - "GET /qc-result/{id}"

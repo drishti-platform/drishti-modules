@@ -1,0 +1,50 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.hospital_facility
+version: "1.0.0"
+title: "Hospital operations: facility"
+description: The facility kind (sensitive columns left out).
+tags: [hospital_operations]
+from:
+  kind: facility
+columns:
+  FACILITY_ID:
+    path: $.FACILITY_ID
+    type: string
+  NAME:
+    path: $.NAME
+    type: string
+  FACILITY_TYPE:
+    path: $.FACILITY_TYPE
+    type: string
+  COUNTRY_ISO2:
+    path: $.COUNTRY_ISO2
+    type: string
+  ADMIN1_ISO:
+    path: $.ADMIN1_ISO
+    type: string
+  LAT:
+    path: $.LAT
+    type: decimal
+    format: amount2
+  LON:
+    path: $.LON
+    type: decimal
+    format: amount2
+  LICENSED_BEDS:
+    path: $.LICENSED_BEDS
+    type: integer
+  TZ_NAME:
+    path: $.TZ_NAME
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

@@ -1,0 +1,44 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Built from the Drishti UI kit only: no screen code of its own.
+rachana: 1.3
+sutra: debt
+version: 1
+libraries: [core@1]
+description: "Debt outstanding of a jurisdiction by instrument at a date."
+doc:
+  summary: "Debt outstanding of a jurisdiction by instrument at a date."
+  description: "One page per debt: a strip of its main figures, as supplied. Nothing on the page is computed by Drishti beyond sums and counts."
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "PFDB <id>"
+  category: "Public finance"
+  tags: ["debt", "public_finance", "record"]
+  use-when: "You have one debt and want to read it in full."
+  avoid-when: "You want many records side by side: use the BI pivot; this page shows one."
+  data:
+    in-words: "One debt record; the page reads JURISDICTION_ID, INSTRUMENT, HOLDER_CLASS, OUTSTANDING_AMOUNT, CURRENCY."
+  example: "PFDB <id>"
+  see-also: []
+  keywords: ["debt", "public_finance"]
+  since: "0.1.0"
+match: { kind: debt, priority: 10 }
+title: { pill: "Public finance · Debt", id: $.DEBT_ID, with: $.DEBT_ID }
+strip:
+  - { label: "Jurisdiction Id", bind: $.JURISDICTION_ID }
+  - { label: "Instrument", bind: $.INSTRUMENT }
+  - { label: "Holder Class", bind: $.HOLDER_CLASS }
+  - { label: "Outstanding Amount", bind: $.OUTSTANDING_AMOUNT, fmt: amount2 }
+  - { label: "Currency", bind: $.CURRENCY }
+panels:
+  - { use: source-footer@1 }
+keys: { F9: raw }

@@ -1,0 +1,111 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: credit-obligor
+mnemonic: CRPOB
+pack: credit_portfolio
+version: "1.0"
+class: fundamental
+status: active
+title: Credit obligor
+description: "A borrower with its segment, sector, country and the internal and external ratings the rating systems supplied."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
+grain: "One row per credit obligor per business date, keyed by OBLIGOR_ID."
+key: [OBLIGOR_ID]
+id-pattern: [^COB-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: credit.credit-obligor
+  partition: [business_date]
+  test-data: [data/testdata/credit/credit-obligor]
+masking: "personal fields are masked by default; the site's roles and row rules decide who sees them"
+fields:
+  - {name: OBLIGOR_ID, type: id, presence: required, description: "Obligor id: COB- and a number", example: COB-00001, pattern: ^COB-}
+  - name: NAME
+    type: text
+    presence: required
+    mask: redact
+    sensitivity: personal
+    description: "Name (invented in the sample; personal for a retail borrower) (personal, masked by default (redact))"
+    example: Cedar Partners Ltd
+  - name: SEGMENT
+    type: text
+    presence: required
+    description: "CORPORATE, SME, RETAIL, SOVEREIGN or FINANCIAL (one of CORPORATE, SME, RETAIL, SOVEREIGN, FINANCIAL)"
+    example: SME
+    enum: [CORPORATE, SME, RETAIL, SOVEREIGN, FINANCIAL]
+  - name: SECTOR
+    type: text
+    presence: required
+    description: "The sector as classified by the bank (one of ENERGY, UTILITIES, RETAIL, REAL_ESTATE, TECHNOLOGY, HEALTHCARE, TRANSPORT, MANUFACTURING, AGRICULTURE, FINANCIALS)"
+    example: HEALTHCARE
+    enum:
+      - ENERGY
+      - UTILITIES
+      - RETAIL
+      - REAL_ESTATE
+      - TECHNOLOGY
+      - HEALTHCARE
+      - TRANSPORT
+      - MANUFACTURING
+      - AGRICULTURE
+      - FINANCIALS
+  - {name: COUNTRY_ISO2, type: text, presence: required, description: Country (joins to geography), example: SG}
+  - name: INTERNAL_RATING
+    type: text
+    presence: required
+    description: "The bank's internal rating grade (R01 best to R10 worst) as the rating system supplied it (one of R01, R02, R03, R04, R05, R06, R07, R08, R09, R10)"
+    example: R04
+    enum: [R01, R02, R03, R04, R05, R06, R07, R08, R09, R10]
+  - {name: RATING_DATE, type: date, presence: required, description: Date of that rating, example: "2026-04-01"}
+  - {name: EXTERNAL_RATING, type: text, presence: optional, description: An external agency rating as supplied, example: BB}
+  - {name: PARTY_REF, type: id, presence: optional, description: Link to the reference_data party (optional module)}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields:
+      - OBLIGOR_ID
+      - NAME
+      - SEGMENT
+      - SECTOR
+      - COUNTRY_ISO2
+      - INTERNAL_RATING
+      - RATING_DATE
+      - business_date
+      - source
+  - rule: unique
+    key: [OBLIGOR_ID]
+    per: business_date
+  - {rule: pattern, field: OBLIGOR_ID, pattern: ^COB-}
+  - rule: enum
+    field: SEGMENT
+    values: [CORPORATE, SME, RETAIL, SOVEREIGN, FINANCIAL]
+  - rule: enum
+    field: SECTOR
+    values:
+      - ENERGY
+      - UTILITIES
+      - RETAIL
+      - REAL_ESTATE
+      - TECHNOLOGY
+      - HEALTHCARE
+      - TRANSPORT
+      - MANUFACTURING
+      - AGRICULTURE
+      - FINANCIALS
+  - rule: enum
+    field: INTERNAL_RATING
+    values: [R01, R02, R03, R04, R05, R06, R07, R08, R09, R10]
+notes: []
+review: []

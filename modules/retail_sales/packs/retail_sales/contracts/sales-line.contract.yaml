@@ -1,0 +1,180 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: sales-line
+mnemonic: RSAL
+pack: retail_sales
+version: '1.0'
+class: fundamental
+status: active
+title: Sales line
+description: One line of a basket (transaction).
+source: Synthetic generator (seeded); a customer's till and stock exports in the same shape
+grain: One row per basket line, keyed by TXN_ID and LINE_NO.
+key:
+- TXN_ID
+- LINE_NO
+id-pattern:
+- ^RSAL-
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: end of trading day (intraday micro-batches when a till feed is connected)
+binding-hint:
+  lake-table: retail.sales-line
+  test-data:
+  - data/testdata/retail/sales-line
+fields:
+- name: ROW_ID
+  type: id
+  presence: required
+  description: 'The loader''s row id: TXN_ID and LINE_NO joined with a hyphen, so that every line is one row.'
+  example: RSAL-0042-20261128-000731-2
+- name: TXN_ID
+  type: id
+  presence: required
+  description: 'The basket (transaction) id: RSAL-, store, date, number.'
+  pattern: ^RSAL-
+  example: RSAL-0042-20261128-000731
+- name: LINE_NO
+  type: integer
+  presence: required
+  description: Position of the line in the basket.
+  example: 2
+- name: STORE_ID
+  type: id
+  presence: required
+  description: The store.
+  link: store
+  example: RSTO-0042
+- name: SKU
+  type: id
+  presence: required
+  description: The product.
+  link: product
+  example: RPRD-104522
+- name: CUSTOMER_ID
+  type: id
+  presence: optional
+  description: The customer; empty for an anonymous basket.
+  link: customer
+- name: SALE_TS
+  type: timestamp
+  presence: required
+  description: Local store time of the sale, with its UTC offset.
+  example: '2026-11-28T11:42:10-05:00'
+- name: SALE_DATE
+  type: date
+  presence: required
+  description: Equals business_date.
+  example: '2026-11-28'
+- name: CHANNEL
+  type: text
+  presence: required
+  description: Sales channel.
+  enum: &id001
+  - store
+  - online
+  - click_collect
+  example: store
+- name: QTY
+  type: amount
+  presence: required
+  description: Units sold; negative for a return.
+  unit: units
+  example: 2.0
+- name: GROSS_AMOUNT
+  type: amount
+  presence: required
+  description: Value before discount.
+  unit: currency
+  example: 7.98
+- name: DISCOUNT_AMOUNT
+  type: amount
+  presence: required
+  description: Discount; zero when none.
+  unit: currency
+  example: 0.8
+- name: NET_AMOUNT
+  type: amount
+  presence: required
+  description: 'As supplied: gross minus discount. A review check compares them.'
+  unit: currency
+  example: 7.18
+- name: PROMO_ID
+  type: id
+  presence: optional
+  description: The promotion applied.
+  link: promotion
+  example: RPRM-0031
+- name: CURRENCY
+  type: text
+  presence: required
+  description: ISO 4217.
+  example: USD
+- name: business_date
+  type: date
+  presence: required
+  description: The business date the row belongs to; the partition column of the lake table.
+  example: '2026-11-30'
+- name: source
+  type: text
+  presence: optional
+  description: Where the row came from (for example synthetic, or the customer's system).
+  example: synthetic
+links:
+- field: STORE_ID
+  kind: store
+- field: SKU
+  kind: product
+- field: CUSTOMER_ID
+  kind: customer
+- field: PROMO_ID
+  kind: promotion
+validation:
+- rule: required
+  fields:
+  - ROW_ID
+  - TXN_ID
+  - LINE_NO
+  - STORE_ID
+  - SKU
+  - SALE_TS
+  - SALE_DATE
+  - CHANNEL
+  - QTY
+  - GROSS_AMOUNT
+  - DISCOUNT_AMOUNT
+  - NET_AMOUNT
+  - CURRENCY
+  - business_date
+- rule: unique
+  key:
+  - ROW_ID
+  per: business_date
+- rule: pattern
+  field: TXN_ID
+  pattern: ^RSAL-
+- rule: link
+  field: STORE_ID
+  kind: store
+- rule: link
+  field: SKU
+  kind: product
+- rule: link
+  field: CUSTOMER_ID
+  kind: customer
+- rule: enum
+  field: CHANNEL
+  values: *id001
+- rule: link
+  field: PROMO_ID
+  kind: promotion
+review:
+- Built from the module's DATA_GUIDE; check each field against the first real export before release.

@@ -1,0 +1,190 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Report weekly-trading: bound to the retail_sales model.
+rachana: 2
+report: weekly-trading
+version: 1
+title: Weekly trading
+description: Sales, baskets, discount and like-for-like by store, category and day.
+sample: true
+endorsement: promoted
+tags:
+- retail
+model: retail_sales@1
+theme:
+  palette: default
+pages:
+- id: trading
+  title: Weekly trading
+  visuals:
+  - id: sales
+    type: card
+    title: Sales
+    at:
+      x: 0
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Sales
+  - id: ly
+    type: card
+    title: Sales last year
+    at:
+      x: 2
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Sales last year
+  - id: lfl
+    type: card
+    title: LFL growth
+    at:
+      x: 4
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - LFL growth
+  - id: bk
+    type: card
+    title: Baskets
+    at:
+      x: 6
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Baskets
+  - id: ab
+    type: card
+    title: Average basket
+    at:
+      x: 8
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Average basket
+  - id: dr
+    type: card
+    title: Discount rate
+    at:
+      x: 10
+      y: 0
+      w: 2
+      h: 2
+    wells:
+      values:
+      - Discount rate
+  - id: week
+    type: slicer
+    title: Fiscal week
+    at:
+      x: 0
+      y: 2
+      w: 6
+      h: 2
+    wells:
+      field:
+      - dates.FISCAL_WEEK
+    format:
+      mode: dropdown
+      scope: report
+  - id: country
+    type: slicer
+    title: Country
+    at:
+      x: 6
+      y: 2
+      w: 6
+      h: 2
+    wells:
+      field:
+      - stores.COUNTRY_ISO2
+    format:
+      mode: dropdown
+      scope: report
+  - id: map
+    type: map
+    title: 'Sales by region: click to filter and drill'
+    at:
+      x: 0
+      y: 4
+      w: 7
+      h: 8
+    wells:
+      location:
+      - stores.ADMIN1_ISO
+      values:
+      - Sales
+    format:
+      drill: true
+    alt: Map shading each region by net sales
+  - id: cat
+    type: bar
+    title: Sales by category
+    at:
+      x: 7
+      y: 4
+      w: 5
+      h: 8
+    wells:
+      axis:
+      - products.CATEGORY_L1
+      values:
+      - Sales
+      - Sales last year
+    format:
+      labels: true
+    alt: Bars of sales and last year's sales by top-level category
+  - id: day
+    type: line
+    title: Sales by day
+    at:
+      x: 0
+      y: 12
+      w: 12
+      h: 6
+    wells:
+      axis:
+      - dates.CAL_DATE
+      values:
+      - Sales
+      - Sales last year
+    alt: Line of sales by day against last year
+  - id: stores
+    type: table
+    title: Stores
+    at:
+      x: 0
+      y: 18
+      w: 12
+      h: 8
+    wells:
+      columns:
+      - stores.NAME
+      - stores.FORMAT
+      - Sales
+      - Sales last year
+      - Sales growth
+      - LFL growth
+      - Baskets
+      - Average basket
+    sort:
+      by: Sales
+      desc: true
+    limit: 250

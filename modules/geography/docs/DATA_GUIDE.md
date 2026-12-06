@@ -125,10 +125,10 @@ Large: only the countries named in the setting `postal-countries` are loaded.
 
 | Kind in another module | Column | Joins to |
 |---|---|---|
-| retail-sales `store` | COUNTRY_ISO2, ADMIN1_ISO, CITY_ID | country, admin1, city |
-| energy-markets `energy-hub`, `power-load` | COUNTRY_ISO2, ADMIN1_ISO, TZ_NAME | country, admin1, time-zone |
-| it-operations `host` | REGION (cloud region name) maps to a country through a small mapping table in the module (not here) | country |
-| later: cat-exposure, supply-chain, climate-and-emissions | COUNTRY_ISO2, ADMIN1_ISO, POSTAL_ID | country, admin1, postal-area |
+| retail_sales `store` | COUNTRY_ISO2, ADMIN1_ISO, CITY_ID | country, admin1, city |
+| energy_markets `energy-hub`, `power-load` | COUNTRY_ISO2, ADMIN1_ISO, TZ_NAME | country, admin1, time-zone |
+| it_operations `host` | REGION (cloud region name) maps to a country through a small mapping table in the module (not here) | country |
+| later: cat_exposure, supply_chain, climate_and_emissions | COUNTRY_ISO2, ADMIN1_ISO, POSTAL_ID | country, admin1, postal-area |
 
 ## Sources and refresh
 

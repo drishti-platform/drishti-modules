@@ -1,0 +1,68 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: credit-rating-event
+version: 1
+libraries: ["core@1"]
+description: "A change of an obligor's rating, with the old and new grade as supplied."
+doc:
+  summary: "A change of an obligor's rating, with the old and new grade as supplied."
+  description: "A change of an obligor's rating, with the old and new grade as supplied. One row per rating event per business date, keyed by RATING_EVENT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/credit-rating-event/CRE-00001, CRPRT CRE-00001]
+  category: Credit portfolio
+  tags: [credit_portfolio, credit-rating-event, record]
+  use-when: "You have one rating event (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One credit-rating-event record; the page reads RATING_EVENT_ID, OBLIGOR_ID, EVENT_DATE, OLD_RATING, NEW_RATING, DIRECTION, SOURCE_TYPE and more."
+    sample-row:
+      RATING_EVENT_ID: CRE-00001
+      OBLIGOR_ID: COB-00018
+      EVENT_DATE: "2026-11-24"
+      OLD_RATING: R01
+      NEW_RATING: R03
+      DIRECTION: DOWNGRADE
+      SOURCE_TYPE: INTERNAL
+      business_date: "2026-11-24"
+  example: CRPRT CRE-00001
+  see-also: [credit-obligor]
+  keywords: [credit_portfolio, credit-rating-event]
+  since: "0.1.0"
+match:
+  kind: credit-rating-event
+  priority: 10
+title:
+  pill: Credit portfolio · Rating event
+  id: $.RATING_EVENT_ID
+  with: $.DIRECTION
+strip:
+  - {label: Event date, bind: $.EVENT_DATE, fmt: date, emphasis: true}
+  - {label: Old rating, bind: $.OLD_RATING}
+  - {label: New rating, bind: $.NEW_RATING}
+  - {label: Direction, bind: $.DIRECTION}
+  - {label: Source type, bind: $.SOURCE_TYPE}
+panels:
+  - id: detail
+    kind: kv
+    title: Rating event
+    columns:
+      - {label: Rating event id, bind: $.RATING_EVENT_ID}
+      - {label: Obligor id, bind: $.OBLIGOR_ID}
+      - {label: Event date, bind: $.EVENT_DATE}
+      - {label: Old rating, bind: $.OLD_RATING}
+      - {label: New rating, bind: $.NEW_RATING}
+      - {label: Direction, bind: $.DIRECTION}
+      - {label: Source type, bind: $.SOURCE_TYPE}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

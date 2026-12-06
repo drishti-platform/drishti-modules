@@ -8,7 +8,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 # What the module reads: kinds and contract ranges, never where they live (the site binds them).
-#   party: kinds of the reference-data module (optional: the features that join to them say which data was not found)
+#   party: kinds of the reference_data module (optional: the features that join to them say which data was not found)
 #   country: kinds of the geography module (optional: the features that join to them say which data was not found)
 needs:
   - {kind: watchlist, contract: ">=1.0 <2", required: false}

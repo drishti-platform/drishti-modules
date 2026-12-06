@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's pages: a Sutra page per function, under /m/supply_chain/. The landing page is the module's Home (module.yaml landing).
+format: 2
+module: supply_chain
+title: Supply chain
+routes:
+- id: scsu
+  path: /supply_chain/supplier/{id}
+  sutra: supply_chain/supplier
+  function: SCSU
+  title: Supplier
+- id: scit
+  path: /supply_chain/item/{id}
+  sutra: supply_chain/item
+  function: SCIT
+  title: Item
+- id: scnd
+  path: /supply_chain/node/{id}
+  sutra: supply_chain/node
+  function: SCND
+  title: Network node
+- id: scol
+  path: /supply_chain/order-line/{id}
+  sutra: supply_chain/order-line
+  function: SCOL
+  title: Order line
+- id: scsh
+  path: /supply_chain/shipment/{id}
+  sutra: supply_chain/shipment
+  function: SCSH
+  title: Shipment
+- id: scst
+  path: /supply_chain/stock/{id}
+  sutra: supply_chain/stock
+  function: SCST
+  title: Stock position
+home:
+  cards:
+  - {title: "Supply chain", route: scsu, cmd: "SCSU"}
+api:                         # the endpoints its pages may call at /m/supply_chain/api/..., forwarded to /api/v1/supply_chain/... as the person; this module has no server part, so none
+  proxy: []

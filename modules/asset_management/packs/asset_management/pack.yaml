@@ -1,0 +1,227 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+pack: asset_management
+domain: assets
+version: "0.1.0"
+code: AMG
+title: Asset management
+description: "Funds, benchmarks, holdings, exposure breakdowns, look-through, NAV and performance as supplied"
+kinds:
+  - am-benchmark
+  - am-fund
+  - am-holding
+  - am-benchmark-constituent
+  - am-exposure
+  - am-lookthrough
+  - am-nav
+  - am-performance
+sutras: sutras
+mnemonics:
+  AMGBM:
+    kind: am-benchmark
+    label: Benchmark
+  AMGFD:
+    kind: am-fund
+    label: Fund
+  AMGHD:
+    kind: am-holding
+    label: Holding
+  AMGBC:
+    kind: am-benchmark-constituent
+    label: Benchmark constituent
+  AMGEX:
+    kind: am-exposure
+    label: Exposure breakdown
+  AMGLT:
+    kind: am-lookthrough
+    label: Look-through link
+  AMGNV:
+    kind: am-nav
+    label: Net asset value
+  AMGPF:
+    kind: am-performance
+    label: Performance
+graph:
+  id-patterns:
+    - {pattern: ^ABM-, kind: am-benchmark}
+    - {pattern: ^AFD-, kind: am-fund}
+    - {pattern: ^AHD-, kind: am-holding}
+    - {pattern: ^ABC-, kind: am-benchmark-constituent}
+    - {pattern: ^AEX-, kind: am-exposure}
+    - {pattern: ^ALT-, kind: am-lookthrough}
+    - {pattern: ^ANV-, kind: am-nav}
+    - {pattern: ^APF-, kind: am-performance}
+  fields:
+    BENCHMARK_ID:
+      kind: am-benchmark
+      label: Benchmark id
+    FUND_ID:
+      kind: am-fund
+      label: Fund id
+    UNDERLYING_FUND_ID:
+      kind: am-fund
+      label: Underlying fund id
+  badges: {}
+connectors:
+  asset_management_store:
+    plugin: delta
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds:
+      - am-benchmark
+      - am-fund
+      - am-holding
+      - am-benchmark-constituent
+      - am-exposure
+      - am-lookthrough
+      - am-nav
+      - am-performance
+    settings:
+      layout:
+        am-benchmark:
+          search: true
+        am-fund:
+          search: true
+        am-holding:
+          search: true
+        am-benchmark-constituent:
+          search: true
+        am-exposure:
+          search: true
+        am-lookthrough:
+          search: true
+        am-nav:
+          search: true
+        am-performance:
+          search: true
+      lake: assets
+      lake-tables: "assets.am-benchmark,assets.am-fund,assets.am-holding,assets.am-benchmark-constituent,assets.am-exposure,assets.am-lookthrough,assets.am-nav,assets.am-performance"
+      mode.am-benchmark: effective
+      mode.am-fund: effective
+      mode.am-holding: effective
+      mode.am-benchmark-constituent: effective
+      mode.am-exposure: effective
+      mode.am-lookthrough: effective
+      mode.am-nav: effective
+      mode.am-performance: effective
+lake:
+  tables:
+    assets.am-benchmark:
+      id: BENCHMARK_ID
+      promote: [BENCHMARK_ID, NAME, PROVIDER, ASSET_CLASS, CURRENCY]
+      retention: 40
+    assets.am-fund:
+      id: FUND_ID
+      promote: [FUND_ID, NAME, STRATEGY, BASE_CURRENCY, DOMICILE, INCEPTION_DATE, BENCHMARK_ID, MANAGER_ID]
+      retention: 40
+    assets.am-holding:
+      id: HOLDING_ID
+      promote: [HOLDING_ID, FUND_ID, AS_OF_DATE, SECURITY_ID, SECURITY_NAME, ASSET_CLASS, SECTOR, COUNTRY_ISO2]
+      retention: 400
+    assets.am-benchmark-constituent:
+      id: CONSTITUENT_ID
+      promote: [CONSTITUENT_ID, BENCHMARK_ID, AS_OF_DATE, SECURITY_ID, WEIGHT_PCT]
+      retention: 400
+    assets.am-exposure:
+      id: EXPOSURE_ID
+      promote: [EXPOSURE_ID, FUND_ID, AS_OF_DATE, DIMENSION, BUCKET, WEIGHT_PCT, VALUE]
+      retention: 400
+    assets.am-lookthrough:
+      id: LOOKTHROUGH_ID
+      promote: [LOOKTHROUGH_ID, FUND_ID, AS_OF_DATE, UNDERLYING_FUND_ID, WEIGHT_PCT]
+      retention: 400
+    assets.am-nav:
+      id: NAV_ID
+      promote: [NAV_ID, FUND_ID, AS_OF_DATE, NAV_TOTAL, UNITS, NAV_PER_UNIT, CURRENCY]
+      retention: 400
+    assets.am-performance:
+      id: PERFORMANCE_ID
+      promote:
+        - PERFORMANCE_ID
+        - FUND_ID
+        - AS_OF_DATE
+        - PERIOD
+        - FUND_RETURN_PCT
+        - BENCHMARK_RETURN_PCT
+        - ACTIVE_RETURN_PCT
+        - SOURCE_SYSTEM
+      retention: 400
+routes:
+  am-benchmark: asset_management_store
+  am-fund: asset_management_store
+  am-holding: asset_management_store
+  am-benchmark-constituent: asset_management_store
+  am-exposure: asset_management_store
+  am-lookthrough: asset_management_store
+  am-nav: asset_management_store
+  am-performance: asset_management_store
+form:
+  am-benchmark:
+    - {path: BENCHMARK_ID, label: Benchmark id, type: id, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Identity}
+    - {path: PROVIDER, label: Provider, type: text, group: Identity}
+    - {path: ASSET_CLASS, label: Asset class, type: enum, group: Detail}
+    - {path: CURRENCY, label: Currency, type: text, group: Detail}
+  am-fund:
+    - {path: FUND_ID, label: Fund id, type: id, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Identity}
+    - {path: STRATEGY, label: Strategy, type: enum, group: Identity}
+    - {path: BASE_CURRENCY, label: Base currency, type: text, group: Detail}
+    - {path: DOMICILE, label: Domicile, type: text, group: Detail}
+    - {path: INCEPTION_DATE, label: Inception date, type: date, group: Detail}
+  am-holding:
+    - {path: HOLDING_ID, label: Holding id, type: id, group: Identity}
+    - {path: FUND_ID, label: Fund id, type: id, group: Identity}
+    - {path: AS_OF_DATE, label: As of date, type: date, group: Identity}
+    - {path: SECURITY_ID, label: Security id, type: text, group: Detail}
+    - {path: SECURITY_NAME, label: Security name, type: text, group: Detail}
+    - {path: ASSET_CLASS, label: Asset class, type: enum, group: Detail}
+  am-benchmark-constituent:
+    - {path: CONSTITUENT_ID, label: Constituent id, type: id, group: Identity}
+    - {path: BENCHMARK_ID, label: Benchmark id, type: id, group: Identity}
+    - {path: AS_OF_DATE, label: As of date, type: date, group: Identity}
+    - {path: SECURITY_ID, label: Security id, type: text, group: Detail}
+    - {path: WEIGHT_PCT, label: Weight pct, type: number, group: Detail}
+  am-exposure:
+    - {path: EXPOSURE_ID, label: Exposure id, type: id, group: Identity}
+    - {path: FUND_ID, label: Fund id, type: id, group: Identity}
+    - {path: AS_OF_DATE, label: As of date, type: date, group: Identity}
+    - {path: DIMENSION, label: Dimension, type: enum, group: Detail}
+    - {path: BUCKET, label: Bucket, type: text, group: Detail}
+    - {path: WEIGHT_PCT, label: Weight pct, type: number, group: Detail}
+  am-lookthrough:
+    - {path: LOOKTHROUGH_ID, label: Lookthrough id, type: id, group: Identity}
+    - {path: FUND_ID, label: Fund id, type: id, group: Identity}
+    - {path: AS_OF_DATE, label: As of date, type: date, group: Identity}
+    - {path: UNDERLYING_FUND_ID, label: Underlying fund id, type: id, group: Detail}
+    - {path: WEIGHT_PCT, label: Weight pct, type: number, group: Detail}
+  am-nav:
+    - {path: NAV_ID, label: Nav id, type: id, group: Identity}
+    - {path: FUND_ID, label: Fund id, type: id, group: Identity}
+    - {path: AS_OF_DATE, label: As of date, type: date, group: Identity}
+    - {path: NAV_TOTAL, label: Nav total, type: number, group: Detail}
+    - {path: UNITS, label: Units, type: number, group: Detail}
+    - {path: NAV_PER_UNIT, label: Nav per unit, type: number, group: Detail}
+  am-performance:
+    - {path: PERFORMANCE_ID, label: Performance id, type: id, group: Identity}
+    - {path: FUND_ID, label: Fund id, type: id, group: Identity}
+    - {path: AS_OF_DATE, label: As of date, type: date, group: Identity}
+    - {path: PERIOD, label: Period, type: enum, group: Detail}
+    - {path: FUND_RETURN_PCT, label: Fund return pct, type: number, group: Detail}
+    - {path: BENCHMARK_RETURN_PCT, label: Benchmark return pct, type: number, group: Detail}
+console:
+  examples:
+    - "['AMGBM ABM-001', 'Benchmark ABM-001 (Synthetic World Equity Index)']"
+    - "['AMGFD AFD-0001', 'Fund AFD-0001 (Synthetic Equity Fund 1)']"
+    - "['AMGHD AHD-000001', 'Holding AHD-000001 (Verity Textiles)']"
+    - "['AMGBC ABC-000001', 'Benchmark constituent ABC-000001 (SYN304266659)']"
+    - "['AMGEX AEX-000001', 'Exposure breakdown AEX-000001 (HEALTHCARE)']"
+    - "['AMGLT ALT-00001', 'Look-through link ALT-00001 (AFD-0001)']"
+    - "['AMGNV ANV-0001-20261123', 'Net asset value ANV-0001-20261123 (USD)']"
+    - "['AMGPF APF-000001', 'Performance APF-000001 (MTD)']"

@@ -27,29 +27,29 @@
   <name>drishti-modules-parent</name>
   <modules>
     <module>modules/aml</module>
-    <module>modules/asset-management</module>
-    <module>modules/cat-exposure</module>
-    <module>modules/climate-and-emissions</module>
-    <module>modules/clinical-trials</module>
-    <module>modules/compliance-controls</module>
-    <module>modules/credit-portfolio</module>
-    <module>modules/energy-analytics-py</module>
-    <module>modules/energy-markets</module>
+    <module>modules/asset_management</module>
+    <module>modules/cat_exposure</module>
+    <module>modules/climate_and_emissions</module>
+    <module>modules/clinical_trials</module>
+    <module>modules/compliance_controls</module>
+    <module>modules/credit_portfolio</module>
+    <module>modules/energy_analytics_py</module>
+    <module>modules/energy_markets</module>
     <module>modules/fcu</module>
     <module>modules/fraud</module>
     <module>modules/geography</module>
-    <module>modules/hospital-operations</module>
+    <module>modules/hospital_operations</module>
     <module>modules/insurance</module>
-    <module>modules/it-operations</module>
-    <module>modules/lab-operations</module>
+    <module>modules/it_operations</module>
+    <module>modules/lab_operations</module>
     <module>modules/limits</module>
     <module>modules/payments</module>
-    <module>modules/private-markets</module>
-    <module>modules/public-finance</module>
-    <module>modules/public-health</module>
-    <module>modules/retail-sales</module>
-    <module>modules/supply-chain</module>
-    <module>modules/treasury-liquidity</module>
+    <module>modules/private_markets</module>
+    <module>modules/public_finance</module>
+    <module>modules/public_health</module>
+    <module>modules/retail_sales</module>
+    <module>modules/supply_chain</module>
+    <module>modules/treasury_liquidity</module>
     <module>modules/watchlists</module>
     <module>modules/workforce</module>
   </modules>

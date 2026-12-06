@@ -1,0 +1,29 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.public_finance_spending
+version: 1.0.0
+title: "Public finance: Spending"
+description: "Spending of an agency in a month, as published."
+endorsement: draft
+tags: [public_finance, spending]
+from: { kind: spending }
+columns:
+  SPEND_ID: { path: "$.SPEND_ID", type: string }
+  JURISDICTION_ID: { path: "$.JURISDICTION_ID", type: string }
+  AGENCY_CODE: { path: "$.AGENCY_CODE", type: string }
+  AGENCY_NAME: { path: "$.AGENCY_NAME", type: string }
+  PERIOD: { path: "$.PERIOD", type: date }
+  FUNCTION_CODE: { path: "$.FUNCTION_CODE", type: string }
+  OBLIGATED_AMOUNT: { path: "$.OBLIGATED_AMOUNT", type: decimal, format: amount2 }
+  OUTLAYED_AMOUNT: { path: "$.OUTLAYED_AMOUNT", type: decimal, format: amount2 }
+  CURRENCY: { path: "$.CURRENCY", type: string }
+refresh: { on-load: true }
+materialize: on-load

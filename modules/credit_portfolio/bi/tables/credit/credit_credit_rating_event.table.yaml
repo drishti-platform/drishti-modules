@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.credit_credit_rating_event
+version: "1.0.0"
+title: "Credit portfolio: Rating event"
+description: "Rating event: A change of an obligor's rating, with the old and new grade as supplied."
+tags: [credit_portfolio]
+from:
+  kind: credit-rating-event
+columns:
+  DIRECTION:
+    path: $.DIRECTION
+    type: string
+  SOURCE_TYPE:
+    path: $.SOURCE_TYPE
+    type: string
+  NEW_RATING:
+    path: $.NEW_RATING
+    type: string
+refresh:
+  on-load: true
+materialize: on-load

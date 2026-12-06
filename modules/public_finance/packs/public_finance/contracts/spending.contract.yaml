@@ -1,0 +1,79 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Data contract of the spending kind (command PFSP).
+kind: spending
+mnemonic: PFSP
+pack: public_finance
+version: '1.0'
+class: transactional
+status: draft
+title: Spending
+description: "Spending of an agency in a month, as published."
+source: "public or synthetic data; see docs/DATA_GUIDE.md"
+grain: One row per spending per business date, keyed by SPEND_ID.
+key:
+- SPEND_ID
+id-pattern:
+- ^PF-SP-
+dated-by: business_date
+cadence:
+  frequency: monthly
+  due: review
+binding-hint:
+  lake-table: public_finance.spending
+  test-data:
+  - data/testdata/public_finance/spending
+fields:
+- name: SPEND_ID
+  type: id
+  presence: required
+  description: "PF-SP- and the source key."
+  example: "PF-SP-US-FED-A1-202501"
+  pattern: "^PF-SP-"
+- name: JURISDICTION_ID
+  type: id
+  presence: required
+  description: "Jurisdiction."
+  example: "PF-J-US-FED"
+  link: "jurisdiction"
+- name: AGENCY_CODE
+  type: code
+  presence: required
+  description: "Agency code."
+  example: "AGY-01"
+- name: AGENCY_NAME
+  type: text
+  presence: required
+  description: "Agency name."
+  example: "Synthetic Agency 1"
+- name: PERIOD
+  type: date
+  presence: required
+  description: "First day of the month."
+  example: "2025-01-01"
+- name: FUNCTION_CODE
+  type: code
+  presence: optional
+  description: "Function."
+- name: OBLIGATED_AMOUNT
+  type: amount
+  presence: optional
+  description: "Obligated, as published."
+  example: 1442163771.0
+- name: OUTLAYED_AMOUNT
+  type: amount
+  presence: optional
+  description: "Outlayed, as published."
+  example: 1189093426.0
+- name: CURRENCY
+  type: code
+  presence: required
+  description: "Currency."
+  example: "USD"

@@ -32,7 +32,7 @@ python tools/drishti.py module install --file watchlists-0.1.0.dmod
 python tools/drishti.py module list
 ```
 
-`reference-data`, `identifiers`, `geography` are optional: with them installed the joins work; without them those features are off and say which data was not found.
+`reference_data`, `identifiers`, `geography` are optional: with them installed the joins work; without them those features are off and say which data was not found.
 
 ## 3. Enable per user
 
@@ -140,7 +140,7 @@ python tools/drishti.py watchlists match --parties parties.jsonl
 
 <!-- commands:end -->
 
-**Rachana:** joins to the other modules by key: `join aml-alert to watchlists.watchlist-entry on LIST_ENTRY_REF`; `join party-listing to reference-data.party on PARTY_ID`.
+**Rachana:** joins to the other modules by key: `join aml-alert to watchlists.watchlist-entry on LIST_ENTRY_REF`; `join party-listing to reference_data.party on PARTY_ID`.
 
 **API** (console proxy rules in `console/plugin.yaml`; no server part, so they reach the framework's generic record API):
 

@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Built from the Drishti UI kit only: no screen code of its own.
+rachana: 1.3
+sutra: jurisdiction
+version: 1
+libraries: [core@1]
+description: "A government whose finances are shown."
+doc:
+  summary: "A government whose finances are shown."
+  description: "One page per jurisdiction: a strip of its main figures, as supplied. Nothing on the page is computed by Drishti beyond sums and counts."
+  params: {}
+  emits: []
+  expects: []
+  examples:
+    - "PFJU <id>"
+  category: "Public finance"
+  tags: ["jurisdiction", "public_finance", "record"]
+  use-when: "You have one jurisdiction and want to read it in full."
+  avoid-when: "You want many records side by side: use the BI pivot; this page shows one."
+  data:
+    in-words: "One jurisdiction record; the page reads NAME, LEVEL, COUNTRY_ISO2, ADMIN1_ISO, CURRENCY, FISCAL_YEAR_START_MMDD."
+  example: "PFJU <id>"
+  see-also: []
+  keywords: ["jurisdiction", "public_finance"]
+  since: "0.1.0"
+match: { kind: jurisdiction, priority: 10 }
+title: { pill: "Public finance · Jurisdiction", id: $.JURISDICTION_ID, with: $.NAME }
+strip:
+  - { label: "Name", bind: $.NAME }
+  - { label: "Level", bind: $.LEVEL }
+  - { label: "Country Iso2", bind: $.COUNTRY_ISO2 }
+  - { label: "Admin1 Iso", bind: $.ADMIN1_ISO }
+  - { label: "Currency", bind: $.CURRENCY }
+  - { label: "Fiscal Year Start Mmdd", bind: $.FISCAL_YEAR_START_MMDD }
+panels:
+  - { use: source-footer@1 }
+keys: { F9: raw }

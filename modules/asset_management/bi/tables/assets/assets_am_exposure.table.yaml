@@ -1,0 +1,38 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.assets_am_exposure
+version: "1.0.0"
+title: "Asset management: Exposure breakdown"
+description: "Exposure breakdown: A fund's weight by sector, country, asset class or currency, as the reporting system supplied it."
+tags: [asset_management]
+from:
+  kind: am-exposure
+columns:
+  FUND_ID:
+    path: $.FUND_ID
+    type: string
+  DIMENSION:
+    path: $.DIMENSION
+    type: string
+  BUCKET:
+    path: $.BUCKET
+    type: string
+  WEIGHT_PCT:
+    path: $.WEIGHT_PCT
+    type: decimal
+    format: amount0
+  VALUE:
+    path: $.VALUE
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

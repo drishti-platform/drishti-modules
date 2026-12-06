@@ -9,7 +9,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 """One-pass rename of module ids to the owner standard: ids contain only [a-z0-9_], at least one letter (i9f).
 
-PREPARED, NOT APPLIED. --apply refuses until the pinned SDK's id rule (ModuleIds, from i9e) allows underscores.
+APPLIED to drishti-modules on 2026-12-06; kept for the other repositories. --apply refuses until the SDK's id rule (ModuleIds, from i9e) allows underscores.
 
     rename_ids.py --root <repo root> [--plan]                     print every change (default); changes nothing
     rename_ids.py --root <repo root> --apply --i-know-the-framework-accepts-underscores [--sdk-root <framework checkout>]

@@ -1,0 +1,81 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: capacity-plan
+mnemonic: CAPP
+pack: it_operations
+version: '1.0'
+class: fundamental
+status: active
+title: Capacity plan
+description: The capacity planner's inputs and the outputs it returned, saved.
+source: A Drishti cluster's own metrics; customer monitoring, ticketing, change and billing exports; a synthetic generator
+grain: One row per saved plan, keyed by PLAN_ID.
+key: &id001
+- PLAN_ID
+id-pattern:
+- ^CAP-
+dated-by: business_date
+cadence:
+  frequency: on change
+  due: when a plan is saved
+binding-hint:
+  lake-table: ops.capacity-plan
+  test-data:
+  - data/testdata/ops/capacity-plan
+fields:
+- name: PLAN_ID
+  type: id
+  presence: required
+  description: 'The record''s id: CAP- and a number.'
+  pattern: ^CAP-
+  example: CAP-0007
+- name: CREATED_AT
+  type: timestamp
+  presence: required
+  description: When it was saved.
+  example: '2026-11-30T09:30:00Z'
+- name: INPUTS
+  type: record
+  presence: required
+  description: The planner's inputs (users, positions, history days, engines on).
+- name: OUTPUTS
+  type: record
+  presence: required
+  description: What the planner returned (cores, heap, disk, nodes).
+- name: WORKBOOK_REF
+  type: text
+  presence: optional
+  description: Where the workbook was written.
+- name: business_date
+  type: date
+  presence: required
+  description: The business date the row belongs to; the partition column of the lake table.
+  example: '2026-11-30'
+- name: source
+  type: text
+  presence: optional
+  description: Where the row came from (for example synthetic, or the customer's system).
+  example: synthetic
+validation:
+- rule: required
+  fields:
+  - PLAN_ID
+  - CREATED_AT
+  - INPUTS
+  - OUTPUTS
+  - business_date
+- rule: unique
+  key: *id001
+  per: business_date
+- rule: pattern
+  field: PLAN_ID
+  pattern: ^CAP-
+review:
+- Built from the module's DATA_GUIDE; check each field against the first real export before release.

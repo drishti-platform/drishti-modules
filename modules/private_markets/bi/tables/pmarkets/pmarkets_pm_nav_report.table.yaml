@@ -1,0 +1,31 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.pmarkets_pm_nav_report
+version: "1.0.0"
+title: "Private markets: Reported NAV"
+description: "Reported NAV: The net asset value of a commitment as the general partner reported it for a quarter-end, with how old it is when received."
+tags: [private_markets]
+from:
+  kind: pm-nav-report
+columns:
+  REPORT_STATUS:
+    path: $.REPORT_STATUS
+    type: string
+  REPORTED_NAV_USD:
+    path: $.REPORTED_NAV_USD
+    type: decimal
+    format: amount0
+  STALE_DAYS:
+    path: $.STALE_DAYS
+    type: integer
+refresh:
+  on-load: true
+materialize: on-load

@@ -1,0 +1,62 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: hospital_operations
+version: "1.0.0"
+title: Hospital operations
+description: "Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables."
+tags: [hospital_operations]
+tables:
+  facility:
+    table: bi.hospital_facility
+    role: dimension
+  ward:
+    table: bi.hospital_ward
+    role: dimension
+  bed_census:
+    table: bi.hospital_bed_census
+    role: fact
+  admission:
+    table: bi.hospital_admission
+    role: fact
+  waiting_time:
+    table: bi.hospital_waiting_time
+    role: fact
+  theatre_session:
+    table: bi.hospital_theatre_session
+    role: fact
+  staffing:
+    table: bi.hospital_staffing
+    role: fact
+measures:
+  Beds open:
+    expr: sum(bed_census.BEDS_OPEN)
+    format: amount0
+    description: Beds staffed and open.
+  Beds occupied:
+    expr: sum(bed_census.BEDS_OCCUPIED)
+    format: amount0
+    description: Beds occupied at midnight.
+  Occupancy %:
+    expr: "ratio(sum(bed_census.BEDS_OCCUPIED), sum(bed_census.BEDS_OPEN))"
+    format: pc2
+    description: Occupied over open beds.
+  Waiting:
+    expr: sum(waiting_time.WAITING_COUNT)
+    format: amount0
+    description: People waiting.
+  Staffing cover:
+    expr: "ratio(sum(staffing.ACTUAL_FTE), sum(staffing.PLANNED_FTE))"
+    format: pc2
+    description: Actual over planned FTE.
+  Theatre use:
+    expr: "ratio(sum(theatre_session.USED_MIN), sum(theatre_session.PLANNED_MIN))"
+    format: pc2
+    description: Minutes used over planned.

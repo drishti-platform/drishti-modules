@@ -25,7 +25,7 @@ business day. Presence: R required, O optional. Common columns: `business_date`,
 | NAME | text | R | |
 | PARENT_UNIT_ID | id | O | link to org-unit; null at the root (the hierarchy) |
 | LEVEL_NO | integer | R | 1 = top |
-| LEGAL_ENTITY_ID | id | O | optional link to a `reference-data` party |
+| LEGAL_ENTITY_ID | id | O | optional link to a `reference_data` party |
 | COUNTRY_ISO2, ADMIN1_ISO | code | O | links to geography (unit's base) |
 | COST_CENTRE | text | O | |
 | VALID_FROM, VALID_TO | date | R, O | reorganisations keep history |
@@ -96,8 +96,8 @@ business day. Presence: R required, O optional. Common columns: `business_date`,
 | Other kind | Column here | Joins to |
 |---|---|---|
 | geography country, admin1 | WORK_COUNTRY_ISO2, WORK_ADMIN1_ISO, COUNTRY_ISO2 | maps and regional grouping |
-| reference-data party (optional) | LEGAL_ENTITY_ID | the employing entity |
-| it-operations (optional, later) | ORG_UNIT_ID | service owners by unit |
+| reference_data party (optional) | LEGAL_ENTITY_ID | the employing entity |
+| it_operations (optional, later) | ORG_UNIT_ID | service owners by unit |
 
 ## Sources and refresh
 

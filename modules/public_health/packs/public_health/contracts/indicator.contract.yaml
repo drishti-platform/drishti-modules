@@ -1,0 +1,49 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: indicator
+mnemonic: PHIN
+pack: public_health
+version: "1.0"
+class: fundamental
+status: active
+title: An indicator definition
+description: An indicator definition.
+source: WHO Global Health Observatory OData API; CDC open data (data.cdc.gov)
+grain: "One row per indicator per business date, keyed by INDICATOR_CODE."
+key: [INDICATOR_ID]
+id-pattern: [^PH-I-]
+dated-by: business_date
+cadence:
+  frequency: quarterly
+  due: quarterly
+binding-hint:
+  lake-table: phealth.indicator
+  partition: [business_date]
+  test-data: [data/testdata/phealth/indicator]
+fields:
+  - {name: INDICATOR_ID, type: id, presence: required, description: PH-I- + code, example: PH-I-SYN_LIFE_EXP, pattern: ^PH-I-}
+  - {name: INDICATOR_CODE, type: text, presence: required, description: source code (for example WHO WHOSIS_000001); business key}
+  - {name: NAME, type: text, presence: required, description: indicator name}
+  - {name: THEME, type: text, presence: required, description: "MORTALITY, DISEASE, IMMUNISATION, RISK_FACTORS, SYSTEMS, "}
+  - {name: UNIT, type: text, presence: required, description: "unit as published (per 100,000, percent, years, ...)"}
+  - {name: DEFINITION, type: text, presence: optional, description: definition text}
+  - {name: SOURCE_URL, type: text, presence: optional, description: where the definition is published}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [INDICATOR_ID, INDICATOR_CODE, NAME, THEME, UNIT, business_date, source]
+  - rule: unique
+    key: [INDICATOR_ID]
+    per: business_date
+  - {rule: pattern, field: INDICATOR_ID, pattern: ^PH-I-}
+notes: []
+review: []

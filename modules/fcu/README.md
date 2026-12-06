@@ -23,7 +23,7 @@ The case-management view of a financial crime unit: investigations that may star
 
 ## What it is
 
-A set of investigation data kinds with a lens, a Home and BI models. Subjects and the links between them form a graph the framework's entity-link view draws: each link is a row an analyst or a source supplied, with its type and strength as supplied. Evidence rows hold a hash and a storage reference, never the item. Decisions and reports carry maker and checker. A matter can point at an `aml` case or a `fraud` alert by id; subjects can point at a reference-data party or a watch-list entry (all optional).
+A set of investigation data kinds with a lens, a Home and BI models. Subjects and the links between them form a graph the framework's entity-link view draws: each link is a row an analyst or a source supplied, with its type and strength as supplied. Evidence rows hold a hash and a storage reference, never the item. Decisions and reports carry maker and checker. A matter can point at an `aml` case or a `fraud` alert by id; subjects can point at a reference_data party or a watch-list entry (all optional).
 
 ## Safety rules
 
@@ -85,7 +85,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 - **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements.
 - **Required modules:** none.
-- **Optional modules:** `aml` (the case a matter came from), `fraud` (the alert), `reference-data` (a subject's party), `watchlists` (listed identifiers); without them those joins are off and say which data was not found.
+- **Optional modules:** `aml` (the case a matter came from), `fraud` (the alert), `reference_data` (a subject's party), `watchlists` (listed identifiers); without them those joins are off and say which data was not found.
 
 ## Data sources
 

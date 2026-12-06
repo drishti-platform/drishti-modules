@@ -1,0 +1,42 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# BI table ops.slo_dim. Edit here; `drishti.py tables check` verifies it.
+rachana: 3
+table: ops.slo_dim
+version: 1.0.0
+title: Service level objectives
+description: 'Service level objectives: the it_operations module''s slo as a BI table.'
+sample: true
+endorsement: promoted
+tags:
+- operations
+- it_operations
+from:
+  kind: slo
+keys:
+- SLO_ID
+columns:
+  SLO_ID:
+    path: $.SLO_ID
+    type: string
+  SERVICE_ID:
+    path: $.SERVICE_ID
+    type: string
+  NAME:
+    path: $.NAME
+    type: string
+  TARGET:
+    path: $.TARGET
+    type: decimal
+    format: pct2
+  WINDOW_DAYS:
+    path: $.WINDOW_DAYS
+    type: integer
+materialize: none

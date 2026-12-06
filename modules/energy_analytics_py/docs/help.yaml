@@ -1,0 +1,16 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+sections:
+  - id: energy_analytics_py
+    title: Energy analytics
+    pages:
+      - {title: "energy_analytics_py: the guide", file: GUIDE.md}
+      - {title: "energy_analytics_py: the tutorial", file: TUTORIAL.md}
+      - {title: "energy_analytics_py: the data guide", file: DATA_GUIDE.md}

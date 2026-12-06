@@ -1,0 +1,68 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: am-nav
+version: 1
+libraries: ["core@1"]
+description: "A fund's NAV, units and NAV per unit for a business date, as fund accounting supplied them."
+doc:
+  summary: "A fund's NAV, units and NAV per unit for a business date, as fund accounting supplied them."
+  description: "A fund's NAV, units and NAV per unit for a business date, as fund accounting supplied them. One row per net asset value per business date, keyed by NAV_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/am-nav/ANV-0001-20261123, AMGNV ANV-0001-20261123]
+  category: Asset management
+  tags: [asset_management, am-nav, record]
+  use-when: "You have one net asset value (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One am-nav record; the page reads NAV_ID, FUND_ID, AS_OF_DATE, NAV_TOTAL, UNITS, NAV_PER_UNIT, CURRENCY and more."
+    sample-row:
+      NAV_ID: ANV-0001-20261123
+      FUND_ID: AFD-0001
+      AS_OF_DATE: "2026-11-23"
+      NAV_TOTAL: 1183067791.51
+      UNITS: 75935031.5478
+      NAV_PER_UNIT: 15.58
+      CURRENCY: USD
+      business_date: "2026-11-23"
+  example: AMGNV ANV-0001-20261123
+  see-also: [am-fund, am-performance]
+  keywords: [asset_management, am-nav]
+  since: "0.1.0"
+match:
+  kind: am-nav
+  priority: 10
+title:
+  pill: Asset management · Net asset value
+  id: $.NAV_ID
+  with: $.CURRENCY
+strip:
+  - {label: As of date, bind: $.AS_OF_DATE, fmt: date, emphasis: true}
+  - {label: Nav total, bind: $.NAV_TOTAL, fmt: amount2}
+  - {label: Units, bind: $.UNITS, fmt: amount2}
+  - {label: Nav per unit, bind: $.NAV_PER_UNIT, fmt: amount2}
+  - {label: Currency, bind: $.CURRENCY}
+panels:
+  - id: detail
+    kind: kv
+    title: Net asset value
+    columns:
+      - {label: Nav id, bind: $.NAV_ID}
+      - {label: Fund id, bind: $.FUND_ID}
+      - {label: As of date, bind: $.AS_OF_DATE}
+      - {label: Nav total, bind: $.NAV_TOTAL}
+      - {label: Units, bind: $.UNITS}
+      - {label: Nav per unit, bind: $.NAV_PER_UNIT}
+      - {label: Currency, bind: $.CURRENCY}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

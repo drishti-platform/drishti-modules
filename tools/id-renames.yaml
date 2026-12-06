@@ -1,5 +1,5 @@
 # Module id renames for i9f: old id -> new id. New standard: ids contain only [a-z0-9_] with at least one letter; pure-Python modules end in _py.
-# NOT applied until i9f. Used by tools/rename_ids.py (--plan to preview). The trailing comment is the repository the module belongs to.
+# APPLIED to drishti-modules on 2026-12-06 (the framework and banking repositories apply it themselves). Used by tools/rename_ids.py (--plan to preview). The trailing comment is the repository the module belongs to.
 # Ids without a hyphen are already valid and are listed under unchanged:.
 format: 1
 renames:

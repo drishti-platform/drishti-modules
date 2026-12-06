@@ -1,0 +1,77 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# One page per record of this kind; edit here (hand-written, not generated).
+rachana: 1.3
+sutra: product
+version: 1
+description: A stock-keeping unit with its three-level category.
+doc:
+  summary: A stock-keeping unit with its three-level category.
+  description: 'A stock-keeping unit with its three-level category. One page per record of the product kind: a strip of its main fields, every
+    field, where it came from and the entities it links to.'
+  params: {}
+  emits: []
+  expects: []
+  examples:
+  - /v/product/RPRD-100001
+  - RPRD RPRD-100001
+  category: Retail sales
+  tags:
+  - product
+  - retail_sales
+  use-when: You have one product (its id, or a link from another screen) and want to read it in full.
+  avoid-when: 'You want many records side by side: use the BI model or the pivot; this page shows one.'
+  data:
+    in-words: One product record (kind product).
+    sample-row:
+      SKU: RPRD-100001
+      NAME: Whole milk 2 l
+      CATEGORY_L1: Grocery
+      LIST_PRICE: 3.99
+  example: RPRD RPRD-100001
+  see-also: []
+  keywords:
+  - product
+  - product
+  - retail_sales
+  since: 0.1.0
+match:
+  kind: product
+  priority: 10
+title:
+  pill: Retail sales · Product
+  id: $.SKU
+strip:
+- label: Sku
+  bind: $.SKU
+- label: Name
+  bind: $.NAME
+- label: Brand
+  bind: $.BRAND
+- label: Supplier
+  bind: $.SUPPLIER
+- label: Category l1
+  bind: $.CATEGORY_L1
+- label: Category l2
+  bind: $.CATEGORY_L2
+- label: Category l3
+  bind: $.CATEGORY_L3
+panels:
+- use: field-list@1
+  with:
+    id: fields
+    title: Fields
+    key: F2
+    rows: $
+- use: data-provenance@1
+- use: linked-entities@1
+keys:
+  F8: impact
+  F9: raw

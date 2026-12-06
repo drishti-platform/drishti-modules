@@ -44,9 +44,9 @@ restarting; it is removed by taking the file out. The framework (the kernel) nev
 
 | Kind | What it holds | Example here | How its code runs |
 |---|---|---|---|
-| **Content module** | YAML, data, docs only: pack (kinds, contracts, Sutras), lake form, lens, Home, BI, console plugin, glossary, a CLI group file | `geography`, `energy-markets`, `book-library` | no module code on the server; the kernel draws the pages and the connector reads the data |
-| **Module with Java** | the above plus `java/<project>/` (a Maven project): the `DrishtiModule` entry class, REST controllers, engines, `KindProvider`s | the framework's stock `market-data` | its own class loader in the server; manifest section `java:` |
-| **Module with Python** | the above plus Python packages the kernel's worker pool runs (`python:` section: vendored pure-Python wheels only) or, today, a worker the operator or a schedule starts | `energy-analytics-py` | see chapter 9 |
+| **Content module** | YAML, data, docs only: pack (kinds, contracts, Sutras), lake form, lens, Home, BI, console plugin, glossary, a CLI group file | `geography`, `energy_markets`, `book-library` | no module code on the server; the kernel draws the pages and the connector reads the data |
+| **Module with Java** | the above plus `java/<project>/` (a Maven project): the `DrishtiModule` entry class, REST controllers, engines, `KindProvider`s | the framework's stock `market_data` | its own class loader in the server; manifest section `java:` |
+| **Module with Python** | the above plus Python packages the kernel's worker pool runs (`python:` section: vendored pure-Python wheels only) or, today, a worker the operator or a schedule starts | `energy_analytics_py` | see chapter 9 |
 
 Most modules are content modules. Start there: a module with no code can still have its own lens, Home page, BI models, words and help.
 
@@ -54,8 +54,8 @@ Most modules are content modules. Start there: a module with no code can still h
 
 Each catalogue row (`catalogue.yaml`) says `use: shell` or `use: add-on`.
 
-- A **shell** module is useful alone in an empty Drishti (the *Drishti Shell*, the framework's empty distribution): `geography`, `energy-markets`, `book-library`.
-- An **add-on** needs another module's data: `energy-analytics-py` requires `energy-markets` (`requires:` in `module.yaml`).
+- A **shell** module is useful alone in an empty Drishti (the *Drishti Shell*, the framework's empty distribution): `geography`, `energy_markets`, `book-library`.
+- An **add-on** needs another module's data: `energy_analytics_py` requires `energy_markets` (`requires:` in `module.yaml`).
   A hard `requires:` means the module is refused when the other is missing; an `optional:` entry means "use it when present": the module starts
   without it and the feature that needs it says which data was not found.
 
@@ -126,7 +126,7 @@ refused: .../module.yaml: module.yaml: `id` must be lower-case letters, digits a
 ### 3.2 The owner standard, coming with the next framework release
 
 Owner, 2026-12-06: a module name contains only alphanumerics and underscore, with at least one letter: `^(?=.*[a-z])[a-z0-9_]{1,64}$`,
-lower case only (case-insensitive file systems). A pure-Python module ends in `_py`. Today's `energy-analytics-py` becomes `energy_analytics_py`.
+lower case only (case-insensitive file systems). A pure-Python module ends in `_py`. Today's `energy_analytics_py` becomes `energy_analytics_py`.
 It is **planned**: the pinned SDK (`2.9.11.i9e`) still refuses underscores (the rule is one shared validator, `ModuleIds`, in the framework; this repository's README says the rename is applied once a framework release accepts underscores, the stock, Banking and Genomics modules following in i9f). This repository prepares the one-pass rename:
 
 ```bash
@@ -142,7 +142,7 @@ python3 tools/rename_ids.py --root . --plan            # prints every change, ch
 |---|---|---|
 | Command word (mnemonic), e.g. `LIBBK` | capitals and digits; unique across every installed module **and** the kernel's own words | `check_words` of `tools/modgen_fin.py` reads the other modules of this repository and the framework's contracts before generating; the kernel refuses a clash at load (V6): the newcomer is refused whole, never resolved by order |
 | Pivot word, e.g. `LIBBRN` | same | same |
-| Record id prefix, e.g. `BK-`, `LN-` | one prefix per kind, unique across modules (the console's graph recognises an id by its prefix) | `check_words` (a clash is real: `PPF-` was taken, so private-markets uses `PMP-`) |
+| Record id prefix, e.g. `BK-`, `LN-` | one prefix per kind, unique across modules (the console's graph recognises an id by its prefix) | `check_words` (a clash is real: `PPF-` was taken, so private_markets uses `PMP-`) |
 | Route path alias | outside `/m/` only for Drishti-signed modules | V6 |
 | Kind name | unique inside its pack; the lake table is `<domain>.<kind>` | contract check C8 |
 
@@ -184,7 +184,7 @@ The manifest is read by `DmodManifest`: **an unknown top-level key refuses the w
 | `licence.feature` | yes | the licence feature that unlocks it; `limits:` it understands | `licence: {feature: book-library}` |
 | `kernel`, `rachana`, `contracts`, `plugin-api`, `elements` | yes | version ranges it was built for (V3 checks those the host knows) | `kernel: ">=0.2 <1.0"`, `elements: ">=3.6 <4"` |
 | `origin` | no | `first-party` or `third-party` (default). First-party is *claimed*, then verified against the install's `first-party.yaml`; a claim that does not verify loads as third-party | `origin: third-party` |
-| `requires` | no | other modules with ranges; `optional:` ones used when present | `requires: {geography: ">=0.1 <1", optional: {market-data: ">=1.0 <2"}}` |
+| `requires` | no | other modules with ranges; `optional:` ones used when present | `requires: {geography: ">=0.1 <1", optional: {market_data: ">=1.0 <2"}}` |
 | `conflicts` | no | modules it cannot run beside | `conflicts: [old-library]` |
 | `provides.kinds` | no | the kinds it owns, by pack | `provides: {kinds: {book-library: [book, loan]}}` |
 | `packs` | no | `folder:` and `list:` | `packs: {folder: packs, list: [book-library]}` |
@@ -369,10 +369,10 @@ and the command catalogue (**planned (i9f)** for the runtime listing). The gener
 
 ## 9. Pure-Python modules
 
-### 9.1 Today's worker pattern (`energy-analytics-py`)
+### 9.1 Today's worker pattern (`energy_analytics_py`)
 
 The module is content plus a Python package, `python/energy_analytics/`, that the operator or a schedule starts: `python -m energy_analytics run|check|explain|kinds`.
-It reads the lake tables of the module it requires (`energy-markets`), computes statistics (polars, numpy, pandas, scipy) and writes its own kinds as JSONL then
+It reads the lake tables of the module it requires (`energy_markets`), computes statistics (polars, numpy, pandas, scipy) and writes its own kinds as JSONL then
 loads them into Delta with the Lake loader. Beside `module.yaml` it keeps `python/module-python.yaml` (package, entry points, requirement floors, limits, schedule)
 in the shape the framework reads from i9f, because the manifest refuses unknown keys. Its libraries are checked, never installed:
 `python -m energy_analytics check` prints what is missing and the pip command to run yourself. Tests are pytest under `python/tests`. Naming: id ends `-py`
@@ -395,12 +395,12 @@ python:
 
 Limits: no network and no pip at install time; **only vendored pure-Python wheels** (`py3-none-any`); a native or compiled file (`.so .pyd .dll .dylib .exe ...`) in the
 Python folders or a wheel is refused (V2, C9); an entry point needs its module and class. Libraries with native code (numpy, pandas, polars, scipy) therefore cannot be
-vendored today, which is why `energy-analytics-py` runs as a worker beside the server.
+vendored today, which is why `energy_analytics_py` runs as a worker beside the server.
 
 ### 9.3 What i9f adds (planned)
 
 `host-requires:` in the `python:` section: libraries the **install's** Python must provide, checked at install, the command printed, never installed. After that
-`energy-analytics-py` moves onto the `python:` section as an engine entry point. The Python SDK (API 1.0) gives module code a read-only view of the framework by
+`energy_analytics_py` moves onto the `python:` section as an engine entry point. The Python SDK (API 1.0) gives module code a read-only view of the framework by
 construction. None of this exists yet; write a pure-Python module the worker way today.
 
 ---
@@ -1699,7 +1699,7 @@ Found while reading the framework's documents against its code for this guide (e
    planned Shell model and are not in `CLI_REFERENCE.md`; it documents `module pack|verify|check|inspect|visual|list|run|install DMODS --into` and says nothing deploys to a running server. The example corrects its own text;
    the other modules have not been.
 9. **Runtime command listing.** `module <id> commands` and the command catalogue entry for a module's words, CLI group and tools are promised in the owner's rule and not in the framework's documents.
-10. **Python modules.** `PythonPart` and `KERNEL_AND_MODULES.md` 4.6 document the vendored-wheel limit, but no document tells a numpy or polars module what to do today; `energy-analytics-py` invented
+10. **Python modules.** `PythonPart` and `KERNEL_AND_MODULES.md` 4.6 document the vendored-wheel limit, but no document tells a numpy or polars module what to do today; `energy_analytics_py` invented
     the `python/module-python.yaml` sidecar for that (`host-requires:` is an i9f item).
 11. **Modules repository.** `tools/modules.py new|build|check|affected|catalogue|release` and a `CHANGELOG` are in the plan and not built; the repository guards (a module's `requires` against the kinds its Sutras use,
     no cycle, a changed hash needs a new version) do not exist yet.

@@ -1,0 +1,71 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: pm-commitment
+mnemonic: PMKCM
+pack: private_markets
+version: "1.0"
+class: fundamental
+status: active
+title: Commitment
+description: "An investor's commitment to a fund, with the unfunded amount as the administrator reported it."
+source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/generate_data.py); a site supplies its own"
+grain: "One row per commitment per business date, keyed by COMMITMENT_ID."
+key: [COMMITMENT_ID]
+id-pattern: [^PCM-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily
+binding-hint:
+  lake-table: pmarkets.pm-commitment
+  partition: [business_date]
+  test-data: [data/testdata/pmarkets/pm-commitment]
+fields:
+  - {name: COMMITMENT_ID, type: id, presence: required, description: "Commitment id: PCM- and a number", example: PCM-00001, pattern: ^PCM-}
+  - {name: FUND_ID, type: id, presence: required, description: The fund (link to pm-fund), example: PFD-0001, link: pm-fund}
+  - {name: INVESTOR_NAME, type: text, presence: required, description: The committing investor (invented in the sample), example: Synthetic Endowment}
+  - {name: COMMITTED_USD, type: amount, presence: required, unit: USD, description: Amount committed, example: 50610000.0}
+  - {name: COMMITMENT_DATE, type: date, presence: required, description: Date of the commitment, example: "2019-09-15"}
+  - {name: UNFUNDED_USD, type: amount, presence: required, unit: USD, description: Unfunded commitment as reported; never computed here, example: 37879426.99}
+  - name: STATUS
+    type: text
+    presence: required
+    description: "ACTIVE or TERMINATED (one of ACTIVE, TERMINATED)"
+    example: ACTIVE
+    enum: [ACTIVE, TERMINATED]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: FUND_ID, kind: pm-fund}
+validation:
+  - rule: required
+    fields:
+      - COMMITMENT_ID
+      - FUND_ID
+      - INVESTOR_NAME
+      - COMMITTED_USD
+      - COMMITMENT_DATE
+      - UNFUNDED_USD
+      - STATUS
+      - business_date
+      - source
+  - rule: unique
+    key: [COMMITMENT_ID]
+    per: business_date
+  - {rule: pattern, field: COMMITMENT_ID, pattern: ^PCM-}
+  - rule: enum
+    field: STATUS
+    values: [ACTIVE, TERMINATED]
+  - {rule: link, field: FUND_ID, kind: pm-fund}
+  - {rule: range, field: COMMITTED_USD, min: 0}
+  - {rule: range, field: UNFUNDED_USD, min: 0}
+notes: []
+review: []

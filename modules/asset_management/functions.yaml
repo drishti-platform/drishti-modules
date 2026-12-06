@@ -1,0 +1,34 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The command catalogue of this module (docs/MODULE_STANDARD.md, section 4). The calc: and engines: sections are GENERATED from the code
+# (python tools/functions_doc.py <id>) and never edited; the other sections are authored.
+
+format: 1
+functions:
+  - {word: AMGBM, about: Benchmark, opens: "kind:am-benchmark"}
+  - {word: AMGFD, about: Fund, opens: "kind:am-fund"}
+  - {word: AMGHD, about: Holding, opens: "kind:am-holding"}
+  - {word: AMGBC, about: "Benchmark constituent", opens: "kind:am-benchmark-constituent"}
+  - {word: AMGEX, about: "Exposure breakdown", opens: "kind:am-exposure"}
+  - {word: AMGLT, about: "Look-through link", opens: "kind:am-lookthrough"}
+  - {word: AMGNV, about: "Net asset value", opens: "kind:am-nav"}
+  - {word: AMGPF, about: Performance, opens: "kind:am-performance"}
+pivot-words: [AMGHDP, AMGEXP, AMGPFP]
+cli: {group: asset_management, file: "cli/asset_management_cli.py", commands: [kinds, lookup, build, verify, tally]}
+api:
+  - "GET /m/asset_management/api/<kind>/{id}"
+calc:
+  - {name: am_active_weight, signature: "am_active_weight(fund_weight, benchmark_weight)", about: "fund weight minus benchmark weight, in percentage points; null when either is missing", example: "am_active_weight(WEIGHT_PCT, BENCH_WEIGHT_PCT)", worked: "am_active_weight(5.5, 4) = 1.5", implemented-by: "java:com.ash.drishti.modules.asset_management.AssetManagementFunctions"}
+  - {name: am_active_return, signature: "am_active_return(fund_return, benchmark_return)", about: "fund return minus benchmark return, in the units supplied; null when either is missing", example: "am_active_return(FUND_RETURN_PCT, BENCHMARK_RETURN_PCT)", worked: "am_active_return(7.2, 6.5) = 0.7", implemented-by: "java:com.ash.drishti.modules.asset_management.AssetManagementFunctions"}
+  - {name: am_weight, signature: "am_weight(value, total)", about: "a value as a share of a total, in percent; null when the total is zero or either is missing", example: "am_weight(MARKET_VALUE, FUND_TOTAL)", worked: "am_weight(25, 200) = 12.5", implemented-by: "java:com.ash.drishti.modules.asset_management.AssetManagementFunctions"}
+tools:
+  - {name: am_fund_view, about: "a fund with its benchmark, NAV and latest performance", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [am-fund, am-benchmark, am-nav, am-performance], mask-sensitive: true}
+  - {name: am_holdings, about: "a fund's holdings and exposure breakdowns", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [am-holding, am-exposure], mask-sensitive: true}
+  - {name: am_lookthrough, about: "funds held by funds", access: read, calls: "GET /api/v1/views/{kind}/{id}", kinds: [am-lookthrough], mask-sensitive: true}

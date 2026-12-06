@@ -1,0 +1,75 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: theatre-session
+version: 1
+libraries: ["core@1"]
+description: A scheduled theatre session.
+doc:
+  summary: A scheduled theatre session.
+  description: "A scheduled theatre session. One row per theatre-session per business date, keyed by SESSION_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/theatre-session/HOS-S-H01-T1-2026-12-01-AM, HOTS HOS-S-H01-T1-2026-12-01-AM]
+  category: Health
+  tags: [hospital_operations, theatre-session, record]
+  use-when: "You have one a scheduled theatre session (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One theatre-session record; the page reads SESSION_ID, FACILITY_ID, THEATRE, SESSION_DATE, SLOT, PLANNED_MIN, USED_MIN, CASES_PLANNED and more."
+    sample-row:
+      SESSION_ID: HOS-S-H01-T1-2026-12-01-AM
+      FACILITY_ID: HOS-F-H01
+      THEATRE: T1
+      SESSION_DATE: "2026-12-01"
+      SLOT: AM
+      PLANNED_MIN: 240
+      USED_MIN: 181
+      CASES_PLANNED: 5
+      CASES_DONE: 4
+      LATE_START_MIN: 27
+      business_date: "2026-12-01"
+  example: HOTS HOS-S-H01-T1-2026-12-01-AM
+  see-also: [facility, ward, bed-census]
+  keywords: [hospital_operations, theatre-session]
+  since: "0.1.0"
+match:
+  kind: theatre-session
+  priority: 10
+title:
+  pill: Health · A scheduled theatre session
+  id: $.SESSION_ID
+  with: $.SESSION_ID
+strip:
+  - {label: Session id, bind: $.SESSION_ID, emphasis: true}
+  - {label: Facility id, bind: $.FACILITY_ID}
+  - {label: Theatre, bind: $.THEATRE}
+  - {label: Session date, bind: $.SESSION_DATE}
+  - {label: Slot, bind: $.SLOT}
+  - {label: Planned min, bind: $.PLANNED_MIN}
+panels:
+  - id: detail
+    kind: kv
+    title: A scheduled theatre session
+    columns:
+      - {label: Session id, bind: $.SESSION_ID}
+      - {label: Facility id, bind: $.FACILITY_ID}
+      - {label: Theatre, bind: $.THEATRE}
+      - {label: Session date, bind: $.SESSION_DATE}
+      - {label: Slot, bind: $.SLOT}
+      - {label: Planned min, bind: $.PLANNED_MIN}
+      - {label: Used min, bind: $.USED_MIN}
+      - {label: Cases planned, bind: $.CASES_PLANNED}
+      - {label: Cases done, bind: $.CASES_DONE}
+      - {label: Late start min, bind: $.LATE_START_MIN}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

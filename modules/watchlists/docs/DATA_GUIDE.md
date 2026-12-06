@@ -78,7 +78,7 @@ The 'listed?' answer for a party: an exact match of the party's identifier to a 
 | Column | Type | Presence | Meaning |
 |---|---|---|---|
 | MATCH_ID | id | R | Match id: WLM- and a number |
-| PARTY_ID | text | R | The party's id in reference-data or the customer system (supplied) |
+| PARTY_ID | text | R | The party's id in reference_data or the customer system (supplied) |
 | ENTRY_ID | id | R | The list entry whose identifier matched (link to `watchlist-entry`) |
 | ID_TYPE | code | R | The type of the matched identifier (one of `PASSPORT`, `NATIONAL_ID`, `LEI`, `IMO`, `TAX_ID`, `REGISTRATION_NO`) |
 | ID_VALUE | text | R | The party's identifier as supplied |
@@ -96,7 +96,7 @@ The 'listed?' answer for a party: an exact match of the party's identifier to a 
 
 ## Joins to other modules
 
-- `party-listing.PARTY_ID` is the party id of `reference-data` (or the customer system); the module joins parties to entries by `ID_TYPE` plus the normalised `ID_VALUE` only.
+- `party-listing.PARTY_ID` is the party id of `reference_data` (or the customer system); the module joins parties to entries by `ID_TYPE` plus the normalised `ID_VALUE` only.
 - `watchlist-entry.ENTRY_ID` is the key the `aml`, `fraud` and `fcu` modules carry in `LIST_ENTRY_REF`.
 - `COUNTRY_ISO2` joins to `geography.country`.
 

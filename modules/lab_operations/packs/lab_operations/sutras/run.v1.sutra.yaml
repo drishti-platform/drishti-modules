@@ -1,0 +1,72 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: run
+version: 1
+libraries: ["core@1"]
+description: An assay run on an instrument.
+doc:
+  summary: An assay run on an instrument.
+  description: "An assay run on an instrument. One row per run per business date, keyed by RUN_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/run/LAB-R-0000001, LBRN LAB-R-0000001]
+  category: Health
+  tags: [lab_operations, run, record]
+  use-when: "You have one an assay run on an instrument (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One run record; the page reads RUN_ID, INSTRUMENT_ID, ASSAY_CODE, SAMPLE_COUNT, START_TS, END_TS, STATUS, FAIL_REASON and more."
+    sample-row:
+      RUN_ID: LAB-R-0000001
+      INSTRUMENT_ID: LAB-I-I16
+      ASSAY_CODE: GLU
+      SAMPLE_COUNT: 95
+      START_TS: "2026-12-01T20:08:00"
+      END_TS: "2026-12-01T22:16:00"
+      STATUS: COMPLETE
+      FAIL_REASON: null
+      SAMPLE_IDS: []
+      business_date: "2026-12-01"
+  example: LBRN LAB-R-0000001
+  see-also: [instrument, assay, sample]
+  keywords: [lab_operations, run]
+  since: "0.1.0"
+match:
+  kind: run
+  priority: 10
+title:
+  pill: Health · An assay run on an instrument
+  id: $.RUN_ID
+  with: $.RUN_ID
+strip:
+  - {label: Run id, bind: $.RUN_ID, emphasis: true}
+  - {label: Instrument id, bind: $.INSTRUMENT_ID}
+  - {label: Assay code, bind: $.ASSAY_CODE}
+  - {label: Sample count, bind: $.SAMPLE_COUNT}
+  - {label: Start ts, bind: $.START_TS}
+  - {label: End ts, bind: $.END_TS}
+panels:
+  - id: detail
+    kind: kv
+    title: An assay run on an instrument
+    columns:
+      - {label: Run id, bind: $.RUN_ID}
+      - {label: Instrument id, bind: $.INSTRUMENT_ID}
+      - {label: Assay code, bind: $.ASSAY_CODE}
+      - {label: Sample count, bind: $.SAMPLE_COUNT}
+      - {label: Start ts, bind: $.START_TS}
+      - {label: End ts, bind: $.END_TS}
+      - {label: Status, bind: $.STATUS}
+      - {label: Fail reason, bind: $.FAIL_REASON}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

@@ -1,0 +1,196 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+pack: private_markets
+domain: pmarkets
+version: "0.1.0"
+code: PMK
+title: Private markets
+description: "Funds, commitments, capital calls, distributions and reported NAV and fair values of private markets investments, as supplied"
+kinds:
+  - pm-fund
+  - pm-commitment
+  - pm-capital-call
+  - pm-distribution
+  - pm-nav-report
+  - pm-portfolio-company
+  - pm-performance
+sutras: sutras
+mnemonics:
+  PMKFD:
+    kind: pm-fund
+    label: Private fund
+  PMKCM:
+    kind: pm-commitment
+    label: Commitment
+  PMKCC:
+    kind: pm-capital-call
+    label: Capital call
+  PMKDS:
+    kind: pm-distribution
+    label: Distribution
+  PMKNV:
+    kind: pm-nav-report
+    label: Reported NAV
+  PMKPC:
+    kind: pm-portfolio-company
+    label: Portfolio company
+  PMKPF:
+    kind: pm-performance
+    label: Fund performance
+graph:
+  id-patterns:
+    - {pattern: ^PFD-, kind: pm-fund}
+    - {pattern: ^PCM-, kind: pm-commitment}
+    - {pattern: ^PCC-, kind: pm-capital-call}
+    - {pattern: ^PDS-, kind: pm-distribution}
+    - {pattern: ^PNV-, kind: pm-nav-report}
+    - {pattern: ^PPC-, kind: pm-portfolio-company}
+    - {pattern: ^PMP-, kind: pm-performance}
+  fields:
+    FUND_ID:
+      kind: pm-fund
+      label: Fund id
+    COMMITMENT_ID:
+      kind: pm-commitment
+      label: Commitment id
+  badges: {}
+connectors:
+  private_markets_store:
+    plugin: delta
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds:
+      - pm-fund
+      - pm-commitment
+      - pm-capital-call
+      - pm-distribution
+      - pm-nav-report
+      - pm-portfolio-company
+      - pm-performance
+    settings:
+      layout:
+        pm-fund:
+          search: true
+        pm-commitment:
+          search: true
+        pm-capital-call:
+          search: true
+        pm-distribution:
+          search: true
+        pm-nav-report:
+          search: true
+        pm-portfolio-company:
+          search: true
+        pm-performance:
+          search: true
+      lake: pmarkets
+      lake-tables: "pmarkets.pm-fund,pmarkets.pm-commitment,pmarkets.pm-capital-call,pmarkets.pm-distribution,pmarkets.pm-nav-report,pmarkets.pm-portfolio-company,pmarkets.pm-performance"
+      mode.pm-fund: effective
+      mode.pm-commitment: effective
+      mode.pm-capital-call: effective
+      mode.pm-distribution: effective
+      mode.pm-nav-report: effective
+      mode.pm-portfolio-company: effective
+      mode.pm-performance: effective
+lake:
+  tables:
+    pmarkets.pm-fund:
+      id: FUND_ID
+      promote: [FUND_ID, NAME, STRATEGY, VINTAGE_YEAR, CURRENCY, GP_NAME, FUND_SIZE_USD, STATUS]
+      retention: 40
+    pmarkets.pm-commitment:
+      id: COMMITMENT_ID
+      promote: [COMMITMENT_ID, FUND_ID, INVESTOR_NAME, COMMITTED_USD, COMMITMENT_DATE, UNFUNDED_USD, STATUS]
+      retention: 40
+    pmarkets.pm-capital-call:
+      id: CALL_ID
+      promote: [CALL_ID, COMMITMENT_ID, NOTICE_DATE, DUE_DATE, CALL_AMOUNT_USD, PURPOSE, STATUS]
+      retention: 400
+    pmarkets.pm-distribution:
+      id: DISTRIBUTION_ID
+      promote: [DISTRIBUTION_ID, COMMITMENT_ID, PAYMENT_DATE, AMOUNT_USD, DISTRIBUTION_TYPE]
+      retention: 400
+    pmarkets.pm-nav-report:
+      id: NAV_REPORT_ID
+      promote: [NAV_REPORT_ID, COMMITMENT_ID, REPORT_DATE, RECEIVED_ON, REPORTED_NAV_USD, REPORT_STATUS, STALE_DAYS]
+      retention: 400
+    pmarkets.pm-portfolio-company:
+      id: COMPANY_ID
+      promote: [COMPANY_ID, FUND_ID, NAME, SECTOR, COUNTRY_ISO2, INVESTMENT_DATE, INVESTED_USD, FAIR_VALUE_USD]
+      retention: 40
+    pmarkets.pm-performance:
+      id: PERFORMANCE_ID
+      promote: [PERFORMANCE_ID, FUND_ID, AS_OF_DATE, TVPI, DPI, RVPI, NET_IRR_PCT, SOURCE]
+      retention: 400
+routes:
+  pm-fund: private_markets_store
+  pm-commitment: private_markets_store
+  pm-capital-call: private_markets_store
+  pm-distribution: private_markets_store
+  pm-nav-report: private_markets_store
+  pm-portfolio-company: private_markets_store
+  pm-performance: private_markets_store
+form:
+  pm-fund:
+    - {path: FUND_ID, label: Fund id, type: id, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Identity}
+    - {path: STRATEGY, label: Strategy, type: enum, group: Identity}
+    - {path: VINTAGE_YEAR, label: Vintage year, type: number, group: Detail}
+    - {path: CURRENCY, label: Currency, type: text, group: Detail}
+    - {path: GP_NAME, label: Gp name, type: text, group: Detail}
+  pm-commitment:
+    - {path: COMMITMENT_ID, label: Commitment id, type: id, group: Identity}
+    - {path: FUND_ID, label: Fund id, type: id, group: Identity}
+    - {path: INVESTOR_NAME, label: Investor name, type: text, group: Identity}
+    - {path: COMMITTED_USD, label: Committed usd, type: number, group: Detail}
+    - {path: COMMITMENT_DATE, label: Commitment date, type: date, group: Detail}
+    - {path: UNFUNDED_USD, label: Unfunded usd, type: number, group: Detail}
+  pm-capital-call:
+    - {path: CALL_ID, label: Call id, type: id, group: Identity}
+    - {path: COMMITMENT_ID, label: Commitment id, type: id, group: Identity}
+    - {path: NOTICE_DATE, label: Notice date, type: date, group: Identity}
+    - {path: DUE_DATE, label: Due date, type: date, group: Detail}
+    - {path: CALL_AMOUNT_USD, label: Call amount usd, type: number, group: Detail}
+    - {path: PURPOSE, label: Purpose, type: enum, group: Detail}
+  pm-distribution:
+    - {path: DISTRIBUTION_ID, label: Distribution id, type: id, group: Identity}
+    - {path: COMMITMENT_ID, label: Commitment id, type: id, group: Identity}
+    - {path: PAYMENT_DATE, label: Payment date, type: date, group: Identity}
+    - {path: AMOUNT_USD, label: Amount usd, type: number, group: Detail}
+    - {path: DISTRIBUTION_TYPE, label: Distribution type, type: enum, group: Detail}
+  pm-nav-report:
+    - {path: NAV_REPORT_ID, label: Nav report id, type: id, group: Identity}
+    - {path: COMMITMENT_ID, label: Commitment id, type: id, group: Identity}
+    - {path: REPORT_DATE, label: Report date, type: date, group: Identity}
+    - {path: RECEIVED_ON, label: Received on, type: date, group: Detail}
+    - {path: REPORTED_NAV_USD, label: Reported nav usd, type: number, group: Detail}
+    - {path: REPORT_STATUS, label: Report status, type: enum, group: Detail}
+  pm-portfolio-company:
+    - {path: COMPANY_ID, label: Company id, type: id, group: Identity}
+    - {path: FUND_ID, label: Fund id, type: id, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Identity}
+    - {path: SECTOR, label: Sector, type: enum, group: Detail}
+    - {path: COUNTRY_ISO2, label: Country iso2, type: text, group: Detail}
+    - {path: INVESTMENT_DATE, label: Investment date, type: date, group: Detail}
+  pm-performance:
+    - {path: PERFORMANCE_ID, label: Performance id, type: id, group: Identity}
+    - {path: FUND_ID, label: Fund id, type: id, group: Identity}
+    - {path: AS_OF_DATE, label: As of date, type: date, group: Identity}
+    - {path: TVPI, label: Tvpi, type: number, group: Detail}
+    - {path: DPI, label: Dpi, type: number, group: Detail}
+    - {path: RVPI, label: Rvpi, type: number, group: Detail}
+console:
+  examples:
+    - "['PMKFD PFD-0001', 'Private fund PFD-0001 (Thornbury Capital I (invented))']"
+    - "['PMKCM PCM-00001', 'Commitment PCM-00001 (Synthetic Endowment)']"
+    - "['PMKCC PCC-00009', 'Capital call PCC-00009 (EXPENSES)']"
+    - "['PMKDS PDS-00004', 'Distribution PDS-00004 (INCOME)']"
+    - "['PMKNV PNV-00009-20261124', 'Reported NAV PNV-00009-20261124 (PRELIMINARY)']"
+    - "['PMKPC PPC-00001', 'Portfolio company PPC-00001 (Ravenscar Solar (invented))']"
+    - "['PMKPF PMP-0001', 'Fund performance PMP-0001 (gp-report)']"

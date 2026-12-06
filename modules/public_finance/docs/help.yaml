@@ -1,0 +1,22 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The module's Help section: its guides and its Knowledge page.
+sections:
+- id: public_finance
+  title: Public finance
+  pages:
+  - title: Guide
+    file: GUIDE.md
+  - title: Tutorial
+    file: TUTORIAL.md
+  - title: Data guide
+    file: DATA_GUIDE.md
+  - title: Knowledge
+    file: knowledge/public_finance.md

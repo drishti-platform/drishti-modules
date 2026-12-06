@@ -1,0 +1,68 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: pm-commitment
+version: 1
+libraries: ["core@1"]
+description: "An investor's commitment to a fund, with the unfunded amount as the administrator reported it."
+doc:
+  summary: "An investor's commitment to a fund, with the unfunded amount as the administrator reported it."
+  description: "An investor's commitment to a fund, with the unfunded amount as the administrator reported it. One row per commitment per business date, keyed by COMMITMENT_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/pm-commitment/PCM-00001, PMKCM PCM-00001]
+  category: Private markets
+  tags: [private_markets, pm-commitment, record]
+  use-when: "You have one commitment (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One pm-commitment record; the page reads COMMITMENT_ID, FUND_ID, INVESTOR_NAME, COMMITTED_USD, COMMITMENT_DATE, UNFUNDED_USD, STATUS and more."
+    sample-row:
+      COMMITMENT_ID: PCM-00001
+      FUND_ID: PFD-0001
+      INVESTOR_NAME: Synthetic Endowment
+      COMMITTED_USD: 50610000.0
+      COMMITMENT_DATE: "2019-09-15"
+      UNFUNDED_USD: 37879426.99
+      STATUS: ACTIVE
+      business_date: "2026-11-23"
+  example: PMKCM PCM-00001
+  see-also: [pm-capital-call, pm-distribution, pm-nav-report]
+  keywords: [private_markets, pm-commitment]
+  since: "0.1.0"
+match:
+  kind: pm-commitment
+  priority: 10
+title:
+  pill: Private markets · Commitment
+  id: $.COMMITMENT_ID
+  with: $.INVESTOR_NAME
+strip:
+  - {label: Investor name, bind: $.INVESTOR_NAME, emphasis: true}
+  - {label: Committed usd, bind: $.COMMITTED_USD, fmt: amount2}
+  - {label: Commitment date, bind: $.COMMITMENT_DATE, fmt: date}
+  - {label: Unfunded usd, bind: $.UNFUNDED_USD, fmt: amount2}
+  - {label: Status, bind: $.STATUS}
+panels:
+  - id: detail
+    kind: kv
+    title: Commitment
+    columns:
+      - {label: Commitment id, bind: $.COMMITMENT_ID}
+      - {label: Fund id, bind: $.FUND_ID}
+      - {label: Investor name, bind: $.INVESTOR_NAME}
+      - {label: Committed usd, bind: $.COMMITTED_USD}
+      - {label: Commitment date, bind: $.COMMITMENT_DATE}
+      - {label: Unfunded usd, bind: $.UNFUNDED_USD}
+      - {label: Status, bind: $.STATUS}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

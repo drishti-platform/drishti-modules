@@ -1,0 +1,54 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: run
+mnemonic: LBRN
+pack: lab_operations
+version: "1.0"
+class: fundamental
+status: active
+title: An assay run on an instrument
+description: An assay run on an instrument.
+source: Synthetic generator (seeded); Customer LIMS and instrument exports
+grain: "One row per run per business date, keyed by RUN_ID."
+key: [RUN_ID]
+id-pattern: [^LAB-R-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: daily; runs in progress in the live table
+binding-hint:
+  lake-table: lab.run
+  partition: [business_date]
+  test-data: [data/testdata/lab/run]
+fields:
+  - {name: RUN_ID, type: id, presence: required, description: LAB-R- + sequence, example: LAB-R-0000001, pattern: ^LAB-R-}
+  - {name: INSTRUMENT_ID, type: id, presence: required, description: link to instrument, link: instrument}
+  - {name: ASSAY_CODE, type: text, presence: required, description: link to assay}
+  - {name: SAMPLE_COUNT, type: integer, presence: required, description: samples in the run}
+  - {name: START_TS, type: timestamp, presence: required, description: run start}
+  - {name: END_TS, type: timestamp, presence: optional, description: run end when finished}
+  - {name: STATUS, type: text, presence: required, description: "QUEUED, RUNNING, COMPLETE, FAILED, ABORTED"}
+  - {name: FAIL_REASON, type: text, presence: optional, description: when failed}
+  - {name: SAMPLE_IDS, type: record list, presence: optional, description: sample ids in the run}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: INSTRUMENT_ID, kind: instrument}
+validation:
+  - rule: required
+    fields: [RUN_ID, INSTRUMENT_ID, ASSAY_CODE, SAMPLE_COUNT, START_TS, STATUS, business_date, source]
+  - rule: unique
+    key: [RUN_ID, business_date]
+    per: business_date
+  - {rule: pattern, field: RUN_ID, pattern: ^LAB-R-}
+  - {rule: link, field: INSTRUMENT_ID, kind: instrument}
+notes: []
+review: []

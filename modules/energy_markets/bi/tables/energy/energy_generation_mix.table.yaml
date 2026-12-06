@@ -1,0 +1,37 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.energy_generation_mix
+version: "1.0.0"
+title: "Energy: generation mix"
+description: Hourly generation by area and fuel.
+tags: [energy_markets]
+from:
+  kind: generation-mix
+columns:
+  AREA_ID:
+    path: $.AREA_ID
+    type: string
+  DELIVERY_DATE:
+    path: $.DELIVERY_DATE
+    type: date
+  HOUR_ENDING:
+    path: $.HOUR_ENDING
+    type: integer
+  FUEL:
+    path: $.FUEL
+    type: string
+  GENERATION_MW:
+    path: $.GENERATION_MW
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

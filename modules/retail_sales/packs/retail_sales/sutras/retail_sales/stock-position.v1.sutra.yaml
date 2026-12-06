@@ -1,0 +1,74 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# One page per record of this kind; edit here (hand-written, not generated).
+rachana: 1.3
+sutra: stock-position
+version: 1
+description: Closing stock of a product in a store on a day.
+doc:
+  summary: Closing stock of a product in a store on a day.
+  description: 'Closing stock of a product in a store on a day. One page per record of the stock position kind: a strip of its main fields, every
+    field, where it came from and the entities it links to.'
+  params: {}
+  emits: []
+  expects: []
+  examples:
+  - /v/stock-position/RSTK-0002-100001-20261128
+  - RSTK RSTK-0002-100001-20261128
+  category: Retail sales
+  tags:
+  - stock-position
+  - retail_sales
+  use-when: You have one stock position (its id, or a link from another screen) and want to read it in full.
+  avoid-when: 'You want many records side by side: use the BI model or the pivot; this page shows one.'
+  data:
+    in-words: One stock position record (kind stock-position).
+    sample-row: {}
+  example: RSTK RSTK-0002-100001-20261128
+  see-also: []
+  keywords:
+  - stock-position
+  - stock position
+  - retail_sales
+  since: 0.1.0
+match:
+  kind: stock-position
+  priority: 10
+title:
+  pill: Retail sales · Stock position
+  id: $.ROW_ID
+strip:
+- label: Store id
+  bind: $.STORE_ID
+- label: Sku
+  bind: $.SKU
+- label: Snapshot date
+  bind: $.SNAPSHOT_DATE
+  fmt: date
+- label: On hand
+  bind: $.ON_HAND
+  fmt: amount2
+- label: On order
+  bind: $.ON_ORDER
+  fmt: amount2
+- label: Is out of stock
+  bind: $.IS_OUT_OF_STOCK
+panels:
+- use: field-list@1
+  with:
+    id: fields
+    title: Fields
+    key: F2
+    rows: $
+- use: data-provenance@1
+- use: linked-entities@1
+keys:
+  F8: impact
+  F9: raw

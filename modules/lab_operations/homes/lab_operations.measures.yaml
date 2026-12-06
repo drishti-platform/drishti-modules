@@ -1,0 +1,32 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+home: lab_operations
+reference:
+  cut-off: "17:00"
+  zone: site
+  day: previous-business-day
+kpis:
+  - {label: Tables tracked, engine: platform, measure: KINDS, fmt: count, open: LOADS}
+  - {label: Tables behind, engine: platform, measure: KINDS_BEHIND, of: KINDS, fmt: count, open: LOADS}
+  - {label: Loads today, engine: platform, measure: LOADS_TODAY, fmt: count, open: LOADS}
+  - {label: Failed today, engine: platform, measure: LOADS_FAILED, fmt: count, open: LOADS}
+follow: []
+events: [load]
+exceptions:
+  - {when: load-failed, severity: high, text: "{subject} failed the load check", open: LOADS}
+  - {when: kind-gap, severity: low, text: "{subject} misses {value} business days", open: "LOADS {subject}"}
+  - {when: kind-behind, severity: low, text: "{subject} is {value} business days behind", open: "LOADS {subject}"}
+mnemonics:
+  - {mnemonic: LBIN, about: A lab instrument}
+  - {mnemonic: LBAS, about: An assay or test definition}
+  - {mnemonic: LBSM, about: A received sample (pseudonymous)}
+  - {mnemonic: LBRN, about: An assay run on an instrument}
+  - {mnemonic: LBQC, about: A quality-control measurement on a run}
+  - {mnemonic: LOADS, about: Data loads and their state}

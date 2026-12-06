@@ -1,0 +1,121 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+pack: public_health
+domain: phealth
+version: "0.1.0"
+code: PHLT
+title: Public health
+description: "Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography"
+kinds: [indicator, indicator-value, surveillance-count, vaccination]
+sutras: sutras
+mnemonics:
+  PHIN:
+    kind: indicator
+    label: An indicator definition
+  PHIV:
+    kind: indicator-value
+    label: An indicator value for a place and period
+  PHSC:
+    kind: surveillance-count
+    label: Weekly disease counts by region
+  PHVC:
+    kind: vaccination
+    label: Vaccination coverage by region and year
+graph:
+  id-patterns:
+    - {pattern: ^PH-I-, kind: indicator}
+    - {pattern: ^PH-V-, kind: indicator-value}
+    - {pattern: ^PH-C-, kind: surveillance-count}
+    - {pattern: ^PH-A-, kind: vaccination}
+  fields: {}
+  badges:
+    indicator: $.INDICATOR_CODE
+    indicator-value: $.INDICATOR_CODE
+    surveillance-count: $.DISEASE_CODE
+    vaccination: $.VACCINE_CODE
+connectors:
+  public_health_store:
+    plugin: delta
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds: [indicator, indicator-value, surveillance-count, vaccination]
+    settings:
+      layout:
+        indicator:
+          search: true
+        indicator-value:
+          search: true
+        surveillance-count:
+          search: true
+        vaccination:
+          search: true
+      lake: phealth
+      lake-tables: "phealth.indicator,phealth.indicator-value,phealth.surveillance-count,phealth.vaccination"
+      mode.indicator: effective
+      mode.indicator-value: effective
+      mode.surveillance-count: effective
+      mode.vaccination: effective
+lake:
+  tables:
+    phealth.indicator:
+      id: INDICATOR_ID
+      promote: [INDICATOR_ID, INDICATOR_CODE, NAME, THEME, UNIT, DEFINITION, SOURCE_URL]
+      retention: 400
+    phealth.indicator-value:
+      id: VALUE_ID
+      promote: [VALUE_ID, INDICATOR_CODE, COUNTRY_ISO2, ADMIN1_ISO, PERIOD, DIMENSION]
+      retention: 400
+    phealth.surveillance-count:
+      id: COUNT_ID
+      promote: [COUNT_ID, DISEASE_CODE, DISEASE_NAME, COUNTRY_ISO2, ADMIN1_ISO, DATA_STATUS]
+      retention: 400
+    phealth.vaccination:
+      id: VACC_ID
+      promote: [VACC_ID, VACCINE_CODE, COUNTRY_ISO2, ADMIN1_ISO, COVERAGE_SOURCE]
+      retention: 400
+routes:
+  indicator: public_health_store
+  indicator-value: public_health_store
+  surveillance-count: public_health_store
+  vaccination: public_health_store
+form:
+  indicator:
+    - {path: INDICATOR_ID, label: Indicator id, type: id, group: Identity}
+    - {path: INDICATOR_CODE, label: Indicator code, type: text, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Detail}
+    - {path: THEME, label: Theme, type: text, group: Detail}
+    - {path: UNIT, label: Unit, type: text, group: Detail}
+    - {path: DEFINITION, label: Definition, type: text, group: Detail}
+  indicator-value:
+    - {path: VALUE_ID, label: Value id, type: id, group: Identity}
+    - {path: INDICATOR_CODE, label: Indicator code, type: text, group: Identity}
+    - {path: COUNTRY_ISO2, label: Country iso2, type: text, group: Detail}
+    - {path: ADMIN1_ISO, label: Admin1 iso, type: text, group: Detail}
+    - {path: PERIOD, label: Period, type: text, group: Detail}
+    - {path: PERIOD_START, label: Period start, type: date, group: Detail}
+  surveillance-count:
+    - {path: COUNT_ID, label: Count id, type: id, group: Identity}
+    - {path: DISEASE_CODE, label: Disease code, type: text, group: Identity}
+    - {path: DISEASE_NAME, label: Disease name, type: text, group: Detail}
+    - {path: COUNTRY_ISO2, label: Country iso2, type: text, group: Detail}
+    - {path: ADMIN1_ISO, label: Admin1 iso, type: text, group: Detail}
+    - {path: WEEK_START, label: Week start, type: date, group: Detail}
+  vaccination:
+    - {path: VACC_ID, label: Vacc id, type: id, group: Identity}
+    - {path: VACCINE_CODE, label: Vaccine code, type: text, group: Identity}
+    - {path: COUNTRY_ISO2, label: Country iso2, type: text, group: Detail}
+    - {path: ADMIN1_ISO, label: Admin1 iso, type: text, group: Detail}
+    - {path: YEAR, label: Year, type: number, group: Detail}
+    - {path: COVERAGE_PCT, label: Coverage pct, type: number, group: Detail}
+console:
+  examples:
+    - "['PHIN PH-I-SYN_LIFE_EXP', 'One indicator: an indicator definition']"
+    - "['PHIV PH-V-SYN_LIFE_EXP-US-2018-ALL', 'One indicator-value: an indicator value for a place and period']"
+    - "['PHSC PH-C-MEASLES-US-2026-11-30', 'One surveillance-count: weekly disease counts by region']"
+    - "['PHVC PH-A-DTP3-US-2019', 'One vaccination: vaccination coverage by region and year']"

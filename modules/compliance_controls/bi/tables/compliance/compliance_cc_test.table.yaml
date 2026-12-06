@@ -1,0 +1,33 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.compliance_cc_test
+version: "1.0.0"
+title: "Compliance controls: Control test"
+description: "Control test: A test of a control with its result, sample and exceptions; the reviewer is a different person from the tester."
+tags: [compliance_controls]
+from:
+  kind: cc-test
+columns:
+  RESULT:
+    path: $.RESULT
+    type: string
+  TESTER_ID:
+    path: $.TESTER_ID
+    type: string
+  SAMPLE_SIZE:
+    path: $.SAMPLE_SIZE
+    type: integer
+  EXCEPTIONS_FOUND:
+    path: $.EXCEPTIONS_FOUND
+    type: integer
+refresh:
+  on-load: true
+materialize: on-load

@@ -27,7 +27,7 @@ elements: ">=3.6 <4"
 landing: "home:watchlists"
 requires:
   optional:
-    reference-data: ">=1.0 <2"
+    reference_data: ">=1.0 <2"
     identifiers: ">=0.1 <1"
     geography: ">=0.1 <1"
 provides:

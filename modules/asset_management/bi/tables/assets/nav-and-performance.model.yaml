@@ -1,0 +1,33 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: nav-and-performance
+version: "1.0.0"
+title: NAV and performance
+description: NAV by fund and day; returns as supplied.
+tags: [asset_management]
+tables:
+  nav:
+    table: bi.assets_am_nav
+    role: fact
+  perf:
+    table: bi.assets_am_performance
+    role: fact
+measures:
+  NAV total:
+    expr: sum(nav.NAV_TOTAL)
+    format: amount0
+    description: Sum of the supplied NAVs.
+  Fund return (%):
+    expr: avg(perf.FUND_RETURN_PCT)
+    description: Simple average of the supplied fund returns.
+  Active return (%):
+    expr: avg(perf.ACTIVE_RETURN_PCT)
+    description: Simple average of the supplied active returns.

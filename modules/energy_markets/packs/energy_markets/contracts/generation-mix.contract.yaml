@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: generation-mix
+mnemonic: PGEN
+pack: energy_markets
+version: "1.0"
+class: fundamental
+status: active
+title: Generation mix
+description: "Hourly net generation of an area by normalised fuel, with the source's own fuel label kept."
+source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/generate_data.py)"
+grain: "One row per area, delivery date, hour ending and fuel."
+key: [AREA_ID, DELIVERY_DATE, HOUR_ENDING, FUEL]
+id-pattern: [^GEN-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily after publication
+binding-hint:
+  lake-table: energy.generation-mix
+  partition: [business_date]
+  test-data: [data/testdata/energy/generation-mix]
+fields:
+  - {name: GEN_ID, type: id, presence: required, description: GEN- + area + date + hour + fuel, example: GEN-DE-LU-20261206-07-wind, pattern: ^GEN-}
+  - {name: AREA_ID, type: text, presence: required, description: "the area, the delivery date, the hour ending (1 to 25) and the interval start in UTC"}
+  - {name: DELIVERY_DATE, type: date, presence: required, description: "the area, the delivery date, the hour ending (1 to 25) and the interval start in UTC"}
+  - {name: HOUR_ENDING, type: integer, presence: required, description: "the area, the delivery date, the hour ending (1 to 25) and the interval start in UTC"}
+  - {name: TS_UTC, type: timestamp, presence: required, description: "the area, the delivery date, the hour ending (1 to 25) and the interval start in UTC"}
+  - name: FUEL
+    type: text
+    presence: required
+    description: "normalised: gas, coal, nuclear, hydro, wind, solar, oil, biomass, storage, other; the source's own label kept in SOURCE_FUEL"
+    example: wind
+    enum: [gas, coal, nuclear, hydro, wind, solar, oil, biomass, storage, other]
+  - {name: SOURCE_FUEL, type: text, presence: required, description: ""}
+  - {name: GENERATION_MW, type: amount, presence: required, description: "net generation; storage discharge positive, charge negative"}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields:
+      - GEN_ID
+      - AREA_ID
+      - DELIVERY_DATE
+      - HOUR_ENDING
+      - TS_UTC
+      - FUEL
+      - SOURCE_FUEL
+      - GENERATION_MW
+      - business_date
+      - source
+  - rule: unique
+    key: [AREA_ID, DELIVERY_DATE, HOUR_ENDING, FUEL]
+    per: business_date
+  - {rule: pattern, field: GEN_ID, pattern: ^GEN-}
+  - rule: enum
+    field: FUEL
+    values: [gas, coal, nuclear, hydro, wind, solar, oil, biomass, storage, other]
+  - {rule: range, field: HOUR_ENDING, min: 1, max: 25}
+notes: []
+review:
+  - "storage discharge is positive and charge negative, so GENERATION_MW has no lower bound for storage"

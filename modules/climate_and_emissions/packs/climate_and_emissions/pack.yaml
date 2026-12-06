@@ -1,0 +1,78 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# Climate and emissions pack of the climate_and_emissions module: Emissions by country, sector and facility, hazard indicators by place, and the corporate and financed emissions a customer supplies (shown as supplied; nothing is modelled).
+pack: climate_and_emissions
+domain: climate
+version: 0.1.0
+code: CLM
+title: Climate and emissions
+description: "Emissions by country, sector and facility, hazard indicators by place, and the corporate and financed emissions a customer supplies (shown as supplied; nothing is modelled)"
+kinds:
+- emission-country
+- emission-asset
+- hazard-zone
+- corporate-emission
+- financed-emission
+sutras: sutras
+mnemonics:
+  CLEC:
+    kind: emission-country
+    label: Country emissions
+  CLEA:
+    kind: emission-asset
+    label: Facility emissions
+  CLHZ:
+    kind: hazard-zone
+    label: Hazard zone
+  CLCO:
+    kind: corporate-emission
+    label: Corporate emissions
+  CLFE:
+    kind: financed-emission
+    label: Financed emissions
+graph:
+  id-patterns:
+    - {pattern: ^CLM-EC-, kind: emission-country}
+    - {pattern: ^CLM-EA-, kind: emission-asset}
+    - {pattern: ^CLM-HZ-, kind: hazard-zone}
+    - {pattern: ^CLM-CE-, kind: corporate-emission}
+    - {pattern: ^CLM-FE-, kind: financed-emission}
+  fields:
+    COUNTRY_ISO2:
+      kind: country
+      label: Country Iso2
+    ADMIN1_ISO:
+      kind: admin1
+      label: Admin1 Iso
+    PARTY_ID:
+      kind: party
+      label: Party Id
+    COUNTERPARTY_ID:
+      kind: party
+      label: Counterparty Id
+connectors:
+  climate-store:
+    plugin: delta
+    enabled: ${DRISHTI_LAKE_ENABLED:true}
+    kinds: [emission-country, emission-asset, hazard-zone, corporate-emission, financed-emission]
+    settings:
+      layout:
+        emission-country: { search: true }
+        emission-asset: { search: true }
+        hazard-zone: { search: true }
+        corporate-emission: { search: true }
+        financed-emission: { search: true }
+      lake: climate
+      lake-tables: climate.emission-country,climate.emission-asset,climate.hazard-zone,climate.corporate-emission,climate.financed-emission
+      mode.emission-country: effective
+      mode.emission-asset: effective
+      mode.hazard-zone: effective
+      mode.corporate-emission: effective
+      mode.financed-emission: effective

@@ -1,0 +1,77 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: outage
+mnemonic: OUTG
+pack: energy_markets
+version: "1.0"
+class: fundamental
+status: active
+title: Outage
+description: "A plant or unit outage with its capacity, unavailable capacity, type and window; one row per version."
+source: "public data: EIA, ENTSO-E, AESO and IESO through tools/refresh_*.py; the committed sample is synthetic (tools/generate_data.py)"
+grain: One row per outage version.
+key: [OUTAGE_ID, VERSION]
+id-pattern: [^OUT-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: loaded daily after publication
+binding-hint:
+  lake-table: energy.outage
+  partition: [business_date]
+  test-data: [data/testdata/energy/outage]
+fields:
+  - {name: OUTAGE_ID, type: id, presence: required, description: OUT- + source id (^OUT-), example: OUT-PJM-20261206-000, pattern: ^OUT-}
+  - {name: AREA_ID, type: text, presence: required, description: ""}
+  - {name: UNIT_ID, type: text, presence: optional, description: plant or unit}
+  - {name: UNIT_NAME, type: text, presence: optional, description: plant or unit}
+  - name: FUEL
+    type: text
+    presence: required
+    description: as in generation-mix
+    enum: [gas, coal, nuclear, hydro, wind, solar, oil, biomass, storage, other]
+  - {name: CAPACITY_MW, type: amount, presence: optional, description: installed capacity}
+  - {name: OUTAGE_MW, type: amount, presence: optional, description: capacity unavailable}
+  - name: OUTAGE_TYPE
+    type: text
+    presence: required
+    description: "PLANNED, FORCED, UNKNOWN"
+    example: FORCED
+    enum: [PLANNED, FORCED, UNKNOWN]
+  - name: STATE
+    type: text
+    presence: required
+    description: "ACTIVE, SCHEDULED, ENDED, CANCELLED"
+    enum: [ACTIVE, SCHEDULED, ENDED, CANCELLED]
+  - {name: START_TS_UTC, type: timestamp, presence: required, description: window; end null while open}
+  - {name: END_TS_UTC, type: timestamp, presence: optional, description: window; end null while open}
+  - {name: VERSION, type: integer, presence: required, description: source revision; later versions replace earlier ones as of their business_date}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [OUTAGE_ID, AREA_ID, FUEL, OUTAGE_TYPE, STATE, START_TS_UTC, VERSION, business_date, source]
+  - rule: unique
+    key: [OUTAGE_ID, VERSION]
+    per: business_date
+  - {rule: pattern, field: OUTAGE_ID, pattern: ^OUT-}
+  - rule: enum
+    field: FUEL
+    values: [gas, coal, nuclear, hydro, wind, solar, oil, biomass, storage, other]
+  - rule: enum
+    field: OUTAGE_TYPE
+    values: [PLANNED, FORCED, UNKNOWN]
+  - rule: enum
+    field: STATE
+    values: [ACTIVE, SCHEDULED, ENDED, CANCELLED]
+  - {rule: range, field: OUTAGE_MW, min: 0}
+notes: []
+review: ["OUTAGE_MW above CAPACITY_MW is a review point, not a rejection"]

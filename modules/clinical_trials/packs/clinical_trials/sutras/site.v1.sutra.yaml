@@ -1,0 +1,75 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: site
+version: 1
+libraries: ["core@1"]
+description: A study location.
+doc:
+  summary: A study location.
+  description: "A study location. One row per site per business date, keyed by SITE_ID."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/site/TRL-L-NCT10000000-01, CTSI TRL-L-NCT10000000-01]
+  category: Health
+  tags: [clinical_trials, site, record]
+  use-when: "You have one a study location (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One site record; the page reads SITE_ID, NCT_ID, FACILITY, CITY, COUNTRY_ISO2, ADMIN1_ISO, LAT, LON and more."
+    sample-row:
+      SITE_ID: TRL-L-NCT10000000-01
+      NCT_ID: NCT10000000
+      FACILITY: London Clinical Research Centre 1 (synthetic)
+      CITY: London
+      COUNTRY_ISO2: GB
+      ADMIN1_ISO: null
+      LAT: 51.5
+      LON: -0.1
+      SITE_STATUS: RECRUITING
+      INVESTIGATOR_ROLE: Principal Investigator
+      business_date: "2026-12-01"
+  example: CTSI TRL-L-NCT10000000-01
+  see-also: [study, arm, enrolment]
+  keywords: [clinical_trials, site]
+  since: "0.1.0"
+match:
+  kind: site
+  priority: 10
+title:
+  pill: Health · A study location
+  id: $.SITE_ID
+  with: $.FACILITY
+strip:
+  - {label: Site id, bind: $.SITE_ID, emphasis: true}
+  - {label: Nct id, bind: $.NCT_ID}
+  - {label: Facility, bind: $.FACILITY}
+  - {label: City, bind: $.CITY}
+  - {label: Country iso2, bind: $.COUNTRY_ISO2}
+  - {label: Admin1 iso, bind: $.ADMIN1_ISO}
+panels:
+  - id: detail
+    kind: kv
+    title: A study location
+    columns:
+      - {label: Site id, bind: $.SITE_ID}
+      - {label: Nct id, bind: $.NCT_ID}
+      - {label: Facility, bind: $.FACILITY}
+      - {label: City, bind: $.CITY}
+      - {label: Country iso2, bind: $.COUNTRY_ISO2}
+      - {label: Admin1 iso, bind: $.ADMIN1_ISO}
+      - {label: Lat, bind: $.LAT}
+      - {label: Lon, bind: $.LON}
+      - {label: Site status, bind: $.SITE_STATUS}
+      - {label: Investigator role, bind: $.INVESTIGATOR_ROLE}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

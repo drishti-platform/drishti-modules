@@ -11,7 +11,7 @@
 # Data conventions for module data
 
 The rules every module's `DATA_GUIDE.md` builds on. A DATA_GUIDE states only what is specific to its module and links here for the rest.
-Everything here is the **planned design**, following the framework's existing pattern (as seen in the stock `market-data` module).
+Everything here is the **planned design**, following the framework's existing pattern (as seen in the stock `market_data` module).
 
 ## 1. The pattern: JSONL, then Delta, then the connector
 

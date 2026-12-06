@@ -12,10 +12,10 @@
 format: 1
 ceiling: 8
 allow:
-  climate-and-emissions: [L12]
-  energy-markets: [L12]
-  it-operations: [L11, L12]
-  public-finance: [L12]
-  retail-sales: [L12]
-  supply-chain: [L12]
+  climate_and_emissions: [L12]
+  energy_markets: [L12]
+  it_operations: [L11, L12]
+  public_finance: [L12]
+  retail_sales: [L12]
+  supply_chain: [L12]
   workforce: [L12]

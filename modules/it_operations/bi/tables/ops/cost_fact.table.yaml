@@ -1,0 +1,57 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# BI table ops.cost_fact. Edit here; `drishti.py tables check` verifies it.
+rachana: 3
+table: ops.cost_fact
+version: 1.0.0
+title: Cloud cost
+description: 'Cloud cost: the it_operations module''s cloud-cost as a BI table.'
+sample: true
+endorsement: promoted
+tags:
+- operations
+- it_operations
+from:
+  kind: cloud-cost
+keys:
+- ROW_ID
+columns:
+  ROW_ID:
+    path: $.ROW_ID
+    type: string
+  ACCOUNT_ID:
+    path: $.ACCOUNT_ID
+    type: string
+  SERVICE_ID:
+    path: $.SERVICE_ID
+    type: string
+  PROVIDER_SERVICE:
+    path: $.PROVIDER_SERVICE
+    type: string
+  SKU:
+    path: $.SKU
+    type: string
+  CURRENCY:
+    path: $.CURRENCY
+    type: string
+  USAGE_UNIT:
+    path: $.USAGE_UNIT
+    type: string
+  USAGE_DATE:
+    path: $.USAGE_DATE
+    type: date
+  COST:
+    path: $.COST
+    type: decimal
+    format: amount2
+  USAGE_QTY:
+    path: $.USAGE_QTY
+    type: decimal
+materialize: none

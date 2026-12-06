@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.compliance_cc_finding
+version: "1.0.0"
+title: "Compliance controls: Finding"
+description: "Finding: A weakness found in a control test, with severity, owner, due date and remediation status."
+tags: [compliance_controls]
+from:
+  kind: cc-finding
+columns:
+  SEVERITY:
+    path: $.SEVERITY
+    type: string
+  STATUS:
+    path: $.STATUS
+    type: string
+  OWNER_ID:
+    path: $.OWNER_ID
+    type: string
+refresh:
+  on-load: true
+materialize: on-load
