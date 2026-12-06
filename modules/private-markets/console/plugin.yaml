@@ -65,7 +65,7 @@ menus:
     label: Fund performance
     route: pmkpf
     params:
-      id: PPF-0001
+      id: PMP-0001
     icon: building
     desc: "A fund's multiples and net IRR as the general partner or administrator reported them for a quarter-end."
 home:

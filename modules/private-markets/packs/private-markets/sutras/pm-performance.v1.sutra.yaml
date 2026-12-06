@@ -18,7 +18,7 @@ doc:
   params: {}
   emits: []
   expects: []
-  examples: [/v/pm-performance/PPF-0001, PMKPF PPF-0001]
+  examples: [/v/pm-performance/PMP-0001, PMKPF PMP-0001]
   category: Private markets
   tags: [private-markets, pm-performance, record]
   use-when: "You have one fund performance (its id, or a link from another screen) and want to read it in full."
@@ -26,7 +26,7 @@ doc:
   data:
     in-words: "One pm-performance record; the page reads PERFORMANCE_ID, FUND_ID, AS_OF_DATE, TVPI, DPI, RVPI, NET_IRR_PCT, SOURCE and more."
     sample-row:
-      PERFORMANCE_ID: PPF-0001
+      PERFORMANCE_ID: PMP-0001
       FUND_ID: PFD-0001
       AS_OF_DATE: "2026-09-30"
       TVPI: 0.9
@@ -35,7 +35,7 @@ doc:
       NET_IRR_PCT: 14.2
       SOURCE: gp-report
       business_date: "2026-12-06"
-  example: PMKPF PPF-0001
+  example: PMKPF PMP-0001
   see-also: [pm-fund, pm-nav-report]
   keywords: [private-markets, pm-performance]
   since: "0.1.0"

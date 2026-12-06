@@ -82,8 +82,8 @@ FAIR_VALUE_USD amount(USD) R Fair value as reported by the general partner; neve
 STATUS code R HELD, PARTIALLY_REALISED, REALISED or WRITTEN_OFF
 """, dated="dated snapshot", links={"FUND_ID": "pm-fund"}, enums={"SECTOR": gen.SECT, "STATUS": ["HELD", "PARTIALLY_REALISED", "REALISED", "WRITTEN_OFF"]}, ranges={"INVESTED_USD": (0, None), "FAIR_VALUE_USD": (0, None)},
                                see=["pm-fund"], bi=["SECTOR", "COUNTRY_ISO2", "STATUS", "INVESTED_USD", "FAIR_VALUE_USD"], retention=40),
-    "pm-performance": K("PMKPF", "Fund performance", "A fund's multiples and net IRR as the general partner or administrator reported them for a quarter-end.", "PERFORMANCE_ID", "PPF", """
-PERFORMANCE_ID id R Performance id: PPF- and a number
+    "pm-performance": K("PMKPF", "Fund performance", "A fund's multiples and net IRR as the general partner or administrator reported them for a quarter-end.", "PERFORMANCE_ID", "PMP", """
+PERFORMANCE_ID id R Performance id: PMP- and a number
 FUND_ID id R The fund
 AS_OF_DATE date R The quarter-end
 TVPI amount R Total value to paid-in as reported

@@ -110,7 +110,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 | `PMKDS <id>` | distribution | `PMKDS PDS-00004` |
 | `PMKNV <id>` | reported nav | `PMKNV PNV-00009-20261124` |
 | `PMKPC <id>` | portfolio company | `PMKPC PPC-00001` |
-| `PMKPF <id>` | fund performance | `PMKPF PPF-0001` |
+| `PMKPF <id>` | fund performance | `PMKPF PMP-0001` |
 | `PMKCCP` | pivot preset: calls by purpose and status | `PMKCCP BY PURPOSE` |
 | `PMKPCP` | pivot preset: companies by sector and status | `PMKPCP BY SECTOR` |
 | `PMKNVP` | pivot preset: reported navs by status | `PMKNVP BY REPORT_STATUS` |

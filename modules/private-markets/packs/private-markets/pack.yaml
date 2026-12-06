@@ -52,7 +52,7 @@ graph:
     - {pattern: ^PDS-, kind: pm-distribution}
     - {pattern: ^PNV-, kind: pm-nav-report}
     - {pattern: ^PPC-, kind: pm-portfolio-company}
-    - {pattern: ^PPF-, kind: pm-performance}
+    - {pattern: ^PMP-, kind: pm-performance}
   fields:
     FUND_ID:
       kind: pm-fund
@@ -193,4 +193,4 @@ console:
     - "['PMKDS PDS-00004', 'Distribution PDS-00004 (INCOME)']"
     - "['PMKNV PNV-00009-20261124', 'Reported NAV PNV-00009-20261124 (PRELIMINARY)']"
     - "['PMKPC PPC-00001', 'Portfolio company PPC-00001 (Ravenscar Solar (invented))']"
-    - "['PMKPF PPF-0001', 'Fund performance PPF-0001 (gp-report)']"
+    - "['PMKPF PMP-0001', 'Fund performance PMP-0001 (gp-report)']"

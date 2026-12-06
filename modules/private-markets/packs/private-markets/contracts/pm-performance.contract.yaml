@@ -18,7 +18,7 @@ description: "A fund's multiples and net IRR as the general partner or administr
 source: "synthetic data only: the committed sample is made by the module's seeded generator (tools/gen_<module>_sample.py); a site supplies its own"
 grain: "One row per fund performance per business date, keyed by PERFORMANCE_ID."
 key: [PERFORMANCE_ID]
-id-pattern: [^PPF-]
+id-pattern: [^PMP-]
 dated-by: business_date
 cadence:
   frequency: daily
@@ -28,7 +28,7 @@ binding-hint:
   partition: [business_date]
   test-data: [data/testdata/pmarkets/pm-performance]
 fields:
-  - {name: PERFORMANCE_ID, type: id, presence: required, description: "Performance id: PPF- and a number", example: PPF-0001, pattern: ^PPF-}
+  - {name: PERFORMANCE_ID, type: id, presence: required, description: "Performance id: PMP- and a number", example: PMP-0001, pattern: ^PMP-}
   - {name: FUND_ID, type: id, presence: required, description: The fund (link to pm-fund), example: PFD-0001, link: pm-fund}
   - {name: AS_OF_DATE, type: date, presence: required, description: The quarter-end, example: "2026-09-30"}
   - {name: TVPI, type: amount, presence: required, description: Total value to paid-in as reported, example: 0.9}
@@ -47,7 +47,7 @@ validation:
   - rule: unique
     key: [PERFORMANCE_ID]
     per: business_date
-  - {rule: pattern, field: PERFORMANCE_ID, pattern: ^PPF-}
+  - {rule: pattern, field: PERFORMANCE_ID, pattern: ^PMP-}
   - {rule: link, field: FUND_ID, kind: pm-fund}
   - {rule: range, field: TVPI, min: 0}
   - {rule: range, field: DPI, min: 0}

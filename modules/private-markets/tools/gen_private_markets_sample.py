@@ -74,7 +74,7 @@ def generate(out: Path, end: str = "2026-12-06", days: int = 14, seed: int = 202
                                      "REPORTED_NAV_USD": round(c["COMMITTED_USD"] * r.uniform(0.3, 1.5), 2), "REPORT_STATUS": g.pick(["PRELIMINARY", "FINAL"], [30, 70]), "STALE_DAYS": (d - __import__("datetime").date(2026, 9, 30)).days})
     pf = {}
     for i, f in enumerate(funds, 1):
-        pf.setdefault(last, []).append({"PERFORMANCE_ID": f"PPF-{i:04d}", "FUND_ID": f["FUND_ID"], "AS_OF_DATE": "2026-09-30", "TVPI": round(r.uniform(0.8, 2.4), 2), "DPI": round(r.uniform(0.0, 1.4), 2),
+        pf.setdefault(last, []).append({"PERFORMANCE_ID": f"PMP-{i:04d}", "FUND_ID": f["FUND_ID"], "AS_OF_DATE": "2026-09-30", "TVPI": round(r.uniform(0.8, 2.4), 2), "DPI": round(r.uniform(0.0, 1.4), 2),
                                         "RVPI": round(r.uniform(0.2, 1.6), 2), "NET_IRR_PCT": round(r.uniform(-4, 24), 1), "SOURCE": "gp-report"})
     for kind, bag in (("pm-capital-call", cc), ("pm-distribution", ds), ("pm-nav-report", nv), ("pm-performance", pf)):
         for d, rows in sorted(bag.items()):

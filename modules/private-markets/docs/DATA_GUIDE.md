@@ -104,13 +104,13 @@ A company a fund invested in, with the cost and the fair value the general partn
 | FAIR_VALUE_USD | amount(USD) | R | Fair value as reported by the general partner; never valued here |
 | STATUS | code | R | HELD, PARTIALLY_REALISED, REALISED or WRITTEN_OFF (one of `HELD`, `PARTIALLY_REALISED`, `REALISED`, `WRITTEN_OFF`) |
 
-## pm-performance (key PERFORMANCE_ID; id `PPF-<...>`; business_date)
+## pm-performance (key PERFORMANCE_ID; id `PMP-<...>`; business_date)
 
 A fund's multiples and net IRR as the general partner or administrator reported them for a quarter-end. One row per fund performance per business date, keyed by PERFORMANCE_ID.
 
 | Column | Type | Presence | Meaning |
 |---|---|---|---|
-| PERFORMANCE_ID | id | R | Performance id: PPF- and a number |
+| PERFORMANCE_ID | id | R | Performance id: PMP- and a number |
 | FUND_ID | id | R | The fund (link to `pm-fund`) |
 | AS_OF_DATE | date | R | The quarter-end |
 | TVPI | amount | R | Total value to paid-in as reported |

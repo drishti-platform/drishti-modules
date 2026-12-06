@@ -95,6 +95,7 @@ S = {
     "what": "A set of six kinds with a lens, a Home and BI models, an add-on of `insurance` and `geography`. Locations carry coordinates and country and region codes that join to geography; zones carry a reference to a geography boundary; "
             "the accumulation is a plain sum of supplied insured values by zone, shown beside capacity. Map boards are planned (Elements maps); until they are built the kinds and BI work as tables and pivots. "
             "`cat_utilisation` and `cat_tiv_share` (calc) are plain arithmetic.",
+    "conf_extra": ", with the `insurance` and `geography` packages beside it",
     "requires": {"insurance": ">=0.1 <1", "geography": ">=0.1 <1"}, "requires_kinds": {},
     "optional": {"climate-and-emissions": ">=0.1 <1"}, "optional_kinds": {},
     "lens_title": "Drishti Cat exposure", "lens_about": "Insured locations, peril zones, accumulation and supplied model losses. Nothing is modelled here",

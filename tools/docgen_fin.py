@@ -170,7 +170,7 @@ def readme(S, module) -> str:
           "## Status", "", "| Item | State |", "|---|---|",
           "| README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |",
           "| Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |",
-          "| Conformance C1 to C15 | passed on the package (manifest staged without `landing:` and `commands:`); a Delta load of one table proven |",
+          "| Conformance C1 to C15 | passed on the package (manifest staged without `landing:` and `commands:`" + S.get("conf_extra", "") + "); a Delta load of one table proven |",
           f"| {S['planned_status']} | planned |",
           "| Install and run on a server, browser tests | not yet run (testing phase) |", "",
           "## Landing page", "",
