@@ -47,7 +47,7 @@ A set of fraud data kinds with a lens, a Home and BI models. The event is the ce
 | Pivot presets | `FRDTYP` events by type and channel, `FRDQST` alerts by queue and status, `FRDLOS` losses by category and type | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `fraud` (`cli/fraud_cli.py`) | built |
-| Calc functions | `fraud_loss_rate_bps`, `fraud_alert_precision`, `fraud_minutes_to_sla` (`calc/functions.yaml`, plain arithmetic on supplied figures) | declared |
+| Calc functions | `fraud_loss_rate_bps`, `fraud_alert_precision`, `fraud_minutes_to_sla` (Java `FunctionProvider` in `java/fraud/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
 | GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 

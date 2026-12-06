@@ -38,6 +38,13 @@ packs:
   list: [fraud]
 data:
   needs: data/needs.yaml
+java:
+  jars:
+  - fraud.jar
+  lib: []
+  entry: com.ash.drishti.modules.fraud.FraudModule
+  spring:
+  - com.ash.drishti.modules.fraud.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml
@@ -67,7 +74,7 @@ commands:                       # documented in README and GUIDE; this SDK pins 
   words: [FRDEV, FRDAL, FRDRH, FRDQU, FRDCB, FRDLS]       # each a kind's record page and search word
   pivot-words: [FRDTYP, FRDQST, FRDLOS]
   cli: fraud                  # drishti.py fraud kinds|lookup|build|verify|tally
-  functions: [fraud_loss_rate_bps, fraud_alert_precision, fraud_minutes_to_sla]       # calc/functions.yaml
+  functions: [fraud_loss_rate_bps, fraud_alert_precision, fraud_minutes_to_sla]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
   api:
     - GET /m/fraud/api/<kind>/{id}
   genui: genui/tools.yaml

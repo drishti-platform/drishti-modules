@@ -132,15 +132,19 @@ python tools/drishti.py fraud verify --only fraud-event
 python tools/drishti.py fraud tally fraud-event --by EVENT_TYPE --sum AMOUNT_USD
 ```
 
-**Calc functions** (`calc/functions.yaml`; plain arithmetic on supplied figures, never a model; declared now and bound by the framework's calc seam):
+**Calc functions** (the module's Java `FunctionProvider`, `java/fraud/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
 
-| Function | What | Example |
-|---|---|---|
-| `fraud_loss_rate_bps(loss, volume)` | booked loss over transaction volume, in basis points | `fraud_loss_rate_bps(LOSS_USD, VOLUME_USD)` |
-| `fraud_alert_precision(confirmed, alerts)` | confirmed alerts over alerts, as a fraction | `fraud_alert_precision(CONFIRMED, ALERTS)` |
-| `fraud_minutes_to_sla(raised_ts, now_ts, sla_minutes)` | minutes left before the queue's target | `fraud_minutes_to_sla(RAISED_AT, NOW, SLA_MINUTES)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
 
-**Rachana:** no function of its own; events join to watch-list entries when `watchlists` is installed: `join fraud-event to watchlists.watchlist-entry on LIST_ENTRY_REF`.
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `fraud_loss_rate_bps` | `loss, volume` | booked loss over transaction volume, in basis points (loss / volume * 10000); null when volume is zero or either is missing | `fraud_loss_rate_bps(LOSS_USD, VOLUME_USD)` | `fraud_loss_rate_bps(12.5, 100000) = 1.25` |
+| `fraud_alert_precision` | `confirmed, alerts` | confirmed alerts over alerts, as a fraction; null when alerts is zero or either is missing | `fraud_alert_precision(CONFIRMED, ALERTS)` | `fraud_alert_precision(30, 120) = 0.25` |
+| `fraud_minutes_to_sla` | `raised_ts, now_ts, sla_minutes` | minutes left before the queue's target: sla_minutes minus the minutes from raised_ts to now_ts (negative when past); timestamps without an offset are read as UTC; null when any is missing or not a timestamp | `fraud_minutes_to_sla(RAISED_AT, NOW, SLA_MINUTES)` | `fraud_minutes_to_sla('2026-03-01T10:00:00Z', '2026-03-01T10:20:00Z', 60) = 40` |
+
+<!-- calc-functions:end -->
+
+**Rachana:** its functions are the calc functions above; events join to watch-list entries when `watchlists` is installed: `join fraud-event to watchlists.watchlist-entry on LIST_ENTRY_REF`.
 
 **API** (console proxy rules in `console/plugin.yaml`; no server part, so they reach the framework's generic record API):
 
