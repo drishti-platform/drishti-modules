@@ -44,6 +44,13 @@ packs:
   list: [credit-portfolio]
 data:
   needs: data/needs.yaml
+java:
+  jars:
+  - credit-portfolio.jar
+  lib: []
+  entry: com.ash.drishti.modules.credit_portfolio.CreditPortfolioModule
+  spring:
+  - com.ash.drishti.modules.credit_portfolio.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml
@@ -73,7 +80,7 @@ commands:                       # documented in README and GUIDE; this SDK pins 
   words: [CRPOB, CRPFC, CRPBL, CRPRT, CRPPV, CRPCL]       # each a kind's record page and search word
   pivot-words: [CRPBLP, CRPPVP, CRPOBP]
   cli: credit-portfolio                  # drishti.py credit-portfolio kinds|lookup|build|verify|tally
-  functions: [ecl_check, credit_coverage, credit_ltv]       # calc/functions.yaml
+  functions: [ecl_check, credit_coverage, credit_ltv]       # the module's Java FunctionProvider (calc/functions.yaml lists the same names)
   api:
     - GET /m/credit-portfolio/api/<kind>/{id}
   genui: genui/tools.yaml

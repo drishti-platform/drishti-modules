@@ -127,15 +127,19 @@ python tools/drishti.py credit-portfolio verify --only credit-obligor
 python tools/drishti.py credit-portfolio tally credit-balance --by STAGE --sum OUTSTANDING_USD
 ```
 
-**Calc functions** (`calc/functions.yaml`; plain arithmetic on supplied figures, never a model; declared now and bound by the framework's calc seam):
+**Calc functions** (the module's Java `FunctionProvider`, `java/credit-portfolio/`; plain arithmetic on supplied figures, never a model; a missing argument or a zero denominator gives null; the table is generated from the provider by `tools/calcjava.py`):
 
-| Function | What | Example |
-|---|---|---|
-| `ecl_check(ead, pd_pct, lgd_pct)` | EAD times PD times LGD, to compare with the supplied ECL | `ecl_check(EAD_USD, PD_PCT, LGD_PCT)` |
-| `credit_coverage(ecl, exposure)` | provision over exposure, as a fraction | `credit_coverage(ECL_USD, EAD_USD)` |
-| `credit_ltv(exposure, collateral_value)` | exposure over collateral value, as a fraction | `credit_ltv(OUTSTANDING_USD, VALUE_USD)` |
+<!-- calc-functions:begin (generated from the module's Java FunctionProvider by tools/calcjava.py; do not edit by hand) -->
 
-**Rachana:** no function of its own; a balance joins to its facility and obligor: `join credit-balance to credit-facility on FACILITY_ID`.
+| Function | Arguments | What it does | Example | Worked value |
+|---|---|---|---|---|
+| `ecl_check` | `ead, pd_pct, lgd_pct` | EAD times PD times LGD (both in percent), to compare with the supplied ECL; null when any is missing | `ecl_check(EAD_USD, PD_PCT, LGD_PCT)` | `ecl_check(1000000, 2, 45) = 9000` |
+| `credit_coverage` | `ecl, exposure` | provision over exposure, as a fraction; null when exposure is zero or either is missing | `credit_coverage(ECL_USD, EAD_USD)` | `credit_coverage(9000, 1000000) = 0.009` |
+| `credit_ltv` | `exposure, collateral_value` | exposure over collateral value, as a fraction; null when the collateral value is zero or either is missing | `credit_ltv(OUTSTANDING_USD, VALUE_USD)` | `credit_ltv(800, 1000) = 0.8` |
+
+<!-- calc-functions:end -->
+
+**Rachana:** its functions are the calc functions above; a balance joins to its facility and obligor: `join credit-balance to credit-facility on FACILITY_ID`.
 
 **API** (console proxy rules in `console/plugin.yaml`; no server part, so they reach the framework's generic record API):
 

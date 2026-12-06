@@ -45,7 +45,7 @@ A set of six kinds with a lens, a Home and BI models. A reader moves from an obl
 | Pivot presets | `CRPBLP` balances by bucket and stage, `CRPPVP` provision by stage and model, `CRPOBP` obligors by rating and segment | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `credit-portfolio` (`cli/credit_portfolio_cli.py`) | built |
-| Calc functions | `ecl_check`, `credit_coverage`, `credit_ltv` (`calc/functions.yaml`, plain arithmetic on supplied figures) | declared |
+| Calc functions | `ecl_check`, `credit_coverage`, `credit_ltv` (Java `FunctionProvider` in `java/credit-portfolio/`, plain arithmetic on supplied figures; the table is in the GUIDE) | built |
 | GenUI / MCP tool suggestions | `genui/tools.yaml`, read only, masked | declared |
 | Domain panels and charts on the Home and lens (Elements) | | **planned** |
 
