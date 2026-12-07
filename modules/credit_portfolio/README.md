@@ -3,7 +3,7 @@ module: credit_portfolio
 title: Credit portfolio
 domain: credit
 version: 0.1.0
-summary: Loans, ratings, collateral, delinquency and provision inputs as supplied: obligors, facilities, balances, rating events, expected credit loss
+summary: "Loans, ratings, collateral, delinquency and provision inputs as supplied: obligors, facilities, balances, rating events, expected credit loss"
 ---
 <!--
   Project Drishti · Any data. Any domain. One grammar.

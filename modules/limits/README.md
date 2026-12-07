@@ -3,7 +3,7 @@ module: limits
 title: Limits
 domain: limits
 version: 0.1.0
-summary: A limit on any measure at any scope: utilisation, headroom and breaches, with four-eyes limit requests
+summary: "A limit on any measure at any scope: utilisation, headroom and breaches, with four-eyes limit requests"
 ---
 <!--
   Project Drishti · Any data. Any domain. One grammar.

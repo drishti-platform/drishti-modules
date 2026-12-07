@@ -3,7 +3,7 @@ module: book_library
 title: Book library
 domain: library
 version: 0.1.0
-summary: Books and loans of a small lending library: what is on the shelf, what is out, what is late
+summary: "Books and loans of a small lending library: what is on the shelf, what is out, what is late"
 ---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
