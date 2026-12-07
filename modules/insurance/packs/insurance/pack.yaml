@@ -57,7 +57,7 @@ graph:
     treaty: $.NAME
     loss-triangle: $.LINE_OF_BUSINESS
 connectors:
-  insurance-store:
+  insurance_store:
     plugin: delta
     enabled: "${DRISHTI_LAKE_ENABLED:true}"
     kinds: [policy, exposure, claim, claim-movement, treaty, loss-triangle]
@@ -118,12 +118,12 @@ lake:
       promote: [CELL_ID, LINE_OF_BUSINESS, ACCIDENT_PERIOD, BASIS, CURRENCY_CODE]
       retention: 400
 routes:
-  policy: insurance-store
-  exposure: insurance-store
-  claim: insurance-store
-  claim-movement: insurance-store
-  treaty: insurance-store
-  loss-triangle: insurance-store
+  policy: insurance_store
+  exposure: insurance_store
+  claim: insurance_store
+  claim-movement: insurance_store
+  treaty: insurance_store
+  loss-triangle: insurance_store
 form:
   policy:
     - {path: POLICY_ID, label: Policy id, type: id, group: Identity}

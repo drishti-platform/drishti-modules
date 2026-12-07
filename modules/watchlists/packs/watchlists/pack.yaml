@@ -47,7 +47,7 @@ graph:
       label: Entry id
   badges: {}
 connectors:
-  watchlists-store:
+  watchlists_store:
     plugin: delta
     enabled: "${DRISHTI_LAKE_ENABLED:true}"
     kinds: [watchlist, watchlist-entry, watchlist-identifier, watchlist-alias, party-listing]
@@ -93,11 +93,11 @@ lake:
       promote: [MATCH_ID, PARTY_ID, ENTRY_ID, ID_TYPE, ID_VALUE, MATCH_BASIS, MATCHED_ON, REVIEW_STATUS]
       retention: 400
 routes:
-  watchlist: watchlists-store
-  watchlist-entry: watchlists-store
-  watchlist-identifier: watchlists-store
-  watchlist-alias: watchlists-store
-  party-listing: watchlists-store
+  watchlist: watchlists_store
+  watchlist-entry: watchlists_store
+  watchlist-identifier: watchlists_store
+  watchlist-alias: watchlists_store
+  party-listing: watchlists_store
 form:
   watchlist:
     - {path: LIST_ID, label: List id, type: id, group: Identity}

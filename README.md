@@ -86,6 +86,13 @@ drishti-modules/
   switcher opens it, respecting per-user activation and entitlements (planned; framework support comes in i9f).
 - Both kinds use the same `.dmod` and the same install, enable and entitlement model.
 
+## Checking the modules
+
+- `python tools/conformance.py --home <Drishti home with the i9f SDK> [<id> ...]`: validate, pack and conformance (C1 to C17) of each module in a
+  staged copy, in dependency order (a module is checked with the packages it `requires:` beside it).
+- `python modules/<id>/tools/build_content.py --check`: read-only; fails and lists the files that differ from the generator's output.
+- Rule for ids in poms: the `artifactId` of every pom that packs a module is the module id; a Java module's aggregator `<id>-module` packs nothing.
+
 ## Modules in this repository
 
 First four ([geography] and [energy_markets] built at 0.1.0, coded and not yet tested on a server; the other two documents only): [geography](modules/geography/README.md), [energy_markets](modules/energy_markets/README.md),

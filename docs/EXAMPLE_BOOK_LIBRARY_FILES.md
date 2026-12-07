@@ -61,7 +61,7 @@ Two data kinds with a lens, a Home and a BI model: the book list (a dated snapsh
 | Pack and kinds | pack `book_library`, domain `library`: `book`, `loan` | built |
 | Contracts and Sutras | one contract and one record page per kind (`packs/book_library/contracts/`, `sutras/`); personal fields carry `mask:` | built |
 | Mnemonics | `LIBBK`, `LIBLN` | built |
-| Lake | the named lake form `lakes/library.yaml`; the delta connector `book_library-store` | built |
+| Lake | the named lake form `lakes/library.yaml`; the delta connector `book_library_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/library/<kind>/<kind>.<date>.jsonl.gz`), 159 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/book_library.yaml`; Home `book_library` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `bi/tables/library/`; models "Lending", "Holdings" | built |
@@ -610,7 +610,7 @@ No public source. A site loads its lending system's books and loans, one JSONL f
 
 ## Loading
 
-The generator writes `<test-data folder>/library/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/library/<kind>/`. `python tools/drishti.py book_library build --lake <folder>` loads the Delta tables `library.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `book_library-store` serves them. Tested with the demo connector off. Example line (`book`, from the shipped data):
+The generator writes `<test-data folder>/library/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/library/<kind>/`. `python tools/drishti.py book_library build --lake <folder>` loads the Delta tables `library.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `book_library_store` serves them. Tested with the demo connector off. Example line (`book`, from the shipped data):
 
 ```json
 {"BOOK_ID":"BK-00001","TITLE":"The Thistle Letters","AUTHOR":"Ivory Underhill","GENRE":"SCIENCE","PUBLISHED_YEAR":1994,"COPIES":4,"business_date":"2026-11-30","source":"synthetic"}
@@ -1341,7 +1341,7 @@ graph:
       label: Book id
   badges: {}
 connectors:
-  book_library-store:
+  book_library_store:
     plugin: delta
     enabled: "${DRISHTI_LAKE_ENABLED:true}"
     kinds: [book, loan]
@@ -1366,8 +1366,8 @@ lake:
       promote: [LOAN_ID, BOOK_ID, BORROWER_NAME, BRANCH, LOANED_ON, DUE_ON, RETURNED_ON, LATE_FEE]
       retention: 400
 routes:
-  book: book_library-store
-  loan: book_library-store
+  book: book_library_store
+  loan: book_library_store
 form:
   book:
     - {path: BOOK_ID, label: Book id, type: id, group: Identity}

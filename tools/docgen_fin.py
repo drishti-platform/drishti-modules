@@ -108,7 +108,7 @@ def data_guide(S, module) -> str:
           "## Loading", "",
           f"The generator writes `<test-data folder>/{S['domain']}/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in "
           f"`${{module.dir}}/data/testdata/{S['domain']}/<kind>/`. `python tools/drishti.py {S['id']} build --lake <folder>` loads the Delta tables "
-          f"`{S['domain']}.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `{S['id']}-store` serves them. "
+          f"`{S['domain']}.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `{S['id']}_store` serves them. "
           "Tested with the demo connector off. Example line (`" + next(iter(S["kinds"])) + "`, from the shipped data):", "",
           "```json", _sample_line(S, module, next(iter(S["kinds"]))), "```", "",
           "## Sample data volumes", "",
@@ -142,7 +142,7 @@ def readme(S, module) -> str:
           f"| Pack and kinds | pack `{S['pack']}`, domain `{S['domain']}`: " + ", ".join(f"`{k}`" for k in S["kinds"]) + " | built |",
           f"| Contracts and Sutras | one contract and one record page per kind (`packs/{S['pack']}/contracts/`, `sutras/`); personal fields carry `mask:`" + ("; audited kinds carry `audit: every-view`" if _audited(S) else "") + " | built |",
           f"| Mnemonics | {words} | built |",
-          f"| Lake | the named lake form `lakes/{S['lake']}.yaml`; the delta connector `{S['id']}-store` | built |",
+          f"| Lake | the named lake form `lakes/{S['lake']}.yaml`; the delta connector `{S['id']}_store` | built |",
           f"| Test data | synthetic JSONL.gz (`data/testdata/{S['domain']}/<kind>/<kind>.<date>.jsonl.gz`), {tot:,} rows, seeded generator `tools/generate_data.py` | built |",
           f"| Lens and Home | lens `lenses/{S['id']}.yaml`; Home `{S['home']}` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |",
           f"| BI | tables in `bi/tables/{S['domain']}/`; models " + ", ".join(f"\"{m['title']}\"" for m in S["bi"]["models"]) + " | built |",

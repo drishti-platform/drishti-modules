@@ -51,7 +51,7 @@ graph:
       label: Payment id
   badges: {}
 connectors:
-  payments-store:
+  payments_store:
     plugin: delta
     enabled: "${DRISHTI_LAKE_ENABLED:true}"
     kinds: [payment-cutoff, payment, payment-exception, payment-fraud-flag, payment-flow, payment-settlement]
@@ -104,12 +104,12 @@ lake:
       promote: [SETTLEMENT_ID, SETTLEMENT_DATE, CUTOFF_ID, SYSTEM, CURRENCY, GROSS_IN_USD, GROSS_OUT_USD, NET_USD]
       retention: 400
 routes:
-  payment-cutoff: payments-store
-  payment: payments-store
-  payment-exception: payments-store
-  payment-fraud-flag: payments-store
-  payment-flow: payments-store
-  payment-settlement: payments-store
+  payment-cutoff: payments_store
+  payment: payments_store
+  payment-exception: payments_store
+  payment-fraud-flag: payments_store
+  payment-flow: payments_store
+  payment-settlement: payments_store
 form:
   payment-cutoff:
     - {path: CUTOFF_ID, label: Cutoff id, type: id, group: Identity}

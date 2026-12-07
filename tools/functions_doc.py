@@ -16,7 +16,7 @@ Sources (read without running anything):
   (the reading is ``calcjava.load``, which the Java lanes already use);
 * Python calc functions: ``python/<pkg>/functions.py``: ``FUNCTIONS`` (name -> function; the signature is the ``def``, the description the first
   docstring line), ``EXAMPLES`` (name -> expression) and ``WORKED`` (``name(arguments) = result`` lines, run by ``tests/test_<id>_functions.py``);
-* Python engines: ``python/<pkg>/engines.py``: the classes of ``ENGINES``; each carries ``kind``, ``word``, ``reads`` as literals and its first
+* Python engines: ``python/<pkg>/engines.py``: the classes of ``ENGINES``; each carries ``kind``, ``word``, ``reads`` and ``worked`` (``name(arguments) = result``) as literals and its first
   docstring line as the description.
 
 Output: the ``calc:`` and ``engines:`` sections of ``functions.yaml`` (``rows(<id>)``; the other sections are authored and kept), and, between
@@ -129,7 +129,7 @@ def py_engines(mid: str) -> list[dict]:
                     if isinstance(t, ast.Name):
                         attrs[t.id] = _literal(v)
         out.append({"name": cname, "entry": f"{pkg.name}.engines:{cname}", "kind": attrs.get("kind"), "word": attrs.get("word"),
-                    "reads": attrs.get("reads") or [], "about": (ast.get_docstring(c) or "").split("\n\n")[0].replace("\n", " ").strip()})
+                    "reads": attrs.get("reads") or [], "worked": attrs.get("worked") or "", "about": (ast.get_docstring(c) or "").split("\n\n")[0].replace("\n", " ").strip()})
     return out
 
 
@@ -138,7 +138,7 @@ def rows(mid: str) -> dict:
     calc = calcjava.load(mid) or py_functions(mid)
     return {"calc": [{"name": f["name"], "signature": f"{f['name']}({f['args']})", "about": f["about"], "example": f["example"],
                       "worked": (f["worked"] or [""])[0]} for f in calc],
-            "engines": [{k: e[k] for k in ("name", "entry", "kind", "word", "reads", "about")} for e in py_engines(mid)]}
+            "engines": [{k: e[k] for k in ("name", "entry", "kind", "word", "reads", "worked", "about")} for e in py_engines(mid)]}
 
 
 # ----------------------------------------------------------------------------------------------------- the catalogue file
@@ -210,9 +210,9 @@ def _calc_table(doc: dict) -> list[str]:
 def _engines_table(doc: dict) -> list[str]:
     if not doc.get("engines"):
         return []
-    t = ["| Engine | Word | Kind it writes | Reads | What it does |", "|---|---|---|---|---|"]
+    t = ["| Engine | Word | Kind it writes | Reads | What it does | Worked example |", "|---|---|---|---|---|---|"]
     for e in doc["engines"]:
-        t.append(f"| `{e['name']}` | `{e.get('word')}` | `{e.get('kind')}` | {', '.join('`' + r + '`' for r in e.get('reads') or [])} | {e['about']} |")
+        t.append(f"| `{e['name']}` | `{e.get('word')}` | `{e.get('kind')}` | {', '.join('`' + r + '`' for r in e.get('reads') or [])} | {e['about']} | " + (f"`{e['worked']}`" if e.get("worked") else "") + " |")
     return t
 
 

@@ -39,7 +39,7 @@ A set of five kinds with a lens, a Home and BI models: `watchlist`, `watchlist-e
 | Pack and kinds | pack `watchlists`, domain `watchlists`: `watchlist`, `watchlist-entry`, `watchlist-identifier`, `watchlist-alias`, `party-listing` | built |
 | Contracts and Sutras | one contract and one record page per kind (`packs/watchlists/contracts/`, `sutras/`); personal fields carry `mask:`; audited kinds carry `audit: every-view` | built |
 | Mnemonics | `WLLST`, `WLENT`, `WLIDN`, `WLALS`, `WLMAT` | built |
-| Lake | the named lake form `lakes/watchlists.yaml`; the delta connector `watchlists-store` | built |
+| Lake | the named lake form `lakes/watchlists.yaml`; the delta connector `watchlists_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/watchlists/<kind>/<kind>.<date>.jsonl.gz`), 490 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/watchlists.yaml`; Home `watchlists` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `bi/tables/watchlists/`; models "List content", "Screening review" | built |

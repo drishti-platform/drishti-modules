@@ -134,7 +134,7 @@ No public source. A site loads the payment hub's payments, its cut-off table, th
 
 ## Loading
 
-The generator writes `<test-data folder>/payments/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/payments/<kind>/`. `python tools/drishti.py payments build --lake <folder>` loads the Delta tables `payments.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `payments-store` serves them. Tested with the demo connector off. Example line (`payment-cutoff`, from the shipped data):
+The generator writes `<test-data folder>/payments/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/payments/<kind>/`. `python tools/drishti.py payments build --lake <folder>` loads the Delta tables `payments.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `payments_store` serves them. Tested with the demo connector off. Example line (`payment-cutoff`, from the shipped data):
 
 ```json
 {"CUTOFF_ID":"PCT-WIRE-USD","RAIL":"WIRE","CURRENCY":"USD","CUTOFF_TIME":"17:00","TIME_ZONE":"America/New_York","SETTLEMENT_SYSTEM":"synthetic-wire-rtgs","BUSINESS_DAYS_ONLY":true,"business_date":"2026-11-23","source":"synthetic"}

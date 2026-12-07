@@ -38,7 +38,7 @@ refer to it instead of carrying their own place names. It shows what the sources
 | Contracts | one `contracts/<kind>.contract.yaml` per kind, class `fundamental`, with validation rules | built |
 | Sutras | one record page per kind (`sutras/<kind>.v1.sutra.yaml`) | built |
 | Mnemonics | `GEOC` country, `GEOA` admin-1, `GEOT` city, `GEOP` postal area, `GEOZ` time zone, `GEOB` boundary | built |
-| Lake | the named lake form `lakes/geography.yaml` (tables only, no location); the delta connector `geography-store` | built |
+| Lake | the named lake form `lakes/geography.yaml` (tables only, no location); the delta connector `geography_store` | built |
 | Test data | real public data as JSONL.gz in `data/testdata/geography/<kind>/` (below) | built |
 | Refresh scripts | `tools/refresh_natural_earth.py`, `tools/refresh_geonames.py`, `tools/refresh_tzdb.py` (build-time, one per source) | built |
 | BI | tables and models in `bi/tables/geography/`: "Places by country", "Cities by country" | built |

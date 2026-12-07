@@ -50,7 +50,7 @@ graph:
       label: Limit id
   badges: {}
 connectors:
-  limits-store:
+  limits_store:
     plugin: delta
     enabled: "${DRISHTI_LAKE_ENABLED:true}"
     kinds: [limit-scope, limit-definition, limit-utilisation, limit-breach, limit-request]
@@ -104,11 +104,11 @@ lake:
         - STATUS
       retention: 400
 routes:
-  limit-scope: limits-store
-  limit-definition: limits-store
-  limit-utilisation: limits-store
-  limit-breach: limits-store
-  limit-request: limits-store
+  limit-scope: limits_store
+  limit-definition: limits_store
+  limit-utilisation: limits_store
+  limit-breach: limits_store
+  limit-request: limits_store
 form:
   limit-scope:
     - {path: SCOPE_ID, label: Scope id, type: id, group: Identity}

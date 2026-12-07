@@ -53,35 +53,4 @@
     <module>modules/watchlists</module>
     <module>modules/workforce</module>
   </modules>
-  <profiles>
-    <!-- a module folder with no java/ part: the .dmod content is the module folder itself and the packer packs it alone, with no jar option -->
-    <profile>
-      <id>content-module</id>
-      <activation>
-        <file><missing>${basedir}/java</missing></file>
-      </activation>
-      <properties>
-        <drishti.dmod.source>${project.basedir}</drishti.dmod.source>
-      </properties>
-      <build>
-        <plugins>
-          <plugin>
-            <groupId>org.codehaus.mojo</groupId>
-            <artifactId>exec-maven-plugin</artifactId>
-            <executions>
-              <execution>
-                <id>drishti-assemble</id>
-                <configuration>
-                  <arguments>
-                    <argument>-jar</argument><argument>${drishti.server.jar}</argument><argument>module</argument><argument>pack</argument>
-                    <argument>${drishti.dmod.source}</argument><argument>--out</argument><argument>${project.build.directory}/dmod</argument>
-                  </arguments>
-                </configuration>
-              </execution>
-            </executions>
-          </plugin>
-        </plugins>
-      </build>
-    </profile>
-  </profiles>
 </project>

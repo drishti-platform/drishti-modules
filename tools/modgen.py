@@ -219,7 +219,7 @@ def sutra(S: dict, kind: str, K: dict, fields: list[dict], sample: dict) -> str:
 
 def pack(S: dict) -> str:
     kinds = list(S["kinds"])
-    conn = f"{S['id']}-store"
+    conn = f"{S['id']}_store"
     doc = {"pack": S["pack"], "domain": S["domain"], "version": S["version"], "code": S["code"], "title": S["title"],
            "description": S["about"], "kinds": kinds, "sutras": "sutras",
            "mnemonics": {K["mnemonic"]: {"kind": k, "label": K["label"]} for k, K in S["kinds"].items()},
@@ -374,23 +374,32 @@ def module_yaml(S: dict) -> str:
     return HEADER + dump(doc)
 
 
-def checked(module: Path, build) -> int:
-    """``--check``: runs the build, lists every file it would change (path, added, removed), puts the module back as it was, returns 1 on a difference."""
-    def snap():
-        return {p.relative_to(module).as_posix(): p.read_bytes() for p in module.rglob("*")
+def checked(module: Path) -> int:
+    """``--check``, read-only: copies the module (with the repository's tools/ and sdk.pin) into a temporary folder, runs the same generator there without
+    ``--check``, lists every file that differs (path), and returns 1 on a difference. The module itself is never written, not even to be put back."""
+    import shutil
+    import subprocess
+    import tempfile
+
+    def snap(root: Path) -> dict:
+        return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob("*")
                 if p.is_file() and "__pycache__" not in p.parts and "target" not in p.parts}
-    before = snap()
-    try:
-        build()
-        after = snap()
-    finally:
-        now = snap()
-        for k in set(now) - set(before):
-            (module / k).unlink()
-        for k, v in before.items():
-            if now.get(k) != v:
-                (module / k).parent.mkdir(parents=True, exist_ok=True)
-                (module / k).write_bytes(v)
+    repo = module.parent.parent
+    skip = shutil.ignore_patterns("__pycache__", "target")
+    with tempfile.TemporaryDirectory(prefix="drishti-check-") as tmp:
+        work = Path(tmp)
+        (work / "modules").mkdir()
+        shutil.copytree(module, work / "modules" / module.name, ignore=skip)
+        shutil.copytree(repo / "tools", work / "tools", ignore=skip)
+        if (repo / "sdk.pin").is_file():
+            shutil.copy2(repo / "sdk.pin", work / "sdk.pin")
+        script = work / "modules" / module.name / "tools" / "build_content.py"
+        argv = [a for a in sys.argv[1:] if a != "--check"]
+        done = subprocess.run([sys.executable, "-B", str(script), *argv], cwd=work, capture_output=True, text=True, check=False)
+        if done.returncode != 0:
+            print(f"{module.name}: the generator failed in the check copy\n{done.stdout}{done.stderr}", file=sys.stderr)
+            return 2
+        before, after = snap(module), snap(work / "modules" / module.name)
     diff = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
     for k in diff:
         print(f"{module.name}: {k} is out of step with tools/build_content.py")
@@ -422,6 +431,8 @@ def standard_names(S: dict) -> dict:
 
 
 def generate(S: dict, module: Path, guide: Path, sdk_pin: str) -> None:
+    if "--check" in sys.argv[1:]:
+        raise SystemExit(checked(module))
     standard_names(S)
     fields = parse_guide(guide, list(S["kinds"]))
     pk = module / "packs" / S["pack"]

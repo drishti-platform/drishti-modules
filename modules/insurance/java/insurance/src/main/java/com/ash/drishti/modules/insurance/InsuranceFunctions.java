@@ -33,7 +33,7 @@ public class InsuranceFunctions implements FunctionProvider {
     public static final List<String> WORKED = List.of(
         "loss_ratio(650, 1000) = 0.65",
         "age_to_age(150, 120) = 1.25",
-        "cumulate([10, 5, -3]) = [10, 15, 12]");
+        "cumulate(7) = 7");
 
     @Override
     public String source() {

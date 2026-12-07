@@ -53,7 +53,7 @@ python tools/drishti.py geography build --lake geo --only country --dry-run   # 
 ```
 
 `build` runs the framework's `drishti.py lake build` once per kind and date (`--new-table --domain geography --as-of <file date> --mode overwrite-dates`).
-The pack's delta connector `geography-store` then serves the tables; run with the demo connector off.
+The pack's delta connector `geography_store` then serves the tables; run with the demo connector off.
 
 To refresh from the sources (build-time scripts in the module's `tools/` folder, run from a checkout of this repository):
 

@@ -38,7 +38,7 @@ A set of six kinds with a lens, a Home and BI models. A payment is the centre: i
 | Pack and kinds | pack `payments`, domain `payments`: `payment-cutoff`, `payment`, `payment-exception`, `payment-fraud-flag`, `payment-flow`, `payment-settlement` | built |
 | Contracts and Sutras | one contract and one record page per kind (`packs/payments/contracts/`, `sutras/`); personal fields carry `mask:`; audited kinds carry `audit: every-view` | built |
 | Mnemonics | `PAYCT`, `PAYPM`, `PAYEX`, `PAYFR`, `PAYFL`, `PAYST` | built |
-| Lake | the named lake form `lakes/payments.yaml`; the delta connector `payments-store` | built |
+| Lake | the named lake form `lakes/payments.yaml`; the delta connector `payments_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/payments/<kind>/<kind>.<date>.jsonl.gz`), 1,450 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/payments.yaml`; Home `payments` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `bi/tables/payments/`; models "Payment activity", "Exception queue", "Flow and settlement" | built |

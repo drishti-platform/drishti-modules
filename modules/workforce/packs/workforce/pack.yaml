@@ -73,7 +73,7 @@ graph:
       kind: org-unit
       label: To Unit Id
 connectors:
-  workforce-store:
+  workforce_store:
     plugin: delta
     enabled: ${DRISHTI_LAKE_ENABLED:true}
     kinds: [org-unit, headcount, movement, absence, pay-band]

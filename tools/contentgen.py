@@ -69,5 +69,5 @@ def write(module: Path, spec: dict) -> int:
 def run(spec: dict, module: Path, argv: list[str] | None = None) -> None:
     argv = sys.argv[1:] if argv is None else argv
     if "--check" in argv:
-        raise SystemExit(modgen.checked(module, lambda: write(module, spec)))
+        raise SystemExit(modgen.checked(module))
     print(f"{spec['id']}: {write(module, spec)} files written")

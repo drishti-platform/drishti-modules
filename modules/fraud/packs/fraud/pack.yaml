@@ -54,7 +54,7 @@ graph:
       label: Alert id
   badges: {}
 connectors:
-  fraud-store:
+  fraud_store:
     plugin: delta
     enabled: "${DRISHTI_LAKE_ENABLED:true}"
     kinds: [fraud-event, fraud-alert, fraud-rule-hit, fraud-queue, fraud-chargeback, fraud-loss]
@@ -107,12 +107,12 @@ lake:
       promote: [LOSS_ID, EVENT_ID, LOSS_TYPE, AMOUNT_USD, BOOKED_ON, CATEGORY]
       retention: 400
 routes:
-  fraud-event: fraud-store
-  fraud-alert: fraud-store
-  fraud-rule-hit: fraud-store
-  fraud-queue: fraud-store
-  fraud-chargeback: fraud-store
-  fraud-loss: fraud-store
+  fraud-event: fraud_store
+  fraud-alert: fraud_store
+  fraud-rule-hit: fraud_store
+  fraud-queue: fraud_store
+  fraud-chargeback: fraud_store
+  fraud-loss: fraud_store
 form:
   fraud-event:
     - {path: EVENT_ID, label: Event id, type: id, group: Identity}

@@ -38,7 +38,7 @@ A set of five kinds with a lens, a Home and BI models, for any domain with measu
 | Pack and kinds | pack `limits`, domain `limits`: `limit-scope`, `limit-definition`, `limit-utilisation`, `limit-breach`, `limit-request` | built |
 | Contracts and Sutras | one contract and one record page per kind (`packs/limits/contracts/`, `sutras/`); personal fields carry `mask:` | built |
 | Mnemonics | `LMTSC`, `LMTDF`, `LMTUT`, `LMTBR`, `LMTRQ` | built |
-| Lake | the named lake form `lakes/limits.yaml`; the delta connector `limits-store` | built |
+| Lake | the named lake form `lakes/limits.yaml`; the delta connector `limits_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/limits/<kind>/<kind>.<date>.jsonl.gz`), 334 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/limits.yaml`; Home `limits` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `bi/tables/limits/`; models "Limit usage", "Breach follow-up", "Limit set" | built |

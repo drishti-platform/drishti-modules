@@ -165,7 +165,7 @@ No public source. A site loads the output of its monitoring engine (alerts with 
 
 ## Loading
 
-The generator writes `<test-data folder>/aml/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/aml/<kind>/`. `python tools/drishti.py aml build --lake <folder>` loads the Delta tables `aml.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `aml-store` serves them. Tested with the demo connector off. Example line (`aml-customer`, from the shipped data):
+The generator writes `<test-data folder>/aml/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/aml/<kind>/`. `python tools/drishti.py aml build --lake <folder>` loads the Delta tables `aml.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `aml_store` serves them. Tested with the demo connector off. Example line (`aml-customer`, from the shipped data):
 
 ```json
 {"CUSTOMER_ID":"ACU-000001","NAME":"Ullswater Kingsmere","CUSTOMER_TYPE":"PERSON","COUNTRY_ISO2":"FR","REGION":"EMEA","SEGMENT":"SME","ONBOARDED_ON":"2020-07-24","RISK_RATING":"LOW","RATING_DATE":"2026-08-21","PEP_FLAG":false,"PARTY_REF":"PARTY-SYN-00001","DATE_OF_BIRTH":"1981-11-11","business_date":"2026-11-23","source":"synthetic"}

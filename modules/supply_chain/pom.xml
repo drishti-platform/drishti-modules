@@ -13,4 +13,12 @@
   <modelVersion>4.0.0</modelVersion>
   <parent><groupId>com.ash.drishti.modules</groupId><artifactId>drishti-modules-parent</artifactId><version>1</version><relativePath>../../pom.xml</relativePath></parent>
   <artifactId>supply_chain</artifactId><version>0.1.0</version><packaging>pom</packaging>
+  <properties><drishti.dmod.source>${project.basedir}</drishti.dmod.source></properties>
+  <build><plugins><plugin>
+    <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId>
+    <executions><execution><id>drishti-assemble</id><configuration><arguments>
+      <argument>-jar</argument><argument>${drishti.server.jar}</argument><argument>module</argument><argument>pack</argument>
+      <argument>${drishti.dmod.source}</argument><argument>--out</argument><argument>${project.build.directory}/dmod</argument>
+    </arguments></configuration></execution></executions>
+  </plugin></plugins></build>
 </project>

@@ -148,7 +148,7 @@ Settings of the scripts: `--cache` or `DRISHTI_GEO_CACHE` (downloads), `--out` o
    `${module.dir}/data/testdata/geography/<kind>/`.
 2. `python tools/drishti.py geography build --lake <lake name or folder>` loads them into Delta tables `geography.<kind>`
    (it runs the framework's `lake build` per kind and date; `geography verify` checks keys and system columns first).
-3. The pack's delta connector `geography-store` (declared in `pack.yaml`, enabled by the lake switch) serves the tables; tests run with the
+3. The pack's delta connector `geography_store` (declared in `pack.yaml`, enabled by the lake switch) serves the tables; tests run with the
    demo connector off.
 
 Example line (`country`, from the shipped file):

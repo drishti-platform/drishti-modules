@@ -32,7 +32,7 @@ graph:
       label: Book id
   badges: {}
 connectors:
-  book_library-store:
+  book_library_store:
     plugin: delta
     enabled: "${DRISHTI_LAKE_ENABLED:true}"
     kinds: [book, loan]
@@ -57,8 +57,8 @@ lake:
       promote: [LOAN_ID, BOOK_ID, BORROWER_NAME, BRANCH, LOANED_ON, DUE_ON, RETURNED_ON, LATE_FEE]
       retention: 400
 routes:
-  book: book_library-store
-  loan: book_library-store
+  book: book_library_store
+  loan: book_library_store
 form:
   book:
     - {path: BOOK_ID, label: Book id, type: id, group: Identity}

@@ -154,7 +154,7 @@ No public source. A site loads its case-management export (investigations, subje
 
 ## Loading
 
-The generator writes `<test-data folder>/fcu/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/fcu/<kind>/`. `python tools/drishti.py fcu build --lake <folder>` loads the Delta tables `fcu.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `fcu-store` serves them. Tested with the demo connector off. Example line (`fcu-investigation`, from the shipped data):
+The generator writes `<test-data folder>/fcu/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/fcu/<kind>/`. `python tools/drishti.py fcu build --lake <folder>` loads the Delta tables `fcu.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `fcu_store` serves them. Tested with the demo connector off. Example line (`fcu-investigation`, from the shipped data):
 
 ```json
 {"INVESTIGATION_ID":"FIV-00016","TITLE":"Synthetic matter 016","INVESTIGATION_TYPE":"INSIDER","STATUS":"ACTIVE","PRIORITY":"MEDIUM","REGION":"NA","OPENED_ON":"2026-11-23","LEAD_ID":"FCU-INV-06","SOURCE_REF":"ACS-000022","business_date":"2026-11-23","source":"synthetic"}

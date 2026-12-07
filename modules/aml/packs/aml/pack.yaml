@@ -58,7 +58,7 @@ graph:
       label: Case id
   badges: {}
 connectors:
-  aml-store:
+  aml_store:
     plugin: delta
     enabled: "${DRISHTI_LAKE_ENABLED:true}"
     kinds: [aml-customer, aml-account, aml-transaction, aml-alert, aml-case, aml-case-decision, aml-report]
@@ -118,13 +118,13 @@ lake:
       promote: [REPORT_ID, CASE_ID, REPORT_TYPE, JURISDICTION, REGULATOR, FILED_ON, STATUS, PREPARER_ID]
       retention: 400
 routes:
-  aml-customer: aml-store
-  aml-account: aml-store
-  aml-transaction: aml-store
-  aml-alert: aml-store
-  aml-case: aml-store
-  aml-case-decision: aml-store
-  aml-report: aml-store
+  aml-customer: aml_store
+  aml-account: aml_store
+  aml-transaction: aml_store
+  aml-alert: aml_store
+  aml-case: aml_store
+  aml-case-decision: aml_store
+  aml-report: aml_store
 form:
   aml-customer:
     - {path: CUSTOMER_ID, label: Customer id, type: id, group: Identity}

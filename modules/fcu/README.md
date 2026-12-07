@@ -41,7 +41,7 @@ A set of investigation data kinds with a lens, a Home and BI models. Subjects an
 | Pack and kinds | pack `fcu`, domain `fcu`: `fcu-investigation`, `fcu-subject`, `fcu-entity-link`, `fcu-evidence`, `fcu-task`, `fcu-decision`, `fcu-regulator-report` | built |
 | Contracts and Sutras | one contract and one record page per kind (`packs/fcu/contracts/`, `sutras/`); personal fields carry `mask:`; audited kinds carry `audit: every-view` | built |
 | Mnemonics | `FCUIN`, `FCUSB`, `FCULK`, `FCUEV`, `FCUTK`, `FCUDC`, `FCURG` | built |
-| Lake | the named lake form `lakes/fcu.yaml`; the delta connector `fcu-store` | built |
+| Lake | the named lake form `lakes/fcu.yaml`; the delta connector `fcu_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/fcu/<kind>/<kind>.<date>.jsonl.gz`), 279 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/fcu.yaml`; Home `fcu` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `bi/tables/fcu/`; models "Matter board", "Subjects and links", "Workflow" | built |

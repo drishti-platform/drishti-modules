@@ -119,13 +119,17 @@ tools:                          # GenUI and MCP tool suggestions
 ## 7. Poms
 
 The root `pom.xml` is `com.ash.drishti.modules:drishti-modules-parent:1`, its parent the SDK's `drishti-module-parent` at the version in
-`sdk.pin`; it lists `modules/*` and holds everything the same for all modules (plugin management for pack and conformance, the content-module
-profile). A module's pom differs from another's only in id and version:
+`sdk.pin`; it lists `modules/*` and holds everything the same for all modules (plugin management for pack and conformance). A module's pom
+differs from another's only in id and version. **One rule for ids: every pom that validates and packs a module has the module id as its `artifactId`**
+(the framework's `module verify --id` compares it with `module.yaml`); the one pom that packs nothing, a Java module's aggregator, is `<id>-module`:
 
-- content and Python module: `modules/<id>/pom.xml`, parent the root pom, `<artifactId><id></artifactId>`, packaging `pom`;
+- content and Python module: `modules/<id>/pom.xml`, parent the root pom, `<artifactId><id></artifactId>`, packaging `pom`; it sets `drishti.dmod.source` to the module
+  folder and the packer call without a jar (a module with no `java/` part packs itself);
 - Java module: `modules/<id>/pom.xml` is the aggregator (`<id>-module`, module `java/<id>`); `java/<id>/pom.xml` has packaging `jar` and artifactId `<id>`.
 
-The version equals `module.yaml` `version`. The poms are written by the generators (`tools/modlib.py`) and never edited by hand.
+The version equals `module.yaml` `version`. A module that `requires:` another is checked with the required package beside it (`tools/conformance.py` puts it in `target/dmod`).
+The generated content of a module is checked read-only: `python modules/<id>/tools/build_content.py --check` regenerates into a temporary copy, lists every file that differs and
+writes nothing in the module. Connector ids are `<id>_store`. The poms are written by the generators (`tools/modlib.py`) and never edited by hand.
 Build one module: `mvn -f modules/<id>/pom.xml verify -Ddrishti.home=<install>`.
 
 ## 8. Tools

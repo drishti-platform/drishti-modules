@@ -69,7 +69,7 @@ graph:
     time-zone: $.TZ_NAME
     boundary: "$.LEVEL + ' ' + $.DETAIL"
 connectors:
-  geography-store:
+  geography_store:
     plugin: delta
     enabled: "${DRISHTI_LAKE_ENABLED:true}"
     kinds: [country, admin1, city, postal-area, time-zone, boundary]
@@ -122,12 +122,12 @@ lake:
       promote: [BOUNDARY_ID, LEVEL, REF_ID, DETAIL, POINT_COUNT]
       retention: 260
 routes:
-  country: geography-store
-  admin1: geography-store
-  city: geography-store
-  postal-area: geography-store
-  time-zone: geography-store
-  boundary: geography-store
+  country: geography_store
+  admin1: geography_store
+  city: geography_store
+  postal-area: geography_store
+  time-zone: geography_store
+  boundary: geography_store
 form:
   country:
     - {path: COUNTRY_ISO2, label: ISO2, type: id, group: Identity}

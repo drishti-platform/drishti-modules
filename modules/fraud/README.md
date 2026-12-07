@@ -40,7 +40,7 @@ A set of fraud data kinds with a lens, a Home and BI models. The event is the ce
 | Pack and kinds | pack `fraud`, domain `fraud`: `fraud-event`, `fraud-alert`, `fraud-rule-hit`, `fraud-queue`, `fraud-chargeback`, `fraud-loss` | built |
 | Contracts and Sutras | one contract and one record page per kind (`packs/fraud/contracts/`, `sutras/`); personal fields carry `mask:`; audited kinds carry `audit: every-view` | built |
 | Mnemonics | `FRDEV`, `FRDAL`, `FRDRH`, `FRDQU`, `FRDCB`, `FRDLS` | built |
-| Lake | the named lake form `lakes/fraud.yaml`; the delta connector `fraud-store` | built |
+| Lake | the named lake form `lakes/fraud.yaml`; the delta connector `fraud_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/fraud/<kind>/<kind>.<date>.jsonl.gz`), 2,577 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/fraud.yaml`; Home `fraud` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `bi/tables/fraud/`; models "Event review", "Alert workload", "Disputes and losses" | built |

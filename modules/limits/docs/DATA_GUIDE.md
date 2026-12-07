@@ -117,7 +117,7 @@ No public source. A site loads its limit set-up (scopes, limits, requests) and e
 
 ## Loading
 
-The generator writes `<test-data folder>/limits/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/limits/<kind>/`. `python tools/drishti.py limits build --lake <folder>` loads the Delta tables `limits.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `limits-store` serves them. Tested with the demo connector off. Example line (`limit-scope`, from the shipped data):
+The generator writes `<test-data folder>/limits/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/limits/<kind>/`. `python tools/drishti.py limits build --lake <folder>` loads the Delta tables `limits.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `limits_store` serves them. Tested with the demo connector off. Example line (`limit-scope`, from the shipped data):
 
 ```json
 {"SCOPE_ID":"LSC-FIRM-ALL","SCOPE_TYPE":"FIRM","NAME":"Firm","business_date":"2026-11-23","source":"synthetic"}

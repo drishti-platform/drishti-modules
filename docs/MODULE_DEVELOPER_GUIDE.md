@@ -420,8 +420,8 @@ file outside the module, such as `../../docs/DATA_CONVENTIONS.md`, fails; use pl
 ### 11.1 Maven: `mvn verify`
 
 The module's `pom.xml` is a template: its parent is the repository's root `pom.xml` (`com.ash.drishti.modules:drishti-modules-parent`, whose own parent is the SDK's `drishti-module-parent` at the
-version of `sdk.pin`), and it holds only the id and the version (`<packaging>pom</packaging>`; a Java module's pom aggregates `java/<id>`, whose pom has packaging `jar`). The root pom carries a profile that
-makes a module folder with no `java/` part pack **itself** (`drishti.dmod.source` is the module folder, the packer is called without a jar). The poms are written by the generators (`tools/modlib.py`), never edited by hand. The parent binds three steps to the server jar's `module` tool, run with the Java that runs Maven:
+version of `sdk.pin`), and it holds only the id and the version (`<packaging>pom</packaging>`; a Java module's pom aggregates `java/<id>`, whose pom has packaging `jar`). A module folder with no `java/` part packs **itself**: its own pom sets
+`drishti.dmod.source` to the module folder and calls the packer without a jar. Every pom that packs has the module id as its `artifactId`; a Java module's aggregator (`<id>-module`) packs nothing. The poms are written by the generators (`tools/modlib.py`), never edited by hand. The parent binds three steps to the server jar's `module` tool, run with the Java that runs Maven:
 
 | Phase | Runs | Does |
 |---|---|---|

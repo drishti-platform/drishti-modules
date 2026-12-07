@@ -58,7 +58,7 @@ graph:
       kind: party
       label: Counterparty Id
 connectors:
-  climate-store:
+  climate_and_emissions_store:
     plugin: delta
     enabled: ${DRISHTI_LAKE_ENABLED:true}
     kinds: [emission-country, emission-asset, hazard-zone, corporate-emission, financed-emission]

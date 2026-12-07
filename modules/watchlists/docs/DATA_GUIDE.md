@@ -106,7 +106,7 @@ The authorities publish the real lists (for example the OFAC, UN, EU and OSFI li
 
 ## Loading
 
-The generator writes `<test-data folder>/watchlists/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/watchlists/<kind>/`. `python tools/drishti.py watchlists build --lake <folder>` loads the Delta tables `watchlists.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `watchlists-store` serves them. Tested with the demo connector off. Example line (`watchlist`, from the shipped data):
+The generator writes `<test-data folder>/watchlists/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/watchlists/<kind>/`. `python tools/drishti.py watchlists build --lake <folder>` loads the Delta tables `watchlists.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `watchlists_store` serves them. Tested with the demo connector off. Example line (`watchlist`, from the shipped data):
 
 ```json
 {"LIST_ID":"WLS-SANC-A","NAME":"Synthetic sanctions list A","LIST_TYPE":"SANCTIONS","AUTHORITY":"Synthetic Authority A","JURISDICTION":"US","PUBLISHED_ON":"2026-09-03","VERSION":"6.8","business_date":"2026-11-23","source":"synthetic"}

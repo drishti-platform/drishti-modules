@@ -38,7 +38,7 @@ Two data kinds with a lens, a Home and a BI model: the book list (a dated snapsh
 | Pack and kinds | pack `book_library`, domain `library`: `book`, `loan` | built |
 | Contracts and Sutras | one contract and one record page per kind (`packs/book_library/contracts/`, `sutras/`); personal fields carry `mask:` | built |
 | Mnemonics | `LIBBK`, `LIBLN` | built |
-| Lake | the named lake form `lakes/library.yaml`; the delta connector `book_library-store` | built |
+| Lake | the named lake form `lakes/library.yaml`; the delta connector `book_library_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/library/<kind>/<kind>.<date>.jsonl.gz`), 159 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/book_library.yaml`; Home `book_library` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `bi/tables/library/`; models "Lending", "Holdings" | built |

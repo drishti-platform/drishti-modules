@@ -65,7 +65,7 @@ graph:
       label: To subject id
   badges: {}
 connectors:
-  fcu-store:
+  fcu_store:
     plugin: delta
     enabled: "${DRISHTI_LAKE_ENABLED:true}"
     kinds:
@@ -148,13 +148,13 @@ lake:
       promote: [REPORT_ID, INVESTIGATION_ID, REGULATOR, REPORT_TYPE, JURISDICTION, DUE_DATE, FILED_ON, STATUS]
       retention: 400
 routes:
-  fcu-investigation: fcu-store
-  fcu-subject: fcu-store
-  fcu-entity-link: fcu-store
-  fcu-evidence: fcu-store
-  fcu-task: fcu-store
-  fcu-decision: fcu-store
-  fcu-regulator-report: fcu-store
+  fcu-investigation: fcu_store
+  fcu-subject: fcu_store
+  fcu-entity-link: fcu_store
+  fcu-evidence: fcu_store
+  fcu-task: fcu_store
+  fcu-decision: fcu_store
+  fcu-regulator-report: fcu_store
 form:
   fcu-investigation:
     - {path: INVESTIGATION_ID, label: Investigation id, type: id, group: Identity}

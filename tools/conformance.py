@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+"""Builds and conformance-checks modules (validate, pack, C1 to C15) in a staged copy of the repository, in dependency order.
+
+    python tools/conformance.py --home <Drishti home> [--m2 <maven repository>] [module ...]     # no module: all of them
+
+Run it through the machine's heavy-job gate; it never writes the repository (the copy is in a temporary folder, ``--keep`` leaves it).
+A module with a hard ``requires:`` is checked with the required package beside it: the packages of the modules it requires are put in its ``target/dmod`` folder
+(the framework offers the packages beside the checked one), so the module loads in the runtime of C11, C13 and C14 together with what it needs. Optional
+requirements are not installed, as in the framework's check. Exit code 0 only when every module passed."""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import yaml
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+def requires(module: Path) -> list[str]:
+    doc = yaml.safe_load((module / "module.yaml").read_text(encoding="utf-8")) or {}
+    return [k for k in (doc.get("requires") or {}) if k != "optional"]
+
+
+def order(ids: list[str], all_ids: set[str]) -> list[str]:
+    """The modules in dependency order (a module's hard requirements first; requirements outside the repository are not ours to build)."""
+    out: list[str] = []
+
+    def visit(i: str, trail: tuple = ()) -> None:
+        if i in out or i in trail:
+            return
+        for r in requires(REPO / "modules" / i):
+            if r in all_ids:
+                visit(r, trail + (i,))
+        out.append(i)
+    for i in ids:
+        visit(i)
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("modules", nargs="*")
+    ap.add_argument("--home", required=True, help="a Drishti home with lib/ and sdk/ (python tools/drishti.py build sdk)")
+    ap.add_argument("--m2", help="the Maven repository folder (maven.repo.local)")
+    ap.add_argument("--java-home", default=os.environ.get("JAVA_HOME", "/usr/lib/jvm/java-21-openjdk-amd64"))
+    ap.add_argument("--keep", action="store_true", help="keep the staged copy and print where it is")
+    a = ap.parse_args(argv)
+    home = Path(a.home).resolve()
+    all_ids = {p.name for p in (REPO / "modules").iterdir() if (p / "module.yaml").is_file()}
+    wanted = a.modules or sorted(all_ids)
+    unknown = [m for m in wanted if m not in all_ids]
+    if unknown:
+        print(f"no such module: {', '.join(unknown)}", file=sys.stderr)
+        return 2
+    chain = order(wanted, all_ids)
+    env = dict(os.environ, JAVA_HOME=a.java_home, DRISHTI_HOME=str(home), PATH=f"{a.java_home}/bin:{os.environ['PATH']}")
+    if a.m2:
+        env["MAVEN_OPTS"] = f"-Dmaven.repo.local={a.m2}"
+    stage = Path(tempfile.mkdtemp(prefix="drishti-conformance-"))
+    (stage / "modules").mkdir()
+    shutil.copy2(REPO / "pom.xml", stage / "pom.xml")
+    ignore = shutil.ignore_patterns("__pycache__", "target")
+    for m in chain:
+        shutil.copytree(REPO / "modules" / m, stage / "modules" / m, ignore=ignore)
+    packages: dict[str, Path] = {}
+    failed: list[str] = []
+    for m in chain:
+        folder = stage / "modules" / m
+        build = folder / "java" / m if (folder / "java").is_dir() else folder       # the project that packs: the Java project of a Java module
+        for r in requires(REPO / "modules" / m):
+            if r in packages:
+                (build / "target" / "dmod").mkdir(parents=True, exist_ok=True)
+                shutil.copy2(packages[r], build / "target" / "dmod" / packages[r].name)
+        done = subprocess.run(["mvn", "-B", "-ntp", "-T", "1", "-s", str(home / "sdk" / "settings.xml"), "-f", "pom.xml", "verify",
+                               f"-Ddrishti.home={home}"], cwd=folder, env=env, capture_output=True, text=True, check=False)
+        text = done.stdout + done.stderr
+        checks = re.findall(r"^(?:\[INFO\] )?(C\d+ .*: (?:passed|failed).*)$", text, re.M)
+        ok = done.returncode == 0 and "BUILD SUCCESS" in text
+        print(f"{m}: {'passed' if ok else 'FAILED'} ({len([c for c in checks if 'passed' in c])} checks passed)")
+        if not ok:
+            failed.append(m)
+            print("\n".join(l for l in text.splitlines() if re.search(r"ERROR|refused|failed|C\d+ ", l))[-3000:])
+        mine = sorted((build / "target" / "dmod").glob(f"{m}-*.dmod"))
+        if mine:
+            packages[m] = mine[-1]
+    print(f"{len(chain) - len(failed)} of {len(chain)} modules passed" + (f"; failed: {', '.join(failed)}" if failed else ""))
+    if a.keep:
+        print(f"staged copy: {stage}")
+    else:
+        shutil.rmtree(stage, ignore_errors=True)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

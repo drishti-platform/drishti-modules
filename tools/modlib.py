@@ -72,37 +72,6 @@ def root_pom(pin: str, ids: list[str]) -> str:
   <modules>
 {mods}
   </modules>
-  <profiles>
-    <!-- a module folder with no java/ part: the .dmod content is the module folder itself and the packer packs it alone, with no jar option -->
-    <profile>
-      <id>content-module</id>
-      <activation>
-        <file><missing>${{basedir}}/java</missing></file>
-      </activation>
-      <properties>
-        <drishti.dmod.source>${{project.basedir}}</drishti.dmod.source>
-      </properties>
-      <build>
-        <plugins>
-          <plugin>
-            <groupId>org.codehaus.mojo</groupId>
-            <artifactId>exec-maven-plugin</artifactId>
-            <executions>
-              <execution>
-                <id>drishti-assemble</id>
-                <configuration>
-                  <arguments>
-                    <argument>-jar</argument><argument>${{drishti.server.jar}}</argument><argument>module</argument><argument>pack</argument>
-                    <argument>${{drishti.dmod.source}}</argument><argument>--out</argument><argument>${{project.build.directory}}/dmod</argument>
-                  </arguments>
-                </configuration>
-              </execution>
-            </executions>
-          </plugin>
-        </plugins>
-      </build>
-    </profile>
-  </profiles>
 </project>
 """
 
@@ -110,10 +79,20 @@ def root_pom(pin: str, ids: list[str]) -> str:
 def module_pom(mid: str, ver: str, java: bool) -> str:
     art = f"{mid}-module" if java else mid
     mods = f"\n  <modules>\n    <module>java/{mid}</module>\n  </modules>" if java else ""
+    # a module with no java/ part packs the module folder itself and the packer gets no jar option: the pom says so (the framework's default execution passes --jar)
+    content = """
+  <properties><drishti.dmod.source>${project.basedir}</drishti.dmod.source></properties>
+  <build><plugins><plugin>
+    <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId>
+    <executions><execution><id>drishti-assemble</id><configuration><arguments>
+      <argument>-jar</argument><argument>${drishti.server.jar}</argument><argument>module</argument><argument>pack</argument>
+      <argument>${drishti.dmod.source}</argument><argument>--out</argument><argument>${project.build.directory}/dmod</argument>
+    </arguments></configuration></execution></executions>
+  </plugin></plugins></build>""" if not java else ""
     return XML_HEADER + f"""{PROJECT}
   <modelVersion>4.0.0</modelVersion>
   <parent><groupId>com.ash.drishti.modules</groupId><artifactId>drishti-modules-parent</artifactId><version>1</version><relativePath>../../pom.xml</relativePath></parent>
-  <artifactId>{art}</artifactId><version>{ver}</version><packaging>pom</packaging>{mods}
+  <artifactId>{art}</artifactId><version>{ver}</version><packaging>pom</packaging>{mods}{content}
 </project>
 """
 

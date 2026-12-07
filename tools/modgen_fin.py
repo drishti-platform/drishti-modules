@@ -532,7 +532,7 @@ def run(S: dict, module: Path, gen_module, argv=None) -> None:
     from docgen_fin import readme, guide, tutorial
     argv = argv if argv is not None else sys.argv[1:]
     if "--check" in argv:
-        raise SystemExit(modgen.checked(module, lambda: run(S, module, gen_module, [a for a in argv if a != "--check"])))
+        raise SystemExit(modgen.checked(module))
     modgen.contract = _build_contract
     defaults(S)
     S["calc"] = [] if S.get("content_only") else calcjava.calc_tuples(S["id"])   # the Java FunctionProvider is the one home of the functions (java/<id>/..., tools/calcjava.py)
