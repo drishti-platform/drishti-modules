@@ -70,6 +70,10 @@ python:
     - energy_analytics.engines:LoadPriceFit
     - energy_analytics.engines:StorageBand
   pool: {workers: {min: 0, max: 1}, threads: 2, timeout: 600s}
+feeds:
+  refresh:                                         # the old sidecar's `30 6 * * *`: the kernel recomputes the seven kinds at this time
+    schedule: {at: "06:30", days: daily}
+    kinds: all
 cli: [cli/energy_analytics_py_cli.py]
 lenses: lenses/energy_analytics_py.yaml
 home:
