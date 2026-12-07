@@ -66,6 +66,10 @@ def module_dirs() -> list[Path]:
 
 
 def py_pkg(m: Path) -> Path | None:
+    """The Python package folder: from the manifest's ``python:`` section, else from the sidecar of a module not yet moved."""
+    py = (load(m / "module.yaml") or {}).get("python")
+    if isinstance(py, dict) and py.get("engines"):
+        return m / (py.get("path") or ["python"])[0] / str(py["engines"][0]).split(":")[0].split(".")[0]
     cfg = load(m / "python" / "module-python.yaml")
     return (m / cfg.get("folder", "python") / cfg["package"]) if cfg else None
 

@@ -6,20 +6,18 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""The worker: read the energy_markets tables of a lake, compute the outputs, write JSONL, load it into this module's own Delta tables.
+"""All outputs of one day from the frames of the energy_markets tables: the one compute path of the engines, the tests and the sample generator.
 
-Reads ``<lake>/energy/<kind>``; writes JSONL under ``<out>/<kind>/<kind>.<date>.jsonl.gz`` and loads it into ``<lake>/energy_analytics_py/<kind>``
-through the Drishti Lake Python loader. It writes nothing else: no framework file, no energy_markets table."""
+``compute_all`` calls each analytic's ``build`` and returns the rows by kind; a kind whose input is missing is *skipped* with the words, one with
+too little input is *empty*, any other error is *failed*: one line per kind, the others still run. The kernel writes what the engines return;
+nothing here touches a lake or a file."""
 from __future__ import annotations
 
-import io
-import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
-from pathlib import Path
 
-from .base import OUT_DOMAIN, Context, MissingInput, Params, jsonl_path, write_jsonl
-from .registry import ANALYTICS, IDS, PROMOTE
+from .base import Context, MissingInput, Params
+from .registry import ANALYTICS
 
 OK, PARTIAL, FAILED = 0, 2, 1
 
@@ -28,35 +26,12 @@ OK, PARTIAL, FAILED = 0, 2, 1
 class Result:
     kind: str
     status: str            # ok | empty | skipped | failed
-    rows: int = 0
-    file: str | None = None
+    rows: list = field(default_factory=list)
     note: str = ""
 
 
-def default_out(lake: str | Path) -> Path:
-    return Path(lake) / "energy_analytics_py_results"
-
-
-def load_jsonl(path: Path, lake: Path, kind: str, as_of: date) -> tuple[int, str]:
-    """Loads one JSONL file into <lake>/energy_analytics_py/<kind> with the Lake Python loader (replace-date: a rerun replaces the day)."""
-    try:
-        from drishti_lake import load
-    except ImportError as e:
-        return 1, f"the Drishti Lake loader is not importable ({e}); put the drishti_lake wheel on PYTHONPATH (check prints the command)"
-    q = json.dumps
-    argv = ["--set", f"source.files=[{q(str(path))}]", "--set", f"target.path={q(str(lake / OUT_DOMAIN / kind))}", "--set", f"source.id={IDS[kind]}",
-            "--set", f"source.promote=[{', '.join(PROMOTE[kind])}]", "--as-of", as_of.isoformat(), "--mode", "replace-date", "--no-run-log", "-q"]
-    buf = io.StringIO()
-    rc = load.main(argv, out=buf)
-    return rc, buf.getvalue().strip().splitlines()[-1] if buf.getvalue().strip() else ""
-
-
-def run(lake: str | Path, as_of: date, out: str | Path | None = None, do_load: bool = True, only: list[str] | None = None, p: Params | None = None) -> list[Result]:
-    lake = Path(lake)
-    if not lake.is_absolute():
-        raise ValueError(f"--lake {lake}: give the lake root as an absolute folder (a bare name is never looked up)")
-    out = Path(out) if out else default_out(lake)
-    ctx = Context(lake=lake, as_of=as_of, p=p or Params())
+def compute_all(frames: dict, as_of: date, only: list[str] | None = None, p: Params | None = None) -> list[Result]:
+    ctx = Context(frames=frames, as_of=as_of, p=p or Params())
     results = []
     for kind, mod in ANALYTICS.items():
         if only and kind not in only:
@@ -72,13 +47,7 @@ def run(lake: str | Path, as_of: date, out: str | Path | None = None, do_load: b
         if not rows:
             results.append(Result(kind, "empty", note="no rows for this day (not enough input; see METHOD for the minimum)"))
             continue
-        path = write_jsonl(out, kind, as_of, rows)
-        res = Result(kind, "ok", len(rows), str(path))
-        if do_load:
-            rc, line = load_jsonl(path, lake, kind, as_of)
-            if rc != 0:
-                res.status, res.note = "failed", f"load exit {rc}: {line}"
-        results.append(res)
+        results.append(Result(kind, "ok", rows))
     return results
 
 

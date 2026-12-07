@@ -14,9 +14,7 @@ from datetime import date
 from pathlib import Path
 
 import polars as pl
-import pyarrow as pa
 import pytest
-from deltalake import write_deltalake
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))      # the package, without installing it
 
@@ -33,11 +31,9 @@ def pytest_sessionfinish(session, exitstatus):
         shutil.rmtree(base, ignore_errors=True)
 
 
-def write_table(lake: Path, kind: str, rows: list[dict], domain: str = "energy") -> None:
-    """A Delta table in the shape the Lake loader writes it: id, doc (the JSON text of the row), business_date."""
-    tbl = pa.table({"id": [str(i) for i in range(len(rows))], "doc": [json.dumps(r) for r in rows],
-                    "business_date": pa.array([date.fromisoformat(r["business_date"]) for r in rows], type=pa.date32())})
-    write_deltalake(str(lake / domain / kind), tbl, partition_by=["business_date"])
+def frames_of(**tables: list[dict]) -> dict:
+    """The frames the kernel hands an engine: kind (underscores for hyphens in the keyword) to a frame of the rows with their fields as columns."""
+    return {k.replace("_", "-"): pl.DataFrame(rows) for k, rows in tables.items()}
 
 
 def price_rows(hub: str, day: str, prices: list[float], ptype: str = "DAY_AHEAD") -> list[dict]:

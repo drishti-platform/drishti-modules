@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Storage band
 description: "The latest weekly gas storage of a region against the min/max/average of earlier years for the same week, with the agency's band beside it."
-source: "computed by the energy_analytics_py worker (python -m energy_analytics run) from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
+source: "computed by the energy_analytics_py engines from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
 grain: One row per region and report date.
 key: [REGION, REPORT_DATE]
 id-pattern: [^SBD-]

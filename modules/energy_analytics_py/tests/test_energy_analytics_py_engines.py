@@ -34,10 +34,11 @@ def test_every_engine_equals_the_registry():
         assert (e.__doc__ or "").strip(), f"{e.__name__} has no description"
 
 
-def test_the_engines_are_the_entry_points_of_module_python_yaml():
-    cfg = yaml.safe_load((HERE.parent / "python" / "module-python.yaml").read_text(encoding="utf-8"))
-    writes = {w.split(".", 1)[1] for w in cfg["entry-points"]["run"]["writes"]}
-    assert writes == {e.kind for e in engines.ENGINES}
+def test_the_engines_are_the_entry_points_of_the_manifest():
+    py = yaml.safe_load((HERE.parent / "module.yaml").read_text(encoding="utf-8"))["python"]
+    assert [e.split(":")[1] for e in py["engines"]] == [e.__name__ for e in engines.ENGINES]
+    kinds = yaml.safe_load((HERE.parent / "module.yaml").read_text(encoding="utf-8"))["provides"]["kinds"]["energy_analytics_py"]
+    assert kinds == [e.kind for e in engines.ENGINES]
 
 
 def test_the_generator_reads_the_same_engines():

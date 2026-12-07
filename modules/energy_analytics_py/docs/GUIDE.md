@@ -15,10 +15,11 @@
 
 ## 1. Prepare your environment
 
-- A Drishti install (`DRISHTI_HOME`) and the Python interpreter your install names. **This module installs nothing into it.**
-- The module `energy_markets` installed and its data loaded into a lake: the worker reads `<lake root>/energy/<kind>`.
-- The Python libraries of `python/requirements.txt` (numpy, pandas, polars, pyarrow, deltalake, scipy) and the Drishti Lake Python loader (`drishti_lake`,
-  wheel 0.9.4 or later). Check them; the check changes nothing:
+- A Drishti install (`DRISHTI_HOME`) and the Python interpreter your install names (`drishti.python`). **This module installs nothing into it.**
+- The module `energy_markets` installed and its data loaded: the engines read its tables through the kernel, as the person who asks (row rules applied).
+- The libraries the module declares as `python.host-requires` in `module.yaml` (numpy, pandas, polars, scipy) in **that node's** Python, on every node where the
+  module's `compute` part is placed. The kernel checks this when it starts the module and refuses it on a node that lacks one, with the exact `pip` command printed
+  (never run). Check them yourself; the check changes nothing:
 
 ```
 python -m energy_analytics check
@@ -53,28 +54,22 @@ Administrators entitle roles (Admin, Modules, energy_analytics_py, Roles); each 
 
 ## 4. Run it
 
-The module's work is one command, run for one business date after the energy_markets load of that day:
+There is no command to run. The seven outputs are **engines** in the kernel's Python worker pool (`m-energy_analytics_py`): a Rachana word or a record page
+that asks for `price-volatility` for a business date computes it from the energy_markets frames the kernel hands the engine, and the kernel writes the produced
+kind when the engine succeeds. The request names the business date (`as-of`) and may set the constants (`price-type`, `threshold`, `vol-window` and the other
+fields of `Params`, with hyphens). Native-library threads are capped at the pool's `threads` (2), so one numpy call never takes every core of the node.
 
-```
-python -m energy_analytics run --lake <lake root> --as-of 2026-12-06
-python tools/drishti.py energy_analytics_py run --lake <lake root> --as-of 2026-12-06      # the same, through the CLI group
-```
+A request that cannot be answered is refused in words: an input the module needs was not handed over (`energy.power-load: the request has no input
+'power-load'`), or the day is below the minimum number of observations (`explain <kind>` states it).
 
-What it does, in order: read the energy_markets tables, compute each output, write `<kind>.2026-12-06.jsonl.gz` per kind (default folder
-`<lake root>/energy_analytics_py_results/<kind>/`, or `--out`), and load each file into `<lake root>/energy_analytics_py/<kind>` with the Lake Python loader. A rerun
-of a day replaces that day's rows. The lake is always an absolute folder: a bare name is refused.
-
-Useful options: `--no-load` (JSONL only), `--only price-volatility` (repeatable), `--price-type REAL_TIME`, `--threshold 150`. Exit code 0 when every output
-was written, 2 when some were skipped or empty (the table or the minimum number of observations was not there; the line says which), 1 on a failure.
-
-**Rolling figures.** Volatility, correlation, and the month to date of duration and fit are rolling because the worker runs every business day: each day adds
+**Rolling figures.** Volatility, correlation, and the month to date of duration and fit are rolling because the engines run every business day: each day adds
 a row set. A backfill is one run per past day.
 
-**Without a lake of your own.** To look at the output without loading anything, the module ships its sample (`data/testdata/energy_analytics_py/<kind>/<kind>.<date>.jsonl.gz`);
-load it into a scratch lake the way the energy_markets sample is loaded. To rebuild the sample (build-time, from a checkout of this repository):
+**Without a lake of your own.** To look at the output without computing anything, the module ships its sample (`data/testdata/energy_analytics_py/<kind>/<kind>.<date>.jsonl.gz`).
+To rebuild the sample (build-time, from a checkout of this repository, in a Python that has the host libraries):
 
 ```
-python tools/generate_data.py --scratch <absolute scratch folder>
+python modules/energy_analytics_py/tools/generate_data.py
 ```
 
 ## 5. Use it
@@ -97,7 +92,7 @@ Monday to Friday, no holiday calendar), window of volatility and correlation (30
 percentile step (5), band years (5), low-carbon fuels (nuclear, hydro, wind, solar). Each constant used is written into the `METHOD` of the rows it shapes.
 A `[module.energy_analytics_py]` settings section arrives with the framework's module settings schema (**planned**).
 
-The limits and schedule the framework will apply are declared in `python/module-python.yaml` (section "How a pure-Python module works", below).
+The pool's limits (workers, threads, time-out) are the `python.pool` key of `module.yaml`, and the worker's memory is `resources.memory-mb` (section "How a pure-Python module works", below).
 
 ## 7. Screens it adds
 
@@ -109,8 +104,8 @@ The limits and schedule the framework will apply are declared in `python/module-
 
 ## 8. Troubleshooting
 
-- `energy.power-price: no Delta table at <path>`: the lake root is wrong or energy_markets is not loaded there; the line names the path it looked at.
-- `the Drishti Lake loader is not importable`: put the `drishti_lake` wheel on `PYTHONPATH`, or run with `--no-load` and load the JSONL later. `check` says which.
+- `energy_analytics_py 0.1.0: this node's Python (...) lacks scipy >=1.13 ... Run: ... -m pip install ...`: the check `PY`; run the printed command yourself, then add the module again.
+- `energy.power-price: the request has no input 'power-price'`: energy_markets is not loaded or not entitled to the caller; load it first.
 - An output is `empty`: not enough input for the day (fewer than 5 daily changes for volatility, fewer than 24 joined hours for a fit). `explain <kind>` states the minimum.
 - Two outputs repeat an id across days (`PDC-`, `LPF-` carry the month): the as-of rule applies, a query for a business date gets the latest rows on or before it.
 - Hub reference loaded after the day: a hub snapshot dated after the run's day is used when no earlier one exists, and `INPUTS` shows its date.
@@ -139,20 +134,18 @@ Listing from the command line (the framework's generic reader): `python tools/dr
 python tools/drishti.py energy_analytics_py kinds
 python tools/drishti.py energy_analytics_py explain price-volatility
 python tools/drishti.py energy_analytics_py check
-python tools/drishti.py energy_analytics_py run --lake <lake root> --as-of 2026-12-06 --only mix-share --no-load
 ```
 
-**Python entry points** (the package `energy_analytics`, declared in `python/module-python.yaml`):
+**Python entry points** (the package `energy_analytics`, named in `python.engines` of `module.yaml`):
 
 ```
-python -m energy_analytics run --lake <lake root> --as-of YYYY-MM-DD [--out DIR] [--no-load] [--only KIND] [--price-type T] [--threshold X] [--json]
 python -m energy_analytics check
 python -m energy_analytics explain <kind>
 python -m energy_analytics kinds
 ```
 
-From code: `from energy_analytics.run import run; run(lake, date(2026, 12, 6))` returns one result per kind; each analytic is also a pure function
-(`volatility.compute(prices, as_of, Params())`) on a polars frame, which is how the tests drive them.
+From code: `from energy_analytics.run import compute_all; compute_all(frames, date(2026, 12, 6))` returns one result per kind from a dict of polars frames; each
+analytic is also a pure function (`volatility.compute(prices, as_of, Params())`) on a polars frame, which is how the tests drive them.
 
 **Rachana:** hubs join to the outputs by `HUB_ID`: `join price-volatility to energy-hub on HUB_ID`. No function of its own.
 
@@ -179,29 +172,21 @@ GET /m/energy_analytics_py/api/<kind>/{id}             price-profile, hub-correl
 
 <!-- commands:end -->
 
-## How a pure-Python module works, today and from i9f
+## How a pure-Python module works
 
-The module is a normal content-only `.dmod` (packs, contracts, Sutras, BI, lens, Home, glossary, presets, CLI) plus a Python package in `python/`. The
-framework neither loads nor runs that package today: the package is a worker that an operator or a schedule starts, and everything it produces comes back
-through the ordinary data path (JSONL, Lake loader, Delta, connector).
+The module is a normal content-only `.dmod` (packs, contracts, Sutras, BI, lens, Home, glossary, presets, CLI) plus a Python package in `python/`, declared in
+the manifest's `python:` section: `version` (the least Python), `path`, `host-requires`, `engines` and `pool` (KERNEL_AND_MODULES.md section 4.6).
 
-**Today, with no framework change** (diagram in words):
+1. The kernel starts a worker pool `m-energy_analytics_py` on every node where the module's `compute` part is placed, in that node's one Python. The workers see the
+   SDK, the module's package and the node's own site-packages (after them), with no network, a Landlock file limit and the audit hook.
+2. A request names an engine and a business date. The kernel reads the energy_markets inputs **as the caller** (row rules applied) and hands them over as Arrow
+   frames; the engine computes (polars group-bys and joins, numpy maths, pandas calendars, scipy statistics) and returns the rows of its kind as a frame.
+3. The kernel writes the produced kind, only when the engine succeeded. The module opens no lake and writes no file of its own.
+4. The module's delta connector `energy_analytics_py_store` serves the written tables; contracts, Sutras, BI tables, command words and the API proxy read them like any other kind.
 
-1. An operator, a cron entry or the CLI group starts `python -m energy_analytics run --lake <root> --as-of D`: a separate process, in the install's interpreter.
-2. The worker **reads** the energy_markets Delta tables under `<root>/energy/` (polars, deltalake; read-only).
-3. It **computes** (polars group-bys and joins, numpy maths, pandas calendars, scipy statistics) and writes **JSONL**: `<kind>.D.jsonl.gz`, one file per kind.
-4. It **loads** each file into `<root>/energy_analytics_py/<kind>` through the Drishti Lake Python loader (replace-date).
-5. The module's delta connector `energy_analytics_py_store` serves those tables; contracts, Sutras, BI tables, command words and the API proxy read them like any other kind.
-
-The worker writes only its own tables and its own JSONL folder, never a framework file and never an energy_markets table (a test checks this).
-
-**From i9f, when the kernel supervises a Python worker pool.** `python/module-python.yaml` declares the part the pinned `module.yaml` cannot carry (the pinned
-manifest refuses unknown keys, so it lives beside it): the package, the entry points (`run`, `check`, `explain`, `kinds`), the requirement floors, the limits
-(memory, time-out, workers, threads) and the schedule. The framework reads it from i9f. Then: the kernel starts and stops the worker, runs it on the declared
-schedule (after the energy_markets load), enforces the limits, shows its state in Admin, and passes the lake root and business date itself; data larger than
-JSONL is practical for moves as Arrow (Flight for small, mapped Arrow files for large); the module's code uses the Python SDK (API 1.0), read-only to the
-framework by construction. The module's files do not change: the same package, now supervised. Dependencies stay as now: the setup check prints the
-command, nothing installs automatically, no public registry for shipped dependencies.
+Before it starts on a node the kernel runs one short probe of that node's Python and compares it with `python.version` and `python.host-requires`. A node that lacks
+a library refuses the module (check `PY`) with the `pip install` command printed and never run; each node's digest carries the versions found, and
+`drishti.py doctor` and `setup` show them per module. Dependencies stay as before: no automatic install, no virtual environment, no public registry for shipped dependencies.
 
 ## Landing page
 

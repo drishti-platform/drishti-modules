@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Load price fit
 description: "Per hub and month to date, the straight-line fit of the hourly price on the hourly load of the hub's area."
-source: "computed by the energy_analytics_py worker (python -m energy_analytics run) from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
+source: "computed by the energy_analytics_py engines from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
 grain: "One row per hub, month and price type."
 key: [HUB_ID, MONTH, PRICE_TYPE]
 id-pattern: [^LPF-]

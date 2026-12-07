@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Price volatility
 description: "Per hub, the annualised volatility of the daily log changes of the daily average price over a rolling window."
-source: "computed by the energy_analytics_py worker (python -m energy_analytics run) from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
+source: "computed by the energy_analytics_py engines from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
 grain: One row per hub and price type for the day the run is for.
 key: [HUB_ID, PRICE_TYPE]
 id-pattern: [^PVL-]

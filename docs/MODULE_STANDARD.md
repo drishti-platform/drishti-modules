@@ -110,11 +110,11 @@ tools:                          # GenUI and MCP tool suggestions
 ## 6. Python modules
 
 - The id ends in `_py`. `python/<pkg>/` where `<pkg>` is the id without `_py`, with `__init__.py`, `engines.py` (the classes named in
-  `python.engines`) and `__main__.py` (`python -m <pkg> run|check|explain|kinds`). `functions.py` is optional.
+  `python.engines`) and `__main__.py` (`python -m <pkg> check|explain|kinds`). `functions.py` is optional.
 - Vendored wheels in `python/wheels/`, pure (`py3-none-any`) only; no native file anywhere in `python/`.
 - No `python/tests/` and no `pytest.ini`: tests are `tests/test_<id>_<topic>.py`, so one `pytest` run from the repository root collects them all.
-- Host libraries (numpy, pandas, polars, scipy) that cannot be vendored are declared in `python/module-python.yaml` and `python/requirements.txt`
-  (floors, checked at install, never installed by Drishti) until the manifest can carry them.
+- Host libraries (numpy, pandas, polars, scipy) that cannot be vendored are declared as `python.host-requires` in `module.yaml` (checked by the kernel on every node where the
+  `compute` part is placed, never installed by Drishti). `python/module-python.yaml` and `python/requirements.txt` are not allowed.
 
 ## 7. Poms
 

@@ -15,7 +15,7 @@ class: fundamental
 status: active
 title: Mix share
 description: "Per operator area and day, each fuel's share of the generation and the area's low-carbon share."
-source: "computed by the energy_analytics_py worker (python -m energy_analytics run) from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
+source: "computed by the energy_analytics_py engines from the energy_markets tables; statistics on supplied data, nothing priced or forecast"
 grain: "One row per area, delivery date and fuel."
 key: [AREA_ID, DELIVERY_DATE, FUEL]
 id-pattern: [^MXS-]
