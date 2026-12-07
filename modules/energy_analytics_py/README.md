@@ -65,7 +65,7 @@ or learn, and each row says how it was computed (`METHOD`) and from what (`INPUT
 |---|---|
 | Command-bar words | `PPROF`, `PVOL`, `HCORR`, `PDUR`, `MIXSH`, `LPFIT`, `SBAND` |
 | Pivot words | `EAMIX`, `EACORR` |
-| CLI group | `python tools/drishti.py energy_analytics_py <command>`: `kinds`, `explain`, `check`, `run` |
+| CLI group | `python tools/drishti.py energy_analytics_py <command>`: `kinds`, `explain`, `check` |
 | API | `GET /m/energy_analytics_py/api/<kind>/{id}` |
 | Engines | `PriceProfile`, `PriceVolatility`, `HubCorrelation`, `PriceDuration`, `MixShare`, `LoadPriceFit`, `StorageBand` |
 
