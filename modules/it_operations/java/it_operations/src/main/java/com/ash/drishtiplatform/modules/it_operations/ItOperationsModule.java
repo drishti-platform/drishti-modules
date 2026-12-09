@@ -10,8 +10,8 @@
  */
 package com.ash.drishtiplatform.modules.it_operations;
 
-import com.ash.drishtiplatform.api.kernel.api.module.DrishtiModule;
-import com.ash.drishtiplatform.api.kernel.api.module.ModuleContext;
+import com.ash.drishtiplatform.api.kernel.module.DrishtiModule;
+import com.ash.drishtiplatform.api.kernel.module.ModuleContext;
 
 /**
  * The it_operations module's entry. The module is content (kinds, contracts, Sutras, BI models, lens, home, console parts): it has no server

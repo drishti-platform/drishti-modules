@@ -235,8 +235,8 @@ final class Figures {
 
 MODULE_CLASS = '''package com.ash.drishtiplatform.modules.@PKG@;
 
-import com.ash.drishtiplatform.api.kernel.api.module.DrishtiModule;
-import com.ash.drishtiplatform.api.kernel.api.module.ModuleContext;
+import com.ash.drishtiplatform.api.kernel.module.DrishtiModule;
+import com.ash.drishtiplatform.api.kernel.module.ModuleContext;
 
 /** The @ID@ module's entry class: the module is content plus its Rachana functions, so there is nothing to start. */
 public class @CLS@Module implements DrishtiModule {
@@ -258,7 +258,7 @@ public class @CLS@Module implements DrishtiModule {
 
 MODULE_CONFIG = '''package com.ash.drishtiplatform.modules.@PKG@;
 
-import com.ash.drishtiplatform.api.kernel.api.function.FunctionProvider;
+import com.ash.drishtiplatform.api.kernel.function.FunctionProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -297,8 +297,8 @@ WORKED_CHECK = '''package com.ash.drishtiplatform.modules.@PKG@;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
-import com.ash.drishtiplatform.api.kernel.api.function.FunctionProvider;
-import com.ash.drishtiplatform.api.kernel.api.function.FunctionProvider.Provided;
+import com.ash.drishtiplatform.api.kernel.function.FunctionProvider;
+import com.ash.drishtiplatform.api.kernel.function.FunctionProvider.Provided;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -404,7 +404,7 @@ DOCS_TEST = '''package com.ash.drishtiplatform.modules.@PKG@;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.ash.drishtiplatform.api.kernel.api.function.FunctionProvider.Provided;
+import com.ash.drishtiplatform.api.kernel.function.FunctionProvider.Provided;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;

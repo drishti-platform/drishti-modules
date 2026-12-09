@@ -10,7 +10,7 @@
  */
 package com.ash.drishtiplatform.modules.fcu;
 
-import com.ash.drishtiplatform.api.kernel.api.function.FunctionProvider;
+import com.ash.drishtiplatform.api.kernel.function.FunctionProvider;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.List;

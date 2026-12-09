@@ -10,8 +10,8 @@
  */
 package com.ash.drishtiplatform.modules.hospital_operations;
 
-import com.ash.drishtiplatform.api.kernel.api.module.DrishtiModule;
-import com.ash.drishtiplatform.api.kernel.api.module.ModuleContext;
+import com.ash.drishtiplatform.api.kernel.module.DrishtiModule;
+import com.ash.drishtiplatform.api.kernel.module.ModuleContext;
 
 /** The hospital_operations module's entry class: the module is content plus its Rachana functions, so there is nothing to start. */
 public class HospitalOperationsModule implements DrishtiModule {

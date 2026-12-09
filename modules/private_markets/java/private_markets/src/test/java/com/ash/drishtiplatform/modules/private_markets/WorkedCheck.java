@@ -13,8 +13,8 @@ package com.ash.drishtiplatform.modules.private_markets;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
-import com.ash.drishtiplatform.api.kernel.api.function.FunctionProvider;
-import com.ash.drishtiplatform.api.kernel.api.function.FunctionProvider.Provided;
+import com.ash.drishtiplatform.api.kernel.function.FunctionProvider;
+import com.ash.drishtiplatform.api.kernel.function.FunctionProvider.Provided;
 import java.util.ArrayList;
 import java.util.List;
 

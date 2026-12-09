@@ -10,8 +10,8 @@
  */
 package com.ash.drishtiplatform.modules.lab_operations;
 
-import com.ash.drishtiplatform.api.kernel.api.module.DrishtiModule;
-import com.ash.drishtiplatform.api.kernel.api.module.ModuleContext;
+import com.ash.drishtiplatform.api.kernel.module.DrishtiModule;
+import com.ash.drishtiplatform.api.kernel.module.ModuleContext;
 
 /** The lab_operations module's entry class: the module is content plus its Rachana functions, so there is nothing to start. */
 public class LabOperationsModule implements DrishtiModule {

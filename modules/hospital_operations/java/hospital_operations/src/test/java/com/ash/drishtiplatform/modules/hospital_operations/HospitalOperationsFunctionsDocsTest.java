@@ -12,7 +12,7 @@ package com.ash.drishtiplatform.modules.hospital_operations;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.ash.drishtiplatform.api.kernel.api.function.FunctionProvider.Provided;
+import com.ash.drishtiplatform.api.kernel.function.FunctionProvider.Provided;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;

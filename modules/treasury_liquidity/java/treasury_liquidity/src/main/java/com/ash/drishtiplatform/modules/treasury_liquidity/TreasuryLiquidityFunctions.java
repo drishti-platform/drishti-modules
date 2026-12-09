@@ -10,7 +10,7 @@
  */
 package com.ash.drishtiplatform.modules.treasury_liquidity;
 
-import com.ash.drishtiplatform.api.kernel.api.function.FunctionProvider;
+import com.ash.drishtiplatform.api.kernel.function.FunctionProvider;
 import java.util.List;
 import java.util.Map;
 

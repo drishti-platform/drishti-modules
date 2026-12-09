@@ -10,7 +10,7 @@
  */
 package com.ash.drishtiplatform.modules.it_operations;
 
-import com.ash.drishtiplatform.api.kernel.api.module.ModuleApi;
+import com.ash.drishtiplatform.api.kernel.module.ModuleApi;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;

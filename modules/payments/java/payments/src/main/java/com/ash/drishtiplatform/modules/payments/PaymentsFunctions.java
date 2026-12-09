@@ -10,7 +10,7 @@
  */
 package com.ash.drishtiplatform.modules.payments;
 
-import com.ash.drishtiplatform.api.kernel.api.function.FunctionProvider;
+import com.ash.drishtiplatform.api.kernel.function.FunctionProvider;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.LocalTime;

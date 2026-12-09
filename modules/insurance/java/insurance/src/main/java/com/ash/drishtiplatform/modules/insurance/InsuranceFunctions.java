@@ -10,7 +10,7 @@
  */
 package com.ash.drishtiplatform.modules.insurance;
 
-import com.ash.drishtiplatform.api.kernel.api.function.FunctionProvider;
+import com.ash.drishtiplatform.api.kernel.function.FunctionProvider;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
