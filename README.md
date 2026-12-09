@@ -54,7 +54,7 @@ modules/<id>/
 - A **module** is *content* for a domain over those capabilities. It aggregates and compares data that a customer or a public
   source supplies. **Drishti is not a valuation or forecasting engine:** a figure that needs a model is shown as supplied, and a
   missing figure says exactly which data and attributes were not found.
-- An **engine** (compute) lives in `drishti-engines` or `drishti-risk`; a module may ship a built engine and pin its version.
+- An **engine** (compute) lives in `drishti-platform-engines` or `drishti-risk`; a module may ship a built engine and pin its version.
 
 ## Layout
 
