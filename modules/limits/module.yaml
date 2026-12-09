@@ -40,9 +40,9 @@ java:
   jars:
   - limits.jar
   lib: []
-  entry: com.ash.drishti.modules.limits.LimitsModule
+  entry: com.ash.drishtiplatform.modules.limits.LimitsModule
   spring:
-  - com.ash.drishti.modules.limits.ModuleConfig
+  - com.ash.drishtiplatform.modules.limits.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

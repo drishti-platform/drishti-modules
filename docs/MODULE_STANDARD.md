@@ -100,7 +100,7 @@ tools:                          # GenUI and MCP tool suggestions
 ## 5. Java modules
 
 - One Maven project per module: `java/<id>/`. Nothing else sits in `java/`; no jar is committed.
-- Package `com.ash.drishti.modules.<id>`. Classes: `<Camel>Module` (entry), `ModuleConfig` (Spring), `<Camel>Functions` (the `FunctionProvider`),
+- Package `com.ash.drishtiplatform.modules.<id>`. Classes: `<Camel>Module` (entry), `ModuleConfig` (Spring), `<Camel>Functions` (the `FunctionProvider`),
   controllers and engines. `<Camel>` is the id in camel case (`retail_sales` is `RetailSales`).
 - Tests: `java/<id>/src/test/java`: `<Camel>ModuleTest`, `<Camel>FunctionsDocsTest`, and the module's own.
 - The jar is `java/<id>/target/<id>-<version>.jar`; the package carries it as `java/<id>.jar`, the name in `module.yaml` `java.jars`.
@@ -118,7 +118,7 @@ tools:                          # GenUI and MCP tool suggestions
 
 ## 7. Poms
 
-The root `pom.xml` is `com.ash.drishti.modules:drishti-modules-parent:1`, its parent the SDK's `drishti-module-parent` at the version in
+The root `pom.xml` is `com.ash.drishtiplatform.modules:drishti-modules-parent:1`, its parent the SDK's `drishti-module-parent` at the version in
 `sdk.pin`; it lists `modules/*` and holds everything the same for all modules (plugin management for pack and conformance). A module's pom
 differs from another's only in id and version. **One rule for ids: every pom that validates and packs a module has the module id as its `artifactId`**
 (the framework's `module verify --id` compares it with `module.yaml`); the one pom that packs nothing, a Java module's aggregator, is `<id>-module`:

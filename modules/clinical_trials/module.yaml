@@ -40,9 +40,9 @@ java:
   jars:
   - clinical_trials.jar
   lib: []
-  entry: com.ash.drishti.modules.clinical_trials.ClinicalTrialsModule
+  entry: com.ash.drishtiplatform.modules.clinical_trials.ClinicalTrialsModule
   spring:
-  - com.ash.drishti.modules.clinical_trials.ModuleConfig
+  - com.ash.drishtiplatform.modules.clinical_trials.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

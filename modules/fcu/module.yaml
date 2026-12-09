@@ -50,9 +50,9 @@ java:
   jars:
   - fcu.jar
   lib: []
-  entry: com.ash.drishti.modules.fcu.FcuModule
+  entry: com.ash.drishtiplatform.modules.fcu.FcuModule
   spring:
-  - com.ash.drishti.modules.fcu.ModuleConfig
+  - com.ash.drishtiplatform.modules.fcu.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

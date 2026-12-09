@@ -41,9 +41,9 @@ java:
   jars:
   - compliance_controls.jar
   lib: []
-  entry: com.ash.drishti.modules.compliance_controls.ComplianceControlsModule
+  entry: com.ash.drishtiplatform.modules.compliance_controls.ComplianceControlsModule
   spring:
-  - com.ash.drishti.modules.compliance_controls.ModuleConfig
+  - com.ash.drishtiplatform.modules.compliance_controls.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

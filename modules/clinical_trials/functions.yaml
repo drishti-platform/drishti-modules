@@ -21,8 +21,8 @@ cli: {group: clinical_trials, file: "cli/clinical_trials_cli.py", commands: [kin
 api:
   - "GET /m/clinical_trials/api/<kind>/{id}"
 calc:
-  - {name: enrolment_pct, signature: "enrolment_pct(enrolled, target)", about: "enrolled over target, as a fraction; null when the target is zero or missing", example: "enrolment_pct(ENROLLED, SITE_TARGET)", worked: "enrolment_pct(45, 60) = 0.75", implemented-by: "java:com.ash.drishti.modules.clinical_trials.ClinicalTrialsFunctions"}
-  - {name: days_to_completion, signature: "days_to_completion(primary_completion_date, as_of)", about: "days from the business date to the registered primary completion date: completion date minus as-of date (negative when past); null when either is missing or not a date", example: "days_to_completion(PRIMARY_COMPLETION_DATE, business_date)", worked: "days_to_completion('2026-09-30', '2026-09-01') = 29", implemented-by: "java:com.ash.drishti.modules.clinical_trials.ClinicalTrialsFunctions"}
+  - {name: enrolment_pct, signature: "enrolment_pct(enrolled, target)", about: "enrolled over target, as a fraction; null when the target is zero or missing", example: "enrolment_pct(ENROLLED, SITE_TARGET)", worked: "enrolment_pct(45, 60) = 0.75", implemented-by: "java:com.ash.drishtiplatform.modules.clinical_trials.ClinicalTrialsFunctions"}
+  - {name: days_to_completion, signature: "days_to_completion(primary_completion_date, as_of)", about: "days from the business date to the registered primary completion date: completion date minus as-of date (negative when past); null when either is missing or not a date", example: "days_to_completion(PRIMARY_COMPLETION_DATE, business_date)", worked: "days_to_completion('2026-09-30', '2026-09-01') = 29", implemented-by: "java:com.ash.drishtiplatform.modules.clinical_trials.ClinicalTrialsFunctions"}
 tools:
   - {name: trials_find, about: "find studies by condition, phase, status, sponsor or country", access: read, calls: "GET /api/v1/views/{kind}/{id}", mask-sensitive: true}
   - {name: trials_recruitment, about: "enrolment against target for a study, by site", access: read, calls: "GET /api/v1/views/{kind}/{id}", mask-sensitive: true}

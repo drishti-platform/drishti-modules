@@ -40,9 +40,9 @@ java:
   jars:
   - lab_operations.jar
   lib: []
-  entry: com.ash.drishti.modules.lab_operations.LabOperationsModule
+  entry: com.ash.drishtiplatform.modules.lab_operations.LabOperationsModule
   spring:
-  - com.ash.drishti.modules.lab_operations.ModuleConfig
+  - com.ash.drishtiplatform.modules.lab_operations.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

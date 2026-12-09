@@ -42,9 +42,9 @@ java:
   jars:
   - cat_exposure.jar
   lib: []
-  entry: com.ash.drishti.modules.cat_exposure.CatExposureModule
+  entry: com.ash.drishtiplatform.modules.cat_exposure.CatExposureModule
   spring:
-  - com.ash.drishti.modules.cat_exposure.ModuleConfig
+  - com.ash.drishtiplatform.modules.cat_exposure.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

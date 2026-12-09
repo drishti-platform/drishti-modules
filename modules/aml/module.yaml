@@ -42,9 +42,9 @@ java:
   jars:
   - aml.jar
   lib: []
-  entry: com.ash.drishti.modules.aml.AmlModule
+  entry: com.ash.drishtiplatform.modules.aml.AmlModule
   spring:
-  - com.ash.drishti.modules.aml.ModuleConfig
+  - com.ash.drishtiplatform.modules.aml.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

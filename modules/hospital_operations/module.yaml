@@ -40,9 +40,9 @@ java:
   jars:
   - hospital_operations.jar
   lib: []
-  entry: com.ash.drishti.modules.hospital_operations.HospitalOperationsModule
+  entry: com.ash.drishtiplatform.modules.hospital_operations.HospitalOperationsModule
   spring:
-  - com.ash.drishti.modules.hospital_operations.ModuleConfig
+  - com.ash.drishtiplatform.modules.hospital_operations.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

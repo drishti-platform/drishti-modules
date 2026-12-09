@@ -49,9 +49,9 @@ java:
   jars:
   - private_markets.jar
   lib: []
-  entry: com.ash.drishti.modules.private_markets.PrivateMarketsModule
+  entry: com.ash.drishtiplatform.modules.private_markets.PrivateMarketsModule
   spring:
-  - com.ash.drishti.modules.private_markets.ModuleConfig
+  - com.ash.drishtiplatform.modules.private_markets.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

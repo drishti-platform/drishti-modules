@@ -59,12 +59,12 @@ def root_pom(pin: str, ids: list[str]) -> str:
 {PROJECT}
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>com.ash.drishti</groupId>
+    <groupId>com.ash.drishtiplatform.framework</groupId>
     <artifactId>drishti-module-parent</artifactId>
     <version>{pin}</version>
     <relativePath/>
   </parent>
-  <groupId>com.ash.drishti.modules</groupId>
+  <groupId>com.ash.drishtiplatform.modules</groupId>
   <artifactId>drishti-modules-parent</artifactId>
   <version>1</version>
   <packaging>pom</packaging>
@@ -91,7 +91,7 @@ def module_pom(mid: str, ver: str, java: bool) -> str:
   </plugin></plugins></build>""" if not java else ""
     return XML_HEADER + f"""{PROJECT}
   <modelVersion>4.0.0</modelVersion>
-  <parent><groupId>com.ash.drishti.modules</groupId><artifactId>drishti-modules-parent</artifactId><version>1</version><relativePath>../../pom.xml</relativePath></parent>
+  <parent><groupId>com.ash.drishtiplatform.modules</groupId><artifactId>drishti-modules-parent</artifactId><version>1</version><relativePath>../../pom.xml</relativePath></parent>
   <artifactId>{art}</artifactId><version>{ver}</version><packaging>pom</packaging>{mods}{content}
 </project>
 """
@@ -100,7 +100,7 @@ def module_pom(mid: str, ver: str, java: bool) -> str:
 def java_pom(mid: str, ver: str) -> str:
     return XML_HEADER + f"""{PROJECT}
   <modelVersion>4.0.0</modelVersion>
-  <parent><groupId>com.ash.drishti.modules</groupId><artifactId>drishti-modules-parent</artifactId><version>1</version><relativePath>../../../../pom.xml</relativePath></parent>
+  <parent><groupId>com.ash.drishtiplatform.modules</groupId><artifactId>drishti-modules-parent</artifactId><version>1</version><relativePath>../../../../pom.xml</relativePath></parent>
   <artifactId>{mid}</artifactId><version>{ver}</version><packaging>jar</packaging>
   <build><plugins><plugin><groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId></plugin></plugins></build>
 </project>

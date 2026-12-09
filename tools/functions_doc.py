@@ -184,7 +184,7 @@ def catalogue(mid: str) -> dict:
 
 def _class_of(mid: str) -> str:
     f = calcjava.provider_file(mid)
-    return f"java:com.ash.drishti.modules.{calcjava.pkg(mid)}.{f.stem}" if f else f"python:{mid}"
+    return f"java:com.ash.drishtiplatform.modules.{calcjava.pkg(mid)}.{f.stem}" if f else f"python:{mid}"
 
 
 def sync(mid: str, authored: dict | None = None, check: bool = False) -> bool:

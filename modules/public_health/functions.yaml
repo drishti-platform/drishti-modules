@@ -21,8 +21,8 @@ cli: {group: public_health, file: "cli/public_health_cli.py", commands: [kinds, 
 api:
   - "GET /m/public_health/api/<kind>/{id}"
 calc:
-  - {name: rate_per_100k, signature: "rate_per_100k(cases, population)", about: "cases per 100,000 people: cases / population * 100000; the population comes from the caller or an indicator; null when it is zero or either is missing", example: "rate_per_100k(CASES, population)", worked: "rate_per_100k(50, 200000) = 25", implemented-by: "java:com.ash.drishti.modules.public_health.PublicHealthFunctions"}
-  - {name: change_pct, signature: "change_pct(value, previous)", about: "relative change between two supplied values, in percent: (value - previous) / previous * 100; null when previous is zero or either is missing", example: "change_pct(VALUE, previous)", worked: "change_pct(110, 100) = 10", implemented-by: "java:com.ash.drishti.modules.public_health.PublicHealthFunctions"}
+  - {name: rate_per_100k, signature: "rate_per_100k(cases, population)", about: "cases per 100,000 people: cases / population * 100000; the population comes from the caller or an indicator; null when it is zero or either is missing", example: "rate_per_100k(CASES, population)", worked: "rate_per_100k(50, 200000) = 25", implemented-by: "java:com.ash.drishtiplatform.modules.public_health.PublicHealthFunctions"}
+  - {name: change_pct, signature: "change_pct(value, previous)", about: "relative change between two supplied values, in percent: (value - previous) / previous * 100; null when previous is zero or either is missing", example: "change_pct(VALUE, previous)", worked: "change_pct(110, 100) = 10", implemented-by: "java:com.ash.drishtiplatform.modules.public_health.PublicHealthFunctions"}
 tools:
   - {name: phealth_indicator, about: "an indicator by country and period", access: read, calls: "GET /api/v1/views/{kind}/{id}", mask-sensitive: true}
   - {name: phealth_cases, about: "weekly counts of a disease by region", access: read, calls: "GET /api/v1/views/{kind}/{id}", mask-sensitive: true}

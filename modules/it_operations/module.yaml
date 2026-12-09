@@ -53,9 +53,9 @@ java:
   jars:
   - it_operations.jar
   lib: []
-  entry: com.ash.drishti.modules.it_operations.ItOperationsModule
+  entry: com.ash.drishtiplatform.modules.it_operations.ItOperationsModule
   spring:
-  - com.ash.drishti.modules.it_operations.ModuleConfig
+  - com.ash.drishtiplatform.modules.it_operations.ModuleConfig
 api:
   prefix: it_operations
 console:

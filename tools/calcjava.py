@@ -65,12 +65,12 @@ def cls(mid: str) -> str:
 
 
 def java_root(mid: str, test: bool = False) -> Path:
-    return MODULES / mid / "java" / mid / "src" / ("test" if test else "main") / "java" / "com" / "ash" / "drishti" / "modules" / pkg(mid)
+    return MODULES / mid / "java" / mid / "src" / ("test" if test else "main") / "java" / "com" / "ash" / "drishtiplatform" / "modules" / pkg(mid)
 
 
 # ---------------------------------------------------------------- boilerplate templates
 
-FIGURES = '''package com.ash.drishti.modules.@PKG@;
+FIGURES = '''package com.ash.drishtiplatform.modules.@PKG@;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -233,10 +233,10 @@ final class Figures {
 }
 '''
 
-MODULE_CLASS = '''package com.ash.drishti.modules.@PKG@;
+MODULE_CLASS = '''package com.ash.drishtiplatform.modules.@PKG@;
 
-import com.ash.drishti.kernel.api.module.DrishtiModule;
-import com.ash.drishti.kernel.api.module.ModuleContext;
+import com.ash.drishtiplatform.api.kernel.api.module.DrishtiModule;
+import com.ash.drishtiplatform.api.kernel.api.module.ModuleContext;
 
 /** The @ID@ module's entry class: the module is content plus its Rachana functions, so there is nothing to start. */
 public class @CLS@Module implements DrishtiModule {
@@ -256,9 +256,9 @@ public class @CLS@Module implements DrishtiModule {
 }
 '''
 
-MODULE_CONFIG = '''package com.ash.drishti.modules.@PKG@;
+MODULE_CONFIG = '''package com.ash.drishtiplatform.modules.@PKG@;
 
-import com.ash.drishti.kernel.api.function.FunctionProvider;
+import com.ash.drishtiplatform.api.kernel.api.function.FunctionProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -274,7 +274,7 @@ public class ModuleConfig {
 }
 '''
 
-MODULE_TEST = '''package com.ash.drishti.modules.@PKG@;
+MODULE_TEST = '''package com.ash.drishtiplatform.modules.@PKG@;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -292,13 +292,13 @@ class @CLS@ModuleTest {
 '''
 
 # Evaluates "name(arguments) = result" lines against a provider; arguments and results: numbers, 'text', null, true, false, [lists].
-WORKED_CHECK = '''package com.ash.drishti.modules.@PKG@;
+WORKED_CHECK = '''package com.ash.drishtiplatform.modules.@PKG@;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
-import com.ash.drishti.kernel.api.function.FunctionProvider;
-import com.ash.drishti.kernel.api.function.FunctionProvider.Provided;
+import com.ash.drishtiplatform.api.kernel.api.function.FunctionProvider;
+import com.ash.drishtiplatform.api.kernel.api.function.FunctionProvider.Provided;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -400,11 +400,11 @@ final class WorkedCheck {
 }
 '''
 
-DOCS_TEST = '''package com.ash.drishti.modules.@PKG@;
+DOCS_TEST = '''package com.ash.drishtiplatform.modules.@PKG@;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.ash.drishti.kernel.api.function.FunctionProvider.Provided;
+import com.ash.drishtiplatform.api.kernel.api.function.FunctionProvider.Provided;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -450,9 +450,9 @@ JAVA_SECTION = """java:
   jars:
   - @ID@.jar
   lib: []
-  entry: com.ash.drishti.modules.@PKG@.@CLS@Module
+  entry: com.ash.drishtiplatform.modules.@PKG@.@CLS@Module
   spring:
-  - com.ash.drishti.modules.@PKG@.ModuleConfig
+  - com.ash.drishtiplatform.modules.@PKG@.ModuleConfig
 """
 
 

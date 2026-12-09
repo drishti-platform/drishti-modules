@@ -119,7 +119,7 @@ letters, digits and underscores, at least one letter (lower case only, for case-
 before the framework's i9e head refuses an underscore (`id must be lower-case letters, digits and dashes`), so build the SDK from the head named in `sdk.pin` or later (section 2).
 The layout guard (`tools/test_module_layout.py`, rule L01) holds this repository to the underscore form.
 
-Names that must be code names follow the id: the Java package is `com.ash.drishti.modules.<id>`, the CLI file `cli/<id>_cli.py`, the pytest files `tests/test_<id>_<topic>.py`.
+Names that must be code names follow the id: the Java package is `com.ash.drishtiplatform.modules.<id>`, the CLI file `cli/<id>_cli.py`, the pytest files `tests/test_<id>_<topic>.py`.
 The id names the module and everything of the module (pack, lens, Home, CLI group); the **domain** names its data (section 3.3).
 
 ### 3.2 Renaming ids
@@ -153,7 +153,7 @@ The **domain** (`domain:`) is separate from the id: `book_library` has domain `l
 | Way | For | How |
 |---|---|---|
 | **This repository's generator** | a content module that is data first (most modules) | write a small specification, `modules/<id>/tools/build_content.py` (kinds as field tables) and a seeded sample-data generator; run `python3 modules/<id>/tools/build_content.py`. `tools/modgen.py` is the core (it reads the field tables of `docs/DATA_GUIDE.md` and writes pack, contracts, Sutras, lake form, needs, console plugin, lens, Home, BI, glossary, help, acceptance file, `module.yaml`, the poms and `functions.yaml`); `tools/modgen_fin.py` + `tools/docgen_fin.py` wrap it, take the field tables as one compact string per kind, write the sample data and the four documents, the CLI group and the `commands:` block, and check the sample against its own contracts. They were written for the finance batch but the wording is neutral; chapter 16 uses them for a library. |
-| **The framework archetype** | a module with a Java part | `mvn -s <home>/sdk/settings.xml archetype:generate -DarchetypeGroupId=com.ash.drishti -DarchetypeArtifactId=drishti-module-archetype -DarchetypeVersion=<sdk.pin> -DarchetypeRepository=file://<home>/sdk/repo -DgroupId=com.example.greet -DartifactId=greet -Dpackage=com.example.greet` (`DEVELOPER_GUIDE.md` section 1.6). It makes the one layout with `java/<artifactId>/`, a sample kind, page, guide and tests; `mvn verify` is green on the first run. |
+| **The framework archetype** | a module with a Java part | `mvn -s <home>/sdk/settings.xml archetype:generate -DarchetypeGroupId=com.ash.drishtiplatform.framework -DarchetypeArtifactId=drishti-module-archetype -DarchetypeVersion=<sdk.pin> -DarchetypeRepository=file://<home>/sdk/repo -DgroupId=com.example.greet -DartifactId=greet -Dpackage=com.example.greet` (`DEVELOPER_GUIDE.md` section 1.6). It makes the one layout with `java/<artifactId>/`, a sample kind, page, guide and tests; `mvn verify` is green on the first run. |
 | **By hand** | when you want full control | make the folders of section 4.2 and write the files; keep the layout names exact and run `python tools/test_module_layout.py --report`: the module passes with no allowance. |
 
 `tools/modules.py new <id>` (one command to scaffold) is in the plan of this repository and **not built**.
@@ -437,7 +437,7 @@ file outside the module, such as `../../docs/DATA_CONVENTIONS.md`, fails; use pl
 
 ### 11.1 Maven: `mvn verify`
 
-The module's `pom.xml` is a template: its parent is the repository's root `pom.xml` (`com.ash.drishti.modules:drishti-modules-parent`, whose own parent is the SDK's `drishti-module-parent` at the
+The module's `pom.xml` is a template: its parent is the repository's root `pom.xml` (`com.ash.drishtiplatform.modules:drishti-modules-parent`, whose own parent is the SDK's `drishti-module-parent` at the
 version of `sdk.pin`), and it holds only the id and the version (`<packaging>pom</packaging>`; a Java module's pom aggregates `java/<id>`, whose pom has packaging `jar`). A module folder with no `java/` part packs **itself**: its own pom sets
 `drishti.dmod.source` to the module folder and calls the packer without a jar. Every pom that packs has the module id as its `artifactId`; a Java module's aggregator (`<id>-module`) packs nothing. The poms are written by the generators (`tools/modlib.py`), never edited by hand. The parent binds three steps to the server jar's `module` tool, run with the Java that runs Maven:
 
@@ -480,7 +480,7 @@ checked one are always offered too. C11, C13 and C14 load the module into a runt
 
 | Check | What it looks for | Typical fix |
 |---|---|---|
-| **C1** No kernel internals | no class imports `com.ash.drishti..` outside the public kernel API | use the API; only a verified first-party module may declare `kernel-internals:` |
+| **C1** No kernel internals | no class imports `com.ash.drishtiplatform.framework..` outside the public kernel API | use the API; only a verified first-party module may declare `kernel-internals:` |
 | **C2** No bespoke UI | templates use only the kernel's layouts and Elements macros; no hand-made `<table>`, `<canvas>`, drawn `<svg>`; JS imports only Elements entry points | use the Elements component or a Sutra panel |
 | **C3** Theme tokens only | no hex, rgb or named colours, no `!important` over kernel classes | `var(--...)` tokens |
 | **C4** `drishti_` prefix | every file under `console/static/` and `elements/` is named `drishti_<name>`; no vendored library | rename; the console already vendors the libraries |

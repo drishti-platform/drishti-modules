@@ -49,9 +49,9 @@ java:
   jars:
   - retail_sales.jar
   lib: []
-  entry: com.ash.drishti.modules.retail_sales.RetailSalesModule
+  entry: com.ash.drishtiplatform.modules.retail_sales.RetailSalesModule
   spring:
-  - com.ash.drishti.modules.retail_sales.ModuleConfig
+  - com.ash.drishtiplatform.modules.retail_sales.ModuleConfig
 api:
   prefix: retail_sales
 console:

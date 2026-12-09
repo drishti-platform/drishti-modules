@@ -42,9 +42,9 @@ java:
   jars:
   - fraud.jar
   lib: []
-  entry: com.ash.drishti.modules.fraud.FraudModule
+  entry: com.ash.drishtiplatform.modules.fraud.FraudModule
   spring:
-  - com.ash.drishti.modules.fraud.ModuleConfig
+  - com.ash.drishtiplatform.modules.fraud.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

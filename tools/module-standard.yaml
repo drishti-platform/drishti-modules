@@ -40,7 +40,7 @@ names:
   tools: ['^build_content\.py$', '^generate_data\.py$', '^refresh_[a-z0-9_]+\.py$']
 java:
   jar: '{id}.jar'
-  package: 'com.ash.drishti.modules.{code}'
+  package: 'com.ash.drishtiplatform.modules.{code}'
   classes: ['{camel}Module', 'ModuleConfig']
   tests: ['{camel}ModuleTest', '{camel}FunctionsDocsTest']
 python:

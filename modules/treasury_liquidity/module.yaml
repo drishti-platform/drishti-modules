@@ -49,9 +49,9 @@ java:
   jars:
   - treasury_liquidity.jar
   lib: []
-  entry: com.ash.drishti.modules.treasury_liquidity.TreasuryLiquidityModule
+  entry: com.ash.drishtiplatform.modules.treasury_liquidity.TreasuryLiquidityModule
   spring:
-  - com.ash.drishti.modules.treasury_liquidity.ModuleConfig
+  - com.ash.drishtiplatform.modules.treasury_liquidity.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

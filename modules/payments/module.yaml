@@ -42,9 +42,9 @@ java:
   jars:
   - payments.jar
   lib: []
-  entry: com.ash.drishti.modules.payments.PaymentsModule
+  entry: com.ash.drishtiplatform.modules.payments.PaymentsModule
   spring:
-  - com.ash.drishti.modules.payments.ModuleConfig
+  - com.ash.drishtiplatform.modules.payments.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

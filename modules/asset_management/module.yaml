@@ -51,9 +51,9 @@ java:
   jars:
   - asset_management.jar
   lib: []
-  entry: com.ash.drishti.modules.asset_management.AssetManagementModule
+  entry: com.ash.drishtiplatform.modules.asset_management.AssetManagementModule
   spring:
-  - com.ash.drishti.modules.asset_management.ModuleConfig
+  - com.ash.drishtiplatform.modules.asset_management.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

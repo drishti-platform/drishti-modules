@@ -40,9 +40,9 @@ java:
   jars:
   - insurance.jar
   lib: []
-  entry: com.ash.drishti.modules.insurance.InsuranceModule
+  entry: com.ash.drishtiplatform.modules.insurance.InsuranceModule
   spring:
-  - com.ash.drishti.modules.insurance.ModuleConfig
+  - com.ash.drishtiplatform.modules.insurance.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

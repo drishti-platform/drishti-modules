@@ -42,9 +42,9 @@ java:
   jars:
   - watchlists.jar
   lib: []
-  entry: com.ash.drishti.modules.watchlists.WatchlistsModule
+  entry: com.ash.drishtiplatform.modules.watchlists.WatchlistsModule
   spring:
-  - com.ash.drishti.modules.watchlists.ModuleConfig
+  - com.ash.drishtiplatform.modules.watchlists.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml

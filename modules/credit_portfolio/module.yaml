@@ -48,9 +48,9 @@ java:
   jars:
   - credit_portfolio.jar
   lib: []
-  entry: com.ash.drishti.modules.credit_portfolio.CreditPortfolioModule
+  entry: com.ash.drishtiplatform.modules.credit_portfolio.CreditPortfolioModule
   spring:
-  - com.ash.drishti.modules.credit_portfolio.ModuleConfig
+  - com.ash.drishtiplatform.modules.credit_portfolio.ModuleConfig
 console:
   plugin: console/plugin.yaml
   pivot-presets: console/pivot-presets.yaml
