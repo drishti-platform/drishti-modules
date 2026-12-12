@@ -20,7 +20,7 @@ Built in 0.1.0 (compiled, not yet run on a server); the data is synthetic. Repla
 **CLI:**
 
 ```
-python tools/drishti.py module install --file climate_and_emissions-0.1.0.dmod
+python tools/drishti.py module add climate_and_emissions-0.1.0.dmod --reason "add climate_and_emissions"
 python tools/drishti.py module list
 ```
 

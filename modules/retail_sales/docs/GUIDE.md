@@ -29,7 +29,7 @@ Python for the data tools is the install's own interpreter with the Drishti Lake
 **UI:** Admin, Modules, Available, `retail_sales`, Install (`geography` is installed with it). **CLI:**
 
 ```
-python tools/drishti.py module install --file retail_sales-0.1.0.dmod
+python tools/drishti.py module add retail_sales-0.1.0.dmod --reason "add retail_sales"
 python tools/drishti.py module list
 ```
 

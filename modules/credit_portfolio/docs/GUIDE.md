@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/credit
 **Command line:**
 
 ```
-python tools/drishti.py module install --file credit_portfolio-0.1.0.dmod
+python tools/drishti.py module add credit_portfolio-0.1.0.dmod --reason "add credit_portfolio"
 python tools/drishti.py module list
 ```
 

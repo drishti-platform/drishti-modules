@@ -31,7 +31,7 @@ whole site (and cluster); nothing restarts.
 **From the command line:**
 
 ```
-python tools/drishti.py module install --file geography-0.1.0.dmod
+python tools/drishti.py module add geography-0.1.0.dmod --reason "add geography"
 python tools/drishti.py module list
 ```
 

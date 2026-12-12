@@ -27,7 +27,7 @@ root = ${site.dir}/lakes/climate
 **UI:** Admin, Modules, Available, `climate_and_emissions`, Install (`geography` is installed with it). **CLI:**
 
 ```
-python tools/drishti.py module install --file climate_and_emissions-0.1.0.dmod
+python tools/drishti.py module add climate_and_emissions-0.1.0.dmod --reason "add climate_and_emissions"
 python tools/drishti.py module list
 ```
 

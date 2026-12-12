@@ -223,7 +223,7 @@ def guide(S, module) -> str:
          "```ini", f"[lake.{S['lake']}]", f"root = ${{site.dir}}/lakes/{S['lake']}", "```", "",
          "## 2. Install", "",
          f"**UI:** Admin, Modules, \"Available\" tab, pick the catalogue release, select `{S['id']}`, Install (nothing restarts).", "",
-         "**Command line:**", "", "```", f"python tools/drishti.py module install --file {S['id']}-{S['version']}.dmod", "python tools/drishti.py module list", "```", "",
+         "**Command line:**", "", "```", f"python tools/drishti.py module add {S['id']}-{S['version']}.dmod --reason \"add {S['id']}\"", "python tools/drishti.py module list", "```", "",
          S["install_note"], "",
          "## 3. Enable per user", "",
          f"Administrators entitle roles (Admin, Modules, {S['id']}, Roles); each entitled user switches the module on. The {S['lens_title']} lens and Home then appear.", "",
@@ -275,7 +275,7 @@ def tutorial(S, module) -> str:
          f"are not built. The data is synthetic. {S['as_supplied_short']}", "",
          "## Step 1. Install and enable", "",
          f"**UI:** Admin, Modules, Available, `{S['id']}`, Install; then switch it on in your module list.", "", "**CLI:**", "",
-         "```", f"python tools/drishti.py module install --file {S['id']}-{S['version']}.dmod", "python tools/drishti.py module list", "```", "",
+         "```", f"python tools/drishti.py module add {S['id']}-{S['version']}.dmod --reason \"add {S['id']}\"", "python tools/drishti.py module list", "```", "",
          "## Step 2. Check and load the sample", "", "```", f"{cli0} verify", f"{cli0} build --lake <lake folder>", "```", "",
          "```ini", f"[lake.{S['lake']}]", "root = <lake folder>", "```", "",
          "`verify` prints the rows per kind (" + ", ".join(f"{n:,} {k}" for k, n in cnt.items()) + "). `build` writes Delta tables "

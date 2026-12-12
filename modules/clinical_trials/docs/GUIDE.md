@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/trials
 **From the command line:**
 
 ```
-python tools/drishti.py module install --file clinical_trials-0.1.0.dmod
+python tools/drishti.py module add clinical_trials-0.1.0.dmod --reason "add clinical_trials"
 python tools/drishti.py module list
 ```
 

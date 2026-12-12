@@ -19,7 +19,7 @@ Hands on, about twenty minutes: install the module, load its synthetic sample in
 **CLI:**
 
 ```
-python tools/drishti.py module install --file compliance_controls-0.1.0.dmod
+python tools/drishti.py module add compliance_controls-0.1.0.dmod --reason "add compliance_controls"
 python tools/drishti.py module list
 ```
 

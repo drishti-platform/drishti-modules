@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/aml
 **Command line:**
 
 ```
-python tools/drishti.py module install --file aml-0.1.0.dmod
+python tools/drishti.py module add aml-0.1.0.dmod --reason "add aml"
 python tools/drishti.py module list
 ```
 

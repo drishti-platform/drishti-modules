@@ -781,10 +781,7 @@ Found while reading the framework's documents against its code for this guide (e
    document shows an application's own settings file with an extra modules folder; the Banking `INSTALL.md` installs into the framework's `modules/` and names only `plugins.dirs`. App-owned module folders are an i9f item.
 7. **Third-party install and trust.** Nothing documents the steps for a third-party module (not in `first-party.yaml`) beyond the design text: what `module install` does to the first-party list, and what Health
    shows. Section 12.3 is the reading of the design and the code, not a walked procedure.
-8. **Install text of the module documents.** The generated GUIDE and TUTORIAL of the modules in this repository say "Admin, Modules, Available, Install" and `drishti.py module install --file ...`, which are the
-   planned Shell model and are not in `CLI_REFERENCE.md`; it documents `module pack|verify|check|inspect|visual|list|run|install DMODS --into` and says nothing deploys to a running server. The example corrects its own text;
-   the other modules have not been.
-9. **Runtime command listing.** `module <id> commands` and the command catalogue entry for a module's words, CLI group and tools are promised in the owner's rule and not in the framework's documents.
-10. **Python modules.** Answered: section 9.1 and `KERNEL_AND_MODULES.md` 4.6 (`python.host-requires`, the `PY` refusal, the thread caps); `energy_analytics_py` is the worked example.
-11. **Modules repository.** `tools/modules.py new|build|check|affected|catalogue|release` and a `CHANGELOG` are in the plan and not built; the repository guards (a module's `requires` against the kinds its Sutras use,
+8. **Runtime command listing.** `module <id> commands` and the command catalogue entry for a module's words, CLI group and tools are promised in the owner's rule and not in the framework's documents.
+9. **Python modules.** Answered: section 9.1 and `KERNEL_AND_MODULES.md` 4.6 (`python.host-requires`, the `PY` refusal, the thread caps); `energy_analytics_py` is the worked example.
+10. **Modules repository.** `tools/modules.py new|build|check|affected|catalogue|release` and a `CHANGELOG` are in the plan and not built; the repository guards (a module's `requires` against the kinds its Sutras use,
     no cycle, a changed hash needs a new version) do not exist yet.

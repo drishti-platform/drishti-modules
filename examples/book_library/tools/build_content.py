@@ -108,7 +108,7 @@ def fix_install_text() -> None:
                       "Copy the package into the server's modules folder (`drishti.modules.home`) and restart the server; Admin, Modules then lists it.")
         t = t.replace("**UI:** Admin, Modules, Available, `book_library`, Install; then switch it on in your module list.",
                       "Copy the package into the server's modules folder (`drishti.modules.home`) and restart the server; Admin, Modules then lists it, and the module is on unless a setting says otherwise.")
-        t = t.replace("python tools/drishti.py module install --file book_library-0.1.0.dmod\n", "cp target/dmod/book_library-0.1.0.dmod <modules folder>/        # then restart the server\n")
+        t = t.replace("python tools/drishti.py module add book_library-0.1.0.dmod --reason \"add book_library\"\n", "cp target/dmod/book_library-0.1.0.dmod <modules folder>/        # then restart the server\n")
         t = t.replace("Administrators entitle roles (Admin, Modules, book_library, Roles); each entitled user switches the module on. The Drishti Library lens and Home then appear.",
                       "The module is on when its package is in the modules folder and `drishti.modules.book_library.enabled` is not false. The Drishti Library lens and Home then appear.")
         p.write_text(t, encoding="utf-8")

@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/watchlists
 **Command line:**
 
 ```
-python tools/drishti.py module install --file watchlists-0.1.0.dmod
+python tools/drishti.py module add watchlists-0.1.0.dmod --reason "add watchlists"
 python tools/drishti.py module list
 ```
 
