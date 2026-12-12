@@ -167,7 +167,7 @@ alert and issue lifecycle; this module only supplies the definitions. The BI tab
 Operations home, a page for each kind (Service, Machine (host), Metric sample, Incident, Change, SLO, SLO result, Cloud cost, Capacity observation, Capacity plan), the
 three BI reports and two pivot presets. *Planned:* service map, incident and change timeline, SLO bands, Capacity (Admin).
 
-## Landing page (read from i9f)
+## Landing page
 
 `module.yaml` carries `landing: home:it_operations` (a Sutra, route or Home). To open it:
 

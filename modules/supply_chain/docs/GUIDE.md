@@ -138,6 +138,6 @@ This module has no calc functions and no engines of its own.
 
 <!-- commands:end -->
 
-## Landing page (planned; framework support comes in i9f)
+## Landing page
 
 `landing: home:supply_chain`. UI: module switcher. CLI: `module supply_chain`. If not installed, not entitled or not activated, the reason is given.

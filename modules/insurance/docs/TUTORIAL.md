@@ -57,7 +57,7 @@ Open BI, model `insurance`. The measures are plain sums, counts and ratios of su
 
 ## Step 5. Open the landing page
 
-`module insurance` (or the module switcher) opens the Home: freshness by table and what needs you. The framework reads `landing:` from i9f; until then open the Home `insurance` from the Home menu.
+`module insurance` (or the module switcher) opens the Home: freshness by table and what needs you. The framework reads `landing:` and checks it (conformance C17).
 
 ## Step 6. Bring your own data
 

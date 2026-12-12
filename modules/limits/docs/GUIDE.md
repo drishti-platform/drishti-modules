@@ -160,4 +160,4 @@ GET /m/limits/api/limit-scope/{id}      ->  /api/v1/views/limit-scope/{id}
 
 ## Landing page
 
-`module.yaml` carries `landing: home:limits`. UI: pick `limits` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module limits`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module limits` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:limits`. UI: pick `limits` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module limits`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module limits` says why. The framework reads `landing:` and checks it (conformance C17).

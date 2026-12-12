@@ -56,7 +56,7 @@ Open BI, model `clinical_trials`. The measures are plain sums, counts and ratios
 
 ## Step 5. Open the landing page
 
-`module clinical_trials` (or the module switcher) opens the Home: freshness by table and what needs you. The framework reads `landing:` from i9f; until then open the Home `clinical_trials` from the Home menu.
+`module clinical_trials` (or the module switcher) opens the Home: freshness by table and what needs you. The framework reads `landing:` and checks it (conformance C17).
 
 ## Step 6. Bring your own data
 

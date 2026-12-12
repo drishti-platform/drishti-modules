@@ -161,4 +161,4 @@ GET /m/asset_management/api/am-benchmark/{id}      ->  /api/v1/views/am-benchmar
 
 ## Landing page
 
-`module.yaml` carries `landing: home:asset_management`. UI: pick `asset_management` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module asset_management`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module asset_management` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:asset_management`. UI: pick `asset_management` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module asset_management`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module asset_management` says why. The framework reads `landing:` and checks it (conformance C17).

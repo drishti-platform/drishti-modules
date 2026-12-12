@@ -86,8 +86,8 @@ Administrators install `public_finance-<version>.dmod`; users activate it. See [
 
 Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
-## Landing page (planned; framework support comes in i9f)
+## Landing page
 
 `landing: home:public_finance   # budget, spending, debt, awards map`. `module public_finance` and the UI switcher open it, respecting activation and entitlements.
 
-The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run or a package build stages a copy of the manifest without it.
+The framework reads `landing:` and checks it (conformance C17).

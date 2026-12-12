@@ -147,7 +147,7 @@ Everything else is the framework's generic API: `GET /api/v1/search?q=RSAL where
 Retail home, a page for each kind (Store, Product, Promotion, Customer, Sales line, Stock position, Calendar day), the three BI reports and the three
 pivot presets. *Planned:* a store map page, a basket explorer and a like-for-like waterfall as module pages.
 
-## Landing page (read from i9f)
+## Landing page
 
 `module.yaml` carries `landing: home:retail_sales` (a Sutra, route or Home). To open it:
 

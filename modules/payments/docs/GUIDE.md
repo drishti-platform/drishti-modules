@@ -160,4 +160,4 @@ GET /m/payments/api/payment-cutoff/{id}      ->  /api/v1/views/payment-cutoff/{i
 
 ## Landing page
 
-`module.yaml` carries `landing: home:payments`. UI: pick `payments` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module payments`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module payments` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:payments`. UI: pick `payments` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module payments`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module payments` says why. The framework reads `landing:` and checks it (conformance C17).

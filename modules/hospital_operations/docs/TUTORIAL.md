@@ -57,7 +57,7 @@ Open BI, model `hospital_operations`. The measures are plain sums, counts and ra
 
 ## Step 5. Open the landing page
 
-`module hospital_operations` (or the module switcher) opens the Home: freshness by table and what needs you. The framework reads `landing:` from i9f; until then open the Home `hospital_operations` from the Home menu.
+`module hospital_operations` (or the module switcher) opens the Home: freshness by table and what needs you. The framework reads `landing:` and checks it (conformance C17).
 
 ## Step 6. Bring your own data
 

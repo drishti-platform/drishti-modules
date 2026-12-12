@@ -162,4 +162,4 @@ GET /m/compliance_controls/api/cc-obligation/{id}      ->  /api/v1/views/cc-obli
 
 ## Landing page
 
-`module.yaml` carries `landing: home:compliance_controls`. UI: pick `compliance_controls` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module compliance_controls`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module compliance_controls` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:compliance_controls`. UI: pick `compliance_controls` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module compliance_controls`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module compliance_controls` says why. The framework reads `landing:` and checks it (conformance C17).

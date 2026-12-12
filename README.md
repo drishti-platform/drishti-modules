@@ -83,12 +83,12 @@ drishti-modules/
 - **The Shell** is the framework's empty distribution. An administrator installs modules from a catalogue release into the running
   server (no restart); each user then activates the modules they are entitled to. Activating a module activates what it requires.
 - Every module declares a `landing:` entry in `module.yaml` (the Sutra, route or Home that opens first); `module <id>` or the UI module
-  switcher opens it, respecting per-user activation and entitlements (planned; framework support comes in i9f).
+  switcher opens it, respecting per-user activation and entitlements.
 - Both kinds use the same `.dmod` and the same install, enable and entitlement model.
 
 ## Checking the modules
 
-- `python tools/conformance.py --home <Drishti home with the i9f SDK> [<id> ...]`: validate, pack and conformance (C1 to C17) of each module in a
+- `python tools/conformance.py --home <Drishti home with the SDK> [<id> ...]`: validate, pack and conformance (C1 to C17) of each module in a
   staged copy, in dependency order (a module is checked with the packages it `requires:` beside it).
 - `python modules/<id>/tools/build_content.py --check`: read-only; fails and lists the files that differ from the generator's output.
 - Rule for ids in poms: the `artifactId` of every pom that packs a module is the module id; a Java module's aggregator `<id>-module` packs nothing.

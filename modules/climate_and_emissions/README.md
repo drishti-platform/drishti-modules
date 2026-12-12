@@ -87,9 +87,9 @@ See [docs/GUIDE.md](docs/GUIDE.md).
 
 Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
-## Landing page (planned; framework support comes in i9f)
+## Landing page
 
 `module.yaml` declares `landing: home:climate_and_emissions   # emissions map and hazard map`. `module climate_and_emissions` and the UI module
 switcher open it, respecting per-user activation and entitlements.
 
-The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run or a package build stages a copy of the manifest without it. The conformance harness also stages it without the hard dependency on `geography` (it loads one module at a time), which is why C11, C13 and C14 are run on that copy.
+The framework reads `landing:` and checks it (conformance C17). The conformance harness also stages it without the hard dependency on `geography` (it loads one module at a time), which is why C11, C13 and C14 are run on that copy.

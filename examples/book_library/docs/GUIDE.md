@@ -143,4 +143,4 @@ GET /m/book_library/api/book/{id}      ->  /api/v1/views/book/{id}
 
 ## Landing page
 
-`module.yaml` carries `landing: home:book_library`. UI: pick `book_library` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module book_library`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module book_library` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:book_library`. UI: pick `book_library` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module book_library`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module book_library` says why. The framework reads `landing:` and checks it (conformance C17).

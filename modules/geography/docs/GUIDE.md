@@ -150,4 +150,4 @@ This module has no calc functions and no engines of its own.
 - **Command line or command box:** `module geography`.
 
 If the module is not active for you, or you are not entitled, the switcher does not list it and `module geography` answers with the reason
-(not installed, not entitled, or not activated by you) instead of opening anything. The framework reads `landing:` from i9f.
+(not installed, not entitled, or not activated by you) instead of opening anything. The framework reads `landing:` and checks it (conformance C17).

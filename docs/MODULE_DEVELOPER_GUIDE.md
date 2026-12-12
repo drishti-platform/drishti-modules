@@ -20,7 +20,7 @@ read from the framework's code or documents (named in each chapter) or was run f
 where it is **verified against a document only**, it says that; where the framework does not do it yet, it says **planned (i9f)**.
 
 > **What was run for this guide.** The worked example (chapter 16) was created with this repository's generator, the unstaged manifest was refused by the SDK's verifier (the
-> refusal texts in chapters 4 and 15 are real), and the example was staged, packed and checked with `mvn verify` against the SDK `2.9.11.i9f` on the layout before the folder standard.
+> refusal texts in chapters 4 and 15 are real), and the example was staged, packed and checked with `mvn verify` against the SDK named in `sdk.pin` on the layout before the folder standard.
 > **Not run since the folder standard and the underscore ids:** that Maven build (it is queued for after the i9e drill), any server, console or deploy. The generators, the layout guard
 > and the pytest suites of the repository run and pass. The deploy chapter (12) is *verified against the framework's deployment, operations and admin guides; to be walked on a server in i9f.*
 
@@ -88,7 +88,7 @@ Nothing here is installed for you: the setup tools check and print the command, 
 | **JDK 21** | Maven runs the framework's packer and verifier with *the Java that runs Maven*, so run Maven on a JDK 21 (`JAVA_HOME`); the parent compiles with `release 21`. |
 | **The Module SDK** | A folder `<Drishti home>/sdk/` made from a framework checkout or release: `python3 tools/drishti.py build sdk` (options `--java-home DIR`, `--offline`, `--dry-run`). It holds `repo/` (a Maven file repository: the kernel API, `drishti-module-parent`, the archetype), `settings.xml` (that repository by absolute path) and `schemas/`. Maven runs `package`, never `install`. |
 | **The server jar** | `<Drishti home>/lib/drishti-server-<version>-exec.jar`: the packer and the verifier are its `module` command. Version = the SDK's version. |
-| **`sdk.pin`** | One line in this repository (today `2.9.11.i9f`): the framework version every module here builds against. A module's `pom.xml` names `drishti-module-parent` at exactly this version. A module of your own repository pins its own. |
+| **`sdk.pin`** | One line in this repository (the file holds the value): the SDK version every module here builds against. A module's `pom.xml` names `drishti-module-parent` at exactly this version. A module of your own repository pins its own. |
 | **Maven** | `mvn` 3.9+. Use **your own Maven repository folder**, never the user default one: `export MAVEN_OPTS="-Dmaven.repo.local=<your own Maven repository folder>"`. The parent's plugins (`exec-maven-plugin`, `flatten-maven-plugin`, `maven-compiler-plugin`, `maven-surefire-plugin`, `maven-jar-plugin`) come from your own repository or mirror, not from the SDK; once they are in it, `mvn -o` works offline. |
 | **`drishti.home`** | Only as `-Ddrishti.home=<Drishti home>` on the Maven command line. The parent never reads an environment variable for it, so a build never reads another install. |
 | **Python 3** | The interpreter your install names. The generators of this repository need only the standard library. To run a module's CLI group (`drishti.py <group> ...`) the interpreter that runs `tools/drishti.py` needs the **Drishti Lake wheel** (`drishti_lake`, pinned in `lib/lake-wheel.pin`, today 0.9.4). |
@@ -96,7 +96,7 @@ Nothing here is installed for you: the setup tools check and print the command, 
 | **No auto-install** | `drishti.py setup` checks and prints the pip command; you run it. A module never installs a library: its `check` command prints what is missing and the command (chapter 9). No `.venv` is created for you, no public registry is used for shipped dependencies. |
 
 Check the toolchain (verified against `KERNEL_AND_MODULES.md` section 8.1 and `DEVELOPER_GUIDE.md` section 1.6; the SDK folder and jar of
-`2.9.11.i9f` were used in the run for this guide):
+the version named in `sdk.pin` were used in the run for this guide):
 
 ```bash
 export JAVA_HOME=<JDK 21 folder>
@@ -116,7 +116,7 @@ java -jar $DRISHTI_HOME/lib/drishti-server-*-exec.jar module      # prints the u
 A module id (`id:` in `module.yaml`, the folder, the class-loader name, the REST prefix `/m/<id>/`, the Maven `artifactId`) matches `^(?=.*[a-z])[a-z0-9_]{1,64}$`: lower case
 letters, digits and underscores, at least one letter (lower case only, for case-insensitive file systems). A pure-Python module's id ends in `_py`; no other id does. Examples:
 `book_library`, `energy_markets`, `energy_analytics_py`. The rule is the framework's one validator, `ModuleIds`, shared by the manifest check (V1) and the folder names; an SDK built
-before the framework's i9e head refuses an underscore (`id must be lower-case letters, digits and dashes`), so build the SDK from the head named in `sdk.pin` or later (section 2).
+before the framework accepted an underscore (`id must be lower-case letters, digits and dashes`), so build the SDK from the head named in `sdk.pin` or later (section 2).
 The layout guard (`tools/test_module_layout.py`, rule L01) holds this repository to the underscore form.
 
 Names that must be code names follow the id: the Java package is `com.ash.drishtiplatform.modules.<id>`, the CLI file `cli/<id>_cli.py`, the pytest files `tests/test_<id>_<topic>.py`.
@@ -639,7 +639,7 @@ and from the commits of this repository.
 | `function LIBHM has no route: give one route in plugin.yaml `function: LIBHM`` (C11) | a word in `functions:` (often a Home word) has no route | the Home opens by landing: drop the word, or add the route |
 | the Delta load refuses a file, or loads it under today's date | the file name has no `<YYYY-MM-DD>` (`loan.jsonl.gz`, or the date first with no kind) | name files `<kind>.<YYYY-MM-DD>.jsonl.gz`, or pass `--as-of` |
 | `lake build ...: no lake named geo in <config/lakes>` | `--lake geo` is resolved as a **lake name of the install's `config/lakes/`**, not as a folder `./geo` | pass a folder (`--lake <folder>`), or declare the lake in the install's lake files |
-| Maven: `Non-resolvable parent POM ... drishti-module-parent:2.9.11.i9f` | `-s <home>/sdk/settings.xml` missing, `sdk.pin` and the pom's parent version differ, the SDK of another revision, or Maven offline without that repository | pass `-s`, use the pin's version, run `drishti.py build sdk` for that revision |
+| Maven: `Non-resolvable parent POM ... drishti-module-parent:<version>` | `-s <home>/sdk/settings.xml` missing, `sdk.pin` and the pom's parent version differ, the SDK of another revision, or Maven offline without that repository | pass `-s`, use the pin's version, run `drishti.py build sdk` for that revision |
 | Maven: `The string "--" is not permitted within comments` (a parse error of the pom) | a `--` inside an XML comment of the pom (in a command-line example, for instance) | write the option without the double hyphen in comments (the generator was fixed for this) |
 | a check passes or fails on a module you have since changed | a **stale `.dmod`** sits in `target/dmod` beside the one verified: packages beside it are offered as the source of required modules, first match in range wins | `mvn clean` (or delete the folder) before verifying; name the right packages with `--with` |
 | C11, C13, C14 "the module did not load" | a hard `requires:` module is not beside the package | `--with <required>.dmod`, or put it in the same folder |

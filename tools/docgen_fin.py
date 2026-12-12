@@ -172,8 +172,7 @@ def readme(S, module) -> str:
           "| Install and run on a server, browser tests | not yet run (testing phase) |", "",
           "## Landing page", "",
           f"`module.yaml` declares `landing: {S['landing']}` (the {S['title']} Home). `module {S['id']}` (command line or command box) and the UI module "
-          "switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned "
-          "to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.", ""]
+          "switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` and checks it (conformance C17).", ""]
     return "\n".join(L)
 
 
@@ -260,7 +259,7 @@ def guide(S, module) -> str:
          "## Landing page", "",
          f"`module.yaml` carries `landing: {S['landing']}`. UI: pick `{S['id']}` in the module switcher (it lists only modules you are entitled to and have activated). "
          f"Command line or command box: `module {S['id']}`. If the module is not active for you, or you are not entitled, the switcher does not list it and "
-         f"`module {S['id']}` says why. The framework reads `landing:` from i9f.", ""]
+         f"`module {S['id']}` says why. The framework reads `landing:` and checks it (conformance C17).", ""]
     return "\n".join(L)
 
 

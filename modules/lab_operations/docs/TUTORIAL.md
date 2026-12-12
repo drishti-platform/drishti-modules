@@ -55,7 +55,7 @@ Open BI, model `lab_operations`. The measures are plain sums, counts and ratios 
 
 ## Step 5. Open the landing page
 
-`module lab_operations` (or the module switcher) opens the Home: freshness by table and what needs you. The framework reads `landing:` from i9f; until then open the Home `lab_operations` from the Home menu.
+`module lab_operations` (or the module switcher) opens the Home: freshness by table and what needs you. The framework reads `landing:` and checks it (conformance C17).
 
 ## Step 6. Bring your own data
 

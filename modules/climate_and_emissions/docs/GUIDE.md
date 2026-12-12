@@ -139,7 +139,7 @@ This module has no calc functions and no engines of its own.
 
 <!-- commands:end -->
 
-## Landing page (planned; framework support comes in i9f)
+## Landing page
 
 `landing: home:climate_and_emissions`. UI: pick the module in the switcher. Command line: `module climate_and_emissions`. If it is not
 installed, not entitled or not activated for you, you are told which, and nothing opens.

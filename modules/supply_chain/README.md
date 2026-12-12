@@ -84,8 +84,8 @@ Administrators install `supply_chain-<version>.dmod`; users activate it. See [do
 
 Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
-## Landing page (planned; framework support comes in i9f)
+## Landing page
 
 `landing: home:supply_chain   # OTIF and the network map`. `module supply_chain` and the UI switcher open it, respecting activation and entitlements.
 
-The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run or a package build stages a copy of the manifest without it. The conformance harness also stages it without the hard dependency on `geography` (it loads one module at a time), which is why C11, C13 and C14 are run on that copy.
+The framework reads `landing:` and checks it (conformance C17). The conformance harness also stages it without the hard dependency on `geography` (it loads one module at a time), which is why C11, C13 and C14 are run on that copy.

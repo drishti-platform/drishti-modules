@@ -98,6 +98,6 @@ Administrators install `public_health-<version>.dmod` from a catalogue release; 
 | README, GUIDE, DATA_GUIDE | written |
 | Manifest, pack, contracts, lake file, BI, lens, home, console parts, CLI, calc functions, GenUI tools, glossary, seeded generator and sample | written; compile-checked only, not run on a server |
 
-## Landing page (read from i9f)
+## Landing page
 
-`module.yaml` declares `landing: home:public_health`. `module public_health` (command line or the console's command box) and the UI module switcher open it, respecting per-user activation and entitlements. The pinned SDK does not read `landing:` yet; the framework reads it from i9f.
+`module.yaml` declares `landing: home:public_health`. `module public_health` (command line or the console's command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` and checks it (conformance C17).

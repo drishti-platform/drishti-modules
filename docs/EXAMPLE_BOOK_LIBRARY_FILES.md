@@ -122,7 +122,7 @@ Installed by copying `book_library-0.1.0.dmod` into the server's modules folder 
 
 ## Landing page
 
-`module.yaml` declares `landing: home:book_library` (the Book library Home). `module book_library` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.
+`module.yaml` declares `landing: home:book_library` (the Book library Home). `module book_library` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` and checks it (conformance C17).
 ```
 
 ## `bi/tables/library/holdings.model.yaml`
@@ -774,7 +774,7 @@ GET /m/book_library/api/book/{id}      ->  /api/v1/views/book/{id}
 
 ## Landing page
 
-`module.yaml` carries `landing: home:book_library`. UI: pick `book_library` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module book_library`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module book_library` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:book_library`. UI: pick `book_library` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module book_library`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module book_library` says why. The framework reads `landing:` and checks it (conformance C17).
 ````
 
 ## `docs/TUTORIAL.md`

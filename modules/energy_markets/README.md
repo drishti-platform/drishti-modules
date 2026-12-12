@@ -100,5 +100,4 @@ generated content: `python modules/energy_markets/tools/build_content.py`.
 ## Landing page
 
 `module.yaml` declares `landing: home:energy_markets` (the Energy Home). `module energy_markets` (command line or command box) and the UI module
-switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned
-to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.
+switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` and checks it (conformance C17).

@@ -143,7 +143,7 @@ Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/views/instrumen
 
 If a screen says "lab.instrument not found for date ...", the lake is not bound or no data exists on or before that date: run `verify`, then check the binding map. The module never invents data; a missing figure is reported as missing, with the data and attributes that were not found. Figures that would need a model are shown only as supplied.
 
-## Landing page (read from i9f)
+## Landing page
 
 `module.yaml` carries `landing: home:lab_operations`.
 
