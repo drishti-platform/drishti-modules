@@ -16,9 +16,8 @@ The first-party **modules** (`.dmod`) of the Drishti platform: content for a dom
 lenses, homes, BI models and reports, glossary, console parts, and where needed a thin server part) that more than one application,
 or the Drishti Shell alone, can use.
 
-> **Status: first modules built, not yet tested on a server.** `geography` and `energy_markets` (0.1.0) are coded with data; the other
-> modules are documents only. Each module's README says what is built and what is planned; statements below about behaviour not built
-> in a module are the planned design.
+Every module is at version 0.1.0 and carries data, a function catalogue and its own README; [catalogue.yaml](catalogue.yaml) names each module's family,
+state (`built` or `code-written`), dependencies and what it covers. Modules that already live in the framework or in an application are listed there too, with where they are.
 
 ## Module standard
 
@@ -73,8 +72,7 @@ drishti-modules/
   Tag `<id>/<version>`; the release asset is `<id>-<version>.dmod` with its SHA-256.
 - **No release train.** A **catalogue release** (for example `catalogue-2027.01`) is the set of module versions proven together on
   one framework version. Applications and the Shell pin a catalogue release, or exact versions in a lock file.
-- `catalogue.yaml` lists every module. It is hand-kept while the repository is documents only and generated from the released
-  `module.yaml` files afterwards.
+- `catalogue.yaml` lists every module.
 
 ## How applications and the Shell use it
 
@@ -95,8 +93,14 @@ drishti-modules/
 
 ## Modules in this repository
 
-First four ([geography] and [energy_markets] built at 0.1.0, coded and not yet tested on a server; the other two documents only): [geography](modules/geography/README.md), [energy_markets](modules/energy_markets/README.md),
-[it_operations](modules/it_operations/README.md) (with `capacity`), [retail_sales](modules/retail_sales/README.md).
-**Naming rule:** module ids use only lower-case letters, digits and `_`, with at least one letter; a module whose logic is entirely Python has an id ending in `_py` (e.g. `energy_analytics_py`) and its catalogue row carries `language: python`. Existing ids still carry hyphens until the one-pass rename (`tools/rename_ids.py`).
-The full catalogue of planned modules is in [catalogue.yaml](catalogue.yaml). Pace is deliberately slow: one module at a time.
-**Ids:** module ids are lower case with only `[a-z0-9_]` (the rename of 2026-12-06 is applied; `tools/rename_ids.py` and `tools/id-renames.yaml` stay for the other repositories).
+One folder per module under [modules/](modules/); the list, families and dependencies are in [catalogue.yaml](catalogue.yaml), and each module's README
+says what it holds. Examples: [geography](modules/geography/README.md) (the join keys of every map), [energy_markets](modules/energy_markets/README.md),
+[it_operations](modules/it_operations/README.md), [retail_sales](modules/retail_sales/README.md).
+
+**Naming rule:** module ids use only lower-case letters, digits and `_`, with at least one letter; a module whose logic is entirely Python has an id ending in `_py`
+(e.g. `energy_analytics_py`) and its catalogue row carries `language: python`.
+
+## Compatibility
+
+Modules are built against the Drishti API version in [`sdk.pin`](sdk.pin) and declare the framework ranges they need in `module.yaml` (`kernel`, `rachana`, `elements: '>=4.0 <5'`).
+The versions that go together are in the index repository's `COMPATIBILITY.md`.
