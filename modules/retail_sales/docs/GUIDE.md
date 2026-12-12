@@ -102,7 +102,7 @@ python tools/drishti.py retail_sales promotions --mechanic percent_off
 python tools/drishti.py retail_sales sales --store RSTO-0002 --date 2026-11-28 --limit 20
 python tools/drishti.py retail_sales stock-outs --store RSTO-0002 --date 2026-11-30
 python tools/drishti.py retail_sales show store RSTO-0002
-python tools/drishti.py bi run retail_sales weekly-trading        # the generic BI command, on the module's report
+python tools/drishti.py bi mq --model retail_sales@1 --select stores.COUNTRY_ISO2 --measures Sales   # the generic BI command, on the module's model
 ```
 
 All list commands take `--limit N` and `--json`.

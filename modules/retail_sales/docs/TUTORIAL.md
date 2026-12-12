@@ -44,7 +44,7 @@ A basket is the set of lines that share a `TXN_ID`; the `Baskets` and `Average b
 
 **UI:** BI, Reports, **Weekly trading** (model `retail_sales`). Pick a fiscal week and a country in the slicers; click a region on the map to filter the page; read `Sales`, `Sales last year`, `LFL growth`, `Baskets`, `Average basket` and `Discount rate`.
 
-**CLI:** `python tools/drishti.py bi run retail_sales weekly-trading`.
+**CLI:** `python tools/drishti.py bi mq --model retail_sales@1 --select stores.COUNTRY_ISO2 --measures Sales` asks the model behind the report for `Sales` by country, as you.
 
 **YAML:** `bi/reports/weekly-trading.report.yaml` binds the model `retail_sales@1`; each visual lists its wells (`values: [Sales]`).
 
