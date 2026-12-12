@@ -151,7 +151,7 @@ py -3.13 tools\drishti.py lake build --from C:\landing\slo-result.2026-11-27.jso
     --lake ops --pack modules\it_operations\packs\it_operations --kind slo-result --connector it_operations_store
 ```
 
-The lake file (`config/lakes/ops.yaml`) decides the table's place, layout and mode (replace as shipped: a re-run replaces the date, never doubles it; the Data lake and data load guide (Help), section 5.3, replace and append). `--plan` says what it would do and writes nothing; `--signal $DRISHTI_SERVER` tells a running server at once. Exit **0** loaded, **2** loaded with rejected rows (each reason printed), **1** failed (nothing committed), **3** another load holds the lake's lock (wait and repeat).
+The lake file (`ops.yaml`, in the site's `config/lakes/` or in a module's `lakes/` folder) decides the table's place, layout and mode (replace as shipped: a re-run replaces the date, never doubles it; the Data lake and data load guide (Help), section 5.3, replace and append). `--plan` says what it would do and writes nothing; `--signal $DRISHTI_SERVER` tells a running server at once. Exit **0** loaded, **2** loaded with rejected rows (each reason printed), **1** failed (nothing committed), **3** another load holds the lake's lock (wait and repeat).
 
 ## 5. Check it on the screens
 
@@ -210,7 +210,8 @@ schtasks /Create /F /TN "Drishti load slo-result" /SC WEEKLY /D MON,TUE,WED,THU,
 | `failed/`: *... is neither a date ... nor an extension* | a word sits between the table and the date | use `slo-result.2026-11-27.jsonl.gz` |
 | `failed/`: a kind of this name is in two packs | the name alone cannot route it | write `pack:` and `kind:` in the `.ready` |
 | `failed/`: *its .ready file says N rows, the file holds M* | the file was cut short, or `rows:` is wrong | resend it, then `dataload retry <file>` |
-| *lake ops has no table for ...* | the lake file has no entry for the table | add it to `config/lakes/ops.yaml` |
+| *loaded into ..., but no connector reads it: the connector of slo-result reads ops* | the file named another lake, or the kind has several connectors | remove `lake:` from the `.ready` file and the rule (a kind with one connector loads into its lake by itself), or write `lake: ops` |
+| *lake ops has no table for ...* | the lake file has no entry for the table | add it to `ops.yaml` (the site's `config/lakes/` or the module's `lakes/` folder) |
 | rejected: *not JSON (...)* or *not a JSON object* | a line is not one JSON object | write one object per line |
 | rejected: *no business date ...* | neither the name, the `.ready` nor the rows give a date | put the date in the name |
 | Upload refuses: required fields missing | a line lacks `ROW_ID`, `SLO_ID`, `RESULT_DATE`, `GOOD_EVENTS`, `TOTAL_EVENTS`, `ATTAINMENT`, `business_date` | fill them (the contract says what each holds) |

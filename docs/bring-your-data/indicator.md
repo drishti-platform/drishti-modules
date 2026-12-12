@@ -153,7 +153,7 @@ py -3.13 tools\drishti.py lake build --from C:\landing\indicator.2026-11-27.json
     --lake phealth --pack modules\public_health\packs\public_health --kind indicator --connector public_health_store --key INDICATOR_ID
 ```
 
-The lake file (`config/lakes/phealth.yaml`) decides the table's place, layout and mode (replace as shipped: a re-run replaces the date, never doubles it; the Data lake and data load guide (Help), section 5.3, replace and append). `--plan` says what it would do and writes nothing; `--signal $DRISHTI_SERVER` tells a running server at once. Exit **0** loaded, **2** loaded with rejected rows (each reason printed), **1** failed (nothing committed), **3** another load holds the lake's lock (wait and repeat).
+The lake file (`phealth.yaml`, in the site's `config/lakes/` or in a module's `lakes/` folder) decides the table's place, layout and mode (replace as shipped: a re-run replaces the date, never doubles it; the Data lake and data load guide (Help), section 5.3, replace and append). `--plan` says what it would do and writes nothing; `--signal $DRISHTI_SERVER` tells a running server at once. Exit **0** loaded, **2** loaded with rejected rows (each reason printed), **1** failed (nothing committed), **3** another load holds the lake's lock (wait and repeat).
 
 ## 5. Check it on the screens
 
@@ -213,7 +213,8 @@ schtasks /Create /F /TN "Drishti load indicator" /SC WEEKLY /D MON,TUE,WED,THU,F
 | `failed/`: *... is neither a date ... nor an extension* | a word sits between the table and the date | use `indicator.2026-11-27.jsonl.gz` |
 | `failed/`: a kind of this name is in two packs | the name alone cannot route it | write `pack:` and `kind:` in the `.ready` |
 | `failed/`: *its .ready file says N rows, the file holds M* | the file was cut short, or `rows:` is wrong | resend it, then `dataload retry <file>` |
-| *lake phealth has no table for ...* | the lake file has no entry for the table | add it to `config/lakes/phealth.yaml` |
+| *loaded into ..., but no connector reads it: the connector of indicator reads phealth* | the file named another lake, or the kind has several connectors | remove `lake:` from the `.ready` file and the rule (a kind with one connector loads into its lake by itself), or write `lake: phealth` |
+| *lake phealth has no table for ...* | the lake file has no entry for the table | add it to `phealth.yaml` (the site's `config/lakes/` or the module's `lakes/` folder) |
 | rejected: *not JSON (...)* or *not a JSON object* | a line is not one JSON object | write one object per line |
 | rejected: *no id (field 'INDICATOR_ID' is missing or empty)* | a line has no key | fill `INDICATOR_ID` on every line |
 | rejected: *the id field 'INDICATOR_ID' is not a single value* | the key holds a list or an object | write one value |
