@@ -736,7 +736,7 @@ SPEC = {"id": "it_operations", "files": {
  'rachana': '>=1.0',
  'contracts': '>=1.0',
  'plugin-api': '>=2.0',
- 'elements': '>=3.6 <4',
+ 'elements': '>=4.0 <5',
  'landing': 'home:it_operations',
  'requires': {'optional': {'geography': '>=0.1 <1'}},
  'provides': {'kinds': {'it_operations': ['service',

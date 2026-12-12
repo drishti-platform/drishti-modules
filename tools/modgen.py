@@ -359,7 +359,7 @@ def help_yaml(S: dict) -> str:
 def module_yaml(S: dict) -> str:
     doc = {"format": 1, "id": S["id"], "version": S["version"], "title": S["title"], "about": S["about"], "domain": S["domain"],
            "origin": "first-party", "publisher": {"id": "drishti", "name": "Ashutosh Sinha"}, "licence": {"feature": S["id"]},
-           "kernel": ">=0.2 <1.0", "rachana": ">=1.0", "contracts": ">=1.0", "plugin-api": ">=2.0", "elements": ">=3.6 <4",
+           "kernel": ">=0.2 <1.0", "rachana": ">=1.0", "contracts": ">=1.0", "plugin-api": ">=2.0", "elements": ">=4.0 <5",
            "landing": S["landing"],
            **({"requires": {**S.get("requires", {}), "optional": S["optional"]}} if S.get("optional") else {"requires": S["requires"]} if S.get("requires") else {}),
            "provides": {"kinds": {S["pack"]: list(S["kinds"])}}, "packs": {"folder": "packs", "list": [S["pack"]]},
