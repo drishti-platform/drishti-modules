@@ -82,7 +82,9 @@ def _commands(m: Path):
     for mod in _load(m):
         top = argparse.ArgumentParser()
         groups = top.add_subparsers()
-        mod.register(groups, argparse.ArgumentParser(add_help=False), _ctx())
+        srv = argparse.ArgumentParser(add_help=False)
+        srv.add_argument("--json", action="store_true")           # the framework's server parent carries --json: a module never adds its own
+        mod.register(groups, srv, _ctx())
         for gname, gp in groups.choices.items():
             subs = [a for a in gp._actions if isinstance(a, argparse._SubParsersAction)]
             for cname, cp in (subs[0].choices.items() if subs else []):
