@@ -14,6 +14,6 @@ intro:
     - {name: Synthetic generator (seeded), licence: generated; the committed sample, internal-only: false, used-for: all kinds}
     - {name: "Customer policy, claims and treaty extracts", licence: "customer data, never committed; a source module can map a system later", internal-only: false, used-for: all kinds}
     - {name: "Public statistics, optional (for example NAIC and EIOPA aggregate releases)", licence: terms differ by release; read in the audit; none shipped, internal-only: false, used-for: market aggregates as context}
-sections:
-  What it is: "Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties"
-  Data sources and licences: "`policy.INSURED_NAME` and `claim.CLAIMANT_REF` are personal in real data and are **masked by default** (redact and hash); the synthetic data uses invented names only. Addresses are at region level (admin-1 and country) unless a customer opts in to postal area. Premium, reserve and treaty terms are **commercial-confidential**: row rule on `LINE_OF_BUSINESS` and `BUSINESS_UNIT`. Health-related claims (`CLAIM_CAUSE`) are coded broadly and masked in the same way. Licences are the owner's understanding, to be re-checked in the public-data audit."
+  sections:
+    What it is: "Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties"
+    Data sources and licences: "`policy.INSURED_NAME` and `claim.CLAIMANT_REF` are personal in real data and are **masked by default** (redact and hash); the synthetic data uses invented names only. Addresses are at region level (admin-1 and country) unless a customer opts in to postal area. Premium, reserve and treaty terms are **commercial-confidential**: row rule on `LINE_OF_BUSINESS` and `BUSINESS_UNIT`. Health-related claims (`CLAIM_CAUSE`) are coded broadly and masked in the same way. Licences are the owner's understanding, to be re-checked in the public-data audit."

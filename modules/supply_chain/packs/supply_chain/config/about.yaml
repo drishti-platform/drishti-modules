@@ -8,3 +8,11 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 about: "Orders, shipments, stock, suppliers, items and network nodes, with on-time-in-full worked out as plain aggregation of supplied dates and quantities"
+intro:
+  refresh: tools/generate_data.py
+  sources:
+    - {name: Synthetic generator (tools/generate_data.py), licence: Proprietary (part of Drishti); fictitious figures and names, internal-only: false, used-for: every committed test file}
+    - {name: Customer export (loaded with module data build), licence: "customer data, never committed", internal-only: false, used-for: "order-line, shipment, stock and the reference kinds"}
+  sections:
+    What it is: "Orders, shipments, stock, suppliers, items and network nodes, with on-time-in-full worked out as plain aggregation of supplied dates and quantities"
+    Data sources and licences: "There is no public source. The committed test data is synthetic, from a seeded generator; a site supplies its own exports."

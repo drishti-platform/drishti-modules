@@ -10,7 +10,7 @@
 lake: compliance
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   compliance.cc-obligation:
     uri: "${lake.root}/compliance/cc-obligation"

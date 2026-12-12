@@ -15,6 +15,6 @@ intro:
     - {name: CDC open data (data.cdc.gov), licence: "US government data, generally public domain; each dataset's licence field must be read in the audit", internal-only: false, used-for: "US surveillance counts, vaccination coverage"}
     - {name: "Our World in Data vaccination series, optional", licence: CC BY 4.0 for most series; attribution; re-check, internal-only: false, used-for: vaccination coverage}
     - {name: Synthetic generator (seeded), licence: generated, internal-only: false, used-for: a small stand-in so demos run offline and WHO data stays out of shipped bundles}
-sections:
-  What it is: "Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography"
-  Data sources and licences: "Aggregate public data only; no individual-level data of any kind. Small counts (below 5) in a source are kept as published and flagged in `SUPPRESSED`; the module never tries to reconstruct a suppressed figure. The WHO licence is the only access concern (non-commercial): WHO-sourced rows carry `source=who-gho` so a bundle can exclude them. Licences are the owner's understanding, to be re-checked in the public-data audit."
+  sections:
+    What it is: "Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography"
+    Data sources and licences: "Aggregate public data only; no individual-level data of any kind. Small counts (below 5) in a source are kept as published and flagged in `SUPPRESSED`; the module never tries to reconstruct a suppressed figure. The WHO licence is the only access concern (non-commercial): WHO-sourced rows carry `source=who-gho` so a bundle can exclude them. Licences are the owner's understanding, to be re-checked in the public-data audit."

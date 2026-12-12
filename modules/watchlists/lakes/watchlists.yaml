@@ -10,7 +10,7 @@
 lake: watchlists
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   watchlists.watchlist:
     uri: "${lake.root}/watchlists/watchlist"

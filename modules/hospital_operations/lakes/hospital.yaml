@@ -10,7 +10,7 @@
 lake: hospital
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   hospital.facility:
     uri: "${lake.root}/hospital/facility"

@@ -12,6 +12,6 @@ intro:
   refresh: tools/generate_data.py
   sources:
     - {name: Synthetic generator (tools/generate_data.py), licence: Proprietary (part of Drishti); fictitious figures and names, internal-only: false, used-for: every committed test file}
-sections:
-  What it is: "Funds, commitments, capital calls, distributions and reported NAV and fair values of private markets investments, as supplied"
-  Data sources and licences: "The committed test data is synthetic: fictitious names and invented figures from a seeded generator, so tests need no key or network. A site supplies its own data through its own sources; nothing real is committed."
+  sections:
+    What it is: "Funds, commitments, capital calls, distributions and reported NAV and fair values of private markets investments, as supplied"
+    Data sources and licences: "The committed test data is synthetic: fictitious names and invented figures from a seeded generator, so tests need no key or network. A site supplies its own data through its own sources; nothing real is committed."

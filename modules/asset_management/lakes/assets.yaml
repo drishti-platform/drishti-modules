@@ -10,7 +10,7 @@
 lake: assets
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   assets.am-benchmark:
     uri: "${lake.root}/assets/am-benchmark"

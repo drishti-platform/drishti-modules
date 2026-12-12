@@ -14,6 +14,6 @@ intro:
     - {name: Natural Earth (naturalearthdata.com), licence: public domain, internal-only: false, used-for: "country shapes and label points, admin-1 regions, boundary"}
     - {name: GeoNames (geonames.org), licence: "Creative Commons Attribution 4.0: attribute GeoNames", internal-only: false, used-for: "country attributes, cities, postal areas"}
     - {name: IANA time zone database (iana.org/time-zones), licence: public domain, internal-only: false, used-for: time-zone}
-sections:
-  What it is: "Countries, admin-1 regions, cities, postal areas and time zones: the join keys of every map"
-  Data sources and licences: "All public; none internal-only; no customer data. Natural Earth and the IANA tz database are public domain. GeoNames data is Creative Commons Attribution 4.0: this module's about and docs attribute GeoNames (geonames.org). Licences are the owner's understanding and are re-checked in the public-data audit before any release."
+  sections:
+    What it is: "Countries, admin-1 regions, cities, postal areas and time zones: the join keys of every map"
+    Data sources and licences: "All public; none internal-only; no customer data. Natural Earth and the IANA tz database are public domain. GeoNames data is Creative Commons Attribution 4.0: this module's about and docs attribute GeoNames (geonames.org). Licences are the owner's understanding and are re-checked in the public-data audit before any release."

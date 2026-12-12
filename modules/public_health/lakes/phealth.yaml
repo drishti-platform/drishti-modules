@@ -10,7 +10,7 @@
 lake: phealth
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   phealth.indicator:
     uri: "${lake.root}/phealth/indicator"

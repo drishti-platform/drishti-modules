@@ -10,7 +10,7 @@
 lake: trials
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   trials.study:
     uri: "${lake.root}/trials/study"

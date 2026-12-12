@@ -8,3 +8,11 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 about: "Government budgets, spending, debt and procurement awards from open-government sources, as published"
+intro:
+  refresh: tools/generate_data.py
+  sources:
+    - {name: Synthetic generator (tools/generate_data.py), licence: Proprietary (part of Drishti); fictitious figures, internal-only: false, used-for: every committed test file}
+    - {name: "Open government sources: USAspending, Fiscal Data, Open Canada, TED (refresh scripts planned)", licence: "open terms as the owner understands them; re-checked before any data is committed; IMF data is excluded", internal-only: true, used-for: "award, spending, debt and budget-line"}
+  sections:
+    What it is: "Government budgets, spending, debt and procurement awards from open-government sources, as published"
+    Data sources and licences: "The committed test data is synthetic, from a seeded generator. The public sources are one planned refresh script each and are never combined; their terms are re-checked before any data is committed. IMF data is excluded."

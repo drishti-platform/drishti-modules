@@ -16,6 +16,6 @@ intro:
     - {name: AESO (Alberta), licence: "the AESO's published terms of use; to be confirmed in the public-data audit", internal-only: true, used-for: "pool price, load, generation"}
     - {name: IESO (Ontario), licence: IESO open data licence; to be confirmed in the public-data audit, internal-only: true, used-for: "price, demand, generation"}
     - {name: Synthetic generator (tools/generate_data.py), licence: "Proprietary (part of Drishti); fictitious figures, look-alike zone names", internal-only: false, used-for: every committed test file}
-sections:
-  What it is: "Power and gas prices, load, generation mix, storage and outages, as published by market operators and agencies"
-  Data sources and licences: "The committed test data is synthetic: look-alike zone names with invented figures from a seeded generator, so tests need no key or network. Real data is fetched by the refresh scripts on a site that holds the keys. EIA is public domain; ENTSO-E, AESO and IESO terms are to be confirmed in the public-data audit, and real extracts from those three are internal-only until then."
+  sections:
+    What it is: "Power and gas prices, load, generation mix, storage and outages, as published by market operators and agencies"
+    Data sources and licences: "The committed test data is synthetic: look-alike zone names with invented figures from a seeded generator, so tests need no key or network. Real data is fetched by the refresh scripts on a site that holds the keys. EIA is public domain; ENTSO-E, AESO and IESO terms are to be confirmed in the public-data audit, and real extracts from those three are internal-only until then."

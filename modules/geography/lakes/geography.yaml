@@ -10,7 +10,7 @@
 lake: geography
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   geography.country:
     uri: "${lake.root}/geography/country"

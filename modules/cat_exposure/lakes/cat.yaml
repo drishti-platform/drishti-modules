@@ -10,7 +10,7 @@
 lake: cat
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   cat.cat-location:
     uri: "${lake.root}/cat/cat-location"
