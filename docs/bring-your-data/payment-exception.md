@@ -17,6 +17,10 @@
 
 # Bring your data: Payment exception (`payment-exception`)
 
+[Index](README.md) › [Payments](pack-payments.md) › Payment exception
+
+Previous: [Payment cut-off](payment-cutoff.md) · Next: [Payment flow](payment-flow.md) · [All kinds of the pack](pack-payments.md)
+
 Your own payment exception data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `PAYEX` · kind `payment-exception` · pack `payments` · module `payments`.
 
 ## 1. What the data is
@@ -219,3 +223,5 @@ schtasks /Create /F /TN "Drishti load payment-exception" /SC WEEKLY /D MON,TUE,W
 | Upload refuses: required fields missing | a line lacks `EXCEPTION_ID`, `PAYMENT_ID`, `EXCEPTION_TYPE`, `RAISED_AT`, `STATUS`, `OWNER_ID`, `AGE_HOURS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Payment cut-off](payment-cutoff.md) · Next: [Payment flow](payment-flow.md) · [All kinds of the pack](pack-payments.md)

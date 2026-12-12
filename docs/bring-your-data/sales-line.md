@@ -17,6 +17,10 @@
 
 # Bring your data: Sales line (`sales-line`)
 
+[Index](README.md) › [Retail sales](pack-retail_sales.md) › Sales line
+
+Previous: [Retail calendar](retail-calendar.md) · Next: [Stock position](stock-position.md) · [All kinds of the pack](pack-retail_sales.md)
+
 Your own sales line data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `RSAL` · kind `sales-line` · pack `retail_sales` · module `retail_sales`.
 
 ## 1. What the data is
@@ -244,3 +248,5 @@ schtasks /Create /F /TN "Drishti load sales-line" /SC WEEKLY /D MON,TUE,WED,THU,
 | Upload refuses: required fields missing | a line lacks `ROW_ID`, `TXN_ID`, `LINE_NO`, `STORE_ID`, `SKU`, `SALE_TS`, `SALE_DATE`, `CHANNEL`, `QTY`, `GROSS_AMOUNT`, `DISCOUNT_AMOUNT`, `NET_AMOUNT`, `CURRENCY`, `business_date` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Retail calendar](retail-calendar.md) · Next: [Stock position](stock-position.md) · [All kinds of the pack](pack-retail_sales.md)

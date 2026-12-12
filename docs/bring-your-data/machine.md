@@ -17,6 +17,10 @@
 
 # Bring your data: Host (`machine`)
 
+[Index](README.md) › [IT operations](pack-it_operations.md) › Host
+
+Previous: [Incident](incident.md) · Next: [Metric sample](metric-sample.md) · [All kinds of the pack](pack-it_operations.md)
+
 Your own host data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `HOST` · kind `machine` · pack `it_operations` · module `it_operations`.
 
 ## 1. What the data is
@@ -225,3 +229,5 @@ schtasks /Create /F /TN "Drishti load machine" /SC WEEKLY /D MON,TUE,WED,THU,FRI
 | Upload refuses: required fields missing | a line lacks `HOST_ID`, `OS`, `CPU_CORES`, `MEMORY_GB`, `STATUS`, `business_date` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Incident](incident.md) · Next: [Metric sample](metric-sample.md) · [All kinds of the pack](pack-it_operations.md)

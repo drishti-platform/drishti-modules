@@ -17,6 +17,10 @@
 
 # Bring your data: Net asset value (`am-nav`)
 
+[Index](README.md) › [Asset management](pack-asset_management.md) › Net asset value
+
+Previous: [Look-through link](am-lookthrough.md) · Next: [Performance](am-performance.md) · [All kinds of the pack](pack-asset_management.md)
+
 Your own net asset value data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `AMGNV` · kind `am-nav` · pack `asset_management` · module `asset_management`.
 
 ## 1. What the data is
@@ -218,3 +222,5 @@ schtasks /Create /F /TN "Drishti load am-nav" /SC WEEKLY /D MON,TUE,WED,THU,FRI 
 | Upload refuses: required fields missing | a line lacks `NAV_ID`, `FUND_ID`, `AS_OF_DATE`, `NAV_TOTAL`, `UNITS`, `NAV_PER_UNIT`, `CURRENCY`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Look-through link](am-lookthrough.md) · Next: [Performance](am-performance.md) · [All kinds of the pack](pack-asset_management.md)

@@ -17,6 +17,10 @@
 
 # Bring your data: Load price fit (`load-price-fit`)
 
+[Index](README.md) › [Energy analytics](pack-energy_analytics_py.md) › Load price fit
+
+Previous: [Hub correlation](hub-correlation.md) · Next: [Mix share](mix-share.md) · [All kinds of the pack](pack-energy_analytics_py.md)
+
 Your own load price fit data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `LPFIT` · kind `load-price-fit` · pack `energy_analytics_py` · module `energy_analytics_py`.
 
 ## 1. What the data is
@@ -221,3 +225,5 @@ schtasks /Create /F /TN "Drishti load load-price-fit" /SC WEEKLY /D MON,TUE,WED,
 | Upload refuses: required fields missing | a line lacks `FIT_ID`, `HUB_ID`, `AREA_ID`, `MONTH`, `PRICE_TYPE`, `OBSERVATIONS`, `SLOPE`, `INTERCEPT`, `R_SQUARED`, `P_VALUE`, `SLOPE_STDERR`, `METHOD`, `INPUTS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Hub correlation](hub-correlation.md) · Next: [Mix share](mix-share.md) · [All kinds of the pack](pack-energy_analytics_py.md)

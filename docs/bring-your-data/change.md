@@ -17,6 +17,10 @@
 
 # Bring your data: Change (`change`)
 
+[Index](README.md) › [IT operations](pack-it_operations.md) › Change
+
+Previous: [Capacity plan](capacity-plan.md) · Next: [Cloud cost](cloud-cost.md) · [All kinds of the pack](pack-it_operations.md)
+
 Your own change data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `CHG` · kind `change` · pack `it_operations` · module `it_operations`.
 
 ## 1. What the data is
@@ -223,3 +227,5 @@ schtasks /Create /F /TN "Drishti load change" /SC WEEKLY /D MON,TUE,WED,THU,FRI 
 | Upload refuses: required fields missing | a line lacks `CHANGE_ID`, `SERVICE_ID`, `TYPE`, `STATE`, `PLANNED_START`, `PLANNED_END`, `VERSION`, `business_date` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Capacity plan](capacity-plan.md) · Next: [Cloud cost](cloud-cost.md) · [All kinds of the pack](pack-it_operations.md)

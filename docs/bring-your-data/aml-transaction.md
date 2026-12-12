@@ -17,6 +17,10 @@
 
 # Bring your data: AML transaction (`aml-transaction`)
 
+[Index](README.md) › [Anti-money laundering](pack-aml.md) › AML transaction
+
+Previous: [Suspicious activity report](aml-report.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-aml.md)
+
 Your own aml transaction data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `AMLTX` · kind `aml-transaction` · pack `aml` · module `aml`.
 
 ## 1. What the data is
@@ -222,3 +226,5 @@ schtasks /Create /F /TN "Drishti load aml-transaction" /SC WEEKLY /D MON,TUE,WED
 | Upload refuses: required fields missing | a line lacks `TXN_ID`, `ACCOUNT_ID`, `TXN_TS`, `TXN_TYPE`, `DIRECTION`, `AMOUNT`, `CURRENCY`, `AMOUNT_USD`, `CHANNEL`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Suspicious activity report](aml-report.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-aml.md)

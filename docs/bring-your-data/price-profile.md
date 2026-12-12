@@ -17,6 +17,10 @@
 
 # Bring your data: Price profile (`price-profile`)
 
+[Index](README.md) › [Energy analytics](pack-energy_analytics_py.md) › Price profile
+
+Previous: [Price duration](price-duration.md) · Next: [Price volatility](price-volatility.md) · [All kinds of the pack](pack-energy_analytics_py.md)
+
 Your own price profile data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `PPROF` · kind `price-profile` · pack `energy_analytics_py` · module `energy_analytics_py`.
 
 ## 1. What the data is
@@ -223,3 +227,5 @@ schtasks /Create /F /TN "Drishti load price-profile" /SC WEEKLY /D MON,TUE,WED,T
 | Upload refuses: required fields missing | a line lacks `PROFILE_ID`, `HUB_ID`, `DELIVERY_DATE`, `PRICE_TYPE`, `HOURS`, `AVG_PRICE`, `MIN_PRICE`, `MAX_PRICE`, `HOURS_ABOVE`, `THRESHOLD`, `METHOD`, `INPUTS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Price duration](price-duration.md) · Next: [Price volatility](price-volatility.md) · [All kinds of the pack](pack-energy_analytics_py.md)

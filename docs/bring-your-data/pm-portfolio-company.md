@@ -17,6 +17,10 @@
 
 # Bring your data: Portfolio company (`pm-portfolio-company`)
 
+[Index](README.md) › [Private markets](pack-private_markets.md) › Portfolio company
+
+Previous: [Fund performance](pm-performance.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-private_markets.md)
+
 Your own portfolio company data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `PMKPC` · kind `pm-portfolio-company` · pack `private_markets` · module `private_markets`.
 
 ## 1. What the data is
@@ -220,3 +224,5 @@ schtasks /Create /F /TN "Drishti load pm-portfolio-company" /SC WEEKLY /D MON,TU
 | Upload refuses: required fields missing | a line lacks `COMPANY_ID`, `FUND_ID`, `NAME`, `SECTOR`, `COUNTRY_ISO2`, `INVESTMENT_DATE`, `INVESTED_USD`, `FAIR_VALUE_USD`, `STATUS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Fund performance](pm-performance.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-private_markets.md)

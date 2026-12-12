@@ -17,6 +17,10 @@
 
 # Bring your data: A reinsurance treaty (`treaty`)
 
+[Index](README.md) › [Insurance](pack-insurance.md) › A reinsurance treaty
+
+Previous: [A policy as issued](policy.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-insurance.md)
+
 Your own a reinsurance treaty data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `INTR` · kind `treaty` · pack `insurance` · module `insurance`.
 
 ## 1. What the data is
@@ -226,3 +230,5 @@ schtasks /Create /F /TN "Drishti load treaty" /SC WEEKLY /D MON,TUE,WED,THU,FRI 
 | Upload refuses: required fields missing | a line lacks `TREATY_ID`, `NAME`, `TREATY_TYPE`, `REINSURER`, `LINE_OF_BUSINESS`, `INCEPTION_DATE`, `EXPIRY_DATE`, `CURRENCY_CODE`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [A policy as issued](policy.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-insurance.md)

@@ -17,6 +17,10 @@
 
 # Bring your data: Metric sample (`metric-sample`)
 
+[Index](README.md) › [IT operations](pack-it_operations.md) › Metric sample
+
+Previous: [Host](machine.md) · Next: [Service](service.md) · [All kinds of the pack](pack-it_operations.md)
+
 Your own metric sample data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `MET` · kind `metric-sample` · pack `it_operations` · module `it_operations`.
 
 ## 1. What the data is
@@ -217,3 +221,5 @@ schtasks /Create /F /TN "Drishti load metric-sample" /SC WEEKLY /D MON,TUE,WED,T
 | Upload refuses: required fields missing | a line lacks `ROW_ID`, `HOST_ID`, `METRIC`, `TS_UTC`, `VALUE`, `UNIT`, `business_date` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Host](machine.md) · Next: [Service](service.md) · [All kinds of the pack](pack-it_operations.md)

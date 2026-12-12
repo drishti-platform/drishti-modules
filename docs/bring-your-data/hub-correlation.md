@@ -17,6 +17,10 @@
 
 # Bring your data: Hub correlation (`hub-correlation`)
 
+[Index](README.md) › [Energy analytics](pack-energy_analytics_py.md) › Hub correlation
+
+Previous: none (first kind of the pack) · Next: [Load price fit](load-price-fit.md) · [All kinds of the pack](pack-energy_analytics_py.md)
+
 Your own hub correlation data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `HCORR` · kind `hub-correlation` · pack `energy_analytics_py` · module `energy_analytics_py`.
 
 ## 1. What the data is
@@ -219,3 +223,5 @@ schtasks /Create /F /TN "Drishti load hub-correlation" /SC WEEKLY /D MON,TUE,WED
 | Upload refuses: required fields missing | a line lacks `CORR_ID`, `HUB_A`, `HUB_B`, `PRICE_TYPE`, `WINDOW_DAYS`, `WINDOW_FROM`, `WINDOW_TO`, `OBSERVATIONS`, `CORRELATION`, `METHOD`, `INPUTS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: none (first kind of the pack) · Next: [Load price fit](load-price-fit.md) · [All kinds of the pack](pack-energy_analytics_py.md)

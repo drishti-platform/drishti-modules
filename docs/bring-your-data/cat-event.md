@@ -17,6 +17,10 @@
 
 # Bring your data: Catastrophe event (`cat-event`)
 
+[Index](README.md) › [Catastrophe exposure](pack-cat_exposure.md) › Catastrophe event
+
+Previous: [Zone accumulation](cat-accumulation.md) · Next: [Location zone](cat-location-zone.md) · [All kinds of the pack](pack-cat_exposure.md)
+
 Your own catastrophe event data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `CATEV` · kind `cat-event` · pack `cat_exposure` · module `cat_exposure`.
 
 ## 1. What the data is
@@ -217,3 +221,5 @@ schtasks /Create /F /TN "Drishti load cat-event" /SC WEEKLY /D MON,TUE,WED,THU,F
 | Upload refuses: required fields missing | a line lacks `EVENT_ID`, `NAME`, `PERIL`, `EVENT_DATE`, `ADMIN1_ISO`, `STATUS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Zone accumulation](cat-accumulation.md) · Next: [Location zone](cat-location-zone.md) · [All kinds of the pack](pack-cat_exposure.md)

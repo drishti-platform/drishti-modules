@@ -17,6 +17,10 @@
 
 # Bring your data: Gas price (`gas-price`)
 
+[Index](README.md) › [Energy markets](pack-energy_markets.md) › Gas price
+
+Previous: [Energy hub](energy-hub.md) · Next: [Gas storage](gas-storage.md) · [All kinds of the pack](pack-energy_markets.md)
+
 Your own gas price data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `GASP` · kind `gas-price` · pack `energy_markets` · module `energy_markets`.
 
 ## 1. What the data is
@@ -213,3 +217,5 @@ schtasks /Create /F /TN "Drishti load gas-price" /SC WEEKLY /D MON,TUE,WED,THU,F
 | Upload refuses: required fields missing | a line lacks `GASP_ID`, `HUB_ID`, `DELIVERY_DATE`, `PRICE`, `PRICE_TYPE`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Energy hub](energy-hub.md) · Next: [Gas storage](gas-storage.md) · [All kinds of the pack](pack-energy_markets.md)

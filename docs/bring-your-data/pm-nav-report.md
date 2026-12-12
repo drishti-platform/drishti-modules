@@ -17,6 +17,10 @@
 
 # Bring your data: Reported NAV (`pm-nav-report`)
 
+[Index](README.md) › [Private markets](pack-private_markets.md) › Reported NAV
+
+Previous: [Private fund](pm-fund.md) · Next: [Fund performance](pm-performance.md) · [All kinds of the pack](pack-private_markets.md)
+
 Your own reported nav data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `PMKNV` · kind `pm-nav-report` · pack `private_markets` · module `private_markets`.
 
 ## 1. What the data is
@@ -218,3 +222,5 @@ schtasks /Create /F /TN "Drishti load pm-nav-report" /SC WEEKLY /D MON,TUE,WED,T
 | Upload refuses: required fields missing | a line lacks `NAV_REPORT_ID`, `COMMITMENT_ID`, `REPORT_DATE`, `RECEIVED_ON`, `REPORTED_NAV_USD`, `REPORT_STATUS`, `STALE_DAYS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Private fund](pm-fund.md) · Next: [Fund performance](pm-performance.md) · [All kinds of the pack](pack-private_markets.md)

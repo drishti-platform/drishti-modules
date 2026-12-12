@@ -17,6 +17,10 @@
 
 # Bring your data: Service level objective (`slo`)
 
+[Index](README.md) › [IT operations](pack-it_operations.md) › Service level objective
+
+Previous: [SLO result](slo-result.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-it_operations.md)
+
 Your own service level objective data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `SLO` · kind `slo` · pack `it_operations` · module `it_operations`.
 
 ## 1. What the data is
@@ -218,3 +222,5 @@ schtasks /Create /F /TN "Drishti load slo" /SC WEEKLY /D MON,TUE,WED,THU,FRI /ST
 | Upload refuses: required fields missing | a line lacks `SLO_ID`, `SERVICE_ID`, `NAME`, `TARGET`, `WINDOW_DAYS`, `business_date` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [SLO result](slo-result.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-it_operations.md)

@@ -17,6 +17,10 @@
 
 # Bring your data: An assay or test definition (`assay`)
 
+[Index](README.md) › [Lab operations](pack-lab_operations.md) › An assay or test definition
+
+Previous: none (first kind of the pack) · Next: [A lab instrument](instrument.md) · [All kinds of the pack](pack-lab_operations.md)
+
 Your own an assay or test definition data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `LBAS` · kind `assay` · pack `lab_operations` · module `lab_operations`.
 
 ## 1. What the data is
@@ -222,3 +226,5 @@ schtasks /Create /F /TN "Drishti load assay" /SC WEEKLY /D MON,TUE,WED,THU,FRI /
 | Upload refuses: required fields missing | a line lacks `ASSAY_ID`, `ASSAY_CODE`, `NAME`, `CATEGORY`, `SAMPLE_TYPE`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: none (first kind of the pack) · Next: [A lab instrument](instrument.md) · [All kinds of the pack](pack-lab_operations.md)

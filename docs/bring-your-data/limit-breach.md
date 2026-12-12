@@ -17,6 +17,10 @@
 
 # Bring your data: Limit breach (`limit-breach`)
 
+[Index](README.md) › [Limits](pack-limits.md) › Limit breach
+
+Previous: none (first kind of the pack) · Next: [Limit](limit-definition.md) · [All kinds of the pack](pack-limits.md)
+
 Your own limit breach data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `LMTBR` · kind `limit-breach` · pack `limits` · module `limits`.
 
 ## 1. What the data is
@@ -221,3 +225,5 @@ schtasks /Create /F /TN "Drishti load limit-breach" /SC WEEKLY /D MON,TUE,WED,TH
 | Upload refuses: required fields missing | a line lacks `BREACH_ID`, `LIMIT_ID`, `DETECTED_ON`, `BREACH_AMOUNT`, `PERCENT_OVER`, `SEVERITY`, `STATUS`, `OWNER_ID`, `DUE_DATE`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: none (first kind of the pack) · Next: [Limit](limit-definition.md) · [All kinds of the pack](pack-limits.md)

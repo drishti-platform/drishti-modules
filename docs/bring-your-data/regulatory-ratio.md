@@ -17,6 +17,10 @@
 
 # Bring your data: Regulatory ratio (`regulatory-ratio`)
 
+[Index](README.md) › [Treasury and liquidity](pack-treasury_liquidity.md) › Regulatory ratio
+
+Previous: [Liquidity ladder bucket](liquidity-ladder.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-treasury_liquidity.md)
+
 Your own regulatory ratio data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `TLQRT` · kind `regulatory-ratio` · pack `treasury_liquidity` · module `treasury_liquidity`.
 
 ## 1. What the data is
@@ -219,3 +223,5 @@ schtasks /Create /F /TN "Drishti load regulatory-ratio" /SC WEEKLY /D MON,TUE,WE
 | Upload refuses: required fields missing | a line lacks `RATIO_ID`, `AS_OF_DATE`, `RATIO_NAME`, `NUMERATOR_USD`, `DENOMINATOR_USD`, `RATIO_PCT`, `MINIMUM_PCT`, `STATUS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Liquidity ladder bucket](liquidity-ladder.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-treasury_liquidity.md)

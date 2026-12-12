@@ -17,6 +17,10 @@
 
 # Bring your data: Time zone (`time-zone`)
 
+[Index](README.md) › [Geography](pack-geography.md) › Time zone
+
+Previous: [Postal area](postal-area.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-geography.md)
+
 Your own time zone data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `GEOZ` · kind `time-zone` · pack `geography` · module `geography`.
 
 ## 1. What the data is
@@ -217,3 +221,5 @@ schtasks /Create /F /TN "Drishti load time-zone" /SC WEEKLY /D MON,TUE,WED,THU,F
 | Upload refuses: required fields missing | a line lacks `TZ_NAME`, `COUNTRY_ISO2_LIST`, `STD_OFFSET_MIN`, `TZDB_VERSION`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Postal area](postal-area.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-geography.md)

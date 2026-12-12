@@ -17,6 +17,10 @@
 
 # Bring your data: An arm of a study with its interventions (`arm`)
 
+[Index](README.md) › [Clinical trials](pack-clinical_trials.md) › An arm of a study with its interventions
+
+Previous: none (first kind of the pack) · Next: [Enrolment count per site and date (sponsor supplied)](enrolment.md) · [All kinds of the pack](pack-clinical_trials.md)
+
 Your own an arm of a study with its interventions data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `CTAR` · kind `arm` · pack `clinical_trials` · module `clinical_trials`.
 
 ## 1. What the data is
@@ -221,3 +225,5 @@ schtasks /Create /F /TN "Drishti load arm" /SC WEEKLY /D MON,TUE,WED,THU,FRI /ST
 | Upload refuses: required fields missing | a line lacks `ARM_ID`, `NCT_ID`, `ARM_LABEL`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: none (first kind of the pack) · Next: [Enrolment count per site and date (sponsor supplied)](enrolment.md) · [All kinds of the pack](pack-clinical_trials.md)

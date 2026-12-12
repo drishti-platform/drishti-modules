@@ -17,6 +17,10 @@
 
 # Bring your data: Credit facility (`credit-facility`)
 
+[Index](README.md) › [Credit portfolio](pack-credit_portfolio.md) › Credit facility
+
+Previous: [Credit collateral](credit-collateral.md) · Next: [Credit obligor](credit-obligor.md) · [All kinds of the pack](pack-credit_portfolio.md)
+
 Your own credit facility data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `CRPFC` · kind `credit-facility` · pack `credit_portfolio` · module `credit_portfolio`.
 
 ## 1. What the data is
@@ -219,3 +223,5 @@ schtasks /Create /F /TN "Drishti load credit-facility" /SC WEEKLY /D MON,TUE,WED
 | Upload refuses: required fields missing | a line lacks `FACILITY_ID`, `OBLIGOR_ID`, `FACILITY_TYPE`, `CURRENCY`, `COMMITMENT`, `ORIGINATION_DATE`, `MATURITY_DATE`, `STATUS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Credit collateral](credit-collateral.md) · Next: [Credit obligor](credit-obligor.md) · [All kinds of the pack](pack-credit_portfolio.md)

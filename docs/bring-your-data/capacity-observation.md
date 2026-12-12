@@ -17,6 +17,10 @@
 
 # Bring your data: Capacity observation (`capacity-observation`)
 
+[Index](README.md) › [IT operations](pack-it_operations.md) › Capacity observation
+
+Previous: none (first kind of the pack) · Next: [Capacity plan](capacity-plan.md) · [All kinds of the pack](pack-it_operations.md)
+
 Your own capacity observation data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `CAPO` · kind `capacity-observation` · pack `it_operations` · module `it_operations`.
 
 ## 1. What the data is
@@ -219,3 +223,5 @@ schtasks /Create /F /TN "Drishti load capacity-observation" /SC WEEKLY /D MON,TU
 | Upload refuses: required fields missing | a line lacks `ROW_ID`, `INSTALL_ID`, `NODE_ID`, `RESOURCE`, `TS_UTC`, `USED`, `UNIT`, `business_date` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: none (first kind of the pack) · Next: [Capacity plan](capacity-plan.md) · [All kinds of the pack](pack-it_operations.md)

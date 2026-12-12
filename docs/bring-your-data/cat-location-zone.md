@@ -17,6 +17,10 @@
 
 # Bring your data: Location zone (`cat-location-zone`)
 
+[Index](README.md) › [Catastrophe exposure](pack-cat_exposure.md) › Location zone
+
+Previous: [Catastrophe event](cat-event.md) · Next: [Insured location](cat-location.md) · [All kinds of the pack](pack-cat_exposure.md)
+
 Your own location zone data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `CATLZ` · kind `cat-location-zone` · pack `cat_exposure` · module `cat_exposure`.
 
 ## 1. What the data is
@@ -217,3 +221,5 @@ schtasks /Create /F /TN "Drishti load cat-location-zone" /SC WEEKLY /D MON,TUE,W
 | Upload refuses: required fields missing | a line lacks `ASSIGNMENT_ID`, `LOCATION_ID`, `ZONE_ID`, `PERIL`, `ASSIGNED_BY`, `GEOCODE_QUALITY`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Catastrophe event](cat-event.md) · Next: [Insured location](cat-location.md) · [All kinds of the pack](pack-cat_exposure.md)

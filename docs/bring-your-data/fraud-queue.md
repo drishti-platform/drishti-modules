@@ -17,6 +17,10 @@
 
 # Bring your data: Investigator queue (`fraud-queue`)
 
+[Index](README.md) › [Fraud](pack-fraud.md) › Investigator queue
+
+Previous: [Fraud loss](fraud-loss.md) · Next: [Rule hit](fraud-rule-hit.md) · [All kinds of the pack](pack-fraud.md)
+
 Your own investigator queue data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `FRDQU` · kind `fraud-queue` · pack `fraud` · module `fraud`.
 
 ## 1. What the data is
@@ -217,3 +221,5 @@ schtasks /Create /F /TN "Drishti load fraud-queue" /SC WEEKLY /D MON,TUE,WED,THU
 | Upload refuses: required fields missing | a line lacks `QUEUE_ID`, `NAME`, `TEAM`, `SKILL`, `SLA_MINUTES`, `ANALYST_COUNT`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Fraud loss](fraud-loss.md) · Next: [Rule hit](fraud-rule-hit.md) · [All kinds of the pack](pack-fraud.md)

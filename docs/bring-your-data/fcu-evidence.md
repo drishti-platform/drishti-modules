@@ -17,6 +17,10 @@
 
 # Bring your data: Evidence item (`fcu-evidence`)
 
+[Index](README.md) › [Financial crime unit](pack-fcu.md) › Evidence item
+
+Previous: [Entity link](fcu-entity-link.md) · Next: [Investigation](fcu-investigation.md) · [All kinds of the pack](pack-fcu.md)
+
 Your own evidence item data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `FCUEV` · kind `fcu-evidence` · pack `fcu` · module `fcu`.
 
 ## 1. What the data is
@@ -221,3 +225,5 @@ schtasks /Create /F /TN "Drishti load fcu-evidence" /SC WEEKLY /D MON,TUE,WED,TH
 | Upload refuses: required fields missing | a line lacks `EVIDENCE_ID`, `INVESTIGATION_ID`, `EVIDENCE_TYPE`, `DESCRIPTION`, `COLLECTED_AT`, `COLLECTED_BY`, `CUSTODIAN`, `SHA256`, `STORAGE_REF`, `STATUS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Entity link](fcu-entity-link.md) · Next: [Investigation](fcu-investigation.md) · [All kinds of the pack](pack-fcu.md)

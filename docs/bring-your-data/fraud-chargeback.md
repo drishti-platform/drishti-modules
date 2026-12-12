@@ -17,6 +17,10 @@
 
 # Bring your data: Chargeback (`fraud-chargeback`)
 
+[Index](README.md) › [Fraud](pack-fraud.md) › Chargeback
+
+Previous: [Fraud alert](fraud-alert.md) · Next: [Fraud event](fraud-event.md) · [All kinds of the pack](pack-fraud.md)
+
 Your own chargeback data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `FRDCB` · kind `fraud-chargeback` · pack `fraud` · module `fraud`.
 
 ## 1. What the data is
@@ -218,3 +222,5 @@ schtasks /Create /F /TN "Drishti load fraud-chargeback" /SC WEEKLY /D MON,TUE,WE
 | Upload refuses: required fields missing | a line lacks `CHARGEBACK_ID`, `EVENT_ID`, `REASON_CODE`, `RECEIVED_ON`, `AMOUNT_USD`, `STATUS`, `DEADLINE_DATE`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Fraud alert](fraud-alert.md) · Next: [Fraud event](fraud-event.md) · [All kinds of the pack](pack-fraud.md)

@@ -17,6 +17,10 @@
 
 # Bring your data: Mix share (`mix-share`)
 
+[Index](README.md) › [Energy analytics](pack-energy_analytics_py.md) › Mix share
+
+Previous: [Load price fit](load-price-fit.md) · Next: [Price duration](price-duration.md) · [All kinds of the pack](pack-energy_analytics_py.md)
+
 Your own mix share data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `MIXSH` · kind `mix-share` · pack `energy_analytics_py` · module `energy_analytics_py`.
 
 ## 1. What the data is
@@ -221,3 +225,5 @@ schtasks /Create /F /TN "Drishti load mix-share" /SC WEEKLY /D MON,TUE,WED,THU,F
 | Upload refuses: required fields missing | a line lacks `MIX_ID`, `AREA_ID`, `DELIVERY_DATE`, `FUEL`, `GENERATION_MWH`, `HOURS`, `IS_LOW_CARBON`, `SHARE_PCT`, `AREA_LOW_CARBON_SHARE_PCT`, `AREA_TOTAL_MWH`, `METHOD`, `INPUTS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Load price fit](load-price-fit.md) · Next: [Price duration](price-duration.md) · [All kinds of the pack](pack-energy_analytics_py.md)

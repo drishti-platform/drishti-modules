@@ -17,6 +17,10 @@
 
 # Bring your data: Payment (`payment`)
 
+[Index](README.md) › [Payments](pack-payments.md) › Payment
+
+Previous: [Payment settlement](payment-settlement.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-payments.md)
+
 Your own payment data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `PAYPM` · kind `payment` · pack `payments` · module `payments`.
 
 ## 1. What the data is
@@ -228,3 +232,5 @@ schtasks /Create /F /TN "Drishti load payment" /SC WEEKLY /D MON,TUE,WED,THU,FRI
 | Upload refuses: required fields missing | a line lacks `PAYMENT_ID`, `RAIL`, `DIRECTION`, `STATUS`, `AMOUNT`, `CURRENCY`, `AMOUNT_USD`, `ORIGINATOR_NAME`, `BENEFICIARY_NAME`, `ORIGIN_COUNTRY`, `DEST_COUNTRY`, `CHANNEL`, `INITIATED_AT`, `CUTOFF_ID`, `FRAUD_FLAG`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Payment settlement](payment-settlement.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-payments.md)

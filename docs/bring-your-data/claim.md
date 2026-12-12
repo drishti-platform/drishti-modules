@@ -17,6 +17,10 @@
 
 # Bring your data: A claim as reported (`claim`)
 
+[Index](README.md) › [Insurance](pack-insurance.md) › A claim as reported
+
+Previous: [A payment or reserve movement on a claim](claim-movement.md) · Next: [A covered risk or location on a policy](exposure.md) · [All kinds of the pack](pack-insurance.md)
+
 Your own a claim as reported data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `INCL` · kind `claim` · pack `insurance` · module `insurance`.
 
 ## 1. What the data is
@@ -226,3 +230,5 @@ schtasks /Create /F /TN "Drishti load claim" /SC WEEKLY /D MON,TUE,WED,THU,FRI /
 | Upload refuses: required fields missing | a line lacks `CLAIM_ID`, `CLAIM_NO`, `POLICY_NO`, `LOSS_DATE`, `REPORTED_DATE`, `STATUS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [A payment or reserve movement on a claim](claim-movement.md) · Next: [A covered risk or location on a policy](exposure.md) · [All kinds of the pack](pack-insurance.md)

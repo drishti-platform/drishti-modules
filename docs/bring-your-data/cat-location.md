@@ -17,6 +17,10 @@
 
 # Bring your data: Insured location (`cat-location`)
 
+[Index](README.md) › [Catastrophe exposure](pack-cat_exposure.md) › Insured location
+
+Previous: [Location zone](cat-location-zone.md) · Next: [Model loss](cat-model-loss.md) · [All kinds of the pack](pack-cat_exposure.md)
+
 Your own insured location data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `CATLC` · kind `cat-location` · pack `cat_exposure` · module `cat_exposure`.
 
 ## 1. What the data is
@@ -223,3 +227,5 @@ schtasks /Create /F /TN "Drishti load cat-location" /SC WEEKLY /D MON,TUE,WED,TH
 | Upload refuses: required fields missing | a line lacks `LOCATION_ID`, `POLICY_ID`, `LOCATION_NAME`, `COUNTRY_ISO2`, `ADMIN1_ISO`, `LAT`, `LON`, `OCCUPANCY`, `CONSTRUCTION`, `YEAR_BUILT`, `STOREYS`, `TIV_USD`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Location zone](cat-location-zone.md) · Next: [Model loss](cat-model-loss.md) · [All kinds of the pack](pack-cat_exposure.md)

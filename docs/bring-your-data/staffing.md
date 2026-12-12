@@ -17,6 +17,10 @@
 
 # Bring your data: Staff on duty per ward and shift (`staffing`)
 
+[Index](README.md) › [Hospital operations](pack-hospital_operations.md) › Staff on duty per ward and shift
+
+Previous: [A hospital or site](facility.md) · Next: [A scheduled theatre session](theatre-session.md) · [All kinds of the pack](pack-hospital_operations.md)
+
 Your own staff on duty per ward and shift data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `HOSF` · kind `staffing` · pack `hospital_operations` · module `hospital_operations`.
 
 ## 1. What the data is
@@ -223,3 +227,5 @@ schtasks /Create /F /TN "Drishti load staffing" /SC WEEKLY /D MON,TUE,WED,THU,FR
 | Upload refuses: required fields missing | a line lacks `STAFFING_ID`, `WARD_ID`, `SHIFT_DATE`, `SHIFT`, `ROLE_GROUP`, `PLANNED_FTE`, `ACTUAL_FTE`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [A hospital or site](facility.md) · Next: [A scheduled theatre session](theatre-session.md) · [All kinds of the pack](pack-hospital_operations.md)
