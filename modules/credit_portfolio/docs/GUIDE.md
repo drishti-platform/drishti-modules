@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/credit
 **Command line:**
 
 ```
-python tools/drishti.py module install --file credit_portfolio-0.1.0.dmod
+python tools/drishti.py module add credit_portfolio-0.1.0.dmod --reason "add credit_portfolio"
 python tools/drishti.py module list
 ```
 
@@ -158,4 +158,4 @@ GET /m/credit_portfolio/api/credit-obligor/{id}      ->  /api/v1/views/credit-ob
 
 ## Landing page
 
-`module.yaml` carries `landing: home:credit_portfolio`. UI: pick `credit_portfolio` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module credit_portfolio`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module credit_portfolio` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:credit_portfolio`. UI: pick `credit_portfolio` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module credit_portfolio`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module credit_portfolio` says why. The framework reads `landing:` and checks it (conformance C17).

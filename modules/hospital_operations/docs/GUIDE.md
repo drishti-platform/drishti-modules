@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/hospital
 **From the command line:**
 
 ```
-python tools/drishti.py module install --file hospital_operations-0.1.0.dmod
+python tools/drishti.py module add hospital_operations-0.1.0.dmod --reason "add hospital_operations"
 python tools/drishti.py module list
 ```
 
@@ -150,7 +150,7 @@ Example: `curl -H "Authorization: Bearer $TOKEN" "$SERVER/api/v1/views/facility/
 
 If a screen says "hospital.facility not found for date ...", the lake is not bound or no data exists on or before that date: run `verify`, then check the binding map. The module never invents data; a missing figure is reported as missing, with the data and attributes that were not found. Figures that would need a model are shown only as supplied.
 
-## Landing page (read from i9f)
+## Landing page
 
 `module.yaml` carries `landing: home:hospital_operations`.
 

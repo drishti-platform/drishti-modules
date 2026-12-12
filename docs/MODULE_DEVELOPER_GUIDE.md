@@ -1,7 +1,7 @@
 ---
 title: Module Developer Guide
 audience: developers who create, check and deploy a Drishti module
-summary: "From an empty folder to a module running in a Drishti install: layout, manifest, data, BI, UI, commands, Python, documents, checks C1 to C15, deploy, test, release, troubleshooting, with one worked example"
+summary: "From an empty folder to a module running in a Drishti install: layout, manifest, data, BI, UI, commands, Python, documents, checks C1 to C18, deploy, test, release, troubleshooting, with one worked example"
 ---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
@@ -15,18 +15,14 @@ summary: "From an empty folder to a module running in a Drishti install: layout,
 -->
 # Module Developer Guide
 
-You read this guide once, then you can **create a module, check it and deploy it** into a Drishti install. Every command and key below was
-read from the framework's code or documents (named in each chapter) or was run for this guide. Where something was **run**, it says so;
-where it is **verified against a document only**, it says that; where the framework does not do it yet, it says **planned (i9f)**.
-
-> **What was run for this guide.** The worked example (chapter 16) was created with this repository's generator, the unstaged manifest was refused by the SDK's verifier (the
-> refusal texts in chapters 4 and 15 are real), and the example was staged, packed and checked with `mvn verify` against the SDK `2.9.11.i9f` on the layout before the folder standard.
-> **Not run since the folder standard and the underscore ids:** that Maven build (it is queued for after the i9e drill), any server, console or deploy. The generators, the layout guard
-> and the pytest suites of the repository run and pass. The deploy chapter (12) is *verified against the framework's deployment, operations and admin guides; to be walked on a server in i9f.*
+You read this guide once, then you can **create a module, check it and deploy it** into a Drishti install. Every key and command below was read from the
+framework's code (`DmodManifest`, `ModuleConformance`, `ModuleCli`) and the output of `python tools/drishti.py module --help` of the release this guide goes with, and the
+generators of this repository were run on the worked example. The Maven build and the conformance checks run through `tools/conformance.py`; the deploy chapter (12) is
+the procedure of the framework's deployment, operations and admin guides.
 
 Contents: 1 What a module is · 2 Prepare your environment · 3 Naming · 4 Create a module · 5 Data · 6 BI · 7 UI · 8 Commands ·
 9 Pure-Python modules · 10 Documents every module needs · 11 Build, pack and check · 12 Deploy into an install · 13 Test · 14 Release ·
-15 Troubleshooting · 16 Worked example: `book_library` · 17 Gaps found in the framework documents.
+15 Troubleshooting · 16 Worked example: `book_library`.
 
 Ten-step short form: [QUICKSTART.md](QUICKSTART.md). The files of the example, complete: [EXAMPLE_BOOK_LIBRARY_FILES.md](EXAMPLE_BOOK_LIBRARY_FILES.md) and
 `examples/book_library/`.
@@ -45,7 +41,7 @@ restarting; it is removed by taking the file out. The framework (the kernel) nev
 |---|---|---|---|
 | **Content module** | YAML, data, docs only: pack (kinds, contracts, Sutras), lake form, lens, Home, BI, console plugin, glossary, a CLI group file | `geography`, `energy_markets`, `book_library` | no module code on the server; the kernel draws the pages and the connector reads the data |
 | **Module with Java** | the above plus `java/<project>/` (a Maven project): the `DrishtiModule` entry class, REST controllers, engines, `KindProvider`s | the framework's stock `market_data` | its own class loader in the server; manifest section `java:` |
-| **Module with Python** | the above plus Python packages the kernel's worker pool runs (`python:` section: vendored pure-Python wheels only) or, today, a worker the operator or a schedule starts | `energy_analytics_py` | see chapter 9 |
+| **Module with Python** | the above plus Python packages the kernel's worker pool runs (`python:` section: vendored pure-Python wheels only) | `energy_analytics_py` | see chapter 9 |
 
 Most modules are content modules. Start there: a module with no code can still have its own lens, Home page, BI models, words and help.
 
@@ -88,15 +84,15 @@ Nothing here is installed for you: the setup tools check and print the command, 
 | **JDK 21** | Maven runs the framework's packer and verifier with *the Java that runs Maven*, so run Maven on a JDK 21 (`JAVA_HOME`); the parent compiles with `release 21`. |
 | **The Module SDK** | A folder `<Drishti home>/sdk/` made from a framework checkout or release: `python3 tools/drishti.py build sdk` (options `--java-home DIR`, `--offline`, `--dry-run`). It holds `repo/` (a Maven file repository: the kernel API, `drishti-module-parent`, the archetype), `settings.xml` (that repository by absolute path) and `schemas/`. Maven runs `package`, never `install`. |
 | **The server jar** | `<Drishti home>/lib/drishti-server-<version>-exec.jar`: the packer and the verifier are its `module` command. Version = the SDK's version. |
-| **`sdk.pin`** | One line in this repository (today `2.9.11.i9f`): the framework version every module here builds against. A module's `pom.xml` names `drishti-module-parent` at exactly this version. A module of your own repository pins its own. |
+| **`sdk.pin`** | One line in this repository (the file holds the value): the SDK version every module here builds against. A module's `pom.xml` names `drishti-module-parent` at exactly this version. A module of your own repository pins its own. |
 | **Maven** | `mvn` 3.9+. Use **your own Maven repository folder**, never the user default one: `export MAVEN_OPTS="-Dmaven.repo.local=<your own Maven repository folder>"`. The parent's plugins (`exec-maven-plugin`, `flatten-maven-plugin`, `maven-compiler-plugin`, `maven-surefire-plugin`, `maven-jar-plugin`) come from your own repository or mirror, not from the SDK; once they are in it, `mvn -o` works offline. |
 | **`drishti.home`** | Only as `-Ddrishti.home=<Drishti home>` on the Maven command line. The parent never reads an environment variable for it, so a build never reads another install. |
-| **Python 3** | The interpreter your install names. The generators of this repository need only the standard library. To run a module's CLI group (`drishti.py <group> ...`) the interpreter that runs `tools/drishti.py` needs the **Drishti Lake wheel** (`drishti_lake`, pinned in `lib/lake-wheel.pin`, today 0.9.4). |
+| **Python 3** | The interpreter your install names. The generators of this repository need only the standard library. To run a module's CLI group (`drishti.py <group> ...`) the interpreter that runs `tools/drishti.py` needs the **Drishti Lake wheel** (`drishti_lake`, pinned in `lib/lake-wheel.pin`, the version `lib/lake-wheel.pin` names). |
 | **Lake wheel** | Build it once: `uv build --wheel drishti-lake/python --out-dir <Drishti home>/lib/wheels` from a Lake checkout at the tag the pin names, or take it from a release bundle; `python tools/lake/lakewheel.py` checks it. A pure-Python wheel can sit first on `PYTHONPATH` without being installed. |
 | **No auto-install** | `drishti.py setup` checks and prints the pip command; you run it. A module never installs a library: its `check` command prints what is missing and the command (chapter 9). No `.venv` is created for you, no public registry is used for shipped dependencies. |
 
 Check the toolchain (verified against `KERNEL_AND_MODULES.md` section 8.1 and `DEVELOPER_GUIDE.md` section 1.6; the SDK folder and jar of
-`2.9.11.i9f` were used in the run for this guide):
+the version named in `sdk.pin` were used in the run for this guide):
 
 ```bash
 export JAVA_HOME=<JDK 21 folder>
@@ -115,8 +111,7 @@ java -jar $DRISHTI_HOME/lib/drishti-server-*-exec.jar module      # prints the u
 
 A module id (`id:` in `module.yaml`, the folder, the class-loader name, the REST prefix `/m/<id>/`, the Maven `artifactId`) matches `^(?=.*[a-z])[a-z0-9_]{1,64}$`: lower case
 letters, digits and underscores, at least one letter (lower case only, for case-insensitive file systems). A pure-Python module's id ends in `_py`; no other id does. Examples:
-`book_library`, `energy_markets`, `energy_analytics_py`. The rule is the framework's one validator, `ModuleIds`, shared by the manifest check (V1) and the folder names; an SDK built
-before the framework's i9e head refuses an underscore (`id must be lower-case letters, digits and dashes`), so build the SDK from the head named in `sdk.pin` or later (section 2).
+`book_library`, `energy_markets`, `energy_analytics_py`. The rule is the framework's one validator, `ModuleIds`, shared by the manifest check (V1) and the folder names;
 The layout guard (`tools/test_module_layout.py`, rule L01) holds this repository to the underscore form.
 
 Names that must be code names follow the id: the Java package is `com.ash.drishtiplatform.modules.<id>`, the CLI file `cli/<id>_cli.py`, the pytest files `tests/test_<id>_<topic>.py`.
@@ -156,7 +151,7 @@ The **domain** (`domain:`) is separate from the id: `book_library` has domain `l
 | **The framework archetype** | a module with a Java part | `mvn -s <home>/sdk/settings.xml archetype:generate -DarchetypeGroupId=com.ash.drishtiplatform.framework -DarchetypeArtifactId=drishti-module-archetype -DarchetypeVersion=<sdk.pin> -DarchetypeRepository=file://<home>/sdk/repo -DgroupId=com.example.greet -DartifactId=greet -Dpackage=com.example.greet` (`DEVELOPER_GUIDE.md` section 1.6). It makes the one layout with `java/<artifactId>/`, a sample kind, page, guide and tests; `mvn verify` is green on the first run. |
 | **By hand** | when you want full control | make the folders of section 4.2 and write the files; keep the layout names exact and run `python tools/test_module_layout.py --report`: the module passes with no allowance. |
 
-`tools/modules.py new <id>` (one command to scaffold) is in the plan of this repository and **not built**.
+There is no one-command scaffold in this repository: use the generator, the archetype or the by-hand layout.
 
 ### 4.2 The module layout
 
@@ -173,13 +168,15 @@ The manifest is read by `DmodManifest`: **an unknown top-level key refuses the w
 | `id`, `version`, `title`, `about`, `domain` | yes | identity (section 3); semver; words for Admin and Help | `id: book_library` |
 | `publisher` | yes | `{id, name, contact}` | `publisher: {id: example, name: Example Publisher}` |
 | `licence.feature` | yes | the licence feature that unlocks it; `limits:` it understands | `licence: {feature: book_library}` |
+| `landing` | no (required from kernel API 1.0) | where the module opens: `home:<home id>`, `route:<route id>` or `sutra:<kind>`, one of its own package (check C17) | `landing: "home:book_library"` |
+| `family`, `standalone`, `language` | no | for the module catalogue: `family:` one lower-case word (`energy`, `cross-domain`); `standalone:` true when useful alone, false for an add-on; `language:` `java`, `python` or `none` (an id ending `_py` is `python`, and only it) | `language: none` |
 | `kernel`, `rachana`, `contracts`, `plugin-api`, `elements` | yes | version ranges it was built for (V3 checks those the host knows) | `kernel: ">=0.2 <1.0"`, `elements: ">=3.6 <4"` |
 | `origin` | no | `first-party` or `third-party` (default). First-party is *claimed*, then verified against the install's `first-party.yaml`; a claim that does not verify loads as third-party | `origin: third-party` |
 | `requires` | no | other modules with ranges; `optional:` ones used when present | `requires: {geography: ">=0.1 <1", optional: {market_data: ">=1.0 <2"}}` |
 | `conflicts` | no | modules it cannot run beside | `conflicts: [old-library]` |
 | `provides.kinds` | no | the kinds it owns, by pack | `provides: {kinds: {book_library: [book, loan]}}` |
 | `packs` | no | `folder:` and `list:` | `packs: {folder: packs, list: [book_library]}` |
-| `data.needs` | no | the kinds it reads, with contract ranges | `data: {needs: data/needs.yaml}` |
+| `data.needs`, `data.sources` | no | the kinds it reads, with contract ranges; where its data comes from (`public`, `customer`, `synthetic`) | `data: {needs: data/needs.yaml, sources: [synthetic]}` |
 | `console` | no | `plugin:`, `pivot-presets:`, `handlers:`, `elements:` | `console: {plugin: console/plugin.yaml, pivot-presets: console/pivot-presets.yaml}` |
 | `functions` | no | its command words (`word:`), inline; the same words head `functions.yaml` (chapter 8) | `functions: [{word: LIBBK}]` |
 | `lenses`, `home` | no | lens file; `home: {home: <id>, file: homes/<id>.home.yaml}` | see the example |
@@ -188,25 +185,21 @@ The manifest is read by `DmodManifest`: **an unknown top-level key refuses the w
 | `api` | no | `prefix:` (REST namespace), `tokens:` | `api: {prefix: library}` |
 | `java` | no | `jars:`, `lib:`, `entry:` (the `DrishtiModule` class), `spring:`, `exports:`, `native:` | `java: {jars: [acme.jar], entry: com.example.Acme}` |
 | `python` | no | `version`, `path`, `wheels`, `requires`, `engines`, `pool` (chapter 9) | `python: {version: "3.10", engines: [pkg.mod:Cls]}` |
-| `compute`, `feeds`, `bi`, `settings`, `events`, `parts`, `resources`, `health`, `blotters`, `dataload`, `connectors`, `mappings`, `sections`, `kernel-internals`, `kernel-build` | no | engines, feed definitions, BI folders, settings schema and defaults, events, placement parts and resource classes, expected memory (`resources: {memory-mb: 64}`), health checks, ... (`KERNEL_AND_MODULES.md` section 3.3) | |
+| `feeds` | no | one key, `refresh`: the scheduled refresh of the module's computed kinds (`schedule: {at, days}`, `kinds`, `enabled`); any other key under `feeds` is refused; check C18 | `feeds: {refresh: {schedule: {at: "06:30", days: weekdays}}}` |
+| `compute`, `bi`, `settings`, `events`, `parts`, `resources`, `health`, `blotters`, `dataload`, `connectors`, `mappings`, `sections`, `kernel-internals`, `kernel-build` | no | engines, feed definitions, BI folders, settings schema and defaults, events, placement parts and resource classes, expected memory (`resources: {memory-mb: 64}`), health checks, ... (`KERNEL_AND_MODULES.md` section 3.3) | |
 | `taint` | never | set by the kernel; a manifest that has it is refused | |
 
-**The key the pinned SDK refuses today: `landing:`.** The owner decided (2026-12-06) that every module declares a landing page; the framework's manifest parser does not accept
-the key yet (**planned (i9f)**). The refusal, as the SDK's verifier prints it:
+**`landing:`.** Every module declares the page that opens first (`module <id>` and the module switcher open it). The value is `home:<home id>`, `route:<route id>` or
+`sutra:<kind>` and names something **of the module's own package**: a Home it ships, a route of its console plugin or a kind it provides; never another module or the kernel
+(check C17). A manifest without it passes until the kernel API 1.0, where it is required. A malformed value is refused at the read (V1):
 
 ```
-refused: .../module.yaml: module.yaml: unknown field `landing`
+refused: .../module.yaml: `landing` is home:<id>, route:<id> or sutra:<kind> (found ...)
 ```
 
-How this repository handles it, until i9f:
-
-1. The committed `module.yaml` **keeps** `landing: "home:<id>"` (one line, anywhere) because it is the owner's required declaration and the framework will read it.
-2. Before `pack` and `verify`, a **staged copy** of the module folder is made without that line (command in section 11.1). The package and the conformance run use the
-   staged copy; the committed file is never changed.
-3. There is no `commands:`, `calc:` or `genui:` key and no `calc/` or `genui/` folder: the module's commands, calc functions, engines and GenUI tool suggestions are the one
-   catalogue `functions.yaml` at the module's top (chapter 8).
-4. A module that **requires another module** is staged without the hard `requires:` too when the SDK jar in use loads one module at a time;
-   the jar of the lane used here installs the required modules from the packages beside the one checked (or `--with`), so the requirement can stay.
+There is no `commands:`, `calc:` or `genui:` key and no `calc/` or `genui/` folder: the module's commands, calc functions, engines and GenUI tool suggestions are the one
+catalogue `functions.yaml` at the module's top (chapter 8). A module that **requires another module** is checked with the required package beside it (`--with`,
+`--modules-path`, section 11.2); `tools/conformance.py` does that for the modules of this repository.
 
 Order of keys does not matter. **Never** set `taint`; **never** list a key from a newer framework.
 
@@ -301,8 +294,8 @@ attribute, `javascript:` URL or remote origin (C5). Vendored libraries are the c
 - **Home** (`homes/<home>.home.yaml` and `<home>.measures.yaml`): the page that opens first. The `.home.yaml` names the `layout` (areas and panels such as `health`,
   `exceptions`, `table-days`, `load-log`); the `.measures.yaml` names the KPIs, exceptions and the words the page links to. Home panels built from the platform's own
   measures (table freshness, loads, what needs you) work with no code; domain panels are added later.
-- **Landing page.** `landing: "home:<home>"` in `module.yaml` names what opens first for `module <id>` and the module switcher (**planned (i9f)**: the framework reads
-  the key from i9f; until then it is staged out, section 4.3). **No Home command word:** the Home opens by landing; a word declared in `functions:` must have a route (section 15, C11).
+- **Landing page.** `landing: "home:<home>"` in `module.yaml` names what opens first for `module <id>` and the module switcher (check C17 holds it to the module's own package).
+  **No Home command word:** the Home opens by landing; a word declared in `functions:` must have a route (section 15, C11).
 
 ### 7.3 Console parts: `console/plugin.yaml` (format 2)
 
@@ -355,8 +348,8 @@ Every module **exposes and documents** its commands (owner, 2026-12-06): a modul
 `<!-- commands:begin ... -->` and `<!-- commands:end -->` and are written from `functions.yaml` by `python tools/functions_doc.py <id>` (the README gets the surface table, the function,
 engine and tool tables; the GUIDE the function and engine tables). Your own examples go outside the markers. `functions_doc.py --check` (run by the layout guard, rule L14, and by
 `tools/test_functions_doc.py`) fails when code, catalogue and docs differ; `tools/test_no_declared_gaps.py` fails when a declared word, function, command or tool has no code or no test.
-The commands are discoverable at runtime through help, `module <id> commands` and the command catalogue (**planned (i9f)**: the kernel reads the file form `functions: functions.yaml` and the
-catalogue's sections).
+The commands are discoverable at runtime through help, the command catalogue and `GET /api/v1/modules/{id}/commands` (the words as the person may use them; refused when the person is not entitled
+to the module). The kernel reads `functions: functions.yaml` (the file form) and the catalogue's sections `functions`, `pivot-words`, `cli`, `api`, `calc`, `engines`, `tools`; an unknown section is refused (V6).
 
 ---
 
@@ -385,12 +378,11 @@ The kernel probes the node's one Python (`drishti.python`) on every node where t
 missing or too old, printing the exact `pip install` command, which it never runs. Native-library threads (OpenMP, OpenBLAS, MKL, NumExpr, Polars) are capped at `pool.threads`
 (default 1) in the worker. `drishti.py doctor` and `setup` show each module's host libraries with the version found. Beside the manifest there is no `python/module-python.yaml` and no
 `python/requirements.txt` (the folder guard forbids them); `python -m energy_analytics check` reads `python.host-requires` and prints what is missing and the pip command to run yourself.
-Tests are pytest under the module's `tests/` (`tests/test_<id>_<topic>.py`, run from the repository root); the pool conformance run waits for the SDK pinned in `sdk.pin` to be rebuilt after the
-i9f drill. Naming: the id ends `_py` and the catalogue row carries `language: python`.
+Tests are pytest under the module's `tests/` (`tests/test_<id>_<topic>.py`, run from the repository root). Naming: the id ends `_py`, and `module.yaml` and the catalogue row carry `language: python`.
 
-### 9.2 The kernel's existing `python:` section and its limits
+### 9.2 The `python:` section and its limits
 
-The kernel **already** has a `python:` section (`PythonPart`; `KERNEL_AND_MODULES.md` sections 3.3 and 4.6): the module's Python runs in a kernel-supervised worker pool
+The kernel's `python:` section (`PythonPart`; `KERNEL_AND_MODULES.md` sections 3.3 and 4.6): the module's Python runs in a kernel-supervised worker pool
 `m-<id>`.
 
 ```yaml
@@ -405,13 +397,7 @@ python:
 
 Limits: no network and no pip at install time; **only vendored pure-Python wheels** (`py3-none-any`); a native or compiled file (`.so .pyd .dll .dylib .exe ...`) in the
 Python folders or a wheel is refused (V2, C9); an entry point needs its module and class. Libraries with native code (numpy, pandas, polars, scipy) therefore cannot be
-vendored today, which is why `energy_analytics_py` runs as a worker beside the server.
-
-### 9.3 What i9f adds (planned)
-
-`host-requires:` in the `python:` section: libraries the **install's** Python must provide, checked at install, the command printed, never installed. After that
-`energy_analytics_py` moves onto the `python:` section as an engine entry point. The Python SDK (API 1.0) gives module code a read-only view of the framework by
-construction. None of this exists yet; write a pure-Python module the worker way today.
+vendored; a module names them in `host-requires` (section 9.1) and uses the ones the node's own Python has.
 
 ---
 
@@ -445,18 +431,18 @@ version of `sdk.pin`), and it holds only the id and the version (`<packaging>pom
 |---|---|---|
 | `validate` | `module verify <folder> --manifest-only --id <artifactId> --version <version>` | the manifest parses, and the pom's id and version equal the manifest's |
 | `package` | `module pack <folder> --out target/dmod` | writes `target/dmod/<id>-<version>.dmod` and its `.sha256`; the same bytes on every run |
-| `verify` | `module verify target/dmod/<id>-<version>.dmod --conformance --project <folder>` | the package rules (V1 to V8) and the checks C1 to C15 |
+| `verify` | `module verify target/dmod/<id>-<version>.dmod --conformance --project <folder>` | the package rules (V1 to V8) and the checks C1 to C18 |
 
-Because the pinned SDK refuses `landing:` (section 4.3), the build runs on a **staged copy** that keeps the repository's shape (the module pom's parent is `../../pom.xml`). From the repository root:
+From the module's folder (the repository's shape: the module pom's parent is `../../pom.xml`):
 
 ```bash
 export JAVA_HOME=<JDK 21 folder>  MAVEN_OPTS="-Dmaven.repo.local=<your own Maven repository folder>"
-rm -rf stage && mkdir -p stage/modules && cp pom.xml stage/ && cp -r modules/<id> stage/modules/<id>
-find stage -name __pycache__ -prune -exec rm -rf {} +
-sed -i -e '/^landing:/d' stage/modules/<id>/module.yaml
-mvn -B -f stage/modules/<id>/pom.xml -s <Drishti home>/sdk/settings.xml verify -Ddrishti.home=<Drishti home>
-# result: stage/modules/<id>/target/dmod/<id>-<version>.dmod, then one line per check: "C1 No kernel internals: passed" ... C15
+mvn -B -f modules/<id>/pom.xml -s <Drishti home>/sdk/settings.xml verify -Ddrishti.home=<Drishti home>
+# result: modules/<id>/target/dmod/<id>-<version>.dmod, then one line per check: "C1 No kernel internals: passed" ... C18
 ```
+
+`python tools/conformance.py --home <Drishti home> [--m2 <maven repository>] [<id> ...]` does the same for several modules (none named: all of them) in a staged copy in a temporary folder, in dependency
+order, putting the packages a module `requires:` beside it; it never writes the repository, and it exits 0 only when every module passed.
 
 Heavy builds in our lanes go through `~/.cache/drishti-lanes/heavy.sh` with one Maven thread (`-T 1`).
 
@@ -465,18 +451,18 @@ Heavy builds in our lanes go through `~/.cache/drishti-lanes/heavy.sh` with one 
 The same two commands as the build, from the command line (`drishti.py module ...` runs the server jar's tool; `java -jar` runs it directly):
 
 ```bash
-java -jar <home>/lib/drishti-server-<version>-exec.jar module pack stage/modules/<id> --out dist
-java -jar <home>/lib/drishti-server-<version>-exec.jar module verify dist/<id>-<version>.dmod --conformance --project stage/modules/<id>
+java -jar <home>/lib/drishti-server-<version>-exec.jar module pack modules/<id> --out dist
+java -jar <home>/lib/drishti-server-<version>-exec.jar module verify dist/<id>-<version>.dmod --conformance --project modules/<id>
 java -jar <home>/lib/drishti-server-<version>-exec.jar module inspect dist/<id>-<version>.dmod      # what it is and holds; the hash list's verdict
 python3 tools/drishti.py module check dist/<id>-<version>.dmod                                   # = verify --conformance
 ```
 
 Set `DRISHTI_HOME` for `inspect` (it refuses to run without it). `pack` takes a folder, never a package; `verify` takes a package (a folder only with `--manifest-only`). Exit codes: 0 verified, 1 refused or a check failed, 2 usage.
-`--json` prints the verdict. **`--with <file.dmod>`** (repeat it or comma-separate) names more packages to take the modules that this one **requires** from; packages beside the
-checked one are always offered too. C11, C13 and C14 load the module into a runtime with its hard requirements installed (`optional:` ones are not), so a module that requires
+`--json` prints the verdict. **`--with <file.dmod>`** (repeatable) names more packages to take the modules that this one **requires** from, and **`--modules-path <folder>[,<folder>]`**
+names folders to look for them in (the list form of `drishti.modules.home`); packages beside the checked one are always offered too. A required module found nowhere is a failure that names it. C11, C13 and C14 load the module into a runtime with its hard requirements installed (`optional:` ones are not), so a module that requires
 `geography` is checked with `--with geography-0.1.0.dmod`.
 
-### 11.3 The checks C1 to C15
+### 11.3 The checks C1 to C18
 
 | Check | What it looks for | Typical fix |
 |---|---|---|
@@ -495,32 +481,35 @@ checked one are always offered too. C11, C13 and C14 load the module into a runt
 | **C13** Off means gone | switched off, every route of the module answers 404 and the module is no longer loaded | declare everything; no code-side registration |
 | **C14** Absent everywhere | after unloading nothing the module contributed is left and the class loader is collectable | stop threads and caches in `stop` |
 | **C15** No thread of its own | no `Thread`, executor or timer made by the module (Java code only) | take named executors from the kernel's `ModuleExecutors` |
+| **C16** Leaves nothing behind | no class parks something in a JDK-wide place that would keep its class loader after a remove: a shutdown hook, a JDBC driver, a system property, an MBean, `java.util.logging`, a `ThreadLocal` set and never removed | keep state in beans of the module's context; log through SLF4J; call `remove()` in a `finally` |
+| **C17** Landing resolves | `landing:` names a Home, a route of the console plugin or a kind of the module's own package | fix the value, or ship the Home, route or kind |
+| **C18** Feed refresh resolves | `feeds.refresh` names only kinds in `provides.kinds` that an engine of the package produces (`functions.yaml` `engines[].kind`); none when the module has no `feeds.refresh` | add the engine, or remove `feeds.refresh` |
 
-C1, C2 to C5, C12 and C15 look at code and console parts; a content module passes them with nothing to look at. A module with a hard `requires:` that is checked
+C1, C2 to C5, C12, C15 and C16 look at code and console parts; a content module passes them with nothing to look at. A module with a hard `requires:` that is checked
 without the required package beside it fails C11, C13 and C14 with "the module did not load".
 
 ---
 
 ## 12. Deploy into an install
 
-> **Verified against the deployment guides; to be walked on a server in i9f.** The text of this chapter is checked against `DEPLOYMENT_AND_QA_GUIDE.md`, `ADMIN_GUIDE.md`
-> section 22, `OPERATIONS_GUIDE.md`, `CLI_REFERENCE.md` (`module` commands) and the Banking application's `INSTALL.md` and `UPGRADE_FROM_SINGLE_INSTALL.md`. **No server was started
-> for this guide**, so none of these steps was executed for the example.
+> The text of this chapter follows `DEPLOYMENT_AND_QA_GUIDE.md`, `ADMIN_GUIDE.md` section 22, `OPERATIONS_GUIDE.md`, `CLI_REFERENCE.md` (`module` commands) and the Banking application's
+> `INSTALL.md`.
 
 ### 12.1 Where the `.dmod` goes (the plug-in slot)
 
-A module is a file and a restart. Today there is one place: the install's **modules folder**, `drishti.modules.home` of the settings file (environment
-`DRISHTI_MODULES_HOME`, default `<Drishti home>/modules`), holding one `<id>-<version>.dmod` per module. At start the server verifies each file (hash list, API ranges,
-licence, the fourteen-plus checks), unpacks it once under `<data folder>/cache/modules/<id>/<version>-<hash>/` and loads it in its own class loader. A file that fails is
-refused in words (Health and Admin, Modules) and the rest start. **Two versions of one module id are refused.**
+A module is a file in a modules folder. The server's modules folder is `drishti.modules.home` of the settings file (environment `DRISHTI_MODULES_HOME`, default
+`<Drishti home>/modules`): **one folder or a comma-joined list of absolute folders**, read in order, holding one `<id>-<version>.dmod` per module. At start the server verifies each file
+(hash list, API ranges, licence, the conformance checks), unpacks it once under `<data folder>/cache/modules/<id>/<version>-<hash>/` and loads it in its own class loader. A file that
+fails is refused in words (Health and Admin, Modules) and the rest start. **Two versions of one module id are refused.** `drishti.modules.added` (default `<data>/modules/added`) is the one
+folder the server itself may write: a module added from a file with `module add` is copied there, and deleted there when it is removed; it never carries a first-party list.
 
-An application keeps its own pieces beside the framework's: Banking installs its two `.dmod` files into `<framework>/modules` and its engine jars into `lib/engines`
-(`INSTALL.md`: `check`, `build`, `pack`, `install`); a `first-party.yaml` beside the packages lists the ids and hashes the framework trusts as its own. Strictly app-owned
-folders (list-valued `drishti.modules.home`, so an app never writes into the framework install) are **planned (i9f)**; until then the folder is shared.
+An application keeps its own pieces beside the framework's: its settings file names its own modules folder in the `drishti.modules.home` list, so an application never writes into the
+framework install (`CLI_REFERENCE.md`, the application installer; Banking: `INSTALL.md`). A `first-party.yaml` beside the packages lists the ids and hashes the framework trusts as its own.
 
 ```bash
 cp target/dmod/book_library-0.1.0.dmod <Drishti home>/modules/        # or: java -jar <home>/lib/drishti-server-<v>-exec.jar module install target/dmod --into <Drishti home>/modules
 python3 tools/drishti.py module list                                   # the .dmod files of the modules folder, from files; no server needed
+python3 tools/drishti.py module add book_library --reason "the library desk"   # on a running single-node server: add an available package without a restart
 ```
 
 `module install DMODS --into MODULES [--only ID,ID]` copies each package through a `.part` file and one replace, removes an older version of the same module and rewrites
@@ -555,10 +544,14 @@ drishti.modules.book_library.enabled=true            # on by default when the pa
 is refused with the reason. Publisher signing is not built. So for a module of your own: set `origin: third-party` (or leave it out), keep your own publisher id, and do **not**
 add it to `first-party.yaml`. Health and `module list --loaded` show the origin.
 
-### 12.4 Restart
+### 12.4 Add, remove, restart
 
-Installing, upgrading and removing take effect **at the next start** (`GET /api/v1/admin/modules` says `restartNeeded: true` until then). In a cluster the same file goes into
-every node's modules folder, one node restarted after the other. **Dynamic add and remove, per-user activation and the module switcher are planned (i9f).**
+Two ways. **Put the file in the folder and restart:** the way for a cluster (the same file into every node's modules folder, one node restarted after the other; `GET /api/v1/admin/modules`
+says `restartNeeded: true` until then). **Add or remove while the server runs** (single node): `python3 tools/drishti.py module add <id|file> --reason "..." [--entitle admins|everyone|role,role]`,
+`module remove <id> --reason "..."`, and `module status [<id>]` for the state on every node, the problems and the proposals waiting. It needs an administrator holding `modules:install`; on a
+production installation (`drishti.profile: production`, or `drishti.modules.four-eyes: on`) the add or remove is a proposal in the Approvals inbox that a second administrator approves; a cluster
+answers `409 DRS-1033`; a server with no module set service answers `503 DRS-1032` and nothing changes (`CLI_REFERENCE.md`, `ADMIN_GUIDE.md` section 22.4). A person switches a module in or out
+of their own set with the switcher, *My modules* or `MODULE <id> ON|OFF`.
 
 ### 12.5 Load its data
 
@@ -568,7 +561,7 @@ delta connector as shipped. On a running install the load is also Admin, Data lo
 ### 12.6 Verify in the console
 
 1. **Admin, Modules** lists `book_library 0.1.0`, origin, on, loaded (or the refusal and its reason); `python3 tools/drishti.py module list --loaded` says the same.
-2. The module's **lens** is offered, and its **landing** Home opens (today through the lens's Home; `module <id>` and the switcher come with i9f).
+2. The module's **lens** is offered, and its **landing** page opens from the module switcher and from `MODULE <id>`.
 3. Type a **word**: `LIBBK BK-00001` then `<GO>` opens the record page; `LIBBRN` opens the pivot preset.
 4. **Help** has the module's section (guide, tutorial, data guide) and the Knowledge group; `WHAT late fee` finds the glossary term.
 5. `python3 tools/drishti.py doctor --acceptance` asks the acceptance checks the loaded modules declare (`tests/<id>.acceptance.yaml`).
@@ -589,7 +582,7 @@ delta connector as shipped. On a running install the load is also Admin, Data lo
 |---|---|---|
 | **Data** | keys present and unique, enums, ranges, links, rules | `drishti.py <id> verify`; the generator checks its own sample against the contracts |
 | **Python package** | the worker's numbers by hand, the envelope, one end-to-end run | `python -m pytest` in the module's `python/` folder (pytest.ini: `testpaths = tests`); stdlib plus the libraries the module names |
-| **Package and conformance** | manifest, hash list, V1 to V8, C1 to C15 | `mvn verify` (section 11) |
+| **Package and conformance** | manifest, hash list, V1 to V8, C1 to C18 | `mvn verify` or `tools/conformance.py` (section 11) |
 | **Acceptance yaml** | the module is loaded; a word opens; a figure equals a golden figure | `tests/<id>.acceptance.yaml`, asked by `drishti.py doctor --acceptance` on a running install |
 | **Dev loop** | the kernel with this module only, on a free port, a data folder of its own | `python3 tools/drishti.py module run dist/<id>-<version>.dmod --port 18600 --dir <folder>` (`--dry-run` prints the command) |
 
@@ -603,10 +596,9 @@ acceptance:
 
 A fuller check names a word and a figure: `open: ["/go?q=LIBBK%20BK-00001"]`, `get: <endpoint>`, `expect: [{label: ..., field: ..., equals: ...}]` (the format Banking's acceptance file uses).
 
-**What full testing means** for a module: unit (data and package), conformance C1 to C15, the module installed on an **empty** Shell (and on each distribution that names it), the acceptance file,
+**What full testing means** for a module: unit (data and package), conformance C1 to C18, the module installed on an **empty** Shell (and on each distribution that names it), the acceptance file,
 a load of every kind into Delta and a read through the connector, the page walk (landing, every word, menus, Help, glossary), the module switched **off** (everything gone: 404) and **removed**
-(nothing left), two people with different row rules, and browser tests of its pages. Our modules have, so far, the data checks, the generator checks and C1 to C15; **nothing is yet tested against a
-running server** (their READMEs say so).
+(nothing left), two people with different row rules, and browser tests of its pages. The data checks, the generator checks and the conformance checks run without a server; the rest needs an install.
 
 ---
 
@@ -614,7 +606,7 @@ running server** (their READMEs say so).
 
 1. **Version.** Semantic: a kind removed or renamed is a major change. Change it in the one source, `module.yaml` (`version:`), and in the same commit the `pom.xml` `<version>`,
    the README front matter `version:` and the generator's specification; `--manifest-only --version` compares the manifest with the pom and refuses a mismatch.
-2. **Build and check:** section 11 on the staged copy; all fifteen checks pass.
+2. **Build and check:** section 11; all eighteen checks pass.
 3. **Catalogue row** (`catalogue.yaml`): `{id, family, state, version, use: shell|add-on, data: public|customer|synthetic|derived, requires: [...], optional: [...], language: python (only for pure-Python), about}`;
    `state` goes from `planned` through `documents` and `code-written` to `built` (and later released); while the file is hand-kept you edit the row, later it is generated from the released `module.yaml`.
 4. **Tag** `<id>/<version>`; the release asset is `<id>-<version>.dmod` with its SHA-256 (the `.sha256` `module pack` wrote). Applications and the Shell pin a **catalogue release** (the set of
@@ -632,14 +624,14 @@ and from the commits of this repository.
 
 | You see | Cause | Fix |
 |---|---|---|
-| `refused: ...module.yaml: unknown field `landing`` (or any key not in section 4.3) (*produced by the verifier for this guide*) | the pinned manifest parser knows no such key | stage a copy without `landing:` (section 11.1); the commands are `functions.yaml`, not a manifest key |
-| `` `id` must be lower-case letters, digits and dashes (found book_library) `` (*produced*) | the SDK in use was built before the framework's i9e head, which accepts underscores | rebuild the SDK from the head named in `sdk.pin` (section 2) |
+| `refused: ...module.yaml: unknown field ...` (any key not in section 4.3) | the manifest parser knows no such key; an unknown top-level key refuses the whole module | remove or rename it; the commands are `functions.yaml`, not a manifest key |
+| C17 ``landing: home:x``: the package has no Home x | the landing points at something the package does not ship | name a Home, route or kind of this module |
 | `<file> links to <target>, which is not in the package` (C7) | a Markdown link in `docs/` leads outside the module (a repository-level doc, `../README.md`) | link inside `docs/`, or write the name in words, or use a URL with `://` |
 | `<file> has "connector:" outside its connectors: section: a module carries no connector...` (C9) | a BI table (or any yaml) has a key named `connector`, `plugin`, `password`, `token`, ... | `from: {kind: <kind>}`; only a pack's `connectors:` templates may name a plugin |
 | `function LIBHM has no route: give one route in plugin.yaml `function: LIBHM`` (C11) | a word in `functions:` (often a Home word) has no route | the Home opens by landing: drop the word, or add the route |
-| the Delta load refuses a file, or loads it under today's date | the file name has no `<YYYY-MM-DD>` (`loan.jsonl.gz`, or the date first with no kind) | name files `<kind>.<YYYY-MM-DD>.jsonl.gz`, or pass `--as-of` |
+| the Delta load refuses a file, or loads it under the current date | the file name has no `<YYYY-MM-DD>` (`loan.jsonl.gz`, or the date first with no kind) | name files `<kind>.<YYYY-MM-DD>.jsonl.gz`, or pass `--as-of` |
 | `lake build ...: no lake named geo in <config/lakes>` | `--lake geo` is resolved as a **lake name of the install's `config/lakes/`**, not as a folder `./geo` | pass a folder (`--lake <folder>`), or declare the lake in the install's lake files |
-| Maven: `Non-resolvable parent POM ... drishti-module-parent:2.9.11.i9f` | `-s <home>/sdk/settings.xml` missing, `sdk.pin` and the pom's parent version differ, the SDK of another revision, or Maven offline without that repository | pass `-s`, use the pin's version, run `drishti.py build sdk` for that revision |
+| Maven: `Non-resolvable parent POM ... drishti-module-parent:<version>` | `-s <home>/sdk/settings.xml` missing, `sdk.pin` and the pom's parent version differ, the SDK of another revision, or Maven offline without that repository | pass `-s`, use the pin's version, run `drishti.py build sdk` for that revision |
 | Maven: `The string "--" is not permitted within comments` (a parse error of the pom) | a `--` inside an XML comment of the pom (in a command-line example, for instance) | write the option without the double hyphen in comments (the generator was fixed for this) |
 | a check passes or fails on a module you have since changed | a **stale `.dmod`** sits in `target/dmod` beside the one verified: packages beside it are offered as the source of required modules, first match in range wins | `mvn clean` (or delete the folder) before verifying; name the right packages with `--with` |
 | C11, C13, C14 "the module did not load" | a hard `requires:` module is not beside the package | `--with <required>.dmod`, or put it in the same folder |
@@ -739,19 +731,16 @@ cli: {group: book_library, file: "cli/book_library_cli.py", commands: [kinds, lo
 
 ### 16.3 Pack and check
 
-The build is the one of section 11.1, run on a staged copy of the example. The example was packed and checked (C1 to C15 passed) on the layout before the folder standard; **it has not been
-run on the standard layout yet**: the build is one of the heavy runs listed for after the i9e drill (`modules-post-drill-verify`), so this guide shows no output for it.
+The build is the one of section 11.1, run on a copy of the example in the repository's shape (`tools/conformance.py` stages the repository's modules; for the example, copy the folder to `modules/`).
 
 ```bash
-mvn -B -s <Drishti home>/sdk/settings.xml verify -Ddrishti.home=<Drishti home>      # in the staged copy of examples/book_library
-# expected: manifest ok; packed .../target/dmod/book_library-0.1.0.dmod; verified; C1 ... C15 passed; BUILD SUCCESS
+mvn -B -s <Drishti home>/sdk/settings.xml verify -Ddrishti.home=<Drishti home>      # in the copy of examples/book_library
+# expected: manifest ok; packed .../target/dmod/book_library-0.1.0.dmod; verified; C1 ... C18 passed; BUILD SUCCESS
 ```
 
 The package holds `module.yaml`, `README.md`, `functions.yaml` and the content folders; **`pom.xml` and `tools/` are not in it** (build names).
 
-### 16.4 Deploy the example (not run)
-
-*Verified against the deployment guides; to be walked on a server in i9f.*
+### 16.4 Deploy the example
 
 ```bash
 cp target/dmod/book_library-0.1.0.dmod <Drishti home>/modules/       # the .dmod beside the other modules
@@ -762,29 +751,3 @@ python3 tools/drishti.py book_library build --lake <lake folder>     # Delta tab
 ```
 
 Then type `LIBLN LN-000001` then `<GO>` in the console, open `LIBBRN`, and read Help, Book library. The borrower name shows as `•••`.
-
----
-
-## 17. Gaps found in the framework documents
-
-Found while reading the framework's documents against its code for this guide (each is for the framework lanes to settle; none is fixed here):
-
-1. **C14 versus C15.** `KERNEL_AND_MODULES.md` (8.1, 8.6, 8.7, 8.8), `DEVELOPER_GUIDE.md` (1.6) and `CLI_REFERENCE.md` (`module verify`) say "C1 to C14" or "fourteen checks"; the code
-   (`ModuleConformance`, the tool's own usage text) has C15 (no thread of its own). The generated `pom.xml` comments of every module here say C1-C14 too.
-2. **Manifest keys.** The documented key table (`KERNEL_AND_MODULES.md` 3.3) and the parser know no `landing:`, though the owner requires a landing page in every module (the command list is `functions.yaml`, which the kernel reads in full from i9f). Until i9f every build stages a manifest copy, and **no tool does the staging**: each lane did it by hand (section 11.1 is the first written recipe).
-3. **Module layout.** The tree in `KERNEL_AND_MODULES.md` 3.2 omits names the kernel's `module-layout.yaml` holds (`homes/`, `cli/`, `reports/`, `lib/`, `guides/`, `dataload.yaml`). This repository follows [MODULE_STANDARD.md](MODULE_STANDARD.md), a strict subset of `module-layout.yaml`, and enforces it with `tools/test_module_layout.py`.
-4. **Schemas.** Section 8.1 lists `module.schema.json`, `needs.schema.json`, `plugin.schema.json` and `distribution.schema.json`; the SDK folder ships only `contract.schema.json` (the text
-   itself says the others are not written yet). A module author has no schema for `module.yaml` or `plugin.yaml`.
-5. **Getting the SDK.** `build sdk` needs a framework checkout or release; the guides do not say how a third party who has only a release bundle gets `<home>/sdk/` and the exec jar, or which Maven
-   plugin versions to mirror into a private repository.
-6. **The app `.ini`.** The framework guides document `drishti.distribution` and `drishti.modules.<id>.enabled` (ADMIN, OPERATIONS) and the settings file's `[roots]` keys (DEPLOYMENT_AND_QA, IDE), but no
-   document shows an application's own settings file with an extra modules folder; the Banking `INSTALL.md` installs into the framework's `modules/` and names only `plugins.dirs`. App-owned module folders are an i9f item.
-7. **Third-party install and trust.** Nothing documents the steps for a third-party module (not in `first-party.yaml`) beyond the design text: what `module install` does to the first-party list, and what Health
-   shows. Section 12.3 is the reading of the design and the code, not a walked procedure.
-8. **Install text of the module documents.** The generated GUIDE and TUTORIAL of the modules in this repository say "Admin, Modules, Available, Install" and `drishti.py module install --file ...`, which are the
-   planned Shell model and are not in `CLI_REFERENCE.md`; it documents `module pack|verify|check|inspect|visual|list|run|install DMODS --into` and says nothing deploys to a running server. The example corrects its own text;
-   the other modules have not been.
-9. **Runtime command listing.** `module <id> commands` and the command catalogue entry for a module's words, CLI group and tools are promised in the owner's rule and not in the framework's documents.
-10. **Python modules.** Answered: section 9.1 and `KERNEL_AND_MODULES.md` 4.6 (`python.host-requires`, the `PY` refusal, the thread caps); `energy_analytics_py` is the worked example.
-11. **Modules repository.** `tools/modules.py new|build|check|affected|catalogue|release` and a `CHANGELOG` are in the plan and not built; the repository guards (a module's `requires` against the kinds its Sutras use,
-    no cycle, a changed hash needs a new version) do not exist yet.

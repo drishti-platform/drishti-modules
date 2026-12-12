@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/pmarkets
 **Command line:**
 
 ```
-python tools/drishti.py module install --file private_markets-0.1.0.dmod
+python tools/drishti.py module add private_markets-0.1.0.dmod --reason "add private_markets"
 python tools/drishti.py module list
 ```
 
@@ -158,4 +158,4 @@ GET /m/private_markets/api/pm-fund/{id}      ->  /api/v1/views/pm-fund/{id}
 
 ## Landing page
 
-`module.yaml` carries `landing: home:private_markets`. UI: pick `private_markets` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module private_markets`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module private_markets` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:private_markets`. UI: pick `private_markets` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module private_markets`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module private_markets` says why. The framework reads `landing:` and checks it (conformance C17).

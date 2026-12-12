@@ -116,10 +116,10 @@ data/testdata/ops/     committed sample (JSONL, gzip)     tools/  generator, loa
 | Compile, package, conformance | the Java part compiled with `javac --release 21` against the pinned SDK's kernel API; `module pack` (with `landing:` staged out, see Landing page) and `module verify --conformance`: all 15 checks pass. The Maven build through `drishti-module-parent` was not run |
 | Full testing on a server | later |
 
-## Landing page ((read from i9f)
+## Landing page
 
 `module.yaml` declares `landing: home:it_operations`, the Operations Home that opens first for this module. `module it_operations` (command line or the console's
 command box) and the UI module switcher open it. Both respect per-user activation and entitlements: a user who has not activated the module, or is not entitled to it,
 is told so and nothing opens.
 
-The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run or a package build stages a copy of the manifest without it.
+The framework reads `landing:` and checks it (conformance C17).

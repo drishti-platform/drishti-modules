@@ -56,7 +56,7 @@ Open BI, model `public_health`. The measures are plain sums, counts and ratios o
 
 ## Step 5. Open the landing page
 
-`module public_health` (or the module switcher) opens the Home: freshness by table and what needs you. The framework reads `landing:` from i9f; until then open the Home `public_health` from the Home menu.
+`module public_health` (or the module switcher) opens the Home: freshness by table and what needs you. The framework reads `landing:` and checks it (conformance C17).
 
 ## Step 6. Bring your own data
 

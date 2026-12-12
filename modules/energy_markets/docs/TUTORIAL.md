@@ -21,7 +21,7 @@ and the module shows what operators publish: nothing is forecast or priced here.
 **CLI:**
 
 ```
-python tools/drishti.py module install --file energy_markets-0.1.0.dmod
+python tools/drishti.py module add energy_markets-0.1.0.dmod --reason "add energy_markets"
 python tools/drishti.py module list
 ```
 

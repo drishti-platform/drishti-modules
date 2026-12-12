@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/compliance
 **Command line:**
 
 ```
-python tools/drishti.py module install --file compliance_controls-0.1.0.dmod
+python tools/drishti.py module add compliance_controls-0.1.0.dmod --reason "add compliance_controls"
 python tools/drishti.py module list
 ```
 
@@ -162,4 +162,4 @@ GET /m/compliance_controls/api/cc-obligation/{id}      ->  /api/v1/views/cc-obli
 
 ## Landing page
 
-`module.yaml` carries `landing: home:compliance_controls`. UI: pick `compliance_controls` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module compliance_controls`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module compliance_controls` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:compliance_controls`. UI: pick `compliance_controls` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module compliance_controls`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module compliance_controls` says why. The framework reads `landing:` and checks it (conformance C17).

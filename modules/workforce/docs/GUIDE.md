@@ -27,7 +27,7 @@ root = ${site.dir}/lakes/workforce
 **UI:** Admin, Modules, Available, `workforce`, Install. **CLI:**
 
 ```
-python tools/drishti.py module install --file workforce-0.1.0.dmod
+python tools/drishti.py module add workforce-0.1.0.dmod --reason "add workforce"
 python tools/drishti.py module list
 ```
 
@@ -136,6 +136,6 @@ This module has no calc functions and no engines of its own.
 
 <!-- commands:end -->
 
-## Landing page (planned; framework support comes in i9f)
+## Landing page
 
 `landing: home:workforce`. UI: module switcher. CLI: `module workforce`. If not installed, not entitled or not activated, the reason is given.

@@ -26,7 +26,7 @@ root = ${site.dir}/lakes/pubfin
 **UI:** Admin, Modules, Available, `public_finance`, Install. **CLI:**
 
 ```
-python tools/drishti.py module install --file public_finance-0.1.0.dmod
+python tools/drishti.py module add public_finance-0.1.0.dmod --reason "add public_finance"
 python tools/drishti.py module list
 ```
 
@@ -134,6 +134,6 @@ This module has no calc functions and no engines of its own.
 
 <!-- commands:end -->
 
-## Landing page (planned; framework support comes in i9f)
+## Landing page
 
 `landing: home:public_finance`. UI: module switcher. CLI: `module public_finance`. If not installed, not entitled or not activated, the reason is given.

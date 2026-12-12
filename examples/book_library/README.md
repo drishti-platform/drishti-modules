@@ -99,4 +99,4 @@ Installed by copying `book_library-0.1.0.dmod` into the server's modules folder 
 
 ## Landing page
 
-`module.yaml` declares `landing: home:book_library` (the Book library Home). `module book_library` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.
+`module.yaml` declares `landing: home:book_library` (the Book library Home). `module book_library` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` and checks it (conformance C17).

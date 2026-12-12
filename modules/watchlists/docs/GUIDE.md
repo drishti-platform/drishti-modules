@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/watchlists
 **Command line:**
 
 ```
-python tools/drishti.py module install --file watchlists-0.1.0.dmod
+python tools/drishti.py module add watchlists-0.1.0.dmod --reason "add watchlists"
 python tools/drishti.py module list
 ```
 
@@ -159,4 +159,4 @@ GET /m/watchlists/api/watchlist/{id}      ->  /api/v1/views/watchlist/{id}
 
 ## Landing page
 
-`module.yaml` carries `landing: home:watchlists`. UI: pick `watchlists` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module watchlists`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module watchlists` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:watchlists`. UI: pick `watchlists` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module watchlists`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module watchlists` says why. The framework reads `landing:` and checks it (conformance C17).

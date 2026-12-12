@@ -405,7 +405,7 @@ rachana: '>=1.0'
 contracts: '>=1.0'
 plugin-api: '>=2.0'
 elements: '>=3.6 <4'
-landing: home:supply_chain   # the Home that opens first for `module supply_chain` and in the module switcher (framework support comes in i9f)
+landing: home:supply_chain   # the Home that opens first for `module supply_chain` and in the module switcher
 requires:
   geography: ">=0.1 <1"
   optional:

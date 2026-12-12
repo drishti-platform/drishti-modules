@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/fcu
 **Command line:**
 
 ```
-python tools/drishti.py module install --file fcu-0.1.0.dmod
+python tools/drishti.py module add fcu-0.1.0.dmod --reason "add fcu"
 python tools/drishti.py module list
 ```
 
@@ -165,4 +165,4 @@ GET /m/fcu/api/fcu-investigation/{id}      ->  /api/v1/views/fcu-investigation/{
 
 ## Landing page
 
-`module.yaml` carries `landing: home:fcu`. UI: pick `fcu` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module fcu`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module fcu` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:fcu`. UI: pick `fcu` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module fcu`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module fcu` says why. The framework reads `landing:` and checks it (conformance C17).

@@ -19,7 +19,7 @@ Hands on, about twenty minutes: install the module, load its synthetic sample in
 **CLI:**
 
 ```
-python tools/drishti.py module install --file payments-0.1.0.dmod
+python tools/drishti.py module add payments-0.1.0.dmod --reason "add payments"
 python tools/drishti.py module list
 ```
 

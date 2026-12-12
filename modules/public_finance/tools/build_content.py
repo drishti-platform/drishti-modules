@@ -364,7 +364,7 @@ rachana: '>=1.0'
 contracts: '>=1.0'
 plugin-api: '>=2.0'
 elements: '>=3.6 <4'
-landing: home:public_finance   # the Home that opens first for `module public_finance` and in the module switcher (framework support comes in i9f)
+landing: home:public_finance   # the Home that opens first for `module public_finance` and in the module switcher
 requires:
   optional:
     economics: ">=1.0"

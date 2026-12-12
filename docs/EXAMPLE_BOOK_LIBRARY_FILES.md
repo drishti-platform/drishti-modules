@@ -122,7 +122,7 @@ Installed by copying `book_library-0.1.0.dmod` into the server's modules folder 
 
 ## Landing page
 
-`module.yaml` declares `landing: home:book_library` (the Book library Home). `module book_library` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.
+`module.yaml` declares `landing: home:book_library` (the Book library Home). `module book_library` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` and checks it (conformance C17).
 ```
 
 ## `bi/tables/library/holdings.model.yaml`
@@ -774,7 +774,7 @@ GET /m/book_library/api/book/{id}      ->  /api/v1/views/book/{id}
 
 ## Landing page
 
-`module.yaml` carries `landing: home:book_library`. UI: pick `book_library` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module book_library`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module book_library` says why. The framework reads `landing:` from i9f.
+`module.yaml` carries `landing: home:book_library`. UI: pick `book_library` in the module switcher (it lists only modules you are entitled to and have activated). Command line or command box: `module book_library`. If the module is not active for you, or you are not entitled, the switcher does not list it and `module book_library` says why. The framework reads `landing:` and checks it (conformance C17).
 ````
 
 ## `docs/TUTORIAL.md`
@@ -1685,7 +1685,7 @@ def fix_install_text() -> None:
                       "Copy the package into the server's modules folder (`drishti.modules.home`) and restart the server; Admin, Modules then lists it.")
         t = t.replace("**UI:** Admin, Modules, Available, `book_library`, Install; then switch it on in your module list.",
                       "Copy the package into the server's modules folder (`drishti.modules.home`) and restart the server; Admin, Modules then lists it, and the module is on unless a setting says otherwise.")
-        t = t.replace("python tools/drishti.py module install --file book_library-0.1.0.dmod\n", "cp target/dmod/book_library-0.1.0.dmod <modules folder>/        # then restart the server\n")
+        t = t.replace("python tools/drishti.py module add book_library-0.1.0.dmod --reason \"add book_library\"\n", "cp target/dmod/book_library-0.1.0.dmod <modules folder>/        # then restart the server\n")
         t = t.replace("Administrators entitle roles (Admin, Modules, book_library, Roles); each entitled user switches the module on. The Drishti Library lens and Home then appear.",
                       "The module is on when its package is in the modules folder and `drishti.modules.book_library.enabled` is not false. The Drishti Library lens and Home then appear.")
         p.write_text(t, encoding="utf-8")

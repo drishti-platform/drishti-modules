@@ -100,5 +100,4 @@ content is rewritten by `python modules/geography/tools/build_content.py` (the s
 ## Landing page
 
 `module.yaml` declares `landing: home:geography` (the Reference Home). `module geography` (command line or command box) and the
-UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module
-is pinned to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.
+UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` and checks it (conformance C17).

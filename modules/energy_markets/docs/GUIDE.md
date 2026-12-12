@@ -30,7 +30,7 @@ root = ${site.dir}/lakes/energy
 **Command line:**
 
 ```
-python tools/drishti.py module install --file energy_markets-0.1.0.dmod
+python tools/drishti.py module add energy_markets-0.1.0.dmod --reason "add energy_markets"
 python tools/drishti.py module list
 ```
 
@@ -138,4 +138,4 @@ This module has no calc functions and no engines of its own.
 
 `module.yaml` carries `landing: home:energy_markets`. UI: pick `energy_markets` in the module switcher (it lists only modules you are entitled to
 and have activated). Command line or command box: `module energy_markets`. If the module is not active for you, or you are not entitled,
-the switcher does not list it and `module energy_markets` says why. The framework reads `landing:` from i9f.
+the switcher does not list it and `module energy_markets` says why. The framework reads `landing:` and checks it (conformance C17).

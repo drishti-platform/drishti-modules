@@ -172,8 +172,7 @@ def readme(S, module) -> str:
           "| Install and run on a server, browser tests | not yet run (testing phase) |", "",
           "## Landing page", "",
           f"`module.yaml` declares `landing: {S['landing']}` (the {S['title']} Home). `module {S['id']}` (command line or command box) and the UI module "
-          "switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` from i9f; the SDK this module is pinned "
-          "to refuses an unknown manifest field, so a conformance run stages a copy of the manifest without it.", ""]
+          "switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` and checks it (conformance C17).", ""]
     return "\n".join(L)
 
 
@@ -223,7 +222,7 @@ def guide(S, module) -> str:
          "```ini", f"[lake.{S['lake']}]", f"root = ${{site.dir}}/lakes/{S['lake']}", "```", "",
          "## 2. Install", "",
          f"**UI:** Admin, Modules, \"Available\" tab, pick the catalogue release, select `{S['id']}`, Install (nothing restarts).", "",
-         "**Command line:**", "", "```", f"python tools/drishti.py module install --file {S['id']}-{S['version']}.dmod", "python tools/drishti.py module list", "```", "",
+         "**Command line:**", "", "```", f"python tools/drishti.py module add {S['id']}-{S['version']}.dmod --reason \"add {S['id']}\"", "python tools/drishti.py module list", "```", "",
          S["install_note"], "",
          "## 3. Enable per user", "",
          f"Administrators entitle roles (Admin, Modules, {S['id']}, Roles); each entitled user switches the module on. The {S['lens_title']} lens and Home then appear.", "",
@@ -260,7 +259,7 @@ def guide(S, module) -> str:
          "## Landing page", "",
          f"`module.yaml` carries `landing: {S['landing']}`. UI: pick `{S['id']}` in the module switcher (it lists only modules you are entitled to and have activated). "
          f"Command line or command box: `module {S['id']}`. If the module is not active for you, or you are not entitled, the switcher does not list it and "
-         f"`module {S['id']}` says why. The framework reads `landing:` from i9f.", ""]
+         f"`module {S['id']}` says why. The framework reads `landing:` and checks it (conformance C17).", ""]
     return "\n".join(L)
 
 
@@ -275,7 +274,7 @@ def tutorial(S, module) -> str:
          f"are not built. The data is synthetic. {S['as_supplied_short']}", "",
          "## Step 1. Install and enable", "",
          f"**UI:** Admin, Modules, Available, `{S['id']}`, Install; then switch it on in your module list.", "", "**CLI:**", "",
-         "```", f"python tools/drishti.py module install --file {S['id']}-{S['version']}.dmod", "python tools/drishti.py module list", "```", "",
+         "```", f"python tools/drishti.py module add {S['id']}-{S['version']}.dmod --reason \"add {S['id']}\"", "python tools/drishti.py module list", "```", "",
          "## Step 2. Check and load the sample", "", "```", f"{cli0} verify", f"{cli0} build --lake <lake folder>", "```", "",
          "```ini", f"[lake.{S['lake']}]", "root = <lake folder>", "```", "",
          "`verify` prints the rows per kind (" + ", ".join(f"{n:,} {k}" for k, n in cnt.items()) + "). `build` writes Delta tables "

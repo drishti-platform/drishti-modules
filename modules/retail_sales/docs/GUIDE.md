@@ -29,7 +29,7 @@ Python for the data tools is the install's own interpreter with the Drishti Lake
 **UI:** Admin, Modules, Available, `retail_sales`, Install (`geography` is installed with it). **CLI:**
 
 ```
-python tools/drishti.py module install --file retail_sales-0.1.0.dmod
+python tools/drishti.py module add retail_sales-0.1.0.dmod --reason "add retail_sales"
 python tools/drishti.py module list
 ```
 
@@ -102,7 +102,7 @@ python tools/drishti.py retail_sales promotions --mechanic percent_off
 python tools/drishti.py retail_sales sales --store RSTO-0002 --date 2026-11-28 --limit 20
 python tools/drishti.py retail_sales stock-outs --store RSTO-0002 --date 2026-11-30
 python tools/drishti.py retail_sales show store RSTO-0002
-python tools/drishti.py bi run retail_sales weekly-trading        # the generic BI command, on the module's report
+python tools/drishti.py bi mq --model retail_sales@1 --select stores.COUNTRY_ISO2 --measures Sales   # the generic BI command, on the module's model
 ```
 
 All list commands take `--limit N` and `--json`.
@@ -147,7 +147,7 @@ Everything else is the framework's generic API: `GET /api/v1/search?q=RSAL where
 Retail home, a page for each kind (Store, Product, Promotion, Customer, Sales line, Stock position, Calendar day), the three BI reports and the three
 pivot presets. *Planned:* a store map page, a basket explorer and a like-for-like waterfall as module pages.
 
-## Landing page (read from i9f)
+## Landing page
 
 `module.yaml` carries `landing: home:retail_sales` (a Sutra, route or Home). To open it:
 

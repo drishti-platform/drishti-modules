@@ -27,7 +27,7 @@ root = ${site.dir}/lakes/climate
 **UI:** Admin, Modules, Available, `climate_and_emissions`, Install (`geography` is installed with it). **CLI:**
 
 ```
-python tools/drishti.py module install --file climate_and_emissions-0.1.0.dmod
+python tools/drishti.py module add climate_and_emissions-0.1.0.dmod --reason "add climate_and_emissions"
 python tools/drishti.py module list
 ```
 
@@ -139,7 +139,7 @@ This module has no calc functions and no engines of its own.
 
 <!-- commands:end -->
 
-## Landing page (planned; framework support comes in i9f)
+## Landing page
 
 `landing: home:climate_and_emissions`. UI: pick the module in the switcher. Command line: `module climate_and_emissions`. If it is not
 installed, not entitled or not activated for you, you are told which, and nothing opens.

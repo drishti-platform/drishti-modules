@@ -35,7 +35,7 @@ or learn, and each row says how it was computed (`METHOD`) and from what (`INPUT
 | Part | Content | State |
 |---|---|---|
 | Python engines | package `python/energy_analytics` (polars, numpy, pandas, scipy), seven engines in the kernel's worker pool; `python -m energy_analytics check\|explain\|kinds` | built |
-| Python manifest part | `python:` of `module.yaml`: version, path, `host-requires` (numpy, pandas, polars, scipy), the seven engines, `pool` (threads 2), `resources.memory-mb` | built (conformance through the pool after the i9f drill) |
+| Python manifest part | `python:` of `module.yaml`: version, path, `host-requires` (numpy, pandas, polars, scipy), the seven engines, `pool` (threads 2), `resources.memory-mb` | built (conformance through the pool) |
 | Pack and kinds | pack `energy_analytics_py`, domain `energy_analytics_py`: `price-profile`, `price-volatility`, `hub-correlation`, `price-duration`, `mix-share`, `load-price-fit`, `storage-band` | built |
 | Contracts and Sutras | one contract and one record page per kind | built |
 | Mnemonics | `PPROF`, `PVOL`, `HCORR`, `PDUR`, `MIXSH`, `LPFIT`, `SBAND` | built |
