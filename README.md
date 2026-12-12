@@ -10,7 +10,7 @@
 -->
 # drishti-modules
 
-**Start here: [Module Developer Guide](docs/MODULE_DEVELOPER_GUIDE.md)** (create, check and deploy a module; [one-page quickstart](docs/QUICKSTART.md); worked example in [examples/book-library](examples/book-library/)).
+**Start here: [Module Developer Guide](docs/MODULE_DEVELOPER_GUIDE.md)** (create, check and deploy a module; [one-page quickstart](docs/QUICKSTART.md); worked example in [examples/book_library](examples/book_library/)).
 
 The first-party **modules** (`.dmod`) of the Drishti platform: content for a domain (data kinds and contracts, source mappings,
 lenses, homes, BI models and reports, glossary, console parts, and where needed a thin server part) that more than one application,
