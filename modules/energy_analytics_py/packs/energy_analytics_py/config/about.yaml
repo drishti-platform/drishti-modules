@@ -13,6 +13,6 @@ intro:
   sources:
     - {name: energy_markets module, licence: Proprietary (part of Drishti); the inputs are whatever the site loaded into energy_markets, internal-only: false, used-for: every figure}
     - {name: Synthetic sample (tools/generate_data.py), licence: Proprietary (part of Drishti); computed from the energy_markets synthetic sample, internal-only: false, used-for: every committed test file}
-sections:
-  What it is: "Statistics on the energy_markets tables: price profile, volatility, hub correlation, price duration, mix share, load-price fit, storage band; a module written entirely in Python"
-  Data sources and licences: "The committed test data is computed from the synthetic energy_markets sample, so its figures describe invented prices. On a site with real data the statistics inherit the terms of the inputs: real ENTSO-E, AESO and IESO extracts stay internal-only until the public-data audit says otherwise."
+  sections:
+    What it is: "Statistics on the energy_markets tables: price profile, volatility, hub correlation, price duration, mix share, load-price fit, storage band; a module written entirely in Python"
+    Data sources and licences: "The committed test data is computed from the synthetic energy_markets sample, so its figures describe invented prices. On a site with real data the statistics inherit the terms of the inputs: real ENTSO-E, AESO and IESO extracts stay internal-only until the public-data audit says otherwise."
