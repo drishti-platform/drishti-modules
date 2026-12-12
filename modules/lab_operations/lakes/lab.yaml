@@ -10,7 +10,7 @@
 lake: lab
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   lab.instrument:
     uri: "${lake.root}/lab/instrument"

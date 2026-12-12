@@ -10,7 +10,7 @@
 lake: payments
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   payments.payment-cutoff:
     uri: "${lake.root}/payments/payment-cutoff"

@@ -10,7 +10,7 @@
 lake: insurance
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   insurance.policy:
     uri: "${lake.root}/insurance/policy"

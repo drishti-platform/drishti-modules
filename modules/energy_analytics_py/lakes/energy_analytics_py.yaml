@@ -10,7 +10,7 @@
 lake: energy_analytics_py
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   energy_analytics_py.price-profile:
     uri: "${lake.root}/energy_analytics_py/price-profile"

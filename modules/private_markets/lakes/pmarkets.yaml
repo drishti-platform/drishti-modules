@@ -10,7 +10,7 @@
 lake: pmarkets
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   pmarkets.pm-fund:
     uri: "${lake.root}/pmarkets/pm-fund"

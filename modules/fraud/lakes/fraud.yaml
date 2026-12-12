@@ -10,7 +10,7 @@
 lake: fraud
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   fraud.fraud-event:
     uri: "${lake.root}/fraud/fraud-event"

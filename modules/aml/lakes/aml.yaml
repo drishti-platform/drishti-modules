@@ -10,7 +10,7 @@
 lake: aml
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   aml.aml-customer:
     uri: "${lake.root}/aml/aml-customer"

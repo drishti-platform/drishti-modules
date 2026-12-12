@@ -10,7 +10,7 @@
 lake: fcu
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   fcu.fcu-investigation:
     uri: "${lake.root}/fcu/fcu-investigation"

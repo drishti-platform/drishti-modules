@@ -10,7 +10,7 @@
 lake: credit
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   credit.credit-obligor:
     uri: "${lake.root}/credit/credit-obligor"

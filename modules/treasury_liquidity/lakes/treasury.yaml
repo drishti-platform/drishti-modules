@@ -10,7 +10,7 @@
 lake: treasury
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   treasury.liquidity-account:
     uri: "${lake.root}/treasury/liquidity-account"

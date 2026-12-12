@@ -10,7 +10,7 @@
 lake: library
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   library.book:
     uri: "${lake.root}/library/book"

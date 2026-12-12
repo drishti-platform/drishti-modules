@@ -10,7 +10,7 @@
 lake: limits
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   limits.limit-scope:
     uri: "${lake.root}/limits/limit-scope"
