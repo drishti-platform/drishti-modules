@@ -378,7 +378,7 @@ kernel: '>=0.2 <1.0'
 rachana: '>=1.0'
 contracts: '>=1.0'
 plugin-api: '>=2.0'
-elements: '>=3.6 <4'
+elements: '>=4.0 <5'
 landing: home:climate_and_emissions   # the Home that opens first for `module climate_and_emissions` and in the module switcher
 requires:
   geography: ">=0.1 <1"

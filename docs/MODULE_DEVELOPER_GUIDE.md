@@ -170,7 +170,7 @@ The manifest is read by `DmodManifest`: **an unknown top-level key refuses the w
 | `licence.feature` | yes | the licence feature that unlocks it; `limits:` it understands | `licence: {feature: book_library}` |
 | `landing` | no (required from kernel API 1.0) | where the module opens: `home:<home id>`, `route:<route id>` or `sutra:<kind>`, one of its own package (check C17) | `landing: "home:book_library"` |
 | `family`, `standalone`, `language` | no | for the module catalogue: `family:` one lower-case word (`energy`, `cross-domain`); `standalone:` true when useful alone, false for an add-on; `language:` `java`, `python` or `none` (an id ending `_py` is `python`, and only it) | `language: none` |
-| `kernel`, `rachana`, `contracts`, `plugin-api`, `elements` | yes | version ranges it was built for (V3 checks those the host knows) | `kernel: ">=0.2 <1.0"`, `elements: ">=3.6 <4"` |
+| `kernel`, `rachana`, `contracts`, `plugin-api`, `elements` | yes | version ranges it was built for (V3 checks those the host knows) | `kernel: ">=0.2 <1.0"`, `elements: ">=4.0 <5"` |
 | `origin` | no | `first-party` or `third-party` (default). First-party is *claimed*, then verified against the install's `first-party.yaml`; a claim that does not verify loads as third-party | `origin: third-party` |
 | `requires` | no | other modules with ranges; `optional:` ones used when present | `requires: {geography: ">=0.1 <1", optional: {market_data: ">=1.0 <2"}}` |
 | `conflicts` | no | modules it cannot run beside | `conflicts: [old-library]` |
