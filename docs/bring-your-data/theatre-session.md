@@ -17,6 +17,10 @@
 
 # Bring your data: A scheduled theatre session (`theatre-session`)
 
+[Index](README.md) › [Hospital operations](pack-hospital_operations.md) › A scheduled theatre session
+
+Previous: [Staff on duty per ward and shift](staffing.md) · Next: [Waiting list position summary per specialty](waiting-time.md) · [All kinds of the pack](pack-hospital_operations.md)
+
 Your own a scheduled theatre session data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `HOTS` · kind `theatre-session` · pack `hospital_operations` · module `hospital_operations`.
 
 ## 1. What the data is
@@ -225,3 +229,5 @@ schtasks /Create /F /TN "Drishti load theatre-session" /SC WEEKLY /D MON,TUE,WED
 | Upload refuses: required fields missing | a line lacks `SESSION_ID`, `FACILITY_ID`, `THEATRE`, `SESSION_DATE`, `SLOT`, `PLANNED_MIN`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Staff on duty per ward and shift](staffing.md) · Next: [Waiting list position summary per specialty](waiting-time.md) · [All kinds of the pack](pack-hospital_operations.md)

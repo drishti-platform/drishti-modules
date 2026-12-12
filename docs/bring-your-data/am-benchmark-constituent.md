@@ -17,6 +17,10 @@
 
 # Bring your data: Benchmark constituent (`am-benchmark-constituent`)
 
+[Index](README.md) › [Asset management](pack-asset_management.md) › Benchmark constituent
+
+Previous: none (first kind of the pack) · Next: [Benchmark](am-benchmark.md) · [All kinds of the pack](pack-asset_management.md)
+
 Your own benchmark constituent data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `AMGBC` · kind `am-benchmark-constituent` · pack `asset_management` · module `asset_management`.
 
 ## 1. What the data is
@@ -216,3 +220,5 @@ schtasks /Create /F /TN "Drishti load am-benchmark-constituent" /SC WEEKLY /D MO
 | Upload refuses: required fields missing | a line lacks `CONSTITUENT_ID`, `BENCHMARK_ID`, `AS_OF_DATE`, `SECURITY_ID`, `WEIGHT_PCT`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: none (first kind of the pack) · Next: [Benchmark](am-benchmark.md) · [All kinds of the pack](pack-asset_management.md)

@@ -17,6 +17,10 @@
 
 # Bring your data: Generation mix (`generation-mix`)
 
+[Index](README.md) › [Energy markets](pack-energy_markets.md) › Generation mix
+
+Previous: [Gas storage](gas-storage.md) · Next: [Outage](outage.md) · [All kinds of the pack](pack-energy_markets.md)
+
 Your own generation mix data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `PGEN` · kind `generation-mix` · pack `energy_markets` · module `energy_markets`.
 
 ## 1. What the data is
@@ -216,3 +220,5 @@ schtasks /Create /F /TN "Drishti load generation-mix" /SC WEEKLY /D MON,TUE,WED,
 | Upload refuses: required fields missing | a line lacks `GEN_ID`, `AREA_ID`, `DELIVERY_DATE`, `HOUR_ENDING`, `TS_UTC`, `FUEL`, `SOURCE_FUEL`, `GENERATION_MW`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Gas storage](gas-storage.md) · Next: [Outage](outage.md) · [All kinds of the pack](pack-energy_markets.md)

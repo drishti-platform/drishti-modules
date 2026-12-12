@@ -17,6 +17,10 @@
 
 # Bring your data: Look-through link (`am-lookthrough`)
 
+[Index](README.md) › [Asset management](pack-asset_management.md) › Look-through link
+
+Previous: [Holding](am-holding.md) · Next: [Net asset value](am-nav.md) · [All kinds of the pack](pack-asset_management.md)
+
 Your own look-through link data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `AMGLT` · kind `am-lookthrough` · pack `asset_management` · module `asset_management`.
 
 ## 1. What the data is
@@ -216,3 +220,5 @@ schtasks /Create /F /TN "Drishti load am-lookthrough" /SC WEEKLY /D MON,TUE,WED,
 | Upload refuses: required fields missing | a line lacks `LOOKTHROUGH_ID`, `FUND_ID`, `AS_OF_DATE`, `UNDERLYING_FUND_ID`, `WEIGHT_PCT`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Holding](am-holding.md) · Next: [Net asset value](am-nav.md) · [All kinds of the pack](pack-asset_management.md)

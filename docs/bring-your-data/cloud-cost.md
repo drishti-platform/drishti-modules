@@ -17,6 +17,10 @@
 
 # Bring your data: Cloud cost (`cloud-cost`)
 
+[Index](README.md) › [IT operations](pack-it_operations.md) › Cloud cost
+
+Previous: [Change](change.md) · Next: [Incident](incident.md) · [All kinds of the pack](pack-it_operations.md)
+
 Your own cloud cost data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `COST` · kind `cloud-cost` · pack `it_operations` · module `it_operations`.
 
 ## 1. What the data is
@@ -222,3 +226,5 @@ schtasks /Create /F /TN "Drishti load cloud-cost" /SC WEEKLY /D MON,TUE,WED,THU,
 | Upload refuses: required fields missing | a line lacks `ROW_ID`, `ACCOUNT_ID`, `USAGE_DATE`, `PROVIDER_SERVICE`, `SKU`, `COST`, `CURRENCY`, `business_date` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Change](change.md) · Next: [Incident](incident.md) · [All kinds of the pack](pack-it_operations.md)

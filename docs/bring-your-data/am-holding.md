@@ -17,6 +17,10 @@
 
 # Bring your data: Holding (`am-holding`)
 
+[Index](README.md) › [Asset management](pack-asset_management.md) › Holding
+
+Previous: [Fund](am-fund.md) · Next: [Look-through link](am-lookthrough.md) · [All kinds of the pack](pack-asset_management.md)
+
 Your own holding data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `AMGHD` · kind `am-holding` · pack `asset_management` · module `asset_management`.
 
 ## 1. What the data is
@@ -222,3 +226,5 @@ schtasks /Create /F /TN "Drishti load am-holding" /SC WEEKLY /D MON,TUE,WED,THU,
 | Upload refuses: required fields missing | a line lacks `HOLDING_ID`, `FUND_ID`, `AS_OF_DATE`, `SECURITY_ID`, `SECURITY_NAME`, `ASSET_CLASS`, `SECTOR`, `COUNTRY_ISO2`, `CURRENCY`, `MARKET_VALUE`, `WEIGHT_PCT`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Fund](am-fund.md) · Next: [Look-through link](am-lookthrough.md) · [All kinds of the pack](pack-asset_management.md)

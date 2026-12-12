@@ -17,6 +17,10 @@
 
 # Bring your data: Rating event (`credit-rating-event`)
 
+[Index](README.md) › [Credit portfolio](pack-credit_portfolio.md) › Rating event
+
+Previous: [Credit provision](credit-provision.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-credit_portfolio.md)
+
 Your own rating event data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `CRPRT` · kind `credit-rating-event` · pack `credit_portfolio` · module `credit_portfolio`.
 
 ## 1. What the data is
@@ -218,3 +222,5 @@ schtasks /Create /F /TN "Drishti load credit-rating-event" /SC WEEKLY /D MON,TUE
 | Upload refuses: required fields missing | a line lacks `RATING_EVENT_ID`, `OBLIGOR_ID`, `EVENT_DATE`, `OLD_RATING`, `NEW_RATING`, `DIRECTION`, `SOURCE_TYPE`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Credit provision](credit-provision.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-credit_portfolio.md)

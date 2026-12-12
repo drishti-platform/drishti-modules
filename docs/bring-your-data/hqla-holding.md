@@ -17,6 +17,10 @@
 
 # Bring your data: HQLA holding (`hqla-holding`)
 
+[Index](README.md) › [Treasury and liquidity](pack-treasury_liquidity.md) › HQLA holding
+
+Previous: [Funding instrument](funding-instrument.md) · Next: [Treasury account](liquidity-account.md) · [All kinds of the pack](pack-treasury_liquidity.md)
+
 Your own hqla holding data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `TLQHQ` · kind `hqla-holding` · pack `treasury_liquidity` · module `treasury_liquidity`.
 
 ## 1. What the data is
@@ -218,3 +222,5 @@ schtasks /Create /F /TN "Drishti load hqla-holding" /SC WEEKLY /D MON,TUE,WED,TH
 | Upload refuses: required fields missing | a line lacks `HOLDING_ID`, `ASSET_CLASS`, `LEVEL`, `CURRENCY`, `MARKET_VALUE_USD`, `HAIRCUT_PCT`, `ENCUMBERED`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Funding instrument](funding-instrument.md) · Next: [Treasury account](liquidity-account.md) · [All kinds of the pack](pack-treasury_liquidity.md)

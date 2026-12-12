@@ -17,6 +17,10 @@
 
 # Bring your data: Outage (`outage`)
 
+[Index](README.md) › [Energy markets](pack-energy_markets.md) › Outage
+
+Previous: [Generation mix](generation-mix.md) · Next: [Power load](power-load.md) · [All kinds of the pack](pack-energy_markets.md)
+
 Your own outage data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `OUTG` · kind `outage` · pack `energy_markets` · module `energy_markets`.
 
 ## 1. What the data is
@@ -221,3 +225,5 @@ schtasks /Create /F /TN "Drishti load outage" /SC WEEKLY /D MON,TUE,WED,THU,FRI 
 | Upload refuses: required fields missing | a line lacks `OUTAGE_ID`, `AREA_ID`, `FUEL`, `OUTAGE_TYPE`, `STATE`, `START_TS_UTC`, `VERSION`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Generation mix](generation-mix.md) · Next: [Power load](power-load.md) · [All kinds of the pack](pack-energy_markets.md)

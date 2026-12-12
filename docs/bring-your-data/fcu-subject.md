@@ -17,6 +17,10 @@
 
 # Bring your data: Subject (`fcu-subject`)
 
+[Index](README.md) › [Financial crime unit](pack-fcu.md) › Subject
+
+Previous: [Regulator report](fcu-regulator-report.md) · Next: [Investigation task](fcu-task.md) · [All kinds of the pack](pack-fcu.md)
+
 Your own subject data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `FCUSB` · kind `fcu-subject` · pack `fcu` · module `fcu`.
 
 ## 1. What the data is
@@ -219,3 +223,5 @@ schtasks /Create /F /TN "Drishti load fcu-subject" /SC WEEKLY /D MON,TUE,WED,THU
 | Upload refuses: required fields missing | a line lacks `SUBJECT_ID`, `INVESTIGATION_ID`, `SUBJECT_TYPE`, `DISPLAY_NAME`, `ROLE`, `IDENTIFIER_TYPE`, `IDENTIFIER_VALUE`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Regulator report](fcu-regulator-report.md) · Next: [Investigation task](fcu-task.md) · [All kinds of the pack](pack-fcu.md)

@@ -17,6 +17,10 @@
 
 # Bring your data: Power load (`power-load`)
 
+[Index](README.md) › [Energy markets](pack-energy_markets.md) › Power load
+
+Previous: [Outage](outage.md) · Next: [Power price](power-price.md) · [All kinds of the pack](pack-energy_markets.md)
+
 Your own power load data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `PLOAD` · kind `power-load` · pack `energy_markets` · module `energy_markets`.
 
 ## 1. What the data is
@@ -218,3 +222,5 @@ schtasks /Create /F /TN "Drishti load power-load" /SC WEEKLY /D MON,TUE,WED,THU,
 | Upload refuses: required fields missing | a line lacks `LOAD_ID`, `AREA_ID`, `DELIVERY_DATE`, `HOUR_ENDING`, `TS_UTC`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Outage](outage.md) · Next: [Power price](power-price.md) · [All kinds of the pack](pack-energy_markets.md)

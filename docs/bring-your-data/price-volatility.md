@@ -17,6 +17,10 @@
 
 # Bring your data: Price volatility (`price-volatility`)
 
+[Index](README.md) › [Energy analytics](pack-energy_analytics_py.md) › Price volatility
+
+Previous: [Price profile](price-profile.md) · Next: [Storage band](storage-band.md) · [All kinds of the pack](pack-energy_analytics_py.md)
+
 Your own price volatility data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `PVOL` · kind `price-volatility` · pack `energy_analytics_py` · module `energy_analytics_py`.
 
 ## 1. What the data is
@@ -221,3 +225,5 @@ schtasks /Create /F /TN "Drishti load price-volatility" /SC WEEKLY /D MON,TUE,WE
 | Upload refuses: required fields missing | a line lacks `VOL_ID`, `HUB_ID`, `PRICE_TYPE`, `WINDOW_DAYS`, `WINDOW_FROM`, `WINDOW_TO`, `OBSERVATIONS`, `DAILY_VOLATILITY`, `VOLATILITY`, `ANNUALISATION_DAYS`, `MEAN_LOG_CHANGE`, `METHOD`, `INPUTS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Price profile](price-profile.md) · Next: [Storage band](storage-band.md) · [All kinds of the pack](pack-energy_analytics_py.md)

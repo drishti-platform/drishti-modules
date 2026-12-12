@@ -17,6 +17,10 @@
 
 # Bring your data: Retail calendar (`retail-calendar`)
 
+[Index](README.md) › [Retail sales](pack-retail_sales.md) › Retail calendar
+
+Previous: [Promotion](promotion.md) · Next: [Sales line](sales-line.md) · [All kinds of the pack](pack-retail_sales.md)
+
 Your own retail calendar data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `RCAL` · kind `retail-calendar` · pack `retail_sales` · module `retail_sales`.
 
 ## 1. What the data is
@@ -223,3 +227,5 @@ schtasks /Create /F /TN "Drishti load retail-calendar" /SC WEEKLY /D MON,TUE,WED
 | Upload refuses: required fields missing | a line lacks `CAL_DATE`, `DAY_OF_WEEK`, `ISO_WEEK`, `MONTH`, `FISCAL_YEAR`, `FISCAL_PERIOD`, `FISCAL_WEEK`, `SAME_DAY_LAST_YEAR`, `SAME_DAY_NEXT_YEAR`, `IS_HOLIDAY`, `business_date` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Promotion](promotion.md) · Next: [Sales line](sales-line.md) · [All kinds of the pack](pack-retail_sales.md)

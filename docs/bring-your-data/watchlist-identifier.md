@@ -17,6 +17,10 @@
 
 # Bring your data: List identifier (`watchlist-identifier`)
 
+[Index](README.md) › [Watch lists](pack-watchlists.md) › List identifier
+
+Previous: [List entry](watchlist-entry.md) · Next: [Watch list](watchlist.md) · [All kinds of the pack](pack-watchlists.md)
+
 Your own list identifier data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `WLIDN` · kind `watchlist-identifier` · pack `watchlists` · module `watchlists`.
 
 ## 1. What the data is
@@ -217,3 +221,5 @@ schtasks /Create /F /TN "Drishti load watchlist-identifier" /SC WEEKLY /D MON,TU
 | Upload refuses: required fields missing | a line lacks `IDENTIFIER_ID`, `ENTRY_ID`, `ID_TYPE`, `ID_VALUE`, `ID_KEY`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [List entry](watchlist-entry.md) · Next: [Watch list](watchlist.md) · [All kinds of the pack](pack-watchlists.md)

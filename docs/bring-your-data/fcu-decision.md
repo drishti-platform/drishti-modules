@@ -17,6 +17,10 @@
 
 # Bring your data: Investigation decision (`fcu-decision`)
 
+[Index](README.md) › [Financial crime unit](pack-fcu.md) › Investigation decision
+
+Previous: none (first kind of the pack) · Next: [Entity link](fcu-entity-link.md) · [All kinds of the pack](pack-fcu.md)
+
 Your own investigation decision data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `FCUDC` · kind `fcu-decision` · pack `fcu` · module `fcu`.
 
 ## 1. What the data is
@@ -220,3 +224,5 @@ schtasks /Create /F /TN "Drishti load fcu-decision" /SC WEEKLY /D MON,TUE,WED,TH
 | Upload refuses: required fields missing | a line lacks `DECISION_ID`, `INVESTIGATION_ID`, `DECISION_TYPE`, `MAKER_ID`, `MADE_AT`, `DECISION_STATUS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: none (first kind of the pack) · Next: [Entity link](fcu-entity-link.md) · [All kinds of the pack](pack-fcu.md)

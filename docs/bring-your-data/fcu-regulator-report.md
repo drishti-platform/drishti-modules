@@ -17,6 +17,10 @@
 
 # Bring your data: Regulator report (`fcu-regulator-report`)
 
+[Index](README.md) › [Financial crime unit](pack-fcu.md) › Regulator report
+
+Previous: [Investigation](fcu-investigation.md) · Next: [Subject](fcu-subject.md) · [All kinds of the pack](pack-fcu.md)
+
 Your own regulator report data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `FCURG` · kind `fcu-regulator-report` · pack `fcu` · module `fcu`.
 
 ## 1. What the data is
@@ -222,3 +226,5 @@ schtasks /Create /F /TN "Drishti load fcu-regulator-report" /SC WEEKLY /D MON,TU
 | Upload refuses: required fields missing | a line lacks `REPORT_ID`, `INVESTIGATION_ID`, `REGULATOR`, `REPORT_TYPE`, `JURISDICTION`, `DUE_DATE`, `STATUS`, `PREPARER_ID`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Investigation](fcu-investigation.md) · Next: [Subject](fcu-subject.md) · [All kinds of the pack](pack-fcu.md)

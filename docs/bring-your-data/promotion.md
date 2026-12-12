@@ -17,6 +17,10 @@
 
 # Bring your data: Promotion (`promotion`)
 
+[Index](README.md) › [Retail sales](pack-retail_sales.md) › Promotion
+
+Previous: [Product](product.md) · Next: [Retail calendar](retail-calendar.md) · [All kinds of the pack](pack-retail_sales.md)
+
 Your own promotion data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `RPRM` · kind `promotion` · pack `retail_sales` · module `retail_sales`.
 
 ## 1. What the data is
@@ -221,3 +225,5 @@ schtasks /Create /F /TN "Drishti load promotion" /SC WEEKLY /D MON,TUE,WED,THU,F
 | Upload refuses: required fields missing | a line lacks `PROMO_ID`, `NAME`, `MECHANIC`, `START_DATE`, `END_DATE`, `SCOPE_TYPE`, `SCOPE_REF`, `business_date` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Product](product.md) · Next: [Retail calendar](retail-calendar.md) · [All kinds of the pack](pack-retail_sales.md)

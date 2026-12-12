@@ -17,6 +17,10 @@
 
 # Bring your data: Finding (`cc-finding`)
 
+[Index](README.md) › [Compliance controls](pack-compliance_controls.md) › Finding
+
+Previous: [Control evidence](cc-evidence.md) · Next: [Obligation](cc-obligation.md) · [All kinds of the pack](pack-compliance_controls.md)
+
 Your own finding data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `CMPFN` · kind `cc-finding` · pack `compliance_controls` · module `compliance_controls`.
 
 ## 1. What the data is
@@ -221,3 +225,5 @@ schtasks /Create /F /TN "Drishti load cc-finding" /SC WEEKLY /D MON,TUE,WED,THU,
 | Upload refuses: required fields missing | a line lacks `FINDING_ID`, `CONTROL_ID`, `TEST_ID`, `RAISED_ON`, `SEVERITY`, `STATUS`, `OWNER_ID`, `DUE_DATE`, `DESCRIPTION`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Control evidence](cc-evidence.md) · Next: [Obligation](cc-obligation.md) · [All kinds of the pack](pack-compliance_controls.md)

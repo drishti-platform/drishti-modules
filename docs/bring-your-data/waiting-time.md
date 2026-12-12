@@ -17,6 +17,10 @@
 
 # Bring your data: Waiting list position summary per specialty (`waiting-time`)
 
+[Index](README.md) › [Hospital operations](pack-hospital_operations.md) › Waiting list position summary per specialty
+
+Previous: [A scheduled theatre session](theatre-session.md) · Next: [A ward or unit](ward.md) · [All kinds of the pack](pack-hospital_operations.md)
+
 Your own waiting list position summary per specialty data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `HOWT` · kind `waiting-time` · pack `hospital_operations` · module `hospital_operations`.
 
 ## 1. What the data is
@@ -224,3 +228,5 @@ schtasks /Create /F /TN "Drishti load waiting-time" /SC WEEKLY /D MON,TUE,WED,TH
 | Upload refuses: required fields missing | a line lacks `WAIT_ID`, `FACILITY_ID`, `SPECIALTY`, `PATHWAY`, `WAITING_COUNT`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [A scheduled theatre session](theatre-session.md) · Next: [A ward or unit](ward.md) · [All kinds of the pack](pack-hospital_operations.md)

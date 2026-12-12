@@ -17,6 +17,10 @@
 
 # Bring your data: Entity link (`fcu-entity-link`)
 
+[Index](README.md) › [Financial crime unit](pack-fcu.md) › Entity link
+
+Previous: [Investigation decision](fcu-decision.md) · Next: [Evidence item](fcu-evidence.md) · [All kinds of the pack](pack-fcu.md)
+
 Your own entity link data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `FCULK` · kind `fcu-entity-link` · pack `fcu` · module `fcu`.
 
 ## 1. What the data is
@@ -218,3 +222,5 @@ schtasks /Create /F /TN "Drishti load fcu-entity-link" /SC WEEKLY /D MON,TUE,WED
 | Upload refuses: required fields missing | a line lacks `LINK_ID`, `INVESTIGATION_ID`, `FROM_SUBJECT_ID`, `TO_SUBJECT_ID`, `LINK_TYPE`, `STRENGTH`, `BASIS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Investigation decision](fcu-decision.md) · Next: [Evidence item](fcu-evidence.md) · [All kinds of the pack](pack-fcu.md)

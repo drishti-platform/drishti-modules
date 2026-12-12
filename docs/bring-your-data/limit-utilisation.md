@@ -17,6 +17,10 @@
 
 # Bring your data: Limit utilisation (`limit-utilisation`)
 
+[Index](README.md) › [Limits](pack-limits.md) › Limit utilisation
+
+Previous: [Limit scope](limit-scope.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-limits.md)
+
 Your own limit utilisation data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `LMTUT` · kind `limit-utilisation` · pack `limits` · module `limits`.
 
 ## 1. What the data is
@@ -219,3 +223,5 @@ schtasks /Create /F /TN "Drishti load limit-utilisation" /SC WEEKLY /D MON,TUE,W
 | Upload refuses: required fields missing | a line lacks `UTIL_ID`, `LIMIT_ID`, `AS_OF_DATE`, `MEASURE_VALUE`, `LIMIT_VALUE`, `UTILISATION_PCT`, `HEADROOM`, `STATUS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Limit scope](limit-scope.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-limits.md)

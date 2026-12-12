@@ -17,6 +17,10 @@
 
 # Bring your data: An assay run on an instrument (`run`)
 
+[Index](README.md) › [Lab operations](pack-lab_operations.md) › An assay run on an instrument
+
+Previous: [A quality-control measurement on a run](qc-result.md) · Next: [A received sample (pseudonymous)](sample.md) · [All kinds of the pack](pack-lab_operations.md)
+
 Your own an assay run on an instrument data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `LBRN` · kind `run` · pack `lab_operations` · module `lab_operations`.
 
 ## 1. What the data is
@@ -224,3 +228,5 @@ schtasks /Create /F /TN "Drishti load run" /SC WEEKLY /D MON,TUE,WED,THU,FRI /ST
 | Upload refuses: required fields missing | a line lacks `RUN_ID`, `INSTRUMENT_ID`, `ASSAY_CODE`, `SAMPLE_COUNT`, `START_TS`, `STATUS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [A quality-control measurement on a run](qc-result.md) · Next: [A received sample (pseudonymous)](sample.md) · [All kinds of the pack](pack-lab_operations.md)

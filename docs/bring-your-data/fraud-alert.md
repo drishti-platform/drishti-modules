@@ -17,6 +17,10 @@
 
 # Bring your data: Fraud alert (`fraud-alert`)
 
+[Index](README.md) › [Fraud](pack-fraud.md) › Fraud alert
+
+Previous: none (first kind of the pack) · Next: [Chargeback](fraud-chargeback.md) · [All kinds of the pack](pack-fraud.md)
+
 Your own fraud alert data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `FRDAL` · kind `fraud-alert` · pack `fraud` · module `fraud`.
 
 ## 1. What the data is
@@ -222,3 +226,5 @@ schtasks /Create /F /TN "Drishti load fraud-alert" /SC WEEKLY /D MON,TUE,WED,THU
 | Upload refuses: required fields missing | a line lacks `ALERT_ID`, `EVENT_ID`, `REGION`, `RAISED_AT`, `SCORE`, `SEVERITY`, `STATUS`, `QUEUE_ID`, `RULE_HITS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: none (first kind of the pack) · Next: [Chargeback](fraud-chargeback.md) · [All kinds of the pack](pack-fraud.md)

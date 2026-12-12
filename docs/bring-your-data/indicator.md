@@ -17,6 +17,10 @@
 
 # Bring your data: An indicator definition (`indicator`)
 
+[Index](README.md) › [Public health](pack-public_health.md) › An indicator definition
+
+Previous: [An indicator value for a place and period](indicator-value.md) · Next: [Weekly disease counts by region](surveillance-count.md) · [All kinds of the pack](pack-public_health.md)
+
 Your own an indicator definition data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `PHIN` · kind `indicator` · pack `public_health` · module `public_health`.
 
 ## 1. What the data is
@@ -222,3 +226,5 @@ schtasks /Create /F /TN "Drishti load indicator" /SC WEEKLY /D MON,TUE,WED,THU,F
 | Upload refuses: required fields missing | a line lacks `INDICATOR_ID`, `INDICATOR_CODE`, `NAME`, `THEME`, `UNIT`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [An indicator value for a place and period](indicator-value.md) · Next: [Weekly disease counts by region](surveillance-count.md) · [All kinds of the pack](pack-public_health.md)

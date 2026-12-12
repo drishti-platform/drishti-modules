@@ -17,6 +17,10 @@
 
 # Bring your data: Product (`product`)
 
+[Index](README.md) › [Retail sales](pack-retail_sales.md) › Product
+
+Previous: [Customer](customer.md) · Next: [Promotion](promotion.md) · [All kinds of the pack](pack-retail_sales.md)
+
 Your own product data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `RPRD` · kind `product` · pack `retail_sales` · module `retail_sales`.
 
 ## 1. What the data is
@@ -226,3 +230,5 @@ schtasks /Create /F /TN "Drishti load product" /SC WEEKLY /D MON,TUE,WED,THU,FRI
 | Upload refuses: required fields missing | a line lacks `SKU`, `NAME`, `CATEGORY_L1`, `CATEGORY_L2`, `CATEGORY_L3`, `LIST_PRICE`, `CURRENCY`, `UOM`, `business_date` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Customer](customer.md) · Next: [Promotion](promotion.md) · [All kinds of the pack](pack-retail_sales.md)

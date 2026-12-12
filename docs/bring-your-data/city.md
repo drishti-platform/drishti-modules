@@ -17,6 +17,10 @@
 
 # Bring your data: City (`city`)
 
+[Index](README.md) › [Geography](pack-geography.md) › City
+
+Previous: [Boundary](boundary.md) · Next: [Country](country.md) · [All kinds of the pack](pack-geography.md)
+
 Your own city data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `GEOT` · kind `city` · pack `geography` · module `geography`.
 
 ## 1. What the data is
@@ -223,3 +227,5 @@ schtasks /Create /F /TN "Drishti load city" /SC WEEKLY /D MON,TUE,WED,THU,FRI /S
 | Upload refuses: required fields missing | a line lacks `CITY_ID`, `GEONAME_ID`, `NAME`, `ASCII_NAME`, `COUNTRY_ISO2`, `LAT`, `LON`, `FEATURE_CODE`, `TIME_ZONE`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Boundary](boundary.md) · Next: [Country](country.md) · [All kinds of the pack](pack-geography.md)

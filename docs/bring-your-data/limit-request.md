@@ -17,6 +17,10 @@
 
 # Bring your data: Limit request (`limit-request`)
 
+[Index](README.md) › [Limits](pack-limits.md) › Limit request
+
+Previous: [Limit](limit-definition.md) · Next: [Limit scope](limit-scope.md) · [All kinds of the pack](pack-limits.md)
+
 Your own limit request data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `LMTRQ` · kind `limit-request` · pack `limits` · module `limits`.
 
 ## 1. What the data is
@@ -220,3 +224,5 @@ schtasks /Create /F /TN "Drishti load limit-request" /SC WEEKLY /D MON,TUE,WED,T
 | Upload refuses: required fields missing | a line lacks `REQUEST_ID`, `LIMIT_ID`, `REQUEST_TYPE`, `REQUESTED_VALUE`, `REQUESTER_ID`, `REQUESTED_ON`, `STATUS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Limit](limit-definition.md) · Next: [Limit scope](limit-scope.md) · [All kinds of the pack](pack-limits.md)

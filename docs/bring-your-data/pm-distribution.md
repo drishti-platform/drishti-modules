@@ -17,6 +17,10 @@
 
 # Bring your data: Distribution (`pm-distribution`)
 
+[Index](README.md) › [Private markets](pack-private_markets.md) › Distribution
+
+Previous: [Commitment](pm-commitment.md) · Next: [Private fund](pm-fund.md) · [All kinds of the pack](pack-private_markets.md)
+
 Your own distribution data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `PMKDS` · kind `pm-distribution` · pack `private_markets` · module `private_markets`.
 
 ## 1. What the data is
@@ -216,3 +220,5 @@ schtasks /Create /F /TN "Drishti load pm-distribution" /SC WEEKLY /D MON,TUE,WED
 | Upload refuses: required fields missing | a line lacks `DISTRIBUTION_ID`, `COMMITMENT_ID`, `PAYMENT_DATE`, `AMOUNT_USD`, `DISTRIBUTION_TYPE`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Commitment](pm-commitment.md) · Next: [Private fund](pm-fund.md) · [All kinds of the pack](pack-private_markets.md)

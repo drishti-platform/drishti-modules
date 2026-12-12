@@ -17,6 +17,10 @@
 
 # Bring your data: Fund performance (`pm-performance`)
 
+[Index](README.md) › [Private markets](pack-private_markets.md) › Fund performance
+
+Previous: [Reported NAV](pm-nav-report.md) · Next: [Portfolio company](pm-portfolio-company.md) · [All kinds of the pack](pack-private_markets.md)
+
 Your own fund performance data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `PMKPF` · kind `pm-performance` · pack `private_markets` · module `private_markets`.
 
 ## 1. What the data is
@@ -219,3 +223,5 @@ schtasks /Create /F /TN "Drishti load pm-performance" /SC WEEKLY /D MON,TUE,WED,
 | Upload refuses: required fields missing | a line lacks `PERFORMANCE_ID`, `FUND_ID`, `AS_OF_DATE`, `TVPI`, `DPI`, `RVPI`, `NET_IRR_PCT`, `SOURCE`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Reported NAV](pm-nav-report.md) · Next: [Portfolio company](pm-portfolio-company.md) · [All kinds of the pack](pack-private_markets.md)

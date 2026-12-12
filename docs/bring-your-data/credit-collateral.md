@@ -17,6 +17,10 @@
 
 # Bring your data: Credit collateral (`credit-collateral`)
 
+[Index](README.md) › [Credit portfolio](pack-credit_portfolio.md) › Credit collateral
+
+Previous: [Credit balance](credit-balance.md) · Next: [Credit facility](credit-facility.md) · [All kinds of the pack](pack-credit_portfolio.md)
+
 Your own credit collateral data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `CRPCL` · kind `credit-collateral` · pack `credit_portfolio` · module `credit_portfolio`.
 
 ## 1. What the data is
@@ -216,3 +220,5 @@ schtasks /Create /F /TN "Drishti load credit-collateral" /SC WEEKLY /D MON,TUE,W
 | Upload refuses: required fields missing | a line lacks `COLLATERAL_ID`, `FACILITY_ID`, `COLLATERAL_TYPE`, `VALUE_USD`, `VALUATION_DATE`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Credit balance](credit-balance.md) · Next: [Credit facility](credit-facility.md) · [All kinds of the pack](pack-credit_portfolio.md)

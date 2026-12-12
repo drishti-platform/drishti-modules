@@ -17,6 +17,10 @@
 
 # Bring your data: Boundary (`boundary`)
 
+[Index](README.md) › [Geography](pack-geography.md) › Boundary
+
+Previous: [Admin-1 region](admin1.md) · Next: [City](city.md) · [All kinds of the pack](pack-geography.md)
+
 Your own boundary data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `GEOB` · kind `boundary` · pack `geography` · module `geography`.
 
 ## 1. What the data is
@@ -217,3 +221,5 @@ schtasks /Create /F /TN "Drishti load boundary" /SC WEEKLY /D MON,TUE,WED,THU,FR
 | Upload refuses: required fields missing | a line lacks `BOUNDARY_ID`, `LEVEL`, `REF_ID`, `DETAIL`, `GEOJSON`, `POINT_COUNT`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Admin-1 region](admin1.md) · Next: [City](city.md) · [All kinds of the pack](pack-geography.md)

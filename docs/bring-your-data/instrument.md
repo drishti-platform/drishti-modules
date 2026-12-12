@@ -17,6 +17,10 @@
 
 # Bring your data: A lab instrument (`instrument`)
 
+[Index](README.md) › [Lab operations](pack-lab_operations.md) › A lab instrument
+
+Previous: [An assay or test definition](assay.md) · Next: [A quality-control measurement on a run](qc-result.md) · [All kinds of the pack](pack-lab_operations.md)
+
 Your own a lab instrument data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `LBIN` · kind `instrument` · pack `lab_operations` · module `lab_operations`.
 
 ## 1. What the data is
@@ -222,3 +226,5 @@ schtasks /Create /F /TN "Drishti load instrument" /SC WEEKLY /D MON,TUE,WED,THU,
 | Upload refuses: required fields missing | a line lacks `INSTRUMENT_ID`, `NAME`, `INSTRUMENT_TYPE`, `LAB_SITE`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [An assay or test definition](assay.md) · Next: [A quality-control measurement on a run](qc-result.md) · [All kinds of the pack](pack-lab_operations.md)

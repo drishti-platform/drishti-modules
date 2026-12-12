@@ -17,6 +17,10 @@
 
 # Bring your data: Zone accumulation (`cat-accumulation`)
 
+[Index](README.md) › [Catastrophe exposure](pack-cat_exposure.md) › Zone accumulation
+
+Previous: none (first kind of the pack) · Next: [Catastrophe event](cat-event.md) · [All kinds of the pack](pack-cat_exposure.md)
+
 Your own zone accumulation data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `CATAC` · kind `cat-accumulation` · pack `cat_exposure` · module `cat_exposure`.
 
 ## 1. What the data is
@@ -219,3 +223,5 @@ schtasks /Create /F /TN "Drishti load cat-accumulation" /SC WEEKLY /D MON,TUE,WE
 | Upload refuses: required fields missing | a line lacks `ACCUMULATION_ID`, `AS_OF_DATE`, `ZONE_ID`, `PERIL`, `LOCATION_COUNT`, `TIV_USD`, `CAPACITY_USD`, `UTILISATION_PCT`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: none (first kind of the pack) · Next: [Catastrophe event](cat-event.md) · [All kinds of the pack](pack-cat_exposure.md)

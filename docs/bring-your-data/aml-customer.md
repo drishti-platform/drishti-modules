@@ -17,6 +17,10 @@
 
 # Bring your data: AML customer (`aml-customer`)
 
+[Index](README.md) › [Anti-money laundering](pack-aml.md) › AML customer
+
+Previous: [AML case](aml-case.md) · Next: [Suspicious activity report](aml-report.md) · [All kinds of the pack](pack-aml.md)
+
 Your own aml customer data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `AMLCU` · kind `aml-customer` · pack `aml` · module `aml`.
 
 ## 1. What the data is
@@ -223,3 +227,5 @@ schtasks /Create /F /TN "Drishti load aml-customer" /SC WEEKLY /D MON,TUE,WED,TH
 | Upload refuses: required fields missing | a line lacks `CUSTOMER_ID`, `NAME`, `CUSTOMER_TYPE`, `COUNTRY_ISO2`, `REGION`, `SEGMENT`, `ONBOARDED_ON`, `RISK_RATING`, `RATING_DATE`, `PEP_FLAG`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [AML case](aml-case.md) · Next: [Suspicious activity report](aml-report.md) · [All kinds of the pack](pack-aml.md)

@@ -17,6 +17,10 @@
 
 # Bring your data: Fraud event (`fraud-event`)
 
+[Index](README.md) › [Fraud](pack-fraud.md) › Fraud event
+
+Previous: [Chargeback](fraud-chargeback.md) · Next: [Fraud loss](fraud-loss.md) · [All kinds of the pack](pack-fraud.md)
+
 Your own fraud event data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `FRDEV` · kind `fraud-event` · pack `fraud` · module `fraud`.
 
 ## 1. What the data is
@@ -227,3 +231,5 @@ schtasks /Create /F /TN "Drishti load fraud-event" /SC WEEKLY /D MON,TUE,WED,THU
 | Upload refuses: required fields missing | a line lacks `EVENT_ID`, `EVENT_TYPE`, `CHANNEL`, `REGION`, `CUSTOMER_REF`, `OCCURRED_AT`, `AMOUNT`, `CURRENCY`, `AMOUNT_USD`, `COUNTRY_ISO2`, `DISPOSITION`, `SCORE`, `ENGINE`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Chargeback](fraud-chargeback.md) · Next: [Fraud loss](fraud-loss.md) · [All kinds of the pack](pack-fraud.md)

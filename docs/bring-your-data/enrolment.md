@@ -17,6 +17,10 @@
 
 # Bring your data: Enrolment count per site and date (sponsor supplied) (`enrolment`)
 
+[Index](README.md) › [Clinical trials](pack-clinical_trials.md) › Enrolment count per site and date (sponsor supplied)
+
+Previous: [An arm of a study with its interventions](arm.md) · Next: [A study location](site.md) · [All kinds of the pack](pack-clinical_trials.md)
+
 Your own enrolment count per site and date (sponsor supplied) data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `CTEN` · kind `enrolment` · pack `clinical_trials` · module `clinical_trials`.
 
 ## 1. What the data is
@@ -224,3 +228,5 @@ schtasks /Create /F /TN "Drishti load enrolment" /SC WEEKLY /D MON,TUE,WED,THU,F
 | Upload refuses: required fields missing | a line lacks `ENROLMENT_ID`, `NCT_ID`, `SITE_ID`, `ENROLLED`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [An arm of a study with its interventions](arm.md) · Next: [A study location](site.md) · [All kinds of the pack](pack-clinical_trials.md)

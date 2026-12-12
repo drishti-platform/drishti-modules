@@ -17,6 +17,10 @@
 
 # Bring your data: Price duration (`price-duration`)
 
+[Index](README.md) › [Energy analytics](pack-energy_analytics_py.md) › Price duration
+
+Previous: [Mix share](mix-share.md) · Next: [Price profile](price-profile.md) · [All kinds of the pack](pack-energy_analytics_py.md)
+
 Your own price duration data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `PDUR` · kind `price-duration` · pack `energy_analytics_py` · module `energy_analytics_py`.
 
 ## 1. What the data is
@@ -218,3 +222,5 @@ schtasks /Create /F /TN "Drishti load price-duration" /SC WEEKLY /D MON,TUE,WED,
 | Upload refuses: required fields missing | a line lacks `DUR_ID`, `HUB_ID`, `MONTH`, `PRICE_TYPE`, `PERCENTILE`, `EXCEEDED_PCT`, `PRICE`, `HOURS`, `METHOD`, `INPUTS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Mix share](mix-share.md) · Next: [Price profile](price-profile.md) · [All kinds of the pack](pack-energy_analytics_py.md)

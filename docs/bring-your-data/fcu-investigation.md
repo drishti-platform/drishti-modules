@@ -17,6 +17,10 @@
 
 # Bring your data: Investigation (`fcu-investigation`)
 
+[Index](README.md) › [Financial crime unit](pack-fcu.md) › Investigation
+
+Previous: [Evidence item](fcu-evidence.md) · Next: [Regulator report](fcu-regulator-report.md) · [All kinds of the pack](pack-fcu.md)
+
 Your own investigation data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `FCUIN` · kind `fcu-investigation` · pack `fcu` · module `fcu`.
 
 ## 1. What the data is
@@ -223,3 +227,5 @@ schtasks /Create /F /TN "Drishti load fcu-investigation" /SC WEEKLY /D MON,TUE,W
 | Upload refuses: required fields missing | a line lacks `INVESTIGATION_ID`, `TITLE`, `INVESTIGATION_TYPE`, `STATUS`, `PRIORITY`, `REGION`, `OPENED_ON`, `LEAD_ID`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Evidence item](fcu-evidence.md) · Next: [Regulator report](fcu-regulator-report.md) · [All kinds of the pack](pack-fcu.md)

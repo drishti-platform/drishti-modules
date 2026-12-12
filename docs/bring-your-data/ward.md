@@ -17,6 +17,10 @@
 
 # Bring your data: A ward or unit (`ward`)
 
+[Index](README.md) › [Hospital operations](pack-hospital_operations.md) › A ward or unit
+
+Previous: [Waiting list position summary per specialty](waiting-time.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-hospital_operations.md)
+
 Your own a ward or unit data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `HOWD` · kind `ward` · pack `hospital_operations` · module `hospital_operations`.
 
 ## 1. What the data is
@@ -221,3 +225,5 @@ schtasks /Create /F /TN "Drishti load ward" /SC WEEKLY /D MON,TUE,WED,THU,FRI /S
 | Upload refuses: required fields missing | a line lacks `WARD_ID`, `FACILITY_ID`, `NAME`, `SPECIALTY`, `BED_COUNT`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Waiting list position summary per specialty](waiting-time.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-hospital_operations.md)

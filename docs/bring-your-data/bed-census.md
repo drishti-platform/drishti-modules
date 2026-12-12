@@ -17,6 +17,10 @@
 
 # Bring your data: Occupancy per ward per day (midnight and peak) (`bed-census`)
 
+[Index](README.md) › [Hospital operations](pack-hospital_operations.md) › Occupancy per ward per day (midnight and peak)
+
+Previous: [One admission (pseudonymous)](admission.md) · Next: [A hospital or site](facility.md) · [All kinds of the pack](pack-hospital_operations.md)
+
 Your own occupancy per ward per day (midnight and peak) data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `HOBC` · kind `bed-census` · pack `hospital_operations` · module `hospital_operations`.
 
 ## 1. What the data is
@@ -223,3 +227,5 @@ schtasks /Create /F /TN "Drishti load bed-census" /SC WEEKLY /D MON,TUE,WED,THU,
 | Upload refuses: required fields missing | a line lacks `CENSUS_ID`, `WARD_ID`, `BEDS_OPEN`, `BEDS_OCCUPIED`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [One admission (pseudonymous)](admission.md) · Next: [A hospital or site](facility.md) · [All kinds of the pack](pack-hospital_operations.md)

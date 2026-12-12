@@ -17,6 +17,10 @@
 
 # Bring your data: Admin-1 region (`admin1`)
 
+[Index](README.md) › [Geography](pack-geography.md) › Admin-1 region
+
+Previous: none (first kind of the pack) · Next: [Boundary](boundary.md) · [All kinds of the pack](pack-geography.md)
+
 Your own admin-1 region data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `GEOA` · kind `admin1` · pack `geography` · module `geography`.
 
 ## 1. What the data is
@@ -224,3 +228,5 @@ schtasks /Create /F /TN "Drishti load admin1" /SC WEEKLY /D MON,TUE,WED,THU,FRI 
 | Upload refuses: required fields missing | a line lacks `ADMIN1_ID`, `ADMIN1_ISO`, `COUNTRY_ISO2`, `NAME`, `CENTROID_LAT`, `CENTROID_LON`, `BBOX`, `BOUNDARY_ID`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: none (first kind of the pack) · Next: [Boundary](boundary.md) · [All kinds of the pack](pack-geography.md)

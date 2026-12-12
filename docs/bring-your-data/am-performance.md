@@ -17,6 +17,10 @@
 
 # Bring your data: Performance (`am-performance`)
 
+[Index](README.md) › [Asset management](pack-asset_management.md) › Performance
+
+Previous: [Net asset value](am-nav.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-asset_management.md)
+
 Your own performance data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `AMGPF` · kind `am-performance` · pack `asset_management` · module `asset_management`.
 
 ## 1. What the data is
@@ -219,3 +223,5 @@ schtasks /Create /F /TN "Drishti load am-performance" /SC WEEKLY /D MON,TUE,WED,
 | Upload refuses: required fields missing | a line lacks `PERFORMANCE_ID`, `FUND_ID`, `AS_OF_DATE`, `PERIOD`, `FUND_RETURN_PCT`, `BENCHMARK_RETURN_PCT`, `ACTIVE_RETURN_PCT`, `SOURCE_SYSTEM`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Net asset value](am-nav.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-asset_management.md)

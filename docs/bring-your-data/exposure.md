@@ -17,6 +17,10 @@
 
 # Bring your data: A covered risk or location on a policy (`exposure`)
 
+[Index](README.md) › [Insurance](pack-insurance.md) › A covered risk or location on a policy
+
+Previous: [A claim as reported](claim.md) · Next: [A development triangle cell (derived: aggregation of supplied claim movements)](loss-triangle.md) · [All kinds of the pack](pack-insurance.md)
+
 Your own a covered risk or location on a policy data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `INEX` · kind `exposure` · pack `insurance` · module `insurance`.
 
 ## 1. What the data is
@@ -226,3 +230,5 @@ schtasks /Create /F /TN "Drishti load exposure" /SC WEEKLY /D MON,TUE,WED,THU,FR
 | Upload refuses: required fields missing | a line lacks `EXPOSURE_ID`, `POLICY_NO`, `EXPOSURE_TYPE`, `INSURED_VALUE`, `COUNTRY_ISO2`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [A claim as reported](claim.md) · Next: [A development triangle cell (derived: aggregation of supplied claim movements)](loss-triangle.md) · [All kinds of the pack](pack-insurance.md)

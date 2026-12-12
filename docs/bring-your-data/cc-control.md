@@ -17,6 +17,10 @@
 
 # Bring your data: Control (`cc-control`)
 
+[Index](README.md) › [Compliance controls](pack-compliance_controls.md) › Control
+
+Previous: [Attestation](cc-attestation.md) · Next: [Control evidence](cc-evidence.md) · [All kinds of the pack](pack-compliance_controls.md)
+
 Your own control data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `CMPCT` · kind `cc-control` · pack `compliance_controls` · module `compliance_controls`.
 
 ## 1. What the data is
@@ -220,3 +224,5 @@ schtasks /Create /F /TN "Drishti load cc-control" /SC WEEKLY /D MON,TUE,WED,THU,
 | Upload refuses: required fields missing | a line lacks `CONTROL_ID`, `TITLE`, `OBLIGATION_ID`, `CONTROL_TYPE`, `FREQUENCY`, `OWNER_ID`, `AUTOMATION`, `RISK_LEVEL`, `STATUS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Attestation](cc-attestation.md) · Next: [Control evidence](cc-evidence.md) · [All kinds of the pack](pack-compliance_controls.md)

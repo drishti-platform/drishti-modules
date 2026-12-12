@@ -17,6 +17,10 @@
 
 # Bring your data: Party listing (`party-listing`)
 
+[Index](README.md) › [Watch lists](pack-watchlists.md) › Party listing
+
+Previous: none (first kind of the pack) · Next: [List alias](watchlist-alias.md) · [All kinds of the pack](pack-watchlists.md)
+
 Your own party listing data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `WLMAT` · kind `party-listing` · pack `watchlists` · module `watchlists`.
 
 ## 1. What the data is
@@ -220,3 +224,5 @@ schtasks /Create /F /TN "Drishti load party-listing" /SC WEEKLY /D MON,TUE,WED,T
 | Upload refuses: required fields missing | a line lacks `MATCH_ID`, `PARTY_ID`, `ENTRY_ID`, `ID_TYPE`, `ID_VALUE`, `MATCH_BASIS`, `MATCHED_ON`, `REVIEW_STATUS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: none (first kind of the pack) · Next: [List alias](watchlist-alias.md) · [All kinds of the pack](pack-watchlists.md)

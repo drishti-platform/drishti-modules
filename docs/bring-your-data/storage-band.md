@@ -17,6 +17,10 @@
 
 # Bring your data: Storage band (`storage-band`)
 
+[Index](README.md) › [Energy analytics](pack-energy_analytics_py.md) › Storage band
+
+Previous: [Price volatility](price-volatility.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-energy_analytics_py.md)
+
 Your own storage band data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `SBAND` · kind `storage-band` · pack `energy_analytics_py` · module `energy_analytics_py`.
 
 ## 1. What the data is
@@ -227,3 +231,5 @@ schtasks /Create /F /TN "Drishti load storage-band" /SC WEEKLY /D MON,TUE,WED,TH
 | Upload refuses: required fields missing | a line lacks `BAND_ID`, `REGION`, `REPORT_DATE`, `ISO_WEEK`, `WORKING_GAS_BCF`, `BAND_YEARS`, `POSITION`, `AGENCY_POSITION`, `METHOD`, `INPUTS`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Price volatility](price-volatility.md) · Next: none (last kind of the pack) · [All kinds of the pack](pack-energy_analytics_py.md)

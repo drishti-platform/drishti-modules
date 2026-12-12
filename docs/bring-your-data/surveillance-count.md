@@ -17,6 +17,10 @@
 
 # Bring your data: Weekly disease counts by region (`surveillance-count`)
 
+[Index](README.md) › [Public health](pack-public_health.md) › Weekly disease counts by region
+
+Previous: [An indicator definition](indicator.md) · Next: [Vaccination coverage by region and year](vaccination.md) · [All kinds of the pack](pack-public_health.md)
+
 Your own weekly disease counts by region data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `PHSC` · kind `surveillance-count` · pack `public_health` · module `public_health`.
 
 ## 1. What the data is
@@ -225,3 +229,5 @@ schtasks /Create /F /TN "Drishti load surveillance-count" /SC WEEKLY /D MON,TUE,
 | Upload refuses: required fields missing | a line lacks `COUNT_ID`, `DISEASE_CODE`, `DISEASE_NAME`, `COUNTRY_ISO2`, `WEEK_START`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [An indicator definition](indicator.md) · Next: [Vaccination coverage by region and year](vaccination.md) · [All kinds of the pack](pack-public_health.md)

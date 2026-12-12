@@ -17,6 +17,10 @@
 
 # Bring your data: Cash position (`cash-position`)
 
+[Index](README.md) › [Treasury and liquidity](pack-treasury_liquidity.md) › Cash position
+
+Previous: [Cash flow](cash-flow.md) · Next: [Funding instrument](funding-instrument.md) · [All kinds of the pack](pack-treasury_liquidity.md)
+
 Your own cash position data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `TLQCP` · kind `cash-position` · pack `treasury_liquidity` · module `treasury_liquidity`.
 
 ## 1. What the data is
@@ -219,3 +223,5 @@ schtasks /Create /F /TN "Drishti load cash-position" /SC WEEKLY /D MON,TUE,WED,T
 | Upload refuses: required fields missing | a line lacks `POSITION_ID`, `ACCOUNT_ID`, `VALUE_DATE`, `CURRENCY`, `OPENING_BALANCE`, `CLOSING_BALANCE`, `CLOSING_USD`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Cash flow](cash-flow.md) · Next: [Funding instrument](funding-instrument.md) · [All kinds of the pack](pack-treasury_liquidity.md)

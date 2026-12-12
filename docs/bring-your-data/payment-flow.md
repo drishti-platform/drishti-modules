@@ -17,6 +17,10 @@
 
 # Bring your data: Payment flow (`payment-flow`)
 
+[Index](README.md) › [Payments](pack-payments.md) › Payment flow
+
+Previous: [Payment exception](payment-exception.md) · Next: [Payment fraud flag](payment-fraud-flag.md) · [All kinds of the pack](pack-payments.md)
+
 Your own payment flow data, loaded into Drishti from a file: what it is, the shape of one line, a sample, the three ways to load it (the server's data inbox first, then the Upload screen, then a script straight into the lake), how to check it, the daily routine and the errors in words. Command `PAYFL` · kind `payment-flow` · pack `payments` · module `payments`.
 
 ## 1. What the data is
@@ -220,3 +224,5 @@ schtasks /Create /F /TN "Drishti load payment-flow" /SC WEEKLY /D MON,TUE,WED,TH
 | Upload refuses: required fields missing | a line lacks `FLOW_ID`, `FLOW_DATE`, `RAIL`, `CURRENCY`, `PAYMENT_COUNT`, `VALUE_USD`, `REJECT_COUNT`, `RETURN_COUNT`, `STP_RATE_PCT`, `business_date`, `source` | fill them (the contract says what each holds) |
 
 More: the Data lake and data load guide (Help), section 8, checking a load.
+
+Previous: [Payment exception](payment-exception.md) · Next: [Payment fraud flag](payment-fraud-flag.md) · [All kinds of the pack](pack-payments.md)
