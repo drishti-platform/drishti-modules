@@ -10,8 +10,7 @@
 -->
 # supply_chain: data guide
 
-> **Planned design.** General rules (JSONL, Delta, connector; `business_date` partition; as-of; contracts; shared keys) are in
-> `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
+> **Built** (contracts, synthetic test data and its generator, lake form). The tables below are the shipped contracts (`packs/supply_chain/contracts/`). General rules (JSONL then Delta then connector, `business_date` partition, as-of history, contract field attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
 **Domain folder:** `supply_chain`. **Lake tables:** `supply_chain.supplier`, `item`, `node`, `order-line`, `shipment`, `stock`.
 Reference kinds (supplier, item, node) are dated snapshots; order-line and shipment are series per business day; stock is a daily snapshot.
@@ -105,7 +104,7 @@ in the BI model from the supplied columns and are not stored.
 ## Keys, history and contracts
 
 - **Keys** as above; within one `business_date` a key is unique. A changed order line is a new row on its date; as-of picks the latest row per key on or before the date asked.
-- **Contracts** (planned, class `transactional` for order-line, shipment and stock, `fundamental` for the reference kinds; cadence daily or on change):
+- **Contracts** (class `transactional` for order-line, shipment and stock, `fundamental` for the reference kinds; cadence daily or on change):
   patterns and enums as above; quantities not negative; `DELIVERED_DATE` not before `ORDER_DATE`; relationship checks, reported not dropped: each
   `ITEM_ID`, `SUPPLIER_ID`, node id and `COUNTRY_ISO2` exists in its kind.
 - **OTIF** (BI model, not stored): in full = `DELIVERED_QTY >= ORDERED_QTY * (1 - otif-qty-tolerance)`; on time = `DELIVERED_DATE <= PROMISED_DATE + otif-tolerance-days`;
@@ -124,7 +123,7 @@ in the BI model from the supplied columns and are not stored.
 
 | Script | Output | Cadence |
 |---|---|---|
-| `tools/generate_data.py` (seeded, planned) | all six kinds | on demand |
+| `tools/generate_data.py` (seeded) | all six kinds | on demand |
 | customer export loader (`module data ... load`) | order-line, shipment, stock, reference kinds | daily |
 
 No public-data refresh script in version 0.1.0.

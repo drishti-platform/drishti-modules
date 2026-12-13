@@ -10,7 +10,7 @@
 -->
 # lab_operations: data guide
 
-> **Planned design.** Tables, columns and contracts below are the intended shape. General rules (JSONL then Delta then connector, `business_date` partition, as-of history, contract field attributes) are in `docs/DATA_CONVENTIONS.md` of the modules repository (not part of the package) and are not repeated here.
+> **Built** (contracts, synthetic test data and its generator, lake form). The tables below are the shipped contracts (`packs/lab_operations/contracts/`). General rules (JSONL then Delta then connector, `business_date` partition, as-of history, contract field attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
 **Domain folder:** `lab`. **Lake tables:** `lab.instrument`, `lab.assay`, `lab.sample`, `lab.run`, `lab.qc-result`.
 **Reference snapshots** (full set per refresh date): `instrument`, `assay`. **Series** (new rows per business day): `sample`, `run`, `qc-result`. All are partitioned by `business_date`; an as-of query on a snapshot kind picks the latest snapshot on or before the date.

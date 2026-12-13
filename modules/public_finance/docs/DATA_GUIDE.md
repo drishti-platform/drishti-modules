@@ -10,7 +10,7 @@
 -->
 # public_finance: data guide
 
-> **Planned design.** General rules are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
+> **Built** (contracts, synthetic test data and its generator, lake form). The tables below are the shipped contracts (`packs/public_finance/contracts/`). General rules (JSONL then Delta then connector, `business_date` partition, as-of history, contract field attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
 **Domain folder:** `public_finance`. **Lake tables:** `public_finance.jurisdiction`, `budget-line`, `spending`, `debt`, `award`. jurisdiction is a dated
 reference snapshot; budget-line is loaded per fiscal-year release; spending and award are series per business day (new and amended records);

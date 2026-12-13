@@ -10,8 +10,7 @@
 -->
 # climate_and_emissions: data guide
 
-> **Planned design.** General rules (JSONL, Delta, connector; `business_date` partition; as-of; contract attributes; shared keys) are in
-> `docs/DATA_CONVENTIONS.md` of the drishti-modules repository and are not repeated here.
+> **Built** (contracts, synthetic test data and its generator, lake form). The tables below are the shipped contracts (`packs/climate_and_emissions/contracts/`). General rules (JSONL then Delta then connector, `business_date` partition, as-of history, contract field attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
 **Domain folder:** `climate`. **Lake tables:** `climate.emission-country`, `climate.emission-asset`, `climate.hazard-zone`,
 `climate.corporate-emission`, `climate.financed-emission`. Presence: R required, O optional. Common columns on every table:
