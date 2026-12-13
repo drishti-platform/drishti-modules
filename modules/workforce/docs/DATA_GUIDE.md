@@ -10,7 +10,7 @@
 -->
 # workforce: data guide
 
-> **Planned design; synthetic data only.** General rules are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
+> **Built** (contracts, synthetic test data and its generator, lake form). The tables below are the shipped contracts (`packs/workforce/contracts/`); the data is synthetic only. General rules (JSONL then Delta then connector, `business_date` partition, as-of history, contract field attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
 **Domain folder:** `workforce`. **Lake tables:** `workforce.org-unit`, `headcount`, `movement`, `absence`, `pay-band`. org-unit and pay-band are
 dated reference snapshots; headcount is a **month-end snapshot** (one row per person per month); movement and absence are series loaded per
@@ -103,7 +103,7 @@ business day. Presence: R required, O optional. Common columns: `business_date`,
 
 | Script | Output | Cadence | Terms |
 |---|---|---|---|
-| `tools/generate_data.py` (seeded, planned) | all five kinds | on demand | synthetic |
+| `tools/generate_data.py` (seeded) | all five kinds | on demand | synthetic |
 
 No public source, no refresh script.
 

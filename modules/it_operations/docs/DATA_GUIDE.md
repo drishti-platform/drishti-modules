@@ -133,7 +133,7 @@ onto `incident` and `change` the way `source-<system>` modules map trading syste
 
 ## Sources and refresh
 
-| Source | Kinds | Script (planned) |
+| Source | Kinds | Script |
 |---|---|---|
 | Own cluster | machine, metric-sample, capacity-observation | `tools/refresh_own_metrics.py` (reads `GET /api/v1/admin/health` and `/admin/capacity/live` through the public API with an administrator's token in `DRISHTI_API_TOKEN`; appends JSONL to `<out>/ops/<kind>/<kind>.<date>.jsonl`; internal-only) |
 | Customer exports | service, machine, incident, change, slo-result, cloud-cost | the customer's job drops JSONL in the connector's landing folder (set in the `.ini`, anchored path) |

@@ -11,7 +11,7 @@
 # Data conventions for module data
 
 The rules every module's `DATA_GUIDE.md` builds on. A DATA_GUIDE states only what is specific to its module and links here for the rest.
-Everything here is the **planned design**, following the framework's existing pattern (as seen in the stock `market_data` module).
+Everything here is the convention every module follows, the framework's existing pattern (as seen in the stock `market_data` module).
 
 ## 1. The pattern: JSONL, then Delta, then the connector
 
@@ -46,7 +46,7 @@ Each kind has a machine-readable `contracts/<kind>.contract.yaml` in the module'
 `mnemonic`, `pack`, `version`, `class`, `status`, `title`, `description`, `source`, `grain`, `key`, `id-pattern`, `dated-by`,
 `cadence`, `binding-hint` (lake table and test-data folder) and `fields`. Each field has `name`, `type`, `presence`
 (`required` or `optional`), `description`, `example`, and where it applies `unit`, `pattern`, `enum` and `link` (the kind a reference
-points at). The DATA_GUIDEs describe the planned contracts as: **presence** (R required, O optional), **type**, **pattern** and
+points at). The DATA_GUIDEs describe the contracts as: **presence** (R required, O optional), **type**, **pattern** and
 **cadence**. Types used: `id`, `text`, `code`, `date`, `timestamp`, `amount` (decimal; its unit is stated), `integer`, `flag`
 (true/false), `record` and `record list` (nested JSON), `geometry-ref` (a reference to a boundary object, not inline geometry).
 Unknown facts are marked `review` in the contract, never invented.
@@ -61,7 +61,7 @@ ISO 4217. Geography owns the country, admin-1, city and time-zone kinds.
 
 ## 5. Public versus internal-only
 
-Every public source is listed with its licence and terms in the module's DATA_GUIDE. **Licences and terms listed in the planned
+Every public source is listed with its licence and terms in the module's DATA_GUIDE. **Licences and terms listed in the
 documents are the owner's understanding and must be re-checked in the public-data audit before any data is committed or shipped.**
 Data whose terms forbid redistribution is "internal only": used in demos on the owner's machine, switched off in shipped bundles, and
 raised with the owner before any external or client use (as with the IMF data and prices of the stock modules).
