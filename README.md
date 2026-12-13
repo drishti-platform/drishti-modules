@@ -16,7 +16,7 @@ The first-party **modules** (`.dmod`) of the Drishti platform: content for a dom
 lenses, homes, BI models and reports, glossary, console parts, and where needed a thin server part) that more than one application,
 or the Drishti Shell alone, can use.
 
-Every module is at version 0.1.0 and carries data, a function catalogue and its own README; [catalogue.yaml](catalogue.yaml) names each module's family,
+Every module has a version of its own (`version:` in its `module.yaml`) and carries data, a function catalogue and its own README; [catalogue.yaml](catalogue.yaml) names each module's family,
 state (`built` or `code-written`), dependencies and what it covers. Modules that already live in the framework or in an application are listed there too, with where they are.
 
 ## Module standard
@@ -86,7 +86,7 @@ drishti-modules/
 
 ## Checking the modules
 
-- `python tools/conformance.py --home <Drishti home with the SDK> [<id> ...]`: validate, pack and conformance (C1 to C17) of each module in a
+- `python tools/conformance.py --home <Drishti home with the SDK> [<id> ...]`: validate, pack and conformance (C1 to C18) of each module in a
   staged copy, in dependency order (a module is checked with the packages it `requires:` beside it).
 - `python modules/<id>/tools/build_content.py --check`: read-only; fails and lists the files that differ from the generator's output.
 - Rule for ids in poms: the `artifactId` of every pom that packs a module is the module id; a Java module's aggregator `<id>-module` packs nothing.
