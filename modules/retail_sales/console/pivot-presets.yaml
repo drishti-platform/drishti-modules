@@ -7,7 +7,7 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Pivot presets: the kernel's own format (docs/guides/bi/PIVOT.md of the framework).
+# Pivot presets: the kernel's own format (docs/guides/rupaka/PIVOT.md of the framework).
 presets:
   retail_sales_by_region_category:
     title: Sales by region and category

@@ -440,7 +440,7 @@ SPEC = {"id": "it_operations", "files": {
                                    'format': 'pct2',
                                    'meaning': 'Share of the error budget left (negative: overspent).'}},
  'materialize': 'none'}, 80),
-    'console/pivot-presets.yaml': Dump("# Pivot presets: the kernel's own format (docs/guides/bi/PIVOT.md of the framework).\n", {'presets': {'ops-incidents-by-service-severity-month': {'title': 'Incidents by service, severity and month',
+    'console/pivot-presets.yaml': Dump("# Pivot presets: the kernel's own format (docs/guides/rupaka/PIVOT.md of the framework).\n", {'presets': {'ops-incidents-by-service-severity-month': {'title': 'Incidents by service, severity and month',
                                                          'word': 'INC',
                                                          'source': 'ops.incident_fact',
                                                          'view': {'rows': ['SERVICE_ID', 'SEVERITY'], 'columns': ['OPENED_MONTH'], 'values': ['count()']}},

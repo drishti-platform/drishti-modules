@@ -7,7 +7,7 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 
-# Pivot presets: the kernel's own format (docs/guides/bi/PIVOT.md of the framework).
+# Pivot presets: the kernel's own format (docs/guides/rupaka/PIVOT.md of the framework).
 presets:
   ops-incidents-by-service-severity-month:
     title: Incidents by service, severity and month

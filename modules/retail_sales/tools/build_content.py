@@ -378,7 +378,7 @@ SPEC = {"id": "retail_sales", "files": {
              'LON': {'path': '$.LON', 'type': 'decimal'},
              'SELLING_AREA_M2': {'path': '$.SELLING_AREA_M2', 'type': 'decimal', 'format': 'amount0'}},
  'materialize': 'none'}, 80),
-    'console/pivot-presets.yaml': Dump("# Pivot presets: the kernel's own format (docs/guides/bi/PIVOT.md of the framework).\n", {'presets': {'retail_sales_by_region_category': {'title': 'Sales by region and category',
+    'console/pivot-presets.yaml': Dump("# Pivot presets: the kernel's own format (docs/guides/rupaka/PIVOT.md of the framework).\n", {'presets': {'retail_sales_by_region_category': {'title': 'Sales by region and category',
                                                  'word': 'RSAL',
                                                  'source': 'retail.sales_fact',
                                                  'view': {'rows': ['retail.store_dim.ADMIN1_ISO'], 'columns': ['CATEGORY_L1'], 'values': ['sum(NET_AMOUNT)']}},
