@@ -41,7 +41,7 @@ A set of seven kinds with a lens, a Home and BI models. A reader moves from a fu
 | Lake | the named lake form `lakes/pmarkets.yaml`; the delta connector `private_markets_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/pmarkets/<kind>/<kind>.<date>.jsonl.gz`), 199 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/private_markets.yaml`; Home `private_markets` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
-| BI | tables in `bi/tables/pmarkets/`; models "Commitment review", "Calls and distributions", "Reported value" | built |
+| BI | tables in `tables/pmarkets/`; models "Commitment review", "Calls and distributions", "Reported value" | built |
 | Pivot presets | `PMKCCP` calls by purpose and status, `PMKPCP` companies by sector and status, `PMKNVP` reported navs by status | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `private_markets` (`cli/private_markets_cli.py`) | built |

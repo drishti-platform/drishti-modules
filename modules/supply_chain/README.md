@@ -36,7 +36,7 @@ supplied, the line is reported as "not measurable" with the missing attribute na
 | Pack and kinds | pack `supply_chain`, domain `supply_chain`: `supplier`, `item`, `node`, `order-line`, `shipment`, `stock` |
 | Mnemonics | `SCSU`, `SCIT`, `SCND`, `SCOL`, `SCSH`, `SCST` |
 | Lens and home | lens `Supply chain`; home `supply_chain` (landing): OTIF trend, late lines, stock below cover, map of nodes and lanes |
-| BI | model `supply_chain` in `bi/tables/supply_chain/`: OTIF by supplier, item group and lane; lead time (supplied dates, aggregated); stock by node |
+| BI | model `supply_chain` in `tables/supply_chain/`: OTIF by supplier, item group and lane; lead time (supplied dates, aggregated); stock by node |
 | Map boards | nodes by country and admin-1, shipment lanes (origin to destination) |
 | Live tables | open shipments and late order lines (planned, on the framework's live result-set engine) |
 | Console parts | menu, landing, knowledge pages and glossary (OTIF, lead time, stock cover, incoterm, lane) |

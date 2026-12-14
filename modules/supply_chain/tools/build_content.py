@@ -19,7 +19,7 @@ sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 from contentgen import Bare, Dump, run  # noqa: E402
 
 SPEC = {"id": "supply_chain", "files": {
-    'bi/tables/supply_chain/supply_chain.model.yaml': '''rachana: 3
+    'tables/supply_chain/supply_chain.model.yaml': '''rachana: 3
 model: supply_chain
 version: 1.0.0
 title: Supply chain
@@ -44,7 +44,7 @@ measures:
   Stock position · On hand: { expr: "sum(stock.ON_HAND_QTY)", format: amount0 }
   Stock position · Positions: { expr: "count(stock)" }
 ''',
-    'bi/tables/supply_chain/supply_chain_item.table.yaml': '''rachana: 3
+    'tables/supply_chain/supply_chain_item.table.yaml': '''rachana: 3
 table: bi.supply_chain_item
 version: 1.0.0
 title: "Supply chain: Item"
@@ -63,7 +63,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/supply_chain/supply_chain_node.table.yaml': '''rachana: 3
+    'tables/supply_chain/supply_chain_node.table.yaml': '''rachana: 3
 table: bi.supply_chain_node
 version: 1.0.0
 title: "Supply chain: Network node"
@@ -85,7 +85,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/supply_chain/supply_chain_order_line.table.yaml': '''rachana: 3
+    'tables/supply_chain/supply_chain_order_line.table.yaml': '''rachana: 3
 table: bi.supply_chain_order_line
 version: 1.0.0
 title: "Supply chain: Order line"
@@ -114,7 +114,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/supply_chain/supply_chain_shipment.table.yaml': '''rachana: 3
+    'tables/supply_chain/supply_chain_shipment.table.yaml': '''rachana: 3
 table: bi.supply_chain_shipment
 version: 1.0.0
 title: "Supply chain: Shipment"
@@ -138,7 +138,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/supply_chain/supply_chain_stock.table.yaml': '''rachana: 3
+    'tables/supply_chain/supply_chain_stock.table.yaml': '''rachana: 3
 table: bi.supply_chain_stock
 version: 1.0.0
 title: "Supply chain: Stock position"
@@ -157,7 +157,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/supply_chain/supply_chain_supplier.table.yaml': '''rachana: 3
+    'tables/supply_chain/supply_chain_supplier.table.yaml': '''rachana: 3
 table: bi.supply_chain_supplier
 version: 1.0.0
 title: "Supply chain: Supplier"

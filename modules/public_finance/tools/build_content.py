@@ -19,7 +19,7 @@ sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 from contentgen import Bare, Dump, run  # noqa: E402
 
 SPEC = {"id": "public_finance", "files": {
-    'bi/tables/public_finance/public_finance.model.yaml': '''rachana: 3
+    'tables/public_finance/public_finance.model.yaml': '''rachana: 3
 model: public_finance
 version: 1.0.0
 title: Public finance
@@ -41,7 +41,7 @@ measures:
   Award · Awarded: { expr: "sum(award.AMOUNT)", format: amount0 }
   Award · Awards: { expr: "count(award)" }
 ''',
-    'bi/tables/public_finance/public_finance_award.table.yaml': '''rachana: 3
+    'tables/public_finance/public_finance_award.table.yaml': '''rachana: 3
 table: bi.public_finance_award
 version: 1.0.0
 title: "Public finance: Award"
@@ -70,7 +70,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/public_finance/public_finance_budget_line.table.yaml': '''rachana: 3
+    'tables/public_finance/public_finance_budget_line.table.yaml': '''rachana: 3
 table: bi.public_finance_budget_line
 version: 1.0.0
 title: "Public finance: Budget line"
@@ -91,7 +91,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/public_finance/public_finance_debt.table.yaml': '''rachana: 3
+    'tables/public_finance/public_finance_debt.table.yaml': '''rachana: 3
 table: bi.public_finance_debt
 version: 1.0.0
 title: "Public finance: Debt"
@@ -109,7 +109,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/public_finance/public_finance_jurisdiction.table.yaml': '''rachana: 3
+    'tables/public_finance/public_finance_jurisdiction.table.yaml': '''rachana: 3
 table: bi.public_finance_jurisdiction
 version: 1.0.0
 title: "Public finance: Jurisdiction"
@@ -128,7 +128,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/public_finance/public_finance_spending.table.yaml': '''rachana: 3
+    'tables/public_finance/public_finance_spending.table.yaml': '''rachana: 3
 table: bi.public_finance_spending
 version: 1.0.0
 title: "Public finance: Spending"

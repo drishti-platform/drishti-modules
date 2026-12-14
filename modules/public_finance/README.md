@@ -36,7 +36,7 @@ and are organisations; the module does not match them to other parties by fuzzy 
 | Pack and kinds | pack `public_finance`, domain `public_finance`: `jurisdiction`, `budget-line`, `spending`, `debt`, `award` |
 | Mnemonics | `PFJU`, `PFBL`, `PFSP`, `PFDB`, `PFAW` |
 | Lens and home | lens `Public finance`; home `public_finance` (landing): budget by function, spending trend, debt, awards map |
-| BI | model `public_finance` in `bi/tables/public_finance/` |
+| BI | model `public_finance` in `tables/public_finance/` |
 | Map boards | awards and spending by country, state or province (admin-1) |
 | Refresh scripts | one per source (see the DATA_GUIDE) |
 | Console parts | menu, landing, knowledge pages and glossary (appropriation, outlay, obligation, award, function code, debt held by the public) |

@@ -40,7 +40,7 @@ forecast (day-ahead load forecast, day-ahead price), that is data like any other
 | Lake | the named lake form `lakes/energy.yaml`; the delta connector `energy_markets_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/energy/<kind>/`), seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/energy_markets.yaml`; Home `energy_markets` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the price, load and mix panels are **planned**) |
-| BI | tables in `bi/tables/energy/`; models "Power market day", "Gas storage review", "Outage list" | built |
+| BI | tables in `tables/energy/`; models "Power market day", "Gas storage review", "Outage list" | built |
 | Pivot presets | `ENPRICE` price by hub by hour, `ENMIX` generation by area and fuel, `ENOUT` outages by fuel and type | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary (LMP, hub, day-ahead, real-time, hour ending, MW, MWh, MMBtu, Bcf, outage) | built |
 | CLI | command group `energy_markets` (`cli/energy_markets_cli.py`) | built |

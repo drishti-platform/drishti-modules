@@ -67,9 +67,9 @@ functions:
 cli:
 - cli/retail_sales_cli.py
 lenses: lenses/retail_sales.yaml
-bi:
+rupaka:
   folders:
-  - bi
+  - rupaka
 docs:
   readme: README.md
   help: docs/help.yaml

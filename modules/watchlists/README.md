@@ -42,7 +42,7 @@ A set of five kinds with a lens, a Home and BI models: `watchlist`, `watchlist-e
 | Lake | the named lake form `lakes/watchlists.yaml`; the delta connector `watchlists_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/watchlists/<kind>/<kind>.<date>.jsonl.gz`), 490 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/watchlists.yaml`; Home `watchlists` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
-| BI | tables in `bi/tables/watchlists/`; models "List content", "Screening review" | built |
+| BI | tables in `tables/watchlists/`; models "List content", "Screening review" | built |
 | Pivot presets | `WLENTP` entries by list and type, `WLIDNP` identifiers by type, `WLMATP` party listings by review state | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `watchlists` (`cli/watchlists_cli.py`) | built |

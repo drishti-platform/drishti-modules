@@ -121,7 +121,7 @@ python tools/drishti.py supply_chain build --lake <name or folder>
 ### Rachana, pivot and calc functions
 
 - Rachana: no function of its own. The kinds join to others by their link columns, for example `join supplier to supply_chain.item on SUPPLIER_ID` where a link exists.
-- Pivot: the BI model `supply_chain` (`bi/tables/supply_chain/`) gives sums and counts such as `Supplier · Suppliers`, `Item · Items`, `Network node · Nodes`, `Order line · Ordered qty`, `Shipment · Shipped qty`, `Stock position · On hand`; pivot any column of its tables.
+- Pivot: the BI model `supply_chain` (`tables/supply_chain/`) gives sums and counts such as `Supplier · Suppliers`, `Item · Items`, `Network node · Nodes`, `Order line · Ordered qty`, `Shipment · Shipped qty`, `Stock position · On hand`; pivot any column of its tables.
 - Calc: none; the module only sums, counts and compares supplied figures.
 
 ### API

@@ -58,7 +58,7 @@ python modules/compliance_controls/tools/generate_data.py --out <test-data folde
 
 ## 5. Use it
 
-**In the UI.** Switch to the Drishti Compliance lens or type `module compliance_controls`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Control library", "Testing review", "Findings and attestations" (`bi/tables/compliance/`); pivot presets `CMPTSP`, `CMPFNP`, `CMPCTP`.
+**In the UI.** Switch to the Drishti Compliance lens or type `module compliance_controls`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Control library", "Testing review", "Findings and attestations" (`tables/compliance/`); pivot presets `CMPTSP`, `CMPFNP`, `CMPCTP`.
 
 **From obligation to evidence.** `CMPOB <id>` shows an obligation and its owner; `CMPCT <id>` a control with its type, frequency, automation and risk level as assessed; `CMPTS <id>` a test with result, sample and reviewer; `CMPFN <id>` a finding with severity, owner, due date and status; `CMPAT <id>` an attestation; `CMPEV <id>` an evidence reference with its hash.
 

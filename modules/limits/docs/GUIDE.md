@@ -58,7 +58,7 @@ python modules/limits/tools/generate_data.py --out <test-data folder> --end 2026
 
 ## 5. Use it
 
-**In the UI.** Switch to the Drishti Limits lens or type `module limits`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Limit usage", "Breach follow-up", "Limit set" (`bi/tables/limits/`); pivot presets `LMTUTP`, `LMTBRP`, `LMTDFP`.
+**In the UI.** Switch to the Drishti Limits lens or type `module limits`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Limit usage", "Breach follow-up", "Limit set" (`tables/limits/`); pivot presets `LMTUTP`, `LMTBRP`, `LMTDFP`.
 
 **Reading a limit.** `LMTDF <id>` shows the limit, its scope, type and owner; `LMTUT <id>` the day's measured value, utilisation and headroom as supplied; `LMTBR <id>` a breach with the excess, its owner, due date and state; `LMTRQ <id>` a request with its requester and approver; `LMTSC <id>` a scope and its parent. Pivot presets show utilisation by scope and breaches by owner.
 

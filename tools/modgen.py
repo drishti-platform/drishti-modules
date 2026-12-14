@@ -12,7 +12,7 @@ A module keeps one small specification (``modules/<id>/tools/build_content.py``:
 field tables of the DATA_GUIDE (the documents are the spec: ``## <kind> (...)`` followed by a ``| Column | Type | Presence | Meaning |``
 table) and writes, in the one module layout of the framework (docs/architecture/KERNEL_AND_MODULES.md section 8.10): the pack
 (``pack.yaml``, ``contracts/``, ``sutras/``, ``config/about.yaml``), ``lakes/``, ``data/needs.yaml``, ``console/plugin.yaml``,
-``console/pivot-presets.yaml``, ``lenses/``, ``homes/``, ``bi/tables/``, ``docs/help.yaml``, ``docs/knowledge/``, ``tests/`` and
+``console/pivot-presets.yaml``, ``lenses/``, ``homes/``, ``tables/``, ``docs/help.yaml``, ``docs/knowledge/``, ``tests/`` and
 ``module.yaml`` and ``pom.xml``.
 
     python modules/<id>/tools/build_content.py        # rewrites the generated files; hand-written files are never touched
@@ -307,7 +307,7 @@ def home(S: dict) -> tuple[str, str]:
 
 
 def bi(S: dict) -> dict[str, str]:
-    """bi/tables/<domain>/<name>.table.yaml and <model>.model.yaml from S['bi']."""
+    """tables/<domain>/<name>.table.yaml and <model>.model.yaml from S['bi']."""
     out = {}
     for t in S["bi"]["tables"]:
         cols = {c: {"path": f"$.{c}", "type": ty, **({"format": fm} if fm else {})} for c, ty, fm in t["columns"]}
@@ -450,7 +450,7 @@ def generate(S: dict, module: Path, guide: Path, sdk_pin: str) -> None:
     put(module / "homes" / f"{S['home']}.home.yaml", h[len(HEADER):])
     put(module / "homes" / f"{S['home']}.measures.yaml", m[len(HEADER):])
     for name, text in bi(S).items():
-        put(module / "bi" / "tables" / S["domain"] / name, text[len(HEADER):])
+        put(module / "tables" / S["domain"] / name, text[len(HEADER):])
     put(module / "docs" / "knowledge" / "glossary.yaml", glossary(S)[len(HEADER):])
     (module / "docs" / "knowledge" / f"{S['id']}.md").write_text(knowledge_page(S), encoding="utf-8")
     put(module / "docs" / "help.yaml", help_yaml(S)[len(HEADER):])

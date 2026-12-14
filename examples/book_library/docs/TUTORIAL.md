@@ -60,7 +60,7 @@ python tools/drishti.py book_library lookup book <book id> --json
 
 ## Step 5. Pivot and BI
 
-Open a pivot preset: `LIBBRN` (loans and late fees by branch); `LIBGEN` (titles and copies by genre). The BI models are "Lending", "Holdings" (`bi/tables/library/`).
+Open a pivot preset: `LIBBRN` (loans and late fees by branch); `LIBGEN` (titles and copies by genre). The BI models are "Lending", "Holdings" (`tables/library/`).
 
 ## Step 6. Regenerate the sample (build-time)
 

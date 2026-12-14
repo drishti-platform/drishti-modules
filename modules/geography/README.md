@@ -41,7 +41,7 @@ refer to it instead of carrying their own place names. It shows what the sources
 | Lake | the named lake form `lakes/geography.yaml` (tables only, no location); the delta connector `geography_store` | built |
 | Test data | real public data as JSONL.gz in `data/testdata/geography/<kind>/` (below) | built |
 | Refresh scripts | `tools/refresh_natural_earth.py`, `tools/refresh_geonames.py`, `tools/refresh_tzdb.py` (build-time, one per source) | built |
-| BI | tables and models in `bi/tables/geography/`: "Places by country", "Cities by country" | built |
+| BI | tables and models in `tables/geography/`: "Places by country", "Cities by country" | built |
 | Pivot presets | `GEOPLACES`, `GEOCITIES` in `console/pivot-presets.yaml` | built (pivot source names confirmed at install) |
 | Lens and Home | lens `lenses/geography.yaml`; Home `geography` (`homes/`): table freshness, loads, what needs you | built (platform panels only) |
 | Console | routes, menu, Home cards in `console/plugin.yaml`; knowledge page and glossary in `docs/knowledge/` | built |

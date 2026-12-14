@@ -81,7 +81,7 @@ python tools/drishti.py aml tally aml-report --by STATUS
 
 ## Step 7. Pivot and BI
 
-Open a pivot preset: `AMLSCN` (alerts and amount by scenario and severity); `AMLBRD` (cases by status and region); `AMLFLW` (transaction value by type and channel). The BI models are "Alert review", "Case board", "Transaction mix", "Decision and report flow" (`bi/tables/aml/`).
+Open a pivot preset: `AMLSCN` (alerts and amount by scenario and severity); `AMLBRD` (cases by status and region); `AMLFLW` (transaction value by type and channel). The BI models are "Alert review", "Case board", "Transaction mix", "Decision and report flow" (`tables/aml/`).
 
 ## Step 8. Regenerate the sample (build-time)
 

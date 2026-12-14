@@ -80,7 +80,7 @@ python tools/drishti.py private_markets tally pm-portfolio-company --by SECTOR -
 
 ## Step 7. Pivot and BI
 
-Open a pivot preset: `PMKCCP` (called amount by purpose and status); `PMKPCP` (reported fair value by sector and status); `PMKNVP` (reported nav by status). The BI models are "Commitment review", "Calls and distributions", "Reported value" (`bi/tables/pmarkets/`).
+Open a pivot preset: `PMKCCP` (called amount by purpose and status); `PMKPCP` (reported fair value by sector and status); `PMKNVP` (reported nav by status). The BI models are "Commitment review", "Calls and distributions", "Reported value" (`tables/pmarkets/`).
 
 ## Step 8. Regenerate the sample (build-time)
 

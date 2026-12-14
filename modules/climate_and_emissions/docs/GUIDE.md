@@ -122,7 +122,7 @@ python tools/drishti.py climate_and_emissions build --lake <name or folder>
 ### Rachana, pivot and calc functions
 
 - Rachana: no function of its own. The kinds join to others by their link columns, for example `join emission-country to climate.emission-asset on EC_ID` where a link exists.
-- Pivot: the BI model `climate_and_emissions` (`bi/tables/climate/`) gives sums and counts such as `Country emissions · Emissions kt`, `Facility emissions · Facility emissions t`, `Hazard zone · Max rating`, `Corporate emissions · Reported tCO2e`, `Financed emissions · Financed tCO2e`; pivot any column of its tables.
+- Pivot: the BI model `climate_and_emissions` (`tables/climate/`) gives sums and counts such as `Country emissions · Emissions kt`, `Facility emissions · Facility emissions t`, `Hazard zone · Max rating`, `Corporate emissions · Reported tCO2e`, `Financed emissions · Financed tCO2e`; pivot any column of its tables.
 - Calc: none; the module only sums, counts and compares supplied figures.
 
 ### API

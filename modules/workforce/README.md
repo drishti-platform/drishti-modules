@@ -41,7 +41,7 @@ the repository and the demos contain only synthetic data and real data must not 
 | Hierarchy | the organisation tree (`org-unit.PARENT_UNIT_ID`) as the drill path of every table; level names from config |
 | Row rules | planned: a manager sees only the units below their own (`ORG_UNIT_ID` rule) |
 | Lens and home | lens `Workforce`; home `workforce` (landing): headcount by unit, joiners and leavers, absence, band mix |
-| BI | model `workforce` in `bi/tables/workforce/` |
+| BI | model `workforce` in `tables/workforce/` |
 | Console parts | menu, landing, knowledge pages and glossary (headcount, FTE, attrition, band, absence rate) |
 | Engines | none |
 

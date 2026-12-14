@@ -44,7 +44,7 @@ A set of investigation data kinds with a lens, a Home and BI models. Subjects an
 | Lake | the named lake form `lakes/fcu.yaml`; the delta connector `fcu_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/fcu/<kind>/<kind>.<date>.jsonl.gz`), 279 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/fcu.yaml`; Home `fcu` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
-| BI | tables in `bi/tables/fcu/`; models "Matter board", "Subjects and links", "Workflow" | built |
+| BI | tables in `tables/fcu/`; models "Matter board", "Subjects and links", "Workflow" | built |
 | Pivot presets | `FCUTYP` matters by type and status, `FCULNK` links by type, `FCUREP` reports by type and status | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `fcu` (`cli/fcu_cli.py`) | built |

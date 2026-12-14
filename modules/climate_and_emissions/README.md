@@ -36,7 +36,7 @@ data and attributes that were not found.
 | Pack and kinds | pack `climate`, domain `climate`: `emission-country`, `emission-asset`, `hazard-zone`, `corporate-emission`, `financed-emission` |
 | Mnemonics | `CLEC`, `CLEA`, `CLHZ`, `CLCO`, `CLFE` |
 | Lens and home | lens `Climate`; home `climate_and_emissions` (the landing page): emissions map, top sectors, hazard map, financed-emissions table |
-| BI | model `climate` (country and sector emissions, hazard by region, corporate and financed emissions by sector and portfolio) in `bi/tables/climate/` |
+| BI | model `climate` (country and sector emissions, hazard by region, corporate and financed emissions by sector and portfolio) in `tables/climate/` |
 | Map boards | emissions by country and by admin-1, hazard rating by region, assets as points (maps from `geography` keys) |
 | Console parts | menu `Climate`, landing page, knowledge pages and glossary (scope 1/2/3, CO2e, GWP as supplied, PCAF score, attribution factor) |
 | Engines | none |

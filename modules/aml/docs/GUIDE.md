@@ -58,7 +58,7 @@ Personal fields (names, counterparty names, date of birth, account number, free-
 
 ## 5. Use it
 
-**In the UI.** Switch to the Drishti AML lens or type `module aml`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Alert review", "Case board", "Transaction mix", "Decision and report flow" (`bi/tables/aml/`); pivot presets `AMLSCN`, `AMLBRD`, `AMLFLW`.
+**In the UI.** Switch to the Drishti AML lens or type `module aml`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Alert review", "Case board", "Transaction mix", "Decision and report flow" (`tables/aml/`); pivot presets `AMLSCN`, `AMLBRD`, `AMLFLW`.
 
 **Reading an alert.** `AMLAL <alert id>` shows the scenario that fired, the engine's score and severity as supplied, the covered amount, the matched list entry (if the engine supplied one) and the case it was linked to. **Reading a case** (`AMLCS`) shows its owner, priority, due date and linked alerts; `AMLDC` shows who made and who checked each decision; `AMLRP` shows a report's filing state and the reference the regulator returned. The module explains where each figure came from (its source and engine); it never re-scores.
 

@@ -43,7 +43,7 @@ A set of AML data kinds with a lens, a Home and BI models: customers and account
 | Lake | the named lake form `lakes/aml.yaml`; the delta connector `aml_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/aml/<kind>/<kind>.<date>.jsonl.gz`), 1,627 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/aml.yaml`; Home `aml` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
-| BI | tables in `bi/tables/aml/`; models "Alert review", "Case board", "Transaction mix", "Decision and report flow" | built |
+| BI | tables in `tables/aml/`; models "Alert review", "Case board", "Transaction mix", "Decision and report flow" | built |
 | Pivot presets | `AMLSCN` alerts by scenario and severity, `AMLBRD` cases by status and region, `AMLFLW` transaction value by type and channel | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `aml` (`cli/aml_cli.py`) | built |

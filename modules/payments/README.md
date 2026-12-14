@@ -41,7 +41,7 @@ A set of six kinds with a lens, a Home and BI models. A payment is the centre: i
 | Lake | the named lake form `lakes/payments.yaml`; the delta connector `payments_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/payments/<kind>/<kind>.<date>.jsonl.gz`), 1,450 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/payments.yaml`; Home `payments` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
-| BI | tables in `bi/tables/payments/`; models "Payment activity", "Exception queue", "Flow and settlement" | built |
+| BI | tables in `tables/payments/`; models "Payment activity", "Exception queue", "Flow and settlement" | built |
 | Pivot presets | `PAYPMP` payments by rail and status, `PAYEXP` exceptions by type and status, `PAYSTP` settlement by system | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `payments` (`cli/payments_cli.py`) | built |

@@ -63,7 +63,7 @@ another kind (`link:` in the contracts), so a click opens the next page.
 ## Step 5. Pivot places
 
 Open the pivot preset `GEOPLACES` (rows: region and subregion; values: population in millions, number of countries) or the BI model
-"Places by country" (`bi/tables/geography/`). Population is shown as published by GeoNames, for map scaling only.
+"Places by country" (`tables/geography/`). Population is shown as published by GeoNames, for map scaling only.
 
 ## Step 6. Join your own kind to a country
 

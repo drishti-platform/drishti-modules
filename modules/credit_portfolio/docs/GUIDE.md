@@ -58,7 +58,7 @@ python modules/credit_portfolio/tools/generate_data.py --out <test-data folder> 
 
 ## 5. Use it
 
-**In the UI.** Switch to the Drishti Credit lens or type `module credit_portfolio`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Portfolio balances", "Provision view", "Obligor mix" (`bi/tables/credit/`); pivot presets `CRPBLP`, `CRPPVP`, `CRPOBP`.
+**In the UI.** Switch to the Drishti Credit lens or type `module credit_portfolio`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Portfolio balances", "Provision view", "Obligor mix" (`tables/credit/`); pivot presets `CRPBLP`, `CRPPVP`, `CRPOBP`.
 
 **Following a loan.** `CRPOB <id>` shows an obligor with its rating as supplied; `CRPFC <id>` a facility; `CRPBL <id>` a balance with days past due, bucket and stage; `CRPPV <id>` the ECL with exposure, PD, LGD and the model that supplied them; `CRPCL <id>` collateral; `CRPRT <id>` a rating change. The Home counts balances by bucket and stage.
 

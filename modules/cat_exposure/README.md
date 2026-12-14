@@ -41,7 +41,7 @@ A set of six kinds with a lens, a Home and BI models, an add-on of `insurance` a
 | Lake | the named lake form `lakes/cat.yaml`; the delta connector `cat_exposure_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/cat/<kind>/<kind>.<date>.jsonl.gz`), 1,174 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/cat_exposure.yaml`; Home `cat_exposure` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
-| BI | tables in `bi/tables/cat/`; models "Location schedule", "Zone accumulation", "Model loss review" | built |
+| BI | tables in `tables/cat/`; models "Location schedule", "Zone accumulation", "Model loss review" | built |
 | Pivot presets | `CATACP` accumulation by peril, `CATLCP` locations by region and occupancy, `CATMLP` model loss by peril and return period | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `cat_exposure` (`cli/cat_exposure_cli.py`) | built |

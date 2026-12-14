@@ -58,7 +58,7 @@ python modules/private_markets/tools/generate_data.py --out <test-data folder> -
 
 ## 5. Use it
 
-**In the UI.** Switch to the Drishti Private markets lens or type `module private_markets`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Commitment review", "Calls and distributions", "Reported value" (`bi/tables/pmarkets/`); pivot presets `PMKCCP`, `PMKPCP`, `PMKNVP`.
+**In the UI.** Switch to the Drishti Private markets lens or type `module private_markets`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Commitment review", "Calls and distributions", "Reported value" (`tables/pmarkets/`); pivot presets `PMKCCP`, `PMKPCP`, `PMKNVP`.
 
 **From fund to commitment.** `PMKFD <id>` shows a fund; `PMKCM <id>` a commitment with its unfunded amount as reported; `PMKCC <id>` a call with its due date and status; `PMKDS <id>` a distribution; `PMKNV <id>` a reported NAV and how old it is; `PMKPC <id>` a portfolio company with cost and reported fair value; `PMKPF <id>` the reported multiples.
 

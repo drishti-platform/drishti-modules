@@ -49,7 +49,7 @@ or learn, and each row says how it was computed (`METHOD`) and from what (`INPUT
 | Lake | the named lake form `lakes/energy_analytics_py.yaml`; the delta connector `energy_analytics_py_store` | built |
 | Sample | the module's own output for 4, 5 and 6 December 2026 (`data/testdata/energy_analytics_py/`), made by `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/energy_analytics_py.yaml`; Home `energy_analytics_py` | built (platform panels) |
-| BI | seven tables and four models in `bi/tables/energy_analytics_py/`: "Price statistics", "Hub correlation matrix", "Mix and fit", "Storage position" | built |
+| BI | seven tables and four models in `tables/energy_analytics_py/`: "Price statistics", "Hub correlation matrix", "Mix and fit", "Storage position" | built |
 | Pivot presets | `EAMIX` mix share by area and fuel, `EACORR` hub correlation matrix | built (pivot source names confirmed at install) |
 | CLI | command group `energy_analytics_py` (`kinds`, `explain`, `check`, `run`) | built |
 | Tests | `tests/` (pytest): hand-worked numbers, envelope, the frames path against the shipped golden | built |

@@ -58,7 +58,7 @@ python modules/payments/tools/generate_data.py --out <test-data folder> --end 20
 
 ## 5. Use it
 
-**In the UI.** Switch to the Drishti Payments lens or type `module payments`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Payment activity", "Exception queue", "Flow and settlement" (`bi/tables/payments/`); pivot presets `PAYPMP`, `PAYEXP`, `PAYSTP`.
+**In the UI.** Switch to the Drishti Payments lens or type `module payments`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Payment activity", "Exception queue", "Flow and settlement" (`tables/payments/`); pivot presets `PAYPMP`, `PAYEXP`, `PAYSTP`.
 
 **Following a payment.** `PAYPM <id>` shows a payment with status, rail, amounts, cut-off and the fraud score as supplied; `PAYEX <id>` its exception with owner and age; `PAYFR <id>` its fraud flag; `PAYCT <id>` the cut-off that applies. `PAYFL <id>` is a day's flow of a rail and currency; `PAYST <id>` a settlement position. The Home counts open exceptions by age.
 

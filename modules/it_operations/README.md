@@ -40,7 +40,7 @@ health and capacity figures. It does not forecast capacity needs beyond the plan
 | Pack and kinds | pack `it_operations`, domain `ops`: `service`, `machine`, `metric-sample`, `incident`, `change`, `slo`, `slo-result`, `cloud-cost`, `capacity-observation`, `capacity-plan` (a contract and a Sutra page for each); the derived table `metric-daily` | built |
 | Mnemonics | `SVC`, `HOST`, `MET`, `INC`, `CHG`, `SLO`, `SLOR`, `COST`, `CAPO`, `CAPP` | built |
 | Lens and Home | the Operations lens; the Operations Home: open incidents, change calendar, services, SLOs below target, load freshness, what needs attention | built; KPI tiles (service health, cost by service) need a measure source, *planned* |
-| BI models and reports | models `service-operations`, `cloud-cost`, `cluster-capacity` (9 tables in `bi/tables/ops/`); reports: weekly service review, monthly cost review, capacity headroom | built |
+| BI models and reports | models `service-operations`, `cloud-cost`, `cluster-capacity` (9 tables in `tables/ops/`); reports: weekly service review, monthly cost review, capacity headroom | built |
 | Own-cluster feed | `tools/refresh_own_metrics.py`: reads `/admin/health` and `/admin/capacity/live` of each node through the public API | built (not run against a live cluster yet) |
 | Live tables, alert presets | open incidents and current host status as live tables; alerts for SLO below target, incident open beyond its severity's age, cost above a supplied budget | *planned* (definitions need the framework's live-table and alert files; the BI tables they would read are built) |
 | Admin page Capacity | the planner, its workbook template, live figures against limits (through `admin-pages:`) | *planned*: it waits for the move of `capacity`; today Admin shows the framework's own Capacity page |
@@ -95,7 +95,7 @@ Administrators install it into an application or the Shell; users activate it. S
 ```
 module.yaml  pom.xml  java/it_operations/        manifest; Maven project (entry class, functions, API)
 packs/it_operations/   pack.yaml, contracts/ (10), sutras/, samples/        lakes/ops.yaml
-bi/tables/ops/         9 BI tables and 3 models; bi/reports/  3 reports
+tables/ops/         9 BI tables and 3 models; rupaka/reports/  3 reports
 lenses/  homes/  console/  cli/  docs/knowledge/  data/needs.yaml  tests/
 data/testdata/ops/     committed sample (JSONL, gzip)     tools/  generator, loader wrapper, verifier, own-metrics reader
 ```

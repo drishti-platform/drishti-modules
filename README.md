@@ -26,7 +26,7 @@ Every module has the same shape ([full standard](docs/MODULE_STANDARD.md), enfor
 ```
 modules/<id>/
   module.yaml  README.md  functions.yaml  pom.xml     manifest, readme, the one command catalogue, the pom
-  packs/ data/ lakes/ bi/ lenses/ homes/ console/ cli/ docs/ tests/ tools/
+  packs/ data/ lakes/ rupaka/ tables/ lenses/ homes/ console/ cli/ docs/ tests/ tools/
   java/<id>/        Java modules only        python/<pkg>/   Python modules only (id ends in _py)
 ```
 

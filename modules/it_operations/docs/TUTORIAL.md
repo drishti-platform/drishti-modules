@@ -44,7 +44,7 @@ The module shows attainment as monitoring supplied it and its gap to target. The
 
 **UI:** BI, Reports, **Weekly service review** (model `service-operations`): filter by team and tier; read incidents, severe incidents, MTTR in days, change failure rate and attainment against target by service. **CLI:** `python tools/drishti.py bi run service-operations weekly-service-review`.
 
-**YAML:** `bi/tables/ops/service-operations.model.yaml` defines the measures, for example `Change failure rate: ratio(calc(distinct(changes.CHANGE_ID), where = changes.IS_FAILED), distinct(changes.CHANGE_ID))`.
+**YAML:** `tables/ops/service-operations.model.yaml` defines the measures, for example `Change failure rate: ratio(calc(distinct(changes.CHANGE_ID), where = changes.IS_FAILED), distinct(changes.CHANGE_ID))`.
 
 ## 6. Cloud cost
 

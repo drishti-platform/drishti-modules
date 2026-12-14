@@ -80,7 +80,7 @@ python tools/drishti.py watchlists match --parties parties.jsonl
 
 ## Step 7. Pivot and BI
 
-Open a pivot preset: `WLENTP` (entries by type and status); `WLIDNP` (identifiers by type); `WLMATP` (party listings by review state). The BI models are "List content", "Screening review" (`bi/tables/watchlists/`).
+Open a pivot preset: `WLENTP` (entries by type and status); `WLIDNP` (identifiers by type); `WLMATP` (party listings by review state). The BI models are "List content", "Screening review" (`tables/watchlists/`).
 
 ## Step 8. Regenerate the sample (build-time)
 

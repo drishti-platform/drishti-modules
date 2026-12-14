@@ -19,7 +19,7 @@ sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 from contentgen import Bare, Dump, run  # noqa: E402
 
 SPEC = {"id": "workforce", "files": {
-    'bi/tables/workforce/workforce.model.yaml': '''rachana: 3
+    'tables/workforce/workforce.model.yaml': '''rachana: 3
 model: workforce
 version: 1.0.0
 title: Workforce
@@ -40,7 +40,7 @@ measures:
   Absence · Absences: { expr: "count(absence)" }
   Pay band · Bands: { expr: "count(pay_band)" }
 ''',
-    'bi/tables/workforce/workforce_absence.table.yaml': '''rachana: 3
+    'tables/workforce/workforce_absence.table.yaml': '''rachana: 3
 table: bi.workforce_absence
 version: 1.0.0
 title: "Workforce: Absence"
@@ -59,7 +59,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/workforce/workforce_headcount.table.yaml': '''rachana: 3
+    'tables/workforce/workforce_headcount.table.yaml': '''rachana: 3
 table: bi.workforce_headcount
 version: 1.0.0
 title: "Workforce: Headcount"
@@ -85,7 +85,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/workforce/workforce_movement.table.yaml': '''rachana: 3
+    'tables/workforce/workforce_movement.table.yaml': '''rachana: 3
 table: bi.workforce_movement
 version: 1.0.0
 title: "Workforce: Movement"
@@ -104,7 +104,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/workforce/workforce_org_unit.table.yaml': '''rachana: 3
+    'tables/workforce/workforce_org_unit.table.yaml': '''rachana: 3
 table: bi.workforce_org_unit
 version: 1.0.0
 title: "Workforce: Organisation unit"
@@ -126,7 +126,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/workforce/workforce_pay_band.table.yaml': '''rachana: 3
+    'tables/workforce/workforce_pay_band.table.yaml': '''rachana: 3
 table: bi.workforce_pay_band
 version: 1.0.0
 title: "Workforce: Pay band"

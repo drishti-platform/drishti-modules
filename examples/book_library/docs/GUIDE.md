@@ -58,7 +58,7 @@ BORROWER_NAME is fictitious in the sample and masked for every reader without th
 
 ## 5. Use it
 
-**In the UI.** Switch to the Drishti Library lens or type `module book_library`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Lending", "Holdings" (`bi/tables/library/`); pivot presets `LIBBRN`, `LIBGEN`.
+**In the UI.** Switch to the Drishti Library lens or type `module book_library`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Lending", "Holdings" (`tables/library/`); pivot presets `LIBBRN`, `LIBGEN`.
 
 **Reading a loan.** `LIBLN <loan id>` shows the book, the branch, the day it left, the due day, the return day if any and the late fee as supplied. The borrower's name is `•••` until your role has `raw`. **Reading a book** (`LIBBK`) shows its author, genre and copies.
 

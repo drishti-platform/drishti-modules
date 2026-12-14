@@ -58,7 +58,7 @@ Customer references are hashed and card numbers reduced to four digits already i
 
 ## 5. Use it
 
-**In the UI.** Switch to the Drishti Fraud lens or type `module fraud`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Event review", "Alert workload", "Disputes and losses" (`bi/tables/fraud/`); pivot presets `FRDTYP`, `FRDQST`, `FRDLOS`.
+**In the UI.** Switch to the Drishti Fraud lens or type `module fraud`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Event review", "Alert workload", "Disputes and losses" (`tables/fraud/`); pivot presets `FRDTYP`, `FRDQST`, `FRDLOS`.
 
 **Following an event.** `FRDEV <event id>` shows the event with the engine's score and disposition as supplied; its alert (`FRDAL`) shows the queue, the analyst and, for a confirmed fraud, the second reviewer; `FRDRH` lists the rules that fired and their actions; `FRDCB` and `FRDLS` show the chargeback and the booked loss. `FRDQU` shows a queue's service-level target; the module reports where work waits, it does not assign it.
 

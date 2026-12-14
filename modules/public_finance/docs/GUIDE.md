@@ -117,7 +117,7 @@ python tools/drishti.py public_finance build --lake <name or folder>
 ### Rachana, pivot and calc functions
 
 - Rachana: no function of its own. The kinds join to others by their link columns, for example `join jurisdiction to public_finance.budget-line on JURISDICTION_ID` where a link exists.
-- Pivot: the BI model `public_finance` (`bi/tables/public_finance/`) gives sums and counts such as `Jurisdiction · Jurisdictions`, `Budget line · Budget amount`, `Spending · Obligated`, `Debt · Outstanding`, `Award · Awarded`; pivot any column of its tables.
+- Pivot: the BI model `public_finance` (`tables/public_finance/`) gives sums and counts such as `Jurisdiction · Jurisdictions`, `Budget line · Budget amount`, `Spending · Obligated`, `Debt · Outstanding`, `Award · Awarded`; pivot any column of its tables.
 - Calc: none; the module only sums, counts and compares supplied figures.
 
 ### API

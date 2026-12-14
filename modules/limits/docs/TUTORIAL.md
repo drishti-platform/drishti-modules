@@ -80,7 +80,7 @@ python tools/drishti.py limits verify --only limit-request
 
 ## Step 7. Pivot and BI
 
-Open a pivot preset: `LMTUTP` (utilisation records by status); `LMTBRP` (breaches and excess by owner); `LMTDFP` (limits by scope type and measure). The BI models are "Limit usage", "Breach follow-up", "Limit set" (`bi/tables/limits/`).
+Open a pivot preset: `LMTUTP` (utilisation records by status); `LMTBRP` (breaches and excess by owner); `LMTDFP` (limits by scope type and measure). The BI models are "Limit usage", "Breach follow-up", "Limit set" (`tables/limits/`).
 
 ## Step 8. Regenerate the sample (build-time)
 

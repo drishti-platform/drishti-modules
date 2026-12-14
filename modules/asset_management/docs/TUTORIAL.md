@@ -80,7 +80,7 @@ python tools/drishti.py asset_management verify --only am-exposure
 
 ## Step 7. Pivot and BI
 
-Open a pivot preset: `AMGHDP` (market value by fund and sector); `AMGEXP` (weight by dimension and bucket); `AMGPFP` (returns as supplied by fund and period). The BI models are "Holdings review", "Exposure review", "NAV and performance" (`bi/tables/assets/`).
+Open a pivot preset: `AMGHDP` (market value by fund and sector); `AMGEXP` (weight by dimension and bucket); `AMGPFP` (returns as supplied by fund and period). The BI models are "Holdings review", "Exposure review", "NAV and performance" (`tables/assets/`).
 
 ## Step 8. Regenerate the sample (build-time)
 

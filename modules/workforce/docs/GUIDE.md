@@ -119,7 +119,7 @@ python tools/drishti.py workforce build --lake <name or folder>
 ### Rachana, pivot and calc functions
 
 - Rachana: no function of its own. The kinds join to others by their link columns, for example `join org-unit to workforce.headcount on ORG_UNIT_ID` where a link exists.
-- Pivot: the BI model `workforce` (`bi/tables/workforce/`) gives sums and counts such as `Organisation unit · Units`, `Headcount · Headcount`, `Movement · Movements`, `Absence · Absence days`, `Pay band · Bands`; pivot any column of its tables.
+- Pivot: the BI model `workforce` (`tables/workforce/`) gives sums and counts such as `Organisation unit · Units`, `Headcount · Headcount`, `Movement · Movements`, `Absence · Absence days`, `Pay band · Bands`; pivot any column of its tables.
 - Calc: none; the module only sums, counts and compares supplied figures.
 
 ### API

@@ -74,9 +74,9 @@ functions:
 cli:
 - cli/it_operations_cli.py
 lenses: lenses/it_operations.yaml
-bi:
+rupaka:
   folders:
-  - bi
+  - rupaka
 docs:
   readme: README.md
   help: docs/help.yaml

@@ -58,7 +58,7 @@ python modules/treasury_liquidity/tools/generate_data.py --out <test-data folder
 
 ## 5. Use it
 
-**In the UI.** Switch to the Drishti Treasury lens or type `module treasury_liquidity`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Cash picture", "Ladder review", "Buffer and ratios" (`bi/tables/treasury/`); pivot presets `TLQLDP`, `TLQCFP`, `TLQHQP`.
+**In the UI.** Switch to the Drishti Treasury lens or type `module treasury_liquidity`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Cash picture", "Ladder review", "Buffer and ratios" (`tables/treasury/`); pivot presets `TLQLDP`, `TLQCFP`, `TLQHQP`.
 
 **Reading the day.** `TLQCP <id>` shows an account's opening, closing and projected balance; `TLQCF` the flows with their status (failed flows are what the Home counts); `TLQLD <id>` one ladder bucket with inflows, outflows and gaps as supplied; `TLQHQ` an HQLA holding with its level and haircut; `TLQRT <id>` an LCR or NSFR with numerator, denominator, the ratio as supplied and its minimum. A ratio is never recomputed; `liq_lcr_pct` is there for a check.
 

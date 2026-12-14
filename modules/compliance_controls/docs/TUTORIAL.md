@@ -81,7 +81,7 @@ python tools/drishti.py compliance_controls tally cc-attestation --by STATEMENT
 
 ## Step 7. Pivot and BI
 
-Open a pivot preset: `CMPTSP` (tests by result and tester); `CMPFNP` (findings by severity and status); `CMPCTP` (controls by type and risk). The BI models are "Control library", "Testing review", "Findings and attestations" (`bi/tables/compliance/`).
+Open a pivot preset: `CMPTSP` (tests by result and tester); `CMPFNP` (findings by severity and status); `CMPCTP` (controls by type and risk). The BI models are "Control library", "Testing review", "Findings and attestations" (`tables/compliance/`).
 
 ## Step 8. Regenerate the sample (build-time)
 

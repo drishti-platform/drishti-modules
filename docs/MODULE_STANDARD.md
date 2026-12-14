@@ -35,7 +35,7 @@ modules/<id>/
   data/needs.yaml        the kinds it needs and provides
   data/testdata/<domain>/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz
   lakes/<domain>.yaml    its lake form: tables only, no location
-  bi/tables/<domain>/    *.table.yaml, *.model.yaml        (bi/reports/*.report.yaml optional)
+  tables/<domain>/    *.table.yaml, *.model.yaml        (rupaka/reports/*.report.yaml optional)
   lenses/<id>.yaml       its lens
   homes/<id>.home.yaml, <id>.measures.yaml                 (<id>.panels.yaml optional); flat; the Home id is the module id
   console/plugin.yaml, pivot-presets.yaml                  (pivot-presets.yaml when it has pivot words; templates/, static/ optional; statics named drishti_<id>_*)
@@ -57,7 +57,7 @@ kinds may leave out `packs/`, `data/testdata/`, `lakes/` and `bi/`.
 | Thing | Named by | Example (`id` = `retail_sales`, `domain` = `retail`) |
 |---|---|---|
 | pack, lens, Home, acceptance file, knowledge page, CLI file | id | `packs/retail_sales/`, `lenses/retail_sales.yaml`, `homes/retail_sales.home.yaml`, `cli/retail_sales_cli.py` |
-| lake form, BI tables, test data | domain | `lakes/retail.yaml`, `bi/tables/retail/`, `data/testdata/retail/` |
+| lake form, BI tables, test data | domain | `lakes/retail.yaml`, `tables/retail/`, `data/testdata/retail/` |
 | pytest files | id | `tests/test_retail_sales_module.py` |
 
 A second pack is `packs/<id>_<part>/`. The domain is lower case `[a-z0-9_]`, one per module, and is the lake domain of `<domain>.<kind>`.
@@ -159,7 +159,7 @@ No other file. Shared helpers live in the repository's `tools/`, never in a modu
 | L07 | Python: `__init__.py`, `__main__.py`, `engines.py`; no `python/tests`, no `pytest.ini`, no native file |
 | L08 | the poms equal their template; the version equals `module.yaml`; the root pom lists exactly `modules/*` and the SDK pin |
 | L09 | the docs are exactly the files of section 2; `## COMMANDS` with its markers in README and GUIDE; `landing:` names an existing Home |
-| L10 | names follow section 3 (`packs/<id>/`, `lenses/<id>.yaml`, `homes/<id>.*`, `lakes/<domain>.yaml`, `bi/tables/<domain>/`, `cli/<id>_cli.py`, `tests/`) |
+| L10 | names follow section 3 (`packs/<id>/`, `lenses/<id>.yaml`, `homes/<id>.*`, `lakes/<domain>.yaml`, `tables/<domain>/`, `cli/<id>_cli.py`, `tests/`) |
 | L11 | test data: path and name pattern, the kind folder equals the file's kind and is a provided kind, under 10,000 rows, valid gzip JSONL |
 | L12 | tools: only the three names; `build_content.py` present; `generate_data.py` for synthetic data; `refresh_<source>.py` for each public source |
 | L13 | `functions.yaml` parses; its words equal `module.yaml` `functions:`; every `calc:` and `engines:` row names code that exists; no word twice in the repository |

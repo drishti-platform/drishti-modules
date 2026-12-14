@@ -58,7 +58,7 @@ Names, identifiers, evidence descriptions and rationales are masked for every re
 
 ## 5. Use it
 
-**In the UI.** Switch to the Drishti FCU lens or type `module fcu`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Matter board", "Subjects and links", "Workflow" (`bi/tables/fcu/`); pivot presets `FCUTYP`, `FCULNK`, `FCUREP`.
+**In the UI.** Switch to the Drishti FCU lens or type `module fcu`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Matter board", "Subjects and links", "Workflow" (`tables/fcu/`); pivot presets `FCUTYP`, `FCULNK`, `FCUREP`.
 
 **Following a matter.** `FCUIN <id>` shows the matter, lead, priority and source; `FCUSB` its subjects with their roles; `FCULK` the links between subjects (the framework's entity-link view draws them); `FCUEV` the evidence register with hashes and custody; `FCUDC` the decisions with maker and checker; `FCURG` the reports, their deadline and the regulator's reference. A matter's rows follow your region row rule.
 

@@ -241,8 +241,8 @@ def check(mid: str) -> list[P]:
             add("L10", f, f"homes are flat: homes/{mid}.home|measures|panels.yaml")
         elif parts[0] == "lakes" and f != f"lakes/{dom}.yaml":
             add("L10", f, f"the lake form is lakes/{dom}.yaml")
-        elif parts[0] == "bi" and parts[1:2] == ["tables"] and len(parts) > 2 and parts[2] != dom:
-            add("L10", f, f"BI tables are in bi/tables/{dom}/")
+        elif parts[0] == "tables" and len(parts) > 2 and parts[1] != dom:
+            add("L10", f, f"tables are in tables/{dom}/")
         elif parts[0] == "cli" and f != f"cli/{code}_cli.py":
             add("L10", f, f"the CLI file is cli/{code}_cli.py")
         elif parts[0] == "tests" and not re.match(fmt(R["names"]["pytest"], mid, dom).replace("{id}", re.escape(mid)), parts[-1]):

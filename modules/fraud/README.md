@@ -43,7 +43,7 @@ A set of fraud data kinds with a lens, a Home and BI models. The event is the ce
 | Lake | the named lake form `lakes/fraud.yaml`; the delta connector `fraud_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/fraud/<kind>/<kind>.<date>.jsonl.gz`), 2,577 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/fraud.yaml`; Home `fraud` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
-| BI | tables in `bi/tables/fraud/`; models "Event review", "Alert workload", "Disputes and losses" | built |
+| BI | tables in `tables/fraud/`; models "Event review", "Alert workload", "Disputes and losses" | built |
 | Pivot presets | `FRDTYP` events by type and channel, `FRDQST` alerts by queue and status, `FRDLOS` losses by category and type | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `fraud` (`cli/fraud_cli.py`) | built |

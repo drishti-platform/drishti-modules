@@ -80,7 +80,7 @@ python tools/drishti.py fraud verify --only fraud-alert
 
 ## Step 7. Pivot and BI
 
-Open a pivot preset: `FRDTYP` (events and value by type and channel); `FRDQST` (alerts by queue and status); `FRDLOS` (booked losses by category). The BI models are "Event review", "Alert workload", "Disputes and losses" (`bi/tables/fraud/`).
+Open a pivot preset: `FRDTYP` (events and value by type and channel); `FRDQST` (alerts by queue and status); `FRDLOS` (booked losses by category). The BI models are "Event review", "Alert workload", "Disputes and losses" (`tables/fraud/`).
 
 ## Step 8. Regenerate the sample (build-time)
 

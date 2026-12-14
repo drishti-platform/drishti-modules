@@ -19,7 +19,7 @@ sys.path.insert(0, str(MODULE.parent.parent / "tools"))
 from contentgen import Bare, Dump, run  # noqa: E402
 
 SPEC = {"id": "climate_and_emissions", "files": {
-    'bi/tables/climate/climate.model.yaml': '''rachana: 3
+    'tables/climate/climate.model.yaml': '''rachana: 3
 model: climate_and_emissions
 version: 1.0.0
 title: Climate and emissions
@@ -44,7 +44,7 @@ measures:
   Financed emissions · Exposure: { expr: "sum(financed_emission.OUTSTANDING_AMOUNT)", format: amount0 }
   Financed emissions · Positions: { expr: "count(financed_emission)" }
 ''',
-    'bi/tables/climate/climate_corporate_emission.table.yaml': '''rachana: 3
+    'tables/climate/climate_corporate_emission.table.yaml': '''rachana: 3
 table: bi.climate_corporate_emission
 version: 1.0.0
 title: "Climate and emissions: Corporate emissions"
@@ -69,7 +69,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/climate/climate_emission_asset.table.yaml': '''rachana: 3
+    'tables/climate/climate_emission_asset.table.yaml': '''rachana: 3
 table: bi.climate_emission_asset
 version: 1.0.0
 title: "Climate and emissions: Facility emissions"
@@ -95,7 +95,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/climate/climate_emission_country.table.yaml': '''rachana: 3
+    'tables/climate/climate_emission_country.table.yaml': '''rachana: 3
 table: bi.climate_emission_country
 version: 1.0.0
 title: "Climate and emissions: Country emissions"
@@ -114,7 +114,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/climate/climate_financed_emission.table.yaml': '''rachana: 3
+    'tables/climate/climate_financed_emission.table.yaml': '''rachana: 3
 table: bi.climate_financed_emission
 version: 1.0.0
 title: "Climate and emissions: Financed emissions"
@@ -139,7 +139,7 @@ columns:
 refresh: { on-load: true }
 materialize: on-load
 ''',
-    'bi/tables/climate/climate_hazard_zone.table.yaml': '''rachana: 3
+    'tables/climate/climate_hazard_zone.table.yaml': '''rachana: 3
 table: bi.climate_hazard_zone
 version: 1.0.0
 title: "Climate and emissions: Hazard zone"

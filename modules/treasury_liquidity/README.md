@@ -40,7 +40,7 @@ A set of seven kinds with a lens, a Home and BI models. Accounts, positions and 
 | Lake | the named lake form `lakes/treasury.yaml`; the delta connector `treasury_liquidity_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/treasury/<kind>/<kind>.<date>.jsonl.gz`), 449 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/treasury_liquidity.yaml`; Home `treasury_liquidity` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
-| BI | tables in `bi/tables/treasury/`; models "Cash picture", "Ladder review", "Buffer and ratios" | built |
+| BI | tables in `tables/treasury/`; models "Cash picture", "Ladder review", "Buffer and ratios" | built |
 | Pivot presets | `TLQLDP` ladder by bucket, `TLQCFP` flows by category and status, `TLQHQP` hqla by level | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `treasury_liquidity` (`cli/treasury_liquidity_cli.py`) | built |

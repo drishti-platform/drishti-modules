@@ -17,7 +17,7 @@ ids:
   python-suffix: _py
 # the top names of a module folder (all inside the kernel's module-layout.yaml)
 top:
-  always: [module.yaml, README.md, functions.yaml, pom.xml, packs, data, docs, lenses, homes, lakes, bi, console, cli, tests, tools]
+  always: [module.yaml, README.md, functions.yaml, pom.xml, packs, data, docs, lenses, homes, lakes, rupaka, tables, console, cli, tests, tools]
   java: [java]
   python: [python]
   when-it-has-the-part: [engines, feeds, reports, blotters, mappings, elements, settings, tokens, i18n, NOTICES, dataload.yaml]

@@ -40,7 +40,7 @@ A set of eight kinds with a lens, a Home and BI models. A reader moves from a fu
 | Lake | the named lake form `lakes/assets.yaml`; the delta connector `asset_management_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/assets/<kind>/<kind>.<date>.jsonl.gz`), 862 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/asset_management.yaml`; Home `asset_management` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
-| BI | tables in `bi/tables/assets/`; models "Holdings review", "Exposure review", "NAV and performance" | built |
+| BI | tables in `tables/assets/`; models "Holdings review", "Exposure review", "NAV and performance" | built |
 | Pivot presets | `AMGHDP` holdings by fund and sector, `AMGEXP` exposure by dimension, `AMGPFP` performance by fund and period | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `asset_management` (`cli/asset_management_cli.py`) | built |

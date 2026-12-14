@@ -41,7 +41,7 @@ A set of five kinds with a lens, a Home and BI models, for any domain with measu
 | Lake | the named lake form `lakes/limits.yaml`; the delta connector `limits_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/limits/<kind>/<kind>.<date>.jsonl.gz`), 334 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/limits.yaml`; Home `limits` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
-| BI | tables in `bi/tables/limits/`; models "Limit usage", "Breach follow-up", "Limit set" | built |
+| BI | tables in `tables/limits/`; models "Limit usage", "Breach follow-up", "Limit set" | built |
 | Pivot presets | `LMTUTP` utilisation by limit and status, `LMTBRP` breaches by owner and status, `LMTDFP` limits by scope type | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `limits` (`cli/limits_cli.py`) | built |

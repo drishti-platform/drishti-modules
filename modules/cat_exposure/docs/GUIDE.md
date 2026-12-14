@@ -58,7 +58,7 @@ python modules/cat_exposure/tools/generate_data.py --out <test-data folder> --en
 
 ## 5. Use it
 
-**In the UI.** Switch to the Drishti Cat exposure lens or type `module cat_exposure`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Location schedule", "Zone accumulation", "Model loss review" (`bi/tables/cat/`); pivot presets `CATACP`, `CATLCP`, `CATMLP`.
+**In the UI.** Switch to the Drishti Cat exposure lens or type `module cat_exposure`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Location schedule", "Zone accumulation", "Model loss review" (`tables/cat/`); pivot presets `CATACP`, `CATLCP`, `CATMLP`.
 
 **From location to zone.** `CATLC <id>` shows a location with its coordinates and insured value; `CATLZ <id>` the zone it was assigned to for a peril and how precisely it was geocoded; `CATZN <id>` the zone with its hazard class and boundary reference; `CATAC <id>` the zone's accumulation against capacity; `CATML <id>` a model loss as supplied; `CATEV <id>` an event.
 

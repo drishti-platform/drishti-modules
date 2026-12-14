@@ -79,7 +79,7 @@ python tools/drishti.py credit_portfolio tally credit-rating-event --by DIRECTIO
 
 ## Step 7. Pivot and BI
 
-Open a pivot preset: `CRPBLP` (outstanding by delinquency bucket and stage); `CRPPVP` (ecl as supplied by stage and model); `CRPOBP` (obligors by internal rating and segment). The BI models are "Portfolio balances", "Provision view", "Obligor mix" (`bi/tables/credit/`).
+Open a pivot preset: `CRPBLP` (outstanding by delinquency bucket and stage); `CRPPVP` (ecl as supplied by stage and model); `CRPOBP` (obligors by internal rating and segment). The BI models are "Portfolio balances", "Provision view", "Obligor mix" (`tables/credit/`).
 
 ## Step 8. Regenerate the sample (build-time)
 

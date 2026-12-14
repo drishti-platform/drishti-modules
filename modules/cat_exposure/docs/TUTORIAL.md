@@ -80,7 +80,7 @@ python tools/drishti.py cat_exposure tally cat-model-loss --by PERIL --sum LOSS_
 
 ## Step 7. Pivot and BI
 
-Open a pivot preset: `CATACP` (insured value by peril); `CATLCP` (insured value by region and occupancy); `CATMLP` (supplied model loss by peril and return period). The BI models are "Location schedule", "Zone accumulation", "Model loss review" (`bi/tables/cat/`).
+Open a pivot preset: `CATACP` (insured value by peril); `CATLCP` (insured value by region and occupancy); `CATMLP` (supplied model loss by peril and return period). The BI models are "Location schedule", "Zone accumulation", "Model loss review" (`tables/cat/`).
 
 ## Step 8. Regenerate the sample (build-time)
 

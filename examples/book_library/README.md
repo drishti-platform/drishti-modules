@@ -41,7 +41,7 @@ Two data kinds with a lens, a Home and a BI model: the book list (a dated snapsh
 | Lake | the named lake form `lakes/library.yaml`; the delta connector `book_library_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/library/<kind>/<kind>.<date>.jsonl.gz`), 159 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/book_library.yaml`; Home `book_library` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
-| BI | tables in `bi/tables/library/`; models "Lending", "Holdings" | built |
+| BI | tables in `tables/library/`; models "Lending", "Holdings" | built |
 | Pivot presets | `LIBBRN` loans by branch, `LIBGEN` books by genre | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `book_library` (`cli/book_library_cli.py`) | built |

@@ -46,7 +46,7 @@ A basket is the set of lines that share a `TXN_ID`; the `Baskets` and `Average b
 
 **CLI:** `python tools/drishti.py bi mq --model retail_sales@1 --select stores.COUNTRY_ISO2 --measures Sales` asks the model behind the report for `Sales` by country, as you.
 
-**YAML:** `bi/reports/weekly-trading.report.yaml` binds the model `retail_sales@1`; each visual lists its wells (`values: [Sales]`).
+**YAML:** `rupaka/reports/weekly-trading.report.yaml` binds the model `retail_sales@1`; each visual lists its wells (`values: [Sales]`).
 
 ## 5. Read like-for-like
 

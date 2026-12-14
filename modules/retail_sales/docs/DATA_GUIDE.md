@@ -126,7 +126,7 @@ A **basket** is the set of lines sharing TXN_ID (a model grouping, not a stored 
 - **Contracts** (class `fundamental`): `NET_AMOUNT = GROSS_AMOUNT - DISCOUNT_AMOUNT` within a cent (review point, not a rejection);
   `QTY` non-zero; every `STORE_ID`, `SKU`, `PROMO_ID` exists in its reference kind (relationship check, reported); `SALE_DATE`
   inside the store's trading window.
-- **Like-for-like and baskets** are model measures over these tables, defined in the BI model (`bi/tables/retail/retail_sales.model.yaml`), not stored columns. The model
+- **Like-for-like and baskets** are model measures over these tables, defined in the BI model (`tables/retail/retail_sales.model.yaml`), not stored columns. The model
   flags each sales line from `store.COMPARABLE_FROM` and the calendar's `SAME_DAY_NEXT_YEAR` and filters comparable stores in `LFL sales`, `LFL sales last year` and `LFL growth`.
   *Planned:* the `Sales last year` measure shifts one calendar year (`same_period_last_year`); aligning it to the weekday comparator needs calendar-driven time intelligence.
 

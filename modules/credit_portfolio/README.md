@@ -41,7 +41,7 @@ A set of six kinds with a lens, a Home and BI models. A reader moves from an obl
 | Lake | the named lake form `lakes/credit.yaml`; the delta connector `credit_portfolio_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/credit/<kind>/<kind>.<date>.jsonl.gz`), 1,222 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/credit_portfolio.yaml`; Home `credit_portfolio` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
-| BI | tables in `bi/tables/credit/`; models "Portfolio balances", "Provision view", "Obligor mix" | built |
+| BI | tables in `tables/credit/`; models "Portfolio balances", "Provision view", "Obligor mix" | built |
 | Pivot presets | `CRPBLP` balances by bucket and stage, `CRPPVP` provision by stage and model, `CRPOBP` obligors by rating and segment | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `credit_portfolio` (`cli/credit_portfolio_cli.py`) | built |

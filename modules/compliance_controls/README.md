@@ -42,7 +42,7 @@ A set of six kinds with a lens, a Home and BI models. A reader moves from an obl
 | Lake | the named lake form `lakes/compliance.yaml`; the delta connector `compliance_controls_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/compliance/<kind>/<kind>.<date>.jsonl.gz`), 217 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/compliance_controls.yaml`; Home `compliance_controls` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
-| BI | tables in `bi/tables/compliance/`; models "Control library", "Testing review", "Findings and attestations" | built |
+| BI | tables in `tables/compliance/`; models "Control library", "Testing review", "Findings and attestations" | built |
 | Pivot presets | `CMPTSP` tests by result, `CMPFNP` findings by severity and status, `CMPCTP` controls by type and risk level | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `compliance_controls` (`cli/compliance_controls_cli.py`) | built |

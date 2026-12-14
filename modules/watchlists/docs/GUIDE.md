@@ -58,7 +58,7 @@ The shipped lists, entries, identifiers and names are invented; no real listing 
 
 ## 5. Use it
 
-**In the UI.** Switch to the Drishti Watch lists lens or type `module watchlists`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "List content", "Screening review" (`bi/tables/watchlists/`); pivot presets `WLENTP`, `WLIDNP`, `WLMATP`.
+**In the UI.** Switch to the Drishti Watch lists lens or type `module watchlists`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "List content", "Screening review" (`tables/watchlists/`); pivot presets `WLENTP`, `WLIDNP`, `WLMATP`.
 
 **Is a party listed?** `WLMAT <match id>` shows the party id, the entry whose identifier matched, the basis (always `IDENTIFIER_EXACT`) and the review state. `WLENT <entry id>` shows the entry; `WLIDN` its identifiers and `WLALS` its aliases (display only). `WLLST <list id>` shows the list and its version. To screen your own parties run `watchlists match --parties <file>`: it prints which parties carry an identifier of an active entry.
 

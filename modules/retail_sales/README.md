@@ -37,8 +37,8 @@ module that exercises the framework's BI, pivot and maps most fully. No forecast
 | Pack and kinds | pack `retail_sales`, domain `retail`: `store`, `product`, `customer`, `sales-line`, `promotion`, `stock-position`, `retail-calendar`; a contract and a Sutra page for each | built |
 | Mnemonics | `RSTO`, `RPRD`, `RCUS`, `RSAL`, `RPRM`, `RSTK`, `RCAL` | built |
 | Lens and Home | the Retail lens (`lenses/retail_sales.yaml`); the Retail Home (`homes/`): stores, promotions running, stock-outs, what loaded and what needs attention | built; KPI tiles with today-against-last-year need a measure source (an engine), *planned* |
-| BI model and tables | model `retail_sales` (facts: sales line, stock; dimensions: store, product, customer, calendar, promotion), 7 tables in `bi/tables/retail/`, 21 measures, 4 hierarchies | built |
-| BI reports | weekly trading, promotion review, stock-out list (`bi/reports/`) | built |
+| BI model and tables | model `retail_sales` (facts: sales line, stock; dimensions: store, product, customer, calendar, promotion), 7 tables in `tables/retail/`, 21 measures, 4 hierarchies | built |
+| BI reports | weekly trading, promotion review, stock-out list (`rupaka/reports/`) | built |
 | Console parts | pages for every kind, menu entries, Home card, pivot presets (`console/`), Knowledge page and glossary (`docs/knowledge/`) | built |
 | Console parts, richer | store map page, basket explorer and like-for-like waterfall as module pages | *planned* (the maps and charts are in the reports today) |
 | Server part | `RetailSalesController` (`/api/v1/retail_sales/about`, `/surface`) and three Rachana functions; no engine | built |
@@ -88,7 +88,7 @@ Administrators install it (it pulls in `geography`); users activate it. See [doc
 module.yaml  pom.xml  java/retail_sales/        manifest; Maven project (entry class, functions, API)
 packs/retail_sales/    pack.yaml, contracts/, sutras/, samples/, config/
 lakes/retail.yaml      lake tables (no location: the site's [lake.retail])
-bi/tables/retail/      7 BI tables and the model; bi/reports/  3 reports
+tables/retail/      7 BI tables and the model; rupaka/reports/  3 reports
 lenses/  homes/  console/  cli/  docs/knowledge/  data/needs.yaml  tests/
 data/testdata/retail/  committed sample (JSONL, gzip)       tools/  generator, loader wrapper, verifier
 ```

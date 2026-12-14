@@ -79,7 +79,7 @@ python tools/drishti.py treasury_liquidity tally regulatory-ratio --by RATIO_NAM
 
 ## Step 7. Pivot and BI
 
-Open a pivot preset: `TLQLDP` (ladder gaps by bucket); `TLQCFP` (flows by category and status); `TLQHQP` (hqla by level and asset class). The BI models are "Cash picture", "Ladder review", "Buffer and ratios" (`bi/tables/treasury/`).
+Open a pivot preset: `TLQLDP` (ladder gaps by bucket); `TLQCFP` (flows by category and status); `TLQHQP` (hqla by level and asset class). The BI models are "Cash picture", "Ladder review", "Buffer and ratios" (`tables/treasury/`).
 
 ## Step 8. Regenerate the sample (build-time)
 

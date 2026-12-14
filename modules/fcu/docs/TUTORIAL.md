@@ -80,7 +80,7 @@ python tools/drishti.py fcu tally fcu-regulator-report --by STATUS
 
 ## Step 7. Pivot and BI
 
-Open a pivot preset: `FCUTYP` (matters by type and status); `FCULNK` (links by type); `FCUREP` (regulator reports by type and status). The BI models are "Matter board", "Subjects and links", "Workflow" (`bi/tables/fcu/`).
+Open a pivot preset: `FCUTYP` (matters by type and status); `FCULNK` (links by type); `FCUREP` (regulator reports by type and status). The BI models are "Matter board", "Subjects and links", "Workflow" (`tables/fcu/`).
 
 ## Step 8. Regenerate the sample (build-time)
 

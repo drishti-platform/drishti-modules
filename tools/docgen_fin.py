@@ -145,7 +145,7 @@ def readme(S, module) -> str:
           f"| Lake | the named lake form `lakes/{S['lake']}.yaml`; the delta connector `{S['id']}_store` | built |",
           f"| Test data | synthetic JSONL.gz (`data/testdata/{S['domain']}/<kind>/<kind>.<date>.jsonl.gz`), {tot:,} rows, seeded generator `tools/generate_data.py` | built |",
           f"| Lens and Home | lens `lenses/{S['id']}.yaml`; Home `{S['home']}` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |",
-          f"| BI | tables in `bi/tables/{S['domain']}/`; models " + ", ".join(f"\"{m['title']}\"" for m in S["bi"]["models"]) + " | built |",
+          f"| BI | tables in `tables/{S['domain']}/`; models " + ", ".join(f"\"{m['title']}\"" for m in S["bi"]["models"]) + " | built |",
           f"| Pivot presets | " + ", ".join(f"`{p['word']}` {p['title'].lower()}" for p in S["presets"]) + " | built (pivot source names confirmed at install) |",
           "| Console | routes, menu, Home cards; knowledge page and glossary | built |",
           f"| CLI | command group `{S['id']}` (`cli/{S['id'].replace('-', '_')}_cli.py`) | built |",
@@ -235,7 +235,7 @@ def guide(S, module) -> str:
          "## 5. Use it", "",
          f"**In the UI.** Switch to the {S['lens_title']} lens or type `module {S['id']}`: the Home shows table freshness, loads and what needs you (**built**); "
          f"the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models " + ", ".join(f"\"{m['title']}\"" for m in S["bi"]["models"])
-         + f" (`bi/tables/{S['domain']}/`); pivot presets " + ", ".join(f"`{p['word']}`" for p in S["presets"]) + ".", "", S["use_text"], ""]
+         + f" (`tables/{S['domain']}/`); pivot presets " + ", ".join(f"`{p['word']}`" for p in S["presets"]) + ".", "", S["use_text"], ""]
     if S.get("safety") or S.get("roles"):
         L += _roles_block(S)
     else:
@@ -287,7 +287,7 @@ def tutorial(S, module) -> str:
         n += 1
     L += [f"## Step {n}. Pivot and BI", "",
           "Open a pivot preset: " + "; ".join(f"`{p['word']}` ({p['detail'].lower()})" for p in S["presets"]) + ". The BI models are "
-          + ", ".join(f"\"{m['title']}\"" for m in S["bi"]["models"]) + f" (`bi/tables/{S['domain']}/`).", "",
+          + ", ".join(f"\"{m['title']}\"" for m in S["bi"]["models"]) + f" (`tables/{S['domain']}/`).", "",
           f"## Step {n + 1}. Regenerate the sample (build-time)", "", "```",
           f"python modules/{S['id']}/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206", "```", "",
           "The same seed gives the same rows.", "",

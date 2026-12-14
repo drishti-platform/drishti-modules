@@ -65,7 +65,7 @@ Real feeds (EIA key `EIA_API_KEY`, ENTSO-E token `ENTSOE_TOKEN`, kept in the sit
 
 **In the UI.** Switch to the Energy lens or type `module energy_markets`: the Home shows table freshness, loads and what needs you (**built**); the
 price-by-hub, load-against-forecast, generation-mix, storage-band and outage panels and the hub map are **planned**. A kind opens as a record
-page from its command word. **BI:** models "Power market day", "Gas storage review" and "Outage list" (`bi/tables/energy/`); pivot presets
+page from its command word. **BI:** models "Power market day", "Gas storage review" and "Outage list" (`tables/energy/`); pivot presets
 `ENPRICE`, `ENMIX`, `ENOUT`.
 
 The module shows what operators publish. It does not forecast and it does not price: a day-ahead price or load forecast is data like any

@@ -80,7 +80,7 @@ python tools/drishti.py payments tally payment-settlement --by SYSTEM --sum NET_
 
 ## Step 7. Pivot and BI
 
-Open a pivot preset: `PAYPMP` (payment value by rail and status); `PAYEXP` (exceptions by type and status); `PAYSTP` (net position by settlement system). The BI models are "Payment activity", "Exception queue", "Flow and settlement" (`bi/tables/payments/`).
+Open a pivot preset: `PAYPMP` (payment value by rail and status); `PAYEXP` (exceptions by type and status); `PAYSTP` (net position by settlement system). The BI models are "Payment activity", "Exception queue", "Flow and settlement" (`tables/payments/`).
 
 ## Step 8. Regenerate the sample (build-time)
 

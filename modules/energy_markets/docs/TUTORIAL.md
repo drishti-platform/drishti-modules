@@ -70,7 +70,7 @@ own five-year band, shown as published and never recomputed.
 ## Step 7. Pivot and BI
 
 Open the pivot preset `ENPRICE` (rows: hub; columns: hour ending; value: average price) or `ENMIX` (rows: area, fuel; value: generation in
-GWh). The BI models are "Power market day", "Gas storage review" and "Outage list" (`bi/tables/energy/`).
+GWh). The BI models are "Power market day", "Gas storage review" and "Outage list" (`tables/energy/`).
 
 ## Step 8. Regenerate the sample (build-time)
 

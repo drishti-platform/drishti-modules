@@ -64,7 +64,7 @@ Two data kinds with a lens, a Home and a BI model: the book list (a dated snapsh
 | Lake | the named lake form `lakes/library.yaml`; the delta connector `book_library_store` | built |
 | Test data | synthetic JSONL.gz (`data/testdata/library/<kind>/<kind>.<date>.jsonl.gz`), 159 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/book_library.yaml`; Home `book_library` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
-| BI | tables in `bi/tables/library/`; models "Lending", "Holdings" | built |
+| BI | tables in `tables/library/`; models "Lending", "Holdings" | built |
 | Pivot presets | `LIBBRN` loans by branch, `LIBGEN` books by genre | built (pivot source names confirmed at install) |
 | Console | routes, menu, Home cards; knowledge page and glossary | built |
 | CLI | command group `book_library` (`cli/book_library_cli.py`) | built |
@@ -125,7 +125,7 @@ Installed by copying `book_library-0.1.0.dmod` into the server's modules folder 
 `module.yaml` declares `landing: home:book_library` (the Book library Home). `module book_library` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` and checks it (conformance C17).
 ```
 
-## `bi/tables/library/holdings.model.yaml`
+## `tables/library/holdings.model.yaml`
 
 ```yaml
 # Project Drishti · Any data. Any domain. One grammar.
@@ -156,7 +156,7 @@ measures:
     description: Copies held.
 ```
 
-## `bi/tables/library/lending.model.yaml`
+## `tables/library/lending.model.yaml`
 
 ```yaml
 # Project Drishti · Any data. Any domain. One grammar.
@@ -188,7 +188,7 @@ measures:
     description: Sum of the fees as supplied.
 ```
 
-## `bi/tables/library/library_book.table.yaml`
+## `tables/library/library_book.table.yaml`
 
 ```yaml
 # Project Drishti · Any data. Any domain. One grammar.
@@ -226,7 +226,7 @@ refresh:
 materialize: on-load
 ```
 
-## `bi/tables/library/library_loan.table.yaml`
+## `tables/library/library_loan.table.yaml`
 
 ```yaml
 # Project Drishti · Any data. Any domain. One grammar.
@@ -689,7 +689,7 @@ BORROWER_NAME is fictitious in the sample and masked for every reader without th
 
 ## 5. Use it
 
-**In the UI.** Switch to the Drishti Library lens or type `module book_library`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Lending", "Holdings" (`bi/tables/library/`); pivot presets `LIBBRN`, `LIBGEN`.
+**In the UI.** Switch to the Drishti Library lens or type `module book_library`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Lending", "Holdings" (`tables/library/`); pivot presets `LIBBRN`, `LIBGEN`.
 
 **Reading a loan.** `LIBLN <loan id>` shows the book, the branch, the day it left, the due day, the return day if any and the late fee as supplied. The borrower's name is `•••` until your role has `raw`. **Reading a book** (`LIBBK`) shows its author, genre and copies.
 
@@ -842,7 +842,7 @@ python tools/drishti.py book_library lookup book <book id> --json
 
 ## Step 5. Pivot and BI
 
-Open a pivot preset: `LIBBRN` (loans and late fees by branch); `LIBGEN` (titles and copies by genre). The BI models are "Lending", "Holdings" (`bi/tables/library/`).
+Open a pivot preset: `LIBBRN` (loans and late fees by branch); `LIBGEN` (titles and copies by genre). The BI models are "Lending", "Holdings" (`tables/library/`).
 
 ## Step 6. Regenerate the sample (build-time)
 

@@ -72,7 +72,7 @@ Each writes `<out>/geography/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`. The postal-ar
 needs you. A kind opens as a record page from its command word or from a link in another module. The grid-plus-map **Reference
 browser** is **planned** (0.2.0).
 
-**Command words** (COMMANDS section) open one record. **BI:** the models "Places by country" and "Cities by country" (`bi/tables/geography/`)
+**Command words** (COMMANDS section) open one record. **BI:** the models "Places by country" and "Cities by country" (`tables/geography/`)
 and the pivot presets `GEOPLACES` and `GEOCITIES`.
 
 ## 6. Configure

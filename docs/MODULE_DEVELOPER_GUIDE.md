@@ -264,14 +264,14 @@ Iceberg is a parity alternative; nothing is Delta-only.
 
 ## 6. BI
 
-BI items live under `bi/` (the layout resource `tables` is `bi/tables/`):
+Rūpaka items live under `rupaka/`, tables and models under `tables/`:
 
 | File | Holds | Key points |
 |---|---|---|
-| `bi/tables/<domain>/<name>.table.yaml` | a table the BI engine builds from a kind: `rachana: 3`, `table: bi.<name>`, `from: {kind: <kind>}`, `columns:` (path, type, format), `refresh`, `materialize` | **`from:` names a kind, never a connector** (C9 refuses `connector:` anywhere outside a pack's `connectors:`) |
-| `bi/tables/<domain>/<name>.model.yaml` | a model: `tables:` (alias, table, role `fact`), `relationships:`, `measures:` (`expr`, `format`, `description`) | measures are `count(...)`, `sum(...)`, `avg(...)` of supplied figures; nothing is a model or forecast |
+| `tables/<domain>/<name>.table.yaml` | a table the BI engine builds from a kind: `rachana: 3`, `table: bi.<name>`, `from: {kind: <kind>}`, `columns:` (path, type, format), `refresh`, `materialize` | **`from:` names a kind, never a connector** (C9 refuses `connector:` anywhere outside a pack's `connectors:`) |
+| `tables/<domain>/<name>.model.yaml` | a model: `tables:` (alias, table, role `fact`), `relationships:`, `measures:` (`expr`, `format`, `description`) | measures are `count(...)`, `sum(...)`, `avg(...)` of supplied figures; nothing is a model or forecast |
 | `console/pivot-presets.yaml` | pivot presets: each a word, a source table, rows, columns, values | the word is a command word (unique, section 3.3) |
-| `bi/reports/`, `boards/`, `notebooks/`, `themes/` | reports, boards, notebooks | optional |
+| `rupaka/reports/`, `boards/`, `notebooks/`, `themes/` | reports, boards, notebooks | optional |
 
 File names inside one layer are unique; a site changes a shipped file through its override folder, not by editing the package.
 
@@ -683,10 +683,10 @@ either file: it rewrites generated files and nothing else. The result:
 
 ```
 book_library/
-  bi/tables/library/holdings.model.yaml
-  bi/tables/library/lending.model.yaml
-  bi/tables/library/library_book.table.yaml
-  bi/tables/library/library_loan.table.yaml
+  tables/library/holdings.model.yaml
+  tables/library/lending.model.yaml
+  tables/library/library_book.table.yaml
+  tables/library/library_loan.table.yaml
   cli/book_library_cli.py
   console/pivot-presets.yaml
   console/plugin.yaml

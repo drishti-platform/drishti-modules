@@ -58,7 +58,7 @@ python modules/asset_management/tools/generate_data.py --out <test-data folder> 
 
 ## 5. Use it
 
-**In the UI.** Switch to the Drishti Funds lens or type `module asset_management`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Holdings review", "Exposure review", "NAV and performance" (`bi/tables/assets/`); pivot presets `AMGHDP`, `AMGEXP`, `AMGPFP`.
+**In the UI.** Switch to the Drishti Funds lens or type `module asset_management`: the Home shows table freshness, loads and what needs you (**built**); the domain panels are **planned**. A kind opens as a record page from its command word. **BI:** models "Holdings review", "Exposure review", "NAV and performance" (`tables/assets/`); pivot presets `AMGHDP`, `AMGEXP`, `AMGPFP`.
 
 **From fund to holdings.** `AMGFD <id>` shows a fund with its strategy, benchmark and manager; `AMGHD <id>` a holding with its value and weight as supplied; `AMGEX <id>` an exposure bucket; `AMGLT <id>` a fund-in-fund link; `AMGNV <id>` the NAV of a day; `AMGPF <id>` a period's return beside the benchmark's. Exposures and weights are shown as the reporting system supplied them.
 
