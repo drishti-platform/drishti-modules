@@ -11,8 +11,9 @@ import math
 from datetime import date
 
 import numpy as np
-import polars as pl
 import pytest
+
+pl = pytest.importorskip("polars", reason="the node's Python must have polars (python.host-requires)")
 
 from conftest import hub_row, price_rows
 from energy_analytics import correlation, duration, loadfit, mix, price_profile, storage, volatility

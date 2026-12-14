@@ -11,6 +11,10 @@ import argparse
 import importlib.util
 from pathlib import Path
 
+import pytest
+
+pytest.importorskip("polars", reason="the node's Python must have polars (python.host-requires)")
+
 MODULE = Path(__file__).resolve().parent.parent
 
 

@@ -15,6 +15,8 @@ import pytest
 import yaml
 
 from conftest import frames_of, hub_row, price_rows
+pytest.importorskip("polars", reason="the node's Python must have polars (python.host-requires)")
+
 from energy_analytics import base, cli, engines, registry
 from energy_analytics.run import compute_all
 

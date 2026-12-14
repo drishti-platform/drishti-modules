@@ -13,8 +13,12 @@ import sys
 from datetime import date
 from pathlib import Path
 
-import polars as pl
 import pytest
+
+try:
+    import polars as pl
+except ImportError:                                       # the node's Python lacks it: each test file skips itself with the reason (importorskip)
+    pl = None
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "python"))      # the package, without installing it
 

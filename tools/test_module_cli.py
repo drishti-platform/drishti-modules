@@ -28,6 +28,8 @@ MODULES = Path(__file__).resolve().parent.parent / "modules"
 NEEDS = {("energy_analytics_py", "run"): "reads a lake; tests/test_energy_analytics_py_end_to_end.py",
          ("energy_analytics_py", "check"): "prints the install state; tests/test_energy_analytics_py_cli_group.py"}
 
+NEEDS_PACKAGE = {"energy_analytics_py": "polars"}          # a module whose CLI imports a package the host Python may lack: skipped, with the reason
+
 
 class CliError(Exception):
     def __init__(self, msg, rc=1):
@@ -106,6 +108,9 @@ def _cases():
     for m in sorted(p for p in MODULES.iterdir() if (p / "module.yaml").is_file()):
         for gname, cname, argv, top in _commands(m):
             skip = NEEDS.get((m.name, cname))
+            pkg = NEEDS_PACKAGE.get(m.name)
+            if not skip and pkg and importlib.util.find_spec(pkg) is None:
+                skip = f"the node's Python must have {pkg} (python.host-requires of {m.name})"
             yield pytest.param(m, argv, top, id=f"{m.name}:{gname} {cname}", marks=[pytest.mark.skip(reason=skip)] if skip else [])
 
 

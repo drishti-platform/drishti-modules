@@ -11,12 +11,15 @@ builds through its analytic module, and the README and GUIDE tables are the gene
 from __future__ import annotations
 
 import sys
+
+import pytest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "python"))
 sys.path.insert(0, str(HERE.parents[2] / "tools"))
 
+pytest.importorskip("polars", reason="the node's Python must have polars (python.host-requires)")
 import functions_doc  # noqa: E402
 import yaml  # noqa: E402
 from energy_analytics import engines, registry  # noqa: E402
