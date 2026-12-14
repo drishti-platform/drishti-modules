@@ -25,11 +25,11 @@ import polars as pl
 from . import correlation, duration, loadfit, mix, price_profile, storage, volatility
 from .base import SOURCE, Context, MissingInput, Params
 
-try:                                                   # inside the kernel's worker: the SDK's engine contract
-    from drishti_compute.engine import ComputeError, Engine as _PoolEngine, Result as _PoolResult
+try:                                                   # inside the host's worker: the worker package's engine contract
+    from drishti_engine_python.contract import ComputeError, Engine as _PoolEngine, Result as _PoolResult
 except ImportError:                                    # anywhere else (the tests, the CLI): the same names, nothing to run
     class ComputeError(Exception):
-        """A refusal in words (the SDK's, when there is one)."""
+        """A refusal in words (the worker package's, when there is one)."""
 
     class _PoolEngine:
         kinds: tuple = ()
@@ -68,22 +68,24 @@ def frames_of(inputs, kinds) -> dict:
 
 
 def table_of(rows: list[dict]):
-    """The rows of one kind as the SDK's own Arrow table: a column per key (first-seen order), typed from its values (bool, int, float, else text)."""
-    from drishti_compute import arrow
+    """The rows of one kind as a ``pyarrow.Table``: a column per key (first-seen order), typed from its values (bool, int, float, else text) with
+    explicit types (``bool``, ``int64``, ``float64``, ``string``). Never ``polars.to_arrow()``: it can give ``large_string`` or ``string_view``,
+    which the host's table files do not carry."""
+    import pyarrow as pa
     names = list(dict.fromkeys(k for r in rows for k in r))
     cols = []
     for n in names:
         vals = [clean(r.get(n)) for r in rows]
         seen = [v for v in vals if v is not None]
         if seen and all(isinstance(v, bool) for v in seen):
-            cols.append(arrow.boolean(n, vals))
+            cols.append(pa.array(vals, pa.bool_()))
         elif seen and all(isinstance(v, int) and not isinstance(v, bool) for v in seen):
-            cols.append(arrow.int64(n, vals))
+            cols.append(pa.array(vals, pa.int64()))
         elif seen and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in seen):
-            cols.append(arrow.float64(n, [None if v is None else float(v) for v in vals]))
+            cols.append(pa.array([None if v is None else float(v) for v in vals], pa.float64()))
         else:
-            cols.append(arrow.utf8(n, [None if v is None else v if isinstance(v, str) else json.dumps(v, ensure_ascii=False) for v in vals]))
-    return arrow.Table(cols)
+            cols.append(pa.array([None if v is None else v if isinstance(v, str) else json.dumps(v, ensure_ascii=False) for v in vals], pa.string()))
+    return pa.table(cols, names=names)
 
 
 def clean(v):

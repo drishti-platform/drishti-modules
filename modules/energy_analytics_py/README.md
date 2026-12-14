@@ -25,6 +25,13 @@ The module id is `energy_analytics_py` (the `-py` suffix marks a pure-Python mod
 > **Status: built, first version `0.1.0` (coding and unit tests done; not yet run on a server).** **Built** means the file exists in this folder, parses
 > and its tests pass; **planned** means designed and not built. The shipped data is computed from the **synthetic** energy_markets sample.
 
+## The worker package
+
+The engines import the contract from `drishti_engine_python.contract` (`Engine`, `Result`, `ComputeError`), the one Python worker package the host
+starts; outside a worker (tests, the CLI) the same names are small stand-ins. Each engine returns its rows as a `pyarrow.Table` with explicit
+types (`string`, `int64`, `float64`, `bool`), built by `table_of`; pyarrow is required in the worker's interpreter, beside the libraries
+`python.host-requires` names.
+
 ## What it is
 
 Every figure is a **statistic of supplied data**: a mean, a percentile, a standard deviation, a correlation, a straight-line fit. It does not price, forecast

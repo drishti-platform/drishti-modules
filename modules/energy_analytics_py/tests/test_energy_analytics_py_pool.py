@@ -71,11 +71,19 @@ def test_an_engine_without_its_input_refuses_naming_it(tmp_path):
 
 
 def test_compute_returns_the_rows_of_its_kind_as_a_table(tmp_path):
-    pytest.importorskip("drishti_compute.arrow", reason="the compute SDK is on the worker's path only")
+    pytest.importorskip("drishti_engine_python.contract", reason="the worker package is on the worker's path only")
+    pytest.importorskip("pyarrow", reason="the worker package needs pyarrow")
     inputs = Inputs(tmp_path, {"power-price": six_days(), "energy-hub": [hub_row("A", "AA")]})
     res = engines.PriceProfile().compute(Req({"as-of": "2026-12-06"}), inputs, None)
     assert list(res.tables) == ["price-profile"] and res.meta["rows"] == 1
-    assert "AVG_PRICE" in [c.name for c in res.tables["price-profile"].columns]
+    assert "AVG_PRICE" in res.tables["price-profile"].column_names
+
+
+def test_table_of_gives_explicit_arrow_types_never_large_or_view_types():
+    pa = pytest.importorskip("pyarrow", reason="the worker package needs pyarrow")
+    t = engines.table_of([{"HUB": "A", "N": 1, "X": 1.5, "OK": True, "NOTE": None}, {"HUB": "B", "N": 2, "X": None, "OK": False, "NOTE": {"k": 1}}])
+    assert [(f.name, f.type) for f in t.schema] == [("HUB", pa.string()), ("N", pa.int64()), ("X", pa.float64()), ("OK", pa.bool_()), ("NOTE", pa.string())]
+    assert t.column("NOTE").to_pylist() == [None, '{"k": 1}']
 
 
 def test_each_engine_names_its_kind_for_the_pool():
