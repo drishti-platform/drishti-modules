@@ -7,7 +7,7 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""Builds and conformance-checks modules (validate, pack, C1 to C15) in a staged copy of the repository, in dependency order.
+"""Builds and conformance-checks modules (validate, pack, C1 to C18) in a staged copy of the repository, in dependency order.
 
     python tools/conformance.py --home <Drishti home> [--m2 <maven repository>] [module ...]     # no module: all of them
 

@@ -62,7 +62,7 @@ drishti-modules/
   README.md  LICENSE  catalogue.yaml  sdk.pin  pom.xml  pytest.ini     the index, the pinned SDK version, the root parent pom, the one pytest configuration
   modules/<id>/                                                          one folder per module: the standard tree above, in full in docs/MODULE_STANDARD.md
   examples/book_library/                                                 the worked example of the Module Developer Guide
-  docs/                  MODULE_STANDARD.md  MODULE_DEVELOPER_GUIDE.md  QUICKSTART.md  DATA_CONVENTIONS.md
+  docs/                  MODULE_STANDARD.md  MODULE_DEVELOPER_GUIDE.md  QUICKSTART.md  DATA_CONVENTIONS.md  EXAMPLE_BOOK_LIBRARY_FILES.md  bring-your-data/
   tools/                 the generators (modgen*, docgen_fin, calcjava, functions_doc, modlib), the layout guard and the other guards, rename_ids.py
 ```
 
@@ -99,6 +99,14 @@ says what it holds. Examples: [geography](modules/geography/README.md) (the join
 
 **Naming rule:** module ids use only lower-case letters, digits and `_`, with at least one letter; a module whose logic is entirely Python has an id ending in `_py`
 (e.g. `energy_analytics_py`) and its catalogue row carries `language: python`.
+
+## IDE
+
+There is no Java reactor to import at the root: open the repository root in **PyCharm** (the generators, guards and tests are Python; pick the interpreter you
+installed `pyyaml` and `pytest` into, and run `pytest` from the root with the checked-in `pytest.ini`), and open `modules/<id>/java/<id>/pom.xml` in
+**IntelliJ IDEA** (JDK 21) for a Java module's code. The Maven build of a module needs the Drishti SDK repository of an install, so build and check
+through `tools/conformance.py` (above), not by importing the root pom. VS Code: open the folder; the Python and Java extension packs read the same files.
+There are no checked-in run configurations.
 
 ## Compatibility
 

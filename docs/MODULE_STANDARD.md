@@ -35,7 +35,8 @@ modules/<id>/
   data/needs.yaml        the kinds it needs and provides
   data/testdata/<domain>/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz
   lakes/<domain>.yaml    its lake form: tables only, no location
-  tables/<domain>/    *.table.yaml, *.model.yaml        (rupaka/reports/*.report.yaml optional)
+  tables/<domain>/    *.table.yaml, *.model.yaml
+  rupaka/                reports/*.report.yaml            (the BI reports, when it has them)
   lenses/<id>.yaml       its lens
   homes/<id>.home.yaml, <id>.measures.yaml                 (<id>.panels.yaml optional); flat; the Home id is the module id
   console/plugin.yaml, pivot-presets.yaml                  (pivot-presets.yaml when it has pivot words; templates/, static/ optional; statics named drishti_<id>_*)
@@ -95,7 +96,7 @@ tools:                          # GenUI and MCP tool suggestions
   (`<Camel>FunctionsDocsTest` in Java). Regenerate with `python tools/functions_doc.py <id>`.
 - **COMMANDS.** `README.md` and `docs/GUIDE.md` each have a heading exactly `## COMMANDS`; the generated tables sit between
   `<!-- commands:begin ... -->` and `<!-- commands:end -->`, written from `functions.yaml`. Text outside the markers is yours.
-- A Python module ships engines and no `calc:` rows until the kernel has a Python function provider.
+- A Python module ships engines. Its `calc:` rows come from `python/<pkg>/functions.py` (`FUNCTIONS`, `EXAMPLES`, `WORKED`) when it has one; no module of this repository carries calc functions in Python today.
 
 ## 5. Java modules
 
