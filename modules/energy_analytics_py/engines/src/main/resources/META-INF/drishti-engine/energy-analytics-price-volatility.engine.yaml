@@ -1,0 +1,65 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+engine: 1
+id: energy-analytics-price-volatility
+version: 0.1.0
+title: Per hub
+about: 'Per hub: the rolling annualised volatility of the daily log changes of the daily average price. A statistic of supplied data: nothing is priced or forecast. Written in Python and hosted by the worker shell.'
+publisher: { id: drishti, name: Ashutosh Sinha }
+product: drishti-engines
+api: "0.1.3"
+snapshot:
+  dimensions: []
+inputs:
+  power-price:
+    contract: energy/power-price@1
+    about: The power-price rows of the energy_markets module, read as the person who asks.
+    key: [HUB_ID, DELIVERY_DATE, HOUR_ENDING, PRICE_TYPE]
+    columns: [PRICE_ID, HUB_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, PRICE_TYPE, PRICE, ENERGY_COMPONENT, CONGESTION_COMPONENT, LOSS_COMPONENT, IS_REVISED, business_date, source]
+    mode: request
+options:
+  column-types: { type: list, items: text, default: ['power-price.DELIVERY_DATE:date', 'power-price.HOUR_ENDING:integer', 'power-price.TS_UTC:timestamp', 'power-price.PRICE:number', 'power-price.ENERGY_COMPONENT:number', 'power-price.CONGESTION_COMPONENT:number', 'power-price.LOSS_COMPONENT:number', 'power-price.IS_REVISED:boolean', 'power-price.business_date:date'], label: Column types, help: "INPUT.COLUMN:type of the columns that are not text." }
+params:
+  as-of: { type: text, default: '', label: as-of }
+  price-type: { type: text, default: DAY_AHEAD, label: price-type }
+  threshold: { type: number, default: 100.0, label: threshold }
+  peak-from: { type: int, default: 7, label: peak-from }
+  peak-to: { type: int, default: 22, label: peak-to }
+  vol-window: { type: int, default: 30, label: vol-window }
+  vol-min-obs: { type: int, default: 5, label: vol-min-obs }
+  annualisation: { type: int, default: 365, label: annualisation }
+  corr-window: { type: int, default: 30, label: corr-window }
+  corr-min-obs: { type: int, default: 5, label: corr-min-obs }
+  duration-step: { type: int, default: 5, label: duration-step }
+  fit-min-obs: { type: int, default: 24, label: fit-min-obs }
+  band-years: { type: int, default: 5, label: band-years }
+outputs:
+  price-volatility:
+    title: Price volatility
+    about: 'Per hub: the rolling annualised volatility of the daily log changes of the daily average price.'
+    params: [as-of, price-type, threshold, peak-from, peak-to, vol-window, vol-min-obs, annualisation, corr-window, corr-min-obs, duration-step, fit-min-obs, band-years]
+    needs: [power-price]
+    optional: []
+    key: [HUB_ID, PRICE_TYPE]
+    columns:
+      - { name: VOL_ID, type: string, nullable: false, label: VOL_ID }
+      - { name: HUB_ID, type: string, nullable: false, label: HUB_ID }
+      - { name: PRICE_TYPE, type: string, nullable: false, label: PRICE_TYPE }
+      - { name: WINDOW_DAYS, type: integer, nullable: false, label: WINDOW_DAYS }
+      - { name: WINDOW_FROM, type: date, nullable: false, label: WINDOW_FROM }
+      - { name: WINDOW_TO, type: date, nullable: false, label: WINDOW_TO }
+      - { name: OBSERVATIONS, type: integer, nullable: false, label: OBSERVATIONS }
+      - { name: DAILY_VOLATILITY, type: number, nullable: false, label: DAILY_VOLATILITY }
+      - { name: VOLATILITY, type: number, nullable: false, label: VOLATILITY }
+      - { name: ANNUALISATION_DAYS, type: integer, nullable: false, label: ANNUALISATION_DAYS }
+      - { name: MEAN_LOG_CHANGE, type: number, nullable: false, label: MEAN_LOG_CHANGE }
+      - { name: METHOD, type: string, nullable: false, label: METHOD }
+      - { name: INPUTS, type: string, nullable: false, label: INPUTS }
+      - { name: business_date, type: date, nullable: false, label: business_date }
+      - { name: source, type: string, nullable: false, label: source }

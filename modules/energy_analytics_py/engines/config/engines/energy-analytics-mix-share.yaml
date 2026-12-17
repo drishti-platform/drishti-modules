@@ -1,0 +1,22 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+# config/engines/energy-analytics-mix-share.yaml: a SAMPLE of the host's settings of this engine (docs/architecture/ENGINES_IN_DRISHTI.md section 3). The engine JAR goes
+# to <home>/lib/engines; this file to <home>/config/engines. The output is stored as the kind mix-share of the module.
+drishti:
+  engines:
+    energy-analytics-mix-share:
+      enabled: true
+      inputs:
+        generation-mix: { kinds: [ generation-mix ] }
+        energy-hub: { kinds: [ energy-hub ] }
+      triggers:
+        - { on: request }
+        - { on: data-version }
+      access:
+        visibility: row-rules
