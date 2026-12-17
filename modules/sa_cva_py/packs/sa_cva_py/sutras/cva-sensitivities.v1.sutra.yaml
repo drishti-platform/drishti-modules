@@ -1,0 +1,82 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: cva-sensitivities
+version: 1
+libraries: ["core@1"]
+description: "The supplied sensitivities of the CVA and of its eligible hedges to the SA-CVA risk factors, one row per factor, netting set and source."
+doc:
+  summary: "The supplied sensitivities of the CVA and of its eligible hedges to the SA-CVA risk factors, one row per factor, netting set and source."
+  description: "The supplied sensitivities of the CVA and of its eligible hedges to the SA-CVA risk factors, one row per factor, netting set and source. One row per risk factor, netting set and source (CVA or hedge)."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/cva-sensitivities/SNS-20261204-00001, CVASN SNS-20261204-00001]
+  category: Risk
+  tags: [sa_cva_py, cva-sensitivities, record]
+  use-when: "You have one cva sensitivities (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One cva-sensitivities record; the page reads SENS_ID, COUNTERPARTY_ID, NETTING_SET_ID, RISK_CLASS, SENS_TYPE, BUCKET, RISK_FACTOR, SENS_SOURCE and more."
+    sample-row:
+      SENS_ID: SNS-20261204-00001
+      business_date: "2026-12-04"
+      COUNTERPARTY_ID: CP001
+      NETTING_SET_ID: NS-001
+      RISK_CLASS: IR
+      SENS_TYPE: DELTA
+      BUCKET: EUR
+      RISK_FACTOR: 1Y
+      SENS_SOURCE: CVA
+      HEDGE_ID: null
+      SENSITIVITY: 27866.28
+      REPORTING_CCY: CAD
+      REFERENCE_NAME: null
+      CREDIT_QUALITY: null
+  example: CVASN SNS-20261204-00001
+  see-also: [cva-exposures, sacva-capital]
+  keywords: [sa_cva_py, cva-sensitivities]
+  since: "0.1.0"
+match:
+  kind: cva-sensitivities
+  priority: 10
+title:
+  pill: Risk · CVA sensitivities
+  id: $.SENS_ID
+  with: $.COUNTERPARTY_ID
+strip:
+  - {label: Counterparty, bind: $.COUNTERPARTY_ID, emphasis: true}
+  - {label: Class, bind: $.RISK_CLASS}
+  - {label: Type, bind: $.SENS_TYPE}
+  - {label: Bucket, bind: $.BUCKET}
+  - {label: Factor, bind: $.RISK_FACTOR}
+  - {label: Source, bind: $.SENS_SOURCE}
+  - {label: Sensitivity, bind: $.SENSITIVITY, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: CVA sensitivities
+    columns:
+      - {label: Sens id, bind: $.SENS_ID}
+      - {label: Counterparty id, bind: $.COUNTERPARTY_ID}
+      - {label: Netting set id, bind: $.NETTING_SET_ID}
+      - {label: Risk class, bind: $.RISK_CLASS}
+      - {label: Sens type, bind: $.SENS_TYPE}
+      - {label: Bucket, bind: $.BUCKET}
+      - {label: Risk factor, bind: $.RISK_FACTOR}
+      - {label: Sens source, bind: $.SENS_SOURCE}
+      - {label: Hedge id, bind: $.HEDGE_ID}
+      - {label: Sensitivity, bind: $.SENSITIVITY}
+      - {label: Reporting ccy, bind: $.REPORTING_CCY}
+      - {label: Reference name, bind: $.REFERENCE_NAME}
+      - {label: Credit quality, bind: $.CREDIT_QUALITY}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

@@ -1,0 +1,98 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: cva-sensitivities
+mnemonic: CVASN
+pack: sa_cva_py
+version: "1.0"
+class: fundamental
+status: active
+title: CVA sensitivities
+description: "The supplied sensitivities of the CVA and of its eligible hedges to the SA-CVA risk factors, one row per factor, netting set and source."
+source: "SAMPLE: supplied by the bank's CVA model (inputs) or computed by the sa_cva_py engines under OSFI CAR 2027 Chapter 8 (capital); synthetic data"
+grain: "One row per risk factor, netting set and source (CVA or hedge)."
+key: [SENS_ID]
+id-pattern: [^SNS-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: "daily, supplied by the CVA model"
+binding-hint:
+  lake-table: sa_cva_py.cva-sensitivities
+  partition: [business_date]
+  test-data: [data/testdata/sa_cva_py/cva-sensitivities]
+fields:
+  - {name: SENS_ID, type: id, presence: required, description: SNS- + date + a running number (^SNS-), example: SNS-20261204-00001, pattern: ^SNS-}
+  - {name: COUNTERPARTY_ID, type: id, presence: required, description: the counterparty of the netting set}
+  - {name: NETTING_SET_ID, type: id, presence: required, description: the netting set the sensitivity belongs to}
+  - name: RISK_CLASS
+    type: text
+    presence: required
+    description: "IR (interest rate), FX, CCS (counterparty credit spread)"
+    example: IR
+    enum: [IR, FX, CCS]
+  - name: SENS_TYPE
+    type: text
+    presence: required
+    description: DELTA or VEGA (the counterparty credit spread has no vega)
+    example: DELTA
+    enum: [DELTA, VEGA]
+  - {name: BUCKET, type: text, presence: required, description: "IR and FX: the currency; CCS: the OSFI bucket 1A, 1B, 2 to 7"}
+  - {name: RISK_FACTOR, type: text, presence: required, description: "IR delta: 1Y, 2Y, 5Y, 10Y, 30Y, INFL (other currencies: PARALLEL, INFL); IR vega: VOL, INFL; FX: SPOT, VOL; CCS: 0.5Y, 1Y, 3Y, 5Y, 10Y"}
+  - name: SENS_SOURCE
+    type: text
+    presence: required
+    description: "CVA (the change in the portfolio's CVA) or HEDGE (the change in the eligible hedges' market value)"
+    example: CVA
+    enum: [CVA, HEDGE]
+  - {name: HEDGE_ID, type: id, presence: optional, description: "the hedge, on a HEDGE row"}
+  - {name: SENSITIVITY, type: amount, presence: required, description: "the supplied change per unit shift of the factor (1 bp for rates and spreads, 1 percent relative for spots and vols), in the reporting currency"}
+  - {name: REPORTING_CCY, type: text, presence: required, description: the reporting currency of the amounts}
+  - {name: REFERENCE_NAME, type: text, presence: optional, description: "CCS: the entity whose spread is shifted (the counterparty, or a hedge's reference name)"}
+  - name: CREDIT_QUALITY
+    type: text
+    presence: optional
+    description: "CCS: IG or HY_NR"
+    enum: [IG, HY_NR]
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields:
+      - SENS_ID
+      - COUNTERPARTY_ID
+      - NETTING_SET_ID
+      - RISK_CLASS
+      - SENS_TYPE
+      - BUCKET
+      - RISK_FACTOR
+      - SENS_SOURCE
+      - SENSITIVITY
+      - REPORTING_CCY
+      - business_date
+      - source
+  - rule: unique
+    key: [SENS_ID]
+    per: business_date
+  - {rule: pattern, field: SENS_ID, pattern: ^SNS-}
+  - rule: enum
+    field: RISK_CLASS
+    values: [IR, FX, CCS]
+  - rule: enum
+    field: SENS_TYPE
+    values: [DELTA, VEGA]
+  - rule: enum
+    field: SENS_SOURCE
+    values: [CVA, HEDGE]
+  - rule: enum
+    field: CREDIT_QUALITY
+    values: [IG, HY_NR]
+notes: []
+review: ["supplied, never priced here: a sensitivity is the CVA model's answer"]

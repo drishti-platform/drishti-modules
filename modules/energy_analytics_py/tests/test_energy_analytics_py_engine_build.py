@@ -11,6 +11,7 @@ tools/refresh_engines.py writes from the Python package and the kind contracts; 
 read the kernel pool's streams; and each engine hands the host the columns of its contract with the host's carriers."""
 from __future__ import annotations
 
+import importlib.util
 import sys
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -23,11 +24,21 @@ from conftest import hub_row, price_rows
 
 HERE = Path(__file__).resolve().parent
 MODULE = HERE.parent
-sys.path.insert(0, str(MODULE / "tools"))
-import refresh_engines  # noqa: E402
 from energy_analytics import engines  # noqa: E402
 from energy_analytics.schema import OUTPUTS  # noqa: E402
 
+
+
+def _load_tool(name: str, path: Path):
+    """The tool script under a name of its own (several modules have a refresh_engines.py)."""
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+refresh_engines = _load_tool("energy_analytics_py_refresh_engines", MODULE / "tools" / "refresh_engines.py")
 RESOURCES = MODULE / "engines" / "src" / "main" / "resources"
 
 

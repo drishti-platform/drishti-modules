@@ -1,0 +1,60 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 1
+id: sa_cva_py
+version: "0.1.0"
+title: SA-CVA sample
+about: "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 8, a module written entirely in Python and the template for new ones"
+domain: sa_cva_py
+origin: first-party
+publisher:
+  id: drishti
+  name: Ashutosh Sinha
+licence:
+  feature: sa_cva_py
+kernel: ">=0.2 <1.0"
+rachana: ">=1.0"
+contracts: ">=1.0"
+plugin-api: ">=2.0"
+elements: ">=4.0 <5"
+landing: "home:sa_cva_py"
+provides:
+  kinds:
+    sa_cva_py: [cva-sensitivities, cva-exposures, sacva-capital, bacva-capital]
+packs:
+  folder: packs
+  list: [sa_cva_py]
+data:
+  needs: data/needs.yaml
+console:
+  plugin: console/plugin.yaml
+  pivot-presets: console/pivot-presets.yaml
+functions:
+  - {word: CVASN}
+  - {word: CVAEX}
+  - {word: SACVA}
+  - {word: BACVA}
+python:
+  version: "3.11"
+  path: [python]
+cli: [cli/sa_cva_py_cli.py]
+lenses: lenses/sa_cva_py.yaml
+home:
+  home: sa_cva_py
+  file: homes/sa_cva_py.home.yaml
+docs:
+  readme: README.md
+  help: docs/help.yaml
+  guides: [docs/GUIDE.md, docs/DATA_GUIDE.md]
+  tutorials: [docs/TUTORIAL.md]
+  knowledge: docs/knowledge/sa_cva_py.md
+  glossary: docs/knowledge/glossary.yaml
+resources:
+  memory-mb: 64

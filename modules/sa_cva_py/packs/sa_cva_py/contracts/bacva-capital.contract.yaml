@@ -1,0 +1,60 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: bacva-capital
+mnemonic: BACVA
+pack: sa_cva_py
+version: "1.0"
+class: fundamental
+status: active
+title: BA-CVA capital
+description: "The reduced BA-CVA capital of one business date under OSFI CAR 2027 Chapter 8: each counterparty's stand-alone CVA and the total."
+source: "SAMPLE: supplied by the bank's CVA model (inputs) or computed by the sa_cva_py engines under OSFI CAR 2027 Chapter 8 (capital); synthetic data"
+grain: The total and one row per counterparty.
+key: [ROW_ID]
+id-pattern: [^BACVA-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: "daily, after the exposures of the business day are loaded"
+binding-hint:
+  lake-table: sa_cva_py.bacva-capital
+  partition: [business_date]
+  test-data: [data/testdata/sa_cva_py/bacva-capital]
+fields:
+  - {name: ROW_ID, type: id, presence: required, description: BACVA- + date + TOTAL or CP- + counterparty (^BACVA-), example: BACVA-20261204-TOTAL, pattern: ^BACVA-}
+  - name: LEVEL
+    type: text
+    presence: required
+    description: TOTAL or COUNTERPARTY
+    example: TOTAL
+    enum: [TOTAL, COUNTERPARTY]
+  - {name: COUNTERPARTY_ID, type: id, presence: optional, description: on a COUNTERPARTY row, link: cva-exposures}
+  - {name: SCVA, type: amount, presence: required, description: "the stand-alone CVA (para 16); on TOTAL: their sum"}
+  - {name: K_REDUCED, type: amount, presence: optional, description: "on TOTAL: the reduced capital before the discount scalar (para 15)"}
+  - {name: CAPITAL, type: amount, presence: optional, description: "on TOTAL: DS times K_reduced"}
+  - {name: PARAMS_VERSION, type: integer, presence: required, description: the version of sacva-parameters.yaml the figures used}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: COUNTERPARTY_ID, kind: cva-exposures}
+validation:
+  - rule: required
+    fields: [ROW_ID, LEVEL, SCVA, PARAMS_VERSION, business_date, source]
+  - rule: unique
+    key: [ROW_ID]
+    per: business_date
+  - {rule: pattern, field: ROW_ID, pattern: ^BACVA-}
+  - rule: enum
+    field: LEVEL
+    values: [TOTAL, COUNTERPARTY]
+  - {rule: link, field: COUNTERPARTY_ID, kind: cva-exposures}
+notes: []
+review: [the full version with hedges is not in this sample]

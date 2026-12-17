@@ -18,6 +18,9 @@ from datetime import date
 from . import explain as _explain, maths
 from .params import ParamsError, Rules
 from .schema import OUTPUTS
+from .version import VERSION
+
+SOURCE = f"sa_cva_py {VERSION}"
 
 try:                                                   # inside the host's worker: the worker package's engine contract
     from drishti_engine_python.contract import ComputeError, Engine as _Engine, Result as _Result
@@ -69,7 +72,7 @@ def typed_table(rows: list[dict], kind: str):
         extra = sorted(set(r) - names)
         if extra:
             raise ComputeError(f"{kind}: the row has columns the contract does not list: {', '.join(extra)}")
-    arrow = {"string": pa.string(), "number": pa.float64(), "integer": pa.int64()}
+    arrow = {"string": pa.string(), "date": pa.string(), "timestamp": pa.string(), "number": pa.float64(), "integer": pa.int64(), "boolean": pa.bool_()}
     return pa.table({n: pa.array([r.get(n) for r in rows], type=arrow[t]) for n, t in cols})
 
 
@@ -89,11 +92,11 @@ def _num(row: dict, key: str, what: str) -> float:
 def sens_of(rows: list[dict], as_of: str) -> list:
     out = []
     for r in rows:
-        if r.get("BUSINESS_DATE") not in (None, as_of) and str(r.get("BUSINESS_DATE")) != as_of:
+        if str(r.get("business_date")) not in (as_of, "None"):
             continue
         name = r.get("REFERENCE_NAME") or r.get("COUNTERPARTY_ID") or ""
         quality = r.get("CREDIT_QUALITY") or ""
-        out.append(maths.Sens(str(r["RISK_CLASS"]), str(r["SENS_TYPE"]), str(r["BUCKET"]), str(r["RISK_FACTOR"]), str(r["SOURCE"]),
+        out.append(maths.Sens(str(r["RISK_CLASS"]), str(r["SENS_TYPE"]), str(r["BUCKET"]), str(r["RISK_FACTOR"]), str(r["SENS_SOURCE"]),
                               _num(r, "SENSITIVITY", f"sensitivity {r.get('SENS_ID')}"), str(name) if r["RISK_CLASS"] == "CCS" else "",
                               str(quality) if r["RISK_CLASS"] == "CCS" else ""))
     return out
@@ -102,15 +105,16 @@ def sens_of(rows: list[dict], as_of: str) -> list:
 def exposures_of(rows: list[dict], as_of: str) -> list:
     return [maths.Exposure(str(r["NETTING_SET_ID"]), str(r["COUNTERPARTY_ID"]), str(r["SECTOR"]), str(r["CREDIT_QUALITY"]), _num(r, "EAD", f"netting set {r['NETTING_SET_ID']}"),
                            _num(r, "EFFECTIVE_MATURITY", f"netting set {r['NETTING_SET_ID']}"))
-            for r in rows if str(r.get("BUSINESS_DATE")) in (as_of, "None")]
+            for r in rows if str(r.get("business_date")) in (as_of, "None")]
 
 
 def sacva_rows(result: maths.SaCvaResult, as_of: str, rules: Rules) -> list[dict]:
     """The output rows: TOTAL, one RISK_CLASS row a class and sensitivity type, a BUCKET row a bucket, a FACTOR row a factor."""
     def row(level, rc="", st="", bucket="", factor="", **v):
         rid = "-".join(x for x in ("SACVA", as_of.replace("-", ""), level, rc, st, bucket, factor) if x)
-        return {"ROW_ID": rid, "BUSINESS_DATE": as_of, "LEVEL": level, "RISK_CLASS": rc or None, "SENS_TYPE": st or None, "BUCKET": bucket or None,
-                "RISK_FACTOR": factor or None, "PARAMS_VERSION": rules.version, **v}
+        return {"ROW_ID": rid, "business_date": as_of, "LEVEL": level, "RISK_CLASS": rc or None, "SENS_TYPE": st or None, "BUCKET": bucket or None,
+                "RISK_FACTOR": factor or None, "WS_CVA": None, "WS_HDG": None, "WS": None, "K_B": None, "S_B": None, "CAPITAL": None,
+                "PARAMS_VERSION": rules.version, "source": SOURCE, **v}
     rows = [row("TOTAL", CAPITAL=result.capital)]
     for c in result.classes:
         rows.append(row("RISK_CLASS", c.risk_class, c.sens_type, CAPITAL=c.capital))
@@ -124,10 +128,10 @@ def sacva_rows(result: maths.SaCvaResult, as_of: str, rules: Rules) -> list[dict
 
 def bacva_rows(result: maths.BaCvaResult, as_of: str, rules: Rules) -> list[dict]:
     d = as_of.replace("-", "")
-    rows = [{"ROW_ID": f"BACVA-{d}-TOTAL", "BUSINESS_DATE": as_of, "LEVEL": "TOTAL", "COUNTERPARTY_ID": None, "SCVA": result.sum_scva,
-             "K_REDUCED": result.k_reduced, "CAPITAL": result.capital, "PARAMS_VERSION": rules.version}]
-    rows += [{"ROW_ID": f"BACVA-{d}-CP-{c.counterparty}", "BUSINESS_DATE": as_of, "LEVEL": "COUNTERPARTY", "COUNTERPARTY_ID": c.counterparty, "SCVA": c.scva,
-              "K_REDUCED": None, "CAPITAL": None, "PARAMS_VERSION": rules.version} for c in result.counterparties]
+    rows = [{"ROW_ID": f"BACVA-{d}-TOTAL", "business_date": as_of, "LEVEL": "TOTAL", "COUNTERPARTY_ID": None, "SCVA": result.sum_scva,
+             "K_REDUCED": result.k_reduced, "CAPITAL": result.capital, "PARAMS_VERSION": rules.version, "source": SOURCE}]
+    rows += [{"ROW_ID": f"BACVA-{d}-CP-{c.counterparty}", "business_date": as_of, "LEVEL": "COUNTERPARTY", "COUNTERPARTY_ID": c.counterparty, "SCVA": c.scva,
+              "K_REDUCED": None, "CAPITAL": None, "PARAMS_VERSION": rules.version, "source": SOURCE} for c in result.counterparties]
     return rows
 
 
@@ -135,7 +139,9 @@ class SaCva(_Engine):
     """SA-CVA capital (OSFI CAR 2027 Ch.8 para 43-54) of the supplied sensitivities, per risk class, bucket and factor."""
     kinds = ("sacva-capital",)
     kind = "sacva-capital"
-    reads = ("cva-sensitivities",)
+    word = "SACVA"
+    reads = ["cva-sensitivities"]
+    worked = "SaCva('IR delta, USD 5Y, sensitivity 1000, risk weight 0.74%') = 7.4"
     version = "0.1.0"
 
     def compute(self, req, inputs, progress=None):
@@ -160,7 +166,9 @@ class BaCva(_Engine):
     """Reduced BA-CVA capital (OSFI CAR 2027 Ch.8 para 15-16) of the supplied netting-set exposures."""
     kinds = ("bacva-capital",)
     kind = "bacva-capital"
-    reads = ("cva-exposures",)
+    word = "BACVA"
+    reads = ["cva-exposures"]
+    worked = "BaCva('sovereign IG, EAD 1,000,000, maturity 1 year') = 2264.35"
     version = "0.1.0"
 
     def compute(self, req, inputs, progress=None):
@@ -176,4 +184,4 @@ class BaCva(_Engine):
         return _Result(tables={self.kind: typed_table(rows, self.kind)}, meta={"rows": len(rows), "capital": result.capital})
 
 
-ENGINES = (SaCva, BaCva)
+ENGINES = [SaCva, BaCva]

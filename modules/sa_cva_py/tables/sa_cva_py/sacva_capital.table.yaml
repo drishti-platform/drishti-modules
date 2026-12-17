@@ -1,0 +1,45 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.sacva_capital
+version: "1.0.0"
+title: SA-CVA capital
+description: "SA-CVA capital by level, class and bucket."
+tags: [sa_cva_py]
+from:
+  kind: sacva-capital
+columns:
+  LEVEL:
+    path: $.LEVEL
+    type: string
+  RISK_CLASS:
+    path: $.RISK_CLASS
+    type: string
+  SENS_TYPE:
+    path: $.SENS_TYPE
+    type: string
+  BUCKET:
+    path: $.BUCKET
+    type: string
+  K_B:
+    path: $.K_B
+    type: decimal
+    format: amount2
+  S_B:
+    path: $.S_B
+    type: decimal
+    format: amount2
+  CAPITAL:
+    path: $.CAPITAL
+    type: decimal
+    format: amount2
+refresh:
+  on-load: true
+materialize: on-load

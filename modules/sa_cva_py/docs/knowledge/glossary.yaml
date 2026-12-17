@@ -1,0 +1,30 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  sa_cva_py:
+    page: sa_cva_py.md
+    title: SA-CVA sample
+terms:
+  - term: SA-CVA
+    domain: sa_cva_py
+    meaning: "The standardised approach to CVA risk: capital from the sensitivities of the CVA and of its hedges to prescribed risk factors, weighted, correlated and summed."
+    synonyms: [standardized approach for CVA]
+    command: SACVA
+  - {term: BA-CVA, domain: sa_cva_py, meaning: "The basic approach to CVA risk: capital from each counterparty's stand-alone CVA, its supervisory weight, exposure, maturity and a 50 percent correlation. Only the reduced version is here.", command: BACVA}
+  - term: Weighted sensitivity
+    domain: sa_cva_py
+    meaning: A sensitivity times the risk weight of its factor; for the CVA minus the same for the hedges.
+    synonyms: [WS]
+  - term: Bucket capital K_b
+    domain: sa_cva_py
+    meaning: "The square root of the weighted sensitivities squared and cross-multiplied by their correlations, plus one percent of the hedges' own squares."
+    synonyms: [K_b]
+    command: SACVA
+  - {term: EAD, domain: sa_cva_py, meaning: "Exposure at default of a netting set, as computed for counterparty credit risk capital.", command: CVAEX}

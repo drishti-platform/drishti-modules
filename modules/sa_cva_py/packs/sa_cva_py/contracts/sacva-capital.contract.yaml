@@ -1,0 +1,64 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: sacva-capital
+mnemonic: SACVA
+pack: sa_cva_py
+version: "1.0"
+class: fundamental
+status: active
+title: SA-CVA capital
+description: "The SA-CVA capital of one business date under OSFI CAR 2027 Chapter 8: the total, each risk class, each bucket (K_b, S_b) and each factor (weighted sensitivities)."
+source: "SAMPLE: supplied by the bank's CVA model (inputs) or computed by the sa_cva_py engines under OSFI CAR 2027 Chapter 8 (capital); synthetic data"
+grain: "One row per total, risk class and sensitivity type, bucket and factor."
+key: [ROW_ID]
+id-pattern: [^SACVA-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: "daily, after the sensitivities of the business day are loaded"
+binding-hint:
+  lake-table: sa_cva_py.sacva-capital
+  partition: [business_date]
+  test-data: [data/testdata/sa_cva_py/sacva-capital]
+fields:
+  - {name: ROW_ID, type: id, presence: required, description: SACVA- + date + level + the names it is for (^SACVA-), example: SACVA-20261204-TOTAL, pattern: ^SACVA-}
+  - name: LEVEL
+    type: text
+    presence: required
+    description: "TOTAL, RISK_CLASS, BUCKET or FACTOR"
+    example: TOTAL
+    enum: [TOTAL, RISK_CLASS, BUCKET, FACTOR]
+  - {name: RISK_CLASS, type: text, presence: optional, description: the risk class (not on TOTAL)}
+  - {name: SENS_TYPE, type: text, presence: optional, description: DELTA or VEGA}
+  - {name: BUCKET, type: text, presence: optional, description: the bucket (on BUCKET and FACTOR rows)}
+  - {name: RISK_FACTOR, type: text, presence: optional, description: "the factor; CCS: the entity, tenor and quality"}
+  - {name: WS_CVA, type: amount, presence: optional, description: "weighted sensitivity of the CVA (risk weight times the sensitivity), summed on a BUCKET row"}
+  - {name: WS_HDG, type: amount, presence: optional, description: weighted sensitivity of the hedges}
+  - {name: WS, type: amount, presence: optional, description: WS_CVA minus WS_HDG (para 53)}
+  - {name: K_B, type: amount, presence: optional, description: "the bucket's capital K_b (para 54(1))"}
+  - {name: S_B, type: amount, presence: optional, description: "the bucket's net, capped to minus K_b and K_b (para 54(3))"}
+  - {name: CAPITAL, type: amount, presence: optional, description: "on RISK_CLASS: the class capital K; on TOTAL: the sum of the classes"}
+  - {name: PARAMS_VERSION, type: integer, presence: required, description: the version of sacva-parameters.yaml the figures used}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [ROW_ID, LEVEL, PARAMS_VERSION, business_date, source]
+  - rule: unique
+    key: [ROW_ID]
+    per: business_date
+  - {rule: pattern, field: ROW_ID, pattern: ^SACVA-}
+  - rule: enum
+    field: LEVEL
+    values: [TOTAL, RISK_CLASS, BUCKET, FACTOR]
+notes: []
+review:
+  - "the parameters are OSFI CAR 2027 Chapter 8 (sacva-parameters.yaml); the risk classes equity, commodity and reference credit spread are not in this sample"

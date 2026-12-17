@@ -1,0 +1,25 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The command catalogue of this module (docs/MODULE_STANDARD.md, section 4). The calc: and engines: sections are GENERATED from the code
+# (python tools/functions_doc.py <id>) and never edited; the other sections are authored.
+
+format: 1
+functions:
+  - {word: CVASN, about: "CVA sensitivities", opens: "kind:cva-sensitivities"}
+  - {word: CVAEX, about: "CVA exposures", opens: "kind:cva-exposures"}
+  - {word: SACVA, about: "SA-CVA capital", opens: "kind:sacva-capital"}
+  - {word: BACVA, about: "BA-CVA capital", opens: "kind:bacva-capital"}
+pivot-words: [SACVB]
+cli: {group: sa_cva_py, file: "cli/sa_cva_py_cli.py", commands: [kinds, lookup, build, verify]}
+api:
+  - "GET /m/sa_cva_py/api/<kind>/{id}"
+engines:
+  - {name: SaCva, entry: "sa_cva.engines:SaCva", kind: sacva-capital, word: SACVA, reads: [cva-sensitivities], worked: "SaCva('IR delta, USD 5Y, sensitivity 1000, risk weight 0.74%') = 7.4", about: "SA-CVA capital (OSFI CAR 2027 Ch.8 para 43-54) of the supplied sensitivities, per risk class, bucket and factor."}
+  - {name: BaCva, entry: "sa_cva.engines:BaCva", kind: bacva-capital, word: BACVA, reads: [cva-exposures], worked: "BaCva('sovereign IG, EAD 1,000,000, maturity 1 year') = 2264.35", about: "Reduced BA-CVA capital (OSFI CAR 2027 Ch.8 para 15-16) of the supplied netting-set exposures."}

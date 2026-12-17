@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: sa_cva_py
+title: SA-CVA sample
+routes:
+  - {id: cvasn, path: "/sa_cva_py/cva-sensitivities/{id}", sutra: sa_cva_py/cva-sensitivities, function: CVASN, title: CVA sensitivities}
+  - {id: cvaex, path: "/sa_cva_py/cva-exposures/{id}", sutra: sa_cva_py/cva-exposures, function: CVAEX, title: CVA exposures}
+  - {id: sacva, path: "/sa_cva_py/sacva-capital/{id}", sutra: sa_cva_py/sacva-capital, function: SACVA, title: SA-CVA capital}
+  - {id: bacva, path: "/sa_cva_py/bacva-capital/{id}", sutra: sa_cva_py/bacva-capital, function: BACVA, title: BA-CVA capital}
+menus:
+  - menu: sa_cva_py
+    label: CVA sensitivities
+    route: cvasn
+    params:
+      id: SNS-20261204-00001
+    icon: calculator
+    desc: "The supplied sensitivities of the CVA and of its eligible hedges to the SA-CVA risk factors, one row per factor, netting set and source."
+  - menu: sa_cva_py
+    label: CVA exposures
+    route: cvaex
+    params:
+      id: EXP-20261204-NS-001
+    icon: calculator
+    desc: "The exposure at default, effective maturity, sector and credit quality of each netting set, as the BA-CVA reads them."
+  - menu: sa_cva_py
+    label: SA-CVA capital
+    route: sacva
+    params:
+      id: SACVA-20261204-TOTAL
+    icon: calculator
+    desc: "The SA-CVA capital of one business date under OSFI CAR 2027 Chapter 8: the total, each risk class, each bucket (K_b, S_b) and each factor (weighted sensitivities)."
+  - menu: sa_cva_py
+    label: BA-CVA capital
+    route: bacva
+    params:
+      id: BACVA-20261204-TOTAL
+    icon: calculator
+    desc: "The reduced BA-CVA capital of one business date under OSFI CAR 2027 Chapter 8: each counterparty's stand-alone CVA and the total."
+home:
+  cards:
+    - title: CVA sensitivities
+      route: cvasn
+      params:
+        id: SNS-20261204-00001
+      cmd: CVASN SNS-20261204-00001
+    - title: CVA exposures
+      route: cvaex
+      params:
+        id: EXP-20261204-NS-001
+      cmd: CVAEX EXP-20261204-NS-001
+    - title: SA-CVA capital
+      route: sacva
+      params:
+        id: SACVA-20261204-TOTAL
+      cmd: SACVA SACVA-20261204-TOTAL
+api:
+  prefix: views
+  proxy:
+    - "GET /cva-sensitivities/{id}"
+    - "GET /cva-exposures/{id}"
+    - "GET /sacva-capital/{id}"
+    - "GET /bacva-capital/{id}"
