@@ -1,0 +1,141 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+# SAMPLE. SA-CVA and BA-CVA parameters, one source for the maths (python/sa_cva/params.py reads it) and for the docs.
+#
+# Authority: OSFI Capital Adequacy Requirements Guideline, CAR 2027 (September 2026 edition), Chapter 8 "CVA Risk". Every entry cites the OSFI
+# paragraph the number was read from (in ~/drishti-bench-scratch/plans/osfi-risk-reference.md, section 1). OSFI prints the Basel (MAR50) paragraph
+# at the end of each of its paragraphs; this file does not repeat those references because the reference compiled for this release did not
+# list them per value, and a paragraph number is never guessed. Where OSFI differs from Basel, OSFI is followed (see `m_cva`).
+# A value that cannot be confirmed in the OSFI text is not in this file; the ones left out are listed under `not_in_this_release`.
+# Amounts are in the reporting currency; OSFI states dollar amounts in Canadian dollars (Ch.8 fn 4).
+version: 1
+edition: "CAR 2027, September 2026 edition, Chapter 8 (CVA risk)"
+parameters:
+  - id: m_cva
+    value: 1.0
+    osfi: "Ch.8 para 41-42"
+    note: "The multiplier is 1; OSFI may require a higher value if CVA model risk warrants it. Basel's MAR50 text carries 1.25 (from memory, not re-read); OSFI is followed."
+  - id: hedging_disallowance_r
+    value: 0.01
+    osfi: "Ch.8 para 54(1)"
+    note: "R, the share of the hedge's own weighted sensitivities that stays in the bucket's capital."
+  - id: ir_gamma
+    value: 0.5
+    osfi: "Ch.8 para 55-56"
+    note: "Cross-bucket correlation between any two currencies (IR delta and vega)."
+  - id: ir_delta_major
+    osfi: "Ch.8 para 57, Tables 3 and 4"
+    note: "Reporting currency and USD, EUR, GBP, AUD, CAD, SEK, JPY: five risk-free tenors and inflation, 1 bp shift; the weights and correlations of Tables 3 and 4."
+    currencies: [USD, EUR, GBP, AUD, CAD, SEK, JPY]
+    order: ["1Y", "2Y", "5Y", "10Y", "30Y", "INFL"]
+    risk_weight: [0.0111, 0.0093, 0.0074, 0.0074, 0.0074, 0.0111]
+    correlation:
+      - [1.00, 0.91, 0.72, 0.55, 0.31, 0.40]
+      - [0.91, 1.00, 0.87, 0.72, 0.45, 0.40]
+      - [0.72, 0.87, 1.00, 0.91, 0.68, 0.40]
+      - [0.55, 0.72, 0.91, 1.00, 0.83, 0.40]
+      - [0.31, 0.45, 0.68, 0.83, 1.00, 0.40]
+      - [0.40, 0.40, 0.40, 0.40, 0.40, 1.00]
+  - id: ir_delta_other
+    osfi: "Ch.8 para 58"
+    note: "Other currencies: a parallel shift of the whole risk-free curve and inflation, 1 bp; both weights 1.58%, correlation 40%."
+    order: ["PARALLEL", "INFL"]
+    risk_weight: [0.0158, 0.0158]
+    correlation:
+      - [1.00, 0.40]
+      - [0.40, 1.00]
+  - id: ir_vega
+    osfi: "Ch.8 para 59"
+    note: "All currencies: a relative 1% shift of the interest-rate vols and of the inflation vols; weight 100%, correlation 40%."
+    order: ["VOL", "INFL"]
+    risk_weight: [1.0, 1.0]
+    correlation:
+      - [1.00, 0.40]
+      - [0.40, 1.00]
+  - id: fx_gamma
+    value: 0.6
+    osfi: "Ch.8 para 60-61"
+    note: "Cross-bucket correlation between any two currencies (FX delta and vega)."
+  - id: fx_delta
+    osfi: "Ch.8 para 62"
+    note: "One factor per currency (SPOT), a relative 1% shift of the spot; weight 11%. One factor in a bucket, so no within-bucket correlation."
+    order: ["SPOT"]
+    risk_weight: [0.11]
+  - id: fx_vega
+    osfi: "Ch.8 para 63"
+    note: "One factor per currency (VOL), a relative 1% shift of its vols; weight 100%."
+    order: ["VOL"]
+    risk_weight: [1.0]
+  - id: ccs_delta_tenors
+    osfi: "Ch.8 para 66(1)"
+    note: "The counterparty credit-spread tenors: absolute 1 bp shifts of each entity's spread at these points."
+    tenors: ["0.5Y", "1Y", "3Y", "5Y", "10Y"]
+  - id: ccs_delta_risk_weight
+    osfi: "Ch.8 para 65-66, Table 7"
+    note: "By bucket (1A and 1B are the two groups of bucket 1) and credit quality (IG; HY and NR together), the same for every tenor. Bucket 8 (qualified indices) is not implemented."
+    IG:    {"1A": 0.005, "1B": 0.010, "2": 0.050, "3": 0.030, "4": 0.030, "5": 0.020, "6": 0.015, "7": 0.050}
+    HY_NR: {"1A": 0.020, "1B": 0.040, "2": 0.120, "3": 0.070, "4": 0.085, "5": 0.055, "6": 0.050, "7": 0.120}
+  - id: ccs_delta_gamma
+    osfi: "Ch.8 para 65, Table 6"
+    note: "Cross-bucket correlation, symmetric; the pairs with bucket 8 (45%) are listed for completeness, the bucket itself is not implemented."
+    pairs:
+      "1-2": 0.10
+      "1-3": 0.20
+      "1-4": 0.25
+      "1-5": 0.20
+      "1-6": 0.15
+      "1-7": 0.0
+      "2-3": 0.05
+      "2-4": 0.15
+      "2-5": 0.20
+      "2-6": 0.05
+      "2-7": 0.0
+      "3-4": 0.20
+      "3-5": 0.25
+      "3-6": 0.05
+      "3-7": 0.0
+      "4-5": 0.25
+      "4-6": 0.05
+      "4-7": 0.0
+      "5-6": 0.05
+      "5-7": 0.0
+      "6-7": 0.0
+  - id: ccs_delta_rho
+    osfi: "Ch.8 para 66(4)"
+    note: "Within buckets 1 to 7: rho = tenor x name x quality. Tenor 100% same, 90% otherwise; name 100% same entity, 50% otherwise (the 90% for legally related entities needs a relation group the sample does not carry); quality 100% same, 80% otherwise."
+    tenor_other: 0.90
+    name_other: 0.50
+    quality_other: 0.80
+  - id: ba_cva_risk_weight
+    osfi: "Ch.8 para 17, Table 1"
+    note: "BA-CVA supervisory weight of the counterparty by sector and quality (IG; HY and NR together)."
+    IG:    {SOV: 0.005, LOCAL: 0.010, FIN: 0.050, BASIC: 0.030, CONSUMER: 0.030, TECH: 0.020, HEALTH: 0.015, OTHER: 0.050}
+    HY_NR: {SOV: 0.020, LOCAL: 0.040, FIN: 0.120, BASIC: 0.070, CONSUMER: 0.085, TECH: 0.055, HEALTH: 0.050, OTHER: 0.120}
+  - id: ba_cva_rho
+    value: 0.5
+    osfi: "Ch.8 para 15"
+    note: "The correlation between the credit spreads of any two counterparties."
+  - id: ba_cva_alpha
+    value: 1.4
+    osfi: "Ch.8 para 16(5)"
+    note: "The divisor of the stand-alone CVA."
+  - id: ba_cva_discount_scalar
+    value: 0.65
+    osfi: "Ch.8 para 15"
+    note: "DS: the capital of the reduced version is DS x K_reduced."
+  - id: ba_cva_discount_rate
+    value: 0.05
+    osfi: "Ch.8 para 16(4)"
+    note: "DF = (1 - exp(-0.05 M)) / (0.05 M) for a netting set whose EAD is not from the internal model method."
+not_in_this_release:
+  - "SA-CVA reference credit spread, equity and commodity risk classes (para 67-70, 71-74, 75-78) and the vega of the counterparty credit spread (none exists: para 46)."
+  - "Counterparty credit-spread bucket 8, qualified indices (Table 5, para 66(5))."
+  - "The 90% legally-related name correlation of para 66(4) (needs a relation group)."
+  - "The BA-CVA full version with hedges (para 21-27) and the internal-model-method discount factor of 1 (para 16(4)): the sample's exposures come from SA-CCR."
+  - "Eligibility, regulatory CVA and the exposure model (para 28-40): the sample is handed its sensitivities and exposures."

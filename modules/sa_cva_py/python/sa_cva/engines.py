@@ -1,0 +1,179 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+"""The sample's engines: ``SaCva`` writes kind ``sacva-capital`` and ``BaCva`` writes ``bacva-capital``, the entry points ``sa_cva.engines:<Class>``.
+
+Each reads its input tables as the host hands them over (Arrow files, or the kernel pool's Arrow streams), asks the pure maths for the figures and returns the
+rows of its kind. The capital is computed here, on the server side of the platform; nothing is computed in the console. A refusal is a ``ComputeError`` in
+words. The module opens no lake. Facts are literals so the docs and the tests read them without importing this file."""
+from __future__ import annotations
+
+from datetime import date
+
+from . import explain as _explain, maths
+from .params import ParamsError, Rules
+from .schema import OUTPUTS
+
+try:                                                   # inside the host's worker: the worker package's engine contract
+    from drishti_engine_python.contract import ComputeError, Engine as _Engine, Result as _Result
+except ImportError:                                    # anywhere else (the tests, the CLI): the same names, nothing to run
+    class ComputeError(Exception):
+        """A refusal in words (the worker package's, when there is one)."""
+
+    class _Engine:
+        kinds: tuple = ()
+        version = "0"
+
+    class _Result:
+        def __init__(self, rows=None, tables=None, meta=None, files=None):
+            self.rows, self.tables, self.meta, self.files = rows or [], tables or {}, meta or {}, files or []
+
+
+def read_rows(path: str) -> list[dict]:
+    """One input table as a list of row dicts: the host's table files are Arrow files, the kernel's pool wrote Arrow streams."""
+    import pyarrow as pa
+    with open(path, "rb") as f:
+        magic = f.read(6)
+    with pa.OSFile(path, "rb") as src:
+        t = pa.ipc.open_file(src).read_all() if magic == b"ARROW1" else pa.ipc.open_stream(src).read_all()
+    return t.to_pylist()
+
+
+def as_of_of(req) -> str:
+    v = req.param("as-of")
+    try:
+        return date.fromisoformat(str(v)).isoformat()
+    except ValueError:
+        raise ComputeError(f"the request names no business date: give `as-of` as YYYY-MM-DD (found {v!r})") from None
+
+
+def rules_of(req) -> Rules:
+    """The parameters: the request's ``parameters-file`` when given, else the file beside the package or in the module's pack."""
+    try:
+        return Rules.load(req.param("parameters-file"))
+    except ParamsError as e:
+        raise ComputeError(str(e)) from None
+
+
+def typed_table(rows: list[dict], kind: str):
+    """The rows of ``kind`` as a ``pyarrow.Table`` with the contract's columns in order and the host's carriers (dates as text)."""
+    import pyarrow as pa
+    cols = OUTPUTS[kind]
+    names = {n for n, _ in cols}
+    for r in rows:
+        extra = sorted(set(r) - names)
+        if extra:
+            raise ComputeError(f"{kind}: the row has columns the contract does not list: {', '.join(extra)}")
+    arrow = {"string": pa.string(), "number": pa.float64(), "integer": pa.int64()}
+    return pa.table({n: pa.array([r.get(n) for r in rows], type=arrow[t]) for n, t in cols})
+
+
+def _need(inputs, kind: str, output: str) -> str:
+    if kind not in inputs.names():
+        raise ComputeError(f"{output} reads the table {kind}, which is not there")
+    return inputs.path(kind)
+
+
+def _num(row: dict, key: str, what: str) -> float:
+    v = row.get(key)
+    if v is None:
+        raise ComputeError(f"{what}: the column {key} is empty")
+    return float(v)
+
+
+def sens_of(rows: list[dict], as_of: str) -> list:
+    out = []
+    for r in rows:
+        if r.get("BUSINESS_DATE") not in (None, as_of) and str(r.get("BUSINESS_DATE")) != as_of:
+            continue
+        name = r.get("REFERENCE_NAME") or r.get("COUNTERPARTY_ID") or ""
+        quality = r.get("CREDIT_QUALITY") or ""
+        out.append(maths.Sens(str(r["RISK_CLASS"]), str(r["SENS_TYPE"]), str(r["BUCKET"]), str(r["RISK_FACTOR"]), str(r["SOURCE"]),
+                              _num(r, "SENSITIVITY", f"sensitivity {r.get('SENS_ID')}"), str(name) if r["RISK_CLASS"] == "CCS" else "",
+                              str(quality) if r["RISK_CLASS"] == "CCS" else ""))
+    return out
+
+
+def exposures_of(rows: list[dict], as_of: str) -> list:
+    return [maths.Exposure(str(r["NETTING_SET_ID"]), str(r["COUNTERPARTY_ID"]), str(r["SECTOR"]), str(r["CREDIT_QUALITY"]), _num(r, "EAD", f"netting set {r['NETTING_SET_ID']}"),
+                           _num(r, "EFFECTIVE_MATURITY", f"netting set {r['NETTING_SET_ID']}"))
+            for r in rows if str(r.get("BUSINESS_DATE")) in (as_of, "None")]
+
+
+def sacva_rows(result: maths.SaCvaResult, as_of: str, rules: Rules) -> list[dict]:
+    """The output rows: TOTAL, one RISK_CLASS row a class and sensitivity type, a BUCKET row a bucket, a FACTOR row a factor."""
+    def row(level, rc="", st="", bucket="", factor="", **v):
+        rid = "-".join(x for x in ("SACVA", as_of.replace("-", ""), level, rc, st, bucket, factor) if x)
+        return {"ROW_ID": rid, "BUSINESS_DATE": as_of, "LEVEL": level, "RISK_CLASS": rc or None, "SENS_TYPE": st or None, "BUCKET": bucket or None,
+                "RISK_FACTOR": factor or None, "PARAMS_VERSION": rules.version, **v}
+    rows = [row("TOTAL", CAPITAL=result.capital)]
+    for c in result.classes:
+        rows.append(row("RISK_CLASS", c.risk_class, c.sens_type, CAPITAL=c.capital))
+        for b in c.buckets:
+            rows.append(row("BUCKET", b.risk_class, b.sens_type, b.bucket, WS_CVA=b.ws_cva, WS_HDG=b.ws_hdg, WS=b.sum_ws, K_B=b.k_b, S_B=b.s_b))
+            for f in b.factors:
+                fid = "-".join(x for x in (f.name, f.factor, f.quality, f.raw_bucket if f.raw_bucket != f.bucket else "") if x)
+                rows.append(row("FACTOR", f.risk_class, f.sens_type, b.bucket, fid, WS_CVA=f.ws_cva, WS_HDG=f.ws_hdg, WS=f.ws))
+    return rows
+
+
+def bacva_rows(result: maths.BaCvaResult, as_of: str, rules: Rules) -> list[dict]:
+    d = as_of.replace("-", "")
+    rows = [{"ROW_ID": f"BACVA-{d}-TOTAL", "BUSINESS_DATE": as_of, "LEVEL": "TOTAL", "COUNTERPARTY_ID": None, "SCVA": result.sum_scva,
+             "K_REDUCED": result.k_reduced, "CAPITAL": result.capital, "PARAMS_VERSION": rules.version}]
+    rows += [{"ROW_ID": f"BACVA-{d}-CP-{c.counterparty}", "BUSINESS_DATE": as_of, "LEVEL": "COUNTERPARTY", "COUNTERPARTY_ID": c.counterparty, "SCVA": c.scva,
+              "K_REDUCED": None, "CAPITAL": None, "PARAMS_VERSION": rules.version} for c in result.counterparties]
+    return rows
+
+
+class SaCva(_Engine):
+    """SA-CVA capital (OSFI CAR 2027 Ch.8 para 43-54) of the supplied sensitivities, per risk class, bucket and factor."""
+    kinds = ("sacva-capital",)
+    kind = "sacva-capital"
+    reads = ("cva-sensitivities",)
+    version = "0.1.0"
+
+    def compute(self, req, inputs, progress=None):
+        as_of, rules = as_of_of(req), rules_of(req)
+        sens = sens_of(read_rows(_need(inputs, "cva-sensitivities", self.kind)), as_of)
+        if not sens:
+            raise ComputeError(f"no sensitivities for {as_of} in cva-sensitivities")
+        try:
+            result = maths.sa_cva(sens, rules)
+        except (maths.MathsError, ParamsError) as e:
+            raise ComputeError(str(e)) from None
+        rows = sacva_rows(result, as_of, rules)
+        return _Result(tables={self.kind: typed_table(rows, self.kind)}, meta={"rows": len(rows), "capital": result.capital})
+
+    @staticmethod
+    def explain(sens, rules: Rules) -> list[str]:
+        """The words behind every bucket of ``sens``."""
+        return [_explain.explain_text(b, rules) for c in maths.sa_cva(sens, rules).classes for b in c.buckets]
+
+
+class BaCva(_Engine):
+    """Reduced BA-CVA capital (OSFI CAR 2027 Ch.8 para 15-16) of the supplied netting-set exposures."""
+    kinds = ("bacva-capital",)
+    kind = "bacva-capital"
+    reads = ("cva-exposures",)
+    version = "0.1.0"
+
+    def compute(self, req, inputs, progress=None):
+        as_of, rules = as_of_of(req), rules_of(req)
+        exposures = exposures_of(read_rows(_need(inputs, "cva-exposures", self.kind)), as_of)
+        if not exposures:
+            raise ComputeError(f"no netting sets for {as_of} in cva-exposures")
+        try:
+            result = maths.ba_cva(exposures, rules)
+        except (maths.MathsError, ParamsError) as e:
+            raise ComputeError(str(e)) from None
+        rows = bacva_rows(result, as_of, rules)
+        return _Result(tables={self.kind: typed_table(rows, self.kind)}, meta={"rows": len(rows), "capital": result.capital})
+
+
+ENGINES = (SaCva, BaCva)
