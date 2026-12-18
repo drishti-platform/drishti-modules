@@ -1,0 +1,24 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+# engines/energy-analytics-storage-band.yaml: the host's settings of this engine, read while the module is on (the engine JAR the module ships is in this folder; a site's
+# config/engines/energy-analytics-storage-band.yaml sits above it). The output is stored as the kind storage-band of the module.
+drishti:
+  engines:
+    energy-analytics-storage-band:
+      enabled: true
+      inputs:
+        gas-storage: { kinds: [ gas-storage ] }
+      asks:
+        refresh: { outputs: [ storage-band ], as: system }
+      outputs:
+        storage-band: { store: { lake: "${lake.root}/energy_analytics_py", table: storage-band, mode: by-snapshot } }
+      triggers:
+        - { on: data-version, ask: refresh }
+      access:
+        visibility: row-rules

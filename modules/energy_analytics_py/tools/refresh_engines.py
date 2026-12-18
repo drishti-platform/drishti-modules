@@ -123,11 +123,15 @@ def java(e) -> str:
 
 
 def settings(e) -> str:
-    ins = ", ".join(f"{k}: {{ kinds: [ {k} ] }}" for k in e.reads)
-    return (HEADER + f"# config/engines/{engine_id(e.kind)}.yaml: a SAMPLE of the host's settings of this engine (docs/architecture/ENGINES_IN_DRISHTI.md section 3). The engine JAR goes\n"
-            f"# to <home>/lib/engines; this file to <home>/config/engines. The output is stored as the kind {e.kind} of the module.\n"
-            f"drishti:\n  engines:\n    {engine_id(e.kind)}:\n      enabled: true\n      inputs:\n        " + "\n        ".join(f"{k}: {{ kinds: [ {k} ] }}" for k in e.reads)
-            + f"\n      triggers:\n        - {{ on: request }}\n        - {{ on: data-version }}\n      access:\n        visibility: row-rules\n")
+    """The module layer's engine file (``engines/<id>.yaml``): the host reads it when the module is on, with the engine JAR the module ships in the
+    same folder. ``asks.refresh`` is what ``feeds.refresh`` runs; the output is stored as the kind of the module (its lake table), by business date."""
+    eid = engine_id(e.kind)
+    return (HEADER + f"# engines/{eid}.yaml: the host's settings of this engine, read while the module is on (the engine JAR the module ships is in this folder; a site's\n"
+            f"# config/engines/{eid}.yaml sits above it). The output is stored as the kind {e.kind} of the module.\n"
+            f"drishti:\n  engines:\n    {eid}:\n      enabled: true\n      inputs:\n        " + "\n        ".join(f"{k}: {{ kinds: [ {k} ] }}" for k in e.reads)
+            + f"\n      asks:\n        refresh: {{ outputs: [ {e.kind} ], as: system }}\n"
+            f"      outputs:\n        {e.kind}: {{ store: {{ lake: \"${{lake.root}}/{MODULE.name}\", table: {e.kind}, mode: by-snapshot }} }}\n"
+            f"      triggers:\n        - {{ on: data-version, ask: refresh }}\n      access:\n        visibility: row-rules\n")
 
 
 def package_index() -> str:
@@ -153,7 +157,7 @@ def wanted() -> dict[Path, str]:
     for e in E.ENGINES:
         out[MODULE / "engines" / "src" / "main" / "resources" / "META-INF" / "drishti-engine" / f"{engine_id(e.kind)}.engine.yaml"] = descriptor(e)
         out[MODULE / "engines" / "src" / "main" / "java" / Path(*PACKAGE.split(".")) / f"{class_name(e.kind)}.java"] = java(e)
-        out[MODULE / "engines" / "config" / "engines" / f"{engine_id(e.kind)}.yaml"] = settings(e)
+        out[MODULE / "engines" / f"{engine_id(e.kind)}.yaml"] = settings(e)
         services.append(f"{PACKAGE}.{class_name(e.kind)}")
     out[MODULE / "engines" / "src" / "main" / "resources" / "META-INF" / "services" / "com.ash.drishtiplatform.api.engine.Engine"] = "\n".join(services) + "\n"
     return out

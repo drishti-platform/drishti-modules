@@ -37,7 +37,7 @@ types (`string`, `int64`, `float64`, `bool`), built by `table_of`; pyarrow is re
 The seven analytics also build as **engines** of the platform's one engine host (`engines/`): one engine JAR (`energy_analytics_py-engines`) holds seven
 descriptors, seven generated classes (`class <Id>Engine extends WorkerEngine`, one line of Java each) and this module's Python package under
 `engine-code/`; the shell (`drishti-engines`, `engines-worker`) runs the Python classes of `energy_analytics.engines` as they are. Install is the engine
-host's: the JAR goes to `lib/engines` and the settings samples of `engines/config/engines/` to `config/engines`. Everything under `engines/` except the
+host's, with the module: the JAR in the module's `engines/` folder is installed while the module is on, and the settings of each engine are `engines/<id>.yaml` (a site's `config/engines/<id>.yaml` sits above them). Everything under `engines/` except the
 Maven files and the kit cases is written by `python modules/energy_analytics_py/tools/refresh_engines.py` from the Python package and the kind contracts
 (`--check` fails when it is stale; a test runs it). The engines hand the host the columns of their contract in order, with the host's carriers (dates as
 ISO text). `mvn -f modules/energy_analytics_py/engines/pom.xml verify` runs the engine kit on the packaged JAR over a real worker: the price-profile engine
