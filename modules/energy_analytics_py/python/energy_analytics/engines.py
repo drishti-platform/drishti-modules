@@ -133,6 +133,7 @@ class Engine(_PoolEngine):
     kind = ""
     word = ""
     reads: list[str] = []
+    optional: list[str] = []                           # the reads the engine answers without (the descriptor says so; the rest are required)
     module = None
     version = SOURCE
 
@@ -161,6 +162,7 @@ class PriceProfile(Engine):
     worked = "PriceProfile('hourly prices 1 to 24 on 2026-12-02') = 12.5"
 
     kind, word, reads, module = "price-profile", "PPROF", ["power-price", "energy-hub"], price_profile
+    optional = ["energy-hub"]
 
 
 class PriceVolatility(Engine):
@@ -193,6 +195,7 @@ class MixShare(Engine):
     worked = "MixShare('wind 300, gas 800, storage -200 MWh', 'wind') = 33.3333"
 
     kind, word, reads, module = "mix-share", "MIXSH", ["generation-mix", "energy-hub"], mix
+    optional = ["energy-hub"]
 
 
 class LoadPriceFit(Engine):

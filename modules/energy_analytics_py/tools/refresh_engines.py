@@ -92,7 +92,7 @@ def q(v) -> str:
 def descriptor(e) -> str:
     out = columns(contract(OWN / f"{e.kind}.contract.yaml"))
     ins = {k: contract(ENERGY_MARKETS / f"{k}.contract.yaml") for k in e.reads}
-    optional = {k for k in e.reads if k == "energy-hub" and len(e.reads) > 1}
+    optional = set(e.optional)
     needs = [k for k in e.reads if k not in optional]
     types = [f"{k}.{n}:{t}" for k, c in ins.items() for n, t, _ in columns(c) if t != "string"]
     L = [HEADER.rstrip("\n"), "engine: 1", f"id: {engine_id(e.kind)}", f'version: {VERSION}', f"title: {q(e.__doc__.strip().split(':')[0])}",

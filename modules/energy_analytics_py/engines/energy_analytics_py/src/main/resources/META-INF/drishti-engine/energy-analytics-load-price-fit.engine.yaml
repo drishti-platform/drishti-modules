@@ -35,7 +35,6 @@ inputs:
     key: [HUB_ID]
     columns: [HUB_ID, NAME, KIND, MARKET, AREA_ID, COUNTRY_ISO2, ADMIN1_ISO, TZ_NAME, LAT, LON, CURRENCY, PRICE_UNIT, COMMODITY_REF, business_date, source]
     mode: request
-    required: false
 options:
   column-types: { type: list, items: text, default: ['power-price.DELIVERY_DATE:date', 'power-price.HOUR_ENDING:integer', 'power-price.TS_UTC:timestamp', 'power-price.PRICE:number', 'power-price.ENERGY_COMPONENT:number', 'power-price.CONGESTION_COMPONENT:number', 'power-price.LOSS_COMPONENT:number', 'power-price.IS_REVISED:boolean', 'power-price.business_date:date', 'power-load.DELIVERY_DATE:date', 'power-load.HOUR_ENDING:integer', 'power-load.TS_UTC:timestamp', 'power-load.LOAD_MW:number', 'power-load.FORECAST_MW:number', 'power-load.FORECAST_AS_OF:timestamp', 'power-load.business_date:date', 'energy-hub.LAT:number', 'energy-hub.LON:number', 'energy-hub.business_date:date'], label: Column types, help: "INPUT.COLUMN:type of the columns that are not text." }
 params:
@@ -57,8 +56,8 @@ outputs:
     title: Load price fit
     about: 'Per hub and month: the straight-line fit of the hourly price on the hourly load of the hub''s area.'
     params: [as-of, price-type, threshold, peak-from, peak-to, vol-window, vol-min-obs, annualisation, corr-window, corr-min-obs, duration-step, fit-min-obs, band-years]
-    needs: [power-price, power-load]
-    optional: [energy-hub]
+    needs: [power-price, power-load, energy-hub]
+    optional: []
     key: [HUB_ID, MONTH, PRICE_TYPE]
     columns:
       - { name: FIT_ID, type: string, nullable: false, label: FIT_ID }
