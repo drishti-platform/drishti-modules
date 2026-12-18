@@ -112,10 +112,13 @@ S = {
 if __name__ == "__main__":
     pin = (REPO / "sdk.pin").read_text(encoding="utf-8").strip()
     modgen.generate(S, MODULE, MODULE / "docs" / "DATA_GUIDE.md", pin)
-    mf = MODULE / "module.yaml"                                     # the engines run on the engine host (engines/ builds their JAR): the manifest names only the package path
+    mf = MODULE / "module.yaml"                                     # the engines run on the engine host (engines/ builds their JAR): the manifest names the package path and the JAR
     text = mf.read_text(encoding="utf-8")
     if "\npython:" not in text:
-        mf.write_text(text.replace("\ncli:", '\npython:\n  version: "3.11"\n  path: [python]\ncli:', 1), encoding="utf-8")
+        text = text.replace("\ncli:", '\npython:\n  version: "3.11"\n  path: [python]\ncli:', 1)
+    if "\nengines:" not in text:                                      # the engine JAR the module ships (module pack --jar places it in engines/)
+        text = text.replace("\ncli:", f"\nengines:\n  jars: [{S['id']}.jar]\ncli:", 1)
+    mf.write_text(text, encoding="utf-8")
     import functions_doc
     functions_doc.sync(S["id"], modgen.catalogue(S, MODULE))
     functions_doc.run([S["id"]], check=False)

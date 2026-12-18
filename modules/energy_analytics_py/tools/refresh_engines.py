@@ -20,6 +20,7 @@ from pathlib import Path
 import yaml
 
 MODULE = Path(__file__).resolve().parent.parent
+PROJECT = MODULE / "engines" / "energy_analytics_py"                  # the Maven project of the engine JAR (engines/<project>/); engines/ itself holds the settings <id>.yaml and the JAR
 sys.path.insert(0, str(MODULE / "python"))
 from energy_analytics import engines as E  # noqa: E402
 from energy_analytics.base import Params  # noqa: E402
@@ -152,14 +153,14 @@ def schema_py() -> str:
 
 
 def wanted() -> dict[Path, str]:
-    out = {MODULE / "python" / "energy_analytics" / "schema.py": schema_py(), MODULE / "engines" / "src" / "main" / "resources" / "engine-code" / "index.txt": package_index()}
+    out = {MODULE / "python" / "energy_analytics" / "schema.py": schema_py(), PROJECT / "src" / "main" / "resources" / "engine-code" / "index.txt": package_index()}
     services = []
     for e in E.ENGINES:
-        out[MODULE / "engines" / "src" / "main" / "resources" / "META-INF" / "drishti-engine" / f"{engine_id(e.kind)}.engine.yaml"] = descriptor(e)
-        out[MODULE / "engines" / "src" / "main" / "java" / Path(*PACKAGE.split(".")) / f"{class_name(e.kind)}.java"] = java(e)
+        out[PROJECT / "src" / "main" / "resources" / "META-INF" / "drishti-engine" / f"{engine_id(e.kind)}.engine.yaml"] = descriptor(e)
+        out[PROJECT / "src" / "main" / "java" / Path(*PACKAGE.split(".")) / f"{class_name(e.kind)}.java"] = java(e)
         out[MODULE / "engines" / f"{engine_id(e.kind)}.yaml"] = settings(e)
         services.append(f"{PACKAGE}.{class_name(e.kind)}")
-    out[MODULE / "engines" / "src" / "main" / "resources" / "META-INF" / "services" / "com.ash.drishtiplatform.api.engine.Engine"] = "\n".join(services) + "\n"
+    out[PROJECT / "src" / "main" / "resources" / "META-INF" / "services" / "com.ash.drishtiplatform.api.engine.Engine"] = "\n".join(services) + "\n"
     return out
 
 

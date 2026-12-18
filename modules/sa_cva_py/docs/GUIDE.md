@@ -36,7 +36,7 @@ capital = 0.65 x K_reduced. Every sum is `math.fsum` over rows in a fixed order,
 ## 3. Engines on the engine host (built, install waiting)
 
 The engines run as engines of the engine host through the worker shell. `refresh_engines.py` writes the descriptors, the generated classes, the package index and the settings
-sample; `mvn -f engines/pom.xml verify` builds the JAR and runs the engine kit on it (a hand-worked case: IR delta USD 5Y, sensitivity 1000, capital 7.4). An engine's
+sample; `mvn -f engines/sa_cva_py/pom.xml verify` builds the JAR and runs the engine kit on it (a hand-worked case: IR delta USD 5Y, sensitivity 1000, capital 7.4). An engine's
 options (worker count, timeouts, memory) are the worker-shell options in `config/engines/<id>.yaml`; the request's `parameters-file` option names another parameter file.
 Install: the JAR in `lib/engines`, the settings file in `config/engines`. The engine host's own route for a module to ship its JAR is waiting on the platform.
 

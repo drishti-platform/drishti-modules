@@ -38,7 +38,7 @@ def load_tool(name: str, path: Path):
 
 refresh_engines = load_tool("sa_cva_py_refresh_engines", MODULE / "tools" / "refresh_engines.py")
 PACK = MODULE / "packs" / "sa_cva_py"
-RESOURCES = MODULE / "engines" / "src" / "main" / "resources"
+RESOURCES = MODULE / "engines" / "sa_cva_py" / "src" / "main" / "resources"
 RULES = Rules.load()
 
 
@@ -72,7 +72,7 @@ def test_one_descriptor_class_and_service_line_per_engine():
         d = yaml.safe_load((RESOURCES / "META-INF" / "drishti-engine" / f"{eid}.engine.yaml").read_text())
         assert d["id"] == eid and list(d["outputs"]) == [e.kind] and "worker" not in d and set(d["inputs"]) == set(e.reads)
         assert [c["name"] for c in d["outputs"][e.kind]["columns"]] == [n for n, _ in OUTPUTS[e.kind]]
-        src = (MODULE / "engines" / "src" / "main" / "java" / "com/ash/drishtiplatform/modules/sacvapy/engines" / f"{refresh_engines.class_name(e.kind)}.java").read_text()
+        src = (MODULE / "engines" / "sa_cva_py" / "src" / "main" / "java" / "com/ash/drishtiplatform/modules/sacvapy/engines" / f"{refresh_engines.class_name(e.kind)}.java").read_text()
         assert f'"python:sa_cva.engines:{e.__name__}"' in src and "extends WorkerEngine" in src
         assert f"{refresh_engines.PACKAGE}.{refresh_engines.class_name(e.kind)}" in services
 

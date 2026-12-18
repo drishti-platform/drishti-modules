@@ -39,7 +39,7 @@ def _load_tool(name: str, path: Path):
 
 
 refresh_engines = _load_tool("energy_analytics_py_refresh_engines", MODULE / "tools" / "refresh_engines.py")
-RESOURCES = MODULE / "engines" / "src" / "main" / "resources"
+RESOURCES = MODULE / "engines" / "energy_analytics_py" / "src" / "main" / "resources"
 
 
 @dataclass
@@ -89,7 +89,7 @@ def test_one_descriptor_class_and_service_line_per_engine():
         assert "worker" not in d, "the host pairs a descriptor with its class only without worker:"
         assert set(d["inputs"]) == set(e.reads)
         assert [c["name"] for c in d["outputs"][e.kind]["columns"]] == [n for n, _ in OUTPUTS[e.kind]]
-        src = (MODULE / "engines" / "src" / "main" / "java" / "com/ash/drishtiplatform/modules/energyanalyticspy/engines" / f"{refresh_engines.class_name(e.kind)}.java").read_text()
+        src = (MODULE / "engines" / "energy_analytics_py" / "src" / "main" / "java" / "com/ash/drishtiplatform/modules/energyanalyticspy/engines" / f"{refresh_engines.class_name(e.kind)}.java").read_text()
         assert f'"python:energy_analytics.engines:{e.__name__}"' in src and "extends WorkerEngine" in src
         assert f"com.ash.drishtiplatform.modules.energyanalyticspy.engines.{refresh_engines.class_name(e.kind)}" in services
 

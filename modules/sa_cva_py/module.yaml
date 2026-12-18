@@ -44,6 +44,8 @@ functions:
 python:
   version: "3.11"
   path: [python]
+engines:
+  jars: [sa_cva_py.jar]                              # the two engines are ONE engine JAR (engines/sa_cva_py/ builds it); each one's settings are engines/<id>.yaml
 cli: [cli/sa_cva_py_cli.py]
 lenses: lenses/sa_cva_py.yaml
 home:

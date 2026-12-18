@@ -61,15 +61,8 @@ python:
     pandas: ">=2.2"
     polars: ">=2.1"
     scipy: ">=1.13"
-  engines:
-    - energy_analytics.engines:PriceProfile
-    - energy_analytics.engines:PriceVolatility
-    - energy_analytics.engines:HubCorrelation
-    - energy_analytics.engines:PriceDuration
-    - energy_analytics.engines:MixShare
-    - energy_analytics.engines:LoadPriceFit
-    - energy_analytics.engines:StorageBand
-  pool: {workers: {min: 0, max: 1}, threads: 2, timeout: 600s}
+engines:
+  jars: [energy_analytics_py.jar]                   # the seven engines are ONE engine JAR (engines/energy_analytics_py/ builds it); each one's settings are engines/<id>.yaml
 feeds:
   refresh:                                         # the old sidecar's `30 6 * * *`: the kernel recomputes the seven kinds at this time
     schedule: {at: "06:30", days: daily}

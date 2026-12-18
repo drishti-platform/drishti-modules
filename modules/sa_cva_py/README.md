@@ -37,9 +37,9 @@ the worker (the tests, the command line) the module falls back to plain stand-in
 
 ## How it ships
 
-`engines/` builds **one engine JAR** (`sa_cva_py-engines`): two descriptors, two generated one-line classes (`class SaCvaEngine extends WorkerEngine`), the package
-`sa_cva` under `engine-code/` and the parameter file beside it. `python modules/sa_cva_py/tools/refresh_engines.py` writes everything under `engines/` except the Maven files
-and the kit cases from the package and the contracts (`--check` fails when it is stale). `mvn -f modules/sa_cva_py/engines/pom.xml verify` runs the engine kit on the packaged JAR
+`engines/sa_cva_py/` builds **one engine JAR** (`sa_cva_py-engines`; `module.yaml` names it in `engines: {jars: [sa_cva_py.jar]}`, the build copies it to `engines/sa_cva_py.jar` for a run from source): two descriptors, two generated one-line classes (`class SaCvaEngine extends WorkerEngine`), the package
+`sa_cva` under `engine-code/` and the parameter file beside it. `python modules/sa_cva_py/tools/refresh_engines.py` writes everything under `engines/` and `engines/sa_cva_py/` except the Maven files
+and the kit cases from the package and the contracts (`--check` fails when it is stale). `mvn -f modules/sa_cva_py/engines/sa_cva_py/pom.xml verify` runs the engine kit on the packaged JAR
 over a real worker. Install on a server: the JAR to `lib/engines`, and the settings sample of `engines/config/engines/` to `config/engines`.
 
 ## COMMANDS

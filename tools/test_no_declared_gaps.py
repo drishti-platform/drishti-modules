@@ -70,6 +70,11 @@ def py_pkg(m: Path) -> Path | None:
     py = (load(m / "module.yaml") or {}).get("python")
     if isinstance(py, dict) and py.get("engines"):
         return m / (py.get("path") or ["python"])[0] / str(py["engines"][0]).split(":")[0].split(".")[0]
+    if isinstance(py, dict) and py.get("path"):                       # a module whose engines are an engine JAR names none here: the one package with an engines.py
+        base = m / py["path"][0]
+        found = [d for d in sorted(base.iterdir()) if (d / "engines.py").is_file()] if base.is_dir() else []
+        if len(found) == 1:
+            return found[0]
     cfg = load(m / "python" / "module-python.yaml")
     return (m / cfg.get("folder", "python") / cfg["package"]) if cfg else None
 

@@ -34,15 +34,16 @@ types (`string`, `int64`, `float64`, `bool`), built by `table_of`; pyarrow is re
 
 ## The engines on the worker shell
 
-The seven analytics also build as **engines** of the platform's one engine host (`engines/`): one engine JAR (`energy_analytics_py-engines`) holds seven
+The seven analytics are **engines** of the platform's one engine host: `engines/energy_analytics_py/` is the Maven project of one engine JAR (`energy_analytics_py-engines`) that holds seven
 descriptors, seven generated classes (`class <Id>Engine extends WorkerEngine`, one line of Java each) and this module's Python package under
 `engine-code/`; the shell (`drishti-engines`, `engines-worker`) runs the Python classes of `energy_analytics.engines` as they are. Install is the engine
 host's, with the module: the JAR in the module's `engines/` folder is installed while the module is on, and the settings of each engine are `engines/<id>.yaml` (a site's `config/engines/<id>.yaml` sits above them). Everything under `engines/` except the
 Maven files and the kit cases is written by `python modules/energy_analytics_py/tools/refresh_engines.py` from the Python package and the kind contracts
 (`--check` fails when it is stale; a test runs it). The engines hand the host the columns of their contract in order, with the host's carriers (dates as
-ISO text). `mvn -f modules/energy_analytics_py/engines/pom.xml verify` runs the engine kit on the packaged JAR over a real worker: the price-profile engine
-answers a hand-worked day of hourly prices 1 to 24 (mean 12.5, on-peak 14.5, off-peak 8.5). Status: the module still computes through the kernel's
-module pool (`python.engines` in `module.yaml`) until the host's route for module-shipped engine JARs is switched on; the Python classes are the same on both routes.
+ISO text). `mvn -f modules/energy_analytics_py/engines/energy_analytics_py/pom.xml verify` runs the engine kit on the packaged JAR over a real worker: the price-profile engine
+answers a hand-worked day of hourly prices 1 to 24 (mean 12.5, on-peak 14.5, off-peak 8.5). `module.yaml` names the JAR (`engines: {jars: [energy_analytics_py.jar]}`) and its
+`python:` section keeps the version, the package path and `host-requires`; the old pool route (`python.engines`) is no longer used. The build copies the JAR to `engines/energy_analytics_py.jar` for a
+run from source (git-ignored); the packer places it in the package.
 
 ## What it is
 

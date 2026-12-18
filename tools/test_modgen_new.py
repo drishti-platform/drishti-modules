@@ -45,8 +45,8 @@ def run(home, *args):
 def test_the_new_module_has_its_own_names_and_nothing_of_the_sample_but_the_provenance_line(home):
     new = home / "modules" / "demo_py"
     assert (new / "python" / "demo" / "maths.py").is_file() and (new / "packs" / "demo_py" / "config" / "sacva-parameters.yaml").is_file()
-    assert (new / "engines" / "src" / "main" / "resources" / "META-INF" / "drishti-engine" / "demo-sacva.engine.yaml").is_file()
-    assert (new / "engines" / "src" / "main" / "java" / "com" / "ash" / "drishtiplatform" / "modules" / "demopy" / "engines" / "SaCvaEngine.java").is_file()
+    assert (new / "engines" / "demo_py" / "src" / "main" / "resources" / "META-INF" / "drishti-engine" / "demo-sacva.engine.yaml").is_file()
+    assert (new / "engines" / "demo_py" / "src" / "main" / "java" / "com" / "ash" / "drishtiplatform" / "modules" / "demopy" / "engines" / "SaCvaEngine.java").is_file()
     left = []
     for p in new.rglob("*"):
         if p.is_file() and "__pycache__" not in p.parts and p.suffix in modgen._TEXT:
