@@ -107,7 +107,7 @@
       </properties>
       <build><plugins><plugin>
         <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.6.3</version>
-        <configuration><executable>${drishti.java}</executable></configuration>
+        <configuration><executable>${drishti.java}</executable><environmentVariables><DRISHTI_HOME>${drishti.home}</DRISHTI_HOME></environmentVariables></configuration>
         <executions>
           <execution>
             <id>drishti-assemble</id><phase>package</phase><goals><goal>exec</goal></goals>

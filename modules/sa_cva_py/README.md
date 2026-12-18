@@ -1,3 +1,10 @@
+---
+module: sa_cva_py
+title: SA-CVA sample
+domain: sa_cva_py
+version: 0.1.0
+summary: "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 8, written entirely in Python and the template for new ones"
+---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
 
