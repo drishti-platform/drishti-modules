@@ -21,17 +21,19 @@ inputs:
     contract: energy/generation-mix@1
     about: The generation-mix rows of the energy_markets module, read as the person who asks.
     key: [AREA_ID, DELIVERY_DATE, HOUR_ENDING, FUEL]
-    columns: [GEN_ID, AREA_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, FUEL, SOURCE_FUEL, GENERATION_MW, business_date, source]
-    mode: request
+    columns: [AREA_ID, DELIVERY_DATE, HOUR_ENDING, FUEL, GENERATION_MW, business_date]
+    mode: session
+    per: []
   energy-hub:
     contract: energy/energy-hub@1
     about: The energy-hub rows of the energy_markets module, read as the person who asks.
     key: [HUB_ID]
-    columns: [HUB_ID, NAME, KIND, MARKET, AREA_ID, COUNTRY_ISO2, ADMIN1_ISO, TZ_NAME, LAT, LON, CURRENCY, PRICE_UNIT, COMMODITY_REF, business_date, source]
-    mode: request
+    columns: [HUB_ID, AREA_ID, PRICE_UNIT, business_date]
+    mode: session
+    per: []
     required: false
 options:
-  column-types: { type: list, items: text, default: ['generation-mix.DELIVERY_DATE:date', 'generation-mix.HOUR_ENDING:integer', 'generation-mix.TS_UTC:timestamp', 'generation-mix.GENERATION_MW:number', 'generation-mix.business_date:date', 'energy-hub.LAT:number', 'energy-hub.LON:number', 'energy-hub.business_date:date'], label: Column types, help: "INPUT.COLUMN:type of the columns that are not text." }
+  column-types: { type: list, items: text, default: ['generation-mix.DELIVERY_DATE:date', 'generation-mix.HOUR_ENDING:integer', 'generation-mix.GENERATION_MW:number', 'generation-mix.business_date:date', 'energy-hub.business_date:date'], label: Column types, help: "INPUT.COLUMN:type of the columns that are not text." }
 params:
   as-of: { type: text, default: '', label: as-of }
   price-type: { type: text, default: DAY_AHEAD, label: price-type }

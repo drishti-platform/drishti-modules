@@ -21,10 +21,11 @@ inputs:
     contract: energy/gas-storage@1
     about: The gas-storage rows of the energy_markets module, read as the person who asks.
     key: [REGION, REPORT_DATE]
-    columns: [GST_ID, REGION, REPORT_DATE, WORKING_GAS_BCF, NET_CHANGE_BCF, FIVE_YEAR_AVG_BCF, FIVE_YEAR_MIN_BCF, FIVE_YEAR_MAX_BCF, business_date, source]
-    mode: request
+    columns: [REGION, REPORT_DATE, WORKING_GAS_BCF, FIVE_YEAR_AVG_BCF, FIVE_YEAR_MIN_BCF, FIVE_YEAR_MAX_BCF, business_date]
+    mode: session
+    per: []
 options:
-  column-types: { type: list, items: text, default: ['gas-storage.REPORT_DATE:date', 'gas-storage.WORKING_GAS_BCF:number', 'gas-storage.NET_CHANGE_BCF:number', 'gas-storage.FIVE_YEAR_AVG_BCF:number', 'gas-storage.FIVE_YEAR_MIN_BCF:number', 'gas-storage.FIVE_YEAR_MAX_BCF:number', 'gas-storage.business_date:date'], label: Column types, help: "INPUT.COLUMN:type of the columns that are not text." }
+  column-types: { type: list, items: text, default: ['gas-storage.REPORT_DATE:date', 'gas-storage.WORKING_GAS_BCF:number', 'gas-storage.FIVE_YEAR_AVG_BCF:number', 'gas-storage.FIVE_YEAR_MIN_BCF:number', 'gas-storage.FIVE_YEAR_MAX_BCF:number', 'gas-storage.business_date:date'], label: Column types, help: "INPUT.COLUMN:type of the columns that are not text." }
 params:
   as-of: { type: text, default: '', label: as-of }
   price-type: { type: text, default: DAY_AHEAD, label: price-type }

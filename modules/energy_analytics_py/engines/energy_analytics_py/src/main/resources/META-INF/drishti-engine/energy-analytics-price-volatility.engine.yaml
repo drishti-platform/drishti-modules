@@ -21,10 +21,11 @@ inputs:
     contract: energy/power-price@1
     about: The power-price rows of the energy_markets module, read as the person who asks.
     key: [HUB_ID, DELIVERY_DATE, HOUR_ENDING, PRICE_TYPE]
-    columns: [PRICE_ID, HUB_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, PRICE_TYPE, PRICE, ENERGY_COMPONENT, CONGESTION_COMPONENT, LOSS_COMPONENT, IS_REVISED, business_date, source]
-    mode: request
+    columns: [HUB_ID, DELIVERY_DATE, HOUR_ENDING, PRICE_TYPE, PRICE, business_date]
+    mode: session
+    per: []
 options:
-  column-types: { type: list, items: text, default: ['power-price.DELIVERY_DATE:date', 'power-price.HOUR_ENDING:integer', 'power-price.TS_UTC:timestamp', 'power-price.PRICE:number', 'power-price.ENERGY_COMPONENT:number', 'power-price.CONGESTION_COMPONENT:number', 'power-price.LOSS_COMPONENT:number', 'power-price.IS_REVISED:boolean', 'power-price.business_date:date'], label: Column types, help: "INPUT.COLUMN:type of the columns that are not text." }
+  column-types: { type: list, items: text, default: ['power-price.DELIVERY_DATE:date', 'power-price.HOUR_ENDING:integer', 'power-price.PRICE:number', 'power-price.business_date:date'], label: Column types, help: "INPUT.COLUMN:type of the columns that are not text." }
 params:
   as-of: { type: text, default: '', label: as-of }
   price-type: { type: text, default: DAY_AHEAD, label: price-type }

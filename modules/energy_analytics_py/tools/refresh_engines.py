@@ -89,19 +89,27 @@ def q(v) -> str:
     return yaml.safe_dump(v, default_flow_style=True, width=10_000).strip().removesuffix("...").strip()
 
 
+def used(e, c: dict) -> list[tuple[str, str, bool]]:
+    """The columns of an input contract the package's code reads: the key and the dating column every input has, and each column its module names (a
+    column nobody reads is not asked of the lake: a nullable one the data never fills is not a column there, and its absence must not stop the engine)."""
+    text = "".join(f.read_text(encoding="utf-8") for f in sorted((MODULE / "python" / "energy_analytics").glob("*.py")) if f.name != "schema.py")   # the helpers the analytics share too
+    keep = set(c["key"]) | {"business_date"}
+    return [(n, t, r) for n, t, r in columns(c) if n in keep or (n != "source" and (f'"{n}"' in text or f"'{n}'" in text))]   # `source` is what the engines stamp on their own rows, never an input they read
+
+
 def descriptor(e) -> str:
     out = columns(contract(OWN / f"{e.kind}.contract.yaml"))
     ins = {k: contract(ENERGY_MARKETS / f"{k}.contract.yaml") for k in e.reads}
     optional = set(e.optional)
     needs = [k for k in e.reads if k not in optional]
-    types = [f"{k}.{n}:{t}" for k, c in ins.items() for n, t, _ in columns(c) if t != "string"]
+    types = [f"{k}.{n}:{t}" for k, c in ins.items() for n, t, _ in used(e, c) if t != "string"]
     L = [HEADER.rstrip("\n"), "engine: 1", f"id: {engine_id(e.kind)}", f'version: {VERSION}', f"title: {q(e.__doc__.strip().split(':')[0])}",
          f"about: {q(e.__doc__.strip() + ' A statistic of supplied data: nothing is priced or forecast. Written in Python and hosted by the worker shell.')}",
          "publisher: { id: drishti, name: Ashutosh Sinha }", "product: drishti-engines", 'api: "0.1.3"', "snapshot:", "  dimensions: []", "inputs:"]
     for k, c in ins.items():
-        cols = [n for n, _, _ in columns(c)]
+        cols = [n for n, _, _ in used(e, c)]
         L += [f"  {k}:", f"    contract: energy/{k}@1", f"    about: {q('The ' + k + ' rows of the energy_markets module, read as the person who asks.')}",
-              f"    key: {q(list(c['key']))}", f"    columns: {q(cols)}", "    mode: request"] + ([] if k in needs else ["    required: false"])
+              f"    key: {q(list(c['key']))}", f"    columns: {q(cols)}", "    mode: session", "    per: []"] + ([] if k in needs else ["    required: false"])
     L += ["options:", f"  column-types: {{ type: list, items: text, default: {q(types)}, label: Column types, help: \"INPUT.COLUMN:type of the columns that are not text.\" }}",
           "params:"]
     for n, t, d in params():

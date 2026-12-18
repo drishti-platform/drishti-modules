@@ -52,7 +52,14 @@ tables:
     format: delta
     contract: "gas-storage@1"
     id: GST_ID
-    promote: [REGION, REPORT_DATE, WORKING_GAS_BCF, NET_CHANGE_BCF, FIVE_YEAR_AVG_BCF]
+    promote:
+      - REGION
+      - REPORT_DATE
+      - WORKING_GAS_BCF
+      - NET_CHANGE_BCF
+      - FIVE_YEAR_AVG_BCF
+      - FIVE_YEAR_MIN_BCF
+      - FIVE_YEAR_MAX_BCF
     retention: 400
   energy.outage:
     uri: "${lake.root}/energy/outage"

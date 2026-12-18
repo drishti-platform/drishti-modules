@@ -28,7 +28,8 @@ def series(mn, label, desc, grain, idf, key, idp, ex_id, ex_text, strip, promote
     return {"mnemonic": mn, "label": label, "id_field": idf, "key": key, "id_pattern": idp, "name_field": name_field or idf, "description": desc, "grain": grain,
             "source": SRC, "dated_by": "business_date", "frequency": freq, "due": due, "example_id": ex_id, "example_text": ex_text, "strip": strip,
             "promote": promote, "form": form, "badge": badge, "see_also": see, "patterns": {idf: idp[0]}, "enums": enums or {}, "links": links or {},
-            "ranges": ranges or {}, "examples": examples or {idf: ex_id}, "review": review or [], "retention": 400}
+            "ranges": ranges or {}, "examples": examples or {idf: ex_id}, "review": review or [], "retention": 400,
+            "mode": "snapshot"}                   # one row a key a business day (a day replaced whole): the lake reads it as columns, which the engines that read it need
 
 
 S = {
@@ -66,7 +67,7 @@ S = {
                  ("Planned outage", "Capacity taken out of service on a schedule; a forced outage is an unplanned loss of capacity.", ["forced outage"], "OUTG")],
     "kinds": {
         "energy-hub": {
-            "mnemonic": "EHUB", "label": "Energy hub", "id_field": "HUB_ID", "key": ["HUB_ID"], "id_pattern": ["^EHUB-"], "name_field": "NAME",
+            "mnemonic": "EHUB", "mode": "snapshot", "label": "Energy hub", "id_field": "HUB_ID", "key": ["HUB_ID"], "id_pattern": ["^EHUB-"], "name_field": "NAME",
             "description": "A power hub, zone or balancing area, or a gas hub, with its market, area code, country, time zone and price unit.",
             "grain": "One row per hub per business date (a dated snapshot), keyed by HUB_ID.", "source": SRC, "dated_by": "business_date", "frequency": "static",
             "due": "quarterly refresh; a snapshot per refresh date", "example_id": "EHUB-ERCOT-HB-NORTH", "example_text": "ERCOT North Hub · market, time zone, price unit and position",
@@ -113,7 +114,7 @@ S = {
         "gas-storage": series("GSTO", "Gas storage", "Weekly working gas in storage by region, with the agency's own five-year band as published.",
                               "One row per region and report date (week ending).", "GST_ID", ["REGION", "REPORT_DATE"], ["^GST-"], "GST-Lower48-20261203", "Lower 48 working gas against its five-year band",
                               [("Region", "REGION", None), ("Week ending", "REPORT_DATE", "date"), ("Working gas, Bcf", "WORKING_GAS_BCF", "amount0"), ("Net change, Bcf", "NET_CHANGE_BCF", "signed0")],
-                              ["REGION", "REPORT_DATE", "WORKING_GAS_BCF", "NET_CHANGE_BCF", "FIVE_YEAR_AVG_BCF"],
+                              ["REGION", "REPORT_DATE", "WORKING_GAS_BCF", "NET_CHANGE_BCF", "FIVE_YEAR_AVG_BCF", "FIVE_YEAR_MIN_BCF", "FIVE_YEAR_MAX_BCF"],
                               [("GST_ID", "Storage id", "id", "Identity"), ("REGION", "Region", "text", "Identity"), ("REPORT_DATE", "Week ending", "date", "Time"), ("WORKING_GAS_BCF", "Working gas, Bcf", "number", "Storage")],
                               "fmt($.WORKING_GAS_BCF, 'amount0') + ' Bcf'", ["gas-price"], ranges={"WORKING_GAS_BCF": (0, None)}, freq="on change",
                               due="weekly, Thursday for the US", examples={"GST_ID": "GST-Lower48-20261203", "REGION": "Lower48"}, review=["the five-year band is the agency's own and is never recomputed here"]),

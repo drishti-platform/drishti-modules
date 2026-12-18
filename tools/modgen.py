@@ -239,7 +239,7 @@ def pack(S: dict) -> str:
 
 
 def lake_file(S: dict) -> str:
-    doc = {"lake": S["lake"], "format": "delta", "defaults": {"load-mode": "overwrite-dates"},
+    doc = {"lake": S["lake"], "format": "delta", "defaults": {"load-mode": "replace"},
            "tables": {f"{S['domain']}.{k}": {"uri": f"${{lake.root}}/{S['domain']}/{k}", "format": "delta", "contract": f"{k}@1",
                                              "id": K["id_field"], "promote": K["promote"], "retention": K.get("retention", 260)}
                       for k, K in S["kinds"].items()}}

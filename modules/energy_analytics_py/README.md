@@ -22,7 +22,7 @@ share, load-price fit and the gas storage band. **The first Drishti module writt
 the framework needs no change to run it today.
 The module id is `energy_analytics_py` (the `-py` suffix marks a pure-Python module); the Python package is `energy_analytics`.
 
-> **Status: built, first version `0.1.0` (coding and unit tests done; not yet run on a server).** **Built** means the file exists in this folder, parses
+> **Status: built, first version `0.1.0` (coded and unit-tested; run on a server (the seven engines answer from the module JAR and equal the shipped sample)).** **Built** means the file exists in this folder, parses
 > and its tests pass; **planned** means designed and not built. The shipped data is computed from the **synthetic** energy_markets sample.
 
 ## The worker package
