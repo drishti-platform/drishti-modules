@@ -217,11 +217,11 @@ form:
     - {path: BENCHMARK_RETURN_PCT, label: Benchmark return pct, type: number, group: Detail}
 console:
   examples:
-    - "['AMGBM ABM-001', 'Benchmark ABM-001 (Synthetic World Equity Index)']"
-    - "['AMGFD AFD-0001', 'Fund AFD-0001 (Synthetic Equity Fund 1)']"
-    - "['AMGHD AHD-000001', 'Holding AHD-000001 (Verity Textiles)']"
-    - "['AMGBC ABC-000001', 'Benchmark constituent ABC-000001 (SYN304266659)']"
-    - "['AMGEX AEX-000001', 'Exposure breakdown AEX-000001 (HEALTHCARE)']"
-    - "['AMGLT ALT-00001', 'Look-through link ALT-00001 (AFD-0001)']"
-    - "['AMGNV ANV-0001-20261123', 'Net asset value ANV-0001-20261123 (USD)']"
-    - "['AMGPF APF-000001', 'Performance APF-000001 (MTD)']"
+    - [AMGBM ABM-001, Benchmark ABM-001 (Synthetic World Equity Index)]
+    - [AMGFD AFD-0001, Fund AFD-0001 (Synthetic Equity Fund 1)]
+    - [AMGHD AHD-000001, Holding AHD-000001 (Verity Textiles)]
+    - [AMGBC ABC-000001, Benchmark constituent ABC-000001 (SYN304266659)]
+    - [AMGEX AEX-000001, Exposure breakdown AEX-000001 (HEALTHCARE)]
+    - [AMGLT ALT-00001, Look-through link ALT-00001 (AFD-0001)]
+    - [AMGNV ANV-0001-20261123, Net asset value ANV-0001-20261123 (USD)]
+    - [AMGPF APF-000001, Performance APF-000001 (MTD)]

@@ -23,7 +23,7 @@ layouts:
       columns: [5, 4, 3, 4]
       areas: [status status attention visit, days days health visit, log log log log]
     panels:
-      status: [health, watchlist]
+      status: [watchlist]
       attention: [exceptions, needs]
       days: [table-days]
       health: [health]

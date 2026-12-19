@@ -169,9 +169,9 @@ form:
     - {path: AMOUNT, label: Amount, type: number, group: Detail}
 console:
   examples:
-    - "['INPL INS-P-P1000000', 'One policy: a policy as issued']"
-    - "['INEX INS-X-P1000000-01', 'One exposure: a covered risk or location on a policy']"
-    - "['INCL INS-C-C2000000', 'One claim: a claim as reported']"
-    - "['INCM INS-M-C2000000-01', 'One claim-movement: a payment or reserve movement on a claim']"
-    - "['INTR INS-T-T01', 'One treaty: a reinsurance treaty']"
-    - "['INLT INS-L-HEALTH-2023Q1-0-INCURRED', 'One loss-triangle: a development triangle cell (derived: aggregation of supplied claim movements)']"
+    - [INPL INS-P-P1000000, "One policy: a policy as issued"]
+    - [INEX INS-X-P1000000-01, "One exposure: a covered risk or location on a policy"]
+    - [INCL INS-C-C2000000, "One claim: a claim as reported"]
+    - [INCM INS-M-C2000000-01, "One claim-movement: a payment or reserve movement on a claim"]
+    - [INTR INS-T-T01, "One treaty: a reinsurance treaty"]
+    - [INLT INS-L-HEALTH-2023Q1-0-INCURRED, "One loss-triangle: a development triangle cell (derived: aggregation of supplied claim movements)"]

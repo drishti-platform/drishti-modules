@@ -182,9 +182,9 @@ form:
     - {path: VALUATION_DATE, label: Valuation date, type: date, group: Detail}
 console:
   examples:
-    - "['CRPOB COB-00001', 'Credit obligor COB-00001']"
-    - "['CRPFC CFC-00001', 'Credit facility CFC-00001 (REVOLVER)']"
-    - "['CRPBL CBL-00001-20261123', 'Credit balance CBL-00001-20261123 (CURRENT)']"
-    - "['CRPRT CRE-00001', 'Rating event CRE-00001 (DOWNGRADE)']"
-    - "['CRPPV CPR-00001-20261123', 'Credit provision CPR-00001-20261123 (ecl-model-retail)']"
-    - "['CRPCL CCL-00001', 'Credit collateral CCL-00001 (GUARANTEE)']"
+    - [CRPOB COB-00001, Credit obligor COB-00001]
+    - [CRPFC CFC-00001, Credit facility CFC-00001 (REVOLVER)]
+    - [CRPBL CBL-00001-20261123, Credit balance CBL-00001-20261123 (CURRENT)]
+    - [CRPRT CRE-00001, Rating event CRE-00001 (DOWNGRADE)]
+    - [CRPPV CPR-00001-20261123, Credit provision CPR-00001-20261123 (ecl-model-retail)]
+    - [CRPCL CCL-00001, Credit collateral CCL-00001 (GUARANTEE)]

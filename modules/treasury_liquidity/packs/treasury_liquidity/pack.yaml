@@ -201,10 +201,10 @@ form:
     - {path: RATIO_PCT, label: Ratio pct, type: number, group: Detail}
 console:
   examples:
-    - "['TLQAC TAC-0001', 'Treasury account TAC-0001 (USD collateral 01)']"
-    - "['TLQCP TCP-0001-20261123', 'Cash position TCP-0001-20261123 (USD)']"
-    - "['TLQCF TCF-20261123-00001', 'Cash flow TCF-20261123-00001 (PAYROLL)']"
-    - "['TLQFN TFN-0001', 'Funding instrument TFN-0001 (Synthetic Central Bank)']"
-    - "['TLQLD TLD-20261123-OVERNIGHT', 'Liquidity ladder bucket TLD-20261123-OVERNIGHT (OVERNIGHT)']"
-    - "['TLQHQ THQ-0001', 'HQLA holding THQ-0001 (CORPORATE_BOND)']"
-    - "['TLQRT TRT-LCR-20261123', 'Regulatory ratio TRT-LCR-20261123 (LCR)']"
+    - [TLQAC TAC-0001, Treasury account TAC-0001 (USD collateral 01)]
+    - [TLQCP TCP-0001-20261123, Cash position TCP-0001-20261123 (USD)]
+    - [TLQCF TCF-20261123-00001, Cash flow TCF-20261123-00001 (PAYROLL)]
+    - [TLQFN TFN-0001, Funding instrument TFN-0001 (Synthetic Central Bank)]
+    - [TLQLD TLD-20261123-OVERNIGHT, Liquidity ladder bucket TLD-20261123-OVERNIGHT (OVERNIGHT)]
+    - [TLQHQ THQ-0001, HQLA holding THQ-0001 (CORPORATE_BOND)]
+    - [TLQRT TRT-LCR-20261123, Regulatory ratio TRT-LCR-20261123 (LCR)]

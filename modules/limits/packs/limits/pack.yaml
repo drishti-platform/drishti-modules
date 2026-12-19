@@ -145,8 +145,8 @@ form:
     - {path: REQUESTED_ON, label: Requested on, type: date, group: Detail}
 console:
   examples:
-    - "['LMTSC LSC-FIRM-ALL', 'Limit scope LSC-FIRM-ALL (Firm)']"
-    - "['LMTDF LDF-00001', 'Limit LDF-00001 (India exposure: Value at risk, 99%, 1 day)']"
-    - "['LMTUT LUT-00001-20261123', 'Limit utilisation LUT-00001-20261123 (LDF-00001)']"
-    - "['LMTBR LBR-000001', 'Limit breach LBR-000001 (LIM-OWN-02)']"
-    - "['LMTRQ LAP-000001', 'Limit request LAP-000001 (INCREASE)']"
+    - [LMTSC LSC-FIRM-ALL, Limit scope LSC-FIRM-ALL (Firm)]
+    - [LMTDF LDF-00001, "Limit LDF-00001 (India exposure: Value at risk, 99%, 1 day)"]
+    - [LMTUT LUT-00001-20261123, Limit utilisation LUT-00001-20261123 (LDF-00001)]
+    - [LMTBR LBR-000001, Limit breach LBR-000001 (LIM-OWN-02)]
+    - [LMTRQ LAP-000001, Limit request LAP-000001 (INCREASE)]

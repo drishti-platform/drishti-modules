@@ -141,8 +141,8 @@ form:
     - {path: MEASURED, label: Measured, type: number, group: Detail}
 console:
   examples:
-    - "['LBIN LAB-I-I01', 'One instrument: a lab instrument']"
-    - "['LBAS LAB-A-GLU', 'One assay: an assay or test definition']"
-    - "['LBSM LAB-S-0000001', 'One sample: a received sample (pseudonymous)']"
-    - "['LBRN LAB-R-0000001', 'One run: an assay run on an instrument']"
-    - "['LBQC LAB-Q-0000001', 'One qc-result: a quality-control measurement on a run']"
+    - [LBIN LAB-I-I01, "One instrument: a lab instrument"]
+    - [LBAS LAB-A-GLU, "One assay: an assay or test definition"]
+    - [LBSM LAB-S-0000001, "One sample: a received sample (pseudonymous)"]
+    - [LBRN LAB-R-0000001, "One run: an assay run on an instrument"]
+    - [LBQC LAB-Q-0000001, "One qc-result: a quality-control measurement on a run"]

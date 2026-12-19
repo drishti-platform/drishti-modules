@@ -117,7 +117,7 @@ form:
     - {path: RANDOMISED, label: Randomised, type: number, group: Detail}
 console:
   examples:
-    - "['CTST TRL-S-NCT10000000', 'One study: the registered study']"
-    - "['CTSI TRL-L-NCT10000000-01', 'One site: a study location']"
-    - "['CTAR TRL-A-NCT10000000-01', 'One arm: an arm of a study with its interventions']"
-    - "['CTEN TRL-E-NCT10000000-01-2026-12-01', 'One enrolment: enrolment count per site and date (sponsor supplied)']"
+    - [CTST TRL-S-NCT10000000, "One study: the registered study"]
+    - [CTSI TRL-L-NCT10000000-01, "One site: a study location"]
+    - [CTAR TRL-A-NCT10000000-01, "One arm: an arm of a study with its interventions"]
+    - [CTEN TRL-E-NCT10000000-01-2026-12-01, "One enrolment: enrolment count per site and date (sponsor supplied)"]

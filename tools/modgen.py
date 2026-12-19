@@ -120,6 +120,8 @@ def dump(v, ind: int = 0) -> str:
                     body = dump(x, ind + 1).split("\n")
                     lines.append(f"{pad}- {body[0].lstrip()}")
                     lines += body[1:]
+            elif isinstance(x, list) and all(not isinstance(i, (dict, list)) for i in x):
+                lines.append(f"{pad}- [{', '.join(map(_scalar, x))}]")
             else:
                 lines.append(f"{pad}- {_scalar(x)}")
         return "\n".join(lines)
@@ -298,7 +300,7 @@ def home(S: dict) -> tuple[str, str]:
            "measures": f"{h}.measures.yaml", "layout": "wall",
            "layouts": {"wall": {"columns": [5, 4, 3], "areas": ["status status attention", "days days health", "log visit visit"],
                                 "large": {"columns": [5, 4, 3, 4], "areas": ["status status attention visit", "days days health visit", "log log log log"]},
-                                "panels": {"status": ["health", "watchlist"], "attention": ["exceptions", "needs"], "days": ["table-days"],
+                                "panels": {"status": ["watchlist"], "attention": ["exceptions", "needs"], "days": ["table-days"],
                                            "health": ["health"], "log": ["load-log"], "visit": ["activity"]}}}}
     meas = {"home": h, "reference": {"cut-off": "17:00", "zone": "site", "day": "previous-business-day"},
             "kpis": [{"label": "Tables tracked", "engine": "platform", "measure": "KINDS", "fmt": "count", "open": "LOADS"},

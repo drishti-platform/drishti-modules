@@ -155,9 +155,9 @@ form:
     - {path: STATUS, label: Status, type: enum, group: Detail}
 console:
   examples:
-    - "['CATLC CLC-00001', 'Insured location CLC-00001 (Kestrel Store (invented))']"
-    - "['CATZN CZN-0001', 'Peril zone CZN-0001 (US-FL Flood zone 1 (invented))']"
-    - "['CATLZ CLZ-00001', 'Location zone CLZ-00001 (FLOOD)']"
-    - "['CATAC CAC-0001-20261123', 'Zone accumulation CAC-0001-20261123 (FLOOD)']"
-    - "['CATML CML-00001', 'Model loss CML-00001 (cat-model-a)']"
-    - "['CATEV CEV-0001', 'Catastrophe event CEV-0001 (Synthetic storm Alpha)']"
+    - [CATLC CLC-00001, Insured location CLC-00001 (Kestrel Store (invented))]
+    - [CATZN CZN-0001, Peril zone CZN-0001 (US-FL Flood zone 1 (invented))]
+    - [CATLZ CLZ-00001, Location zone CLZ-00001 (FLOOD)]
+    - [CATAC CAC-0001-20261123, Zone accumulation CAC-0001-20261123 (FLOOD)]
+    - [CATML CML-00001, Model loss CML-00001 (cat-model-a)]
+    - [CATEV CEV-0001, Catastrophe event CEV-0001 (Synthetic storm Alpha)]

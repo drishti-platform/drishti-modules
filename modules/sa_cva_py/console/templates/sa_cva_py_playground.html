@@ -12,11 +12,8 @@
    number on it is the module's engines' answer (outputs sacva-playground and bacva-playground, through the module's API proxy to the engine
    host); the script only draws the answer with Drishti Elements (drishti-grid, drishti-chart) and sends the book back when it changes. #}
 {% extends "kernel/page.html" %}
-{# the charts' sheets: kernel/page.html links the grid's, base.html loads every Elements script; the chart's sheets are named here as explain.html names them #}
-{% block assets %}<link rel="stylesheet" href="{{ BASE }}{{ ELEMENTS_DIR }}/elements/drishti-chart-core/drishti_chart-head.css?v={{ ASSET_V }}">
-<link rel="stylesheet" href="{{ BASE }}{{ ELEMENTS_DIR }}/elements/drishti-chart-core/drishti_chart-print.css?v={{ ASSET_V }}">
-<link rel="stylesheet" href="{{ BASE }}{{ ELEMENTS_DIR }}/elements/drishti-chart-core/drishti_chart-tail.css?v={{ ASSET_V }}">
-<link rel="stylesheet" href="{{ asset('css/drishti_sa_cva_py-playground.css') }}">{% endblock %}
+{# kernel/page.html links the grid's and the chart's sheets; base.html loads every Elements script #}
+{% block assets %}<link rel="stylesheet" href="{{ asset('css/drishti_sa_cva_py-playground.css') }}">{% endblock %}
 {% block page %}
 <div class="cvap" id="cvap" data-api="{{ api('') }}" data-help="{{ BASE }}/help/section/sa_cva_py">
   {{ elements.header('SA-CVA Playground', 'OSFI CAR 2027 Chapter 8 · a book of 1 to 50 sensitivities, computed on the server by the sa_cva_py engines') }}

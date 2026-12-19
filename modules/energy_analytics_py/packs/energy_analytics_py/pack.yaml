@@ -184,10 +184,10 @@ form:
     - {path: POSITION, label: Position, type: enum, group: Position}
 console:
   examples:
-    - "['PPROF PPF-ERCOT-HB-NORTH-20261204-DAY_AHEAD', 'ERCOT North Hub on 4 December: average, peak, off-peak']"
-    - "['PVOL PVL-ERCOT-HB-NORTH-20261206-DAY_AHEAD', 'ERCOT North Hub: 30-day annualised volatility']"
-    - "['HCORR HCR-ERCOT-HB-NORTH-PJM-WEST-20261206', 'Correlation of ERCOT North Hub with PJM West']"
-    - "['PDUR PDC-ERCOT-HB-NORTH-202612-050', 'ERCOT North Hub, December to date: the median price']"
-    - "['MIXSH MXS-ERCOT-20261206-wind', 'ERCOT on 6 December: the share of wind']"
-    - "['LPFIT LPF-ERCOT-HB-NORTH-202612-DAY_AHEAD', 'ERCOT North Hub, December to date: price per MW of load']"
-    - "['SBAND SBD-Lower48-20261203', 'Lower 48 working gas against its band']"
+    - [PPROF PPF-ERCOT-HB-NORTH-20261204-DAY_AHEAD, "ERCOT North Hub on 4 December: average, peak, off-peak"]
+    - [PVOL PVL-ERCOT-HB-NORTH-20261206-DAY_AHEAD, "ERCOT North Hub: 30-day annualised volatility"]
+    - [HCORR HCR-ERCOT-HB-NORTH-PJM-WEST-20261206, Correlation of ERCOT North Hub with PJM West]
+    - [PDUR PDC-ERCOT-HB-NORTH-202612-050, "ERCOT North Hub, December to date: the median price"]
+    - [MIXSH MXS-ERCOT-20261206-wind, "ERCOT on 6 December: the share of wind"]
+    - [LPFIT LPF-ERCOT-HB-NORTH-202612-DAY_AHEAD, "ERCOT North Hub, December to date: price per MW of load"]
+    - [SBAND SBD-Lower48-20261203, Lower 48 working gas against its band]
