@@ -179,6 +179,7 @@ The manifest is read by `DmodManifest`: **an unknown top-level key refuses the w
 | `data.needs`, `data.sources` | no | the kinds it reads, with contract ranges; where its data comes from (`public`, `customer`, `synthetic`) | `data: {needs: data/needs.yaml, sources: [synthetic]}` |
 | `console` | no | `plugin:`, `pivot-presets:`, `handlers:`, `elements:` | `console: {plugin: console/plugin.yaml, pivot-presets: console/pivot-presets.yaml}` |
 | `functions` | no | its command words (`word:`), inline; the same words head `functions.yaml` (chapter 8) | `functions: [{word: LIBBK}]` |
+| `libraries` | no | the Rachana fragment libraries its people are offered, as names (`name` or `name@major`); the rule is in `KERNEL_AND_MODULES.md` section 3.3 | `libraries: [finance@1]` |
 | `lenses`, `home` | no | lens file; `home: {home: <id>, file: homes/<id>.home.yaml}` | see the example |
 | `docs` | no | `readme`, `help`, `guides`, `tutorials`, `knowledge`, `glossary`, `features` | see the example |
 | `cli` | no | list of command-group files for `drishti.py` | `cli: [cli/book_library_cli.py]` |
