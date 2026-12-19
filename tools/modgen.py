@@ -350,8 +350,8 @@ def knowledge_page(S: dict) -> str:
 
 def about(S: dict) -> str:
     doc = {"about": 1, "intro": {"refresh": "; ".join(f"tools/{s}" for s in S["refresh_scripts"]),
-                                 "sources": [{"name": n, "licence": lic, "internal-only": internal, "used-for": used} for n, lic, internal, used in S["sources"]]},
-           "sections": {"What it is": S["about"], "Data sources and licences": S["licences"]}}
+                                 "sources": [{"name": n, "licence": lic, "internal-only": internal, "used-for": used} for n, lic, internal, used in S["sources"]],
+                                 "sections": {"What it is": S["about"], "Data sources and licences": S["licences"]}}}
     return HEADER + dump(doc)
 
 
