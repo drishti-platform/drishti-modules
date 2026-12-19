@@ -14,7 +14,7 @@ A hands-on walk from an empty site to a first answer, with the synthetic sample.
 
 ## Step 1. Generate and load the sample
 
-**CLI**
+**From the command line:**
 
 ```
 python <module-dir>/tools/generate_data.py --out <module-dir>/data/testdata --days 3 --seed 1
@@ -22,15 +22,15 @@ python tools/drishti.py hospital_operations build --lake hospital
 python tools/drishti.py hospital_operations verify
 ```
 
-**UI:** Admin, Modules, hospital_operations, Data, Build. **YAML:** the lake file `lakes/hospital.yaml` lists every table; the `[lake.hospital]` section of your `.ini` names where it lives.
+**In the UI:** Admin, Modules, hospital_operations, Data, Build. **YAML:** the lake file `lakes/hospital.yaml` lists every table; the `[lake.hospital]` section of your `.ini` names where it lives.
 
 You should see every kind loaded and `verify` report its rows checked.
 
 ## Step 2. Read one record
 
-**UI:** type `HOFA HOS-F-H01` in the command bar and press `<GO>`.
+**In the UI:** type `HOFA HOS-F-H01` in the command bar and press `<GO>`.
 
-**CLI:** `python tools/drishti.py hospital_operations lookup facility HOS-F-H01`
+**From the command line:** `python tools/drishti.py hospital_operations lookup facility HOS-F-H01`
 
 **API:** `GET /m/hospital_operations/api/facility/HOS-F-H01`.
 
@@ -38,7 +38,7 @@ Sensitive columns (see the DATA_GUIDE) show masked unless your role may unmask t
 
 ## Step 3. Pivot
 
-**UI:** open the pivot preset `HOOCC` (Occupancy by ward). **YAML:** `console/pivot-presets.yaml` names its source `bi.hospital_bed_census`, rows and values. **Rachana:**
+**In the UI:** open the pivot preset `HOOCC` (Occupancy by ward). **YAML:** `console/pivot-presets.yaml` names its source `bi.hospital_bed_census`, rows and values. **Rachana:**
 
 ```
 bed-census | group by WARD_ID | sum BEDS_OCCUPIED, BEDS_OPEN

@@ -10,7 +10,7 @@
 -->
 # geography: guide
 
-> **Version 0.1.0, coded and not yet tested on a server.** Sections say **built** or **planned**. Locations come from your app's
+> Sections say **built** or **planned**. Locations come from your app's
 > `.ini` or environment variables, never from fixed folders: the examples use `$DRISHTI_HOME`, and folders you name yourself.
 
 ## 1. Prepare your environment
@@ -77,7 +77,7 @@ and the pivot presets `GEOPLACES` and `GEOCITIES`.
 
 ## 6. Configure
 
-Version 0.1.0 has no settings of its own beyond the app's lake section and the refresh scripts' arguments (`--min-population`,
+The module has no settings of its own beyond the app's lake section and the refresh scripts' arguments (`--min-population`,
 `--postal`, `--detail-admin1`). A `[module.geography]` section (postal countries, city threshold, boundary detail) is **planned** with
 the framework's module settings schema.
 

@@ -14,7 +14,7 @@ A hands-on walk from an empty site to a first answer, with the synthetic sample.
 
 ## Step 1. Generate and load the sample
 
-**CLI**
+**From the command line:**
 
 ```
 python <module-dir>/tools/generate_data.py --out <module-dir>/data/testdata --days 3 --seed 1
@@ -22,15 +22,15 @@ python tools/drishti.py insurance build --lake insurance
 python tools/drishti.py insurance verify
 ```
 
-**UI:** Admin, Modules, insurance, Data, Build. **YAML:** the lake file `lakes/insurance.yaml` lists every table; the `[lake.insurance]` section of your `.ini` names where it lives.
+**In the UI:** Admin, Modules, insurance, Data, Build. **YAML:** the lake file `lakes/insurance.yaml` lists every table; the `[lake.insurance]` section of your `.ini` names where it lives.
 
 You should see every kind loaded and `verify` report its rows checked.
 
 ## Step 2. Read one record
 
-**UI:** type `INPL INS-P-P1000000` in the command bar and press `<GO>`.
+**In the UI:** type `INPL INS-P-P1000000` in the command bar and press `<GO>`.
 
-**CLI:** `python tools/drishti.py insurance lookup policy INS-P-P1000000`
+**From the command line:** `python tools/drishti.py insurance lookup policy INS-P-P1000000`
 
 **API:** `GET /m/insurance/api/policy/INS-P-P1000000`.
 
@@ -38,7 +38,7 @@ Sensitive columns (see the DATA_GUIDE) show masked unless your role may unmask t
 
 ## Step 3. Pivot
 
-**UI:** open the pivot preset `INMOV` (Claim movements by line). **YAML:** `console/pivot-presets.yaml` names its source `bi.insurance_claim_movement`, rows and values. **Rachana:**
+**In the UI:** open the pivot preset `INMOV` (Claim movements by line). **YAML:** `console/pivot-presets.yaml` names its source `bi.insurance_claim_movement`, rows and values. **Rachana:**
 
 ```
 loss-triangle | filter BASIS = "PAID" | pivot ACCIDENT_PERIOD by DEVELOPMENT_PERIOD sum AMOUNT

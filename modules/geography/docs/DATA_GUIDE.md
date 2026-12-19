@@ -10,7 +10,7 @@
 -->
 # geography: data guide
 
-> **Built in 0.1.0** (contracts, test data, refresh scripts, lake form, connector). The tables and columns below are the shipped contracts
+> **Built** (contracts, test data, refresh scripts, lake form, connector). The tables and columns below are the shipped contracts
 > (`packs/geography/contracts/`), generated from these tables. General rules (JSONL then Delta then connector, `business_date` partition,
 > as-of history, contract field attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository and are not repeated here.
 

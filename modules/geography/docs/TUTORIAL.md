@@ -11,14 +11,14 @@
 # geography: tutorial
 
 Hands on, about fifteen minutes: install the module, load its public reference data into a lake, open a country and a city, and join a
-kind of your own to a country. Built in 0.1.0; steps marked planned are not built. Locations are yours: replace `<lake folder>` and
+kind of your own to a country. Steps marked planned are not built. Locations are yours: replace `<lake folder>` and
 `<home>` with your own folders.
 
 ## Step 1. Install and enable
 
-**UI:** Admin, Modules, Available, `geography`, Install; then your module list, switch `geography` on.
+**In the UI:** Admin, Modules, Available, `geography`, Install; then your module list, switch `geography` on.
 
-**CLI:**
+**From the command line:**
 
 ```
 python tools/drishti.py module add geography-0.1.0.dmod --reason "add geography"
@@ -27,11 +27,32 @@ python tools/drishti.py module list
 
 You should see `geography 0.1.0` listed as installed.
 
+**YAML:** the module declares what it provides and what it only prefers (`module.yaml`):
+
+```yaml
+id: geography
+landing: "home:geography"
+provides:
+  kinds:
+    geography: [country, admin1, city, postal-area, time-zone, boundary]
+```
+
 ## Step 2. Check and load the data
 
 ```
 python tools/drishti.py geography verify
 python tools/drishti.py geography build --lake <lake folder>
+```
+
+Printed:
+
+```
+country: 245 rows checked
+admin1: 293 rows checked
+city: 3194 rows checked
+postal-area: 4157 rows checked
+time-zone: 418 rows checked
+boundary: 468 rows checked
 ```
 
 `verify` prints one line per kind (245 countries, 293 admin-1 regions, 3,194 cities, 4,157 postal areas, 418 time zones, 468 boundaries)
@@ -45,7 +66,7 @@ root = <lake folder>
 
 ## Step 3. Open a country
 
-**UI:** type `GEOC CA` in the command box, then `<GO>`: the Canada page shows its codes (CA, CAN, 124), region, capital, currency, label
+**In the UI:** type `GEOC CA` in the command box, then `<GO>`: the Canada page shows its codes (CA, CAN, 124), region, capital, currency, label
 point and a link to its boundary.
 
 **CLI (a running server):**

@@ -10,7 +10,7 @@
 -->
 # aml: guide
 
-> **Version 0.1.0, coded and not yet tested on a server.** Sections say **built** or **planned**. The shipped data is synthetic. Locations come from your app's `.ini` or environment variables, never from fixed folders.
+> Sections say **built** or **planned**. The shipped data is synthetic. Locations come from your app's `.ini` or environment variables, never from fixed folders.
 
 ## 1. Prepare your environment
 
@@ -92,7 +92,7 @@ drishti:
 
 A row rule limits **which rows** a role sees; the person's attributes (`$user.<attribute>`) can name the allowed values. Roles are granted through the Approvals queue (four eyes).
 
-**Audit of views.** The contracts of `aml-customer`, `aml-account`, `aml-transaction`, `aml-alert`, `aml-case`, `aml-case-decision`, `aml-report` carry `audit: every-view`: a record page, a search hit or a pivot cell over these kinds is a view, and the framework's audit door writes one line per view with the reader, the kind, the record and the time. The module adds no audit store of its own. Whether the framework's door audits reads of a declared kind end to end is verified in the testing phase.
+**Audit of views.** The contracts of `aml-customer`, `aml-account`, `aml-transaction`, `aml-alert`, `aml-case`, `aml-case-decision`, `aml-report` carry `audit: every-view`: a record page, a search hit or a pivot cell over these kinds is a view, and the framework's audit door writes one line per view with the reader, the kind, the record and the time. The module adds no audit store of its own. The module only declares the audit; this module's own checks do not cover the framework's audit door.
 
 **Four eyes.** A decision on a case (`aml-case-decision`) records its maker and its checker; the checker must be a different person (`verify` rejects the same person twice), and a report's approver must differ from its preparer. Routing a decision through the framework's Approvals queue, so the second approval is enforced at the moment of decision, is **planned**; today the module records and checks both people.
 

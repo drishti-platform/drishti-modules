@@ -10,7 +10,7 @@
 -->
 # energy_markets: guide
 
-> **Version 0.1.0, coded and not yet tested on a server.** Sections say **built** or **planned**. The shipped data is synthetic; the
+> Sections say **built** or **planned**. The shipped data is synthetic; the
 > real-source feeds are planned. Locations come from your app's `.ini` or environment variables, never from fixed folders.
 
 ## 1. Prepare your environment

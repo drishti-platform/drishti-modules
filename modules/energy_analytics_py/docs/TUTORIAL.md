@@ -10,7 +10,7 @@
 -->
 # energy_analytics_py: tutorial
 
-> Version 0.1.0. About 20 minutes with the module's own sample. Each step shows the command line, the screen and, where it applies, the YAML or output.
+> About 20 minutes with the module's own sample. Each step shows the command line, the screen and, where it applies, the YAML or output.
 
 ## Step 1. Check the machine
 
@@ -34,8 +34,8 @@ This loads 14 days of synthetic prices, load, mix, storage and outages.
 
 ## Step 3. Compute the analytics for one day
 
-In the UI type `PVOL` and `<GO>`, or ask for a record by id: the kernel hands the energy_markets tables of the business date to the engine in its worker pool, the
-engine answers, and the kernel writes the produced kind. Seven hubs give 14 profiles (day-ahead and real-time), 49 correlation cells (7 x 7), 147 duration rows
+In the UI type `PVOL` and `<GO>`, or ask for a record by id: the engine host hands the energy_markets tables of the business date to the engine on its worker shell, the
+engine answers, and the host writes the produced kind. Seven hubs give 14 profiles (day-ahead and real-time), 49 correlation cells (7 x 7), 147 duration rows
 (7 hubs x 21 percentiles); four areas give 24 mix rows; six storage regions give six rows. There is nothing to start and nothing to load: asking again for the same
 day replaces it, it does not duplicate it.
 

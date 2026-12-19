@@ -20,7 +20,7 @@ summary: "Orders, shipments, stock, suppliers, items and network nodes, with on-
 Orders, shipments, inventory, suppliers and lead times, with **on-time-in-full (OTIF)** and stock cover worked out as plain
 aggregations of what the customer supplies, on maps and in one lens. Shell module.
 
-> **Status: built as code, not released.** Version `0.1.0`: documents and code are written, packaged and checked by conformance C1 to C15 (all pass); nothing is tested against a running server and the Home panels are unverified. Items marked planned below are still to do.
+> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**.
 
 ## What it is
 
@@ -66,9 +66,8 @@ Administrators install `supply_chain-<version>.dmod`; users activate it. See [do
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE | written |
-| Maven project, `module.yaml` (landing, commands), pack, contracts, Sutras, generator, sample JSONL, lake file | **built (packs into a .dmod; conformance C1-C15 pass)** |
-| BI tables and model, lens, Home, console plugin, glossary and Knowledge page, CLI group | **built (declared; not run against a server)** |
+| Maven project, `module.yaml` (landing, commands), pack, contracts, Sutras, generator, sample JSONL, lake file | **built** (packs into a .dmod) |
+| BI tables and model, lens, Home, console plugin, glossary and Knowledge page, CLI group | **built** |
 | Live tables | planned later |
 
 ## COMMANDS

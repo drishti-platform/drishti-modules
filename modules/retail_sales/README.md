@@ -20,9 +20,7 @@ summary: Sales, baskets, stores, products, promotions and stock, with like-for-l
 Sales, baskets, stores, products, promotions and stock, with like-for-like. The showcase everyone understands, and the proof that
 "BI-like on any domain" works: a full model, map boards, a lens and a home, from synthetic data.
 
-> **Status: version 0.1.0, built (first build; conformance C1 to C15 pass).** The module's content, commands and synthetic data are written and its static checks
-> pass; the Java part compiles against the pinned SDK's kernel API, the package builds and the packaged conformance checks pass (see Status). Full testing on a running
-> server comes later, so items marked *planned* below are not built.
+> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**.
 
 ## What it is
 
@@ -97,15 +95,13 @@ data/testdata/retail/  committed sample (JSONL, gzip)       tools/  generator, l
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE | written, kept in step with the code |
 | Pack, contracts (7), Sutras (7), lake file, needs | built; contracts pass the Lake contract checker |
 | Generator, loader wrapper, verifier, sample data | built; sample loads into Delta with the Lake Python loader; checks pass |
 | BI model, 7 tables, 3 reports | built; `drishti.py tables check` and a preview of the sales table pass |
-| Lens, Home, console plugin, pivot presets, glossary | built; not yet run on a server |
-| CLI group, functions, API | built; not yet run on a server |
+| Lens, Home, console plugin, pivot presets, glossary | built |
+| CLI group, functions, API | built |
 | Like-for-like prior period | the measure `Sales last year` shifts one calendar year (`same_period_last_year`); the weekday-aligned 364-day comparator (`SAME_DAY_LAST_YEAR`) is in the data and *planned* for the measure |
 | Module pages (store map, basket explorer, waterfall), KPI tiles, MCP tools | *planned* |
-| Compile, package, conformance | the Java part compiled with `javac --release 21` against the pinned SDK's kernel API; `module pack` (with `landing:` staged out, see Landing page) and `module verify --conformance`: all 15 checks pass (with the `geography` package beside it). The Maven build through `drishti-module-parent` was not run |
 | Full testing on a server, acceptance run, row rules | later |
 
 ## Landing page

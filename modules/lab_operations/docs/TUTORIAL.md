@@ -14,7 +14,7 @@ A hands-on walk from an empty site to a first answer, with the synthetic sample.
 
 ## Step 1. Generate and load the sample
 
-**CLI**
+**From the command line:**
 
 ```
 python <module-dir>/tools/generate_data.py --out <module-dir>/data/testdata --days 3 --seed 1
@@ -22,15 +22,15 @@ python tools/drishti.py lab_operations build --lake lab
 python tools/drishti.py lab_operations verify
 ```
 
-**UI:** Admin, Modules, lab_operations, Data, Build. **YAML:** the lake file `lakes/lab.yaml` lists every table; the `[lake.lab]` section of your `.ini` names where it lives.
+**In the UI:** Admin, Modules, lab_operations, Data, Build. **YAML:** the lake file `lakes/lab.yaml` lists every table; the `[lake.lab]` section of your `.ini` names where it lives.
 
 You should see every kind loaded and `verify` report its rows checked.
 
 ## Step 2. Read one record
 
-**UI:** type `LBIN LAB-I-I01` in the command bar and press `<GO>`.
+**In the UI:** type `LBIN LAB-I-I01` in the command bar and press `<GO>`.
 
-**CLI:** `python tools/drishti.py lab_operations lookup instrument LAB-I-I01`
+**From the command line:** `python tools/drishti.py lab_operations lookup instrument LAB-I-I01`
 
 **API:** `GET /m/lab_operations/api/instrument/LAB-I-I01`.
 
@@ -38,7 +38,7 @@ Sensitive columns (see the DATA_GUIDE) show masked unless your role may unmask t
 
 ## Step 3. Pivot
 
-**UI:** open the pivot preset `LBSAMP` (Samples by type and status). **YAML:** `console/pivot-presets.yaml` names its source `bi.lab_sample`, rows and values. **Rachana:**
+**In the UI:** open the pivot preset `LBSAMP` (Samples by type and status). **YAML:** `console/pivot-presets.yaml` names its source `bi.lab_sample`, rows and values. **Rachana:**
 
 ```
 qc-result | filter RESULT = "FAIL" | group by INSTRUMENT_ID | count

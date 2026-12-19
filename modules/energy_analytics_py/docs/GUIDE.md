@@ -10,13 +10,13 @@
 -->
 # energy_analytics_py: guide
 
-> **Version 0.1.0, coded, unit-tested and run on a server: the seven engines answer from the module's JAR and equal the shipped sample row for row (doubles by their bits).** Sections say **built** or **planned**. The shipped data is computed from the synthetic
+> Sections say **built** or **planned**. The shipped data is computed from the synthetic
 > energy_markets sample. Locations come from your app's `.ini` or environment variables, never from fixed folders.
 
 ## 1. Prepare your environment
 
 - A Drishti install (`DRISHTI_HOME`) and the Python interpreter your install names (`drishti.python`). **This module installs nothing into it.**
-- The module `energy_markets` installed and its data loaded: the engines read its tables through the kernel, as the person who asks (row rules applied).
+- The module `energy_markets` installed and its data loaded: the engines read its tables through the engine host, and row rules apply to what a reader sees of the results.
 - The libraries the module declares as `python.host-requires` in `module.yaml` (numpy, pandas, polars, scipy) in **that node's** Python, on every node where the
   module's `compute` part is placed. The kernel checks this when it starts the module and refuses it on a node that lacks one, with the exact `pip` command printed
   (never run). Check them yourself; the check changes nothing:
@@ -54,10 +54,10 @@ Administrators entitle roles (Admin, Modules, energy_analytics_py, Roles); each 
 
 ## 4. Run it
 
-There is no command to run. The seven outputs are **engines** in the kernel's Python worker pool (`m-energy_analytics_py`): a Rachana word or a record page
-that asks for `price-volatility` for a business date computes it from the energy_markets frames the kernel hands the engine, and the kernel writes the produced
-kind when the engine succeeds. The request names the business date (`as-of`) and may set the constants (`price-type`, `threshold`, `vol-window` and the other
-fields of `Params`, with hyphens). Native-library threads are capped at the pool's `threads` (2), so one numpy call never takes every core of the node.
+There is no command to run. The seven outputs are **engines** of the platform's engine host, running as Python classes on its worker shell: a Rachana word or a record page
+that asks for `price-volatility` for a business date computes it from the energy_markets frames the host hands the engine, and the host writes the produced
+kind when the engine succeeds. Each engine also refreshes when the data version of its inputs changes, and the manifest's `feeds.refresh` recomputes all seven kinds daily at 06:30. The request names the business date (`as-of`) and may set the constants (`price-type`, `threshold`, `vol-window` and the other
+fields of `Params`, with hyphens). Native-library threads in the worker are capped, so one numpy call never takes every core of the node.
 
 A request that cannot be answered is refused in words: an input the module needs was not handed over (`energy.power-load: the request has no input
 'power-load'`), or the day is below the minimum number of observations (`explain <kind>` states it).
@@ -92,7 +92,7 @@ Monday to Friday, no holiday calendar), window of volatility and correlation (30
 percentile step (5), band years (5), low-carbon fuels (nuclear, hydro, wind, solar). Each constant used is written into the `METHOD` of the rows it shapes.
 A `[module.energy_analytics_py]` settings section arrives with the framework's module settings schema (**planned**).
 
-The pool's limits (workers, threads, time-out) are the `python.pool` key of `module.yaml`, and the worker's memory is `resources.memory-mb` (section "How a pure-Python module works", below).
+The worker's memory is `resources.memory-mb` of `module.yaml`; each engine's own settings (inputs, triggers, output table, visibility) are `engines/<id>.yaml`, and a site overrides them in `config/engines/<id>.yaml` (section "How a pure-Python module works", below).
 
 ## 7. Screens it adds
 
@@ -136,7 +136,7 @@ python tools/drishti.py energy_analytics_py explain price-volatility
 python tools/drishti.py energy_analytics_py check
 ```
 
-**Python entry points** (the package `energy_analytics`, named in `python.engines` of `module.yaml`):
+**Python entry points** (the package `energy_analytics`, in `python/`; the engine classes are packed in the module's engine JAR):
 
 ```
 python -m energy_analytics check
@@ -174,14 +174,15 @@ GET /m/energy_analytics_py/api/<kind>/{id}             price-profile, hub-correl
 
 ## How a pure-Python module works
 
-The module is a normal content-only `.dmod` (packs, contracts, Sutras, BI, lens, Home, glossary, presets, CLI) plus a Python package in `python/`, declared in
-the manifest's `python:` section: `version` (the least Python), `path`, `host-requires`, `engines` and `pool` (KERNEL_AND_MODULES.md section 4.6).
+The module is a normal `.dmod` (packs, contracts, Sutras, BI, lens, Home, glossary, presets, CLI) plus a Python package in `python/` and **one engine JAR** (`engines:` of
+`module.yaml`; the Maven project is `engines/energy_analytics_py/`). The manifest's `python:` section keeps `version` (the least Python), `path` and `host-requires`.
 
-1. The kernel starts a worker pool `m-energy_analytics_py` on every node where the module's `compute` part is placed, in that node's one Python. The workers see the
+1. The engine host starts the JAR's seven engines while the module is on. Each runs in a worker of the engine shell, in the node's one Python. The worker sees the
    SDK, the module's package and the node's own site-packages (after them), with no network, a Landlock file limit and the audit hook.
-2. A request names an engine and a business date. The kernel reads the energy_markets inputs **as the caller** (row rules applied) and hands them over as Arrow
-   frames; the engine computes (polars group-bys and joins, numpy maths, pandas calendars, scipy statistics) and returns the rows of its kind as a frame.
-3. The kernel writes the produced kind, only when the engine succeeded. The module opens no lake and writes no file of its own.
+2. A request, a change of the inputs' data version or the daily refresh names an engine and a business date. The host reads the energy_markets inputs (the engine's
+   visibility is `row-rules`) and hands them over as Arrow frames; the engine computes (polars group-bys and joins, numpy maths, pandas calendars, scipy statistics) and
+   returns the rows of its kind in the order of its contract.
+3. The host writes the produced kind into the module's lake folder, only when the engine succeeded. The module opens no lake and writes no file of its own.
 4. The module's delta connector `energy_analytics_py_store` serves the written tables; contracts, Sutras, BI tables, command words and the API proxy read them like any other kind.
 
 Before it starts on a node the kernel runs one short probe of that node's Python and compares it with `python.version` and `python.host-requires`. A node that lacks

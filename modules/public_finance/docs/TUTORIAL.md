@@ -11,13 +11,13 @@
 # public_finance: tutorial
 
 Hands on, about fifteen minutes: install the module, check and load its synthetic test data into a lake, open a record, and join your own kind to it.
-Built in 0.1.0 (compiled, not yet run on a server); the data is synthetic. Replace `<lake folder>` with your own folder.
+The data is synthetic. Replace `<lake folder>` with your own folder.
 
 ## Step 1. Install and enable
 
-**UI:** Admin, Modules, Available, `public_finance`, Install; then your module list, switch `public_finance` on.
+**In the UI:** Admin, Modules, Available, `public_finance`, Install; then your module list, switch `public_finance` on.
 
-**CLI:**
+**From the command line:**
 
 ```
 python tools/drishti.py module add public_finance-0.1.0.dmod --reason "add public_finance"
@@ -26,6 +26,25 @@ python tools/drishti.py module list
 
 You should see `public_finance 0.1.0` listed as installed.
 
+**YAML:** the module declares what it provides and what it only prefers (`module.yaml`):
+
+```yaml
+id: public_finance
+landing: home:public_finance   # the Home that opens first for `module public_finance` and in the module switcher
+requires:
+  optional:
+    economics: ">=1.0"
+    geography: ">=0.1 <1"
+provides:
+  kinds:
+    public_finance:
+    - jurisdiction
+    - budget-line
+    - spending
+    - debt
+    - award
+```
+
 ## Step 2. Check and load the data
 
 ```
@@ -33,18 +52,38 @@ python tools/drishti.py public_finance verify
 python tools/drishti.py public_finance build --lake <lake folder>
 ```
 
+Printed:
+
+```
+jurisdiction: 10 rows checked
+budget-line: 660 rows checked
+spending: 360 rows checked
+debt: 100 rows checked
+award: 3754 rows checked
+```
+
 `verify` prints one line per kind (jurisdiction, budget-line, spending, debt, award) and returns 0 when every key is present and unique. `build` writes Delta tables
 `public_finance.<kind>`, partitioned by `business_date`.
 
 ## Step 3. Open a record
 
-**UI:** type `PFJU` in the command box, then `<GO>`: the list of jurisdiction rows opens; pick one to see its page (every figure is shown as supplied).
+**In the UI:** type `PFJU` in the command box, then `<GO>`: the list of jurisdiction rows opens; pick one to see its page (every figure is shown as supplied).
 
 **CLI (a running server):**
 
 ```
 python tools/drishti.py public_finance kinds
 python tools/drishti.py public_finance lookup jurisdiction <id>
+```
+
+Printed:
+
+```
+PFJU     jurisdiction   key JURISDICTION_ID Jurisdiction
+PFBL     budget-line    key BL_ID          Budget line
+PFSP     spending       key SPEND_ID       Spending
+PFDB     debt           key DEBT_ID        Debt
+PFAW     award          key AWARD_KEY      Award
 ```
 
 ## Step 4. Walk the links

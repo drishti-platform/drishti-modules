@@ -14,7 +14,7 @@ A hands-on walk from an empty site to a first answer, with the synthetic sample.
 
 ## Step 1. Generate and load the sample
 
-**CLI**
+**From the command line:**
 
 ```
 python <module-dir>/tools/generate_data.py --out <module-dir>/data/testdata --days 3 --seed 1
@@ -22,15 +22,15 @@ python tools/drishti.py clinical_trials build --lake trials
 python tools/drishti.py clinical_trials verify
 ```
 
-**UI:** Admin, Modules, clinical_trials, Data, Build. **YAML:** the lake file `lakes/trials.yaml` lists every table; the `[lake.trials]` section of your `.ini` names where it lives.
+**In the UI:** Admin, Modules, clinical_trials, Data, Build. **YAML:** the lake file `lakes/trials.yaml` lists every table; the `[lake.trials]` section of your `.ini` names where it lives.
 
 You should see every kind loaded and `verify` report its rows checked.
 
 ## Step 2. Read one record
 
-**UI:** type `CTST TRL-S-NCT10000000` in the command bar and press `<GO>`.
+**In the UI:** type `CTST TRL-S-NCT10000000` in the command bar and press `<GO>`.
 
-**CLI:** `python tools/drishti.py clinical_trials lookup study TRL-S-NCT10000000`
+**From the command line:** `python tools/drishti.py clinical_trials lookup study TRL-S-NCT10000000`
 
 **API:** `GET /m/clinical_trials/api/study/TRL-S-NCT10000000`.
 
@@ -38,7 +38,7 @@ Sensitive columns (see the DATA_GUIDE) show masked unless your role may unmask t
 
 ## Step 3. Pivot
 
-**UI:** open the pivot preset `CTPHASE` (Studies by phase and status). **YAML:** `console/pivot-presets.yaml` names its source `bi.trials_study`, rows and values. **Rachana:**
+**In the UI:** open the pivot preset `CTPHASE` (Studies by phase and status). **YAML:** `console/pivot-presets.yaml` names its source `bi.trials_study`, rows and values. **Rachana:**
 
 ```
 study | filter STATUS = "RECRUITING" | group by PHASE | count

@@ -14,7 +14,7 @@ A hands-on walk from an empty site to a first answer, with the synthetic sample.
 
 ## Step 1. Generate and load the sample
 
-**CLI**
+**From the command line:**
 
 ```
 python <module-dir>/tools/generate_data.py --out <module-dir>/data/testdata --days 3 --seed 1
@@ -22,15 +22,15 @@ python tools/drishti.py public_health build --lake phealth
 python tools/drishti.py public_health verify
 ```
 
-**UI:** Admin, Modules, public_health, Data, Build. **YAML:** the lake file `lakes/phealth.yaml` lists every table; the `[lake.phealth]` section of your `.ini` names where it lives.
+**In the UI:** Admin, Modules, public_health, Data, Build. **YAML:** the lake file `lakes/phealth.yaml` lists every table; the `[lake.phealth]` section of your `.ini` names where it lives.
 
 You should see every kind loaded and `verify` report its rows checked.
 
 ## Step 2. Read one record
 
-**UI:** type `PHIN PH-I-SYN_LIFE_EXP` in the command bar and press `<GO>`.
+**In the UI:** type `PHIN PH-I-SYN_LIFE_EXP` in the command bar and press `<GO>`.
 
-**CLI:** `python tools/drishti.py public_health lookup indicator PH-I-SYN_LIFE_EXP`
+**From the command line:** `python tools/drishti.py public_health lookup indicator PH-I-SYN_LIFE_EXP`
 
 **API:** `GET /m/public_health/api/indicator/PH-I-SYN_LIFE_EXP`.
 
@@ -38,7 +38,7 @@ Sensitive columns (see the DATA_GUIDE) show masked unless your role may unmask t
 
 ## Step 3. Pivot
 
-**UI:** open the pivot preset `PHCASE` (Cases by country). **YAML:** `console/pivot-presets.yaml` names its source `bi.phealth_surveillance_count`, rows and values. **Rachana:**
+**In the UI:** open the pivot preset `PHCASE` (Cases by country). **YAML:** `console/pivot-presets.yaml` names its source `bi.phealth_surveillance_count`, rows and values. **Rachana:**
 
 ```
 surveillance-count | filter DISEASE_CODE = "MEASLES" | group by COUNTRY_ISO2 | sum CASES

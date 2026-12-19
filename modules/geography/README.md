@@ -20,9 +20,7 @@ summary: "Countries, admin-1 regions, cities, postal areas and time zones: the j
 Countries, admin-1 regions, cities, postal areas and time zones: the **join keys of every map** and of every module that places
 something somewhere. Add-on for any domain; no screen of its own beyond a reference Home.
 
-> **Status: built, first version `0.1.0` (coding done; full testing comes later).** Below, **built** means the file exists in this
-> folder, parses and the data loads; **planned** means designed in the documents and not yet built. Nothing here has run on a
-> server yet: conformance C1 to C14 and the install on a running server belong to the testing phase.
+> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**.
 
 ## What it is
 
@@ -91,10 +89,8 @@ content is rewritten by `python modules/geography/tools/build_content.py` (the s
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE | written, kept in step with the build |
 | Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary | built |
 | Test data (JSONL.gz) and refresh scripts | built; loadable to Delta with `geography build` |
-| Conformance C1 to C14, install and run on a server, browser tests | not yet run (testing phase) |
 | Reference browser, map bindings | planned |
 
 ## Landing page
