@@ -1,0 +1,101 @@
+{#
+  Project Drishti · Any data. Any domain. One grammar.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL.
+
+  See the LICENSE file in the root of this repository for the full terms.
+#}
+{# The SA-CVA Playground (route play, word CVAPLAY): a composed page of the module (docs/architecture/KERNEL_AND_MODULES.md section 9). Every
+   number on it is the module's engines' answer (outputs sacva-playground and bacva-playground, through the module's API proxy to the engine
+   host); the script only draws the answer with Drishti Elements (drishti-grid, drishti-chart) and sends the book back when it changes. #}
+{% extends "kernel/page.html" %}
+{# kernel/page.html links the grid's and the chart's sheets; base.html loads every Elements script #}
+{% block assets %}<link rel="stylesheet" href="{{ asset('css/drishti_sa_cva_py-playground.css') }}">{% endblock %}
+{% block page %}
+<div class="cvap" id="cvap" data-api="{{ api('') }}" data-help="{{ BASE }}/help/section/sa_cva_py">
+  {{ elements.header('SA-CVA Playground', 'OSFI CAR 2027 Chapter 8 · a book of 1 to 50 sensitivities, computed on the server by the sa_cva_py engines') }}
+  <nav class="cvap-tabs" role="tablist" aria-label="Playground views">
+    <button type="button" role="tab" class="cvap-tab" id="cvap-tab-play" data-tab="play" aria-selected="true" aria-controls="cvap-play">Playground</button>
+    <button type="button" role="tab" class="cvap-tab" id="cvap-tab-explain" data-tab="explain" aria-selected="false" aria-controls="cvap-explain">Explain</button>
+    <span class="cvap-status" id="cvap-status" role="status" aria-live="polite">Computing the demo book…</span>
+  </nav>
+  <p class="cvap-error" id="cvap-error" role="alert" hidden></p>
+
+  <div class="cvap-tiles" id="cvap-tiles" aria-label="Result">
+    <div class="cvap-tile" data-tile="capital"><span class="cvap-tile-k">SA-CVA capital</span><span class="cvap-tile-v" data-v></span><span class="cvap-tile-s" data-s></span></div>
+    <div class="cvap-tile" data-tile="unhedged"><span class="cvap-tile-k">Without the hedges</span><span class="cvap-tile-v" data-v></span><span class="cvap-tile-s" data-s></span></div>
+    <div class="cvap-tile" data-tile="capped"><span class="cvap-tile-k">Buckets capped</span><span class="cvap-tile-v" data-v></span><span class="cvap-tile-s" data-s></span></div>
+    <div class="cvap-tile" data-tile="mcva"><span class="cvap-tile-k">m_CVA</span><span class="cvap-tile-v" data-v></span><span class="cvap-tile-s" data-s></span></div>
+    <div class="cvap-tile" data-tile="bacva"><span class="cvap-tile-k">BA-CVA (reduced)</span><span class="cvap-tile-v" data-v></span><span class="cvap-tile-s" data-s></span></div>
+  </div>
+
+  <section id="cvap-play" role="tabpanel" aria-labelledby="cvap-tab-play" data-panel="play">
+    {% call elements.card('Positions') %}
+      <div class="cvap-bar" role="toolbar" aria-label="The book">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="add">+ Row</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="remove">Remove row</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="demo">Reset to demo book</button>
+        <span class="cvap-sep"></span>
+        <label class="cvap-field">Netting set <input type="text" id="cvap-ns" placeholder="NS-003" size="8"></label>
+        <label class="cvap-field">Business date <input type="date" id="cvap-day"></label>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="lake">Load from the lake</button>
+        <span class="cvap-sep"></span>
+        <label class="cvap-field"><input type="checkbox" id="cvap-nohedge"> Without the hedge rows</label>
+        <button type="button" class="btn btn-sm btn-primary" data-act="recompute">Recompute</button>
+      </div>
+      <p class="ib-muted cvap-hint">Edit a cell, paste cells copied from Excel over the rows (Ctrl+V) or add a row: the book is sent to the server and computed again. A row the maths cannot take is refused in words that name it.</p>
+      {{ elements.grid('positions', 'Positions: the sensitivities of the book', 'cvap-grid cvap-grid-tall') }}
+    {% endcall %}
+
+    <div class="cvap-two">
+      {% call elements.card('Buckets', class='cvap-buckets') %}
+        <p class="ib-muted">Σ WS (the bucket's net weighted sensitivity), K_b (its capital) and S_b (Σ WS held to ±K_b: the cap). Pick a bucket for its hedge term and its explanation.</p>
+        <div class="cvap-chart" id="cvap-bucket-chart" aria-label="Buckets: Σ WS, K_b and S_b"></div>
+        {{ elements.grid('buckets', 'Buckets', 'cvap-grid') }}
+      {% endcall %}
+      {% call elements.card('Class capital', class='cvap-classes') %}
+        <p class="ib-muted">√ΣK_b², the cross-bucket term (γ), m_CVA, the class capital. Pick a class.</p>
+        <div class="cvap-chart" id="cvap-class-chart" aria-label="The class's waterfall"></div>
+        {{ elements.grid('classes', 'Classes', 'cvap-grid') }}
+        <div class="cvap-chart cvap-chart-low" id="cvap-total-chart" aria-label="All classes to the SA-CVA capital"></div>
+      {% endcall %}
+    </div>
+
+    <div class="cvap-two">
+      {% call elements.card('Hedge', class='cvap-hedge') %}
+        <div id="cvap-hedge" class="cvap-kv" aria-live="polite"></div>
+      {% endcall %}
+      {% call elements.card('BA-CVA beside it', class='cvap-ba') %}
+        <p class="ib-muted">The reduced BA-CVA of the book's netting sets (Ch.8 para 15-16): edit an EAD or a maturity to see it move.</p>
+        {{ elements.grid('bacva', 'BA-CVA netting sets', 'cvap-grid') }}
+        <p class="cvap-formula" id="cvap-ba-formula"></p>
+      {% endcall %}
+    </div>
+
+    {% call elements.card('Parameters') %}
+      <div class="cvap-bar"><span class="ib-muted">Every parameter in use, with its OSFI paragraph. The four marked editable are what-ifs: change a value to see its effect, then reset.</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="reset-params">Reset the parameters</button></div>
+      {{ elements.grid('params', 'Parameters', 'cvap-grid') }}
+    {% endcall %}
+  </section>
+
+  <section id="cvap-explain" role="tabpanel" aria-labelledby="cvap-tab-explain" data-panel="explain" hidden>
+    {% call elements.card('Explain, step by step') %}
+      <div class="cvap-bar"><label class="cvap-field">Bucket <select id="cvap-pick"></select></label>
+        <span class="ib-muted">The same numbers as the Playground, from the same answer: weights, K_b, the cap, the class and the total.</span></div>
+      <ol class="cvap-ladder" id="cvap-ladder"></ol>
+    {% endcall %}
+    <div class="cvap-two">
+      {% call elements.card('Factors of the bucket') %}{{ elements.grid('factors', 'Factors of the bucket', 'cvap-grid') }}{% endcall %}
+      {% call elements.card('Pairs and their correlations') %}{{ elements.grid('pairs', 'Pairs of factors', 'cvap-grid') }}{% endcall %}
+    </div>
+  </section>
+
+  <p class="cvap-note" id="cvap-note"></p>
+  <p class="cvap-links"><a href="{{ BASE }}/help/section/sa_cva_py">The guide and the tutorial</a> · the parameter file: <code>packs/sa_cva_py/config/sacva-parameters.yaml</code> · the demo book: <code>packs/sa_cva_py/config/playground-book.yaml</code> · <a href="{{ url_for('sacva', id='SACVA-20261204-TOTAL') }}">SA-CVA capital of a day (SACVA)</a></p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/drishti_sa_cva_py-playground.js') }}"></script>{% endblock %}

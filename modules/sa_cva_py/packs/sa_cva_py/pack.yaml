@@ -60,10 +60,10 @@ connectors:
           search: true
       lake: sa_cva_py
       lake-tables: "sa_cva_py.cva-sensitivities,sa_cva_py.cva-exposures,sa_cva_py.sacva-capital,sa_cva_py.bacva-capital"
-      mode.cva-sensitivities: effective
-      mode.cva-exposures: effective
-      mode.sacva-capital: effective
-      mode.bacva-capital: effective
+      mode.cva-sensitivities: snapshot
+      mode.cva-exposures: snapshot
+      mode.sacva-capital: snapshot
+      mode.bacva-capital: snapshot
 lake:
   tables:
     sa_cva_py.cva-sensitivities:
@@ -77,6 +77,8 @@ lake:
         - RISK_FACTOR
         - SENS_SOURCE
         - SENSITIVITY
+        - REFERENCE_NAME
+        - CREDIT_QUALITY
       retention: 400
     sa_cva_py.cva-exposures:
       id: EXPOSURE_ID
@@ -120,7 +122,7 @@ form:
     - {path: CAPITAL, label: Capital, type: number, group: Amount}
 console:
   examples:
-    - "['CVASN SNS-20261204-00001', 'A 1Y euro rate sensitivity of netting set NS-001']"
-    - "['CVAEX EXP-20261204-NS-001', 'Netting set NS-001 with its EAD and maturity on 4 December']"
-    - "['SACVA SACVA-20261204-TOTAL', 'The SA-CVA capital of 4 December']"
-    - "['BACVA BACVA-20261204-TOTAL', 'The reduced BA-CVA capital of 4 December']"
+    - [CVASN SNS-20261204-00001, A 1Y euro rate sensitivity of netting set NS-001]
+    - [CVAEX EXP-20261204-NS-001, Netting set NS-001 with its EAD and maturity on 4 December]
+    - [SACVA SACVA-20261204-TOTAL, The SA-CVA capital of 4 December]
+    - [BACVA BACVA-20261204-TOTAL, The reduced BA-CVA capital of 4 December]

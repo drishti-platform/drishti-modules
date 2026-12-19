@@ -10,7 +10,7 @@
 lake: sa_cva_py
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   sa_cva_py.cva-sensitivities:
     uri: "${lake.root}/sa_cva_py/cva-sensitivities"
@@ -26,6 +26,8 @@ tables:
       - RISK_FACTOR
       - SENS_SOURCE
       - SENSITIVITY
+      - REFERENCE_NAME
+      - CREDIT_QUALITY
     retention: 400
   sa_cva_py.cva-exposures:
     uri: "${lake.root}/sa_cva_py/cva-exposures"

@@ -99,5 +99,5 @@ def test_the_engines_refuse_in_words(tmp_path):
 
 
 def test_the_engine_literals_are_what_the_pool_needs():
-    assert [(e.kinds, e.kind, e.reads) for e in engines.ENGINES] == [(("sacva-capital",), "sacva-capital", ["cva-sensitivities"]),
-                                                                     (("bacva-capital",), "bacva-capital", ["cva-exposures"])]
+    assert [(e.kinds, e.kind, e.reads) for e in engines.ENGINES] == [(("sacva-capital", "sacva-playground", "sacva-book"), "sacva-capital", ["cva-sensitivities"]),
+                                                                     (("bacva-capital", "bacva-playground", "bacva-book"), "bacva-capital", ["cva-exposures"])]

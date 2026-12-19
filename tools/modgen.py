@@ -120,6 +120,8 @@ def dump(v, ind: int = 0) -> str:
                     body = dump(x, ind + 1).split("\n")
                     lines.append(f"{pad}- {body[0].lstrip()}")
                     lines += body[1:]
+            elif isinstance(x, list) and all(not isinstance(i, (dict, list)) for i in x):
+                lines.append(f"{pad}- [{', '.join(map(_scalar, x))}]")
             else:
                 lines.append(f"{pad}- {_scalar(x)}")
         return "\n".join(lines)
@@ -255,14 +257,21 @@ def needs(S: dict) -> str:
 
 
 def plugin(S: dict) -> str:
-    routes = [{"id": K["mnemonic"].lower(), "path": f"/{S['id']}/{k}/{{id}}", "sutra": f"{S['id']}/{k}", "function": K["mnemonic"],
-               "title": K["label"]} for k, K in S["kinds"].items()]
+    """The console part: a Sutra route, menu entry and (first three) Home card per kind, and the module's composed pages (``S["pages"]``: id, path, page
+    (a template of console/templates), word, title, desc), each with its route, menu entry and a Home card in front; the API proxy is the generic views of
+    the kinds unless ``S["api"]`` names another prefix and its entries (docs/KERNEL_AND_MODULES.md, section 9)."""
+    pages = S.get("pages", [])
+    routes = [{"id": P["id"], "path": P["path"], "page": P["page"], "function": P["word"], "title": P["title"]} for P in pages]
+    routes += [{"id": K["mnemonic"].lower(), "path": f"/{S['id']}/{k}/{{id}}", "sutra": f"{S['id']}/{k}", "function": K["mnemonic"],
+                "title": K["label"]} for k, K in S["kinds"].items()]
     doc = {"format": 2, "module": S["id"], "title": S["title"], "routes": routes,
-           "menus": [{"menu": S["menu"], "label": K["label"], "route": K["mnemonic"].lower(), "params": {"id": K["example_id"]}, "icon": S["icon"],
-                      "desc": K["description"]} for K in S["kinds"].values()],
-           "home": {"cards": [{"title": K["label"], "route": K["mnemonic"].lower(), "params": {"id": K["example_id"]}, "cmd": f"{K['mnemonic']} {K['example_id']}"}
-                     for K in list(S["kinds"].values())[:3]]},
-           "api": {"prefix": "views", "proxy": [f"GET /{k}/{{id}}" for k in S["kinds"]]}}
+           "menus": [{"menu": S["menu"], "label": P["title"], "route": P["id"], "icon": P.get("icon", S["icon"]), "desc": P["desc"]} for P in pages]
+           + [{"menu": S["menu"], "label": K["label"], "route": K["mnemonic"].lower(), "params": {"id": K["example_id"]}, "icon": S["icon"],
+               "desc": K["description"]} for K in S["kinds"].values()],
+           "home": {"cards": [{"title": P["title"], "route": P["id"], "cmd": P["word"]} for P in pages]
+                    + [{"title": K["label"], "route": K["mnemonic"].lower(), "params": {"id": K["example_id"]}, "cmd": f"{K['mnemonic']} {K['example_id']}"}
+                       for K in list(S["kinds"].values())[:3]]},
+           "api": S.get("api") or {"prefix": "views", "proxy": [f"GET /{k}/{{id}}" for k in S["kinds"]]}}
     return HEADER + dump(doc)
 
 
@@ -291,7 +300,7 @@ def home(S: dict) -> tuple[str, str]:
            "measures": f"{h}.measures.yaml", "layout": "wall",
            "layouts": {"wall": {"columns": [5, 4, 3], "areas": ["status status attention", "days days health", "log visit visit"],
                                 "large": {"columns": [5, 4, 3, 4], "areas": ["status status attention visit", "days days health visit", "log log log log"]},
-                                "panels": {"status": ["health", "watchlist"], "attention": ["exceptions", "needs"], "days": ["table-days"],
+                                "panels": {"status": ["watchlist"], "attention": ["exceptions", "needs"], "days": ["table-days"],
                                            "health": ["health"], "log": ["load-log"], "visit": ["activity"]}}}}
     meas = {"home": h, "reference": {"cut-off": "17:00", "zone": "site", "day": "previous-business-day"},
             "kpis": [{"label": "Tables tracked", "engine": "platform", "measure": "KINDS", "fmt": "count", "open": "LOADS"},
@@ -347,7 +356,7 @@ def about(S: dict) -> str:
 
 
 def acceptance(S: dict) -> str:
-    chk = [{"name": f"{S['id']} is loaded", "get": f"/api/v1/modules/{S['id']}", "via": "server"}]
+    chk = [{"name": f"{S['id']} is loaded", "get": f"/api/v1/modules/{S['id']}", "via": "server"}] + list(S.get("acceptance", []))
     return HEADER + dump({"acceptance": {"checks": chk}})
 
 
@@ -365,7 +374,7 @@ def module_yaml(S: dict) -> str:
            "provides": {"kinds": {S["pack"]: list(S["kinds"])}}, "packs": {"folder": "packs", "list": [S["pack"]]},
            "data": {"needs": "data/needs.yaml"},
            "console": {"plugin": "console/plugin.yaml", "pivot-presets": "console/pivot-presets.yaml"},
-           "functions": [{"word": K["mnemonic"]} for K in S["kinds"].values()],
+           "functions": [{"word": P["word"]} for P in S.get("pages", [])] + [{"word": K["mnemonic"]} for K in S["kinds"].values()],
            "cli": [f"cli/{S['id'].replace('-', '_')}_cli.py"], "lenses": f"lenses/{S['id']}.yaml",
            "home": {"home": S["home"], "file": f"homes/{S['home']}.home.yaml"},
            "docs": {"readme": "README.md", "help": "docs/help.yaml", "guides": ["docs/GUIDE.md", "docs/DATA_GUIDE.md"], "tutorials": ["docs/TUTORIAL.md"],
@@ -414,10 +423,12 @@ def catalogue(S: dict, module: Path) -> dict:
     for c in re.findall(r'(?<!groups)\.add_parser\(\s*"([^"]+)"', cli.read_text(encoding="utf-8") if cli.is_file() else ""):
         if c not in cmds and c != S["id"]:
             cmds.append(c)
-    doc = {"functions": [{"word": K["mnemonic"], "about": K["label"], "opens": f"kind:{k}"} for k, K in S["kinds"].items()],
+    api = S.get("api")
+    doc = {"functions": [{"word": P["word"], "about": P["title"], "opens": f"page:{P['id']}"} for P in S.get("pages", [])]
+           + [{"word": K["mnemonic"], "about": K["label"], "opens": f"kind:{k}"} for k, K in S["kinds"].items()],
            "pivot-words": [p["word"] for p in S.get("presets", [])],
            "cli": {"group": S["id"], "file": f"cli/{code}_cli.py", "commands": cmds},
-           "api": [f"GET /m/{S['id']}/api/<kind>/{{id}}"]}
+           "api": [f"{e.split()[0]} /m/{S['id']}/api{e.split()[1]}" for e in api["proxy"]] if api else [f"GET /m/{S['id']}/api/<kind>/{{id}}"]}
     if S.get("tools"):
         doc["tools"] = S["tools"]
     return doc
@@ -578,9 +589,9 @@ TEMPLATE_ID = "sa_cva_py"
 TEMPLATE_PACKAGE = "sa_cva"
 TEMPLATE_ENGINE_PREFIX = "sa-cva"
 TEMPLATE_JAVA = "sacvapy"
-TEMPLATE_WORDS = ("CVASN", "CVAEX", "SACVA", "BACVA", "SACVB")       # command words and id prefixes: unique across modules, so the copy prefixes its code
+TEMPLATE_WORDS = ("CVASN", "CVAEX", "SACVA", "BACVA", "SACVB", "CVAPLAY")       # command words and id prefixes: unique across modules, so the copy prefixes its code
 _SKIP = {"__pycache__", "target", ".pytest_cache"}
-_TEXT = {".py", ".md", ".yaml", ".yml", ".xml", ".java", ".txt", ".json", ".ini", ".cfg"}
+_TEXT = {".py", ".md", ".yaml", ".yml", ".xml", ".java", ".txt", ".json", ".ini", ".cfg", ".html", ".js", ".css"}
 PROVENANCE = "> Created from the SAMPLE module sa_cva_py by `python tools/modgen.py new --from sa_cva_py`: replace the sample's maths, parameters, kinds and words with yours."
 
 
@@ -619,7 +630,7 @@ def new_module(home: Path, src: str, new: str, engine_prefix: str | None = None,
         return text
     for p in sorted(source.rglob("*")):
         rel = p.relative_to(source)
-        if any(x in _SKIP for x in rel.parts):
+        if any(x in _SKIP for x in rel.parts) or rel.parts[:2] == ("docs", "lenses") or p.suffix == ".jar":   # its screen mock-ups and its built JAR stay with the template
             continue
         out = target / Path(*[rename(x) for x in rel.parts])
         if p.is_dir():

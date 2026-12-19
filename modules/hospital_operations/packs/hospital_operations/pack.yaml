@@ -181,10 +181,10 @@ form:
     - {path: PLANNED_FTE, label: Planned fte, type: number, group: Detail}
 console:
   examples:
-    - "['HOFA HOS-F-H01', 'One facility: a hospital or site']"
-    - "['HOWD HOS-W-H01-W01', 'One ward: a ward or unit']"
-    - "['HOBC HOS-C-H01-W01-2026-12-01', 'One bed-census: occupancy per ward per day (midnight and peak)']"
-    - "['HOAD HOS-A-0000001', 'One admission: one admission (pseudonymous)']"
-    - "['HOWT HOS-T-H01-MEDICINE-ELECTIVE-2026-12-01', 'One waiting-time: waiting list position summary per specialty']"
-    - "['HOTS HOS-S-H01-T1-2026-12-01-AM', 'One theatre-session: a scheduled theatre session']"
-    - "['HOSF HOS-R-H01-W01-2026-12-01-DAY-NURSE', 'One staffing: staff on duty per ward and shift']"
+    - [HOFA HOS-F-H01, "One facility: a hospital or site"]
+    - [HOWD HOS-W-H01-W01, "One ward: a ward or unit"]
+    - [HOBC HOS-C-H01-W01-2026-12-01, "One bed-census: occupancy per ward per day (midnight and peak)"]
+    - [HOAD HOS-A-0000001, "One admission: one admission (pseudonymous)"]
+    - [HOWT HOS-T-H01-MEDICINE-ELECTIVE-2026-12-01, "One waiting-time: waiting list position summary per specialty"]
+    - [HOTS HOS-S-H01-T1-2026-12-01-AM, "One theatre-session: a scheduled theatre session"]
+    - [HOSF HOS-R-H01-W01-2026-12-01-DAY-NURSE, "One staffing: staff on duty per ward and shift"]

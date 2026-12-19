@@ -134,8 +134,8 @@ form:
     - {path: MATCH_BASIS, label: Match basis, type: enum, group: Detail}
 console:
   examples:
-    - "['WLLST WLS-SANC-A', 'Watch list WLS-SANC-A (Synthetic sanctions list A)']"
-    - "['WLENT WLE-00001', 'List entry WLE-00001 (Ivory Eastwick)']"
-    - "['WLIDN WLI-000001', 'List identifier WLI-000001 (XK-640509)']"
-    - "['WLALS WLA-000001', 'List alias WLA-000001 (Quillon Redfern)']"
-    - "['WLMAT WLM-000001', 'Party listing WLM-000001 (PARTY-SYN-00873)']"
+    - [WLLST WLS-SANC-A, Watch list WLS-SANC-A (Synthetic sanctions list A)]
+    - [WLENT WLE-00001, List entry WLE-00001 (Ivory Eastwick)]
+    - [WLIDN WLI-000001, List identifier WLI-000001 (XK-640509)]
+    - [WLALS WLA-000001, List alias WLA-000001 (Quillon Redfern)]
+    - [WLMAT WLM-000001, Party listing WLM-000001 (PARTY-SYN-00873)]

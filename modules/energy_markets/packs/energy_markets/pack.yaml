@@ -171,10 +171,10 @@ form:
     - {path: STATE, label: State, type: enum, group: State}
 console:
   examples:
-    - "['EHUB EHUB-ERCOT-HB-NORTH', 'ERCOT North Hub · market, time zone, price unit and position']"
-    - "['PWR PWR-ERCOT-HB-NORTH-20261206-07-DA', 'One hourly price at ERCOT North Hub']"
-    - "['PLOAD LOAD-ERCOT-20261206-07', 'One hour of ERCOT load and its forecast']"
-    - "['PGEN GEN-DE-LU-20261206-07-wind', 'One hour of wind generation in Germany and Luxembourg']"
-    - "['GASP GAS-EIA-HENRY-HUB-20261204', 'Henry Hub spot on one business day']"
-    - "['GSTO GST-Lower48-20261203', 'Lower 48 working gas against its five-year band']"
-    - "['OUTG OUT-PJM-20261206-000', 'One outage and its window']"
+    - [EHUB EHUB-ERCOT-HB-NORTH, "ERCOT North Hub · market, time zone, price unit and position"]
+    - [PWR PWR-ERCOT-HB-NORTH-20261206-07-DA, One hourly price at ERCOT North Hub]
+    - [PLOAD LOAD-ERCOT-20261206-07, One hour of ERCOT load and its forecast]
+    - [PGEN GEN-DE-LU-20261206-07-wind, One hour of wind generation in Germany and Luxembourg]
+    - [GASP GAS-EIA-HENRY-HUB-20261204, Henry Hub spot on one business day]
+    - [GSTO GST-Lower48-20261203, Lower 48 working gas against its five-year band]
+    - [OUTG OUT-PJM-20261206-000, One outage and its window]

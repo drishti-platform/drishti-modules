@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from datetime import date
 
-from . import explain as _explain, maths
+from . import explain as _explain, maths, playground as _play
 from .params import ParamsError, Rules
 from .schema import OUTPUTS
 from .version import VERSION
@@ -64,9 +64,9 @@ def rules_of(req) -> Rules:
 
 
 def typed_table(rows: list[dict], kind: str):
-    """The rows of ``kind`` as a ``pyarrow.Table`` with the contract's columns in order and the host's carriers (dates as text)."""
+    """The rows of ``kind`` (a kind, or a Playground output) as a ``pyarrow.Table`` with its columns in order and the host's carriers (dates as text)."""
     import pyarrow as pa
-    cols = OUTPUTS[kind]
+    cols = OUTPUTS[kind] if kind in OUTPUTS else _play.COLUMNS[kind]
     names = {n for n, _ in cols}
     for r in rows:
         extra = sorted(set(r) - names)
@@ -135,16 +135,37 @@ def bacva_rows(result: maths.BaCvaResult, as_of: str, rules: Rules) -> list[dict
     return rows
 
 
+def playground_rules(req) -> Rules:
+    """The parameters of a Playground request: the file's (or ``parameters-file``), with the request's what-if values."""
+    try:
+        return _play.what_if(rules_of(req), {n: req.param(n) for n in _play.WHAT_IF_PARAMS})
+    except _play.PlaygroundError as e:
+        raise ComputeError(str(e)) from None
+
+
+def book_from(req) -> str:
+    v = str(req.param("book-from") or "demo")
+    if v not in _play.BOOK_FROM:
+        raise ComputeError(f"book-from is one of {', '.join(_play.BOOK_FROM)} (found {v!r})")
+    return v
+
+
 class SaCva(_Engine):
     """SA-CVA capital (OSFI CAR 2027 Ch.8 para 43-54) of the supplied sensitivities, per risk class, bucket and factor."""
-    kinds = ("sacva-capital",)
+    kinds = ("sacva-capital", _play.SACVA_OUTPUT, _play.SACVA_BOOK)
     kind = "sacva-capital"
+    playground = _play.SACVA_OUTPUT
+    book = _play.SACVA_BOOK
     word = "SACVA"
     reads = ["cva-sensitivities"]
     worked = "SaCva('IR delta, USD 5Y, sensitivity 1000, risk weight 0.74%') = 7.4"
     version = "0.1.0"
 
     def compute(self, req, inputs, progress=None):
+        if getattr(req, "kind", self.kind) == self.playground:
+            return self.play(req, inputs)
+        if getattr(req, "kind", self.kind) == self.book:
+            return self.lake_book(req, inputs)
         as_of, rules = as_of_of(req), rules_of(req)
         sens = sens_of(read_rows(_need(inputs, "cva-sensitivities", self.kind)), as_of)
         if not sens:
@@ -156,6 +177,32 @@ class SaCva(_Engine):
         rows = sacva_rows(result, as_of, rules)
         return _Result(tables={self.kind: typed_table(rows, self.kind)}, meta={"rows": len(rows), "capital": result.capital})
 
+    def play(self, req, inputs):
+        """The SA-CVA Playground: the demo book or the rows given (1 to 50), computed and explained step by step."""
+        rules, where = playground_rules(req), book_from(req)
+        as_of = str(req.param("as-of") or "")
+        try:
+            if where == "demo":
+                book, src = _play.demo_book(), f"{SOURCE}: demo book {_play.demo_name()}"
+            else:
+                book, src = list(req.param("book") or []), f"{SOURCE}: the rows given"
+            rows = _play.sacva_answer(book, rules, as_of, src)
+        except _play.PlaygroundError as e:
+            raise ComputeError(str(e)) from None
+        return _Result(tables={self.playground: typed_table(rows, self.playground)}, meta={"rows": len(rows), **_play.summary(rows)})
+
+    def lake_book(self, req, inputs):
+        """One netting set of the lake's sensitivities of a business date (the latest when none is given) as the Playground's grid rows."""
+        ns = str(req.param("netting-set") or "")
+        try:
+            book, day = _play.book_of_lake(read_rows(_need(inputs, "cva-sensitivities", self.book)), str(req.param("as-of") or ""), ns)
+            if len(book) > _play.MAX_ROWS:
+                raise _play.PlaygroundError(f"netting set {ns} has {len(book)} sensitivities on {day}; the Playground holds at most {_play.MAX_ROWS}: open SACVA for it")
+        except _play.PlaygroundError as e:
+            raise ComputeError(str(e)) from None
+        rows = _play.book_rows(book, day, f"{SOURCE}: netting set {ns} of {day} from the lake", ns)
+        return _Result(tables={self.book: typed_table(rows, self.book)}, meta={"rows": len(rows)})
+
     @staticmethod
     def explain(sens, rules: Rules) -> list[str]:
         """The words behind every bucket of ``sens``."""
@@ -164,14 +211,20 @@ class SaCva(_Engine):
 
 class BaCva(_Engine):
     """Reduced BA-CVA capital (OSFI CAR 2027 Ch.8 para 15-16) of the supplied netting-set exposures."""
-    kinds = ("bacva-capital",)
+    kinds = ("bacva-capital", _play.BACVA_OUTPUT, _play.BACVA_BOOK)
     kind = "bacva-capital"
+    playground = _play.BACVA_OUTPUT
+    book = _play.BACVA_BOOK
     word = "BACVA"
     reads = ["cva-exposures"]
     worked = "BaCva('sovereign IG, EAD 1,000,000, maturity 1 year') = 2264.35"
     version = "0.1.0"
 
     def compute(self, req, inputs, progress=None):
+        if getattr(req, "kind", self.kind) == self.playground:
+            return self.play(req, inputs)
+        if getattr(req, "kind", self.kind) == self.book:
+            return self.lake_book(req, inputs)
         as_of, rules = as_of_of(req), rules_of(req)
         exposures = exposures_of(read_rows(_need(inputs, "cva-exposures", self.kind)), as_of)
         if not exposures:
@@ -182,6 +235,31 @@ class BaCva(_Engine):
             raise ComputeError(str(e)) from None
         rows = bacva_rows(result, as_of, rules)
         return _Result(tables={self.kind: typed_table(rows, self.kind)}, meta={"rows": len(rows), "capital": result.capital})
+
+    def play(self, req, inputs):
+        """The reduced BA-CVA beside the Playground: the netting sets of the demo book or the ones given, with the SA-CVA to BA-CVA ratio."""
+        rules, where = playground_rules(req), book_from(req)
+        as_of = str(req.param("as-of") or "")
+        sa = req.param("sacva-total")
+        try:
+            if where == "demo":
+                expo, src = _play.demo_exposures(), f"{SOURCE}: demo book {_play.demo_name()}"
+            else:
+                expo, src = list(req.param("exposures") or []), f"{SOURCE}: the netting sets given"
+            rows = _play.bacva_answer(expo, rules, as_of, src, None if sa is None else float(sa))
+        except _play.PlaygroundError as e:
+            raise ComputeError(str(e)) from None
+        return _Result(tables={self.playground: typed_table(rows, self.playground)}, meta={"rows": len(rows), "capital": rows[-1]["CAPITAL"]})
+
+    def lake_book(self, req, inputs):
+        """The lake's netting sets of a business date (the latest when none is given): one, or every one when no netting set is named."""
+        ns = str(req.param("netting-set") or "")
+        try:
+            expo, day = _play.exposures_of_lake(read_rows(_need(inputs, "cva-exposures", self.book)), str(req.param("as-of") or ""), ns)
+        except _play.PlaygroundError as e:
+            raise ComputeError(str(e)) from None
+        rows = _play.exposure_rows(expo, day, f"{SOURCE}: {('netting set ' + ns) if ns else 'every netting set'} of {day} from the lake")
+        return _Result(tables={self.book: typed_table(rows, self.book)}, meta={"rows": len(rows)})
 
 
 ENGINES = [SaCva, BaCva]

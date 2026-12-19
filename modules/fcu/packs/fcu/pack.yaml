@@ -207,10 +207,10 @@ form:
     - {path: DUE_DATE, label: Due date, type: date, group: Detail}
 console:
   examples:
-    - "['FCUIN FIV-00016', 'Investigation FIV-00016 (Synthetic matter 016)']"
-    - "['FCUSB FSB-000050', 'Subject FSB-000050']"
-    - "['FCULK FLK-000047', 'Entity link FLK-000047 (RELATED_TO)']"
-    - "['FCUEV FEX-000040', 'Evidence item FEX-000040 (SCREENSHOT)']"
-    - "['FCUTK FTK-000034', 'Investigation task FTK-000034 (Interview subject)']"
-    - "['FCUDC FDC-000036', 'Investigation decision FDC-000036 (ESCALATE)']"
-    - "['FCURG FRG-000013', 'Regulator report FRG-000013 (Synthetic financial intelligence unit)']"
+    - [FCUIN FIV-00016, Investigation FIV-00016 (Synthetic matter 016)]
+    - [FCUSB FSB-000050, Subject FSB-000050]
+    - [FCULK FLK-000047, Entity link FLK-000047 (RELATED_TO)]
+    - [FCUEV FEX-000040, Evidence item FEX-000040 (SCREENSHOT)]
+    - [FCUTK FTK-000034, Investigation task FTK-000034 (Interview subject)]
+    - [FCUDC FDC-000036, Investigation decision FDC-000036 (ESCALATE)]
+    - [FCURG FRG-000013, Regulator report FRG-000013 (Synthetic financial intelligence unit)]

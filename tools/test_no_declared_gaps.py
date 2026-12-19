@@ -99,6 +99,8 @@ class Ctx:
         entries = pv.get("presets") or pv.get("pivots") or []
         self.pivot_words = {e["word"] for e in (entries.values() if isinstance(entries, dict) else entries) if isinstance(e, dict) and "word" in e}
         self.plugin = load(m / "console" / "plugin.yaml") or {}
+        self.page_words = {str(r["function"]).upper() for r in self.plugin.get("routes") or [] if isinstance(r, dict) and r.get("page") and r.get("function")}
+        self.engine_ids = {p.stem for p in (m / "engines").glob("*.yaml")} if (m / "engines").is_dir() else set()     # engines/<id>.yaml: the module's engines
         # Java
         jsrc = sorted((m / "java").glob("**/src/main/java/**/*.java")) if (m / "java").is_dir() else []
         self.java_providers = [p for p in jsrc if p.name.endswith("Functions.java")]
@@ -304,6 +306,8 @@ def declared(kind: str, c: Ctx) -> list[str]:
 def r_word(c: Ctx, n: str, src: Source) -> str | None:
     if src.where.startswith("README"):
         return None if n in c.all_words() else "a command word shown in the docs that is declared nowhere"
+    if n.upper() in c.page_words:                # the word of a composed page (a console/plugin.yaml route with page:)
+        return None
     return None if (not c.mnemonics or n in c.mnemonics) else "in no pack's mnemonics"
 
 
@@ -348,17 +352,30 @@ def r_api(c: Ctx, n: str, src: Source) -> str | None:
     if mm:                                       # the console proxy: <kind>/{id} (generic views) or a path the module's controller maps
         tail = mm.group(2)
         kind = tail.split("/")[0]
+        if (c.plugin.get("api") or {}).get("prefix") == "engines":     # the proxy to the engine host: <engine id>/output of the module's own engines
+            return None if _engine_path(c, "/" + tail) else f"'{tail}' is not <engine>/output or <engine>/outputs/<output> of the module's engines {sorted(c.engine_ids)}"
         if kind in ("<kind>", "{kind}") or kind in c.kinds:
             return None if (c.plugin.get("api") or {}).get("proxy") or (c.plugin.get("api") or {}).get("prefix") else "console/plugin.yaml has no api: proxy rules"
         return None if "/" + tail in c.java_mappings else f"'{kind}' is neither a kind of the module nor a path a controller maps"
     return None if path in c.java_mappings or path.replace("/api/v1/" + c.id, "") in c.java_mappings else "no controller maps it"
 
 
+def _engine_path(c: Ctx, path: str) -> bool:
+    """A path of the engine host's generic answer (/api/v1/engines/<id>/output, POST; /outputs/<output>, GET) for one of the module's engines."""
+    m = re.fullmatch(r"/([^/]+)/(?:output|outputs/[^/]+)", path)
+    return bool(m) and m.group(1) in c.engine_ids
+
+
 def r_api_proxy(c: Ctx, n: str, src: Source) -> str | None:
+    prefix = (c.plugin.get("api") or {}).get("prefix")
+    if prefix == "engines":
+        m = re.match(r"(GET|POST)\s+(/\S+)$", n)
+        if not m:
+            return "not 'GET|POST /path'"
+        return None if _engine_path(c, m.group(2)) else f"not <engine>/output or <engine>/outputs/<output> of the module's engines {sorted(c.engine_ids)}"
     m = re.match(r"GET\s+/([^/]+)(?:/.*)?$", n)
     if not m:
         return "not 'GET /path'"
-    prefix = (c.plugin.get("api") or {}).get("prefix")
     if prefix == "views":
         return None if m.group(1) in c.kinds else f"'{m.group(1)}' is not a kind of the module's packs"
     return None if "/" + n.split("/", 1)[1] in c.java_mappings else "no controller maps it"

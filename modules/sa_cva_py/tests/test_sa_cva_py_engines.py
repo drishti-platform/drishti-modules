@@ -51,7 +51,7 @@ def test_the_engine_literals_equal_the_modules_kinds_words_and_contracts():
     words = {f["word"] for f in module["functions"]}
     kinds = set(module["provides"]["kinds"]["sa_cva_py"])
     for e in engines.ENGINES:
-        assert e.kind in kinds and e.word in words and set(e.reads) <= kinds and e.kinds == (e.kind,)
+        assert e.kind in kinds and e.word in words and set(e.reads) <= kinds and e.kinds == (e.kind, e.playground, e.book)
         assert contract(e.kind)["mnemonic"] == e.word
 
 
@@ -70,7 +70,7 @@ def test_one_descriptor_class_and_service_line_per_engine():
     for e in engines.ENGINES:
         eid = refresh_engines.engine_id(e.kind)
         d = yaml.safe_load((RESOURCES / "META-INF" / "drishti-engine" / f"{eid}.engine.yaml").read_text())
-        assert d["id"] == eid and list(d["outputs"]) == [e.kind] and "worker" not in d and set(d["inputs"]) == set(e.reads)
+        assert d["id"] == eid and list(d["outputs"]) == [e.kind, e.playground, e.book] and "worker" not in d and set(d["inputs"]) == set(e.reads)
         assert [c["name"] for c in d["outputs"][e.kind]["columns"]] == [n for n, _ in OUTPUTS[e.kind]]
         src = (MODULE / "engines" / "sa_cva_py" / "src" / "main" / "java" / "com/ash/drishtiplatform/modules/sacvapy/engines" / f"{refresh_engines.class_name(e.kind)}.java").read_text()
         assert f'"python:sa_cva.engines:{e.__name__}"' in src and "extends WorkerEngine" in src
@@ -80,7 +80,7 @@ def test_one_descriptor_class_and_service_line_per_engine():
 def test_the_package_index_lists_every_python_file_and_the_parameter_file():
     listed = (RESOURCES / "engine-code" / "index.txt").read_text().split()
     on_disk = sorted(p.relative_to(MODULE / "python").as_posix() for p in (MODULE / "python" / "sa_cva").rglob("*.py"))
-    assert listed == sorted(on_disk + ["sa_cva/sacva-parameters.yaml"])
+    assert listed == sorted(on_disk + ["sa_cva/sacva-parameters.yaml", "sa_cva/playground-book.yaml"])
 
 
 def test_the_worked_examples_hold():

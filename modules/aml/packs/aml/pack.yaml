@@ -177,10 +177,10 @@ form:
     - {path: FILED_ON, label: Filed on, type: date, group: Detail}
 console:
   examples:
-    - "['AMLCU ACU-000001', 'AML customer ACU-000001']"
-    - "['AMLAC AAC-0000001', 'AML account AAC-0000001']"
-    - "['AMLTX ATX-20261123-00001', 'AML transaction ATX-20261123-00001 (CARD)']"
-    - "['AMLAL AAL-000004', 'AML alert AAL-000004 (HIGH_RISK_JURISDICTION)']"
-    - "['AMLCS ACS-000002', 'AML case ACS-000002 (INV-04)']"
-    - "['AMLDC ADC-000003', 'Case decision ADC-000003 (REQUEST_INFO)']"
-    - "['AMLRP ARP-000001', 'Suspicious activity report ARP-000001 (Synthetic financial intelligence unit)']"
+    - [AMLCU ACU-000001, AML customer ACU-000001]
+    - [AMLAC AAC-0000001, AML account AAC-0000001]
+    - [AMLTX ATX-20261123-00001, AML transaction ATX-20261123-00001 (CARD)]
+    - [AMLAL AAL-000004, AML alert AAL-000004 (HIGH_RISK_JURISDICTION)]
+    - [AMLCS ACS-000002, AML case ACS-000002 (INV-04)]
+    - [AMLDC ADC-000003, Case decision ADC-000003 (REQUEST_INFO)]
+    - [AMLRP ARP-000001, Suspicious activity report ARP-000001 (Synthetic financial intelligence unit)]

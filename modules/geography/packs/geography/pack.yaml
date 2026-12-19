@@ -155,9 +155,9 @@ form:
     - {path: LEVEL, label: Level, type: enum, group: Identity}
 console:
   examples:
-    - "['GEOC CA', 'Canada · codes, region, capital, currency, label point and boundary']"
-    - "['GEOA US-NY', 'New York · its country, type, label point and boundary']"
-    - "['GEOT GEO-T-6167865', 'Toronto · country, region, position, population and time zone']"
-    - "['GEOP GEO-P-CA-M5V', 'A Canadian forward sortation area and its place']"
-    - "['GEOZ America/Toronto', 'America/Toronto · countries, standard and daylight offsets']"
-    - "['GEOB GEO-B-C-CA', \"Canada's 110m outline\"]"
+    - [GEOC CA, "Canada · codes, region, capital, currency, label point and boundary"]
+    - [GEOA US-NY, "New York · its country, type, label point and boundary"]
+    - [GEOT GEO-T-6167865, "Toronto · country, region, position, population and time zone"]
+    - [GEOP GEO-P-CA-M5V, A Canadian forward sortation area and its place]
+    - [GEOZ America/Toronto, "America/Toronto · countries, standard and daylight offsets"]
+    - [GEOB GEO-B-C-CA, "Canada's 110m outline"]

@@ -158,9 +158,9 @@ form:
     - {path: CATEGORY, label: Category, type: enum, group: Detail}
 console:
   examples:
-    - "['FRDEV FEV-20261123-00001', 'Fraud event FEV-20261123-00001 (CARD_NOT_PRESENT)']"
-    - "['FRDAL FAL-000001', 'Fraud alert FAL-000001 (FQU-002)']"
-    - "['FRDRH FRH-000001', 'Rule hit FRH-000001 (Merchant on the high-risk list)']"
-    - "['FRDQU FQU-001', 'Investigator queue FQU-001 (Card not present, high)']"
-    - "['FRDCB FCB-000005', 'Chargeback FCB-000005 (FRAUD-10.5)']"
-    - "['FRDLS FLS-000005', 'Fraud loss FLS-000005 (CARD_NOT_PRESENT)']"
+    - [FRDEV FEV-20261123-00001, Fraud event FEV-20261123-00001 (CARD_NOT_PRESENT)]
+    - [FRDAL FAL-000001, Fraud alert FAL-000001 (FQU-002)]
+    - [FRDRH FRH-000001, Rule hit FRH-000001 (Merchant on the high-risk list)]
+    - [FRDQU FQU-001, "Investigator queue FQU-001 (Card not present, high)"]
+    - [FRDCB FCB-000005, Chargeback FCB-000005 (FRAUD-10.5)]
+    - [FRDLS FLS-000005, Fraud loss FLS-000005 (CARD_NOT_PRESENT)]

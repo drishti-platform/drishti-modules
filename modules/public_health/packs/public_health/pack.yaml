@@ -115,7 +115,7 @@ form:
     - {path: COVERAGE_PCT, label: Coverage pct, type: number, group: Detail}
 console:
   examples:
-    - "['PHIN PH-I-SYN_LIFE_EXP', 'One indicator: an indicator definition']"
-    - "['PHIV PH-V-SYN_LIFE_EXP-US-2018-ALL', 'One indicator-value: an indicator value for a place and period']"
-    - "['PHSC PH-C-MEASLES-US-2026-11-30', 'One surveillance-count: weekly disease counts by region']"
-    - "['PHVC PH-A-DTP3-US-2019', 'One vaccination: vaccination coverage by region and year']"
+    - [PHIN PH-I-SYN_LIFE_EXP, "One indicator: an indicator definition"]
+    - [PHIV PH-V-SYN_LIFE_EXP-US-2018-ALL, "One indicator-value: an indicator value for a place and period"]
+    - [PHSC PH-C-MEASLES-US-2026-11-30, "One surveillance-count: weekly disease counts by region"]
+    - [PHVC PH-A-DTP3-US-2019, "One vaccination: vaccination coverage by region and year"]

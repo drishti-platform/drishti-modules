@@ -29,7 +29,7 @@ required:
   per-id: ['packs/{id}/pack.yaml', 'packs/{id}/config/about.yaml', 'lenses/{id}.yaml', 'homes/{id}.home.yaml', 'homes/{id}.measures.yaml', 'cli/{code}_cli.py', 'tests/{id}.acceptance.yaml', 'docs/knowledge/{id}.md']
   per-domain: ['lakes/{domain}.yaml']
 docs:
-  allowed: [GUIDE.md, DATA_GUIDE.md, TUTORIAL.md, help.yaml, knowledge, img]
+  allowed: [GUIDE.md, DATA_GUIDE.md, TUTORIAL.md, help.yaml, knowledge, img, lenses]
   commands-heading: '## COMMANDS'
   begin: '<!-- commands:begin'
   end: '<!-- commands:end -->'

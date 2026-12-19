@@ -11,11 +11,13 @@ format: 2
 module: sa_cva_py
 title: SA-CVA sample
 routes:
+  - {id: play, path: /play, page: sa_cva_py_playground.html, function: CVAPLAY, title: SA-CVA Playground}
   - {id: cvasn, path: "/sa_cva_py/cva-sensitivities/{id}", sutra: sa_cva_py/cva-sensitivities, function: CVASN, title: CVA sensitivities}
   - {id: cvaex, path: "/sa_cva_py/cva-exposures/{id}", sutra: sa_cva_py/cva-exposures, function: CVAEX, title: CVA exposures}
   - {id: sacva, path: "/sa_cva_py/sacva-capital/{id}", sutra: sa_cva_py/sacva-capital, function: SACVA, title: SA-CVA capital}
   - {id: bacva, path: "/sa_cva_py/bacva-capital/{id}", sutra: sa_cva_py/bacva-capital, function: BACVA, title: BA-CVA capital}
 menus:
+  - {menu: sa_cva_py, label: SA-CVA Playground, route: play, icon: calculator, desc: "Edit a small book of CVA sensitivities and hedges (1 to 50 rows) and see the SA-CVA capital recomputed on the server: bucket by bucket, the cap, the hedge term, each class's waterfall, every parameter with its OSFI paragraph, and the explanation step by step."}
   - menu: sa_cva_py
     label: CVA sensitivities
     route: cvasn
@@ -46,6 +48,7 @@ menus:
     desc: "The reduced BA-CVA capital of one business date under OSFI CAR 2027 Chapter 8: each counterparty's stand-alone CVA and the total."
 home:
   cards:
+    - {title: SA-CVA Playground, route: play, cmd: CVAPLAY}
     - title: CVA sensitivities
       route: cvasn
       params:
@@ -62,9 +65,5 @@ home:
         id: SACVA-20261204-TOTAL
       cmd: SACVA SACVA-20261204-TOTAL
 api:
-  prefix: views
-  proxy:
-    - "GET /cva-sensitivities/{id}"
-    - "GET /cva-exposures/{id}"
-    - "GET /sacva-capital/{id}"
-    - "GET /bacva-capital/{id}"
+  prefix: engines
+  proxy: [POST /sa-cva-sacva/output, POST /sa-cva-bacva/output]
