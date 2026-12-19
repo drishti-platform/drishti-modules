@@ -63,7 +63,7 @@ study | filter STATUS = "RECRUITING" | group by PHASE | count
 
 **From the command line:**
 
-The counts behind a pivot come from `python tools/drishti.py clinical_trials tally <kind> --by <FIELD>`, as in the earlier steps.
+The rows behind a pivot are checked with `python tools/drishti.py clinical_trials verify`, as in step 2.
 
 ## Step 4. Use the BI model
 

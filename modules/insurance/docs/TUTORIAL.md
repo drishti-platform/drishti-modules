@@ -65,7 +65,7 @@ loss-triangle | filter BASIS = "PAID" | pivot ACCIDENT_PERIOD by DEVELOPMENT_PER
 
 **From the command line:**
 
-The counts behind a pivot come from `python tools/drishti.py insurance tally <kind> --by <FIELD>`, as in the earlier steps.
+The rows behind a pivot are checked with `python tools/drishti.py insurance verify`, as in step 2.
 
 ## Step 4. Use the BI model
 

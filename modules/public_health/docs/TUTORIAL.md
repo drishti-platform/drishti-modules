@@ -63,7 +63,7 @@ surveillance-count | filter DISEASE_CODE = "MEASLES" | group by COUNTRY_ISO2 | s
 
 **From the command line:**
 
-The counts behind a pivot come from `python tools/drishti.py public_health tally <kind> --by <FIELD>`, as in the earlier steps.
+The rows behind a pivot are checked with `python tools/drishti.py public_health verify`, as in step 2.
 
 ## Step 4. Use the BI model
 

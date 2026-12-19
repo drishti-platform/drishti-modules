@@ -145,7 +145,7 @@ python tools/drishti.py geography kinds
 
 **From the command line:**
 
-The counts behind a pivot come from `python tools/drishti.py geography tally <kind> --by <FIELD>`, as in the earlier steps.
+The rows behind a pivot are checked with `python tools/drishti.py geography verify`, as in step 2.
 
 **YAML:** the kinds and their contracts are listed in `module.yaml` under `provides: kinds:`.
 

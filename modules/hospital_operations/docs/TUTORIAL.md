@@ -63,7 +63,7 @@ bed-census | group by WARD_ID | sum BEDS_OCCUPIED, BEDS_OPEN
 
 **From the command line:**
 
-The counts behind a pivot come from `python tools/drishti.py hospital_operations tally <kind> --by <FIELD>`, as in the earlier steps.
+The rows behind a pivot are checked with `python tools/drishti.py hospital_operations verify`, as in step 2.
 
 ## Step 4. Use the BI model
 

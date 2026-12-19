@@ -149,7 +149,7 @@ on the column the DATA_GUIDE names (a link column). Nothing is computed beyond s
 
 **From the command line:**
 
-The counts behind a pivot come from `python tools/drishti.py public_finance tally <kind> --by <FIELD>`, as in the earlier steps.
+The rows behind a pivot are checked with `python tools/drishti.py public_finance verify`, as in step 2.
 
 **YAML:** the kinds and their contracts are listed in `module.yaml` under `provides: kinds:`.
 

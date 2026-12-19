@@ -223,7 +223,7 @@ python tools/drishti.py energy_markets kinds
 **In the UI:** Open the pivot preset `ENPRICE` (rows: hub; columns: hour ending; value: average price) or `ENMIX` (rows: area, fuel; value: generation in
 GWh). The BI models are "Power market day", "Gas storage review" and "Outage list" (`tables/energy/`).
 
-**From the command line:** the presets open from the command box by their word; the counts behind them come from `python tools/drishti.py energy_markets tally <kind> --by <FIELD>`, as in the earlier steps.
+**From the command line:** the presets open from the command box by their word; the rows behind them are checked with `python tools/drishti.py energy_markets verify`, as in step 2.
 
 **YAML:** a preset is a few lines of `console/pivot-presets.yaml`:
 
