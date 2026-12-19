@@ -1,0 +1,54 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+engine: 1
+id: sa-cva-sacva
+version: 0.1.0
+title: SA-CVA capital
+about: 'SA-CVA capital (OSFI CAR 2027 Ch.8 para 43-54) of the supplied sensitivities, per risk class, bucket and factor. Computed from supplied data under OSFI CAR 2027 Chapter 8: nothing is priced here. Written in Python and hosted by the worker shell. SAMPLE.'
+publisher: { id: drishti, name: Ashutosh Sinha }
+product: drishti-engines
+api: "0.1.3"
+snapshot:
+  dimensions: []
+inputs:
+  cva-sensitivities:
+    contract: sa-cva-py/cva-sensitivities@1
+    about: The cva-sensitivities rows of the sa_cva_py module, read as the person who asks.
+    key: [SENS_ID]
+    columns: [SENS_ID, COUNTERPARTY_ID, NETTING_SET_ID, RISK_CLASS, SENS_TYPE, BUCKET, RISK_FACTOR, SENS_SOURCE, HEDGE_ID, SENSITIVITY, REPORTING_CCY, REFERENCE_NAME, CREDIT_QUALITY, business_date, source]
+    mode: request
+options:
+  column-types: { type: list, items: text, default: ['cva-sensitivities.SENSITIVITY:number', 'cva-sensitivities.business_date:date'], label: Column types, help: "INPUT.COLUMN:type of the columns that are not text." }
+params:
+  as-of: { type: text, default: '', label: as-of }
+  parameters-file: { type: text, default: '', label: parameters-file }
+outputs:
+  sacva-capital:
+    title: SA-CVA capital
+    about: SA-CVA capital (OSFI CAR 2027 Ch.8 para 43-54) of the supplied sensitivities, per risk class, bucket and factor.
+    params: [as-of, parameters-file]
+    needs: [cva-sensitivities]
+    optional: []
+    key: [ROW_ID]
+    columns:
+      - { name: ROW_ID, type: string, nullable: false, label: ROW_ID }
+      - { name: LEVEL, type: string, nullable: false, label: LEVEL }
+      - { name: RISK_CLASS, type: string, nullable: true, label: RISK_CLASS }
+      - { name: SENS_TYPE, type: string, nullable: true, label: SENS_TYPE }
+      - { name: BUCKET, type: string, nullable: true, label: BUCKET }
+      - { name: RISK_FACTOR, type: string, nullable: true, label: RISK_FACTOR }
+      - { name: WS_CVA, type: number, nullable: true, label: WS_CVA }
+      - { name: WS_HDG, type: number, nullable: true, label: WS_HDG }
+      - { name: WS, type: number, nullable: true, label: WS }
+      - { name: K_B, type: number, nullable: true, label: K_B }
+      - { name: S_B, type: number, nullable: true, label: S_B }
+      - { name: CAPITAL, type: number, nullable: true, label: CAPITAL }
+      - { name: PARAMS_VERSION, type: integer, nullable: false, label: PARAMS_VERSION }
+      - { name: business_date, type: date, nullable: false, label: business_date }
+      - { name: source, type: string, nullable: false, label: source }

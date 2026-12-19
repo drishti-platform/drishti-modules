@@ -110,8 +110,14 @@ tools:                          # GenUI and MCP tool suggestions
 
 ## 6. Python modules
 
-- The id ends in `_py`. `python/<pkg>/` where `<pkg>` is the id without `_py`, with `__init__.py`, `engines.py` (the classes named in
-  `python.engines`) and `__main__.py` (`python -m <pkg> check|explain|kinds`). `functions.py` is optional.
+- The id ends in `_py`. `python/<pkg>/` where `<pkg>` is the id without `_py`, with `__init__.py`, `engines.py` (the engine classes) and `__main__.py`
+  (`python -m <pkg> check|explain|kinds`). `functions.py` is optional.
+- **The engines are one engine JAR**, as `java/` is the module's jar: the Maven project `engines/<id>/` (its pom, the generated worker-shell classes and descriptors, the kit cases;
+  `tools/refresh_engines.py` writes the generated part from the package and the kind contracts) builds it, with the package under `engine-code/`. `module.yaml` names it in
+  `engines: {jars: [<id>.jar]}`; the packer (`module pack --jar`, which the project's pom hands the shaded JAR) places it as `engines/<id>.jar`, and for a run from source the
+  build copies it there (git-ignored). Each engine's settings are `engines/<engine-id>.yaml` (inputs, the asks, where the output is stored); only the top-level `engines/*.yaml` and
+  `engines/*.jar` are packed. **`python.engines` and `python.pool` are the old form** (frozen, removed in i14): no module of this repository uses them (a test guards it), `python.pool`
+  without `python.engines` is refused, and an engine named in `python.engines` and shipped in the JAR is refused.
 - Vendored wheels in `python/wheels/`, pure (`py3-none-any`) only; no native file anywhere in `python/`.
 - No `python/tests/` and no `pytest.ini`: tests are `tests/test_<id>_<topic>.py`, so one `pytest` run from the repository root collects them all.
 - Host libraries (numpy, pandas, polars, scipy) that cannot be vendored are declared as `python.host-requires` in `module.yaml` (checked by the kernel on every node where the

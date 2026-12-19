@@ -22,7 +22,7 @@ share, load-price fit and the gas storage band. **The first Drishti module writt
 the framework needs no change to run it today.
 The module id is `energy_analytics_py` (the `-py` suffix marks a pure-Python module); the Python package is `energy_analytics`.
 
-> **Status: built, first version `0.1.0` (coding and unit tests done; not yet run on a server).** **Built** means the file exists in this folder, parses
+> **Status: built, first version `0.1.0` (coded and unit-tested; run on a server (the seven engines answer from the module JAR and equal the shipped sample)).** **Built** means the file exists in this folder, parses
 > and its tests pass; **planned** means designed and not built. The shipped data is computed from the **synthetic** energy_markets sample.
 
 ## The worker package
@@ -31,6 +31,19 @@ The engines import the contract from `drishti_engine_python.contract` (`Engine`,
 starts; outside a worker (tests, the CLI) the same names are small stand-ins. Each engine returns its rows as a `pyarrow.Table` with explicit
 types (`string`, `int64`, `float64`, `bool`), built by `table_of`; pyarrow is required in the worker's interpreter, beside the libraries
 `python.host-requires` names.
+
+## The engines on the worker shell
+
+The seven analytics are **engines** of the platform's one engine host: `engines/energy_analytics_py/` is the Maven project of one engine JAR (`energy_analytics_py-engines`) that holds seven
+descriptors, seven generated classes (`class <Id>Engine extends WorkerEngine`, one line of Java each) and this module's Python package under
+`engine-code/`; the shell (`drishti-engines`, `engines-worker`) runs the Python classes of `energy_analytics.engines` as they are. Install is the engine
+host's, with the module: the JAR in the module's `engines/` folder is installed while the module is on, and the settings of each engine are `engines/<id>.yaml` (a site's `config/engines/<id>.yaml` sits above them). Everything under `engines/` except the
+Maven files and the kit cases is written by `python modules/energy_analytics_py/tools/refresh_engines.py` from the Python package and the kind contracts
+(`--check` fails when it is stale; a test runs it). The engines hand the host the columns of their contract in order, with the host's carriers (dates as
+ISO text). `mvn -f modules/energy_analytics_py/engines/energy_analytics_py/pom.xml verify` runs the engine kit on the packaged JAR over a real worker: the price-profile engine
+answers a hand-worked day of hourly prices 1 to 24 (mean 12.5, on-peak 14.5, off-peak 8.5). `module.yaml` names the JAR (`engines: {jars: [energy_analytics_py.jar]}`) and its
+`python:` section keeps the version, the package path and `host-requires`; the old pool route (`python.engines`) is no longer used. The build copies the JAR to `engines/energy_analytics_py.jar` for a
+run from source (git-ignored); the packer places it in the package.
 
 ## What it is
 

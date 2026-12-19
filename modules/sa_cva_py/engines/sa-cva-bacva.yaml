@@ -1,0 +1,24 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+# engines/sa-cva-bacva.yaml: the host's settings of this engine, read while the module is on (the engine JAR the module ships is in this folder; a site's
+# config/engines/sa-cva-bacva.yaml sits above it). The output is stored as the kind bacva-capital of the module.
+drishti:
+  engines:
+    sa-cva-bacva:
+      enabled: true
+      inputs:
+        cva-exposures: { kinds: [ cva-exposures ] }
+      asks:
+        refresh: { outputs: [ bacva-capital ], as: system }
+      outputs:
+        bacva-capital: { store: { lake: "${lake.root}/sa_cva_py", table: bacva-capital, mode: by-snapshot } }
+      triggers:
+        - { on: data-version, ask: refresh }
+      access:
+        visibility: row-rules

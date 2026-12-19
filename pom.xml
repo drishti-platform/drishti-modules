@@ -48,6 +48,7 @@
     <module>modules/public_finance</module>
     <module>modules/public_health</module>
     <module>modules/retail_sales</module>
+    <module>modules/sa_cva_py</module>
     <module>modules/supply_chain</module>
     <module>modules/treasury_liquidity</module>
     <module>modules/watchlists</module>

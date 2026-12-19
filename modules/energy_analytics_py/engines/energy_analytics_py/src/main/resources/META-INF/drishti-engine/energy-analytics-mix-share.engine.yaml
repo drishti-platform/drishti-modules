@@ -1,0 +1,74 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+engine: 1
+id: energy-analytics-mix-share
+version: 0.1.0
+title: Per operator area and day
+about: 'Per operator area and day: each fuel''s share of the generation and the area''s low-carbon share. A statistic of supplied data: nothing is priced or forecast. Written in Python and hosted by the worker shell.'
+publisher: { id: drishti, name: Ashutosh Sinha }
+product: drishti-engines
+api: "0.1.3"
+snapshot:
+  dimensions: []
+inputs:
+  generation-mix:
+    contract: energy/generation-mix@1
+    about: The generation-mix rows of the energy_markets module, read as the person who asks.
+    key: [AREA_ID, DELIVERY_DATE, HOUR_ENDING, FUEL]
+    columns: [AREA_ID, DELIVERY_DATE, HOUR_ENDING, FUEL, GENERATION_MW, business_date]
+    mode: session
+    per: []
+  energy-hub:
+    contract: energy/energy-hub@1
+    about: The energy-hub rows of the energy_markets module, read as the person who asks.
+    key: [HUB_ID]
+    columns: [HUB_ID, AREA_ID, PRICE_UNIT, business_date]
+    mode: session
+    per: []
+    required: false
+options:
+  column-types: { type: list, items: text, default: ['generation-mix.DELIVERY_DATE:date', 'generation-mix.HOUR_ENDING:integer', 'generation-mix.GENERATION_MW:number', 'generation-mix.business_date:date', 'energy-hub.business_date:date'], label: Column types, help: "INPUT.COLUMN:type of the columns that are not text." }
+params:
+  as-of: { type: text, default: '', label: as-of }
+  price-type: { type: text, default: DAY_AHEAD, label: price-type }
+  threshold: { type: number, default: 100.0, label: threshold }
+  peak-from: { type: int, default: 7, label: peak-from }
+  peak-to: { type: int, default: 22, label: peak-to }
+  vol-window: { type: int, default: 30, label: vol-window }
+  vol-min-obs: { type: int, default: 5, label: vol-min-obs }
+  annualisation: { type: int, default: 365, label: annualisation }
+  corr-window: { type: int, default: 30, label: corr-window }
+  corr-min-obs: { type: int, default: 5, label: corr-min-obs }
+  duration-step: { type: int, default: 5, label: duration-step }
+  fit-min-obs: { type: int, default: 24, label: fit-min-obs }
+  band-years: { type: int, default: 5, label: band-years }
+outputs:
+  mix-share:
+    title: Mix share
+    about: 'Per operator area and day: each fuel''s share of the generation and the area''s low-carbon share.'
+    params: [as-of, price-type, threshold, peak-from, peak-to, vol-window, vol-min-obs, annualisation, corr-window, corr-min-obs, duration-step, fit-min-obs, band-years]
+    needs: [generation-mix]
+    optional: [energy-hub]
+    key: [AREA_ID, DELIVERY_DATE, FUEL]
+    columns:
+      - { name: MIX_ID, type: string, nullable: false, label: MIX_ID }
+      - { name: AREA_ID, type: string, nullable: false, label: AREA_ID }
+      - { name: HUB_IDS, type: string, nullable: true, label: HUB_IDS }
+      - { name: DELIVERY_DATE, type: date, nullable: false, label: DELIVERY_DATE }
+      - { name: FUEL, type: string, nullable: false, label: FUEL }
+      - { name: GENERATION_MWH, type: number, nullable: false, label: GENERATION_MWH }
+      - { name: HOURS, type: integer, nullable: false, label: HOURS }
+      - { name: IS_LOW_CARBON, type: boolean, nullable: false, label: IS_LOW_CARBON }
+      - { name: SHARE_PCT, type: number, nullable: false, label: SHARE_PCT }
+      - { name: AREA_LOW_CARBON_SHARE_PCT, type: number, nullable: false, label: AREA_LOW_CARBON_SHARE_PCT }
+      - { name: AREA_TOTAL_MWH, type: number, nullable: false, label: AREA_TOTAL_MWH }
+      - { name: METHOD, type: string, nullable: false, label: METHOD }
+      - { name: INPUTS, type: string, nullable: false, label: INPUTS }
+      - { name: business_date, type: date, nullable: false, label: business_date }
+      - { name: source, type: string, nullable: false, label: source }

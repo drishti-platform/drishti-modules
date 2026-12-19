@@ -239,7 +239,7 @@ def pack(S: dict) -> str:
 
 
 def lake_file(S: dict) -> str:
-    doc = {"lake": S["lake"], "format": "delta", "defaults": {"load-mode": "overwrite-dates"},
+    doc = {"lake": S["lake"], "format": "delta", "defaults": {"load-mode": "replace"},
            "tables": {f"{S['domain']}.{k}": {"uri": f"${{lake.root}}/{S['domain']}/{k}", "format": "delta", "contract": f"{k}@1",
                                              "id": K["id_field"], "promote": K["promote"], "retention": K.get("retention", 260)}
                       for k, K in S["kinds"].items()}}
@@ -570,3 +570,111 @@ def cli_py(S: dict) -> str:
     t = CLI_TEMPLATE.replace("@ID_VAR@", S["id"].replace("-", "_")).replace("@ID@", S["id"]).replace("@DOMAIN@", S["domain"]).replace("@TITLE@", S["title"])
     t = t.replace("@KINDS@", json.dumps(kinds, indent=4))
     return HEADER.replace("# ", "# ").rstrip("\n") + "\n" + t
+
+
+# ---------------------------------------------------------------- a new module from a template module
+
+TEMPLATE_ID = "sa_cva_py"
+TEMPLATE_PACKAGE = "sa_cva"
+TEMPLATE_ENGINE_PREFIX = "sa-cva"
+TEMPLATE_JAVA = "sacvapy"
+TEMPLATE_WORDS = ("CVASN", "CVAEX", "SACVA", "BACVA", "SACVB")       # command words and id prefixes: unique across modules, so the copy prefixes its code
+_SKIP = {"__pycache__", "target", ".pytest_cache"}
+_TEXT = {".py", ".md", ".yaml", ".yml", ".xml", ".java", ".txt", ".json", ".ini", ".cfg"}
+PROVENANCE = "> Created from the SAMPLE module sa_cva_py by `python tools/modgen.py new --from sa_cva_py`: replace the sample's maths, parameters, kinds and words with yours."
+
+
+class NewModuleError(ValueError):
+    """A refusal in words: the id is not a module id, the template is missing or the new module already exists."""
+
+
+def new_module(home: Path, src: str, new: str, engine_prefix: str | None = None, package: str | None = None, regenerate: bool = True) -> Path:
+    """Copies ``modules/<src>`` to ``modules/<new>`` under ``home`` and renames the module id, the Python package, the engine ids, the generated Java package and the
+    command words (a short code of the id in front of each; in file names and in text), adds the catalogue row and the pom entry, then regenerates the sample data, the contents and the engine build. Returns the new folder."""
+    import shutil
+    import subprocess
+    if not re.fullmatch(r"(?=.*[a-z])[a-z0-9_]+_py", new):
+        raise NewModuleError(f"the module id {new!r} must use only a-z, 0-9 and _, with a letter, and end in _py (a module written in Python)")
+    base = new[:-3]
+    package = package or base
+    engine_prefix = engine_prefix or base.replace("_", "-")
+    if not re.fullmatch(r"[a-z][a-z0-9_]*", package) or not re.fullmatch(r"[a-z][a-z0-9-]*", engine_prefix):
+        raise NewModuleError(f"the package {package!r} must be a Python name and the engine prefix {engine_prefix!r} lower-case words joined by hyphens")
+    source, target = home / "modules" / src, home / "modules" / new
+    if not (source / "module.yaml").is_file():
+        raise NewModuleError(f"the template module {src} is not in {home / 'modules'}")
+    if target.exists() or new == src:
+        raise NewModuleError(f"the module {new} already exists in {home / 'modules'}: pick another id")
+    if src != TEMPLATE_ID:
+        raise NewModuleError(f"only the module {TEMPLATE_ID} is a template so far (asked for {src})")
+    pairs = [(TEMPLATE_ID, new), (TEMPLATE_PACKAGE, package), (TEMPLATE_ENGINE_PREFIX, engine_prefix), (TEMPLATE_JAVA, new.replace("_", ""))]
+
+    code = base.upper().replace("_", "")[:4]
+
+    def rename(text: str) -> str:
+        for w in TEMPLATE_WORDS:
+            text = re.sub(rf"(?<![A-Za-z0-9_]){w}(?![A-Za-z0-9_])", code + w, text)
+        for old, to in pairs:
+            text = re.sub(rf"(?<![A-Za-z0-9_]){re.escape(old)}(?![A-Za-z0-9])", to, text) if old != TEMPLATE_ID else text.replace(old, to)
+        return text
+    for p in sorted(source.rglob("*")):
+        rel = p.relative_to(source)
+        if any(x in _SKIP for x in rel.parts):
+            continue
+        out = target / Path(*[rename(x) for x in rel.parts])
+        if p.is_dir():
+            out.mkdir(parents=True, exist_ok=True)
+        elif p.suffix in _TEXT:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(rename(p.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+        else:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(p, out)
+    readme = target / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    head, _, rest = text.partition("\n# ")
+    title, _, body = rest.partition("\n")
+    readme.write_text(f"{head}\n# {title}\n\n{PROVENANCE}\n{body}", encoding="utf-8")
+    cat = home / "catalogue.yaml"
+    if cat.is_file():
+        rows = [ln for ln in cat.read_text(encoding="utf-8").splitlines() if re.match(rf"\s*- \{{id: {src},", ln)]
+        if rows:
+            row = rows[0].replace(f"id: {src},", f"id: {new},", 1)
+            cat.write_text(cat.read_text(encoding="utf-8").replace(rows[0], rows[0] + "\n" + row, 1), encoding="utf-8")
+    pom = home / "pom.xml"
+    if pom.is_file():
+        pom.write_text(pom.read_text(encoding="utf-8").replace(f"    <module>modules/{src}</module>\n", f"    <module>modules/{src}</module>\n    <module>modules/{new}</module>\n", 1), encoding="utf-8")
+    if regenerate:
+        env = {**__import__("os").environ, "PYTHONDONTWRITEBYTECODE": "1"}
+        for script in ("generate_data.py", "build_content.py", "refresh_engines.py"):
+            done = subprocess.run([sys.executable, "-B", str(target / "tools" / script)], cwd=home, capture_output=True, text=True, env=env, check=False)
+            if done.returncode != 0:
+                raise NewModuleError(f"{script} failed in the new module:\n{done.stdout}{done.stderr}")
+    return target
+
+
+def main(argv=None) -> int:
+    import argparse
+    import os
+    ap = argparse.ArgumentParser(prog="modgen.py", description="Module content tools.")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    n = sub.add_parser("new", help="a new Python module copied from the template module")
+    n.add_argument("--from", dest="src", default=TEMPLATE_ID, help="the template module (default sa_cva_py)")
+    n.add_argument("--id", required=True, help="the new module id: a-z, 0-9, _ and ending in _py")
+    n.add_argument("--engine-id", help="the prefix of the engine ids (default: the id without _py, with hyphens)")
+    n.add_argument("--package", help="the Python package (default: the id without _py)")
+    n.add_argument("--home", help="the drishti-modules checkout (default: $DRISHTI_MODULES_HOME, else this repository)")
+    n.add_argument("--no-regenerate", action="store_true", help="copy and rename only")
+    a = ap.parse_args(argv)
+    home = Path(a.home or os.environ.get("DRISHTI_MODULES_HOME") or Path(__file__).resolve().parent.parent)
+    try:
+        t = new_module(home, a.src, a.id, a.engine_id, a.package, not a.no_regenerate)
+    except NewModuleError as e:
+        print(f"refused: {e}", file=sys.stderr)
+        return 2
+    print(f"created {t}\nnext: python tools/test_module_layout.py --report; edit python/{a.package or a.id[:-3]}/maths.py and the parameter file")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

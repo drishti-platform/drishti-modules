@@ -1,0 +1,126 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+pack: sa_cva_py
+domain: sa_cva_py
+version: "0.1.0"
+code: SACV
+title: SA-CVA sample
+description: "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 8, a module written entirely in Python and the template for new ones"
+kinds: [cva-sensitivities, cva-exposures, sacva-capital, bacva-capital]
+sutras: sutras
+mnemonics:
+  CVASN:
+    kind: cva-sensitivities
+    label: CVA sensitivities
+  CVAEX:
+    kind: cva-exposures
+    label: CVA exposures
+  SACVA:
+    kind: sacva-capital
+    label: SA-CVA capital
+  BACVA:
+    kind: bacva-capital
+    label: BA-CVA capital
+graph:
+  id-patterns:
+    - {pattern: ^SNS-, kind: cva-sensitivities}
+    - {pattern: ^EXP-, kind: cva-exposures}
+    - {pattern: ^SACVA-, kind: sacva-capital}
+    - {pattern: ^BACVA-, kind: bacva-capital}
+  fields:
+    COUNTERPARTY_ID:
+      kind: cva-exposures
+      label: Counterparty id
+  badges:
+    cva-sensitivities: "fmt($.SENSITIVITY, 'amount2') + ' ' + $.RISK_CLASS + ' ' + $.RISK_FACTOR"
+    cva-exposures: "fmt($.EAD, 'amount0') + ' EAD, ' + $.CREDIT_QUALITY"
+    sacva-capital: "fmt($.CAPITAL, 'amount2') + ' ' + $.LEVEL"
+    bacva-capital: "fmt($.CAPITAL, 'amount2') + ' ' + $.LEVEL"
+connectors:
+  sa_cva_py_store:
+    plugin: delta
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds: [cva-sensitivities, cva-exposures, sacva-capital, bacva-capital]
+    settings:
+      layout:
+        cva-sensitivities:
+          search: true
+        cva-exposures:
+          search: true
+        sacva-capital:
+          search: true
+        bacva-capital:
+          search: true
+      lake: sa_cva_py
+      lake-tables: "sa_cva_py.cva-sensitivities,sa_cva_py.cva-exposures,sa_cva_py.sacva-capital,sa_cva_py.bacva-capital"
+      mode.cva-sensitivities: effective
+      mode.cva-exposures: effective
+      mode.sacva-capital: effective
+      mode.bacva-capital: effective
+lake:
+  tables:
+    sa_cva_py.cva-sensitivities:
+      id: SENS_ID
+      promote:
+        - COUNTERPARTY_ID
+        - NETTING_SET_ID
+        - RISK_CLASS
+        - SENS_TYPE
+        - BUCKET
+        - RISK_FACTOR
+        - SENS_SOURCE
+        - SENSITIVITY
+      retention: 400
+    sa_cva_py.cva-exposures:
+      id: EXPOSURE_ID
+      promote: [NETTING_SET_ID, COUNTERPARTY_ID, SECTOR, CREDIT_QUALITY, EAD, EFFECTIVE_MATURITY]
+      retention: 400
+    sa_cva_py.sacva-capital:
+      id: ROW_ID
+      promote: [LEVEL, RISK_CLASS, SENS_TYPE, BUCKET, K_B, S_B, CAPITAL]
+      retention: 400
+    sa_cva_py.bacva-capital:
+      id: ROW_ID
+      promote: [LEVEL, COUNTERPARTY_ID, SCVA, K_REDUCED, CAPITAL]
+      retention: 400
+routes:
+  cva-sensitivities: sa_cva_py_store
+  cva-exposures: sa_cva_py_store
+  sacva-capital: sa_cva_py_store
+  bacva-capital: sa_cva_py_store
+form:
+  cva-sensitivities:
+    - {path: SENS_ID, label: Sensitivity id, type: id, group: Identity}
+    - {path: NETTING_SET_ID, label: Netting set, type: id, group: Identity}
+    - {path: RISK_CLASS, label: Risk class, type: enum, group: Factor}
+    - {path: RISK_FACTOR, label: Factor, type: text, group: Factor}
+    - {path: SENSITIVITY, label: Sensitivity, type: number, group: Amount}
+  cva-exposures:
+    - {path: EXPOSURE_ID, label: Exposure id, type: id, group: Identity}
+    - {path: NETTING_SET_ID, label: Netting set, type: id, group: Identity}
+    - {path: SECTOR, label: Sector, type: enum, group: Credit}
+    - {path: EAD, label: EAD, type: number, group: Amount}
+  sacva-capital:
+    - {path: ROW_ID, label: Row id, type: id, group: Identity}
+    - {path: LEVEL, label: Level, type: enum, group: Identity}
+    - {path: CAPITAL, label: Capital, type: number, group: Amount}
+    - {path: K_B, label: K_b, type: number, group: Bucket}
+    - {path: S_B, label: S_b, type: number, group: Bucket}
+  bacva-capital:
+    - {path: ROW_ID, label: Row id, type: id, group: Identity}
+    - {path: LEVEL, label: Level, type: enum, group: Identity}
+    - {path: SCVA, label: Stand-alone CVA, type: number, group: Amount}
+    - {path: CAPITAL, label: Capital, type: number, group: Amount}
+console:
+  examples:
+    - "['CVASN SNS-20261204-00001', 'A 1Y euro rate sensitivity of netting set NS-001']"
+    - "['CVAEX EXP-20261204-NS-001', 'Netting set NS-001 with its EAD and maturity on 4 December']"
+    - "['SACVA SACVA-20261204-TOTAL', 'The SA-CVA capital of 4 December']"
+    - "['BACVA BACVA-20261204-TOTAL', 'The reduced BA-CVA capital of 4 December']"

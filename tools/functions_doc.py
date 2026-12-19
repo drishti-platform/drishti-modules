@@ -67,14 +67,19 @@ SECTIONS = ("functions", "pivot-words", "cli", "api", "calc", "engines", "tools"
 
 # ----------------------------------------------------------------------------------------------------------- readers
 def py_package(mid: str) -> Path | None:
-    """The module's Python package folder: from the manifest's ``python:`` section (the first engine's package under the first ``path`` folder),
-    else from the sidecar ``python/module-python.yaml`` of a module not yet moved."""
+    """The module's Python package folder: from the manifest's ``python:`` section (the first engine's package under the first ``path`` folder, or, with no
+    ``engines:`` listed, the one package of that folder that has an ``engines.py``), else from the sidecar ``python/module-python.yaml`` of a module not yet moved."""
     manifest = MODULES / mid / "module.yaml"
     m = (yaml.safe_load(manifest.read_text(encoding="utf-8")) if manifest.is_file() else None) or {}
     py = m.get("python")
     if isinstance(py, dict) and py.get("engines"):
         folder = (py.get("path") or ["python"])[0]
         return MODULES / mid / folder / str(py["engines"][0]).split(":")[0].split(".")[0]
+    if isinstance(py, dict) and py.get("path"):          # a module whose engines run on the engine host (an engine JAR) names none in the manifest
+        base = MODULES / mid / py["path"][0]
+        found = [d for d in sorted(base.iterdir()) if (d / "engines.py").is_file()] if base.is_dir() else []
+        if len(found) == 1:
+            return found[0]
     cfg = MODULES / mid / "python" / "module-python.yaml"
     if not cfg.is_file():
         return None

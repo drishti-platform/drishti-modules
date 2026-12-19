@@ -10,7 +10,7 @@
 -->
 # energy_analytics_py: guide
 
-> **Version 0.1.0, coded and unit-tested, not yet run on a server.** Sections say **built** or **planned**. The shipped data is computed from the synthetic
+> **Version 0.1.0, coded, unit-tested and run on a server: the seven engines answer from the module's JAR and equal the shipped sample row for row (doubles by their bits).** Sections say **built** or **planned**. The shipped data is computed from the synthetic
 > energy_markets sample. Locations come from your app's `.ini` or environment variables, never from fixed folders.
 
 ## 1. Prepare your environment

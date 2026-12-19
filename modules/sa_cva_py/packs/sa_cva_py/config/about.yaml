@@ -1,0 +1,19 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+about: 1
+intro:
+  refresh: tools/generate_data.py
+  sources:
+    - {name: Bank CVA model and exposure calculation, licence: Supplied by the site; the module never prices, internal-only: false, used-for: the two input kinds}
+    - {name: "Synthetic sample (tools/generate_data.py, seed 12)", licence: Proprietary (part of Drishti); invented numbers, internal-only: false, used-for: every committed test file}
+    - {name: OSFI CAR 2027 Chapter 8 (CVA risk), licence: Public regulatory guideline; its parameters are cited by paragraph in packs/sa_cva_py/config/sacva-parameters.yaml, internal-only: false, used-for: the capital parameters}
+sections:
+  What it is: "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 8, a module written entirely in Python and the template for new ones"
+  Data sources and licences: "The committed test data is synthetic. The parameters are the published ones of OSFI Capital Adequacy Requirements Guideline, Chapter 8, 2027 edition, each cited by paragraph."

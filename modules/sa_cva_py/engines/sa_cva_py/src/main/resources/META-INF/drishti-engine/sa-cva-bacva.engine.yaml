@@ -1,0 +1,48 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+engine: 1
+id: sa-cva-bacva
+version: 0.1.0
+title: Reduced BA-CVA capital
+about: 'Reduced BA-CVA capital (OSFI CAR 2027 Ch.8 para 15-16) of the supplied netting-set exposures. Computed from supplied data under OSFI CAR 2027 Chapter 8: nothing is priced here. Written in Python and hosted by the worker shell. SAMPLE.'
+publisher: { id: drishti, name: Ashutosh Sinha }
+product: drishti-engines
+api: "0.1.3"
+snapshot:
+  dimensions: []
+inputs:
+  cva-exposures:
+    contract: sa-cva-py/cva-exposures@1
+    about: The cva-exposures rows of the sa_cva_py module, read as the person who asks.
+    key: [EXPOSURE_ID]
+    columns: [EXPOSURE_ID, NETTING_SET_ID, COUNTERPARTY_ID, SECTOR, CREDIT_QUALITY, EAD, EFFECTIVE_MATURITY, REPORTING_CCY, business_date, source]
+    mode: request
+options:
+  column-types: { type: list, items: text, default: ['cva-exposures.EAD:number', 'cva-exposures.EFFECTIVE_MATURITY:number', 'cva-exposures.business_date:date'], label: Column types, help: "INPUT.COLUMN:type of the columns that are not text." }
+params:
+  as-of: { type: text, default: '', label: as-of }
+  parameters-file: { type: text, default: '', label: parameters-file }
+outputs:
+  bacva-capital:
+    title: BA-CVA capital
+    about: Reduced BA-CVA capital (OSFI CAR 2027 Ch.8 para 15-16) of the supplied netting-set exposures.
+    params: [as-of, parameters-file]
+    needs: [cva-exposures]
+    optional: []
+    key: [ROW_ID]
+    columns:
+      - { name: ROW_ID, type: string, nullable: false, label: ROW_ID }
+      - { name: LEVEL, type: string, nullable: false, label: LEVEL }
+      - { name: COUNTERPARTY_ID, type: string, nullable: true, label: COUNTERPARTY_ID }
+      - { name: SCVA, type: number, nullable: false, label: SCVA }
+      - { name: K_REDUCED, type: number, nullable: true, label: K_REDUCED }
+      - { name: CAPITAL, type: number, nullable: true, label: CAPITAL }
+      - { name: PARAMS_VERSION, type: integer, nullable: false, label: PARAMS_VERSION }
+      - { name: business_date, type: date, nullable: false, label: business_date }
+      - { name: source, type: string, nullable: false, label: source }

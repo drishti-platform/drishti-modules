@@ -62,9 +62,39 @@ def as_of_of(req) -> date:
         raise ComputeError(f"the request names no business date: give `as-of` as YYYY-MM-DD (found {v!r})") from None
 
 
+def read_frame(path: str):
+    """One input as a polars frame: the host's table files are Arrow files, the kernel's pool wrote Arrow streams; either is read the same way."""
+    with open(path, "rb") as f:
+        magic = f.read(6)
+    return pl.read_ipc(path) if magic == b"ARROW1" else pl.read_ipc_stream(path)
+
+
 def frames_of(inputs, kinds) -> dict:
-    """The input frames the engine reads, from the Arrow files the kernel wrote (the stream format; polars reads them without pyarrow)."""
-    return {k: pl.read_ipc_stream(inputs.path(k)) for k in kinds if k in inputs.names()}
+    """The input frames the engine reads, from the Arrow files the host wrote (polars reads them without pyarrow)."""
+    return {k: read_frame(inputs.path(k)) for k in kinds if k in inputs.names()}
+
+
+def typed_table(rows: list[dict], kind: str):
+    """The rows of ``kind`` as a ``pyarrow.Table`` with the columns of the kind's contract in its order (schema.py) and the host's carriers: dates and
+    timestamps as ISO text (the Data Protocol's carrier, which the host's table files require), numbers float64, integers int64, booleans bool, text
+    string. A row key the contract does not list is a refusal in words (a column nobody declared)."""
+    import pyarrow as pa
+    from .schema import OUTPUTS
+    spec = OUTPUTS[kind]
+    extra = sorted({k for r in rows for k in r} - {n for n, _ in spec})
+    if extra:
+        raise ComputeError(f"the rows of {kind} carry {', '.join(extra)}, which its contract does not list")
+    text = lambda v: v if isinstance(v, str) else v.isoformat() if hasattr(v, "isoformat") else json.dumps(v, ensure_ascii=False)  # noqa: E731
+    make = {"date": text, "timestamp": text, "number": float, "integer": int, "boolean": bool, "string": text}
+    arrow = {"date": pa.string(), "timestamp": pa.string(), "number": pa.float64(), "integer": pa.int64(), "boolean": pa.bool_(), "string": pa.string()}
+    cols = []
+    for name, t in spec:
+        vals = []
+        for r in rows:
+            v = clean(r.get(name)) if t not in ("date", "timestamp") else r.get(name)
+            vals.append(None if v is None or (isinstance(v, float) and v != v) else make[t](v))
+        cols.append(pa.array(vals, arrow[t]))
+    return pa.table(cols, names=[n for n, _ in spec])
 
 
 def table_of(rows: list[dict]):
@@ -103,6 +133,7 @@ class Engine(_PoolEngine):
     kind = ""
     word = ""
     reads: list[str] = []
+    optional: list[str] = []                           # the reads the engine answers without (the descriptor says so; the rest are required)
     module = None
     version = SOURCE
 
@@ -122,7 +153,7 @@ class Engine(_PoolEngine):
             rows = self.rows(ctx)
         except MissingInput as e:
             raise ComputeError(str(e)) from None
-        return _PoolResult(tables={self.kind: table_of(rows)}, meta={"kind": self.kind, "rows": len(rows), "source": SOURCE})
+        return _PoolResult(tables={self.kind: typed_table(rows, self.kind)}, meta={"kind": self.kind, "rows": len(rows), "source": SOURCE})
 
 
 class PriceProfile(Engine):
@@ -131,6 +162,7 @@ class PriceProfile(Engine):
     worked = "PriceProfile('hourly prices 1 to 24 on 2026-12-02') = 12.5"
 
     kind, word, reads, module = "price-profile", "PPROF", ["power-price", "energy-hub"], price_profile
+    optional = ["energy-hub"]
 
 
 class PriceVolatility(Engine):
@@ -163,6 +195,7 @@ class MixShare(Engine):
     worked = "MixShare('wind 300, gas 800, storage -200 MWh', 'wind') = 33.3333"
 
     kind, word, reads, module = "mix-share", "MIXSH", ["generation-mix", "energy-hub"], mix
+    optional = ["energy-hub"]
 
 
 class LoadPriceFit(Engine):

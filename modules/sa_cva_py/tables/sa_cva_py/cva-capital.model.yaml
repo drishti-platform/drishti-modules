@@ -1,0 +1,35 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: cva-capital
+version: "1.0.0"
+title: CVA capital
+description: SA-CVA by bucket and BA-CVA by counterparty.
+tags: [sa_cva_py]
+tables:
+  sa:
+    table: bi.sacva_capital
+    role: fact
+  ba:
+    table: bi.bacva_capital
+    role: fact
+measures:
+  K_b:
+    expr: sum(sa.K_B)
+    format: amount2
+    description: The capital of each bucket before the cross-bucket aggregation.
+  S_b:
+    expr: sum(sa.S_B)
+    format: amount2
+    description: "The bucket's net weighted sensitivity, capped to minus K_b and K_b."
+  Stand-alone CVA:
+    expr: sum(ba.SCVA)
+    format: amount2
+    description: The BA-CVA stand-alone CVA of the counterparty.

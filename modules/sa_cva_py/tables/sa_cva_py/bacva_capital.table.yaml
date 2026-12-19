@@ -1,0 +1,35 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.bacva_capital
+version: "1.0.0"
+title: BA-CVA capital
+description: Reduced BA-CVA capital by counterparty.
+tags: [sa_cva_py]
+from:
+  kind: bacva-capital
+columns:
+  LEVEL:
+    path: $.LEVEL
+    type: string
+  COUNTERPARTY_ID:
+    path: $.COUNTERPARTY_ID
+    type: string
+  SCVA:
+    path: $.SCVA
+    type: decimal
+    format: amount2
+  CAPITAL:
+    path: $.CAPITAL
+    type: decimal
+    format: amount2
+refresh:
+  on-load: true
+materialize: on-load

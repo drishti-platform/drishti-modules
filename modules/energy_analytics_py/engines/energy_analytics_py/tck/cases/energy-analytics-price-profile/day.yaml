@@ -1,0 +1,79 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+suite: energy-analytics-price-profile/day
+engine: energy-analytics-price-profile
+since: "1.0"
+description: >-
+  The price-profile analytic as an engine on the worker shell, over one hand-worked day: the day-ahead hourly prices 1 to 24 at one hub on Wednesday
+  2026-12-02. Mean = (1 + 24) / 2 = 12.5; on-peak (hours ending 7 to 22, Monday to Friday) = (7 + 22) / 2 = 14.5; off-peak = (1+2+3+4+5+6+23+24) / 8 = 68 / 8 = 8.5;
+  minimum 1, maximum 24, no hour above the default threshold 100.
+given:
+  snapshot: {}
+  inputs:
+    power-price:
+      rows:
+        - { PRICE_ID: "PWR-A-20261202-01-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 1, TS_UTC: "2026-12-02T00:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 1.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-02-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 2, TS_UTC: "2026-12-02T01:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 2.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-03-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 3, TS_UTC: "2026-12-02T02:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 3.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-04-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 4, TS_UTC: "2026-12-02T03:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 4.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-05-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 5, TS_UTC: "2026-12-02T04:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 5.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-06-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 6, TS_UTC: "2026-12-02T05:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 6.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-07-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 7, TS_UTC: "2026-12-02T06:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 7.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-08-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 8, TS_UTC: "2026-12-02T07:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 8.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-09-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 9, TS_UTC: "2026-12-02T08:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 9.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-10-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 10, TS_UTC: "2026-12-02T09:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 10.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-11-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 11, TS_UTC: "2026-12-02T10:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 11.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-12-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 12, TS_UTC: "2026-12-02T11:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 12.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-13-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 13, TS_UTC: "2026-12-02T12:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 13.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-14-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 14, TS_UTC: "2026-12-02T13:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 14.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-15-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 15, TS_UTC: "2026-12-02T14:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 15.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-16-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 16, TS_UTC: "2026-12-02T15:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 16.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-17-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 17, TS_UTC: "2026-12-02T16:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 17.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-18-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 18, TS_UTC: "2026-12-02T17:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 18.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-19-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 19, TS_UTC: "2026-12-02T18:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 19.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-20-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 20, TS_UTC: "2026-12-02T19:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 20.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-21-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 21, TS_UTC: "2026-12-02T20:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 21.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-22-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 22, TS_UTC: "2026-12-02T21:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 22.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-23-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 23, TS_UTC: "2026-12-02T22:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 23.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+        - { PRICE_ID: "PWR-A-20261202-24-DA", HUB_ID: "EHUB-A", DELIVERY_DATE: "2026-12-02", HOUR_ENDING: 24, TS_UTC: "2026-12-02T23:00:00", PRICE_TYPE: "DAY_AHEAD", PRICE: 24.0, ENERGY_COMPONENT: null, CONGESTION_COMPONENT: null, LOSS_COMPONENT: null, IS_REVISED: false, business_date: "2026-12-02", source: "hand" }
+    energy-hub:
+      rows:
+        - { HUB_ID: "EHUB-A", NAME: "Hub A", KIND: null, MARKET: null, AREA_ID: null, COUNTRY_ISO2: null, ADMIN1_ISO: null, TZ_NAME: null, LAT: null, LON: null, CURRENCY: null, PRICE_UNIT: "$/MWh", COMMODITY_REF: null, business_date: "2026-12-01", source: "hand" }
+cases:
+  - id: the-day-of-hourly-prices-1-to-24
+    source: "hand: mean 12.5, on-peak 14.5, off-peak 8.5, min 1, max 24 (the module's worked example PriceProfile = 12.5)"
+    reference: true
+    request: { outputs: [ price-profile ], params: { as-of: "2026-12-02" }, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        price-profile:
+          columns: ["PROFILE_ID", "HUB_ID", "DELIVERY_DATE", "PRICE_TYPE", "HOURS", "AVG_PRICE", "PEAK_PRICE", "OFFPEAK_PRICE", "MIN_PRICE", "MAX_PRICE", "HOURS_ABOVE", "THRESHOLD", "PRICE_UNIT", "METHOD", "INPUTS", "business_date", "source"]
+          rows:
+            - ["PPF-A-20261202-DAY_AHEAD", "EHUB-A", "2026-12-02", "DAY_AHEAD", 24, 12.5, 14.5, 8.5, 1.0, 24.0, 0, 100.0, "$/MWh", "polars group-by of the day's hourly prices per hub and price type: AVG_PRICE the mean of all hours; PEAK_PRICE the mean of hours ending 7 to 22 on Monday to Friday (no holiday calendar); OFFPEAK_PRICE the mean of the other hours; MIN_PRICE, MAX_PRICE; HOURS_ABOVE counts hours with price above THRESHOLD (100, in the hub's own price unit)", "energy.power-price all price types 2026-12-02 (24 rows); energy.energy-hub 2026-12-01 (1 rows)", "2026-12-02", "energy_analytics_py 0.1.0"]
+  - id: the-optional-hub-table-is-absent-so-there-is-no-price-unit
+    source: "the engine: energy-hub is optional (the figures stand, PRICE_UNIT is empty and INPUTS says why)"
+    given: { inputs: { energy-hub: absent } }
+    request: { outputs: [ price-profile ], params: { as-of: "2026-12-02" }, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        price-profile:
+          columns: ["PROFILE_ID", "HUB_ID", "DELIVERY_DATE", "PRICE_TYPE", "HOURS", "AVG_PRICE", "PEAK_PRICE", "OFFPEAK_PRICE", "MIN_PRICE", "MAX_PRICE", "HOURS_ABOVE", "THRESHOLD", "PRICE_UNIT", "METHOD", "INPUTS", "business_date", "source"]
+          rows:
+            - ["PPF-A-20261202-DAY_AHEAD", "EHUB-A", "2026-12-02", "DAY_AHEAD", 24, 12.5, 14.5, 8.5, 1.0, 24.0, 0, 100.0, null, "polars group-by of the day's hourly prices per hub and price type: AVG_PRICE the mean of all hours; PEAK_PRICE the mean of hours ending 7 to 22 on Monday to Friday (no holiday calendar); OFFPEAK_PRICE the mean of the other hours; MIN_PRICE, MAX_PRICE; HOURS_ABOVE counts hours with price above THRESHOLD (100, in the hub's own price unit)", "energy.power-price all price types 2026-12-02 (24 rows); energy.energy-hub (not found: no price unit)", "2026-12-02", "energy_analytics_py 0.1.0"]
+  - id: no-power-price-table
+    source: "section 8.2: a table that is not there is an answer, naming it"
+    given: { inputs: { power-price: absent } }
+    request: { outputs: [ price-profile ], params: { as-of: "2026-12-02" }, visibility: all, seed: 0 }
+    expect: { status: not-found, missing: [ { input: power-price, outputs: [ price-profile ] } ] }
+  - id: a-request-without-a-business-date-is-refused-in-words
+    source: "the engine: as-of is needed (a ComputeError, PYT-4002 on a Python worker)"
+    request: { outputs: [ price-profile ], params: {}, visibility: all, seed: 0 }
+    expect: { refused: PYT-4002 }

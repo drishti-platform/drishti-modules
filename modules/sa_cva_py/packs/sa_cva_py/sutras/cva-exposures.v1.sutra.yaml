@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: cva-exposures
+version: 1
+libraries: ["core@1"]
+description: "The exposure at default, effective maturity, sector and credit quality of each netting set, as the BA-CVA reads them."
+doc:
+  summary: "The exposure at default, effective maturity, sector and credit quality of each netting set, as the BA-CVA reads them."
+  description: "The exposure at default, effective maturity, sector and credit quality of each netting set, as the BA-CVA reads them. One row per netting set and business date."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/cva-exposures/EXP-20261204-NS-001, CVAEX EXP-20261204-NS-001]
+  category: Risk
+  tags: [sa_cva_py, cva-exposures, record]
+  use-when: "You have one cva exposures (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One cva-exposures record; the page reads EXPOSURE_ID, NETTING_SET_ID, COUNTERPARTY_ID, SECTOR, CREDIT_QUALITY, EAD, EFFECTIVE_MATURITY, REPORTING_CCY and more."
+    sample-row:
+      EXPOSURE_ID: EXP-20261204-NS-001
+      NETTING_SET_ID: NS-001
+      business_date: "2026-12-04"
+      COUNTERPARTY_ID: CP001
+      SECTOR: LOCAL
+      CREDIT_QUALITY: IG
+      EAD: 7757883.39
+      EFFECTIVE_MATURITY: 4.19
+      REPORTING_CCY: CAD
+  example: CVAEX EXP-20261204-NS-001
+  see-also: [cva-sensitivities, bacva-capital]
+  keywords: [sa_cva_py, cva-exposures]
+  since: "0.1.0"
+match:
+  kind: cva-exposures
+  priority: 10
+title:
+  pill: Risk · CVA exposures
+  id: $.EXPOSURE_ID
+  with: $.COUNTERPARTY_ID
+strip:
+  - {label: Counterparty, bind: $.COUNTERPARTY_ID, emphasis: true}
+  - {label: Sector, bind: $.SECTOR}
+  - {label: Quality, bind: $.CREDIT_QUALITY}
+  - {label: EAD, bind: $.EAD, fmt: amount0}
+  - {label: Maturity, bind: $.EFFECTIVE_MATURITY, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: CVA exposures
+    columns:
+      - {label: Exposure id, bind: $.EXPOSURE_ID}
+      - {label: Netting set id, bind: $.NETTING_SET_ID}
+      - {label: Counterparty id, bind: $.COUNTERPARTY_ID}
+      - {label: Sector, bind: $.SECTOR}
+      - {label: Credit quality, bind: $.CREDIT_QUALITY}
+      - {label: Ead, bind: $.EAD}
+      - {label: Effective maturity, bind: $.EFFECTIVE_MATURITY}
+      - {label: Reporting ccy, bind: $.REPORTING_CCY}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

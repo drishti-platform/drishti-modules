@@ -81,13 +81,13 @@ connectors:
           search: true
       lake: energy
       lake-tables: "energy.energy-hub,energy.power-price,energy.power-load,energy.generation-mix,energy.gas-price,energy.gas-storage,energy.outage"
-      mode.energy-hub: effective
-      mode.power-price: effective
-      mode.power-load: effective
-      mode.generation-mix: effective
-      mode.gas-price: effective
-      mode.gas-storage: effective
-      mode.outage: effective
+      mode.energy-hub: snapshot
+      mode.power-price: snapshot
+      mode.power-load: snapshot
+      mode.generation-mix: snapshot
+      mode.gas-price: snapshot
+      mode.gas-storage: snapshot
+      mode.outage: snapshot
 lake:
   tables:
     energy.energy-hub:
@@ -112,7 +112,14 @@ lake:
       retention: 400
     energy.gas-storage:
       id: GST_ID
-      promote: [REGION, REPORT_DATE, WORKING_GAS_BCF, NET_CHANGE_BCF, FIVE_YEAR_AVG_BCF]
+      promote:
+        - REGION
+        - REPORT_DATE
+        - WORKING_GAS_BCF
+        - NET_CHANGE_BCF
+        - FIVE_YEAR_AVG_BCF
+        - FIVE_YEAR_MIN_BCF
+        - FIVE_YEAR_MAX_BCF
       retention: 400
     energy.outage:
       id: OUTAGE_ID

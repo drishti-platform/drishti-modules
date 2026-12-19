@@ -1,0 +1,50 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: sa_cva_py
+format: delta
+defaults:
+  load-mode: overwrite-dates
+tables:
+  sa_cva_py.cva-sensitivities:
+    uri: "${lake.root}/sa_cva_py/cva-sensitivities"
+    format: delta
+    contract: "cva-sensitivities@1"
+    id: SENS_ID
+    promote:
+      - COUNTERPARTY_ID
+      - NETTING_SET_ID
+      - RISK_CLASS
+      - SENS_TYPE
+      - BUCKET
+      - RISK_FACTOR
+      - SENS_SOURCE
+      - SENSITIVITY
+    retention: 400
+  sa_cva_py.cva-exposures:
+    uri: "${lake.root}/sa_cva_py/cva-exposures"
+    format: delta
+    contract: "cva-exposures@1"
+    id: EXPOSURE_ID
+    promote: [NETTING_SET_ID, COUNTERPARTY_ID, SECTOR, CREDIT_QUALITY, EAD, EFFECTIVE_MATURITY]
+    retention: 400
+  sa_cva_py.sacva-capital:
+    uri: "${lake.root}/sa_cva_py/sacva-capital"
+    format: delta
+    contract: "sacva-capital@1"
+    id: ROW_ID
+    promote: [LEVEL, RISK_CLASS, SENS_TYPE, BUCKET, K_B, S_B, CAPITAL]
+    retention: 400
+  sa_cva_py.bacva-capital:
+    uri: "${lake.root}/sa_cva_py/bacva-capital"
+    format: delta
+    contract: "bacva-capital@1"
+    id: ROW_ID
+    promote: [LEVEL, COUNTERPARTY_ID, SCVA, K_REDUCED, CAPITAL]
+    retention: 400

@@ -1,0 +1,23 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  sacva-by-bucket:
+    title: SA-CVA by risk class and bucket
+    word: SACVB
+    source: bi.sacva_capital
+    view: sacva-by-bucket-default
+    views:
+      - id: sacva-by-bucket-default
+        name: SA-CVA by risk class and bucket
+        detail: K_b and S_b of every bucket
+        rows: [RISK_CLASS, BUCKET]
+        columns: []
+        values:
+          - {measure: K_b, as: K_b}

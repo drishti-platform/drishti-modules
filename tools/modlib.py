@@ -76,9 +76,11 @@ def root_pom(pin: str, ids: list[str]) -> str:
 """
 
 
-def module_pom(mid: str, ver: str, java: bool) -> str:
-    art = f"{mid}-module" if java else mid
-    mods = f"\n  <modules>\n    <module>java/{mid}</module>\n  </modules>" if java else ""
+def module_pom(mid: str, ver: str, java: bool, engines: bool = False) -> str:
+    """A module with a java/ part or an engine project (engines/<id>/, an engine JAR) is an aggregator of that project, which packs the module with its jar."""
+    child = java or engines
+    art = f"{mid}-module" if child else mid
+    mods = f"\n  <modules>\n    <module>{'java' if java else 'engines'}/{mid}</module>\n  </modules>" if child else ""
     # a module with no java/ part packs the module folder itself and the packer gets no jar option: the pom says so (the framework's default execution passes --jar)
     content = """
   <properties><drishti.dmod.source>${project.basedir}</drishti.dmod.source></properties>
@@ -88,7 +90,7 @@ def module_pom(mid: str, ver: str, java: bool) -> str:
       <argument>-jar</argument><argument>${drishti.server.jar}</argument><argument>module</argument><argument>pack</argument>
       <argument>${drishti.dmod.source}</argument><argument>--out</argument><argument>${project.build.directory}/dmod</argument>
     </arguments></configuration></execution></executions>
-  </plugin></plugins></build>""" if not java else ""
+  </plugin></plugins></build>""" if not child else ""
     return XML_HEADER + f"""{PROJECT}
   <modelVersion>4.0.0</modelVersion>
   <parent><groupId>com.ash.drishtiplatform.modules</groupId><artifactId>drishti-modules-parent</artifactId><version>1</version><relativePath>../../pom.xml</relativePath></parent>
@@ -111,7 +113,8 @@ def write_poms(mid: str, ver: str, base: Path | None = None) -> None:
     """Writes the module's poms; the root pom too, when the module is one of this repository's modules/ (not for an example elsewhere)."""
     base = base or MODULES / mid
     java = (base / "java").is_dir()
-    (base / "pom.xml").write_text(module_pom(mid, ver, java), encoding="utf-8")
+    engines = (base / "engines" / mid / "pom.xml").is_file()          # its own pom (the engine JAR's build, hand-kept), never rewritten here
+    (base / "pom.xml").write_text(module_pom(mid, ver, java, engines), encoding="utf-8")
     if java:
         (base / "java" / mid / "pom.xml").write_text(java_pom(mid, ver), encoding="utf-8")
     if base.parent == MODULES:

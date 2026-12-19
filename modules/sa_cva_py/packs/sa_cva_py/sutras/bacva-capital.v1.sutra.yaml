@@ -1,0 +1,67 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: bacva-capital
+version: 1
+libraries: ["core@1"]
+description: "The reduced BA-CVA capital of one business date under OSFI CAR 2027 Chapter 8: each counterparty's stand-alone CVA and the total."
+doc:
+  summary: "The reduced BA-CVA capital of one business date under OSFI CAR 2027 Chapter 8: each counterparty's stand-alone CVA and the total."
+  description: "The reduced BA-CVA capital of one business date under OSFI CAR 2027 Chapter 8: each counterparty's stand-alone CVA and the total. The total and one row per counterparty."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/bacva-capital/BACVA-20261204-TOTAL, BACVA BACVA-20261204-TOTAL]
+  category: Risk
+  tags: [sa_cva_py, bacva-capital, record]
+  use-when: "You have one ba-cva capital (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One bacva-capital record; the page reads ROW_ID, LEVEL, COUNTERPARTY_ID, SCVA, K_REDUCED, CAPITAL, PARAMS_VERSION and more."
+    sample-row:
+      ROW_ID: BACVA-20261204-TOTAL
+      business_date: "2026-12-04"
+      LEVEL: TOTAL
+      COUNTERPARTY_ID: null
+      SCVA: 169283345.362719
+      K_REDUCED: 90596208.26064342
+      CAPITAL: 58887535.369418226
+      PARAMS_VERSION: 1
+  example: BACVA BACVA-20261204-TOTAL
+  see-also: [sacva-capital, cva-exposures]
+  keywords: [sa_cva_py, bacva-capital]
+  since: "0.1.0"
+match:
+  kind: bacva-capital
+  priority: 10
+title:
+  pill: Risk · BA-CVA capital
+  id: $.ROW_ID
+  with: $.LEVEL
+strip:
+  - {label: Level, bind: $.LEVEL, emphasis: true}
+  - {label: Counterparty, bind: $.COUNTERPARTY_ID}
+  - {label: SCVA, bind: $.SCVA, fmt: amount2}
+  - {label: Capital, bind: $.CAPITAL, fmt: amount2}
+panels:
+  - id: detail
+    kind: kv
+    title: BA-CVA capital
+    columns:
+      - {label: Row id, bind: $.ROW_ID}
+      - {label: Level, bind: $.LEVEL}
+      - {label: Counterparty id, bind: $.COUNTERPARTY_ID}
+      - {label: Scva, bind: $.SCVA}
+      - {label: K reduced, bind: $.K_REDUCED}
+      - {label: Capital, bind: $.CAPITAL}
+      - {label: Params version, bind: $.PARAMS_VERSION}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

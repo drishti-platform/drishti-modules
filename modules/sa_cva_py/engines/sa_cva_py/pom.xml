@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Project Drishti · Any data. Any domain. One grammar.
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. PROPRIETARY AND CONFIDENTIAL. See the LICENSE file.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.ash.drishtiplatform.modules</groupId>
+  <artifactId>sa_cva_py-engines</artifactId>
+  <version>0.1.0</version>
+  <name>sa_cva_py: SAMPLE, SA-CVA and BA-CVA as two engines on the worker shell (one engine JAR)</name>
+  <description>The module's two engines as ONE engine JAR for lib/engines: the generated classes (tools/refresh_engines.py), the engines-worker shell and the worker package bundled, the module's Python package and its parameter file under engine-code/. The module writes no Java of its own.</description>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <engine.version>0.11.0</engine.version>
+    <engines.version>0.4.0</engines.version>
+    <drishti.tools.version>1.2.0</drishti.tools.version>
+  </properties>
+  <dependencyManagement>
+    <dependencies>
+      <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>drishti-api-bom</artifactId><version>${engine.version}</version><type>pom</type><scope>import</scope></dependency>
+      <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-bom</artifactId><version>${drishti.tools.version}</version><type>pom</type><scope>import</scope></dependency>
+      <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.12.2</version></dependency>
+      <dependency><groupId>org.assertj</groupId><artifactId>assertj-core</artifactId><version>3.27.7</version></dependency>
+    </dependencies>
+  </dependencyManagement>
+  <dependencies>
+    <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-api</artifactId><scope>provided</scope></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-xlsx</artifactId><scope>provided</scope></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.engines</groupId><artifactId>engines-worker</artifactId><version>${engines.version}</version></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.engines</groupId><artifactId>engines-python</artifactId><version>${engines.version}</version><classifier>worker</classifier></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-host</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>engine-tck</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>org.assertj</groupId><artifactId>assertj-core</artifactId><scope>test</scope></dependency>
+  </dependencies>
+  <build>
+    <resources>
+      <resource><directory>src/main/resources</directory></resource>
+      <!-- the module's Python package, laid under engine-code/ (its index.txt is generated beside it) -->
+      <resource><directory>../../python</directory><targetPath>engine-code</targetPath><includes><include>sa_cva/**/*.py</include></includes></resource>
+      <!-- the parameter file, the one source in the pack, beside the package (sa_cva/params.py looks there first) -->
+      <resource><directory>../../packs/sa_cva_py/config</directory><targetPath>engine-code/sa_cva</targetPath><includes><include>sacva-parameters.yaml</include></includes></resource>
+    </resources>
+    <plugins>
+      <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
+      <plugin><artifactId>maven-resources-plugin</artifactId><version>3.3.1</version></plugin>
+      <plugin><artifactId>maven-jar-plugin</artifactId><version>3.4.2</version><configuration><archive><manifestEntries><Engine-Api>0.1.3</Engine-Api></manifestEntries></archive></configuration></plugin>
+      <plugin>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.6.0</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals><goal>shade</goal></goals>
+            <configuration>
+              <createDependencyReducedPom>false</createDependencyReducedPom>
+              <artifactSet><includes>
+                <include>com.ash.drishtiplatform.engines:engines-worker</include>
+                <include>com.ash.drishtiplatform.engines:engines-python</include>
+              </includes></artifactSet>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <!-- a run from source: the packaged JAR is copied to the module's engines/ as module.yaml names it (git-ignored, as java/*.jar); a packed module gets it from the packer, given the JAR -->
+        <artifactId>maven-antrun-plugin</artifactId>
+        <version>3.1.0</version>
+        <executions><execution>
+          <id>engine-jar-to-module</id><phase>package</phase><goals><goal>run</goal></goals>
+          <configuration><target><copy file="${project.build.directory}/${project.build.finalName}.jar" tofile="${project.basedir}/../sa_cva_py.jar" overwrite="true"/></target></configuration>
+        </execution></executions>
+      </plugin>
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.2</version>
+        <configuration><argLine>-Djava.io.tmpdir=${project.build.directory}/tmp</argLine></configuration>
+      </plugin>
+      <plugin>
+        <!-- the kit on the packaged JAR, as a host meets it -->
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <version>3.5.2</version>
+        <executions><execution><goals><goal>integration-test</goal><goal>verify</goal></goals></execution></executions>
+        <configuration>
+          <tempDir>tmp</tempDir>
+          <argLine>--add-opens=java.base/java.nio=ALL-UNNAMED -Djava.io.tmpdir=${project.build.directory}/tmp</argLine>
+          <systemPropertyVariables>
+            <engine.jar>${project.build.directory}/${project.build.finalName}.jar</engine.jar>
+            <engine.cases>${project.basedir}/tck/cases</engine.cases>
+            <engine.kit.out>${project.build.directory}/kit</engine.kit.out>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+  <profiles>
+    <profile>
+      <!-- the module package (the packer, with the JAR given): with drishti.home=<install> and drishti.server.version=<its server jar version> given as -D properties, as every module's build (the packer and the conformance run are the install's server jar);
+           the JAR is named in module.yaml engines.jars and the packer places it in engines/. Without it, the build is the engine JAR and its kit only. -->
+      <id>dmod</id>
+      <activation><property><name>drishti.home</name></property></activation>
+      <properties>
+        <drishti.java>${java.home}/bin/java</drishti.java>
+        <drishti.server.version>unset-pass--Ddrishti.server.version</drishti.server.version>
+        <drishti.server.jar>${drishti.home}/lib/drishti-server-${drishti.server.version}-exec.jar</drishti.server.jar>
+        <drishti.modules.path>${project.basedir}/../../../../target/dmod,${drishti.home}/modules</drishti.modules.path>
+      </properties>
+      <build><plugins><plugin>
+        <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.6.3</version>
+        <configuration><executable>${drishti.java}</executable><environmentVariables><DRISHTI_HOME>${drishti.home}</DRISHTI_HOME></environmentVariables></configuration>
+        <executions>
+          <execution>
+            <id>drishti-assemble</id><phase>package</phase><goals><goal>exec</goal></goals>
+            <configuration><arguments>
+              <argument>-jar</argument><argument>${drishti.server.jar}</argument><argument>module</argument><argument>pack</argument>
+              <argument>${project.basedir}/../..</argument><argument>--jar</argument><argument>${project.build.directory}/${project.build.finalName}.jar</argument>
+              <argument>--out</argument><argument>${project.build.directory}/dmod</argument>
+            </arguments></configuration>
+          </execution>
+          <execution>
+            <id>drishti-conformance</id><phase>verify</phase><goals><goal>exec</goal></goals>
+            <configuration><arguments>
+              <argument>-jar</argument><argument>${drishti.server.jar}</argument><argument>module</argument><argument>verify</argument>
+              <argument>${project.build.directory}/dmod/sa_cva_py-0.1.0.dmod</argument><argument>--conformance</argument>
+              <argument>--project</argument><argument>${project.basedir}/../..</argument>
+              <argument>--modules-path</argument><argument>${drishti.modules.path}</argument>
+            </arguments></configuration>
+          </execution>
+        </executions>
+      </plugin></plugins></build>
+    </profile>
+  </profiles>
+</project>

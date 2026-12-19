@@ -1,0 +1,78 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: cva-exposures
+mnemonic: CVAEX
+pack: sa_cva_py
+version: "1.0"
+class: fundamental
+status: active
+title: CVA exposures
+description: "The exposure at default, effective maturity, sector and credit quality of each netting set, as the BA-CVA reads them."
+source: "SAMPLE: supplied by the bank's CVA model (inputs) or computed by the sa_cva_py engines under OSFI CAR 2027 Chapter 8 (capital); synthetic data"
+grain: One row per netting set and business date.
+key: [EXPOSURE_ID]
+id-pattern: [^EXP-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: "daily, supplied by the counterparty-credit-risk calculation"
+binding-hint:
+  lake-table: sa_cva_py.cva-exposures
+  partition: [business_date]
+  test-data: [data/testdata/sa_cva_py/cva-exposures]
+fields:
+  - {name: EXPOSURE_ID, type: id, presence: required, description: EXP- + date + netting set (^EXP-), example: EXP-20261204-NS-001, pattern: ^EXP-}
+  - {name: NETTING_SET_ID, type: id, presence: required, description: the netting set}
+  - {name: COUNTERPARTY_ID, type: id, presence: required, description: its counterparty}
+  - name: SECTOR
+    type: text
+    presence: required
+    description: "SOV, LOCAL, FIN, BASIC, CONSUMER, TECH, HEALTH, OTHER (the sector groups of OSFI Table 1)"
+    example: FIN
+    enum: [SOV, LOCAL, FIN, BASIC, CONSUMER, TECH, HEALTH, OTHER]
+  - name: CREDIT_QUALITY
+    type: text
+    presence: required
+    description: IG or HY_NR (high yield and not rated together)
+    example: IG
+    enum: [IG, HY_NR]
+  - {name: EAD, type: amount, presence: required, description: "the netting set's exposure at default, as computed for counterparty credit risk capital"}
+  - {name: EFFECTIVE_MATURITY, type: amount, presence: required, description: "the effective maturity in years, without the five-year cap"}
+  - {name: REPORTING_CCY, type: text, presence: required, description: the reporting currency of EAD}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields:
+      - EXPOSURE_ID
+      - NETTING_SET_ID
+      - COUNTERPARTY_ID
+      - SECTOR
+      - CREDIT_QUALITY
+      - EAD
+      - EFFECTIVE_MATURITY
+      - REPORTING_CCY
+      - business_date
+      - source
+  - rule: unique
+    key: [EXPOSURE_ID]
+    per: business_date
+  - {rule: pattern, field: EXPOSURE_ID, pattern: ^EXP-}
+  - rule: enum
+    field: SECTOR
+    values: [SOV, LOCAL, FIN, BASIC, CONSUMER, TECH, HEALTH, OTHER]
+  - rule: enum
+    field: CREDIT_QUALITY
+    values: [IG, HY_NR]
+  - {rule: range, field: EAD, min: 0}
+  - {rule: range, field: EFFECTIVE_MATURITY, min: 0}
+notes: []
+review: []

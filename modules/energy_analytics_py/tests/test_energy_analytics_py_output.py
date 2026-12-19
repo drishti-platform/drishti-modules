@@ -92,13 +92,13 @@ def test_registry_agrees_with_contracts_and_lake_form():
         assert set(registry.PROMOTE[kind]) <= set(names)
 
 
-def test_the_manifests_python_section_names_the_engines_and_the_host_libraries():
+def test_the_manifests_python_section_names_the_host_libraries_and_the_engine_jar():
     m = yaml.safe_load((MODULE / "module.yaml").read_text(encoding="utf-8"))
     py = m["python"]
     assert py["version"] == "3.11" and py["path"] == ["python"]
     assert set(py["host-requires"]) == {"numpy", "pandas", "polars", "scipy"}      # no deltalake, no pyarrow, no loader: the kernel moves the frames
-    assert py["engines"] == [f"energy_analytics.engines:{e.__name__}" for e in engines.ENGINES]
-    assert py["pool"]["threads"] == 2 and m["resources"]["memory-mb"] == 1024
+    assert "engines" not in py and "pool" not in py and m["engines"] == {"jars": ["energy_analytics_py.jar"]}      # the engines are one JAR, never the old pool form
+    assert m["resources"]["memory-mb"] == 1024
     assert not (MODULE / "python" / "module-python.yaml").exists() and not (MODULE / "python" / "requirements.txt").exists()
     assert dict(cli.host_requires()) == py["host-requires"]
 
