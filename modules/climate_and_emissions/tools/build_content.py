@@ -459,6 +459,14 @@ resources:
   memory-mb: 32
 ''',
     'packs/climate_and_emissions/config/about.yaml': '''about: "Emissions by country, sector and facility, hazard indicators by place, and the corporate and financed emissions a customer supplies (shown as supplied; nothing is modelled)"
+intro:
+  refresh: tools/generate_data.py
+  sources:
+    - {name: Synthetic generator (tools/generate_data.py), licence: Proprietary (part of Drishti); fictitious figures, internal-only: false, used-for: every committed test file}
+    - {name: "EDGAR, Climate TRACE and hazard indices (refresh scripts planned)", licence: "attribution or CC BY 4.0 as the owner understands it; re-checked before any data is committed", internal-only: true, used-for: "emission-country, emission-asset and hazard-zone"}
+  sections:
+    What it is: "Emissions by country, sector and facility, hazard indicators by place, and the corporate and financed emissions a customer supplies (shown as supplied; nothing is modelled)"
+    Data sources and licences: "The committed test data is synthetic, from a seeded generator. The public sources are one planned refresh script each and are never combined; their terms are re-checked before any data is committed."
 ''',
     'packs/climate_and_emissions/contracts/corporate-emission.contract.yaml': '''# Data contract of the corporate-emission kind (command CLCO).
 kind: corporate-emission

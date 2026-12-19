@@ -11,6 +11,7 @@ README (front matter, contributions, commands), GUIDE, DATA_GUIDE (the field tab
 from __future__ import annotations
 
 import json
+import re
 
 import functions_doc as fd
 
@@ -58,8 +59,13 @@ def _cli_names(S):
     return ["kinds", "lookup", "build", "verify", "tally"] + (S.get("cli_extra") or {}).get("names", [])
 
 
+def _plain(text: str) -> str:
+    """A front-matter value: plain when YAML reads it back as the same text, else double-quoted (a colon and a space makes a plain value invalid)."""
+    return json.dumps(text, ensure_ascii=False) if re.search(r': |\s#|^[^\w(]|\s$|"', text) else text
+
+
 def _frontmatter(S):
-    return f"---\nmodule: {S['id']}\ntitle: {S['title']}\ndomain: {S['domain']}\nversion: {S['version']}\nsummary: {S['about']}\n---\n"
+    return f"---\nmodule: {S['id']}\ntitle: {S['title']}\ndomain: {S['domain']}\nversion: {S['version']}\nsummary: {_plain(S['about'])}\n---\n"
 
 
 def _sens(S):

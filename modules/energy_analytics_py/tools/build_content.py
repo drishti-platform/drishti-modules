@@ -156,6 +156,8 @@ S = {
                           ("Versus band average (Bcf)", "sum(storage.VS_BAND_AVG_BCF)", "amount0", "Working gas minus the band average.")]}]},
 }
 
+MODULE_EXTRA = 'python:\n  version: "3.11"                                  # the least Python on the node\n  path: [python]\n  host-requires:                                   # the node\'s own Python must have these (never installed by Drishti; the PY refusal prints the command)\n    numpy: ">=2.0"\n    pandas: ">=2.2"\n    polars: ">=2.1"\n    scipy: ">=1.13"\nengines:\n  jars: [energy_analytics_py.jar]                   # the seven engines are ONE engine JAR (engines/energy_analytics_py/ builds it); each one\'s settings are engines/<id>.yaml\nfeeds:\n  refresh:                                         # the old sidecar\'s `30 6 * * *`: the kernel recomputes the seven kinds at this time\n    schedule: {at: "06:30", days: daily}\n    kinds: all\n'
+
 NEEDS = ["energy-hub", "power-price", "power-load", "generation-mix", "gas-storage"]
 
 if __name__ == "__main__":
@@ -167,6 +169,11 @@ if __name__ == "__main__":
     modgen.put(MODULE / "data" / "needs.yaml", "# What the module reads: kinds and contract ranges of the energy_markets module, never where they live (the site binds them).\n"
                + modgen.dump({"needs": [{"kind": k, "contract": ">=1.0 <2", "required": True} for k in NEEDS]}))
     cli_file.write_text(cli_text, encoding="utf-8")
+    mf = MODULE / "module.yaml"                                  # the engines run on the engine host: the manifest names the Python package, the engine JAR and the daily recompute
+    text = mf.read_text(encoding="utf-8")
+    text = text.replace("\ncli:", "\n" + MODULE_EXTRA + "cli:", 1) if "\npython:" not in text else text
+    text = text.replace("  memory-mb: 64", "  memory-mb: 1024                                  # the worker's own limit (was the sidecar's limits.memory-mb)")
+    mf.write_text(text, encoding="utf-8")
     import functions_doc
     functions_doc.sync(S["id"], modgen.catalogue(S, MODULE))     # the commands of the hand-written CLI, not the template's
     functions_doc.run([S["id"]], check=False)

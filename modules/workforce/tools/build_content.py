@@ -415,6 +415,13 @@ resources:
   memory-mb: 32
 ''',
     'packs/workforce/config/about.yaml': '''about: "Headcount, organisation, joiners and leavers, absence and pay bands as aggregations of supplied counts; synthetic data only, no personal details"
+intro:
+  refresh: tools/generate_data.py
+  sources:
+    - {name: Synthetic generator (tools/generate_data.py), licence: Proprietary (part of Drishti); fictitious figures and names, internal-only: false, used-for: every committed test file}
+  sections:
+    What it is: "Headcount, organisation, joiners and leavers, absence and pay bands as aggregations of supplied counts; synthetic data only, no personal details"
+    Data sources and licences: "There is no public source and no refresh script. The committed test data is synthetic, from a seeded generator; a site supplies its own data."
 ''',
     'packs/workforce/contracts/absence.contract.yaml': '''# Data contract of the absence kind (command WFAB).
 kind: absence
