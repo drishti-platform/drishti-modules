@@ -104,7 +104,7 @@ says what it holds. Examples: [geography](modules/geography/README.md) (the join
 
 There is no Java reactor to import at the root: open the repository root in **PyCharm** (the generators, guards and tests are Python; pick the interpreter you
 installed `pyyaml` and `pytest` into, and run `pytest` from the root with the checked-in `pytest.ini`), and open `modules/<id>/java/<id>/pom.xml` in
-**IntelliJ IDEA** (JDK 21) for a Java module's code. The Maven build of a module needs the Drishti SDK repository of an install, so build and check
+**IntelliJ IDEA** (JDK 25) for a Java module's code. The Maven build of a module needs the Drishti SDK repository of an install, so build and check
 through `tools/conformance.py` (above), not by importing the root pom. VS Code: open the folder; the Python and Java extension packs read the same files.
 There are no checked-in run configurations.
 

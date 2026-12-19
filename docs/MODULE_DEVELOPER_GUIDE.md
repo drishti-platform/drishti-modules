@@ -81,7 +81,7 @@ Nothing here is installed for you: the setup tools check and print the command, 
 
 | You need | Detail |
 |---|---|
-| **JDK 21** | Maven runs the framework's packer and verifier with *the Java that runs Maven*, so run Maven on a JDK 21 (`JAVA_HOME`); the parent compiles with `release 21`. |
+| **JDK 25** | Maven runs the framework's packer and verifier with *the Java that runs Maven*, so run Maven on a JDK 25 (`JAVA_HOME`); the parent compiles with `release 21`. |
 | **The Module SDK** | A folder `<Drishti home>/sdk/` made from a framework checkout or release: `python3 tools/drishti.py build sdk` (options `--java-home DIR`, `--offline`, `--dry-run`). It holds `repo/` (a Maven file repository: the kernel API, `drishti-module-parent`, the archetype), `settings.xml` (that repository by absolute path) and `schemas/`. Maven runs `package`, never `install`. |
 | **The server jar** | `<Drishti home>/lib/drishti-server-<version>-exec.jar`: the packer and the verifier are its `module` command. Version = the SDK's version. |
 | **`sdk.pin`** | One line in this repository (the file holds the value): the SDK version every module here builds against. A module's `pom.xml` names `drishti-module-parent` at exactly this version. A module of your own repository pins its own. |
@@ -95,7 +95,7 @@ Check the toolchain (verified against `KERNEL_AND_MODULES.md` section 8.1 and `D
 the version named in `sdk.pin` were used in the run for this guide):
 
 ```bash
-export JAVA_HOME=<JDK 21 folder>
+export JAVA_HOME=<JDK 25 folder>
 export MAVEN_OPTS="-Dmaven.repo.local=<your own Maven repository folder>"
 export DRISHTI_HOME=<Drishti home>          # the folder with lib/ and sdk/
 ls $DRISHTI_HOME/lib/drishti-server-*-exec.jar $DRISHTI_HOME/sdk/settings.xml
@@ -436,7 +436,7 @@ version of `sdk.pin`), and it holds only the id and the version (`<packaging>pom
 From the module's folder (the repository's shape: the module pom's parent is `../../pom.xml`):
 
 ```bash
-export JAVA_HOME=<JDK 21 folder>  MAVEN_OPTS="-Dmaven.repo.local=<your own Maven repository folder>"
+export JAVA_HOME=<JDK 25 folder>  MAVEN_OPTS="-Dmaven.repo.local=<your own Maven repository folder>"
 mvn -B -f modules/<id>/pom.xml -s <Drishti home>/sdk/settings.xml verify -Ddrishti.home=<Drishti home>
 # result: modules/<id>/target/dmod/<id>-<version>.dmod, then one line per check: "C1 No kernel internals: passed" ... C18
 ```

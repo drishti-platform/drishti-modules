@@ -11,7 +11,7 @@
   <name>sa_cva_py: SAMPLE, SA-CVA and BA-CVA as two engines on the worker shell (one engine JAR)</name>
   <description>The module's two engines as ONE engine JAR for lib/engines: the generated classes (tools/refresh_engines.py), the engines-worker shell and the worker package bundled, the module's Python package and its parameter file under engine-code/. The module writes no Java of its own.</description>
   <properties>
-    <maven.compiler.release>21</maven.compiler.release>
+    <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <engine.version>0.11.0</engine.version>
     <engines.version>0.4.0</engines.version>
@@ -21,7 +21,7 @@
     <dependencies>
       <dependency><groupId>com.ash.drishtiplatform.api.engine</groupId><artifactId>drishti-api-bom</artifactId><version>${engine.version}</version><type>pom</type><scope>import</scope></dependency>
       <dependency><groupId>com.ash.drishtiplatform.tools</groupId><artifactId>tools-bom</artifactId><version>${drishti.tools.version}</version><type>pom</type><scope>import</scope></dependency>
-      <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.12.2</version></dependency>
+      <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.14.5</version></dependency>
       <dependency><groupId>org.assertj</groupId><artifactId>assertj-core</artifactId><version>3.27.7</version></dependency>
     </dependencies>
   </dependencyManagement>
@@ -44,12 +44,12 @@
       <resource><directory>../../packs/sa_cva_py/config</directory><targetPath>engine-code/sa_cva</targetPath><includes><include>sacva-parameters.yaml</include></includes></resource>
     </resources>
     <plugins>
-      <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>
-      <plugin><artifactId>maven-resources-plugin</artifactId><version>3.3.1</version></plugin>
-      <plugin><artifactId>maven-jar-plugin</artifactId><version>3.4.2</version><configuration><archive><manifestEntries><Engine-Api>0.1.3</Engine-Api></manifestEntries></archive></configuration></plugin>
+      <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin>
+      <plugin><artifactId>maven-resources-plugin</artifactId><version>3.5.0</version></plugin>
+      <plugin><artifactId>maven-jar-plugin</artifactId><version>3.5.1</version><configuration><archive><manifestEntries><Engine-Api>0.1.3</Engine-Api></manifestEntries></archive></configuration></plugin>
       <plugin>
         <artifactId>maven-shade-plugin</artifactId>
-        <version>3.6.0</version>
+        <version>3.6.2</version>
         <executions>
           <execution>
             <phase>package</phase>
@@ -75,17 +75,17 @@
       </plugin>
       <plugin>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.5.2</version>
-        <configuration><argLine>-Djava.io.tmpdir=${project.build.directory}/tmp</argLine></configuration>
+        <version>3.7.0</version>
+        <configuration><argLine>--enable-native-access=ALL-UNNAMED -Djava.io.tmpdir=${project.build.directory}/tmp</argLine></configuration>
       </plugin>
       <plugin>
         <!-- the kit on the packaged JAR, as a host meets it -->
         <artifactId>maven-failsafe-plugin</artifactId>
-        <version>3.5.2</version>
+        <version>3.7.0</version>
         <executions><execution><goals><goal>integration-test</goal><goal>verify</goal></goals></execution></executions>
         <configuration>
           <tempDir>tmp</tempDir>
-          <argLine>--add-opens=java.base/java.nio=ALL-UNNAMED -Djava.io.tmpdir=${project.build.directory}/tmp</argLine>
+          <argLine>--add-opens=java.base/java.nio=ALL-UNNAMED --enable-native-access=ALL-UNNAMED -Djava.io.tmpdir=${project.build.directory}/tmp</argLine>
           <systemPropertyVariables>
             <engine.jar>${project.build.directory}/${project.build.finalName}.jar</engine.jar>
             <engine.cases>${project.basedir}/tck/cases</engine.cases>
@@ -108,7 +108,7 @@
         <drishti.modules.path>${project.basedir}/../../../../target/dmod,${drishti.home}/modules</drishti.modules.path>
       </properties>
       <build><plugins><plugin>
-        <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.6.3</version>
+        <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.8.0</version>
         <configuration><executable>${drishti.java}</executable><environmentVariables><DRISHTI_HOME>${drishti.home}</DRISHTI_HOME></environmentVariables></configuration>
         <executions>
           <execution>

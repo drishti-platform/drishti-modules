@@ -18,8 +18,8 @@ summary: "Create, check and deploy a Drishti module in ten steps, each linking t
 Ten steps from nothing to a module in an install. The reasons, the options and the errors are in the [Module Developer Guide](MODULE_DEVELOPER_GUIDE.md).
 Steps 1 to 6 run today for the example `book_library`; step 7 (the Maven build) was run before the folder standard and is queued for the next drill (guide section 16.3); steps 8 to 10 are verified against the framework's guides and are to be walked on a server. The layout is the [folder standard](MODULE_STANDARD.md).
 
-1. **Prepare** JDK 21, Maven with your own repository folder, the SDK folder `<Drishti home>/sdk` and `lib/drishti-server-<version>-exec.jar`, and the version in `sdk.pin`.
-   `export JAVA_HOME=<JDK 21>  MAVEN_OPTS="-Dmaven.repo.local=<your Maven repository>"` ([chapter 2](MODULE_DEVELOPER_GUIDE.md#2-prepare-your-environment)).
+1. **Prepare** JDK 25, Maven with your own repository folder, the SDK folder `<Drishti home>/sdk` and `lib/drishti-server-<version>-exec.jar`, and the version in `sdk.pin`.
+   `export JAVA_HOME=<JDK 25>  MAVEN_OPTS="-Dmaven.repo.local=<your Maven repository>"` ([chapter 2](MODULE_DEVELOPER_GUIDE.md#2-prepare-your-environment)).
 2. **Name it**: lower case letters, digits and underscores, at least one letter (`book_library`; a Python module ends in `_py`); unique words and id prefixes ([chapter 3](MODULE_DEVELOPER_GUIDE.md#3-naming)).
 3. **Copy the example**: `cp -r examples/book_library modules/<your_id>` and rename the id inside, or start from the archetype, or by hand ([chapter 4](MODULE_DEVELOPER_GUIDE.md#4-create-a-module)).
 4. **Describe your data**: edit `tools/build_content.py` (kinds as field tables, words, presets, models, glossary) and `tools/generate_data.py` ([chapters 5 to 8](MODULE_DEVELOPER_GUIDE.md#5-data)).
