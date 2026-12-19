@@ -27,7 +27,8 @@ def kind(label, desc, grain, idp, ex_id, ex_text, strip, form, badge, see, mnemo
     return {"label": label, "description": desc, "grain": grain, "id_pattern": [idp], "example_id": ex_id, "example_text": ex_text, "strip": strip, "form": form,
             "badge": badge, "see_also": see, "enums": enums or {}, "ranges": ranges or {}, "links": links or {}, "due": due, "name_field": name_field,
             "examples": examples or {}, "review": review or [], "source": SRC, "dated_by": "business_date", "frequency": "daily", "retention": 400,
-            "mnemonic": mnemonic, "id_field": id_field, "key": key, "promote": promote, "patterns": {id_field: idp}}
+            "mnemonic": mnemonic, "id_field": id_field, "key": key, "promote": promote, "patterns": {id_field: idp},
+            "mode": "snapshot"}                   # one row a key a business day (a day replaced whole): the lake reads it as columns, which the engines that read it need
 
 
 QUALITY = ["IG", "HY_NR"]
@@ -40,7 +41,8 @@ K = {
         [("SENS_ID", "Sensitivity id", "id", "Identity"), ("NETTING_SET_ID", "Netting set", "id", "Identity"), ("RISK_CLASS", "Risk class", "enum", "Factor"),
          ("RISK_FACTOR", "Factor", "text", "Factor"), ("SENSITIVITY", "Sensitivity", "number", "Amount")],
         "fmt($.SENSITIVITY, 'amount2') + ' ' + $.RISK_CLASS + ' ' + $.RISK_FACTOR", ["cva-exposures", "sacva-capital"], "CVASN", "SENS_ID",
-        ["SENS_ID"], ["COUNTERPARTY_ID", "NETTING_SET_ID", "RISK_CLASS", "SENS_TYPE", "BUCKET", "RISK_FACTOR", "SENS_SOURCE", "SENSITIVITY"],
+        ["SENS_ID"], ["COUNTERPARTY_ID", "NETTING_SET_ID", "RISK_CLASS", "SENS_TYPE", "BUCKET", "RISK_FACTOR", "SENS_SOURCE", "SENSITIVITY",
+         "REFERENCE_NAME", "CREDIT_QUALITY"],                                  # every column the engines read is promoted: the host hands the engines columns
         enums={"RISK_CLASS": ["IR", "FX", "CCS"], "SENS_TYPE": ["DELTA", "VEGA"], "SENS_SOURCE": ["CVA", "HEDGE"], "CREDIT_QUALITY": QUALITY},
         name_field="COUNTERPARTY_ID", examples={"SENS_ID": "SNS-20261204-00001", "RISK_CLASS": "IR", "SENS_TYPE": "DELTA", "SENS_SOURCE": "CVA"},
         due="daily, supplied by the CVA model", review=["supplied, never priced here: a sensitivity is the CVA model's answer"]),
@@ -95,6 +97,18 @@ S = {
                  ("Bucket capital K_b", "The square root of the weighted sensitivities squared and cross-multiplied by their correlations, plus one percent of the hedges' own squares.", ["K_b"], "SACVA"),
                  ("EAD", "Exposure at default of a netting set, as computed for counterparty credit risk capital.", [], "CVAEX")],
     "kinds": K,
+    # the SA-CVA Playground: a composed page (console/templates) whose numbers the engines' Playground outputs compute; the console reaches the engines
+    # through the module's API proxy (prefix engines: /m/sa_cva_py/api/<engine>/output is the engine host's /api/v1/engines/<engine>/output)
+    "pages": [{"id": "play", "path": "/play", "page": "sa_cva_py_playground.html", "word": "CVAPLAY", "title": "SA-CVA Playground", "icon": "calculator",
+               "desc": "Edit a small book of CVA sensitivities and hedges (1 to 50 rows) and see the SA-CVA capital recomputed on the server: bucket by bucket, "
+                       "the cap, the hedge term, each class's waterfall, every parameter with its OSFI paragraph, and the explanation step by step."}],
+    "api": {"prefix": "engines", "proxy": ["POST /sa-cva-sacva/output", "POST /sa-cva-bacva/output"]},
+    # the engine host answers a table's rows as lists in the order of its columns: row 102 is the TOTAL, columns 28, 29 and 33 its CAPITAL,
+    # CAPITAL_UNHEDGED and BUCKETS_CAPPED (python/sa_cva/playground.py SACVA_COLUMNS; tests/test_sa_cva_py_playground.py holds the two together)
+    "acceptance": [{"name": "SA-CVA Playground demo book", "get": "/api/v1/engines/sa-cva-sacva/outputs/sacva-playground?book-from=demo", "via": "server",
+                    "expect": [{"field": "tables.0.rows.102.28", "label": "SA-CVA capital", "equals": 59698.15},
+                               {"field": "tables.0.rows.102.29", "label": "without the hedges", "equals": 93987.46},
+                               {"field": "tables.0.rows.102.33", "label": "buckets capped", "equals": 4}]}],
     "bi": {"tables": [
         {"name": "sacva_capital", "title": "SA-CVA capital", "description": "SA-CVA capital by level, class and bucket.", "kind": "sacva-capital",
          "columns": [("LEVEL", "string", None), ("RISK_CLASS", "string", None), ("SENS_TYPE", "string", None), ("BUCKET", "string", None), ("K_B", "decimal", "amount2"),
@@ -112,12 +126,13 @@ S = {
 if __name__ == "__main__":
     pin = (REPO / "sdk.pin").read_text(encoding="utf-8").strip()
     modgen.generate(S, MODULE, MODULE / "docs" / "DATA_GUIDE.md", pin)
+    JARS_NOTE = "                              # the two engines are ONE engine JAR (engines/sa_cva_py/ builds it); each one's settings are engines/<id>.yaml"
     mf = MODULE / "module.yaml"                                     # the engines run on the engine host (engines/ builds their JAR): the manifest names the package path and the JAR
     text = mf.read_text(encoding="utf-8")
     if "\npython:" not in text:
         text = text.replace("\ncli:", '\npython:\n  version: "3.11"\n  path: [python]\ncli:', 1)
     if "\nengines:" not in text:                                      # the engine JAR the module ships (module pack --jar places it in engines/)
-        text = text.replace("\ncli:", f"\nengines:\n  jars: [{S['id']}.jar]\ncli:", 1)
+        text = text.replace("\ncli:", f"\nengines:\n  jars: [{S['id']}.jar]{JARS_NOTE}\ncli:", 1)
     mf.write_text(text, encoding="utf-8")
     import functions_doc
     functions_doc.sync(S["id"], modgen.catalogue(S, MODULE))

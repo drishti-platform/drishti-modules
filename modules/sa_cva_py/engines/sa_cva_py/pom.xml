@@ -40,8 +40,8 @@
       <resource><directory>src/main/resources</directory></resource>
       <!-- the module's Python package, laid under engine-code/ (its index.txt is generated beside it) -->
       <resource><directory>../../python</directory><targetPath>engine-code</targetPath><includes><include>sa_cva/**/*.py</include></includes></resource>
-      <!-- the parameter file, the one source in the pack, beside the package (sa_cva/params.py looks there first) -->
-      <resource><directory>../../packs/sa_cva_py/config</directory><targetPath>engine-code/sa_cva</targetPath><includes><include>sacva-parameters.yaml</include></includes></resource>
+      <!-- the parameter file and the Playground's demo book, their one source in the pack, beside the package (sa_cva/params.py and playground.py look there first) -->
+      <resource><directory>../../packs/sa_cva_py/config</directory><targetPath>engine-code/sa_cva</targetPath><includes><include>sacva-parameters.yaml</include><include>playground-book.yaml</include></includes></resource>
     </resources>
     <plugins>
       <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version></plugin>

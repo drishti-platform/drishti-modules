@@ -25,19 +25,22 @@ All three show the hedge (the R term), the bucket cap S_b where it bites (4 of 9
 paragraph chip on every parameter and step. `build_mockups.py` writes the three pages (`PYTHONPATH=modules/sa_cva_py/python python build_mockups.py`); the PNGs are full-page
 screenshots at 1600 px width from headless Chromium (Playwright).
 
+**Chosen: A as the Playground page, with B as its Explain tab** (built: `console/templates/sa_cva_py_playground.html`, `CVAPLAY`; the BA-CVA of C is the card beside
+the hedge). The built screen and its walk-through: `docs/GUIDE.md` section 3 and `docs/TUTORIAL.md`.
+
 ## Build checklist (the screen to build)
 
 | Panel | Contents | Data | Interaction | Phase | Status |
 |---|---|---|---|---|---|
-| Positions grid | class, type, bucket, factor, name, quality, source (CVA or HEDGE), sensitivity; RW and WS per row; 1 to 50 rows | `cva-sensitivities` shape; RW from `sacva-parameters.yaml` | edit a cell, add, delete, paste from Excel, load from the lake, reset; invalid rows refused in words (MathsError, ParamsError) | build | mock-up |
-| Result tiles | SA-CVA, without hedges, buckets capped, m_CVA, BA-CVA | engine result | recompute on edit | build | mock-up |
-| Bucket view | Sum WS, K_b without R, what R adds, K_b, S_b, cap flag | `Bucket` of maths.py | pick class and type | build | mock-up |
-| Class view | root of sum K_b squared, gamma term, m_CVA, class capital; total of the classes | `ClassCapital`, `SaCvaResult` | click a class | build | mock-up |
-| Explain | WS, pair correlations, K_b, S_b, class, total with numbers and OSFI paragraph | `explain.py` (extend to class and total) | pick a bucket | build | mock-up |
-| Hedge | R x sum (RW x hedge) squared, K_b with and without it; capital with and without hedge rows | maths.py | toggle hedge rows | build | mock-up |
-| Parameters | every value in use with its OSFI paragraph; editable what-if | `Rules`, `sacva-parameters.yaml` | edit a value, reset | build | mock-up |
-| BA-CVA (option C) | exposures grid (EAD, M, sector, quality), DF, RW, SCVA, K_reduced, DS; SA/BA ratio | `cva-exposures`, `ba_cva` | edit a cell | build | mock-up |
-| Links | guide, tutorial, parameter file; Excel workbook of live formulas | docs | open | build | mock-up |
+| Positions grid | class, type, bucket, factor, name, quality, source (CVA or HEDGE), sensitivity; RW and WS per row; 1 to 50 rows | `cva-sensitivities` shape; RW from `sacva-parameters.yaml` | edit a cell, add, delete, paste from Excel, load from the lake, reset; invalid rows refused in words (MathsError, ParamsError) | build | built |
+| Result tiles | SA-CVA, without hedges, buckets capped, m_CVA, BA-CVA | engine result | recompute on edit | build | built |
+| Bucket view | Sum WS, K_b without R, what R adds, K_b, S_b, cap flag | `Bucket` of maths.py | pick class and type | build | built |
+| Class view | root of sum K_b squared, gamma term, m_CVA, class capital; total of the classes | `ClassCapital`, `SaCvaResult` | click a class | build | built |
+| Explain | WS, pair correlations, K_b, S_b, class, total with numbers and OSFI paragraph | `explain.py` (extend to class and total) | pick a bucket | build | built |
+| Hedge | R x sum (RW x hedge) squared, K_b with and without it; capital with and without hedge rows | maths.py | toggle hedge rows | build | built |
+| Parameters | every value in use with its OSFI paragraph; editable what-if | `Rules`, `sacva-parameters.yaml` | edit a value, reset | build | built |
+| BA-CVA (option C) | exposures grid (EAD, M, sector, quality), DF, RW, SCVA, K_reduced, DS; SA/BA ratio | `cva-exposures`, `ba_cva` | edit a cell | build | built |
+| Links | guide, tutorial, parameter file; Excel workbook of live formulas | docs | open | build | built |
 | Excel workbook | the FRTB-SA and SA-CCR Playground pattern: workbook with live formulas and an Explain tab | maths.py figures as the check | download | later | not drawn |
 
 Edge cases to build for: a CCS bucket 1A and 1B share one bucket; bucket 8 and the other risk classes are not in this release (say so on the page); a correlation matrix that gives a

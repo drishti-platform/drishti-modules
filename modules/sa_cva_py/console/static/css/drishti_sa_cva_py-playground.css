@@ -1,0 +1,53 @@
+/*
+ * Project Drishti · Any data. Any domain. One grammar.
+ *
+ * Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+ * All rights reserved.
+ *
+ * PROPRIETARY AND CONFIDENTIAL.
+ *
+ * See the LICENSE file in the root of this repository for the full terms.
+ */
+/* The SA-CVA Playground's layout: the theme's tokens only (every colour a var(--d-...)), so each Drishti theme draws it. */
+.cvap { display: flex; flex-direction: column; gap: 0.75rem; padding: 0.5rem 1rem 1.5rem; }
+.cvap .drishti-card { background: var(--d-surface); border: 1px solid var(--d-border); border-radius: var(--d-radius); padding: 0.6rem 0.8rem; }
+.cvap-tabs { display: flex; align-items: center; gap: 0.25rem; border-bottom: 1px solid var(--d-border); }
+.cvap-tab { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--d-muted); padding: 0.35rem 0.9rem; font-weight: 600; }
+.cvap-tab[aria-selected="true"] { color: var(--d-ink); border-bottom-color: var(--d-accent); }
+.cvap-status { margin-left: auto; color: var(--d-muted); font-size: 0.85em; }
+.cvap-error { margin: 0; padding: 0.4rem 0.7rem; border-radius: var(--d-radius-control); background: var(--d-bad-tint); color: var(--d-bad); font-weight: 600; }
+.cvap-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.6rem; }
+.cvap-tile { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.55rem 0.8rem; background: var(--d-surface); border: 1px solid var(--d-border);
+  border-left: 4px solid var(--d-accent); border-radius: var(--d-radius); }
+.cvap-tile[data-tone="good"] { border-left-color: var(--d-ok); }
+.cvap-tile[data-tone="warn"] { border-left-color: var(--d-warn); }
+.cvap-tile-k { color: var(--d-muted); font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.03em; }
+.cvap-tile-v { color: var(--d-ink); font-family: var(--d-font-mono); font-size: 1.35em; font-weight: 700; }
+.cvap-tile-s { color: var(--d-muted); font-size: 0.8em; min-height: 1.1em; }
+.cvap-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem; }
+.cvap-sep { width: 1px; height: 1.4rem; background: var(--d-border); margin: 0 0.3rem; }
+.cvap-field { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--d-muted); font-size: 0.85em; }
+.cvap-field input, .cvap-field select { background: var(--d-bg); color: var(--d-ink); border: 1px solid var(--d-border); border-radius: var(--d-radius-control); padding: 0.1rem 0.35rem; }
+.cvap-hint { margin: 0 0 0.4rem; font-size: 0.85em; }
+.cvap-grid { min-height: 8rem; }
+.cvap-grid-tall { min-height: 20rem; }
+.cvap-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.cvap-chart { min-height: 15rem; margin-bottom: 0.5rem; }
+.cvap-chart-low { min-height: 12rem; margin-top: 0.5rem; }
+.cvap-kv { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; font-size: 0.9em; }
+.cvap-k { color: var(--d-muted); }
+.cvap-v { color: var(--d-ink); font-family: var(--d-font-mono); }
+.cvap-formula { display: block; margin: 0.3rem 0; padding: 0.35rem 0.55rem; background: var(--d-bg-2); color: var(--d-ink); border-radius: var(--d-radius-control);
+  font-family: var(--d-font-mono); font-size: 0.85em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cvap-ladder { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.cvap-step { padding: 0.45rem 0.7rem; border: 1px solid var(--d-border); border-left: 4px solid var(--d-accent); border-radius: var(--d-radius); background: var(--d-surface-2); }
+.cvap-step-h { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-size: 1em; font-weight: 700; color: var(--d-ink); }
+.cvap-step-note { margin: 0.2rem 0 0; color: var(--d-muted); font-size: 0.88em; }
+.cvap-step-note[data-tone="warn"] { color: var(--d-warn); font-weight: 600; }
+.cvap-chip { display: inline-block; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--d-accent-tint); color: var(--d-accent-strong); font-size: 0.75em; font-weight: 600; }
+.cvap-note { margin: 0; color: var(--d-muted); font-size: 0.85em; }
+.cvap-links { margin: 0; font-size: 0.85em; color: var(--d-muted); }
+@media (max-width: 1100px) {
+  .cvap-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cvap-two { grid-template-columns: minmax(0, 1fr); }
+}

@@ -21,12 +21,13 @@ import yaml
 MODULE = Path(__file__).resolve().parent.parent
 PROJECT = MODULE / "engines" / "sa_cva_py"                  # the Maven project of the engine JAR (engines/<project>/); engines/ itself holds the settings <id>.yaml and the JAR
 sys.path.insert(0, str(MODULE / "python"))
-from sa_cva import engines as E  # noqa: E402
+from sa_cva import engines as E, playground as P  # noqa: E402
 from sa_cva.version import VERSION  # noqa: E402
 
 ENGINE_IDS = {"sacva-capital": "sa-cva-sacva", "bacva-capital": "sa-cva-bacva"}
 PACKAGE = "com.ash.drishtiplatform.modules.sacvapy.engines"
 PARAMETERS = MODULE / "packs" / "sa_cva_py" / "config" / "sacva-parameters.yaml"
+BOOK = MODULE / "packs" / "sa_cva_py" / "config" / P.BOOK_FILE
 HEADER = """# Project Drishti · Any data. Any domain. One grammar.
 #
 # Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
@@ -74,8 +75,34 @@ def params() -> list[tuple[str, str, object]]:
     return [("as-of", "text", ""), ("parameters-file", "text", "")]
 
 
+WHAT_IF_LIMITS = {"m-cva": (0, 10), "hedging-disallowance-r": (0, 1), "ir-gamma": (0, 1), "fx-gamma": (0, 1)}
+RECORD_TYPES = {"SENSITIVITY": "number", "EAD": "number", "EFFECTIVE_MATURITY": "number"}
+
+
+def play_params(e) -> list[tuple[str, str]]:
+    """The Playground output's own parameters as descriptor lines (name, the YAML of its declaration), after the two of ``params()``."""
+    fields = P.BOOK_FIELDS if e is E.SaCva else P.EXPOSURE_FIELDS
+    rec = "{ " + ", ".join(f"{P.field(f)}: {{ type: {RECORD_TYPES.get(f, 'text')} }}" for f in fields) + " }"
+    out = [("book-from", f"{{ type: enum, options: {q(list(P.BOOK_FROM))}, default: demo, label: Book, help: \"demo: the demo book; given: the rows of the request\" }}"),
+           ("book" if e is E.SaCva else "exposures", f"{{ type: records, fields: {rec}, label: {'Sensitivities' if e is E.SaCva else 'Netting sets'}, "
+            f"help: \"the rows of the book, at most {P.MAX_ROWS} (book-from: given)\" }}")]
+    if e is E.BaCva:
+        out.append(("sacva-total", "{ type: number, label: SA-CVA of the book, help: \"the SA-CVA capital of the same book, for the ratio\" }"))
+    for name, (lo, hi) in WHAT_IF_LIMITS.items():
+        out.append((name, f"{{ type: number, min: {lo}, max: {hi}, label: {name}, help: \"a what-if value of {P.WHAT_IF_PARAMS[name]}; absent: the parameter file's\" }}"))
+    return out
+
+
 def q(v) -> str:
     return yaml.safe_dump(v, default_flow_style=True, width=10_000).strip().removesuffix("...").strip()
+
+
+def used(c: dict) -> list[tuple[str, str, bool]]:
+    """The columns of an input contract the package's code reads: the key, the dating column, and each column its code names (a column nobody reads is
+    not asked of the lake: a nullable one the data never fills is not a column there, and its absence must not stop the engine)."""
+    text = "".join(f.read_text(encoding="utf-8") for f in sorted((MODULE / "python" / "sa_cva").glob("*.py")))
+    keep = set(c["key"]) | {"business_date"}
+    return [(n, t, r) for n, t, r in columns(c) if n in keep or (n != "source" and (f'"{n}"' in text or f"'{n}'" in text))]
 
 
 def descriptor(e) -> str:
@@ -83,23 +110,38 @@ def descriptor(e) -> str:
     ins = {k: contract(OWN / f"{k}.contract.yaml") for k in e.reads}
     optional: set = set()
     needs = list(e.reads)
-    types = [f"{k}.{n}:{t}" for k, c in ins.items() for n, t, _ in columns(c) if t != "string"]
+    types = [f"{k}.{n}:{t}" for k, c in ins.items() for n, t, _ in used(c) if t != "string"]
     L = [HEADER.rstrip("\n"), "engine: 1", f"id: {engine_id(e.kind)}", f'version: {VERSION}', f"title: {q(e.__doc__.strip().split(' (')[0])}",
          f"about: {q(e.__doc__.strip() + ' Computed from supplied data under OSFI CAR 2027 Chapter 8: nothing is priced here. Written in Python and hosted by the worker shell. SAMPLE.')}",
          "publisher: { id: drishti, name: Ashutosh Sinha }", "product: drishti-engines", 'api: "0.1.3"', "snapshot:", "  dimensions: []", "inputs:"]
     for k, c in ins.items():
-        cols = [n for n, _, _ in columns(c)]
+        cols = [n for n, _, _ in used(c)]
+        # read in the session, every date the table holds (per: []): the engine picks the business date (as-of, or the latest for a lake book)
         L += [f"  {k}:", f"    contract: sa-cva-py/{k}@1", f"    about: {q('The ' + k + ' rows of the sa_cva_py module, read as the person who asks.')}",
-              f"    key: {q(list(c['key']))}", f"    columns: {q(cols)}", "    mode: request"] + ([] if k in needs else ["    required: false"])
+              f"    key: {q(list(c['key']))}", f"    columns: {q(cols)}", "    mode: session", "    per: []",
+              "    required: false"]                 # the capital and book outputs need it; the Playground output is answered without it
     L += ["options:", f"  column-types: {{ type: list, items: text, default: {q(types)}, label: Column types, help: \"INPUT.COLUMN:type of the columns that are not text.\" }}",
           "params:"]
     for n, t, d in params():
         L.append(f"  {n}: {{ type: {t}, default: {q(d)}, label: {n} }}")
+    L += [f"  {n}: {decl}" for n, decl in play_params(e)]
     L += ["outputs:", f"  {e.kind}:", f"    title: {q(contract(OWN / f'{e.kind}.contract.yaml')['title'])}", f"    about: {q(e.__doc__.strip())}",
           f"    params: {q([n for n, _, _ in params()])}", f"    needs: {q(needs)}", f"    optional: {q(sorted(optional))}",
           f"    key: {q(list(contract(OWN / f'{e.kind}.contract.yaml')['key']))}", "    columns:"]
     for n, t, req in out:
         L.append(f"      - {{ name: {n}, type: {t}, nullable: {'false' if req else 'true'}, label: {n} }}")
+    play = e.playground
+    L.insert(L.index("outputs:"), "  netting-set: { type: text, default: '', label: Netting set, help: \"the netting set a book is read from the lake for (blank: every one, for the BA-CVA)\" }")
+    L += [f"  {play}:", f"    title: {q(('SA-CVA' if e is E.SaCva else 'BA-CVA') + ' Playground')}",
+          f"    about: {q(e.play.__doc__.strip())}",
+          f"    params: {q([n for n, _, _ in params()] + [n for n, _ in play_params(e)])}", "    needs: []", "    optional: []",
+          "    key: [ROW_ID]", "    columns:"]
+    for n, t in P.COLUMNS[play]:
+        L.append(f"      - {{ name: {n}, type: {t}, nullable: {'false' if n in ('ROW_ID', 'LEVEL', 'PARAMS_VERSION', 'source') else 'true'}, label: {n} }}")
+    L += [f"  {e.book}:", f"    title: {q(('SA-CVA' if e is E.SaCva else 'BA-CVA') + ' Playground book from the lake')}", f"    about: {q(e.lake_book.__doc__.strip())}",
+          f"    params: {q(['as-of', 'netting-set'])}", f"    needs: {q(list(e.reads))}", "    key: [ROW_ID]", "    columns:"]
+    for n, t in P.COLUMNS[e.book]:
+        L.append(f"      - {{ name: {n}, type: {t}, nullable: {'false' if n in ('ROW_ID', 'ROW_NO', 'source') else 'true'}, label: {n} }}")
     return "\n".join(L) + "\n"
 
 
@@ -126,7 +168,7 @@ def settings(e) -> str:
 
 def package_index() -> str:
     root = MODULE / "python"
-    files = [p.relative_to(root).as_posix() for p in (root / "sa_cva").rglob("*.py")] + ["sa_cva/" + PARAMETERS.name]
+    files = [p.relative_to(root).as_posix() for p in (root / "sa_cva").rglob("*.py")] + ["sa_cva/" + PARAMETERS.name, "sa_cva/" + BOOK.name]
     return "\n".join(sorted(files)) + "\n"
 
 

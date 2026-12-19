@@ -23,8 +23,8 @@ conformance checks on the first run. The data is synthetic and the module is not
 real figure needs. The module id is `sa_cva_py` (the `-py` suffix marks a pure-Python module); the Python package is `sa_cva`.
 
 > **Status: SAMPLE, version `0.1.0`.** Built: the maths (standard library only), the parameter table with an OSFI paragraph on every value, two engines, four kinds with
-> contracts and Sutras, the seeded sample data, the command line, the engine JAR build and its kit run. Waiting on the platform: reading the inputs from the lake through
-> `drishti_lake.source` (the source API over Flight), and the engine host's route for installing a module-shipped engine JAR.
+> contracts and Sutras, the SA-CVA Playground, the seeded sample data, the command line, the engine JAR build and its kit run. On a server the module's engine JAR
+> is hosted from the module's `engines/` folder and the engines read `cva-sensitivities` and `cva-exposures` from the module's lake.
 
 ## What it computes
 
@@ -32,6 +32,11 @@ real figure needs. The module id is `sa_cva_py` (the `-py` suffix marks a pure-P
 |---|---|---|---|
 | `SaCva` | `sacva-capital` | `cva-sensitivities` | weighted sensitivities, bucket capital K_b and S_b, cross-bucket aggregation, the sum of the risk classes (para 43-54) |
 | `BaCva` | `bacva-capital` | `cva-exposures` | stand-alone CVA of each counterparty and the reduced capital (para 15-16) |
+
+**The SA-CVA Playground** (`CVAPLAY`): edit a book of 1 to 50 sensitivities and hedges and see its SA-CVA capital computed again on the server, bucket by
+bucket, with the cap, the hedge term, each class's waterfall, every parameter with its OSFI paragraph, four what-if parameters, the reduced BA-CVA beside it and an
+Explain tab that walks one bucket through the five steps. It opens with the demo book (`packs/sa_cva_py/config/playground-book.yaml`); the engines' outputs
+`sacva-playground` and `bacva-playground` compute it. See `docs/GUIDE.md` section 3 and `docs/TUTORIAL.md`.
 
 Risk classes in the sample: interest rate (delta, vega), FX (delta, vega) and counterparty credit spread (delta). The ones left out, and why, are listed at the foot of
 `packs/sa_cva_py/config/sacva-parameters.yaml`. Every parameter there cites its OSFI paragraph; where OSFI differs from the Basel text OSFI is followed (the multiplier
@@ -45,7 +50,7 @@ the worker (the tests, the command line) the module falls back to plain stand-in
 ## How it ships
 
 `engines/sa_cva_py/` builds **one engine JAR** (`sa_cva_py-engines`; `module.yaml` names it in `engines: {jars: [sa_cva_py.jar]}`, the build copies it to `engines/sa_cva_py.jar` for a run from source): two descriptors, two generated one-line classes (`class SaCvaEngine extends WorkerEngine`), the package
-`sa_cva` under `engine-code/` and the parameter file beside it. `python modules/sa_cva_py/tools/refresh_engines.py` writes everything under `engines/` and `engines/sa_cva_py/` except the Maven files
+`sa_cva` under `engine-code/` and the parameter file and the Playground's demo book beside it. `python modules/sa_cva_py/tools/refresh_engines.py` writes everything under `engines/` and `engines/sa_cva_py/` except the Maven files
 and the kit cases from the package and the contracts (`--check` fails when it is stale). `mvn -f modules/sa_cva_py/engines/sa_cva_py/pom.xml verify` runs the engine kit on the packaged JAR
 over a real worker. Install on a server: the JAR to `lib/engines`, and the settings sample of `engines/config/engines/` to `config/engines`.
 
@@ -55,10 +60,11 @@ over a real worker. Install on a server: the JAR to `lib/engines`, and the setti
 
 | Surface | What |
 |---|---|
-| Command-bar words | `CVASN`, `CVAEX`, `SACVA`, `BACVA` |
+| Command-bar words | `CVAPLAY`, `CVASN`, `CVAEX`, `SACVA`, `BACVA` |
 | Pivot words | `SACVB` |
 | CLI group | `python tools/drishti.py sa_cva_py <command>`: `kinds`, `lookup`, `build`, `verify` |
-| API | `GET /m/sa_cva_py/api/<kind>/{id}` |
+| API | `POST /m/sa_cva_py/api/sa-cva-sacva/output` |
+| API | `POST /m/sa_cva_py/api/sa-cva-bacva/output` |
 | Engines | `SaCva`, `BaCva` |
 
 | Engine | Word | Kind it writes | Reads | What it does | Worked example |

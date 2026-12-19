@@ -24,7 +24,7 @@ from html import escape
 from math import sqrt
 from pathlib import Path
 
-from sa_cva import explain, maths
+from sa_cva import explain, maths, playground
 from sa_cva.maths import Exposure, Sens
 from sa_cva.params import Rules
 
@@ -32,40 +32,10 @@ OUT = Path(__file__).resolve().parent
 RULES = Rules.load()
 OSFI = {k: e["osfi"] for k, e in RULES.entries.items()}
 
-# ---- the demo book: 25 sensitivity rows, 5 netting sets (the same counterparties as the credit-spread rows) ----
-BOOK: list[Sens] = []
-
-
-def _a(rc, st, b, f, src, amt, name="", q=""):
-    BOOK.append(Sens(rc, st, b, f, src, amt, name, q))
-
-
-for _f, _v in (("1Y", 40000), ("2Y", 55000), ("5Y", 120000), ("10Y", 90000)):
-    _a("IR", "DELTA", "USD", _f, "CVA", _v)
-_a("IR", "DELTA", "USD", "5Y", "HEDGE", 70000)
-_a("IR", "DELTA", "USD", "10Y", "HEDGE", 50000)
-_a("IR", "DELTA", "EUR", "2Y", "CVA", 30000)
-_a("IR", "DELTA", "EUR", "10Y", "CVA", 25000)
-_a("IR", "DELTA", "EUR", "10Y", "HEDGE", 15000)
-_a("IR", "DELTA", "CHF", "PARALLEL", "CVA", 18000)
-_a("IR", "VEGA", "USD", "VOL", "CVA", 22000)
-_a("IR", "VEGA", "USD", "VOL", "HEDGE", 8000)
-_a("FX", "DELTA", "EUR", "SPOT", "CVA", 300000)
-_a("FX", "DELTA", "EUR", "SPOT", "HEDGE", 120000)
-_a("FX", "DELTA", "JPY", "SPOT", "CVA", -150000)
-_a("FX", "VEGA", "EUR", "VOL", "CVA", 40000)
-_a("FX", "VEGA", "EUR", "VOL", "HEDGE", 15000)
-for _n, _v in (("BANKA", 25000), ("BANKB", 18000), ("BANKC", 12000), ("BANKD", 9000)):
-    _a("CCS", "DELTA", "2", "5Y", "CVA", _v, _n, "IG")
-_a("CCS", "DELTA", "2", "5Y", "HEDGE", 10000, "BANKA", "IG")
-_a("CCS", "DELTA", "3", "5Y", "CVA", 14000, "CORPX", "IG")
-_a("CCS", "DELTA", "3", "3Y", "CVA", 6000, "CORPX", "IG")
-_a("CCS", "DELTA", "3", "5Y", "HEDGE", 4000, "CORPX", "IG")
-
-EXPO = [Exposure("NS-A1", "BANKA", "FIN", "IG", 1_000_000, 3.2), Exposure("NS-B1", "BANKB", "FIN", "IG", 600_000, 2.0),
-        Exposure("NS-C1", "BANKC", "FIN", "IG", 450_000, 5.0), Exposure("NS-D1", "BANKD", "FIN", "IG", 300_000, 1.0),
-        Exposure("NS-X1", "CORPX", "BASIC", "IG", 750_000, 4.0)]
-
+# ---- the demo book: 25 sensitivity rows, 5 netting sets, from its one home (packs/sa_cva_py/config/playground-book.yaml, the Playground's own) ----
+BOOK: list[Sens] = [Sens(r["RISK_CLASS"], r["SENS_TYPE"], r["BUCKET"], r["RISK_FACTOR"], r["SENS_SOURCE"], r["SENSITIVITY"], r["REFERENCE_NAME"] or "",
+                         r["CREDIT_QUALITY"] or "") for r in playground.demo_book()]
+EXPO = [Exposure(e["NETTING_SET_ID"], e["COUNTERPARTY_ID"], e["SECTOR"], e["CREDIT_QUALITY"], e["EAD"], e["EFFECTIVE_MATURITY"]) for e in playground.demo_exposures()]
 SA = maths.sa_cva(BOOK, RULES)
 SA_UNHEDGED = maths.sa_cva([s for s in BOOK if s.source == "CVA"], RULES)
 BA = maths.ba_cva(EXPO, RULES)

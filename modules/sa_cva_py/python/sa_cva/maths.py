@@ -112,26 +112,47 @@ def _root(radicand: float, scale: float, what: str) -> float:
     return sqrt(max(radicand, 0.0))
 
 
-def bucket_capital(factors, rules: Rules) -> Bucket:
-    """K_b and S_b of one bucket's factors."""
-    fs = sorted(factors, key=lambda f: (f.factor, f.name, f.quality, f.raw_bucket))
+def bucket_order(factors) -> list:
+    """A bucket's factors in the one order every sum over them uses."""
+    return sorted(factors, key=lambda f: (f.factor, f.name, f.quality, f.raw_bucket))
+
+
+def bucket_parts(factors, rules: Rules) -> tuple[float, float, float]:
+    """The three terms under K_b's root: the sum of WS squared, the correlated cross terms and R times the hedges' own weighted squares."""
+    fs = bucket_order(factors)
     f0 = fs[0]
     own = fsum(f.ws * f.ws for f in fs)
     cross = fsum(rules.rho(f0.risk_class, f0.sens_type, f0.bucket, (a.factor, a.name, a.quality), (b.factor, b.name, b.quality)) * a.ws * b.ws
                  for i, a in enumerate(fs) for j, b in enumerate(fs) if i != j)
     hedge = rules.hedging_disallowance * fsum(f.ws_hdg * f.ws_hdg for f in fs)
+    return own, cross, hedge
+
+
+def bucket_capital(factors, rules: Rules) -> Bucket:
+    """K_b and S_b of one bucket's factors."""
+    fs = bucket_order(factors)
+    f0 = fs[0]
+    own, cross, hedge = bucket_parts(fs, rules)
     k_b = _root(own + cross + hedge, own, f"the bucket {f0.risk_class} {f0.sens_type} {f0.bucket} radicand")
     sum_ws = fsum(f.ws for f in fs)
     return Bucket(f0.risk_class, f0.sens_type, f0.bucket, tuple(fs), sum_ws, fsum(f.ws_cva for f in fs), fsum(f.ws_hdg for f in fs), k_b,
                   max(-k_b, min(k_b, sum_ws)))
 
 
-def class_capital(buckets, rules: Rules) -> ClassCapital:
-    """The capital of one risk class and sensitivity type from its buckets."""
+def class_parts(buckets, rules: Rules) -> tuple[float, float]:
+    """The two terms under the class root: the sum of K_b squared and the cross-bucket terms gamma S_b S_c."""
     bs = sorted(buckets, key=lambda b: b.bucket)
     b0 = bs[0]
     own = fsum(b.k_b * b.k_b for b in bs)
     cross = fsum(rules.gamma(b0.risk_class, b0.sens_type, b.bucket, c.bucket) * b.s_b * c.s_b for i, b in enumerate(bs) for j, c in enumerate(bs) if i != j)
+    return own, cross
+
+
+def class_capital(buckets, rules: Rules) -> ClassCapital:
+    """The capital of one risk class and sensitivity type from its buckets."""
+    bs = sorted(buckets, key=lambda b: b.bucket)
+    b0 = bs[0]
+    own, cross = class_parts(bs, rules)
     k = rules.m_cva * _root(own + cross, own, f"the {b0.risk_class} {b0.sens_type} across-bucket radicand")
     return ClassCapital(b0.risk_class, b0.sens_type, tuple(bs), k)
 

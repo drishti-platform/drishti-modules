@@ -47,10 +47,16 @@ KNOWN = ("m_cva", "hedging_disallowance_r", "ir_gamma", "ir_delta_major", "ir_de
          "ba_cva_discount_scalar", "ba_cva_discount_rate")
 
 
+#: the scalar parameters a what-if may change (the Playground's parameter chips); every other value is a table of the guideline
+WHAT_IF = ("m_cva", "hedging_disallowance_r", "ir_gamma", "fx_gamma")
+
+
 class Rules:
     """The OSFI Chapter 8 parameters as the maths uses them."""
 
     def __init__(self, table: dict):
+        self.table = table
+        self.changed: dict = {}                       # what-if values: id -> the file's value it replaces
         for key in table:
             if key not in ("version", "edition", "parameters", "not_in_this_release"):
                 raise ParamsError(f"the parameter file has an unknown key {key!r}")
@@ -69,6 +75,31 @@ class Rules:
     @classmethod
     def load(cls, path=None) -> "Rules":
         return cls(load_table(path))
+
+    def with_values(self, values: dict) -> "Rules":
+        """The same parameters with some scalars changed for one what-if (``{id: value}``, ids of ``WHAT_IF``); the file is not touched.
+        A value that is not a finite number of the allowed range is refused in words."""
+        import copy
+        import math
+        table = copy.deepcopy(self.table)
+        old = {}
+        for pid, v in values.items():
+            if pid not in WHAT_IF:
+                raise ParamsError(f"the parameter {pid!r} cannot be changed for a what-if; these can: {', '.join(WHAT_IF)}")
+            try:
+                x = float(v)
+            except (TypeError, ValueError):
+                raise ParamsError(f"the what-if value of {pid} must be a number (found {v!r})") from None
+            low, high = (0.0, 10.0) if pid == "m_cva" else (0.0, 1.0)
+            if not math.isfinite(x) or not low <= x <= high:
+                raise ParamsError(f"the what-if value of {pid} must be between {low:g} and {high:g} (found {v!r})")
+            entry = next(e for e in table["parameters"] if e.get("id") == pid)
+            if float(entry["value"]) != x:
+                old[pid] = float(entry["value"])
+                entry["value"] = x
+        out = Rules(table)
+        out.changed = old
+        return out
 
     def _e(self, pid: str) -> dict:
         try:

@@ -10,3 +10,10 @@
 acceptance:
   checks:
     - {name: sa_cva_py is loaded, get: /api/v1/modules/sa_cva_py, via: server}
+    - name: SA-CVA Playground demo book
+      get: /api/v1/engines/sa-cva-sacva/outputs/sacva-playground?book-from=demo
+      via: server
+      expect:
+        - {field: tables.0.rows.102.28, label: SA-CVA capital, equals: 59698.15}
+        - {field: tables.0.rows.102.29, label: without the hedges, equals: 93987.46}
+        - {field: tables.0.rows.102.33, label: buckets capped, equals: 4}

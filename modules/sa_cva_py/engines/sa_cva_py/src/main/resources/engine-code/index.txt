@@ -5,6 +5,8 @@ sa_cva/engines.py
 sa_cva/explain.py
 sa_cva/maths.py
 sa_cva/params.py
+sa_cva/playground-book.yaml
+sa_cva/playground.py
 sa_cva/sacva-parameters.yaml
 sa_cva/schema.py
 sa_cva/version.py
