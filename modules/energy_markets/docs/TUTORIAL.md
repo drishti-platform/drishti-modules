@@ -41,6 +41,10 @@ provides:
 
 ## Step 2. Check and load the sample
 
+**In the UI:** Admin, Lakes lists the loaded `energy_markets` tables with their row counts; the module Home shows the freshness of each table.
+
+**From the command line:**
+
 ```
 python tools/drishti.py energy_markets verify
 python tools/drishti.py energy_markets build --lake <lake folder>
@@ -58,6 +62,8 @@ gas-storage: 156 rows checked
 outage: 296 rows checked
 ```
 
+**YAML:** bind the lake in your `.ini`:
+
 ```ini
 [lake.energy]
 root = <lake folder>
@@ -71,6 +77,8 @@ outages). `build` writes Delta tables `energy.<kind>` partitioned by `business_d
 **In the UI:** `EHUB EHUB-ERCOT-HB-NORTH` shows the hub (market, area, time zone, price unit). `PWR PWR-ERCOT-HB-NORTH-20261206-07-DA` shows one
 day-ahead hourly price. A negative price is valid and shown as published.
 
+The `energy-hub` record page (example `EHUB EHUB-ERCOT-HB-NORTH`) shows: Hub, Kind, Market, Area, Time zone, Price unit. The `power-price` record page (example `PWR PWR-ERCOT-HB-NORTH-20261206-07-DA`) shows: Hub, Date, Hour ending, Type, Price.
+
 **From the command line:**
 
 ```
@@ -78,25 +86,144 @@ python tools/drishti.py cmd PWR --filter "HUB_ID=EHUB-ERCOT-HB-NORTH,DELIVERY_DA
 python tools/drishti.py energy_markets lookup energy-hub EHUB-ERCOT-HB-NORTH
 ```
 
+**YAML:** the contracts (`packs/*/contracts/<kind>.contract.yaml`) name the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: energy-hub
+mnemonic: EHUB
+key: [HUB_ID]
+id-pattern: [^EHUB-]
+dated-by: business_date
+fields:
+  - {name: HUB_ID, type: id, presence: required}
+  - {name: NAME, type: text, presence: required}
+  - {name: KIND, type: text, presence: required, enum: [power-hub, power-zone, gas-hub, balancing-area, storage-region]}
+  - {name: MARKET, type: text, presence: required}
+---
+kind: power-price
+mnemonic: PWR
+key: [HUB_ID, DELIVERY_DATE, HOUR_ENDING, PRICE_TYPE]
+id-pattern: [^PWR-]
+dated-by: business_date
+fields:
+  - {name: PRICE_ID, type: id, presence: required}
+  - {name: HUB_ID, type: id, presence: required, link: energy-hub}
+  - {name: DELIVERY_DATE, type: date, presence: required}
+  - {name: HOUR_ENDING, type: integer, presence: required}
+```
+
 ## Step 4. Load against the operator's forecast
 
-`PLOAD LOAD-ERCOT-20261206-07` shows `LOAD_MW` beside the operator's own `FORECAST_MW` and the time that forecast was published. The
+**In the UI:** `PLOAD LOAD-ERCOT-20261206-07` shows `LOAD_MW` beside the operator's own `FORECAST_MW` and the time that forecast was published. The
 forecast is data the operator supplied; the module computes none.
+
+The `power-load` record page (example `PLOAD LOAD-ERCOT-20261206-07`) shows: Area, Date, Hour ending, Load, MW, Forecast, MW.
+
+**YAML:** the contract (`packs/*/contracts/<kind>.contract.yaml`) names the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: power-load
+mnemonic: PLOAD
+key: [AREA_ID, DELIVERY_DATE, HOUR_ENDING]
+id-pattern: [^LOAD-]
+dated-by: business_date
+fields:
+  - {name: LOAD_ID, type: id, presence: required}
+  - {name: AREA_ID, type: text, presence: required}
+  - {name: HUB_ID, type: id, presence: optional, link: energy-hub}
+  - {name: DELIVERY_DATE, type: date, presence: required}
+```
+
+**From the command line:**
+
+```
+python tools/drishti.py energy_markets kinds
+```
 
 ## Step 5. Generation mix and outages
 
-`PGEN GEN-DE-LU-20261206-07-wind` shows one fuel in one hour (the source's own label is kept in `SOURCE_FUEL`; storage discharge is
+**In the UI:** `PGEN GEN-DE-LU-20261206-07-wind` shows one fuel in one hour (the source's own label is kept in `SOURCE_FUEL`; storage discharge is
 positive, charge negative). `OUTG OUT-PJM-20261206-000` shows an outage with its type (`PLANNED`, `FORCED`, `UNKNOWN`) and window.
+
+The `generation-mix` record page (example `PGEN GEN-DE-LU-20261206-07-wind`) shows: Area, Date, Hour ending, Fuel, Generation, MW. The `outage` record page (example `OUTG OUT-PJM-20261206-000`) shows: Area, Unit, Fuel, Outage, MW, Type, State.
+
+**YAML:** the contracts (`packs/*/contracts/<kind>.contract.yaml`) name the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: generation-mix
+mnemonic: PGEN
+key: [AREA_ID, DELIVERY_DATE, HOUR_ENDING, FUEL]
+id-pattern: [^GEN-]
+dated-by: business_date
+fields:
+  - {name: GEN_ID, type: id, presence: required}
+  - {name: AREA_ID, type: text, presence: required}
+  - {name: DELIVERY_DATE, type: date, presence: required}
+  - {name: HOUR_ENDING, type: integer, presence: required}
+---
+kind: outage
+mnemonic: OUTG
+key: [OUTAGE_ID, VERSION]
+id-pattern: [^OUT-]
+dated-by: business_date
+fields:
+  - {name: OUTAGE_ID, type: id, presence: required}
+  - {name: AREA_ID, type: text, presence: required}
+  - {name: UNIT_ID, type: text, presence: optional}
+  - {name: UNIT_NAME, type: text, presence: optional}
+```
+
+**From the command line:**
+
+```
+python tools/drishti.py energy_markets kinds
+```
 
 ## Step 6. Gas and storage
 
-`GASP GAS-EIA-HENRY-HUB-20261204` is Henry Hub spot in $/MMBtu. `GSTO GST-Lower48-20261203` is the week's working gas in Bcf with the agency's
+**In the UI:** `GASP GAS-EIA-HENRY-HUB-20261204` is Henry Hub spot in $/MMBtu. `GSTO GST-Lower48-20261203` is the week's working gas in Bcf with the agency's
 own five-year band, shown as published and never recomputed.
+
+The `gas-price` record page (example `GASP GAS-EIA-HENRY-HUB-20261204`) shows: Hub, Date, Type, Price. The `gas-storage` record page (example `GSTO GST-Lower48-20261203`) shows: Region, Week ending, Working gas, Bcf, Net change, Bcf.
+
+**YAML:** the contracts (`packs/*/contracts/<kind>.contract.yaml`) name the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: gas-price
+mnemonic: GASP
+key: [HUB_ID, DELIVERY_DATE]
+id-pattern: [^GAS-]
+dated-by: business_date
+fields:
+  - {name: GASP_ID, type: id, presence: required}
+  - {name: HUB_ID, type: id, presence: required, link: energy-hub}
+  - {name: DELIVERY_DATE, type: date, presence: required}
+  - {name: PRICE, type: amount, presence: required}
+---
+kind: gas-storage
+mnemonic: GSTO
+key: [REGION, REPORT_DATE]
+id-pattern: [^GST-]
+dated-by: business_date
+fields:
+  - {name: GST_ID, type: id, presence: required}
+  - {name: REGION, type: text, presence: required}
+  - {name: REPORT_DATE, type: date, presence: required}
+  - {name: WORKING_GAS_BCF, type: amount, presence: required}
+```
+
+**From the command line:**
+
+```
+python tools/drishti.py energy_markets kinds
+```
 
 ## Step 7. Pivot and BI
 
-Open the pivot preset `ENPRICE` (rows: hub; columns: hour ending; value: average price) or `ENMIX` (rows: area, fuel; value: generation in
+**In the UI:** Open the pivot preset `ENPRICE` (rows: hub; columns: hour ending; value: average price) or `ENMIX` (rows: area, fuel; value: generation in
 GWh). The BI models are "Power market day", "Gas storage review" and "Outage list" (`tables/energy/`).
+
+**From the command line:** the presets open from the command box by their word; the counts behind them come from `python tools/drishti.py energy_markets tally <kind> --by <FIELD>`, as in the earlier steps.
 
 **YAML:** a preset is a few lines of `console/pivot-presets.yaml`:
 
@@ -116,12 +243,18 @@ presets:
 
 ## Step 8. Regenerate the sample (build-time)
 
+**In the UI:** nothing to do; the sample is data the module ships.
+
+**From the command line:**
+
 ```
 python modules/energy_markets/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows. Real-source scripts (EIA, ENTSO-E, AESO, IESO) are written and not yet run against the live sources; their keys go in the site's
 `secrets.env`, never in the module.
+
+**YAML:** the files are named `<kind>.<YYYY-MM-DD>.jsonl.gz` under `data/testdata/<domain>/<kind>/`, one per business date (the layout rule is `tools/module-standard.yaml`).
 
 ## What to try next
 

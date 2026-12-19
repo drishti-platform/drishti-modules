@@ -49,6 +49,10 @@ provides:
 
 ## Step 2. Check and load the sample
 
+**In the UI:** Admin, Lakes lists the loaded `asset_management` tables with their row counts; the module Home shows the freshness of each table.
+
+**From the command line:**
+
 ```
 python tools/drishti.py asset_management verify
 python tools/drishti.py asset_management build --lake <lake folder>
@@ -67,6 +71,8 @@ am-nav: 60 rows checked
 am-performance: 48 rows checked
 ```
 
+**YAML:** bind the lake in your `.ini`:
+
 ```ini
 [lake.assets]
 root = <lake folder>
@@ -76,7 +82,9 @@ root = <lake folder>
 
 ## Step 3. Funds and benchmarks
 
-`AMGFD AFD-0001` shows a fund and its benchmark; `AMGBM ABM-001` the benchmark.
+**In the UI:** `AMGFD AFD-0001` shows a fund and its benchmark; `AMGBM ABM-001` the benchmark.
+
+The `am-fund` record page (example `AMGFD AFD-0001`) shows: Name, Strategy, Base currency, Domicile, Inception date. The `am-benchmark` record page (example `AMGBM ABM-001`) shows: Name, Provider, Asset class, Currency.
 
 **From the command line:**
 
@@ -93,9 +101,37 @@ MULTI_ASSET                        2
 MONEY_MARKET                       2
 ```
 
+**YAML:** the contracts (`packs/*/contracts/<kind>.contract.yaml`) name the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: am-fund
+mnemonic: AMGFD
+key: [FUND_ID]
+id-pattern: [^AFD-]
+dated-by: business_date
+fields:
+  - {name: FUND_ID, type: id, presence: required}
+  - {name: NAME, type: text, presence: required}
+  - {name: STRATEGY, type: text, presence: required, enum: [EQUITY, FIXED_INCOME, MULTI_ASSET, MONEY_MARKET]}
+  - {name: BASE_CURRENCY, type: text, presence: required}
+---
+kind: am-benchmark
+mnemonic: AMGBM
+key: [BENCHMARK_ID]
+id-pattern: [^ABM-]
+dated-by: business_date
+fields:
+  - {name: BENCHMARK_ID, type: id, presence: required}
+  - {name: NAME, type: text, presence: required}
+  - {name: PROVIDER, type: text, presence: required}
+  - {name: ASSET_CLASS, type: text, presence: required, enum: [EQUITY, FIXED_INCOME, MONEY_MARKET]}
+```
+
 ## Step 4. Holdings and exposures
 
-`AMGHD <id>` shows a position; the exposure kind `AMGEX` gives the sector and country breakdown as supplied, so a reader can compare it with the holdings.
+**In the UI:** `AMGHD <id>` shows a position; the exposure kind `AMGEX` gives the sector and country breakdown as supplied, so a reader can compare it with the holdings.
+
+The `am-holding` record page (example `AMGHD AHD-000001`) shows: As of date, Security id, Security name, Asset class, Sector. The `am-exposure` record page (example `AMGEX AEX-000001`) shows: As of date, Dimension, Bucket, Weight pct, Value.
 
 **From the command line:**
 
@@ -117,9 +153,37 @@ MATERIALS                         19   1,481,317,978.86
 UTILITIES                         18   1,237,043,034.56
 ```
 
+**YAML:** the contracts (`packs/*/contracts/<kind>.contract.yaml`) name the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: am-holding
+mnemonic: AMGHD
+key: [HOLDING_ID]
+id-pattern: [^AHD-]
+dated-by: business_date
+fields:
+  - {name: HOLDING_ID, type: id, presence: required}
+  - {name: FUND_ID, type: id, presence: required, link: am-fund}
+  - {name: AS_OF_DATE, type: date, presence: required}
+  - {name: SECURITY_ID, type: text, presence: required}
+---
+kind: am-exposure
+mnemonic: AMGEX
+key: [EXPOSURE_ID]
+id-pattern: [^AEX-]
+dated-by: business_date
+fields:
+  - {name: EXPOSURE_ID, type: id, presence: required}
+  - {name: FUND_ID, type: id, presence: required, link: am-fund}
+  - {name: AS_OF_DATE, type: date, presence: required}
+  - {name: DIMENSION, type: text, presence: required, enum: [SECTOR, COUNTRY, ASSET_CLASS, CURRENCY]}
+```
+
 ## Step 5. Look-through
 
-`AMGLT <id>` shows a fund that holds another fund and the weight; open the underlying fund from it.
+**In the UI:** `AMGLT <id>` shows a fund that holds another fund and the weight; open the underlying fund from it.
+
+The `am-lookthrough` record page (example `AMGLT ALT-00001`) shows: As of date, Weight pct.
 
 **From the command line:**
 
@@ -134,9 +198,26 @@ AFD-0001                           2
 AFD-0003                           2
 ```
 
+**YAML:** the contract (`packs/*/contracts/<kind>.contract.yaml`) names the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: am-lookthrough
+mnemonic: AMGLT
+key: [LOOKTHROUGH_ID]
+id-pattern: [^ALT-]
+dated-by: business_date
+fields:
+  - {name: LOOKTHROUGH_ID, type: id, presence: required}
+  - {name: FUND_ID, type: id, presence: required, link: am-fund}
+  - {name: AS_OF_DATE, type: date, presence: required}
+  - {name: UNDERLYING_FUND_ID, type: id, presence: required, link: am-fund}
+```
+
 ## Step 6. NAV and performance
 
-`AMGNV <id>` shows a NAV and its units; `AMGPF <id>` the fund's and benchmark's returns as supplied.
+**In the UI:** `AMGNV <id>` shows a NAV and its units; `AMGPF <id>` the fund's and benchmark's returns as supplied.
+
+The `am-nav` record page (example `AMGNV ANV-0001-20261123`) shows: As of date, Nav total, Units, Nav per unit, Currency. The `am-performance` record page (example `AMGPF APF-000001`) shows: As of date, Period, Fund return pct, Benchmark return pct, Active return pct.
 
 **From the command line:**
 
@@ -158,9 +239,37 @@ $ python tools/drishti.py asset_management verify --only am-exposure
 am-exposure: 190 rows checked
 ```
 
+**YAML:** the contracts (`packs/*/contracts/<kind>.contract.yaml`) name the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: am-nav
+mnemonic: AMGNV
+key: [NAV_ID]
+id-pattern: [^ANV-]
+dated-by: business_date
+fields:
+  - {name: NAV_ID, type: id, presence: required}
+  - {name: FUND_ID, type: id, presence: required, link: am-fund}
+  - {name: AS_OF_DATE, type: date, presence: required}
+  - {name: NAV_TOTAL, type: amount, presence: required}
+---
+kind: am-performance
+mnemonic: AMGPF
+key: [PERFORMANCE_ID]
+id-pattern: [^APF-]
+dated-by: business_date
+fields:
+  - {name: PERFORMANCE_ID, type: id, presence: required}
+  - {name: FUND_ID, type: id, presence: required, link: am-fund}
+  - {name: AS_OF_DATE, type: date, presence: required}
+  - {name: PERIOD, type: text, presence: required, enum: [MTD, QTD, YTD, 1Y]}
+```
+
 ## Step 7. Pivot and BI
 
-Open a pivot preset: `AMGHDP` (market value by fund and sector); `AMGEXP` (weight by dimension and bucket); `AMGPFP` (returns as supplied by fund and period). The BI models are "Holdings review", "Exposure review", "NAV and performance" (`tables/assets/`).
+**In the UI:** Open a pivot preset: `AMGHDP` (market value by fund and sector); `AMGEXP` (weight by dimension and bucket); `AMGPFP` (returns as supplied by fund and period). The BI models are "Holdings review", "Exposure review", "NAV and performance" (`tables/assets/`).
+
+**From the command line:** the presets open from the command box by their word; the counts behind them come from `python tools/drishti.py asset_management tally <kind> --by <FIELD>`, as in the earlier steps.
 
 **YAML:** a preset is a few lines of `console/pivot-presets.yaml`:
 
@@ -180,11 +289,17 @@ presets:
 
 ## Step 8. Regenerate the sample (build-time)
 
+**In the UI:** nothing to do; the sample is data the module ships.
+
+**From the command line:**
+
 ```
 python modules/asset_management/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows.
+
+**YAML:** the files are named `<kind>.<YYYY-MM-DD>.jsonl.gz` under `data/testdata/<domain>/<kind>/`, one per business date (the layout rule is `tools/module-standard.yaml`).
 
 ## What to try next
 

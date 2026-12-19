@@ -47,6 +47,10 @@ provides:
 
 ## Step 2. Check and load the sample
 
+**In the UI:** Admin, Lakes lists the loaded `treasury_liquidity` tables with their row counts; the module Home shows the freshness of each table.
+
+**From the command line:**
+
 ```
 python tools/drishti.py treasury_liquidity verify
 python tools/drishti.py treasury_liquidity build --lake <lake folder>
@@ -64,6 +68,8 @@ hqla-holding: 24 rows checked
 regulatory-ratio: 20 rows checked
 ```
 
+**YAML:** bind the lake in your `.ini`:
+
 ```ini
 [lake.treasury]
 root = <lake folder>
@@ -73,7 +79,9 @@ root = <lake folder>
 
 ## Step 3. Accounts and positions
 
-`TLQAC TAC-0001` shows an account; `TLQCP <id>` its balances for a date. The projected balance is the treasury system's, shown as supplied.
+**In the UI:** `TLQAC TAC-0001` shows an account; `TLQCP <id>` its balances for a date. The projected balance is the treasury system's, shown as supplied.
+
+The `liquidity-account` record page (example `TLQAC TAC-0001`) shows: Name, Legal entity, Currency, Account type, Bank name. The `cash-position` record page (example `TLQCP TCP-0001-20261123`) shows: Value date, Currency, Opening balance, Closing balance, Projected balance.
 
 **From the command line:**
 
@@ -92,9 +100,37 @@ CHF                               10   1,326,360,100.00
 JPY                               10       2,479,469.00
 ```
 
+**YAML:** the contracts (`packs/*/contracts/<kind>.contract.yaml`) name the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: liquidity-account
+mnemonic: TLQAC
+key: [ACCOUNT_ID]
+id-pattern: [^TAC-]
+dated-by: business_date
+fields:
+  - {name: ACCOUNT_ID, type: id, presence: required}
+  - {name: NAME, type: text, presence: required}
+  - {name: LEGAL_ENTITY, type: text, presence: required}
+  - {name: CURRENCY, type: text, presence: required, enum: [USD, EUR, GBP, CAD, CHF, JPY]}
+---
+kind: cash-position
+mnemonic: TLQCP
+key: [POSITION_ID]
+id-pattern: [^TCP-]
+dated-by: business_date
+fields:
+  - {name: POSITION_ID, type: id, presence: required}
+  - {name: ACCOUNT_ID, type: id, presence: required, link: liquidity-account}
+  - {name: VALUE_DATE, type: date, presence: required}
+  - {name: CURRENCY, type: text, presence: required, enum: [USD, EUR, GBP, CAD, CHF, JPY]}
+```
+
 ## Step 4. Flows
 
-`TLQCF <id>` shows a flow with category and status. Failed flows need attention.
+**In the UI:** `TLQCF <id>` shows a flow with category and status. Failed flows need attention.
+
+The `cash-flow` record page (example `TLQCF TCF-20261123-00001`) shows: Value date, Direction, Category, Amount, Currency.
 
 **From the command line:**
 
@@ -111,9 +147,26 @@ EXPECTED                          21     155,512,338.00
 FAILED                            13     100,992,373.00
 ```
 
+**YAML:** the contract (`packs/*/contracts/<kind>.contract.yaml`) names the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: cash-flow
+mnemonic: TLQCF
+key: [FLOW_ID]
+id-pattern: [^TCF-]
+dated-by: business_date
+fields:
+  - {name: FLOW_ID, type: id, presence: required}
+  - {name: ACCOUNT_ID, type: id, presence: required, link: liquidity-account}
+  - {name: VALUE_DATE, type: date, presence: required}
+  - {name: DIRECTION, type: text, presence: required, enum: [IN, OUT]}
+```
+
 ## Step 5. The ladder
 
-`TLQLD <id>` shows a bucket: inflows, outflows, the net gap and the cumulative gap as supplied. Use the pivot preset `TLQLDP` to see all buckets.
+**In the UI:** `TLQLD <id>` shows a bucket: inflows, outflows, the net gap and the cumulative gap as supplied. Use the pivot preset `TLQLDP` to see all buckets.
+
+The `liquidity-ladder` record page (example `TLQLD TLD-20261123-OVERNIGHT`) shows: As of date, Bucket, Currency, Inflows usd, Outflows usd.
 
 **From the command line:**
 
@@ -133,9 +186,26 @@ OVERNIGHT                         10   6,905,180,000.00
 OVER-1Y                           10  -5,657,200,000.00
 ```
 
+**YAML:** the contract (`packs/*/contracts/<kind>.contract.yaml`) names the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: liquidity-ladder
+mnemonic: TLQLD
+key: [LADDER_ID]
+id-pattern: [^TLD-]
+dated-by: business_date
+fields:
+  - {name: LADDER_ID, type: id, presence: required}
+  - {name: AS_OF_DATE, type: date, presence: required}
+  - {name: BUCKET, type: text, presence: required, enum: [OVERNIGHT, 2-7D, 8-30D, 31-90D, 91-180D, 181-365D, OVER-1Y]}
+  - {name: CURRENCY, type: text, presence: required}
+```
+
 ## Step 6. HQLA and ratios
 
-`TLQHQ <id>` shows a holding with its level and haircut; `TLQRT <id>` shows the LCR or NSFR with its inputs beside the supplied ratio and the minimum.
+**In the UI:** `TLQHQ <id>` shows a holding with its level and haircut; `TLQRT <id>` shows the LCR or NSFR with its inputs beside the supplied ratio and the minimum.
+
+The `hqla-holding` record page (example `TLQHQ THQ-0001`) shows: Asset class, Level, Currency, Market value usd, Haircut pct. The `regulatory-ratio` record page (example `TLQRT TRT-LCR-20261123`) shows: As of date, Ratio name, Numerator usd, Denominator usd, Ratio pct.
 
 **From the command line:**
 
@@ -150,9 +220,37 @@ LCR                               10
 NSFR                              10
 ```
 
+**YAML:** the contracts (`packs/*/contracts/<kind>.contract.yaml`) name the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: hqla-holding
+mnemonic: TLQHQ
+key: [HOLDING_ID]
+id-pattern: [^THQ-]
+dated-by: business_date
+fields:
+  - {name: HOLDING_ID, type: id, presence: required}
+  - {name: ASSET_CLASS, type: text, presence: required, enum: [CASH_CENTRAL_BANK, GOVERNMENT_BOND, COVERED_BOND, CORPORATE_BOND]}
+  - {name: LEVEL, type: text, presence: required, enum: [L1, L2A, L2B]}
+  - {name: CURRENCY, type: text, presence: required}
+---
+kind: regulatory-ratio
+mnemonic: TLQRT
+key: [RATIO_ID]
+id-pattern: [^TRT-]
+dated-by: business_date
+fields:
+  - {name: RATIO_ID, type: id, presence: required}
+  - {name: AS_OF_DATE, type: date, presence: required}
+  - {name: RATIO_NAME, type: text, presence: required, enum: [LCR, NSFR]}
+  - {name: NUMERATOR_USD, type: amount, presence: required}
+```
+
 ## Step 7. Pivot and BI
 
-Open a pivot preset: `TLQLDP` (ladder gaps by bucket); `TLQCFP` (flows by category and status); `TLQHQP` (hqla by level and asset class). The BI models are "Cash picture", "Ladder review", "Buffer and ratios" (`tables/treasury/`).
+**In the UI:** Open a pivot preset: `TLQLDP` (ladder gaps by bucket); `TLQCFP` (flows by category and status); `TLQHQP` (hqla by level and asset class). The BI models are "Cash picture", "Ladder review", "Buffer and ratios" (`tables/treasury/`).
+
+**From the command line:** the presets open from the command box by their word; the counts behind them come from `python tools/drishti.py treasury_liquidity tally <kind> --by <FIELD>`, as in the earlier steps.
 
 **YAML:** a preset is a few lines of `console/pivot-presets.yaml`:
 
@@ -172,11 +270,17 @@ presets:
 
 ## Step 8. Regenerate the sample (build-time)
 
+**In the UI:** nothing to do; the sample is data the module ships.
+
+**From the command line:**
+
 ```
 python modules/treasury_liquidity/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows.
+
+**YAML:** the files are named `<kind>.<YYYY-MM-DD>.jsonl.gz` under `data/testdata/<domain>/<kind>/`, one per business date (the layout rule is `tools/module-standard.yaml`).
 
 ## What to try next
 

@@ -30,11 +30,28 @@ You should see every kind loaded and `verify` report its rows checked.
 
 **In the UI:** type `LBIN LAB-I-I01` in the command bar and press `<GO>`.
 
+The `instrument` record page (example `LBIN LAB-I-I01`) shows: Instrument id, Name, Instrument type, Lab site, Country iso2, Commissioned.
+
 **From the command line:** `python tools/drishti.py lab_operations lookup instrument LAB-I-I01`
 
 **API:** `GET /m/lab_operations/api/instrument/LAB-I-I01`.
 
 Sensitive columns (see the DATA_GUIDE) show masked unless your role may unmask them.
+
+**YAML:** the contract (`packs/*/contracts/<kind>.contract.yaml`) names the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: instrument
+mnemonic: LBIN
+key: [INSTRUMENT_ID]
+id-pattern: [^LAB-I-]
+dated-by: business_date
+fields:
+  - {name: INSTRUMENT_ID, type: id, presence: required}
+  - {name: NAME, type: text, presence: required}
+  - {name: INSTRUMENT_TYPE, type: text, presence: required}
+  - {name: LAB_SITE, type: text, presence: required}
+```
 
 ## Step 3. Pivot
 
@@ -44,19 +61,62 @@ Sensitive columns (see the DATA_GUIDE) show masked unless your role may unmask t
 qc-result | filter RESULT = "FAIL" | group by INSTRUMENT_ID | count
 ```
 
+**From the command line:**
+
+The counts behind a pivot come from `python tools/drishti.py lab_operations tally <kind> --by <FIELD>`, as in the earlier steps.
+
 ## Step 4. Use the BI model
 
-Open BI, model `lab_operations`. The measures are plain sums, counts and ratios of supplied figures:
+**In the UI:** Open BI, model `lab_operations`. The measures are plain sums, counts and ratios of supplied figures:
 
 - Samples: `count(sample)`
 - Runs: `count(run)`
 - Samples in runs: `sum(run.SAMPLE_COUNT)`
 - QC results: `count(qc_result)`
 
+**From the command line:**
+
+A measure is asked from the command line with `python tools/drishti.py bi mq --model lab_operations@1 --measures <measure name>`.
+
+**YAML:** the model is `tables/*/lab_operations.model.yaml`; its first measures:
+
+```yaml
+model: lab_operations
+measures: [Samples, Runs, Samples in runs, QC results]
+```
+
 ## Step 5. Open the landing page
 
-`module lab_operations` (or the module switcher) opens the Home: freshness by table and what needs you. The framework reads `landing:` and checks it (conformance C17).
+**In the UI:** `module lab_operations` (or the module switcher) opens the Home: freshness by table and what needs you. The framework reads `landing:` and checks it (conformance C17).
+
+**From the command line:**
+
+```
+python tools/drishti.py module list
+```
+
+The module command opens the Home from the command box (`module lab_operations`).
+
+**YAML:** `module.yaml` declares the landing page:
+
+```yaml
+landing: home:lab_operations
+```
 
 ## Step 6. Bring your own data
 
 Write your extracts as JSONL following the contracts in the DATA_GUIDE, name each file `<kind>.<YYYY-MM-DD>.jsonl.gz` (or pass `--as-of`), and load them with the framework loader into the same tables. Synthetic data is only a stand-in; no real personal data belongs in a shared or committed lake.
+
+**In the UI:** Admin, Lakes shows the rows of each kind once they are loaded.
+
+**From the command line:**
+
+```
+python tools/drishti.py lab_operations verify
+python tools/drishti.py lab_operations build --lake <lake folder>
+```
+
+`verify` and `build` read the module's `data/testdata`; your own files are loaded with the framework loader (`python tools/drishti.py lake build`, see its `--help`).
+
+**YAML:** the files are named `<kind>.<YYYY-MM-DD>.jsonl.gz`, one per business date, in the layout of the DATA_GUIDE contracts.
+

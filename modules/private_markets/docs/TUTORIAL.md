@@ -47,6 +47,10 @@ provides:
 
 ## Step 2. Check and load the sample
 
+**In the UI:** Admin, Lakes lists the loaded `private_markets` tables with their row counts; the module Home shows the freshness of each table.
+
+**From the command line:**
+
 ```
 python tools/drishti.py private_markets verify
 python tools/drishti.py private_markets build --lake <lake folder>
@@ -64,6 +68,8 @@ pm-portfolio-company: 80 rows checked
 pm-performance: 8 rows checked
 ```
 
+**YAML:** bind the lake in your `.ini`:
+
 ```ini
 [lake.pmarkets]
 root = <lake folder>
@@ -73,7 +79,9 @@ root = <lake folder>
 
 ## Step 3. Funds and commitments
 
-`PMKFD PFD-0001` shows a fund; `PMKCM PCM-00001` an investor's commitment and the unfunded amount as reported.
+**In the UI:** `PMKFD PFD-0001` shows a fund; `PMKCM PCM-00001` an investor's commitment and the unfunded amount as reported.
+
+The `pm-fund` record page (example `PMKFD PFD-0001`) shows: Name, Strategy, Vintage year, Currency, Gp name. The `pm-commitment` record page (example `PMKCM PCM-00001`) shows: Investor name, Committed usd, Commitment date, Unfunded usd, Status.
 
 **From the command line:**
 
@@ -97,9 +105,37 @@ $ python tools/drishti.py private_markets tally pm-commitment --by STATUS --sum 
 ACTIVE                            32   1,152,447,112.22
 ```
 
+**YAML:** the contracts (`packs/*/contracts/<kind>.contract.yaml`) name the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: pm-fund
+mnemonic: PMKFD
+key: [FUND_ID]
+id-pattern: [^PFD-]
+dated-by: business_date
+fields:
+  - {name: FUND_ID, type: id, presence: required}
+  - {name: NAME, type: text, presence: required}
+  - {name: STRATEGY, type: text, presence: required, enum: [BUYOUT, VENTURE, GROWTH, REAL_ESTATE, INFRASTRUCTURE, PRIVATE_CREDIT]}
+  - {name: VINTAGE_YEAR, type: integer, presence: required}
+---
+kind: pm-commitment
+mnemonic: PMKCM
+key: [COMMITMENT_ID]
+id-pattern: [^PCM-]
+dated-by: business_date
+fields:
+  - {name: COMMITMENT_ID, type: id, presence: required}
+  - {name: FUND_ID, type: id, presence: required, link: pm-fund}
+  - {name: INVESTOR_NAME, type: text, presence: required}
+  - {name: COMMITTED_USD, type: amount, presence: required}
+```
+
 ## Step 4. Calls and distributions
 
-`PMKCC <id>` shows a call with its notice and due dates; overdue calls are what the Home counts. `PMKDS <id>` shows a distribution and its type.
+**In the UI:** `PMKCC <id>` shows a call with its notice and due dates; overdue calls are what the Home counts. `PMKDS <id>` shows a distribution and its type.
+
+The `pm-capital-call` record page (example `PMKCC PCC-00009`) shows: Notice date, Due date, Call amount usd, Purpose, Status. The `pm-distribution` record page (example `PMKDS PDS-00004`) shows: Payment date, Amount usd, Distribution type.
 
 **From the command line:**
 
@@ -115,9 +151,37 @@ FUNDED                            12      66,629,481.51
 OVERDUE                            4      24,703,511.66
 ```
 
+**YAML:** the contracts (`packs/*/contracts/<kind>.contract.yaml`) name the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: pm-capital-call
+mnemonic: PMKCC
+key: [CALL_ID]
+id-pattern: [^PCC-]
+dated-by: business_date
+fields:
+  - {name: CALL_ID, type: id, presence: required}
+  - {name: COMMITMENT_ID, type: id, presence: required, link: pm-commitment}
+  - {name: NOTICE_DATE, type: date, presence: required}
+  - {name: DUE_DATE, type: date, presence: required}
+---
+kind: pm-distribution
+mnemonic: PMKDS
+key: [DISTRIBUTION_ID]
+id-pattern: [^PDS-]
+dated-by: business_date
+fields:
+  - {name: DISTRIBUTION_ID, type: id, presence: required}
+  - {name: COMMITMENT_ID, type: id, presence: required, link: pm-commitment}
+  - {name: PAYMENT_DATE, type: date, presence: required}
+  - {name: AMOUNT_USD, type: amount, presence: required}
+```
+
 ## Step 5. Reported NAV and staleness
 
-`PMKNV <id>` shows the NAV the general partner reported for the quarter-end and the days it took to arrive.
+**In the UI:** `PMKNV <id>` shows the NAV the general partner reported for the quarter-end and the days it took to arrive.
+
+The `pm-nav-report` record page (example `PMKNV PNV-00009-20261124`) shows: Report date, Received on, Reported nav usd, Report status, Stale days.
 
 **From the command line:**
 
@@ -132,9 +196,26 @@ FINAL                             10     514,199,519.46
 PRELIMINARY                        6     554,650,211.40
 ```
 
+**YAML:** the contract (`packs/*/contracts/<kind>.contract.yaml`) names the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: pm-nav-report
+mnemonic: PMKNV
+key: [NAV_REPORT_ID]
+id-pattern: [^PNV-]
+dated-by: business_date
+fields:
+  - {name: NAV_REPORT_ID, type: id, presence: required}
+  - {name: COMMITMENT_ID, type: id, presence: required, link: pm-commitment}
+  - {name: REPORT_DATE, type: date, presence: required}
+  - {name: RECEIVED_ON, type: date, presence: required}
+```
+
 ## Step 6. Portfolio companies and multiples
 
-`PMKPC <id>` shows cost and reported fair value; `PMKPF <id>` TVPI, DPI, RVPI and IRR as reported.
+**In the UI:** `PMKPC <id>` shows cost and reported fair value; `PMKPF <id>` TVPI, DPI, RVPI and IRR as reported.
+
+The `pm-portfolio-company` record page (example `PMKPC PPC-00001`) shows: Name, Sector, Country iso2, Investment date, Invested usd. The `pm-performance` record page (example `PMKPF PMP-0001`) shows: As of date, Tvpi, Dpi, Rvpi, Net irr pct.
 
 **From the command line:**
 
@@ -154,9 +235,37 @@ REAL_ASSETS                        6     483,153,648.48
 INDUSTRIALS                        6     636,025,802.52
 ```
 
+**YAML:** the contracts (`packs/*/contracts/<kind>.contract.yaml`) name the command word, the key and the fields (first fields shown):
+
+```yaml
+kind: pm-portfolio-company
+mnemonic: PMKPC
+key: [COMPANY_ID]
+id-pattern: [^PPC-]
+dated-by: business_date
+fields:
+  - {name: COMPANY_ID, type: id, presence: required}
+  - {name: FUND_ID, type: id, presence: required, link: pm-fund}
+  - {name: NAME, type: text, presence: required}
+  - {name: SECTOR, type: text, presence: required, enum: [SOFTWARE, HEALTHCARE, INDUSTRIALS, CONSUMER, ENERGY_TRANSITION, LOGISTICS, REAL_ASSETS]}
+---
+kind: pm-performance
+mnemonic: PMKPF
+key: [PERFORMANCE_ID]
+id-pattern: [^PMP-]
+dated-by: business_date
+fields:
+  - {name: PERFORMANCE_ID, type: id, presence: required}
+  - {name: FUND_ID, type: id, presence: required, link: pm-fund}
+  - {name: AS_OF_DATE, type: date, presence: required}
+  - {name: TVPI, type: amount, presence: required}
+```
+
 ## Step 7. Pivot and BI
 
-Open a pivot preset: `PMKCCP` (called amount by purpose and status); `PMKPCP` (reported fair value by sector and status); `PMKNVP` (reported nav by status). The BI models are "Commitment review", "Calls and distributions", "Reported value" (`tables/pmarkets/`).
+**In the UI:** Open a pivot preset: `PMKCCP` (called amount by purpose and status); `PMKPCP` (reported fair value by sector and status); `PMKNVP` (reported nav by status). The BI models are "Commitment review", "Calls and distributions", "Reported value" (`tables/pmarkets/`).
+
+**From the command line:** the presets open from the command box by their word; the counts behind them come from `python tools/drishti.py private_markets tally <kind> --by <FIELD>`, as in the earlier steps.
 
 **YAML:** a preset is a few lines of `console/pivot-presets.yaml`:
 
@@ -176,11 +285,17 @@ presets:
 
 ## Step 8. Regenerate the sample (build-time)
 
+**In the UI:** nothing to do; the sample is data the module ships.
+
+**From the command line:**
+
 ```
 python modules/private_markets/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows.
+
+**YAML:** the files are named `<kind>.<YYYY-MM-DD>.jsonl.gz` under `data/testdata/<domain>/<kind>/`, one per business date (the layout rule is `tools/module-standard.yaml`).
 
 ## What to try next
 
