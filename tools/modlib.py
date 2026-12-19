@@ -69,9 +69,41 @@ def root_pom(pin: str, ids: list[str]) -> str:
   <version>1</version>
   <packaging>pom</packaging>
   <name>drishti-modules-parent</name>
+  <properties>
+    <maven.compiler.release>25</maven.compiler.release>
+    <java.version>25</java.version>
+  </properties>
   <modules>
 {mods}
   </modules>
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin>
+      </plugins>
+    </pluginManagement>
+    <plugins>
+      <plugin>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <version>3.7.0</version>
+        <executions>
+          <execution>
+            <id>enforce-java</id>
+            <phase>validate</phase>
+            <goals><goal>enforce</goal></goals>
+            <configuration>
+              <rules>
+                <requireJavaVersion>
+                  <version>[25,26)</version>
+                  <message>Drishti needs Java 25. Maven is running on Java ${{java.specification.version}} from ${{java.home}}: set JAVA_HOME to a JDK 25 and check with ./mvnw -v.</message>
+                </requireJavaVersion>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 </project>
 """
 

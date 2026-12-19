@@ -57,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("modules", nargs="*")
     ap.add_argument("--home", required=True, help="a Drishti home with lib/ and sdk/ (python tools/drishti.py build sdk)")
     ap.add_argument("--m2", help="the Maven repository folder (maven.repo.local)")
-    ap.add_argument("--java-home", default=os.environ.get("JAVA_HOME", "/usr/lib/jvm/java-21-openjdk-amd64"))
+    ap.add_argument("--java-home", default=os.environ.get("JAVA_HOME", "/usr/lib/jvm/java-25-openjdk-amd64"))
     ap.add_argument("--keep", action="store_true", help="keep the staged copy and print where it is")
     a = ap.parse_args(argv)
     home = Path(a.home).resolve()
