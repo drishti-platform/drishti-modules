@@ -30,7 +30,7 @@ A set of AML data kinds with a lens, a Home and BI models: customers and account
 - **Scores, alerts and ratings are as supplied.** The module shows, explains and routes them; it does not score, rate or decide.
 - **Case decisions use four eyes:** a decision has a maker and a different checker; a report has a preparer and a different approver (contract fields, checked by `verify`; the approval itself goes through the framework's Approvals queue).
 - **Personal data is masked by default** (`mask:` in the contracts, `drishti.security.redact` at the site) and row rules limit a reader to their region.
-- **Every view is audited** (`audit: every-view` on the customer, account, transaction, alert, case, decision and report contracts).
+- **Views are declared auditable** (the framework does not yet write view audit lines; `audit: every-view` on the customer, account, transaction, alert, case, decision and report contracts).
 - **Synthetic data only** is committed: fictitious names, invented amounts.
 
 ## What it contributes

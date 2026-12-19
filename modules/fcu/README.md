@@ -30,7 +30,7 @@ A set of investigation data kinds with a lens, a Home and BI models. Subjects an
 - **Links, strengths and loss estimates are as supplied.** The module shows the graph; it does not infer, score or conclude.
 - **Decisions use four eyes** and **reports have a preparer and a different approver** (checked by `verify`).
 - **Personal data is masked by default** and row rules limit a reader to their region.
-- **Every view is audited** (`audit: every-view` on every contract of the unit's matters).
+- **Views are declared auditable** (the framework does not yet write view audit lines; `audit: every-view` on every contract of the unit's matters).
 - **Evidence is a reference**: hash, custodian and storage reference; never the item.
 - **Synthetic data only** is committed.
 

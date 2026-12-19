@@ -28,7 +28,7 @@ A set of six kinds with a lens, a Home and BI models. A payment is the centre: i
 ## Safety rules
 
 - **Fraud scores and dispositions are as supplied.** The module shows, explains and routes; it does not score or decide.
-- **Names are masked by default** and **every view of a payment, exception and flag is audited** (`audit: every-view`).
+- **Names are masked by default** and **views of a payment, exception and flag are declared auditable** (the framework does not yet write view audit lines; `audit: every-view`).
 - **Synthetic data only** is committed.
 
 ## What it contributes

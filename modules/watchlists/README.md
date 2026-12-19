@@ -29,7 +29,7 @@ A set of five kinds with a lens, a Home and BI models: `watchlist`, `watchlist-e
 
 - **Keyed matching only.** A party is joined to an entry on a supplied identifier (type plus normalised value). Names and aliases are displayed, never matched; there is no fuzzy or phonetic matching.
 - **Absence is not clearance.** A party with no listed identifier is not in `party-listing`; whether the party is clear is the screening team's call.
-- **Every view of a party listing is audited** (`audit: every-view`).
+- **Views of a party listing are declared auditable** (the framework does not yet write view audit lines; `audit: every-view`).
 - **Synthetic data only** is committed; real lists are loaded by a site, with the authority's terms checked first.
 
 ## What it contributes

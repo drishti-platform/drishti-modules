@@ -30,7 +30,7 @@ A set of fraud data kinds with a lens, a Home and BI models. The event is the ce
 - **Scores and dispositions are as supplied.** The module shows, explains and routes; it does not score or decide.
 - **Closing an alert as fraud uses four eyes:** the analyst and a different reviewer are both recorded (checked by `verify`).
 - **Personal data is masked by default** (customer reference hashed, card number last four) and row rules limit a reader to their region.
-- **Every view is audited** (`audit: every-view` on the event, alert, rule-hit, chargeback and loss contracts).
+- **Views are declared auditable** (the framework does not yet write view audit lines; `audit: every-view` on the event, alert, rule-hit, chargeback and loss contracts).
 - **Synthetic data only** is committed.
 
 ## What it contributes

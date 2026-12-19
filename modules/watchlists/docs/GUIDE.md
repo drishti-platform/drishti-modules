@@ -86,7 +86,7 @@ drishti:
 
 A row rule limits **which rows** a role sees; the person's attributes (`$user.<attribute>`) can name the allowed values. Roles are granted through the Approvals queue (four eyes).
 
-**Audit of views.** The contracts of `party-listing` carry `audit: every-view`: a record page, a search hit or a pivot cell over these kinds is a view, and the framework's audit door writes one line per view with the reader, the kind, the record and the time. The module adds no audit store of its own. The module only declares the audit; this module's own checks do not cover the framework's audit door.
+**Audit of views.** The contracts of `party-listing` carry `audit: every-view`, the module's declaration that every read of them should be audited. **The framework does not act on this attribute yet**: it audits downloads, administrator changes and the other actions in the Admin guide, but writes no line for a record page, a search hit or a pivot cell. Until it does, the attribute states intent; it is not a record of who read what.
 
 ## 7. Screens it adds
 
