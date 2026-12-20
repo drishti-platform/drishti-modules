@@ -52,6 +52,13 @@ def order(ids: list[str], all_ids: set[str]) -> list[str]:
     return out
 
 
+def server_version(home: Path) -> list[str]:
+    """``-Ddrishti.server.version=<the version of the home's server jar>``: a module's own engine project packs with that jar and has no Drishti parent
+    that names it (a module with the parent gets the same version from it); nothing when the home has no versioned jar, or more than one."""
+    jars = sorted((home / "lib").glob("drishti-server-*-exec.jar"))
+    return [f"-Ddrishti.server.version={jars[0].name[len('drishti-server-'):-len('-exec.jar')]}"] if len(jars) == 1 else []
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("modules", nargs="*")
@@ -87,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
                 (build / "target" / "dmod").mkdir(parents=True, exist_ok=True)
                 shutil.copy2(packages[r], build / "target" / "dmod" / packages[r].name)
         done = subprocess.run(["mvn", "-B", "-ntp", "-T", "1", "-s", str(home / "sdk" / "settings.xml"), "-f", "pom.xml", "verify",
-                               f"-Ddrishti.home={home}"], cwd=folder, env=env, capture_output=True, text=True, check=False)
+                               f"-Ddrishti.home={home}", *server_version(home)], cwd=folder, env=env, capture_output=True, text=True, check=False)
         text = done.stdout + done.stderr
         checks = re.findall(r"^(?:\[INFO\] )?(C\d+ .*: (?:passed|failed).*)$", text, re.M)
         ok = done.returncode == 0 and "BUILD SUCCESS" in text
