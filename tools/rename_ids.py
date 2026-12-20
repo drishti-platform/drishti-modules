@@ -203,7 +203,7 @@ def main(argv=None) -> int:
     mode.add_argument("--plan", action="store_true", help="print every change; the default")
     mode.add_argument("--apply", action="store_true")
     ap.add_argument("--i-know-the-framework-accepts-underscores", dest="know", action="store_true")
-    ap.add_argument("--sdk-root", default=os.environ.get("DRISHTI_SDK_ROOT", str(Path.home() / "IdeaProjects/drishti-lanes/i9e-int")))
+    ap.add_argument("--sdk-root", default=os.environ.get("DRISHTI_SDK_ROOT", ""), help="a framework checkout, read for its id rule (default: DRISHTI_SDK_ROOT); --apply needs it")
     ap.add_argument("--include-prose", action="store_true", help="also rename ambiguous matches (plain markdown prose, free-text yaml values)")
     ap.add_argument("--lines", type=int, default=6, help="line numbers listed per file in the plan")
     a = ap.parse_args(argv)
@@ -213,6 +213,9 @@ def main(argv=None) -> int:
     if a.apply:
         if not a.know:
             print("refusing: --apply needs --i-know-the-framework-accepts-underscores", file=sys.stderr)
+            return 2
+        if not a.sdk_root:
+            print("refusing: --apply needs --sdk-root <framework checkout> (or DRISHTI_SDK_ROOT)", file=sys.stderr)
             return 2
         ok, why = sdk_allows_underscores(Path(a.sdk_root), sorted(set(mapping.values())))
         if not ok:

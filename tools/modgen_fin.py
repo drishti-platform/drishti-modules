@@ -15,11 +15,14 @@ CLI group with its checks and ``functions.yaml`` (the command catalogue: authore
 checks the sample against its own contracts (required fields, enums, ranges, links, four-eyes and order rules).
 
     python modules/<id>/tools/build_content.py [--regen]
+
+Set ``DRISHTI_SDK_ROOT`` to a framework checkout to compare the module's words with the framework's own contracts too.
 """
 from __future__ import annotations
 
 import gzip
 import json
+import os
 import random
 import re
 import subprocess
@@ -458,8 +461,13 @@ def check_words(S: dict, module: Path) -> list[str]:
             others.update(re.findall(r"mnemonic: *\"?([A-Z0-9_]+)", txt))
             others.update(re.findall(r"word: *([A-Z0-9_]+)", txt))
             pre_other.update(re.findall(r"id-pattern:\s*\[?\"?(\^[A-Za-z0-9]+-)", txt))
-    kernel = Path.home() / "IdeaProjects/drishti-lanes/modules-sdk"
-    if kernel.exists():
+    sdk_root = os.environ.get("DRISHTI_SDK_ROOT", "").strip()          # a framework checkout: its contracts hold the words the platform uses itself
+    kernel = Path(sdk_root).expanduser()
+    if not sdk_root:
+        print("note: DRISHTI_SDK_ROOT is not set, so the words are not compared with the framework's own", file=sys.stderr)
+    elif not kernel.is_dir():
+        bad.append(f"DRISHTI_SDK_ROOT is not a folder: {kernel}")
+    else:
         for p in list(kernel.glob("modules/**/*.contract.yaml")) + list(kernel.glob("packs/**/*.contract.yaml")):
             others.update(re.findall(r"^mnemonic: *\"?([A-Z0-9_]+)", p.read_text(encoding="utf-8", errors="ignore"), re.M))
     for w in own:

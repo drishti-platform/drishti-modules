@@ -120,7 +120,7 @@ The id names the module and everything of the module (pack, lens, Home, CLI grou
 ### 3.2 Renaming ids
 
 `tools/rename_ids.py` renames ids in one pass (`--plan` prints every change and changes nothing; `--apply` changes the files and renames the paths) with the map
-`tools/id-renames.yaml`. It was applied to this repository once; a repository of your own with older ids uses it the same way. Do not add hand-made aliases.
+`tools/id-renames.yaml`; `--apply` reads the id rule from a framework checkout (`--sdk-root`, or `DRISHTI_SDK_ROOT`). It was applied to this repository once; a repository of your own with older ids uses it the same way. Do not add hand-made aliases.
 
 ### 3.3 Words, prefixes and other names must be unique
 

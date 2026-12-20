@@ -10,9 +10,11 @@
 """Self-test of rename_ids.py on a tiny fixture tree in a temp dir (no repository, no framework needed). Run: python3 tools/test_rename_ids.py"""
 import contextlib
 import io
+import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -100,6 +102,14 @@ class RenameIds(unittest.TestCase):
         rc, _, err = run(*self.base, "--apply", "--i-know-the-framework-accepts-underscores", "--sdk-root", str(old))
         self.assertEqual(rc, 2)
         self.assertIn("does not accept", err)
+        self.assertTrue((self.repo / "modules/energy-markets").is_dir())
+
+    def test_apply_needs_a_framework_checkout(self):
+        with mock.patch.dict(os.environ):
+            os.environ.pop("DRISHTI_SDK_ROOT", None)
+            rc, _, err = run(*self.base, "--apply", "--i-know-the-framework-accepts-underscores")
+        self.assertEqual(rc, 2)
+        self.assertIn("--sdk-root", err)
         self.assertTrue((self.repo / "modules/energy-markets").is_dir())
 
     def apply(self, *extra):
