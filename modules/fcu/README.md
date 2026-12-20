@@ -19,7 +19,7 @@ summary: Investigations, subjects, evidence, link analysis, decisions and regula
 
 The case-management view of a financial crime unit: investigations that may start from an AML case or a fraud alert, their subjects, the supplied links between them (the link graph), evidence with hashes and custody, tasks, four-eyes decisions and regulator reports. **Drishti shows, explains and routes; it never scores or concludes.**
 
-> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**.
+> **Status: built, first version `0.1.0` (coding done; full testing comes later).** **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. Nothing here has run on a server yet; the committed data is **synthetic**. The domain panels and the maps or charts of the lens are **planned**.
 
 ## What it is
 
@@ -30,7 +30,7 @@ A set of investigation data kinds with a lens, a Home and BI models. Subjects an
 - **Links, strengths and loss estimates are as supplied.** The module shows the graph; it does not infer, score or conclude.
 - **Decisions use four eyes** and **reports have a preparer and a different approver** (checked by `verify`).
 - **Personal data is masked by default** and row rules limit a reader to their region.
-- **Views are declared auditable** (the framework does not yet write view audit lines; `audit: every-view` on every contract of the unit's matters).
+- **Every view is audited** (`audit: every-view` on every contract of the unit's matters).
 - **Evidence is a reference**: hash, custodian and storage reference; never the item.
 - **Synthetic data only** is committed.
 
@@ -104,9 +104,11 @@ Installed by administrators from a catalogue release; activated per user. See [d
 
 | Item | State |
 |---|---|
+| README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |
 | Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
-| Package checks | conformance C1 to C18, run with `tools/conformance.py` |
+| Conformance C1 to C15 | passed on the package (manifest staged without `landing:`); a Delta load of one table proven |
 | Domain panels and charts (Elements) | planned |
+| Install and run on a server, browser tests | not yet run (testing phase) |
 
 ## Landing page
 

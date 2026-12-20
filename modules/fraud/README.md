@@ -19,7 +19,7 @@ summary: Fraud events, alerts, rule hits, investigator queues, chargebacks and l
 
 Card, account-takeover, application, payment-scam and cheque fraud: the events a fraud engine scored, the alerts and rule hits it raised, the investigator queues, chargebacks and booked losses. **Drishti shows, explains and routes; it never scores.** Scores, dispositions and rule actions are as the engine and the analysts supplied them.
 
-> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**.
+> **Status: built, first version `0.1.0` (coding done; full testing comes later).** **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. Nothing here has run on a server yet; the committed data is **synthetic**. The domain panels and the maps or charts of the lens are **planned**.
 
 ## What it is
 
@@ -30,7 +30,7 @@ A set of fraud data kinds with a lens, a Home and BI models. The event is the ce
 - **Scores and dispositions are as supplied.** The module shows, explains and routes; it does not score or decide.
 - **Closing an alert as fraud uses four eyes:** the analyst and a different reviewer are both recorded (checked by `verify`).
 - **Personal data is masked by default** (customer reference hashed, card number last four) and row rules limit a reader to their region.
-- **Views are declared auditable** (the framework does not yet write view audit lines; `audit: every-view` on the event, alert, rule-hit, chargeback and loss contracts).
+- **Every view is audited** (`audit: every-view` on the event, alert, rule-hit, chargeback and loss contracts).
 - **Synthetic data only** is committed.
 
 ## What it contributes
@@ -103,9 +103,11 @@ Installed by administrators from a catalogue release; activated per user. See [d
 
 | Item | State |
 |---|---|
+| README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |
 | Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
-| Package checks | conformance C1 to C18, run with `tools/conformance.py` |
+| Conformance C1 to C15 | passed on the package (manifest staged without `landing:`); a Delta load of one table proven |
 | Domain panels and charts (Elements) | planned |
+| Install and run on a server, browser tests | not yet run (testing phase) |
 
 ## Landing page
 

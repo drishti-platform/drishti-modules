@@ -10,7 +10,7 @@
 -->
 # fraud: data guide
 
-> **Built** (contracts, synthetic test data and its generator, lake form, connector). The tables below are the shipped contracts (`packs/fraud/contracts/`), generated from this guide. General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
+> **Built in 0.1.0** (contracts, synthetic test data and its generator, lake form, connector). The tables below are the shipped contracts (`packs/fraud/contracts/`), generated from this guide. General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
 **Domain folder:** `fraud`. **Lake tables:** `fraud.fraud-event`, `fraud.fraud-alert`, `fraud.fraud-rule-hit`, `fraud.fraud-queue`, `fraud.fraud-chargeback`, `fraud.fraud-loss`.
 Presence: R required, O optional. System columns on every table: `business_date`, `source`, `loaded_at`. Files load as `<table>.<YYYY-MM-DD>.jsonl.gz`, one per business date. 

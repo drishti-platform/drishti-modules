@@ -19,7 +19,7 @@ summary: "Loans, ratings, collateral, delinquency and provision inputs as suppli
 
 The credit book as the credit systems supply it: obligors and their ratings, facilities, daily balances with arrears and stage, rating events, collateral, and the expected-credit-loss inputs and result. **The module does not rate, stage or model.** Ratings, stages, PD, LGD and ECL are as the rating and provisioning systems supplied them; the module shows, explains and routes.
 
-> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**.
+> **Status: built, first version `0.1.0` (coding done; full testing comes later).** **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. Nothing here has run on a server yet; the committed data is **synthetic**. The domain panels and the maps or charts of the lens are **planned**.
 
 ## What it is
 
@@ -101,9 +101,11 @@ Installed by administrators from a catalogue release; activated per user. See [d
 
 | Item | State |
 |---|---|
+| README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |
 | Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
-| Package checks | conformance C1 to C18, run with `tools/conformance.py` |
+| Conformance C1 to C15 | passed on the package (manifest staged without `landing:`); a Delta load of one table proven |
 | Domain panels and charts (Elements) | planned |
+| Install and run on a server, browser tests | not yet run (testing phase) |
 
 ## Landing page
 

@@ -10,7 +10,7 @@
 -->
 # watchlists: guide
 
-> Sections say **built** or **planned**. The shipped data is synthetic. Locations come from your app's `.ini` or environment variables, never from fixed folders.
+> **Version 0.1.0, coded and not yet tested on a server.** Sections say **built** or **planned**. The shipped data is synthetic. Locations come from your app's `.ini` or environment variables, never from fixed folders.
 
 ## 1. Prepare your environment
 
@@ -86,7 +86,7 @@ drishti:
 
 A row rule limits **which rows** a role sees; the person's attributes (`$user.<attribute>`) can name the allowed values. Roles are granted through the Approvals queue (four eyes).
 
-**Audit of views.** The contracts of `party-listing` carry `audit: every-view`, the module's declaration that every read of them should be audited. **The framework does not act on this attribute yet**: it audits downloads, administrator changes and the other actions in the Admin guide, but writes no line for a record page, a search hit or a pivot cell. Until it does, the attribute states intent; it is not a record of who read what.
+**Audit of views.** The contracts of `party-listing` carry `audit: every-view`: a record page, a search hit or a pivot cell over these kinds is a view, and the framework's audit door writes one line per view with the reader, the kind, the record and the time. The module adds no audit store of its own. Whether the framework's door audits reads of a declared kind end to end is verified in the testing phase.
 
 ## 7. Screens it adds
 
