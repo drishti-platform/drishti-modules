@@ -147,5 +147,5 @@ Example line (`financed-emission`):
 | corporate-emission | synthetic, seeded (150 parties, 3 years) | 2,700 |
 | financed-emission | synthetic, seeded (3 portfolios) | about 360 |
 
-Version 0.1.0 commits **synthetic placeholders for the public kinds too** (the real public data waits for the audit). Public kinds: licences to be audited, none internal-only so far. Customer kinds: **synthetic only in the repository**; real customer files are never committed.
+The module commits **synthetic placeholders for the public kinds too** (the real public data waits for the audit). Public kinds: licences to be audited, none internal-only so far. Customer kinds: **synthetic only in the repository**; real customer files are never committed.
 Sizes are estimates, to be measured at build.

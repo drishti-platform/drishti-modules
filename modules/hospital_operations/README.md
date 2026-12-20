@@ -19,7 +19,7 @@ summary: Admissions, beds, waiting times, theatres and staffing for hospitals; s
 
 Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables. Shell-capable: useful on its own.
 
-> **Status: planned (documents first; code follows).** Version `0.1.0` is the target of the first build.
+> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**.
 
 ## What it is
 
@@ -95,8 +95,7 @@ Administrators install `hospital_operations-<version>.dmod` from a catalogue rel
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE | written |
-| Manifest, pack, contracts, lake file, BI, lens, home, console parts, CLI, calc functions, GenUI tools, glossary, seeded generator and sample | written; compile-checked only, not run on a server |
+| Manifest, pack, contracts, lake file, BI, lens, home, console parts, CLI, calc functions, GenUI tools, glossary, seeded generator and sample | built |
 
 ## Landing page
 

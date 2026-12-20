@@ -10,7 +10,7 @@
 -->
 # energy_markets: data guide
 
-> **Built in 0.1.0** (contracts, synthetic test data and its generator, lake form, connector); the **real-source refresh scripts are
+> **Built** (contracts, synthetic test data and its generator, lake form, connector); the **real-source refresh scripts are
 > written but not yet run against the live sources**. The tables below are the shipped contracts (`packs/energy_markets/contracts/`), generated from them. General rules (JSONL then
 > Delta then connector, `business_date`, as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 

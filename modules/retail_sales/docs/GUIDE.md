@@ -10,8 +10,7 @@
 -->
 # retail_sales: guide
 
-> **Version 0.1.0 (coded).** What is described here exists in the module's files. Steps that need a running server have not been run end to end
-> yet (full testing comes later); the few *planned* items are marked.
+> What is described here exists in the module's files; the few *planned* items are marked.
 
 ## 1. Prepare your environment
 

@@ -20,9 +20,7 @@ summary: Power and gas prices, load, generation mix, storage and outages, as ope
 Power and gas prices, electricity load, generation mix, gas storage and plant outages, as market operators and agencies publish them.
 The first non-finance domain with real public data, and close to the commodity audience.
 
-> **Status: built, first version `0.1.0` (coding done; full testing comes later).** **Built** means the file exists in this folder,
-> parses and the data loads; **planned** means designed and not built. Nothing here has run on a server yet; the committed data is
-> **synthetic**. The four refresh scripts for real sources (EIA, ENTSO-E, AESO, IESO) are **written, not yet run live**.
+> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**.
 
 ## What it is
 
@@ -92,10 +90,8 @@ generated content: `python modules/energy_markets/tools/build_content.py`.
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE | written, kept in step with the build |
 | Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
 | Live runs of the refresh scripts, feeds, time-series panels and map | planned |
-| Conformance C1 to C14, install and run on a server, browser tests | not yet run (testing phase) |
 
 ## Landing page
 

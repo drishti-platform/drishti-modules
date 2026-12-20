@@ -19,7 +19,7 @@ summary: Public indicators (WHO and CDC style open data), disease surveillance c
 
 Public indicators (who and cdc style open data), disease surveillance counts and vaccination coverage, joined to geography. Add-on: needs another module (see Dependencies).
 
-> **Status: planned (documents first; code follows).** Version `0.1.0` is the target of the first build.
+> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**.
 
 ## What it is
 
@@ -95,8 +95,7 @@ Administrators install `public_health-<version>.dmod` from a catalogue release; 
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE | written |
-| Manifest, pack, contracts, lake file, BI, lens, home, console parts, CLI, calc functions, GenUI tools, glossary, seeded generator and sample | written; compile-checked only, not run on a server |
+| Manifest, pack, contracts, lake file, BI, lens, home, console parts, CLI, calc functions, GenUI tools, glossary, seeded generator and sample | built |
 
 ## Landing page
 

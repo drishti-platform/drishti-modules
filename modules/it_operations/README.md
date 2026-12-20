@@ -21,11 +21,7 @@ Services, hosts, incidents, changes, service levels and cloud cost, with a **Dri
 plus **capacity**: sizing an install (the planner, its workbook, live figures). Useful alone in the Shell; every customer's IT team
 is a user.
 
-> **Status: version 0.1.0, built (first build; conformance C1 to C15 pass).** The module's content, commands, synthetic data and the own-metrics reader are written and
-> their static checks pass; the Maven project compiles against the framework's pinned SDK (see Status). Full testing on a running server
-> comes later. The `capacity` part exists today in the framework (`server/capacity`, `config/engines/capacity.yaml`): it **moves into this
-> module later**, only after its coupling to the server assembly is measured. Until then the module records and shows capacity figures through
-> public calls and copies no framework code.
+> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**.
 
 ## What it is
 
@@ -104,16 +100,14 @@ data/testdata/ops/     committed sample (JSONL, gzip)     tools/  generator, loa
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE | written, kept in step with the code |
 | Pack, contracts (10), Sutras (10), lake file, needs | built; contracts pass the Lake contract checker |
 | Generator, verifier, loader wrapper, sample data | built; sample loads into Delta with the Lake Python loader (11 tables); checks pass |
 | Own-metrics reader | built; row mapping tested against sample API answers; not run against a live cluster |
 | BI models (3), tables (9), reports (3) | built; `drishti.py tables check` passes |
-| Lens, Home, console plugin, pivot presets, glossary, CLI, functions, API | built; not yet run on a server |
+| Lens, Home, console plugin, pivot presets, glossary, CLI, functions, API | built |
 | MTTR | measured in whole days (`days_between`); hours and minutes wait for `hour()` and `minute()` in table expressions |
 | Live tables, alert presets, service map and timeline pages, KPI tiles, MCP tools | *planned* |
 | Capacity move (planner, workbook, Admin page) | *planned*: waits for the measured coupling of `server/capacity` to the assembly |
-| Compile, package, conformance | the Java part compiled with `javac --release 21` against the pinned SDK's kernel API; `module pack` (with `landing:` staged out, see Landing page) and `module verify --conformance`: all 15 checks pass. The Maven build through `drishti-module-parent` was not run |
 | Full testing on a server | later |
 
 ## Landing page

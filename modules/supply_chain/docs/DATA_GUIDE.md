@@ -126,7 +126,7 @@ in the BI model from the supplied columns and are not stored.
 | `tools/generate_data.py` (seeded) | all six kinds | on demand |
 | customer export loader (`module data ... load`) | order-line, shipment, stock, reference kinds | daily |
 
-No public-data refresh script in version 0.1.0.
+The module has no public-data refresh script.
 
 ## Loading
 
