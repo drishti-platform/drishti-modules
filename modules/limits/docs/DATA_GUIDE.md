@@ -10,7 +10,7 @@
 -->
 # limits: data guide
 
-> **Built in 0.1.0** (contracts, synthetic test data and its generator, lake form, connector). The tables below are the shipped contracts (`packs/limits/contracts/`), generated from this guide. General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
+> **Built** (contracts, synthetic test data and its generator, lake form, connector). The tables below are the shipped contracts (`packs/limits/contracts/`), generated from this guide. General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
 **Domain folder:** `limits`. **Lake tables:** `limits.limit-scope`, `limits.limit-definition`, `limits.limit-utilisation`, `limits.limit-breach`, `limits.limit-request`.
 Presence: R required, O optional. System columns on every table: `business_date`, `source`, `loaded_at`. Files load as `<table>.<YYYY-MM-DD>.jsonl.gz`, one per business date. 

@@ -88,7 +88,7 @@ An empty unit means no snapshot on or before the date: the message names the dat
 
 ## COMMANDS
 
-Everything the module exposes. The module has no server part, so it adds no REST endpoints, no Rachana functions and no MCP tools of its own in `0.1.0`; the words, the CLI group and the BI measures below are declared in `module.yaml` and `console/plugin.yaml`.
+Everything the module exposes. The module has no server part, so it adds no REST endpoints, no Rachana functions and no MCP tools of its own; the words, the CLI group and the BI measures below are declared in `module.yaml` and `console/plugin.yaml`.
 
 ### Command-bar words
 
@@ -128,7 +128,7 @@ No endpoint of its own (`api.proxy` is empty in `console/plugin.yaml`; `api.pref
 
 ### GenUI and MCP tools
 
-None specific to this module in `0.1.0`. Once installed, its kinds are reachable by the framework's generic Rachana tool pack like any kind; module-specific tools are planned only if a need appears.
+None specific to this module. Once installed, its kinds are reachable by the framework's generic Rachana tool pack like any kind; module-specific tools are planned only if a need appears.
 
 <!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 

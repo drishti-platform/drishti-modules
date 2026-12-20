@@ -10,7 +10,7 @@
 -->
 # energy_analytics_py: data guide
 
-> **Built in 0.1.0** (the Python worker, seven output kinds with contracts, Sutras and BI tables, the sample and its tests). The tables below are the
+> **Built** (the Python worker, seven output kinds with contracts, Sutras and BI tables, the sample and its tests). The tables below are the
 > shipped contracts (`packs/energy_analytics_py/contracts/`), generated from them. General rules (JSONL then Delta then connector, `business_date`,
 > as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 

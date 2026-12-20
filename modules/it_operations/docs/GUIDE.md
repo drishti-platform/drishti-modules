@@ -10,8 +10,7 @@
 -->
 # it_operations: guide
 
-> **Version 0.1.0 (coded).** What is described exists in the module's files. Steps that need a running server have not been run end to end yet
-> (full testing comes later); *planned* items are marked.
+> What is described exists in the module's files; *planned* items are marked.
 
 ## 1. Prepare your environment
 

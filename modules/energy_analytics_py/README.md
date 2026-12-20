@@ -22,8 +22,7 @@ share, load-price fit and the gas storage band. **The first Drishti module writt
 the framework needs no change to run it today.
 The module id is `energy_analytics_py` (the `-py` suffix marks a pure-Python module); the Python package is `energy_analytics`.
 
-> **Status: built, first version `0.1.0` (coded and unit-tested; run on a server (the seven engines answer from the module JAR and equal the shipped sample)).** **Built** means the file exists in this folder, parses
-> and its tests pass; **planned** means designed and not built. The shipped data is computed from the **synthetic** energy_markets sample.
+> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**.
 
 ## The worker package
 
@@ -54,8 +53,8 @@ or learn, and each row says how it was computed (`METHOD`) and from what (`INPUT
 
 | Part | Content | State |
 |---|---|---|
-| Python engines | package `python/energy_analytics` (polars, numpy, pandas, scipy), seven engines in the kernel's worker pool; `python -m energy_analytics check\|explain\|kinds` | built |
-| Python manifest part | `python:` of `module.yaml`: version, path, `host-requires` (numpy, pandas, polars, scipy), the seven engines, `pool` (threads 2), `resources.memory-mb` | built (conformance through the pool) |
+| Python engines | package `python/energy_analytics` (polars, numpy, pandas, scipy), seven engines on the engine host's worker shell; `python -m energy_analytics check\|explain\|kinds` | built |
+| Python manifest part | `python:` of `module.yaml`: version, path, `host-requires` (numpy, pandas, polars, scipy); `engines.jars` names the one engine JAR; `resources.memory-mb` | built |
 | Pack and kinds | pack `energy_analytics_py`, domain `energy_analytics_py`: `price-profile`, `price-volatility`, `hub-correlation`, `price-duration`, `mix-share`, `load-price-fit`, `storage-band` | built |
 | Contracts and Sutras | one contract and one record page per kind | built |
 | Mnemonics | `PPROF`, `PVOL`, `HCORR`, `PDUR`, `MIXSH`, `LPFIT`, `SBAND` | built |
@@ -105,7 +104,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Dependencies
 
-- **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements; the kernel's Python worker pool, which writes the produced kinds.
+- **Framework:** the pinned SDK (`sdk.pin`), delta connector, Elements; the engine host (`drishti-engines`) and its Python worker shell, which write the produced kinds.
 - **Required module:** `energy_markets` (the five tables it reads: `energy-hub`, `power-price`, `power-load`, `generation-mix`, `gas-storage`).
 - **Python libraries:** numpy, pandas, polars, scipy, as `python.host-requires` in `module.yaml`, in the node's own Python. Never installed by the module or the kernel:
   `python -m energy_analytics check` prints what is missing and the command to run yourself.

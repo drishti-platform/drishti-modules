@@ -10,7 +10,7 @@
 -->
 # book_library: tutorial
 
-Hands on, about twenty minutes: install the module, load its synthetic sample into a lake, and follow a loan to its book. Built in 0.1.0; steps marked planned are not built. The data is synthetic. Every score, rating and amount is shown as supplied; nothing is scored, priced or modelled here.
+Hands on, about twenty minutes: install the module, load its synthetic sample into a lake, and follow a loan to its book. Steps marked planned are not built. The data is synthetic. Every score, rating and amount is shown as supplied; nothing is scored, priced or modelled here.
 
 ## Step 1. Install and enable
 

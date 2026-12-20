@@ -26,7 +26,7 @@ module: book_library
 title: Book library
 domain: library
 version: 0.1.0
-summary: Books and loans of a small lending library: what is on the shelf, what is out, what is late
+summary: "Books and loans of a small lending library: what is on the shelf, what is out, what is late"
 ---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
@@ -42,7 +42,7 @@ summary: Books and loans of a small lending library: what is on the shelf, what 
 
 Books and loans of a lending library, as the library's own system supplies them. A teaching module: it shows how a Drishti module is made, packed, checked and deployed. **Drishti adds up and compares; it does not decide anything.** A late fee is as supplied, never calculated here.
 
-> **Status: built, first version `0.1.0` (coding done; full testing comes later).** **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. Nothing here has run on a server yet; the committed data is **synthetic**. The domain panels and the maps or charts of the lens are **planned**.
+> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**.
 
 ## What it is
 
@@ -114,155 +114,13 @@ Installed by copying `book_library-0.1.0.dmod` into the server's modules folder 
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |
 | Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
-| Conformance C1 to C18 | passed on the package (manifest staged without `landing:`); a Delta load of one table proven |
+| Package checks | conformance C1 to C18, run with `tools/conformance.py` |
 | Domain panels and charts (Elements) | planned |
-| Install and run on a server, browser tests | not yet run (testing phase) |
 
 ## Landing page
 
 `module.yaml` declares `landing: home:book_library` (the Book library Home). `module book_library` (command line or command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` and checks it (conformance C17).
-```
-
-## `tables/library/holdings.model.yaml`
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-rachana: 3
-model: holdings
-version: "1.0.0"
-title: Holdings
-description: Titles and copies by genre.
-tags: [book_library]
-tables:
-  books:
-    table: bi.library_book
-    role: fact
-measures:
-  Titles:
-    expr: count(books)
-    description: How many titles.
-  Copies:
-    expr: sum(books.COPIES)
-    description: Copies held.
-```
-
-## `tables/library/lending.model.yaml`
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-rachana: 3
-model: lending
-version: "1.0.0"
-title: Lending
-description: Loans by branch with the late fees as supplied.
-tags: [book_library]
-tables:
-  loans:
-    table: bi.library_loan
-    role: fact
-measures:
-  Loans:
-    expr: count(loans)
-    description: How many loans.
-  Late fees (USD):
-    expr: sum(loans.LATE_FEE)
-    format: amount0
-    description: Sum of the fees as supplied.
-```
-
-## `tables/library/library_book.table.yaml`
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-rachana: 3
-table: bi.library_book
-version: "1.0.0"
-title: "Book library: Book"
-description: "Book: A title the library holds, with its author, genre and number of copies."
-tags: [book_library]
-from:
-  kind: book
-columns:
-  GENRE:
-    path: $.GENRE
-    type: string
-  AUTHOR:
-    path: $.AUTHOR
-    type: string
-  PUBLISHED_YEAR:
-    path: $.PUBLISHED_YEAR
-    type: integer
-  COPIES:
-    path: $.COPIES
-    type: integer
-refresh:
-  on-load: true
-materialize: on-load
-```
-
-## `tables/library/library_loan.table.yaml`
-
-```yaml
-# Project Drishti · Any data. Any domain. One grammar.
-#
-# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
-# All rights reserved.
-#
-# PROPRIETARY AND CONFIDENTIAL.
-#
-# See the LICENSE file in the root of this repository for the full terms.
-
-rachana: 3
-table: bi.library_loan
-version: "1.0.0"
-title: "Book library: Loan"
-description: "Loan: One loan of a book to a borrower, with its due date and, once returned, its return date and late fee."
-tags: [book_library]
-from:
-  kind: loan
-columns:
-  BRANCH:
-    path: $.BRANCH
-    type: string
-  LOANED_ON:
-    path: $.LOANED_ON
-    type: date
-  RETURNED_ON:
-    path: $.RETURNED_ON
-    type: date
-  LATE_FEE:
-    path: $.LATE_FEE
-    type: decimal
-    format: amount0
-refresh:
-  on-load: true
-materialize: on-load
 ```
 
 ## `cli/book_library_cli.py`
@@ -557,7 +415,7 @@ needs:
 -->
 # book_library: data guide
 
-> **Built in 0.1.0** (contracts, synthetic test data and its generator, lake form, connector). The tables below are the shipped contracts (`packs/book_library/contracts/`), generated from this guide. General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
+> **Built** (contracts, synthetic test data and its generator, lake form, connector). The tables below are the shipped contracts (`packs/book_library/contracts/`), generated from this guide. General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
 **Domain folder:** `library`. **Lake tables:** `library.book`, `library.loan`.
 Presence: R required, O optional. System columns on every table: `business_date`, `source`, `loaded_at`. Files load as `<table>.<YYYY-MM-DD>.jsonl.gz`, one per business date. 
@@ -641,7 +499,7 @@ Every table stays under 10,000 rows. The data is **synthetic**: fictitious names
 -->
 # book_library: guide
 
-> **Version 0.1.0, coded and not yet tested on a server.** Sections say **built** or **planned**. The shipped data is synthetic. Locations come from your app's `.ini` or environment variables, never from fixed folders.
+> Sections say **built** or **planned**. The shipped data is synthetic. Locations come from your app's `.ini` or environment variables, never from fixed folders.
 
 ## 1. Prepare your environment
 
@@ -792,7 +650,7 @@ GET /m/book_library/api/book/{id}      ->  /api/v1/views/book/{id}
 -->
 # book_library: tutorial
 
-Hands on, about twenty minutes: install the module, load its synthetic sample into a lake, and follow a loan to its book. Built in 0.1.0; steps marked planned are not built. The data is synthetic. Every score, rating and amount is shown as supplied; nothing is scored, priced or modelled here.
+Hands on, about twenty minutes: install the module, load its synthetic sample into a lake, and follow a loan to its book. Steps marked planned are not built. The data is synthetic. Every score, rating and amount is shown as supplied; nothing is scored, priced or modelled here.
 
 ## Step 1. Install and enable
 
@@ -1034,7 +892,7 @@ mnemonics:
 lake: library
 format: delta
 defaults:
-  load-mode: overwrite-dates
+  load-mode: replace
 tables:
   library.book:
     uri: "${lake.root}/library/book"
@@ -1552,7 +1410,155 @@ keys:
   <modelVersion>4.0.0</modelVersion>
   <parent><groupId>com.ash.drishtiplatform.modules</groupId><artifactId>drishti-modules-parent</artifactId><version>1</version><relativePath>../../pom.xml</relativePath></parent>
   <artifactId>book_library</artifactId><version>0.1.0</version><packaging>pom</packaging>
+  <properties><drishti.dmod.source>${project.basedir}</drishti.dmod.source></properties>
+  <build><plugins><plugin>
+    <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId>
+    <executions><execution><id>drishti-assemble</id><configuration><arguments>
+      <argument>-jar</argument><argument>${drishti.server.jar}</argument><argument>module</argument><argument>pack</argument>
+      <argument>${drishti.dmod.source}</argument><argument>--out</argument><argument>${project.build.directory}/dmod</argument>
+    </arguments></configuration></execution></executions>
+  </plugin></plugins></build>
 </project>
+```
+
+## `tables/library/holdings.model.yaml`
+
+```yaml
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: holdings
+version: "1.0.0"
+title: Holdings
+description: Titles and copies by genre.
+tags: [book_library]
+tables:
+  books:
+    table: bi.library_book
+    role: fact
+measures:
+  Titles:
+    expr: count(books)
+    description: How many titles.
+  Copies:
+    expr: sum(books.COPIES)
+    description: Copies held.
+```
+
+## `tables/library/lending.model.yaml`
+
+```yaml
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: lending
+version: "1.0.0"
+title: Lending
+description: Loans by branch with the late fees as supplied.
+tags: [book_library]
+tables:
+  loans:
+    table: bi.library_loan
+    role: fact
+measures:
+  Loans:
+    expr: count(loans)
+    description: How many loans.
+  Late fees (USD):
+    expr: sum(loans.LATE_FEE)
+    format: amount0
+    description: Sum of the fees as supplied.
+```
+
+## `tables/library/library_book.table.yaml`
+
+```yaml
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.library_book
+version: "1.0.0"
+title: "Book library: Book"
+description: "Book: A title the library holds, with its author, genre and number of copies."
+tags: [book_library]
+from:
+  kind: book
+columns:
+  GENRE:
+    path: $.GENRE
+    type: string
+  AUTHOR:
+    path: $.AUTHOR
+    type: string
+  PUBLISHED_YEAR:
+    path: $.PUBLISHED_YEAR
+    type: integer
+  COPIES:
+    path: $.COPIES
+    type: integer
+refresh:
+  on-load: true
+materialize: on-load
+```
+
+## `tables/library/library_loan.table.yaml`
+
+```yaml
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.library_loan
+version: "1.0.0"
+title: "Book library: Loan"
+description: "Loan: One loan of a book to a borrower, with its due date and, once returned, its return date and late fee."
+tags: [book_library]
+from:
+  kind: loan
+columns:
+  BRANCH:
+    path: $.BRANCH
+    type: string
+  LOANED_ON:
+    path: $.LOANED_ON
+    type: date
+  RETURNED_ON:
+    path: $.RETURNED_ON
+    type: date
+  LATE_FEE:
+    path: $.LATE_FEE
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load
 ```
 
 ## `tests/book_library.acceptance.yaml`

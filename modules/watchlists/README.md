@@ -19,7 +19,7 @@ summary: Sanctions, politically-exposed-person and internal watch lists as data,
 
 Sanctions, PEP and internal watch lists as data: the lists, their entries, identifiers and aliases, and a 'listed?' answer for parties. **A party is matched to an entry on a supplied identifier only (an exact, normalised key). Names are displayed, never matched; there is no fuzzy matching.**
 
-> **Status: built, first version `0.1.0` (coding done; full testing comes later).** **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. Nothing here has run on a server yet; the committed data is **synthetic**. The domain panels and the maps or charts of the lens are **planned**.
+> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**.
 
 ## What it is
 
@@ -29,7 +29,7 @@ A set of five kinds with a lens, a Home and BI models: `watchlist`, `watchlist-e
 
 - **Keyed matching only.** A party is joined to an entry on a supplied identifier (type plus normalised value). Names and aliases are displayed, never matched; there is no fuzzy or phonetic matching.
 - **Absence is not clearance.** A party with no listed identifier is not in `party-listing`; whether the party is clear is the screening team's call.
-- **Every view of a party listing is audited** (`audit: every-view`).
+- **Views of a party listing are declared auditable** (the framework does not yet write view audit lines; `audit: every-view`).
 - **Synthetic data only** is committed; real lists are loaded by a site, with the authority's terms checked first.
 
 ## What it contributes
@@ -102,11 +102,9 @@ Installed by administrators from a catalogue release; activated per user. See [d
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |
 | Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
-| Conformance C1 to C15 | passed on the package (manifest staged without `landing:`); a Delta load of one table proven |
+| Package checks | conformance C1 to C18, run with `tools/conformance.py` |
 | Domain panels and charts (Elements) | planned |
-| Install and run on a server, browser tests | not yet run (testing phase) |
 
 ## Landing page
 
