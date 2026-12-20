@@ -10,7 +10,7 @@
 -->
 # treasury_liquidity: data guide
 
-> **Built in 0.1.0** (contracts, synthetic test data and its generator, lake form, connector). The tables below are the shipped contracts (`packs/treasury_liquidity/contracts/`), generated from this guide. General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
+> **Built** (contracts, synthetic test data and its generator, lake form, connector). The tables below are the shipped contracts (`packs/treasury_liquidity/contracts/`), generated from this guide. General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
 **Domain folder:** `treasury`. **Lake tables:** `treasury.liquidity-account`, `treasury.cash-position`, `treasury.cash-flow`, `treasury.funding-instrument`, `treasury.liquidity-ladder`, `treasury.hqla-holding`, `treasury.regulatory-ratio`.
 Presence: R required, O optional. System columns on every table: `business_date`, `source`, `loaded_at`. Files load as `<table>.<YYYY-MM-DD>.jsonl.gz`, one per business date. 

@@ -10,7 +10,7 @@
 -->
 # aml: data guide
 
-> **Built in 0.1.0** (contracts, synthetic test data and its generator, lake form, connector). The tables below are the shipped contracts (`packs/aml/contracts/`), generated from this guide. General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
+> **Built** (contracts, synthetic test data and its generator, lake form, connector). The tables below are the shipped contracts (`packs/aml/contracts/`), generated from this guide. General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
 **Domain folder:** `aml`. **Lake tables:** `aml.aml-customer`, `aml.aml-account`, `aml.aml-transaction`, `aml.aml-alert`, `aml.aml-case`, `aml.aml-case-decision`, `aml.aml-report`.
 Presence: R required, O optional. System columns on every table: `business_date`, `source`, `loaded_at`. Files load as `<table>.<YYYY-MM-DD>.jsonl.gz`, one per business date. 
