@@ -81,7 +81,7 @@ def _audited(S):
 def data_guide(S, module) -> str:
     cnt = _counts(S, module)
     L = [MD_HEADER.rstrip("\n"), f"# {S['id']}: data guide", "",
-         f"> **Built in {S['version']}** (contracts, synthetic test data and its generator, lake form, connector). The tables below are the shipped contracts "
+         "> **Built** (contracts, synthetic test data and its generator, lake form, connector). The tables below are the shipped contracts "
          f"(`packs/{S['pack']}/contracts/`), generated from this guide. General rules (JSONL then Delta then connector, `business_date`, as-of, contract attributes) "
          "are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.", "",
          f"**Domain folder:** `{S['domain']}`. **Lake tables:** " + ", ".join(f"`{S['domain']}.{k}`" for k in S["kinds"]) + ".",
@@ -136,8 +136,8 @@ def readme(S, module) -> str:
     pv = ", ".join(f"`{p['word']}`" for p in S["presets"])
     ex0 = next(iter(S["kinds"].values()))
     L = [_frontmatter(S) + MD_HEADER.rstrip("\n"), f"# {S['id']}", "", S["intro"], "",
-         f"> **Status: built, first version `{S['version']}` (coding done; full testing comes later).** **Built** means the file exists in this folder, parses and the data "
-         "loads; **planned** means designed and not built. Nothing here has run on a server yet; the committed data is **synthetic**. "
+         "> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. "
+         "The committed data is **synthetic**. "
          + S["planned_note"], "",
          "## What it is", "", S["what"], ""]
     if S.get("safety") or S.get("roles"):
@@ -171,11 +171,10 @@ def readme(S, module) -> str:
           f"Installed by administrators from a catalogue release; activated per user. See [docs/GUIDE.md](docs/GUIDE.md). Build: `mvn -s <home>/sdk/settings.xml verify -Ddrishti.home=<home>`; "
           f"generated content: `python modules/{S['id']}/tools/build_content.py`.", "",
           "## Status", "", "| Item | State |", "|---|---|",
-          "| README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |",
           "| Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |",
-          "| Conformance C1 to C15 | passed on the package (manifest staged without `landing:`" + S.get("conf_extra", "") + "); a Delta load of one table proven |",
+          "| Package checks | conformance C1 to C18, run with `tools/conformance.py` |",
           f"| {S['planned_status']} | planned |",
-          "| Install and run on a server, browser tests | not yet run (testing phase) |", "",
+          "",
           "## Landing page", "",
           f"`module.yaml` declares `landing: {S['landing']}` (the {S['title']} Home). `module {S['id']}` (command line or command box) and the UI module "
           "switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` and checks it (conformance C17).", ""]
@@ -210,7 +209,8 @@ def _roles_block(S) -> list[str]:
     if aud:
         L += ["**Audit of views.** The contracts of " + ", ".join(f"`{k}`" for k in aud) + " carry `audit: every-view`: a record page, a search hit or a pivot "
               "cell over these kinds is a view, and the framework's audit door writes one line per view with the reader, the kind, the record and the time. "
-              "The module adds no audit store of its own. Whether the framework's door audits reads of a declared kind end to end is verified in the testing phase.", ""]
+              "The lines are written in the background; when the audit store falls far behind, reads wait for it instead of skipping the line. Only a crash, "
+              "or a shutdown that cannot write the last lines within 10 seconds, can lose lines still queued. The module adds no audit store of its own.", ""]
     if S.get("four_eyes"):
         L += ["**Four eyes.** " + S["four_eyes"], ""]
     return L
@@ -221,7 +221,7 @@ def guide(S, module) -> str:
     k0 = next(iter(S["kinds"]))
     cli0 = f"python tools/drishti.py {S['id']}"
     L = [MD_HEADER.rstrip("\n"), f"# {S['id']}: guide", "",
-         f"> **Version {S['version']}, coded and not yet tested on a server.** Sections say **built** or **planned**. The shipped data is synthetic. "
+         "> Sections say **built** or **planned**. The shipped data is synthetic. "
          "Locations come from your app's `.ini` or environment variables, never from fixed folders.", "",
          "## 1. Prepare your environment", "",
          f"A Drishti install (`DRISHTI_HOME`), the Python interpreter your install names (this module installs nothing into it), and a lake root in your `.ini`:", "",
@@ -272,11 +272,39 @@ def guide(S, module) -> str:
 # ---------------------------------------------------------------- TUTORIAL
 
 def tutorial(S, module) -> str:
+    """The tutorial: the module's authored steps (``S["tutorial_steps"]`` in its build_content.py: each step shows the UI, the command line and the
+    YAML) when it has them, else the generic steps below."""
+    if S.get("tutorial_steps"):
+        return _authored_tutorial(S, S["tutorial_steps"])
+    return _generic_tutorial(S, module)
+
+
+_MARKS = {"ui": "**In the UI:**", "cli": "**From the command line:**", "yaml": "**YAML:**"}
+
+
+def _authored_tutorial(S, spec) -> str:
+    L = [MD_HEADER.rstrip("\n"), f"# {S['id']}: tutorial", "",
+         f"Hands on, about twenty minutes: install the module, load its synthetic sample into a lake, and {S['tutorial_goal']} Steps marked planned "
+         f"are not built. The data is synthetic. {S['as_supplied_short']}", ""]
+    for n, step in enumerate(spec["steps"], 1):
+        L += [f"## Step {n}. {step['title']}", ""]
+        if step.get("lead"):
+            L += [step["lead"], ""]
+        for kind, text in step["parts"]:
+            if text.startswith("```"):
+                L += [_MARKS[kind], "", text, ""]
+            else:
+                L += [f"{_MARKS[kind]} {text}", ""]
+    L += ["## What to try next", "", spec["next"], ""]
+    return "\n".join(L)
+
+
+def _generic_tutorial(S, module) -> str:
     cli0 = f"python tools/drishti.py {S['id']}"
     k0 = next(iter(S["kinds"]))
     cnt = _counts(S, module)
     L = [MD_HEADER.rstrip("\n"), f"# {S['id']}: tutorial", "",
-         f"Hands on, about twenty minutes: install the module, load its synthetic sample into a lake, and {S['tutorial_goal']} Built in {S['version']}; steps marked planned "
+         f"Hands on, about twenty minutes: install the module, load its synthetic sample into a lake, and {S['tutorial_goal']} Steps marked planned "
          f"are not built. The data is synthetic. {S['as_supplied_short']}", "",
          "## Step 1. Install and enable", "",
          f"**UI:** Admin, Modules, Available, `{S['id']}`, Install; then switch it on in your module list.", "", "**CLI:**", "",

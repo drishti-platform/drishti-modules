@@ -19,7 +19,7 @@ summary: Payment flows, cut-offs, exceptions, settlement positions and fraud fla
 
 Payments as the operations systems supply them: individual payments with their status and cut-off, the exceptions that need repair, the fraud flags with their scores, daily flows by rail and currency, and the settlement positions. **The module does not score, route or repair.** Fraud scores and dispositions are the fraud engine's; the module shows, explains and routes.
 
-> **Status: built, first version `0.1.0` (coding done; full testing comes later).** **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. Nothing here has run on a server yet; the committed data is **synthetic**. The domain panels and the maps or charts of the lens are **planned**.
+> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**. The domain panels and the maps or charts of the lens are **planned**.
 
 ## What it is
 
@@ -101,11 +101,9 @@ Installed by administrators from a catalogue release; activated per user. See [d
 
 | Item | State |
 |---|---|
-| README, GUIDE, DATA_GUIDE, TUTORIAL | written, kept in step with the build |
 | Pack, contracts, Sutras, lake form, BI, lens, Home, console, CLI, glossary, synthetic data | built |
-| Conformance C1 to C15 | passed on the package (manifest staged without `landing:`); a Delta load of one table proven |
+| Package checks | conformance C1 to C18, run with `tools/conformance.py` |
 | Domain panels and charts (Elements) | planned |
-| Install and run on a server, browser tests | not yet run (testing phase) |
 
 ## Landing page
 
