@@ -97,7 +97,7 @@ S = {
                  ("Bucket capital K_b", "The square root of the weighted sensitivities squared and cross-multiplied by their correlations, plus one percent of the hedges' own squares.", ["K_b"], "SACVA"),
                  ("EAD", "Exposure at default of a netting set, as computed for counterparty credit risk capital.", [], "CVAEX")],
     "kinds": K,
-    # the SA-CVA Playground: a composed page (console/templates) whose numbers the engines' Playground outputs compute; the console reaches the engines
+    # the SA-CVA Playground: a composed page (console/pages) whose numbers the engines' Playground outputs compute; the console reaches the engines
     # through the module's API proxy (prefix engines: /m/sa_cva_py/api/<engine>/output is the engine host's /api/v1/engines/<engine>/output)
     "pages": [{"id": "play", "path": "/play", "page": "sa_cva_py_playground.html", "word": "CVAPLAY", "title": "SA-CVA Playground", "icon": "calculator",
                "desc": "Edit a small book of CVA sensitivities and hedges (1 to 50 rows) and see the SA-CVA capital recomputed on the server: bucket by bucket, "

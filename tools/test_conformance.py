@@ -32,6 +32,15 @@ class ServerVersionTest(unittest.TestCase):
         self.assertEqual([], C.server_version(self.home("drishti-server-exec.jar")))
         self.assertEqual([], C.server_version(self.home("drishti-server-1.0-exec.jar", "drishti-server-1.1-exec.jar")))
 
+    def test_the_package_goes_where_the_module_s_own_project_packs(self):
+        """The required packages are offered beside the checked one: in the engine project's target/dmod for a module with its own engines."""
+        for project in ("java/m", "engines/m", "."):
+            module = self.home() / "m"
+            (module / project).mkdir(parents=True)
+            (module / "engines" / "other").mkdir(parents=True)
+            (module / project / "pom.xml").write_text("")
+            self.assertEqual((module / project).resolve(), C.packing_project(module).resolve())
+
 
 if __name__ == "__main__":
     unittest.main()

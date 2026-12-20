@@ -325,7 +325,7 @@ PLUGIN = yaml.safe_load((MODULE / "console" / "plugin.yaml").read_text(encoding=
 def test_the_page_is_a_declared_composed_route_reached_by_its_word_menu_and_home():
     route = next(r for r in PLUGIN["routes"] if r["id"] == "play")
     assert route["page"] == "sa_cva_py_playground.html" and route["function"] == "CVAPLAY" and route["path"] == "/play"
-    assert (MODULE / "console" / "templates" / route["page"]).is_file()
+    assert (MODULE / "console" / "pages" / route["page"]).is_file()
     assert any(m.get("route") == "play" for m in PLUGIN["menus"]) and PLUGIN["home"]["cards"][0]["route"] == "play"
     module = yaml.safe_load((MODULE / "module.yaml").read_text(encoding="utf-8"))
     assert {"word": "CVAPLAY"} in module["functions"]
@@ -335,7 +335,7 @@ def test_the_page_is_a_declared_composed_route_reached_by_its_word_menu_and_home
 
 SCRIPT = MODULE / "console" / "static" / "js" / "drishti_sa_cva_py-playground.js"
 STYLE = MODULE / "console" / "static" / "css" / "drishti_sa_cva_py-playground.css"
-TEMPLATE = MODULE / "console" / "templates" / "sa_cva_py_playground.html"
+TEMPLATE = MODULE / "console" / "pages" / "sa_cva_py_playground.html"
 
 
 def test_the_page_calls_only_declared_endpoints_and_the_engines_answer_them():

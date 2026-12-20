@@ -218,8 +218,6 @@ def check(mid: str) -> list[P]:
                 add("L09", f, "not a document of the standard", "delete or move")
             elif top == "knowledge" and f not in (f"docs/knowledge/{mid}.md", "docs/knowledge/glossary.yaml"):
                 add("L09", f, "knowledge holds only <id>.md and glossary.yaml")
-            elif top == "lenses" and not re.match(r"docs/lenses/mockups/[a-z0-9-]+/[^/]+$", f):
-                add("L09", f, "lenses holds only the mock-ups of a screen: docs/lenses/mockups/<screen>/<file>")
     for rel in ("README.md", "docs/GUIDE.md"):
         if rel in fs:
             t = (base / rel).read_text(encoding="utf-8")

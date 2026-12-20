@@ -59,6 +59,15 @@ def server_version(home: Path) -> list[str]:
     return [f"-Ddrishti.server.version={jars[0].name[len('drishti-server-'):-len('-exec.jar')]}"] if len(jars) == 1 else []
 
 
+def packing_project(module: Path) -> Path:
+    """The project of a module that packs it: the Java project of a Java module, the engine project of a module with its own engines (engines/<id>/pom.xml),
+    else the module. The package goes to its ``target/dmod``, and the framework offers the packages beside it to the checked module."""
+    for own in (module / "java" / module.name, module / "engines" / module.name):
+        if (own / "pom.xml").is_file():
+            return own
+    return module
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("modules", nargs="*")
@@ -88,7 +97,7 @@ def main(argv: list[str] | None = None) -> int:
     failed: list[str] = []
     for m in chain:
         folder = stage / "modules" / m
-        build = folder / "java" / m if (folder / "java").is_dir() else folder       # the project that packs: the Java project of a Java module
+        build = packing_project(folder)
         for r in requires(REPO / "modules" / m):
             if r in packages:
                 (build / "target" / "dmod").mkdir(parents=True, exist_ok=True)

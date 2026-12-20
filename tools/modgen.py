@@ -258,7 +258,7 @@ def needs(S: dict) -> str:
 
 def plugin(S: dict) -> str:
     """The console part: a Sutra route, menu entry and (first three) Home card per kind, and the module's composed pages (``S["pages"]``: id, path, page
-    (a template of console/templates), word, title, desc), each with its route, menu entry and a Home card in front; the API proxy is the generic views of
+    (a file of console/pages), word, title, desc), each with its route, menu entry and a Home card in front; the API proxy is the generic views of
     the kinds unless ``S["api"]`` names another prefix and its entries (docs/KERNEL_AND_MODULES.md, section 9)."""
     pages = S.get("pages", [])
     routes = [{"id": P["id"], "path": P["path"], "page": P["page"], "function": P["word"], "title": P["title"]} for P in pages]
@@ -630,7 +630,7 @@ def new_module(home: Path, src: str, new: str, engine_prefix: str | None = None,
         return text
     for p in sorted(source.rglob("*")):
         rel = p.relative_to(source)
-        if any(x in _SKIP for x in rel.parts) or rel.parts[:2] == ("docs", "lenses") or p.suffix == ".jar":   # its screen mock-ups and its built JAR stay with the template
+        if any(x in _SKIP for x in rel.parts) or p.suffix == ".jar":   # its built JAR stays with the template
             continue
         out = target / Path(*[rename(x) for x in rel.parts])
         if p.is_dir():

@@ -283,7 +283,7 @@ File names inside one layer are unique; a site changes a shipped file through it
 ### 7.1 Three tiers, preferred first
 
 1. **Sutras** (YAML pages in Rachana, `packs/<pack>/sutras/`): strips, tables, charts, linked entities, Explain. First choice; no code.
-2. **Composed pages** (`console/templates/`, `console/pages/`): templates built only from Elements macros, when a Sutra cannot say it.
+2. **Composed pages** (`console/pages/`): templates built only from Elements macros, when a Sutra cannot say it.
 3. **A module's own Elements library** (`elements/<lib>/`): only when the general library lacks a visual.
 
 No bespoke UI at any tier (C2), colours and spacing from theme tokens only (C3), every static file named `drishti_<name>` (C4), no inline script, `on*=`

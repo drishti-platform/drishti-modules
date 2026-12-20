@@ -16,7 +16,7 @@
 Every number on the pages is computed here by the module's own maths (python/sa_cva/maths.py, params.py, explain.py) from one demo book,
 so the pictures obey the rules; nothing is typed in by hand. Run (no install, no network):
 
-    PYTHONPATH=modules/sa_cva_py/python python modules/sa_cva_py/docs/lenses/mockups/sa-cva-playground/build_mockups.py
+    PYTHONPATH=modules/sa_cva_py/python python docs/lenses/mockups/sa-cva-playground/build_mockups.py
 """
 from __future__ import annotations
 

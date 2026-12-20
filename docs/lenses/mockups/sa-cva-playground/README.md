@@ -22,11 +22,11 @@ SA-CVA 59,698.15 (93,987.46 without the hedges), reduced BA-CVA 124,201.86.
 | C | [C.html](C.html) · [C.png](C.png) | SA-CVA and reduced BA-CVA side by side on one book: comparison bars, a feature table, each approach with its own inputs and explanation |
 
 All three show the hedge (the R term), the bucket cap S_b where it bites (4 of 9 buckets in the demo book), the cross-bucket gamma, the m_CVA multiplier and an OSFI CAR Chapter 8
-paragraph chip on every parameter and step. `build_mockups.py` writes the three pages (`PYTHONPATH=modules/sa_cva_py/python python build_mockups.py`); the PNGs are full-page
+paragraph chip on every parameter and step. `build_mockups.py` writes the three pages (`PYTHONPATH=modules/sa_cva_py/python python docs/lenses/mockups/sa-cva-playground/build_mockups.py`); the PNGs are full-page
 screenshots at 1600 px width from headless Chromium (Playwright).
 
-**Chosen: A as the Playground page, with B as its Explain tab** (built: `console/templates/sa_cva_py_playground.html`, `CVAPLAY`; the BA-CVA of C is the card beside
-the hedge). The built screen and its walk-through: `docs/GUIDE.md` section 3 and `docs/TUTORIAL.md`.
+**Chosen: A as the Playground page, with B as its Explain tab** (built: `modules/sa_cva_py/console/pages/sa_cva_py_playground.html`, `CVAPLAY`; the BA-CVA of C is the card beside
+the hedge). The built screen and its walk-through: `modules/sa_cva_py/docs/GUIDE.md` section 3 and `modules/sa_cva_py/docs/TUTORIAL.md`.
 
 ## Build checklist (the screen to build)
 
