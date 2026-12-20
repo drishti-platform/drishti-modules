@@ -42,7 +42,7 @@
       <resource><directory>../../python</directory><targetPath>engine-code</targetPath><includes><include>energy_analytics/**/*.py</include></includes></resource>
     </resources>
     <plugins>
-      <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin>
+      <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version></plugin>
       <plugin><artifactId>maven-resources-plugin</artifactId><version>3.5.0</version></plugin>
       <plugin><artifactId>maven-jar-plugin</artifactId><version>3.5.1</version><configuration><archive><manifestEntries><Engine-Api>0.1.3</Engine-Api></manifestEntries></archive></configuration></plugin>
       <plugin>
@@ -65,7 +65,7 @@
       <plugin>
         <!-- a run from source: the packaged JAR is copied to the module's engines/ as module.yaml names it (git-ignored, as java/*.jar); a packed module gets it from the packer, given the JAR -->
         <artifactId>maven-antrun-plugin</artifactId>
-        <version>3.1.0</version>
+        <version>3.2.0</version>
         <executions><execution>
           <id>engine-jar-to-module</id><phase>package</phase><goals><goal>run</goal></goals>
           <configuration><target><copy file="${project.build.directory}/${project.build.finalName}.jar" tofile="${project.basedir}/../energy_analytics_py.jar" overwrite="true"/></target></configuration>

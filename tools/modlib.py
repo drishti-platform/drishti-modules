@@ -79,7 +79,7 @@ def root_pom(pin: str, ids: list[str]) -> str:
   <build>
     <pluginManagement>
       <plugins>
-        <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin>
+        <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version></plugin>
       </plugins>
     </pluginManagement>
     <plugins>
@@ -95,7 +95,7 @@ def root_pom(pin: str, ids: list[str]) -> str:
               <rules>
                 <requireJavaVersion>
                   <version>[25,26)</version>
-                  <message>Drishti needs Java 25. Maven is running on Java ${{java.specification.version}} from ${{java.home}}: set JAVA_HOME to a JDK 25 and check with ./mvnw -v.</message>
+                  <message>Drishti needs Java 25. Maven is running on Java ${{java.specification.version}} from ${{java.home}}: set JAVA_HOME to a JDK 25.</message>
                 </requireJavaVersion>
               </rules>
             </configuration>
