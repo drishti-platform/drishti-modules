@@ -81,7 +81,7 @@ Nothing here is installed for you: the setup tools check and print the command, 
 
 | You need | Detail |
 |---|---|
-| **JDK 25** | Maven runs the framework's packer and verifier with *the Java that runs Maven*, so run Maven on a JDK 25 (`JAVA_HOME`); the parent compiles with `release 21`. |
+| **JDK 25** | Maven runs the framework's packer and verifier with *the Java that runs Maven*, so run Maven on a JDK 25 (`JAVA_HOME`); the parent compiles with `release 25`. |
 | **The Module SDK** | A folder `<Drishti home>/sdk/` made from a framework checkout or release: `python3 tools/drishti.py build sdk` (options `--java-home DIR`, `--offline`, `--dry-run`). It holds `repo/` (a Maven file repository: the kernel API, `drishti-module-parent`, the archetype), `settings.xml` (that repository by absolute path) and `schemas/`. Maven runs `package`, never `install`. |
 | **The server jar** | `<Drishti home>/lib/drishti-server-<version>-exec.jar`: the packer and the verifier are its `module` command. Version = the SDK's version. |
 | **`sdk.pin`** | One line in this repository (the file holds the value): the SDK version every module here builds against. A module's `pom.xml` names `drishti-module-parent` at exactly this version. A module of your own repository pins its own. |
