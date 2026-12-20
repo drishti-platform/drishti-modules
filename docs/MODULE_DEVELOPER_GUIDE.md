@@ -168,9 +168,9 @@ The manifest is read by `DmodManifest`: **an unknown top-level key refuses the w
 | `id`, `version`, `title`, `about`, `domain` | yes | identity (section 3); semver; words for Admin and Help | `id: book_library` |
 | `publisher` | yes | `{id, name, contact}` | `publisher: {id: example, name: Example Publisher}` |
 | `licence.feature` | yes | the licence feature that unlocks it; `limits:` it understands | `licence: {feature: book_library}` |
-| `landing` | no (required from kernel API 1.0) | where the module opens: `home:<home id>`, `route:<route id>` or `sutra:<kind>`, one of its own package (check C17) | `landing: "home:book_library"` |
+| `landing` | yes (required from kernel API 1.0) | where the module opens: `home:<home id>`, `route:<route id>` or `sutra:<kind>`, one of its own package (check C17) | `landing: "home:book_library"` |
 | `family`, `standalone`, `language` | no | for the module catalogue: `family:` one lower-case word (`energy`, `cross-domain`); `standalone:` true when useful alone, false for an add-on; `language:` `java`, `python` or `none` (an id ending `_py` is `python`, and only it) | `language: none` |
-| `kernel`, `rachana`, `contracts`, `plugin-api`, `elements` | yes | version ranges it was built for (V3 checks those the host knows) | `kernel: ">=0.2 <1.0"`, `elements: ">=4.0 <5"` |
+| `kernel`, `rachana`, `contracts`, `plugin-api`, `elements` | yes | version ranges it was built for (V3 checks those the host knows) | `kernel: ">=1.0 <2.0"`, `elements: ">=4.0 <5"` |
 | `origin` | no | `first-party` or `third-party` (default). First-party is *claimed*, then verified against the install's `first-party.yaml`; a claim that does not verify loads as third-party | `origin: third-party` |
 | `requires` | no | other modules with ranges; `optional:` ones used when present | `requires: {geography: ">=0.1 <1", optional: {market_data: ">=1.0 <2"}}` |
 | `conflicts` | no | modules it cannot run beside | `conflicts: [old-library]` |
@@ -192,7 +192,7 @@ The manifest is read by `DmodManifest`: **an unknown top-level key refuses the w
 
 **`landing:`.** Every module declares the page that opens first (`module <id>` and the module switcher open it). The value is `home:<home id>`, `route:<route id>` or
 `sutra:<kind>` and names something **of the module's own package**: a Home it ships, a route of its console plugin or a kind it provides; never another module or the kernel
-(check C17). A manifest without it passes until the kernel API 1.0, where it is required. A malformed value is refused at the read (V1):
+(check C17). From kernel API 1.0 a manifest without it fails that check. A malformed value is refused at the read (V1):
 
 ```
 refused: .../module.yaml: `landing` is home:<id>, route:<id> or sutra:<kind> (found ...)

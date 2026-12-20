@@ -611,7 +611,7 @@ SPEC = {"id": "retail_sales", "files": {
  'origin': 'first-party',
  'publisher': {'id': 'drishti', 'name': 'Ashutosh Sinha'},
  'licence': {'feature': 'retail_sales'},
- 'kernel': '>=0.7 <1.0',
+ 'kernel': '>=1.0 <2.0',
  'rachana': '>=1.0',
  'contracts': '>=1.0',
  'plugin-api': '>=2.0',

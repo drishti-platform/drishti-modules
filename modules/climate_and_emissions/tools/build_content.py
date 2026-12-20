@@ -374,7 +374,7 @@ publisher:
   name: Ashutosh Sinha
 licence:
   feature: climate_and_emissions
-kernel: '>=0.2 <1.0'
+kernel: '>=1.0 <2.0'
 rachana: '>=1.0'
 contracts: '>=1.0'
 plugin-api: '>=2.0'
