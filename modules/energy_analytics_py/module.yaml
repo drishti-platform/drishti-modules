@@ -9,7 +9,7 @@
 
 format: 1
 id: energy_analytics_py
-version: "0.1.0"
+version: "0.2.0"
 title: Energy analytics
 about: "Statistics on the energy_markets tables: price profile, volatility, hub correlation, price duration, mix share, load-price fit, storage band; a module written entirely in Python"
 domain: energy_analytics_py
@@ -19,7 +19,7 @@ publisher:
   name: Ashutosh Sinha
 licence:
   feature: energy_analytics_py
-kernel: ">=1.0 <2.0"
+kernel: ">=1.1 <2.0"
 rachana: ">=1.0"
 contracts: ">=1.0"
 plugin-api: ">=2.0"
@@ -61,8 +61,15 @@ python:
     pandas: ">=2.2"
     polars: ">=2.1"
     scipy: ">=1.13"
-engines:
-  jars: [energy_analytics_py.jar]                   # the seven engines are ONE engine JAR (engines/energy_analytics_py/ builds it); each one's settings are engines/<id>.yaml
+engines:                                           # no Java: each engine is a class of python/energy_analytics; its descriptor is engines/descriptors/<id>.engine.yaml, its settings engines/<id>.yaml
+  python:
+    - {id: energy-analytics-price-profile, entry: "energy_analytics.engines:PriceProfile"}
+    - {id: energy-analytics-price-volatility, entry: "energy_analytics.engines:PriceVolatility"}
+    - {id: energy-analytics-hub-correlation, entry: "energy_analytics.engines:HubCorrelation"}
+    - {id: energy-analytics-price-duration, entry: "energy_analytics.engines:PriceDuration"}
+    - {id: energy-analytics-mix-share, entry: "energy_analytics.engines:MixShare"}
+    - {id: energy-analytics-load-price-fit, entry: "energy_analytics.engines:LoadPriceFit"}
+    - {id: energy-analytics-storage-band, entry: "energy_analytics.engines:StorageBand"}
 feeds:
   refresh:                                         # the old sidecar's `30 6 * * *`: the kernel recomputes the seven kinds at this time
     schedule: {at: "06:30", days: daily}

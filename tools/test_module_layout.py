@@ -132,7 +132,8 @@ def check(mid: str) -> list[P]:
                 break
     # L04
     RQ = R["required"]
-    need = list(RQ["files"]) + [fmt(x, mid, dom) for x in RQ["per-id"]] + [fmt(x, mid, dom) for x in RQ["per-domain"]]
+    free = modlib.pom_free(base)                                    # engines.python and no java/: no Maven build, no pom
+    need = [n for n in RQ["files"] if not (free and n == "pom.xml")] + [fmt(x, mid, dom) for x in RQ["per-id"]] + [fmt(x, mid, dom) for x in RQ["per-domain"]]
     for n in need:
         if n not in fs:
             add("L04", n, "required file is missing")
@@ -199,7 +200,9 @@ def check(mid: str) -> list[P]:
             if f.startswith("python/") and re.search(r"\.(so|pyd|dll|dylib)$", f):
                 add("L07", f, "native file")
     # L08
-    if "pom.xml" in fs:
+    if free and "pom.xml" in fs:
+        add("L08", "pom.xml", "a module whose engines are engines.python and that has no java/ has no pom", "python tools/modlib.py")
+    elif "pom.xml" in fs:
         want = modlib.module_pom(mid, ver, has_java, (base / "engines" / mid / "pom.xml").is_file())
         if (base / "pom.xml").read_text(encoding="utf-8") != want:
             add("L08", "pom.xml", "differs from the module pom template", "python tools/modlib.py")
@@ -207,7 +210,7 @@ def check(mid: str) -> list[P]:
         add("L08", f"java/{mid}/pom.xml", "differs from the Java pom template", "python tools/modlib.py")
     if mid == module_ids()[0]:
         rp = REPO / "pom.xml"
-        if not rp.is_file() or rp.read_text(encoding="utf-8") != modlib.root_pom(modlib.sdk_pin(), module_ids()):
+        if not rp.is_file() or rp.read_text(encoding="utf-8") != modlib.root_pom(modlib.sdk_pin(), modlib.pom_ids()):
             out.append(P(("L08", "pom.xml", "the root pom is missing or is not the template for the modules and sdk.pin", "python tools/modlib.py")))
     # L09
     D = R["docs"]
@@ -245,7 +248,9 @@ def check(mid: str) -> list[P]:
             add("L10", f, f"tables are in tables/{dom}/")
         elif parts[0] == "cli" and f != f"cli/{code}_cli.py":
             add("L10", f, f"the CLI file is cli/{code}_cli.py")
-        elif parts[0] == "tests" and not re.match(fmt(R["names"]["pytest"], mid, dom).replace("{id}", re.escape(mid)), parts[-1]):
+        elif parts[:2] == ["tests", "kit"] and not (len(parts) == 4 and parts[3].endswith(".yaml")):
+            add("L10", f, "an engine's kit cases are tests/kit/<engine id>/<case>.yaml")
+        elif parts[0] == "tests" and parts[1:2] != ["kit"] and not re.match(fmt(R["names"]["pytest"], mid, dom).replace("{id}", re.escape(mid)), parts[-1]):
             add("L10", f, f"tests are test_{code}_<topic>.py, conftest.py and {mid}.acceptance.yaml")
     # L11
     N = R["names"]

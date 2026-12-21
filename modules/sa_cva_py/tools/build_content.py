@@ -77,7 +77,7 @@ K = {
 }
 
 S = {
-    "id": "sa_cva_py", "domain": "sa_cva_py", "version": "0.1.1", "code": "SACV", "category": "Risk",
+    "id": "sa_cva_py", "domain": "sa_cva_py", "version": "0.2.0", "kernel": ">=1.1 <2.0", "code": "SACV", "category": "Risk",
     "title": "SA-CVA sample", "menu": "sa_cva_py", "icon": "calculator",
     "about": "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 8, a module written entirely in Python and the template for new ones",
     "home_about": "SAMPLE module: the CVA sensitivities and exposures loaded, and the capital computed from them, with freshness and what needs you",
@@ -87,7 +87,7 @@ S = {
     "refresh_scripts": ["generate_data.py"],
     "sources": [("Bank CVA model and exposure calculation", "Supplied by the site; the module never prices", False, "the two input kinds"),
                 ("Synthetic sample (tools/generate_data.py, seed 12)", "Proprietary (part of Drishti); invented numbers", False, "every committed test file"),
-                ("OSFI CAR 2027 Chapter 8 (CVA risk)", "Public regulatory guideline; its parameters are cited by paragraph in packs/sa_cva_py/config/sacva-parameters.yaml", False, "the capital parameters")],
+                ("OSFI CAR 2027 Chapter 8 (CVA risk)", "Public regulatory guideline; its parameters are cited by paragraph in python/sa_cva/sacva-parameters.yaml", False, "the capital parameters")],
     "licences": "The committed test data is synthetic. The parameters are the published ones of OSFI Capital Adequacy Requirements Guideline, Chapter 8, 2027 edition, each cited by paragraph.",
     "presets": [{"id": "sacva-by-bucket", "title": "SA-CVA by risk class and bucket", "word": "SACVB", "source": "bi.sacva_capital", "detail": "K_b and S_b of every bucket",
                  "rows": ["RISK_CLASS", "BUCKET"], "values": ["K_b"]}],
@@ -128,17 +128,16 @@ S = {
 if __name__ == "__main__":
     pin = (REPO / "sdk.pin").read_text(encoding="utf-8").strip()
     modgen.generate(S, MODULE, MODULE / "docs" / "DATA_GUIDE.md", pin)
-    JARS_NOTE = "                              # the two engines are ONE engine JAR (engines/sa_cva_py/ builds it); each one's settings are engines/<id>.yaml"
-    mf = MODULE / "module.yaml"                                     # the engines run on the engine host (engines/ builds their JAR): the manifest names the package path and the JAR
+    ENGINES_NOTE = "                                             # no Java: each engine is a class of python/sa_cva; its descriptor is engines/descriptors/<id>.engine.yaml, its settings engines/<id>.yaml"
+    mf = MODULE / "module.yaml"                                     # the engines run on the engine host: the manifest names the package path and each engine's class
     text = mf.read_text(encoding="utf-8")
     if "\npython:" not in text:
         text = text.replace("\ncli:", '\npython:\n  version: "3.11"\n  path: [python]\ncli:', 1)
-    if "\nengines:" not in text:                                      # the engine JAR the module ships (module pack --jar places it in engines/)
-        text = text.replace("\ncli:", f"\nengines:\n  jars: [{S['id']}.jar]{JARS_NOTE}\ncli:", 1)
+    if "\nengines:" not in text:                                      # the engines, each a class of the package (engines.python)
+        rows = "".join(f'    - {{id: {i}, entry: "sa_cva.engines:{c}"}}\n' for i, c in (("sa-cva-sacva", "SaCva"), ("sa-cva-bacva", "BaCva")))
+        text = text.replace("\ncli:", f"\nengines:{ENGINES_NOTE}\n  python:\n{rows}cli:", 1)
     mf.write_text(text, encoding="utf-8")
-    acc = MODULE / "tests" / f"{S['id']}.acceptance.yaml"            # "is loaded" through the console (a page of the module, signed in), not the
-    loaded = f"get: /api/v1/modules/{S['id']}, via: server"      # server's /api/v1/modules/<id> (no such route; and no token there)
-    acc.write_text(acc.read_text(encoding="utf-8").replace(loaded, f"get: /m/{S['id']}/play"), encoding="utf-8")
+    modgen.modlib.write_poms(S["id"], S["version"], base=MODULE)  # engines.python and no java/: no pom, not in the root pom
     import functions_doc
     functions_doc.sync(S["id"], modgen.catalogue(S, MODULE))
     functions_doc.run([S["id"]], check=False)

@@ -9,4 +9,4 @@
 
 acceptance:
   checks:
-    - {name: lab_operations is loaded, get: /api/v1/modules/lab_operations, via: server}
+    - {name: lab_operations is loaded, get: /modules/lab_operations/commands}

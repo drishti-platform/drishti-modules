@@ -9,4 +9,4 @@
 
 acceptance:
   checks:
-    - {name: watchlists is loaded, get: /api/v1/modules/watchlists, via: server}
+    - {name: watchlists is loaded, get: /modules/watchlists/commands}

@@ -43,7 +43,7 @@ def test_every_row_carries_method_and_inputs_and_envelope():
     for r in res:
         for row in r.rows:
             assert row["METHOD"] and row["INPUTS"].startswith("energy.power-price")
-            assert row["business_date"] == "2026-12-06" and row["source"] == "energy_analytics_py 0.1.0"
+            assert row["business_date"] == "2026-12-06" and row["source"] == "energy_analytics_py 0.2.0"
 
 
 def test_the_loaders_doc_column_is_decoded_to_its_fields():
@@ -92,12 +92,12 @@ def test_registry_agrees_with_contracts_and_lake_form():
         assert set(registry.PROMOTE[kind]) <= set(names)
 
 
-def test_the_manifests_python_section_names_the_host_libraries_and_the_engine_jar():
+def test_the_manifests_python_section_names_the_host_libraries_and_no_engine():
     m = yaml.safe_load((MODULE / "module.yaml").read_text(encoding="utf-8"))
     py = m["python"]
     assert py["version"] == "3.11" and py["path"] == ["python"]
     assert set(py["host-requires"]) == {"numpy", "pandas", "polars", "scipy"}      # no deltalake, no pyarrow, no loader: the kernel moves the frames
-    assert "engines" not in py and "pool" not in py and m["engines"] == {"jars": ["energy_analytics_py.jar"]}      # the engines are one JAR, never the old pool form
+    assert "engines" not in py and "pool" not in py and set(m["engines"]) == {"python"}      # the engines are named in engines.python, never the old pool form
     assert m["resources"]["memory-mb"] == 1024
     assert not (MODULE / "python" / "module-python.yaml").exists() and not (MODULE / "python" / "requirements.txt").exists()
     assert dict(cli.host_requires()) == py["host-requires"]

@@ -9,4 +9,4 @@
 
 acceptance:
   checks:
-    - {name: payments is loaded, get: /api/v1/modules/payments, via: server}
+    - {name: payments is loaded, get: /modules/payments/commands}

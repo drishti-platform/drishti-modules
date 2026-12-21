@@ -30,7 +30,7 @@ modules/<id>/
   module.yaml            the manifest; the version lives here
   README.md              what it is, contributes, COMMANDS, dependencies, data sources, install, status
   functions.yaml         the command catalogue (section 4)
-  pom.xml                the module's Maven project (section 7)
+  pom.xml                the module's Maven project (section 7); none in a module whose engines are engines.python
   packs/<id>/            pack.yaml, contracts/<kind>.contract.yaml, sutras/<kind>.v1.sutra.yaml, config/about.yaml
   data/needs.yaml        the kinds it needs and provides
   data/testdata/<domain>/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz
@@ -112,12 +112,11 @@ tools:                          # GenUI and MCP tool suggestions
 
 - The id ends in `_py`. `python/<pkg>/` where `<pkg>` is the id without `_py`, with `__init__.py`, `engines.py` (the engine classes) and `__main__.py`
   (`python -m <pkg> check|explain|kinds`). `functions.py` is optional.
-- **The engines are one engine JAR**, as `java/` is the module's jar: the Maven project `engines/<id>/` (its pom, the generated worker-shell classes and descriptors, the kit cases;
-  `tools/refresh_engines.py` writes the generated part from the package and the kind contracts) builds it, with the package under `engine-code/`. `module.yaml` names it in
-  `engines: {jars: [<id>.jar]}`; the packer (`module pack --jar`, which the project's pom hands the shaded JAR) places it as `engines/<id>.jar`, and for a run from source the
-  build copies it there (git-ignored). Each engine's settings are `engines/<engine-id>.yaml` (inputs, the asks, where the output is stored); only the top-level `engines/*.yaml` and
-  `engines/*.jar` are packed. **`python.engines` and `python.pool` are the old form** (frozen, removed in i14): no module of this repository uses them (a test guards it), `python.pool`
-  without `python.engines` is refused, and an engine named in `python.engines` and shipped in the JAR is refused.
+- **The engines are named in `module.yaml`, with no Java**: `engines: {python: [{id: <engine-id>, entry: <pkg>.<module>:<Class>}]}`, one row per engine. Each engine has
+  its descriptor `engines/descriptors/<engine-id>.engine.yaml` and its settings `engines/<engine-id>.yaml` (inputs, the asks, where the output is stored), both written by
+  `tools/refresh_engines.py` from the package and the kind contracts; a kit certificate, when shipped, is `engines/<engine-id>.certificate.json`. The kit cases are
+  `tests/kit/<engine-id>/*.yaml`. Such a module has **no pom, no `.java` and no `.jar`**, and `kernel: ">=1.1 <2.0"`. **`python.engines` and `python.pool` are the old form**
+  (frozen, removed in i14): no module of this repository uses them (a test guards it).
 - Vendored wheels in `python/wheels/`, pure (`py3-none-any`) only; no native file anywhere in `python/`.
 - No `python/tests/` and no `pytest.ini`: tests are `tests/test_<id>_<topic>.py`, so one `pytest` run from the repository root collects them all.
 - Host libraries (numpy, pandas, polars, scipy) that cannot be vendored are declared as `python.host-requires` in `module.yaml` (checked by the kernel on every node where the
@@ -130,7 +129,9 @@ The root `pom.xml` is `com.ash.drishtiplatform.modules:drishti-modules-parent:1`
 differs from another's only in id and version. **One rule for ids: every pom that validates and packs a module has the module id as its `artifactId`**
 (the framework's `module verify --id` compares it with `module.yaml`); the one pom that packs nothing, a Java module's aggregator, is `<id>-module`:
 
-- content and Python module: `modules/<id>/pom.xml`, parent the root pom, `<artifactId><id></artifactId>`, packaging `pom`; it sets `drishti.dmod.source` to the module
+- a module whose engines are `engines.python` and that has no `java/` part has **no pom** and is not in the root pom: the server's own `module pack`, `module kit`
+  and `module verify --conformance` build and check it, and `tools/conformance.py` runs them for it;
+- content module: `modules/<id>/pom.xml`, parent the root pom, `<artifactId><id></artifactId>`, packaging `pom`; it sets `drishti.dmod.source` to the module
   folder and the packer call without a jar (a module with no `java/` part packs itself);
 - Java module: `modules/<id>/pom.xml` is the aggregator (`<id>-module`, module `java/<id>`); `java/<id>/pom.xml` has packaging `jar` and artifactId `<id>`.
 

@@ -7,9 +7,8 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 """Writes the module's engine build from its one source, the Python package and the kind contracts: ``python/energy_analytics/schema.py`` (the
-columns and types of each output), and under ``engines/``: one engine descriptor per analytic, one generated line of Java per descriptor
-(``class <Id>Engine extends WorkerEngine``, whose constructor names the worker class), the services file, the author's package index and the host's
-settings sample. Run ``python modules/energy_analytics_py/tools/refresh_engines.py`` after changing an engine, a contract or a parameter;
+columns and types of each output), and under ``engines/``: one engine descriptor per analytic (``engines/descriptors/<id>.engine.yaml``)
+and the host's settings (``engines/<id>.yaml``). The engines are named with their classes in module.yaml (``engines.python``); nothing is Java. Run ``python modules/energy_analytics_py/tools/refresh_engines.py`` after changing an engine, a contract or a parameter;
 ``--check`` fails when a generated file is not what this script writes (the module's test runs it)."""
 from __future__ import annotations
 
@@ -20,14 +19,13 @@ from pathlib import Path
 import yaml
 
 MODULE = Path(__file__).resolve().parent.parent
-PROJECT = MODULE / "engines" / "energy_analytics_py"                  # the Maven project of the engine JAR (engines/<project>/); engines/ itself holds the settings <id>.yaml and the JAR
+DESCRIPTORS = MODULE / "engines" / "descriptors"
 sys.path.insert(0, str(MODULE / "python"))
 from energy_analytics import engines as E  # noqa: E402
 from energy_analytics.base import Params  # noqa: E402
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 PREFIX = "energy-analytics-"
-PACKAGE = "com.ash.drishtiplatform.modules.energyanalyticspy.engines"
 HEADER = """# Project Drishti · Any data. Any domain. One grammar.
 #
 # Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
@@ -36,17 +34,6 @@ HEADER = """# Project Drishti · Any data. Any domain. One grammar.
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""
-JAVA_HEADER = """/*
- * Project Drishti · Any data. Any domain. One grammar.
- *
- * Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
- * All rights reserved.
- *
- * PROPRIETARY AND CONFIDENTIAL.
- *
- * See the LICENSE file in the root of this repository for the full terms.
- */
 """
 TYPES = {"id": "string", "text": "string", "date": "date", "timestamp": "timestamp", "amount": "number", "integer": "integer", "boolean": "boolean",
          "average": "number"}
@@ -69,10 +56,6 @@ def camel(kind: str) -> str:
 
 def engine_id(kind: str) -> str:
     return PREFIX + kind
-
-
-def class_name(kind: str) -> str:
-    return "EnergyAnalytics" + camel(kind) + "Engine"
 
 
 def params() -> list[tuple[str, str, object]]:
@@ -122,31 +105,15 @@ def descriptor(e) -> str:
     return "\n".join(L) + "\n"
 
 
-def java(e) -> str:
-    return (JAVA_HEADER + f"package {PACKAGE};\n\nimport com.ash.drishtiplatform.api.engine.Descriptors;\n"
-            "import com.ash.drishtiplatform.engines.worker.WorkerEngine;\n\n"
-            f"/** The generated class of the engine {engine_id(e.kind)}: its descriptor and the Python class it runs ({e.__name__}). */\n"
-            f"public final class {class_name(e.kind)} extends WorkerEngine {{\n\n    public {class_name(e.kind)}() {{\n"
-            f"        super(Descriptors.of({class_name(e.kind)}.class, \"{engine_id(e.kind)}\"), {class_name(e.kind)}.class.getClassLoader(),\n"
-            f"                \"python:energy_analytics.engines:{e.__name__}\");\n    }}\n}}\n")
-
-
 def settings(e) -> str:
-    """The module layer's engine file (``engines/<id>.yaml``): the host reads it when the module is on, with the engine JAR the module ships in the
-    same folder. ``asks.refresh`` is what ``feeds.refresh`` runs; the output is stored as the kind of the module (its lake table), by business date."""
+    """The module layer's engine file (``engines/<id>.yaml``): the host reads it when the module is on, with the descriptor in ``engines/descriptors/``. ``asks.refresh`` is what ``feeds.refresh`` runs; the output is stored as the kind of the module (its lake table), by business date."""
     eid = engine_id(e.kind)
-    return (HEADER + f"# engines/{eid}.yaml: the host's settings of this engine, read while the module is on (the engine JAR the module ships is in this folder; a site's\n"
+    return (HEADER + f"# engines/{eid}.yaml: the host's settings of this engine, read while the module is on (its descriptor is in descriptors/; a site's\n"
             f"# config/engines/{eid}.yaml sits above it). The output is stored as the kind {e.kind} of the module.\n"
             f"drishti:\n  engines:\n    {eid}:\n      enabled: true\n      inputs:\n        " + "\n        ".join(f"{k}: {{ kinds: [ {k} ] }}" for k in e.reads)
             + f"\n      asks:\n        refresh: {{ outputs: [ {e.kind} ], as: system }}\n"
             f"      outputs:\n        {e.kind}: {{ store: {{ lake: \"${{lake.root}}/{MODULE.name}\", table: {e.kind}, mode: by-snapshot }} }}\n"
             f"      triggers:\n        - {{ on: data-version, ask: refresh }}\n      access:\n        visibility: row-rules\n")
-
-
-def package_index() -> str:
-    root = MODULE / "python"
-    files = sorted(p.relative_to(root).as_posix() for p in (root / "energy_analytics").rglob("*.py"))
-    return "\n".join(files) + "\n"
 
 
 def schema_py() -> str:
@@ -161,14 +128,10 @@ def schema_py() -> str:
 
 
 def wanted() -> dict[Path, str]:
-    out = {MODULE / "python" / "energy_analytics" / "schema.py": schema_py(), PROJECT / "src" / "main" / "resources" / "engine-code" / "index.txt": package_index()}
-    services = []
+    out = {MODULE / "python" / "energy_analytics" / "schema.py": schema_py()}
     for e in E.ENGINES:
-        out[PROJECT / "src" / "main" / "resources" / "META-INF" / "drishti-engine" / f"{engine_id(e.kind)}.engine.yaml"] = descriptor(e)
-        out[PROJECT / "src" / "main" / "java" / Path(*PACKAGE.split(".")) / f"{class_name(e.kind)}.java"] = java(e)
+        out[DESCRIPTORS / f"{engine_id(e.kind)}.engine.yaml"] = descriptor(e)
         out[MODULE / "engines" / f"{engine_id(e.kind)}.yaml"] = settings(e)
-        services.append(f"{PACKAGE}.{class_name(e.kind)}")
-    out[PROJECT / "src" / "main" / "resources" / "META-INF" / "services" / "com.ash.drishtiplatform.api.engine.Engine"] = "\n".join(services) + "\n"
     return out
 
 

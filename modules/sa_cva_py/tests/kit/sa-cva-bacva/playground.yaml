@@ -1,0 +1,92 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+suite: sa-cva-bacva/playground
+engine: sa-cva-bacva
+since: "1.0"
+description: >-
+  The BA-CVA beside the Playground. bacva-playground over one hand-worked netting set: sovereign, investment grade (RW 0.5 percent, Table 1),
+  EAD 1,000,000, maturity 1 year: DF = 0.97541, SCVA = 3483.61, capital = 0.65 x 3483.61 = 2264.35 (para 15-16); with the SA-CVA of the book
+  given (sacva-total 1132.17) the ratio is about 0.5. The demo book's five netting sets give 124,201.86. bacva-book reads the lake's netting sets.
+given:
+  snapshot: {}
+  inputs:
+    cva-exposures:
+      rows:
+        - { EXPOSURE_ID: "EXP-20261202-NS-001", NETTING_SET_ID: "NS-001", COUNTERPARTY_ID: "CP001", SECTOR: "SOV", CREDIT_QUALITY: "IG", EAD: 1000000.0, EFFECTIVE_MATURITY: 1.0, REPORTING_CCY: "CAD", business_date: "2026-12-02", source: "hand" }
+        - { EXPOSURE_ID: "EXP-20261202-NS-002", NETTING_SET_ID: "NS-002", COUNTERPARTY_ID: "CP002", SECTOR: "FIN", CREDIT_QUALITY: "HY_NR", EAD: 200000.0, EFFECTIVE_MATURITY: 2.5, REPORTING_CCY: "CAD", business_date: "2026-12-02", source: "hand" }
+cases:
+  - id: sovereign-ig-hand-worked
+    source: "hand: see the suite description (OSFI CAR 2027 Ch.8)"
+    reference: true
+    request: { outputs: [ bacva-playground ], params: {"book-from": "given", "exposures": [{"netting-set-id": "NS-001", "counterparty-id": "CP001", "sector": "SOV", "credit-quality": "IG", "ead": 1000000.0, "effective-maturity": 1.0}], "sacva-total": 1132.17}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        bacva-playground:
+          subset: true
+          columns: ["ROW_ID", "LEVEL", "NETTING_SET_ID", "COUNTERPARTY_ID", "EAD", "DF", "RW", "SCVA", "K_REDUCED", "CAPITAL", "RATIO", "source"]
+          rows:
+            - ["ROW-001", "ROW", "NS-001", "CP001", 1000000.0, 0.9754115099857197, 0.005, null, null, null, null, "sa_cva_py 0.2.0: the netting sets given"]
+            - ["CP-CP001", "COUNTERPARTY", null, "CP001", null, null, 0.005, 3483.612535663285, null, null, null, "sa_cva_py 0.2.0: the netting sets given"]
+            - ["TOTAL", "TOTAL", null, null, null, null, null, 3483.612535663285, 3483.612535663285, 2264.3481481811355, 0.4999982007667103, "sa_cva_py 0.2.0: the netting sets given"]
+  - id: the-demo-book
+    source: "the demo book's five netting sets (python/sa_cva/playground-book.yaml)"
+    reference: true
+    request: { outputs: [ bacva-playground ], params: {"book-from": "demo"}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        bacva-playground:
+          subset: true
+          columns: ["ROW_ID", "LEVEL", "SCVA", "K_REDUCED", "CAPITAL"]
+          rows:
+            - ["ROW-001", "ROW", null, null, null]
+            - ["ROW-002", "ROW", null, null, null]
+            - ["ROW-003", "ROW", null, null, null]
+            - ["ROW-004", "ROW", null, null, null]
+            - ["ROW-005", "ROW", null, null, null]
+            - ["CP-BANKA", "COUNTERPARTY", 105611.57930984904, null, null]
+            - ["CP-BANKB", "COUNTERPARTY", 40783.9636988745, null, null]
+            - ["CP-BANKC", "COUNTERPARTY", 71099.74829847702, null, null]
+            - ["CP-BANKD", "COUNTERPARTY", 10450.837606989855, null, null]
+            - ["CP-CORPX", "COUNTERPARTY", 58265.115082077275, null, null]
+            - ["TOTAL", "TOTAL", 286211.2439962677, 191079.78822915343, 124201.86234894974]
+  - id: every-netting-set-of-the-lake
+    source: "the engine: bacva-book with no netting set named reads every netting set of the date"
+    reference: true
+    request: { outputs: [ bacva-book ], params: {"as-of": "2026-12-02"}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        bacva-book:
+          subset: true
+          columns: ["ROW_ID", "ROW_NO", "NETTING_SET_ID", "COUNTERPARTY_ID", "SECTOR", "CREDIT_QUALITY", "EAD", "EFFECTIVE_MATURITY", "business_date", "source"]
+          rows:
+            - ["ROW-001", 1, "NS-001", "CP001", "SOV", "IG", 1000000.0, 1.0, "2026-12-02", "sa_cva_py 0.2.0: every netting set of 2026-12-02 from the lake"]
+            - ["ROW-002", 2, "NS-002", "CP002", "FIN", "HY_NR", 200000.0, 2.5, "2026-12-02", "sa_cva_py 0.2.0: every netting set of 2026-12-02 from the lake"]
+  - id: one-netting-set-of-the-lake
+    source: "the engine: bacva-book of one netting set"
+    request: { outputs: [ bacva-book ], params: {"netting-set": "NS-002", "as-of": "2026-12-02"}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        bacva-book:
+          subset: true
+          columns: ["ROW_ID", "ROW_NO", "NETTING_SET_ID", "COUNTERPARTY_ID", "SECTOR", "CREDIT_QUALITY", "EAD", "EFFECTIVE_MATURITY", "business_date", "source"]
+          rows:
+            - ["ROW-001", 1, "NS-002", "CP002", "FIN", "HY_NR", 200000.0, 2.5, "2026-12-02", "sa_cva_py 0.2.0: netting set NS-002 of 2026-12-02 from the lake"]
+  - id: a-netting-set-without-a-counterparty-is-refused-in-words
+    source: "the engine: a netting-set row without its counterparty (a ComputeError naming the row, PYT-4002 on a Python worker)"
+    request: { outputs: [ bacva-playground ], params: { book-from: given, exposures: [ { netting-set-id: NS-9, sector: SOV, credit-quality: IG, ead: 1.0, effective-maturity: 1.0 } ] }, visibility: all, seed: 0 }
+    expect: { refused: PYT-4002 }
+  - id: no-cva-exposures-table-for-the-lake-book
+    source: "section 8.2: a table that is not there is an answer, naming it"
+    given: { inputs: { cva-exposures: absent } }
+    request: { outputs: [ bacva-book ], params: {}, visibility: all, seed: 0 }
+    expect: { status: not-found, missing: [ { input: cva-exposures, outputs: [ bacva-book ] } ] }

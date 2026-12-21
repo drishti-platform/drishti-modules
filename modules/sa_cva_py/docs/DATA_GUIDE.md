@@ -11,7 +11,7 @@
 # sa_cva_py: data guide (SAMPLE)
 
 > **SAMPLE module, version 0.1.0.** It exists to show how a module written in Python is built, tested and shipped, and it is the template `modgen new --from sa_cva_py`
-> copies. The capital method follows OSFI CAR 2027 Chapter 8; the parameters are in `packs/sa_cva_py/config/sacva-parameters.yaml`, each with its paragraph. The
+> copies. The capital method follows OSFI CAR 2027 Chapter 8; the parameters are in `python/sa_cva/sacva-parameters.yaml`, each with its paragraph. The
 > data is synthetic. Nothing here is advice, and a bank's own figures need its own validated sensitivities and exposure model. General rules (JSONL then Delta
 > then connector, `business_date`, as-of, contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 

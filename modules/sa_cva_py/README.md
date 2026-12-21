@@ -2,7 +2,7 @@
 module: sa_cva_py
 title: SA-CVA sample
 domain: sa_cva_py
-version: 0.1.1
+version: 0.2.0
 summary: "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 8, written entirely in Python and the template for new ones"
 ---
 <!--
@@ -22,9 +22,9 @@ summary: "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 
 conformance checks on the first run. The data is synthetic and the module is not advice; a bank's own sensitivities, exposure model and OSFI approval are what a
 real figure needs. The module id is `sa_cva_py` (the `-py` suffix marks a pure-Python module); the Python package is `sa_cva`.
 
-> **Status: SAMPLE, version `0.1.1`.** Built: the maths (standard library only), the parameter table with an OSFI paragraph on every value, two engines, four kinds with
-> contracts and Sutras, the SA-CVA Playground, the seeded sample data, the command line, the engine JAR build and its kit run. On a server the module's engine JAR
-> is hosted from the module's `engines/` folder and the engines read `cva-sensitivities` and `cva-exposures` from the module's lake.
+> **Status: SAMPLE, version `0.2.0`.** Built: the maths (standard library only), the parameter table with an OSFI paragraph on every value, two engines, four kinds with
+> contracts and Sutras, the SA-CVA Playground, the seeded sample data, the command line and the engine kit run. The module has no Java: on a server its two engines are named in
+> `module.yaml` (`engines.python`) and hosted from the package, and they read `cva-sensitivities` and `cva-exposures` from the module's lake.
 
 ## What it computes
 
@@ -35,11 +35,11 @@ real figure needs. The module id is `sa_cva_py` (the `-py` suffix marks a pure-P
 
 **The SA-CVA Playground** (`CVAPLAY`): edit a book of 1 to 50 sensitivities and hedges and see its SA-CVA capital computed again on the server, bucket by
 bucket, with the cap, the hedge term, each class's waterfall, every parameter with its OSFI paragraph, four what-if parameters, the reduced BA-CVA beside it and an
-Explain tab that walks one bucket through the five steps. It opens with the demo book (`packs/sa_cva_py/config/playground-book.yaml`); the engines' outputs
+Explain tab that walks one bucket through the five steps. It opens with the demo book (`python/sa_cva/playground-book.yaml`); the engines' outputs
 `sacva-playground` and `bacva-playground` compute it. See `docs/GUIDE.md` section 3 and `docs/TUTORIAL.md`.
 
 Risk classes in the sample: interest rate (delta, vega), FX (delta, vega) and counterparty credit spread (delta). The ones left out, and why, are listed at the foot of
-`packs/sa_cva_py/config/sacva-parameters.yaml`. Every parameter there cites its OSFI paragraph; where OSFI differs from the Basel text OSFI is followed (the multiplier
+`python/sa_cva/sacva-parameters.yaml`. Every parameter there cites its OSFI paragraph; where OSFI differs from the Basel text OSFI is followed (the multiplier
 m_CVA is 1). Nothing is priced here: the sensitivities and exposures are supplied.
 
 ## The worker package
@@ -49,11 +49,12 @@ the worker (the tests, the command line) the module falls back to plain stand-in
 
 ## How it ships
 
-`engines/sa_cva_py/` builds **one engine JAR** (`sa_cva_py-engines`; `module.yaml` names it in `engines: {jars: [sa_cva_py.jar]}`, the build copies it to `engines/sa_cva_py.jar` for a run from source): two descriptors, two generated one-line classes (`class SaCvaEngine extends WorkerEngine`), the package
-`sa_cva` under `engine-code/` and the parameter file and the Playground's demo book beside it. `python modules/sa_cva_py/tools/refresh_engines.py` writes everything under `engines/` and `engines/sa_cva_py/` except the Maven files
-and the kit cases from the package and the contracts (`--check` fails when it is stale). `mvn -f modules/sa_cva_py/engines/sa_cva_py/pom.xml verify` runs the engine kit on the packaged JAR
-over a real worker. Install on a server: the `.dmod` alone (`java -jar lib/drishti-server-*-exec.jar module install <folder of the .dmod> --into <modules folder>`, then a
-restart; on an application, also its id in the distribution's `modules:`). The package carries the engine JAR and each engine's settings (`engines/<id>.yaml`), so
+**No Java, no pom, no Maven step.** `module.yaml` names each engine with its class (`engines: {python: [{id: sa-cva-sacva, entry: "sa_cva.engines:SaCva"}, {id: sa-cva-bacva, entry: "sa_cva.engines:BaCva"}]}`);
+the package `sa_cva` carries the parameter file and the Playground's demo book. `python modules/sa_cva_py/tools/refresh_engines.py` writes each engine's descriptor
+(`engines/descriptors/<id>.engine.yaml`) and settings (`engines/<id>.yaml`) from the package and the contracts (`--check` fails when it is stale).
+`java -jar lib/drishti-server-*-exec.jar module pack modules/sa_cva_py --out dist` packs it, and `module kit dist/sa_cva_py-0.2.0.dmod --cases modules/sa_cva_py/tests/kit`
+runs the engine kit on the package over a real worker. The module needs a server whose kernel API is 1.1 or later (`kernel: ">=1.1 <2.0"`). Install on a server: the `.dmod` alone (`java -jar lib/drishti-server-*-exec.jar module install <folder of the .dmod> --into <modules folder>`, then a
+restart; on an application, also its id in the distribution's `modules:`). The package carries the Python package and each engine's descriptor and settings (`engines/<id>.yaml`), so
 nothing goes to `lib/engines` and no site file is needed; a site that wants other settings puts its own `config/engines/sa-cva-sacva.yaml` or
 `config/engines/sa-cva-bacva.yaml` above them. The sample data goes to the module's lake, by default `<data folder>/delta/sa_cva_py` (no `[lake.sa_cva_py]` section):
 `python tools/drishti.py sa_cva_py build --lake <data folder>/delta/sa_cva_py`, then the engines compute each day's capital.
@@ -92,4 +93,4 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section. W
 ## Data sources
 
 The committed test data is synthetic (`tools/generate_data.py`, seed 12). The parameters are those of OSFI Capital Adequacy Requirements Guideline, Chapter 8, 2027 edition,
-a public guideline, each cited by paragraph in `packs/sa_cva_py/config/sacva-parameters.yaml`.
+a public guideline, each cited by paragraph in `python/sa_cva/sacva-parameters.yaml`.

@@ -9,4 +9,4 @@
 
 acceptance:
   checks:
-    - {name: hospital_operations is loaded, get: /api/v1/modules/hospital_operations, via: server}
+    - {name: hospital_operations is loaded, get: /modules/hospital_operations/commands}

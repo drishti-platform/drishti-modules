@@ -1047,7 +1047,7 @@ keys: { F9: raw }
 ''',
     'tests/workforce.acceptance.yaml': '''acceptance:
   checks:
-    - {name: workforce is loaded, get: /api/v1/modules/workforce, via: server}
+    - {name: workforce is loaded, get: /modules/workforce/commands}
 ''',
 }}
 

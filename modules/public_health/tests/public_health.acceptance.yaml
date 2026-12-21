@@ -9,4 +9,4 @@
 
 acceptance:
   checks:
-    - {name: public_health is loaded, get: /api/v1/modules/public_health, via: server}
+    - {name: public_health is loaded, get: /modules/public_health/commands}

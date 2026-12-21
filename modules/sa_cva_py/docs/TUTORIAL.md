@@ -15,7 +15,7 @@
 > you do in the console, the command that does the same, and the file behind it. The data is synthetic; the method is OSFI CAR 2027 Chapter 8.
 
 What you need: a Drishti server with the `sa_cva_py` module on, the console beside it, and a Python with the module's `python` folder on its path for
-the command line. Every number below is what the module computes with `packs/sa_cva_py/config/sacva-parameters.yaml` version 1.
+the command line. Every number below is what the module computes with `python/sa_cva/sacva-parameters.yaml` version 1.
 
 ## Step 1. Load the sample data
 
@@ -88,7 +88,7 @@ and five netting sets. The book is sent to the module's engines on the server; t
 
 Each grid row comes back from the server with its risk weight (RW) and weighted sensitivity (WS = RW × sensitivity; a hedge counts against the CVA).
 
-The demo book has one home, the pack file `packs/sa_cva_py/config/playground-book.yaml`. Change it there and the Playground, its tests and its command
+The demo book has one home, the pack file `python/sa_cva/playground-book.yaml`. Change it there and the Playground, its tests and its command
 line all open with the new book:
 
 ```yaml
@@ -254,4 +254,4 @@ python tools/modgen.py new --from sa_cva_py --id my_capital_py
 ```
 
 The copy has its own ids, package, engine classes, Playground page and command word, and passes `tools/test_module_layout.py` and
-`tools/conformance.py`. Replace the maths in `python/<package>/maths.py` with yours and the demo book in `packs/<id>/config/playground-book.yaml`.
+`tools/conformance.py`. Replace the maths in `python/<package>/maths.py` with yours and the demo book in `python/<package>/playground-book.yaml`.

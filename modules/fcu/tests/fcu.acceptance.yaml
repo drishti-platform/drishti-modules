@@ -9,4 +9,4 @@
 
 acceptance:
   checks:
-    - {name: fcu is loaded, get: /api/v1/modules/fcu, via: server}
+    - {name: fcu is loaded, get: /modules/fcu/commands}

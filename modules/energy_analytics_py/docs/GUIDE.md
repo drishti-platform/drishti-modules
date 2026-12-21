@@ -104,7 +104,7 @@ The worker's memory is `resources.memory-mb` of `module.yaml`; each engine's own
 
 ## 8. Troubleshooting
 
-- `energy_analytics_py 0.1.0: this node's Python (...) lacks scipy >=1.13 ... Run: ... -m pip install ...`: the check `PY`; run the printed command yourself, then add the module again.
+- `energy_analytics_py 0.2.0: this node's Python (...) lacks scipy >=1.13 ... Run: ... -m pip install ...`: the check `PY`; run the printed command yourself, then add the module again.
 - `energy.power-price: the request has no input 'power-price'`: energy_markets is not loaded or not entitled to the caller; load it first.
 - An output is `empty`: not enough input for the day (fewer than 5 daily changes for volatility, fewer than 24 joined hours for a fit). `explain <kind>` states the minimum.
 - Two outputs repeat an id across days (`PDC-`, `LPF-` carry the month): the as-of rule applies, a query for a business date gets the latest rows on or before it.
@@ -136,7 +136,7 @@ python tools/drishti.py energy_analytics_py explain price-volatility
 python tools/drishti.py energy_analytics_py check
 ```
 
-**Python entry points** (the package `energy_analytics`, in `python/`; the engine classes are packed in the module's engine JAR):
+**Python entry points** (the package `energy_analytics`, in `python/`; each engine class is named in `engines.python` of `module.yaml`):
 
 ```
 python -m energy_analytics check
@@ -174,10 +174,10 @@ GET /m/energy_analytics_py/api/<kind>/{id}             price-profile, hub-correl
 
 ## How a pure-Python module works
 
-The module is a normal `.dmod` (packs, contracts, Sutras, BI, lens, Home, glossary, presets, CLI) plus a Python package in `python/` and **one engine JAR** (`engines:` of
-`module.yaml`; the Maven project is `engines/energy_analytics_py/`). The manifest's `python:` section keeps `version` (the least Python), `path` and `host-requires`.
+The module is a normal `.dmod` (packs, contracts, Sutras, BI, lens, Home, glossary, presets, CLI) plus a Python package in `python/` and **no Java**: `engines.python` of
+`module.yaml` names each of the seven engines with its class. The manifest's `python:` section keeps `version` (the least Python), `path` and `host-requires`.
 
-1. The engine host starts the JAR's seven engines while the module is on. Each runs in a worker of the engine shell, in the node's one Python. The worker sees the
+1. The engine host starts the seven engines while the module is on, after checking the package's Python code against its digest. Each runs in a worker of the engine shell, in the node's one Python. The worker sees the
    SDK, the module's package and the node's own site-packages (after them), with no network, a Landlock file limit and the audit hook.
 2. A request, a change of the inputs' data version or the daily refresh names an engine and a business date. The host reads the energy_markets inputs (the engine's
    visibility is `row-rules`) and hands them over as Arrow frames; the engine computes (polars group-bys and joins, numpy maths, pandas calendars, scipy statistics) and

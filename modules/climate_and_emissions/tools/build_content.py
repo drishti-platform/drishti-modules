@@ -1150,7 +1150,7 @@ keys: { F9: raw }
 ''',
     'tests/climate_and_emissions.acceptance.yaml': '''acceptance:
   checks:
-    - {name: climate_and_emissions is loaded, get: /api/v1/modules/climate_and_emissions, via: server}
+    - {name: climate_and_emissions is loaded, get: /modules/climate_and_emissions/commands}
 ''',
 }}
 

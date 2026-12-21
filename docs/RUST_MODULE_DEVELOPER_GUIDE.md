@@ -51,7 +51,7 @@ documents exactly as any other module; only the engine's compute is native.
 - **Zero-copy over host-owned memory.** The host hands the engine the address and length of each input column (the same memory the server already holds, for example an Arrow buffer)
   and the address of an output buffer it allocated. The library reads and writes in place and never frees memory it did not allocate.
 - **The C ABI is the contract.** Only `extern "C"` functions with plain numbers and pointers cross the boundary: no Rust types, no panics, no allocations that outlive the call.
-- **Declared in `module.yaml`.** The module names its native library like it names an engine JAR today, and a descriptor says what the engine reads and writes, as for every engine.
+- **Declared in `module.yaml`.** The module names its native library like it names a Python engine today (`engines.python` in `module.yaml`), and a descriptor says what the engine reads and writes, as for every engine.
 
 ## 3. The native interface
 

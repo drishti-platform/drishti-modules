@@ -80,12 +80,12 @@ class PlaygroundError(ValueError):
 
 # ---- the demo book -------------------------------------------------------------------------------------------------------------------------
 def book_path() -> Path:
-    """The demo book: beside the package (the engine JAR carries it there), else the module's pack (a checkout)."""
+    """The demo book, beside the package (its one home: the worker's copy of the package carries it)."""
     here = Path(__file__).resolve().parent
-    for p in (here / BOOK_FILE, here.parent.parent / "packs" / "sa_cva_py" / "config" / BOOK_FILE):
+    for p in (here / BOOK_FILE,):
         if p.is_file():
             return p
-    raise PlaygroundError(f"{BOOK_FILE} was not found beside the sa_cva package or in the module's packs/sa_cva_py/config folder")
+    raise PlaygroundError(f"{BOOK_FILE} was not found beside the sa_cva package")
 
 
 def _demo() -> dict:

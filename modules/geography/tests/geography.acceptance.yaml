@@ -9,4 +9,4 @@
 
 acceptance:
   checks:
-    - {name: geography is loaded, get: /api/v1/modules/geography, via: server}
+    - {name: geography is loaded, get: /modules/geography/commands}

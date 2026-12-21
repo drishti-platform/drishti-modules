@@ -1,0 +1,41 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+suite: sa-cva-bacva/day
+engine: sa-cva-bacva
+since: "1.0"
+description: >-
+  The BA-CVA engine over one hand-worked netting set: sovereign, investment grade (RW 0.5 percent, Table 1), EAD 1,000,000, effective maturity 1 year. DF = (1 - e^-0.05) / 0.05 = 0.97541; SCVA = (0.005 / 1.4) x 1 x 1,000,000 x 0.97541 = 3483.61; one counterparty: K_reduced = SCVA; capital = 0.65 x 3483.61 = 2264.35 (para 15-16).
+given:
+  snapshot: {}
+  inputs:
+    cva-exposures:
+      rows:
+        - { EXPOSURE_ID: "EXP-20261202-NS-001", NETTING_SET_ID: "NS-001", COUNTERPARTY_ID: "CP001", SECTOR: "SOV", CREDIT_QUALITY: "IG", EAD: 1000000.0, EFFECTIVE_MATURITY: 1.0, REPORTING_CCY: "CAD", business_date: "2026-12-02", source: "hand" }
+cases:
+  - id: sovereign-ig-hand-worked
+    source: "hand: see the suite description (OSFI CAR 2027 Ch.8)"
+    reference: true
+    request: { outputs: [ bacva-capital ], params: { as-of: "2026-12-02" }, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        bacva-capital:
+          columns: ["ROW_ID", "LEVEL", "COUNTERPARTY_ID", "SCVA", "K_REDUCED", "CAPITAL", "PARAMS_VERSION", "business_date", "source"]
+          rows:
+            - ["BACVA-20261202-TOTAL", "TOTAL", null, 3483.612535663285, 3483.612535663285, 2264.3481481811355, 1, "2026-12-02", "sa_cva_py 0.2.0"]
+            - ["BACVA-20261202-CP-CP001", "COUNTERPARTY", "CP001", 3483.612535663285, null, null, 1, "2026-12-02", "sa_cva_py 0.2.0"]
+  - id: no-cva-exposures-table
+    source: "section 8.2: a table that is not there is an answer, naming it"
+    given: { inputs: { cva-exposures: absent } }
+    request: { outputs: [ bacva-capital ], params: { as-of: "2026-12-02" }, visibility: all, seed: 0 }
+    expect: { status: not-found, missing: [ { input: cva-exposures, outputs: [ bacva-capital ] } ] }
+  - id: a-request-without-a-business-date-is-refused-in-words
+    source: "the engine: as-of is needed (a ComputeError, PYT-4002 on a Python worker)"
+    request: { outputs: [ bacva-capital ], params: {}, visibility: all, seed: 0 }
+    expect: { refused: PYT-4002 }

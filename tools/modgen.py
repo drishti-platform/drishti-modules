@@ -356,7 +356,8 @@ def about(S: dict) -> str:
 
 
 def acceptance(S: dict) -> str:
-    chk = [{"name": f"{S['id']} is loaded", "get": f"/api/v1/modules/{S['id']}", "via": "server"}] + list(S.get("acceptance", []))
+    # "is loaded": the console's page of the module's commands (signed in; 404 when the module is not loaded or not the person's): a route that exists
+    chk = [{"name": f"{S['id']} is loaded", "get": f"/modules/{S['id']}/commands"}] + list(S.get("acceptance", []))
     return HEADER + dump({"acceptance": {"checks": chk}})
 
 
@@ -368,7 +369,7 @@ def help_yaml(S: dict) -> str:
 def module_yaml(S: dict) -> str:
     doc = {"format": 1, "id": S["id"], "version": S["version"], "title": S["title"], "about": S["about"], "domain": S["domain"],
            "origin": "first-party", "publisher": {"id": "drishti", "name": "Ashutosh Sinha"}, "licence": {"feature": S["id"]},
-           "kernel": ">=1.0 <2.0", "rachana": ">=1.0", "contracts": ">=1.0", "plugin-api": ">=2.0", "elements": ">=4.0 <5",
+           "kernel": S.get("kernel", ">=1.0 <2.0"), "rachana": ">=1.0", "contracts": ">=1.0", "plugin-api": ">=2.0", "elements": ">=4.0 <5",
            "landing": S["landing"],
            **({"requires": {**S.get("requires", {}), "optional": S["optional"]}} if S.get("optional") else {"requires": S["requires"]} if S.get("requires") else {}),
            "provides": {"kinds": {S["pack"]: list(S["kinds"])}}, "packs": {"folder": "packs", "list": [S["pack"]]},
@@ -588,7 +589,6 @@ def cli_py(S: dict) -> str:
 TEMPLATE_ID = "sa_cva_py"
 TEMPLATE_PACKAGE = "sa_cva"
 TEMPLATE_ENGINE_PREFIX = "sa-cva"
-TEMPLATE_JAVA = "sacvapy"
 TEMPLATE_WORDS = ("CVASN", "CVAEX", "SACVA", "BACVA", "SACVB", "CVAPLAY")       # command words and id prefixes: unique across modules, so the copy prefixes its code
 _SKIP = {"__pycache__", "target", ".pytest_cache"}
 _TEXT = {".py", ".md", ".yaml", ".yml", ".xml", ".java", ".txt", ".json", ".ini", ".cfg", ".html", ".js", ".css"}
@@ -600,8 +600,9 @@ class NewModuleError(ValueError):
 
 
 def new_module(home: Path, src: str, new: str, engine_prefix: str | None = None, package: str | None = None, regenerate: bool = True) -> Path:
-    """Copies ``modules/<src>`` to ``modules/<new>`` under ``home`` and renames the module id, the Python package, the engine ids, the generated Java package and the
-    command words (a short code of the id in front of each; in file names and in text), adds the catalogue row and the pom entry, then regenerates the sample data, the contents and the engine build. Returns the new folder."""
+    """Copies ``modules/<src>`` to ``modules/<new>`` under ``home`` and renames the module id, the Python package, the engine ids and the command words (a short
+    code of the id in front of each; in file names and in text), adds the catalogue row, then regenerates the sample data, the contents and the engine files
+    (descriptors and settings). The new module is all Python: no Java, no pom, no Maven step. Returns the new folder."""
     import shutil
     import subprocess
     if not re.fullmatch(r"(?=.*[a-z])[a-z0-9_]+_py", new):
@@ -618,7 +619,7 @@ def new_module(home: Path, src: str, new: str, engine_prefix: str | None = None,
         raise NewModuleError(f"the module {new} already exists in {home / 'modules'}: pick another id")
     if src != TEMPLATE_ID:
         raise NewModuleError(f"only the module {TEMPLATE_ID} is a template so far (asked for {src})")
-    pairs = [(TEMPLATE_ID, new), (TEMPLATE_PACKAGE, package), (TEMPLATE_ENGINE_PREFIX, engine_prefix), (TEMPLATE_JAVA, new.replace("_", ""))]
+    pairs = [(TEMPLATE_ID, new), (TEMPLATE_PACKAGE, package), (TEMPLATE_ENGINE_PREFIX, engine_prefix)]
 
     code = base.upper().replace("_", "")[:4]
 
@@ -630,7 +631,7 @@ def new_module(home: Path, src: str, new: str, engine_prefix: str | None = None,
         return text
     for p in sorted(source.rglob("*")):
         rel = p.relative_to(source)
-        if any(x in _SKIP for x in rel.parts) or p.suffix == ".jar":   # its built JAR stays with the template
+        if any(x in _SKIP for x in rel.parts) or p.suffix in (".jar", ".dmod"):     # a built package stays with the template
             continue
         out = target / Path(*[rename(x) for x in rel.parts])
         if p.is_dir():
@@ -652,9 +653,6 @@ def new_module(home: Path, src: str, new: str, engine_prefix: str | None = None,
         if rows:
             row = rows[0].replace(f"id: {src},", f"id: {new},", 1)
             cat.write_text(cat.read_text(encoding="utf-8").replace(rows[0], rows[0] + "\n" + row, 1), encoding="utf-8")
-    pom = home / "pom.xml"
-    if pom.is_file():
-        pom.write_text(pom.read_text(encoding="utf-8").replace(f"    <module>modules/{src}</module>\n", f"    <module>modules/{src}</module>\n    <module>modules/{new}</module>\n", 1), encoding="utf-8")
     if regenerate:
         env = {**__import__("os").environ, "PYTHONDONTWRITEBYTECODE": "1"}
         for script in ("generate_data.py", "build_content.py", "refresh_engines.py"):

@@ -9,4 +9,4 @@
 
 acceptance:
   checks:
-    - {name: asset_management is loaded, get: /api/v1/modules/asset_management, via: server}
+    - {name: asset_management is loaded, get: /modules/asset_management/commands}

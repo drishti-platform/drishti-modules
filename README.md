@@ -27,7 +27,7 @@ Every module has the same shape ([full standard](docs/MODULE_STANDARD.md), enfor
 
 ```
 modules/<id>/
-  module.yaml  README.md  functions.yaml  pom.xml     manifest, readme, the one command catalogue, the pom
+  module.yaml  README.md  functions.yaml  pom.xml     manifest, readme, the one command catalogue, the pom (none in a Python module)
   packs/ data/ lakes/ rupaka/ tables/ lenses/ homes/ console/ cli/ docs/ tests/ tools/
   java/<id>/        Java modules only        python/<pkg>/   Python modules only (id ends in _py)
 ```
@@ -36,7 +36,8 @@ modules/<id>/
 - Ids are `[a-z0-9_]` with at least one letter; module things are named by the id, data things by the domain.
 - `functions.yaml` is the one command catalogue; code is its source and the COMMANDS docs are generated from it.
 - Tests are in `tests/` (`test_<id>_<topic>.py`); tools are `build_content.py`, `generate_data.py`, `refresh_<source>.py`.
-- Poms are templates: one root parent, three-line module poms.
+- Poms are templates: one root parent, three-line module poms. A Python module whose engines are named in `module.yaml` (`engines.python`) has **no pom and no
+  Java at all**: the server's own `module pack`, `module kit` and `module verify` build and check it ([Python guide](docs/PYTHON_MODULE_DEVELOPER_GUIDE.md)).
 
 ## The dependency rule (one way)
 

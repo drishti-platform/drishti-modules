@@ -9,7 +9,7 @@
 
 pack: energy_analytics_py
 domain: energy_analytics_py
-version: "0.1.0"
+version: "0.2.0"
 code: ENAN
 title: Energy analytics
 description: "Statistics on the energy_markets tables: price profile, volatility, hub correlation, price duration, mix share, load-price fit, storage band; a module written entirely in Python"

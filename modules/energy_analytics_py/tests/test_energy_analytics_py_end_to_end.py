@@ -20,6 +20,7 @@ pytest.importorskip("polars", reason="the node's Python must have polars (python
 from energy_analytics.engines import ENGINES, clean
 from energy_analytics.run import compute_all, exit_code
 from energy_analytics.sample import load_frames
+from energy_analytics.version import SOURCE
 
 MODULE = Path(__file__).resolve().parent.parent
 SAMPLE = MODULE.parent / "energy_markets" / "data" / "testdata" / "energy"
@@ -43,17 +44,23 @@ def test_every_kind_is_computed(results):
     assert all(x["METHOD"] and x["INPUTS"] for r in results for x in r.rows)
 
 
+def figures(rows: list[dict]) -> list[dict]:
+    """The rows without ``source`` (the module and version that wrote them): the golden was written by 0.1.0 and is kept as it was."""
+    return [{k: v for k, v in row.items() if k != "source"} for row in rows]
+
+
 def test_the_golden_the_sidecar_run_shipped_equals_the_frames_run(results):
     for r in results:
         got = [{k: clean(v) for k, v in row.items()} for row in r.rows]
-        assert got == shipped(r.kind), r.kind
+        assert figures(got) == figures(shipped(r.kind)), r.kind
+        assert {x["source"] for x in shipped(r.kind)} == {"energy_analytics_py 0.1.0"} and {x["source"] for x in got} == {SOURCE}
 
 
 def test_each_engine_returns_the_rows_of_its_kind(results):
     from energy_analytics.base import Context
     ctx = Context(frames=load_frames(SAMPLE), as_of=DAY)
     for e in ENGINES:
-        assert e.rows(ctx) == shipped(e.kind), e.kind
+        assert figures(e.rows(ctx)) == figures(shipped(e.kind)), e.kind
 
 
 def test_known_figures_of_the_sample(results):

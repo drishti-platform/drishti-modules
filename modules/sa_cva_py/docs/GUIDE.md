@@ -37,7 +37,7 @@ capital = 0.65 x K_reduced. Every sum is `math.fsum` over rows in a fixed order,
 
 `CVAPLAY <GO>` (or **sa_cva_py → SA-CVA Playground**, or the first card of the module's Home) opens the Playground: a small book of 1 to 50 sensitivity rows whose
 capital is computed again on the server each time the book changes. It opens with the demo book (25 rows, 8 of them hedges, five netting sets), whose one home is
-`packs/sa_cva_py/config/playground-book.yaml`.
+`python/sa_cva/playground-book.yaml`.
 
 | Part | What it shows |
 |---|---|
@@ -64,10 +64,11 @@ shown stay those of the last book computed. Credit-spread buckets 1A and 1B are 
 
 ## 4. Engines on the engine host (built)
 
-The engines run as engines of the engine host through the worker shell. `refresh_engines.py` writes the descriptors, the generated classes, the package index and the settings
-sample; `mvn -f engines/sa_cva_py/pom.xml verify` builds the JAR and runs the engine kit on it (a hand-worked case: IR delta USD 5Y, sensitivity 1000, capital 7.4). An engine's
+The engines run as engines of the engine host through the worker shell, with no Java: `module.yaml` names each one with its class (`engines.python`). `refresh_engines.py`
+writes the descriptors (`engines/descriptors/`) and the settings; `module kit` runs the engine kit on the module or its package (a hand-worked case: IR delta USD 5Y,
+sensitivity 1000, capital 7.4). An engine's
 options (worker count, timeouts, memory) are the worker-shell options in `config/engines/<id>.yaml`; the request's `parameters-file` option names another parameter file.
-A server hosts the JAR the module ships in its `engines/` folder (`module.yaml`: `engines: {jars: [sa_cva_py.jar]}`) with the settings of `engines/<id>.yaml`; a site's
+A server hosts the engines the package names, checked against the digest of its Python code, with the settings of `engines/<id>.yaml`; a site's
 `config/engines/<id>.yaml` sits above them.
 
 ## 5. Reading from the lake

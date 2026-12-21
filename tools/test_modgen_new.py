@@ -44,9 +44,11 @@ def run(home, *args):
 
 def test_the_new_module_has_its_own_names_and_nothing_of_the_sample_but_the_provenance_line(home):
     new = home / "modules" / "demo_py"
-    assert (new / "python" / "demo" / "maths.py").is_file() and (new / "packs" / "demo_py" / "config" / "sacva-parameters.yaml").is_file()
-    assert (new / "engines" / "demo_py" / "src" / "main" / "resources" / "META-INF" / "drishti-engine" / "demo-sacva.engine.yaml").is_file()
-    assert (new / "engines" / "demo_py" / "src" / "main" / "java" / "com" / "ash" / "drishtiplatform" / "modules" / "demopy" / "engines" / "SaCvaEngine.java").is_file()
+    assert (new / "python" / "demo" / "maths.py").is_file() and (new / "python" / "demo" / "sacva-parameters.yaml").is_file()
+    assert (new / "engines" / "descriptors" / "demo-sacva.engine.yaml").is_file() and (new / "engines" / "demo-sacva.yaml").is_file()
+    rows = __import__("yaml").safe_load((new / "module.yaml").read_text(encoding="utf-8"))["engines"]["python"]
+    assert rows == [{"id": "demo-sacva", "entry": "demo.engines:SaCva"}, {"id": "demo-bacva", "entry": "demo.engines:BaCva"}]
+    assert not (new / "pom.xml").exists() and not any(p.suffix in (".java", ".jar", ".class") for p in new.rglob("*"))      # all Python: no Java, no pom
     left = []
     for p in new.rglob("*"):
         if p.is_file() and "__pycache__" not in p.parts and p.suffix in modgen._TEXT:
@@ -54,7 +56,7 @@ def test_the_new_module_has_its_own_names_and_nothing_of_the_sample_but_the_prov
         assert "sa_cva" not in p.name
     assert "DEMOSACVA" in (new / "functions.yaml").read_text(encoding="utf-8")
     assert len(left) == 1 and left[0].startswith("README.md: > Created from the SAMPLE module sa_cva_py"), left
-    assert 'id: demo_py' in (home / "catalogue.yaml").read_text(encoding="utf-8") and "modules/demo_py" in (home / "pom.xml").read_text(encoding="utf-8")
+    assert 'id: demo_py' in (home / "catalogue.yaml").read_text(encoding="utf-8") and "modules/demo_py" not in (home / "pom.xml").read_text(encoding="utf-8")
 
 
 def test_the_new_module_passes_the_layout_rules_with_no_allowance(home):

@@ -9,4 +9,4 @@
 
 acceptance:
   checks:
-    - {name: credit_portfolio is loaded, get: /api/v1/modules/credit_portfolio, via: server}
+    - {name: credit_portfolio is loaded, get: /modules/credit_portfolio/commands}

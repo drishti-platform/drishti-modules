@@ -193,7 +193,8 @@ The manifest is read by `DmodManifest`: **an unknown top-level key refuses the w
 | `cli` | no | list of command-group files for `drishti.py` | `cli: [cli/book_library_cli.py]` |
 | `api` | no | `prefix:` (REST namespace), `tokens:` | `api: {prefix: library}` |
 | `java` | no | `jars:`, `lib:`, `entry:` (the `DrishtiModule` class), `spring:`, `exports:`, `native:` | `java: {jars: [acme.jar], entry: com.example.Acme}` |
-| `python` | no | `version`, `path`, `wheels`, `requires`, `engines`, `pool` (chapter 9) | `python: {version: "3.10", engines: [pkg.mod:Cls]}` |
+| `python` | no | `version`, `path`, `wheels`, `requires`, `host-requires`; `engines` and `pool` are the old form (chapter 9) | `python: {version: "3.11", path: [python]}` |
+| `engines` | no | `python:` rows `{id, entry}` (a Python engine, no Java, kernel 1.1 or later), or `jars:` (engine JARs the module ships) | `engines: {python: [{id: sa-cva-sacva, entry: "sa_cva.engines:SaCva"}]}` |
 | `feeds` | no | one key, `refresh`: the scheduled refresh of the module's computed kinds (`schedule: {at, days}`, `kinds`, `enabled`); any other key under `feeds` is refused; check C18 | `feeds: {refresh: {schedule: {at: "06:30", days: weekdays}}}` |
 | `compute`, `bi`, `settings`, `events`, `parts`, `resources`, `health`, `blotters`, `dataload`, `connectors`, `mappings`, `sections`, `kernel-internals`, `kernel-build` | no | engines, feed definitions, BI folders, settings schema and defaults, events, placement parts and resource classes, expected memory (`resources: {memory-mb: 64}`), health checks, ... (`KERNEL_AND_MODULES.md` section 3.3) | |
 | `taint` | never | set by the kernel; a manifest that has it is refused | |
@@ -368,7 +369,8 @@ to the module). The kernel reads `functions: functions.yaml` (the file form) and
 
 ### 9.1 The engine pattern (`energy_analytics_py`)
 
-The module is content plus a Python package, `python/energy_analytics/`, whose engine classes the kernel's worker pool runs (`python.engines` of `module.yaml`).
+The module is content plus a Python package, `python/energy_analytics/`, whose engine classes the server's engine worker runs (`engines.python` of `module.yaml`, one row
+per engine with its class; no Java, no pom).
 An engine is handed the module's declared inputs (`data/needs.yaml`) as Arrow frames, read as the person who asks with the row rules applied, and returns the rows of its kind
 as a frame; the kernel writes the produced kind, only when the engine succeeded. The module opens no lake, loads nothing with the Lake loader and writes no file.
 
@@ -379,22 +381,23 @@ python:
   version: "3.11"                          # the least Python on the node
   path: [python]
   host-requires: {numpy: ">=2.0", pandas: ">=2.2", polars: ">=2.1", scipy: ">=1.13"}   # the node's own Python must have these
-  engines: [energy_analytics.engines:PriceProfile]
-  pool: {workers: {min: 0, max: 1}, threads: 2, timeout: 600s}
+engines:
+  python:
+    - {id: energy-analytics-price-profile, entry: "energy_analytics.engines:PriceProfile"}
+    # ... one row per engine
 resources: {memory-mb: 1024}               # the worker's own limit
 ```
 
 `host-requires` is a map of distribution name to a condition (`>=`, `>`, `==`, `<`, `<=`, joined by commas); a name may not also be in `requires` (the vendored wheels).
 The kernel probes the node's one Python (`drishti.python`) on every node where the `compute` part is placed, at every start, and refuses the module there (check `PY`) when a library is
-missing or too old, printing the exact `pip install` command, which it never runs. Native-library threads (OpenMP, OpenBLAS, MKL, NumExpr, Polars) are capped at `pool.threads`
-(default 1) in the worker. `drishti.py doctor` and `setup` show each module's host libraries with the version found. Beside the manifest there is no `python/module-python.yaml` and no
+missing or too old, printing the exact `pip install` command, which it never runs. Native-library threads (OpenMP, OpenBLAS, MKL, NumExpr, Polars) are capped in the worker. `drishti.py doctor` and `setup` show each module's host libraries with the version found. Beside the manifest there is no `python/module-python.yaml` and no
 `python/requirements.txt` (the folder guard forbids them); `python -m energy_analytics check` reads `python.host-requires` and prints what is missing and the pip command to run yourself.
 Tests are pytest under the module's `tests/` (`tests/test_<id>_<topic>.py`, run from the repository root). Naming: the id ends `_py`, and `module.yaml` and the catalogue row carry `language: python`.
 
 ### 9.2 The `python:` section and its limits
 
-The kernel's `python:` section (`PythonPart`; `KERNEL_AND_MODULES.md` sections 3.3 and 4.6): the module's Python runs in a kernel-supervised worker pool
-`m-<id>`.
+The kernel's `python:` section (`PythonPart`; `KERNEL_AND_MODULES.md` sections 3.3 and 4.6). Its `engines` and `pool` keys are the old form (frozen): a new module names
+its engines in `engines.python` instead (section 9.1 and the [Python guide](PYTHON_MODULE_DEVELOPER_GUIDE.md#5-declare-engines-and-kinds)).
 
 ```yaml
 python:
@@ -402,8 +405,6 @@ python:
   path: [python]                   # package folders (default python)
   wheels: python/wheels            # vendored wheels (default python/wheels)
   requires: ["tabulate==0.9.0"]    # each needs a wheel in that folder
-  engines: [helix_py.variants:VariantEngine]    # module:Class entry points (at least one)
-  pool: {workers: {min: 0, max: 2}, mode: auto, timeout: 30s}
 ```
 
 Limits: no network and no pip at install time; **only vendored pure-Python wheels** (`py3-none-any`); a native or compiled file (`.so .pyd .dll .dylib .exe ...`) in the
@@ -595,14 +596,14 @@ delta connector as shipped. On a running install the load is also Admin, Data lo
 | **Python package** | the worker's numbers by hand, the envelope, one end-to-end run | `python -m pytest` in the module's `python/` folder (pytest.ini: `testpaths = tests`); stdlib plus the libraries the module names |
 | **Package and conformance** | manifest, hash list, V1 to V8, C1 to C18 | `mvn verify` or `tools/conformance.py` (section 11) |
 | **Acceptance yaml** | the module is loaded; a word opens; a figure equals a golden figure | `tests/<id>.acceptance.yaml`, asked by `drishti.py doctor --acceptance` on a running install |
-| **Dev loop** | the kernel with this module only, on a free port, a data folder of its own | `python3 tools/drishti.py module run dist/<id>-<version>.dmod --port 18600 --dir <folder>` (`--dry-run` prints the command) |
+| **Dev loop** | the kernel with this module only, on a free port, a data folder of its own | `python3 <home>/tools/drishti.py module run dist/<id>-<version>.dmod --port 18600 --dir <folder>` (`--dry-run` prints the command) |
 
 The acceptance file (what this repository's modules ship, which proves only that the module loaded):
 
 ```yaml
 acceptance:
   checks:
-    - {name: book_library is loaded, get: /api/v1/modules/book_library, via: server}
+    - {name: book_library is loaded, get: /modules/book_library/commands}
 ```
 
 A fuller check names a word and a figure: `open: ["/go?q=LIBBK%20BK-00001"]`, `get: <endpoint>`, `expect: [{label: ..., field: ..., equals: ...}]` (the format Banking's acceptance file uses).

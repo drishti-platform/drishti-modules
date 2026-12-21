@@ -9,4 +9,4 @@
 
 acceptance:
   checks:
-    - {name: compliance_controls is loaded, get: /api/v1/modules/compliance_controls, via: server}
+    - {name: compliance_controls is loaded, get: /modules/compliance_controls/commands}

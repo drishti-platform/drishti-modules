@@ -9,4 +9,4 @@
 
 acceptance:
   checks:
-    - {name: aml is loaded, get: /api/v1/modules/aml, via: server}
+    - {name: aml is loaded, get: /modules/aml/commands}
