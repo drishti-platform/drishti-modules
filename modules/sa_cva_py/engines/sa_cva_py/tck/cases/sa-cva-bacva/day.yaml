@@ -28,8 +28,8 @@ cases:
         bacva-capital:
           columns: ["ROW_ID", "LEVEL", "COUNTERPARTY_ID", "SCVA", "K_REDUCED", "CAPITAL", "PARAMS_VERSION", "business_date", "source"]
           rows:
-            - ["BACVA-20261202-TOTAL", "TOTAL", null, 3483.612535663285, 3483.612535663285, 2264.3481481811355, 1, "2026-12-02", "sa_cva_py 0.1.0"]
-            - ["BACVA-20261202-CP-CP001", "COUNTERPARTY", "CP001", 3483.612535663285, null, null, 1, "2026-12-02", "sa_cva_py 0.1.0"]
+            - ["BACVA-20261202-TOTAL", "TOTAL", null, 3483.612535663285, 3483.612535663285, 2264.3481481811355, 1, "2026-12-02", "sa_cva_py 0.1.1"]
+            - ["BACVA-20261202-CP-CP001", "COUNTERPARTY", "CP001", 3483.612535663285, null, null, 1, "2026-12-02", "sa_cva_py 0.1.1"]
   - id: no-cva-exposures-table
     source: "section 8.2: a table that is not there is an answer, naming it"
     given: { inputs: { cva-exposures: absent } }

@@ -2,7 +2,7 @@
 module: sa_cva_py
 title: SA-CVA sample
 domain: sa_cva_py
-version: 0.1.0
+version: 0.1.1
 summary: "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 8, written entirely in Python and the template for new ones"
 ---
 <!--
@@ -22,7 +22,7 @@ summary: "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 
 conformance checks on the first run. The data is synthetic and the module is not advice; a bank's own sensitivities, exposure model and OSFI approval are what a
 real figure needs. The module id is `sa_cva_py` (the `-py` suffix marks a pure-Python module); the Python package is `sa_cva`.
 
-> **Status: SAMPLE, version `0.1.0`.** Built: the maths (standard library only), the parameter table with an OSFI paragraph on every value, two engines, four kinds with
+> **Status: SAMPLE, version `0.1.1`.** Built: the maths (standard library only), the parameter table with an OSFI paragraph on every value, two engines, four kinds with
 > contracts and Sutras, the SA-CVA Playground, the seeded sample data, the command line, the engine JAR build and its kit run. On a server the module's engine JAR
 > is hosted from the module's `engines/` folder and the engines read `cva-sensitivities` and `cva-exposures` from the module's lake.
 
@@ -52,7 +52,11 @@ the worker (the tests, the command line) the module falls back to plain stand-in
 `engines/sa_cva_py/` builds **one engine JAR** (`sa_cva_py-engines`; `module.yaml` names it in `engines: {jars: [sa_cva_py.jar]}`, the build copies it to `engines/sa_cva_py.jar` for a run from source): two descriptors, two generated one-line classes (`class SaCvaEngine extends WorkerEngine`), the package
 `sa_cva` under `engine-code/` and the parameter file and the Playground's demo book beside it. `python modules/sa_cva_py/tools/refresh_engines.py` writes everything under `engines/` and `engines/sa_cva_py/` except the Maven files
 and the kit cases from the package and the contracts (`--check` fails when it is stale). `mvn -f modules/sa_cva_py/engines/sa_cva_py/pom.xml verify` runs the engine kit on the packaged JAR
-over a real worker. Install on a server: the JAR to `lib/engines`, and the settings sample of `engines/config/engines/` to `config/engines`.
+over a real worker. Install on a server: the `.dmod` alone (`java -jar lib/drishti-server-*-exec.jar module install <folder of the .dmod> --into <modules folder>`, then a
+restart; on an application, also its id in the distribution's `modules:`). The package carries the engine JAR and each engine's settings (`engines/<id>.yaml`), so
+nothing goes to `lib/engines` and no site file is needed; a site that wants other settings puts its own `config/engines/sa-cva-sacva.yaml` or
+`config/engines/sa-cva-bacva.yaml` above them. The sample data goes to the module's lake, by default `<data folder>/delta/sa_cva_py` (no `[lake.sa_cva_py]` section):
+`python tools/drishti.py sa_cva_py build --lake <data folder>/delta/sa_cva_py`, then the engines compute each day's capital.
 
 ## COMMANDS
 
@@ -65,6 +69,8 @@ over a real worker. Install on a server: the JAR to `lib/engines`, and the setti
 | CLI group | `python tools/drishti.py sa_cva_py <command>`: `kinds`, `lookup`, `build`, `verify` |
 | API | `POST /m/sa_cva_py/api/sa-cva-sacva/output` |
 | API | `POST /m/sa_cva_py/api/sa-cva-bacva/output` |
+| API | `GET /m/sa_cva_py/api/sa-cva-sacva/outputs/{output}` |
+| API | `GET /m/sa_cva_py/api/sa-cva-bacva/outputs/{output}` |
 | Engines | `SaCva`, `BaCva` |
 
 | Engine | Word | Kind it writes | Reads | What it does | Worked example |

@@ -77,7 +77,7 @@ K = {
 }
 
 S = {
-    "id": "sa_cva_py", "domain": "sa_cva_py", "version": "0.1.0", "code": "SACV", "category": "Risk",
+    "id": "sa_cva_py", "domain": "sa_cva_py", "version": "0.1.1", "code": "SACV", "category": "Risk",
     "title": "SA-CVA sample", "menu": "sa_cva_py", "icon": "calculator",
     "about": "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 8, a module written entirely in Python and the template for new ones",
     "home_about": "SAMPLE module: the CVA sensitivities and exposures loaded, and the capital computed from them, with freshness and what needs you",
@@ -102,10 +102,12 @@ S = {
     "pages": [{"id": "play", "path": "/play", "page": "sa_cva_py_playground.html", "word": "CVAPLAY", "title": "SA-CVA Playground", "icon": "calculator",
                "desc": "Edit a small book of CVA sensitivities and hedges (1 to 50 rows) and see the SA-CVA capital recomputed on the server: bucket by bucket, "
                        "the cap, the hedge term, each class's waterfall, every parameter with its OSFI paragraph, and the explanation step by step."}],
-    "api": {"prefix": "engines", "proxy": ["POST /sa-cva-sacva/output", "POST /sa-cva-bacva/output"]},
+    "api": {"prefix": "engines", "proxy": ["POST /sa-cva-sacva/output", "POST /sa-cva-bacva/output",
+                                          "GET /sa-cva-sacva/outputs/{output}", "GET /sa-cva-bacva/outputs/{output}"]},
+    # asked through the console, signed in (doctor --acceptance asks a check "via: server" without a token): the module's API proxy above
     # the engine host answers a table's rows as lists in the order of its columns: row 102 is the TOTAL, columns 28, 29 and 33 its CAPITAL,
     # CAPITAL_UNHEDGED and BUCKETS_CAPPED (python/sa_cva/playground.py SACVA_COLUMNS; tests/test_sa_cva_py_playground.py holds the two together)
-    "acceptance": [{"name": "SA-CVA Playground demo book", "get": "/api/v1/engines/sa-cva-sacva/outputs/sacva-playground?book-from=demo", "via": "server",
+    "acceptance": [{"name": "SA-CVA Playground demo book", "get": "/m/sa_cva_py/api/sa-cva-sacva/outputs/sacva-playground?book-from=demo",
                     "expect": [{"field": "tables.0.rows.102.28", "label": "SA-CVA capital", "equals": 59698.15},
                                {"field": "tables.0.rows.102.29", "label": "without the hedges", "equals": 93987.46},
                                {"field": "tables.0.rows.102.33", "label": "buckets capped", "equals": 4}]}],
@@ -134,6 +136,9 @@ if __name__ == "__main__":
     if "\nengines:" not in text:                                      # the engine JAR the module ships (module pack --jar places it in engines/)
         text = text.replace("\ncli:", f"\nengines:\n  jars: [{S['id']}.jar]{JARS_NOTE}\ncli:", 1)
     mf.write_text(text, encoding="utf-8")
+    acc = MODULE / "tests" / f"{S['id']}.acceptance.yaml"            # "is loaded" through the console (a page of the module, signed in), not the
+    loaded = f"get: /api/v1/modules/{S['id']}, via: server"      # server's /api/v1/modules/<id> (no such route; and no token there)
+    acc.write_text(acc.read_text(encoding="utf-8").replace(loaded, f"get: /m/{S['id']}/play"), encoding="utf-8")
     import functions_doc
     functions_doc.sync(S["id"], modgen.catalogue(S, MODULE))
     functions_doc.run([S["id"]], check=False)

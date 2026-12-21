@@ -66,4 +66,8 @@ home:
       cmd: SACVA SACVA-20261204-TOTAL
 api:
   prefix: engines
-  proxy: [POST /sa-cva-sacva/output, POST /sa-cva-bacva/output]
+  proxy:
+    - POST /sa-cva-sacva/output
+    - POST /sa-cva-bacva/output
+    - "GET /sa-cva-sacva/outputs/{output}"
+    - "GET /sa-cva-bacva/outputs/{output}"

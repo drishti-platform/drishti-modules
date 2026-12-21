@@ -32,9 +32,9 @@ cases:
           subset: true
           columns: ["ROW_ID", "LEVEL", "NETTING_SET_ID", "COUNTERPARTY_ID", "EAD", "DF", "RW", "SCVA", "K_REDUCED", "CAPITAL", "RATIO", "source"]
           rows:
-            - ["ROW-001", "ROW", "NS-001", "CP001", 1000000.0, 0.9754115099857197, 0.005, null, null, null, null, "sa_cva_py 0.1.0: the netting sets given"]
-            - ["CP-CP001", "COUNTERPARTY", null, "CP001", null, null, 0.005, 3483.612535663285, null, null, null, "sa_cva_py 0.1.0: the netting sets given"]
-            - ["TOTAL", "TOTAL", null, null, null, null, null, 3483.612535663285, 3483.612535663285, 2264.3481481811355, 0.4999982007667103, "sa_cva_py 0.1.0: the netting sets given"]
+            - ["ROW-001", "ROW", "NS-001", "CP001", 1000000.0, 0.9754115099857197, 0.005, null, null, null, null, "sa_cva_py 0.1.1: the netting sets given"]
+            - ["CP-CP001", "COUNTERPARTY", null, "CP001", null, null, 0.005, 3483.612535663285, null, null, null, "sa_cva_py 0.1.1: the netting sets given"]
+            - ["TOTAL", "TOTAL", null, null, null, null, null, 3483.612535663285, 3483.612535663285, 2264.3481481811355, 0.4999982007667103, "sa_cva_py 0.1.1: the netting sets given"]
   - id: the-demo-book
     source: "the demo book's five netting sets (packs/sa_cva_py/config/playground-book.yaml)"
     reference: true
@@ -68,8 +68,8 @@ cases:
           subset: true
           columns: ["ROW_ID", "ROW_NO", "NETTING_SET_ID", "COUNTERPARTY_ID", "SECTOR", "CREDIT_QUALITY", "EAD", "EFFECTIVE_MATURITY", "business_date", "source"]
           rows:
-            - ["ROW-001", 1, "NS-001", "CP001", "SOV", "IG", 1000000.0, 1.0, "2026-12-02", "sa_cva_py 0.1.0: every netting set of 2026-12-02 from the lake"]
-            - ["ROW-002", 2, "NS-002", "CP002", "FIN", "HY_NR", 200000.0, 2.5, "2026-12-02", "sa_cva_py 0.1.0: every netting set of 2026-12-02 from the lake"]
+            - ["ROW-001", 1, "NS-001", "CP001", "SOV", "IG", 1000000.0, 1.0, "2026-12-02", "sa_cva_py 0.1.1: every netting set of 2026-12-02 from the lake"]
+            - ["ROW-002", 2, "NS-002", "CP002", "FIN", "HY_NR", 200000.0, 2.5, "2026-12-02", "sa_cva_py 0.1.1: every netting set of 2026-12-02 from the lake"]
   - id: one-netting-set-of-the-lake
     source: "the engine: bacva-book of one netting set"
     request: { outputs: [ bacva-book ], params: {"netting-set": "NS-002", "as-of": "2026-12-02"}, visibility: all, seed: 0 }
@@ -80,7 +80,7 @@ cases:
           subset: true
           columns: ["ROW_ID", "ROW_NO", "NETTING_SET_ID", "COUNTERPARTY_ID", "SECTOR", "CREDIT_QUALITY", "EAD", "EFFECTIVE_MATURITY", "business_date", "source"]
           rows:
-            - ["ROW-001", 1, "NS-002", "CP002", "FIN", "HY_NR", 200000.0, 2.5, "2026-12-02", "sa_cva_py 0.1.0: netting set NS-002 of 2026-12-02 from the lake"]
+            - ["ROW-001", 1, "NS-002", "CP002", "FIN", "HY_NR", 200000.0, 2.5, "2026-12-02", "sa_cva_py 0.1.1: netting set NS-002 of 2026-12-02 from the lake"]
   - id: a-netting-set-without-a-counterparty-is-refused-in-words
     source: "the engine: a netting-set row without its counterparty (a ComputeError naming the row, PYT-4002 on a Python worker)"
     request: { outputs: [ bacva-playground ], params: { book-from: given, exposures: [ { netting-set-id: NS-9, sector: SOV, credit-quality: IG, ead: 1.0, effective-maturity: 1.0 } ] }, visibility: all, seed: 0 }

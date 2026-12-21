@@ -23,8 +23,11 @@ The module ships three business days of seeded test data (2026-12-04 to 2026-12-
 exposures. One command loads them into the module's lake and computes the capital of each day:
 
 ```bash
-python3 tools/drishti.py sa_cva_py build --lake <your lake folder>
+python3 tools/drishti.py sa_cva_py build --lake <data folder>/delta/sa_cva_py
 ```
+
+The folder is the module's lake `sa_cva_py`, which has no `root:` of its own: the server reads it at `<data folder>/delta/sa_cva_py` unless a
+`[lake.sa_cva_py]` section of your settings names another `root=`. Load into that same folder, or the engines answer *not found*.
 
 The last lines name the capital written for each day (`sacva-capital 2026-12-04` to `bacva-capital 2026-12-06`). The module's lake and its tables are
 declared in `lakes/sa_cva_py.yaml`:

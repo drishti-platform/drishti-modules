@@ -35,21 +35,21 @@ cases:
           subset: true
           columns: ["ROW_ID", "LEVEL", "SENSITIVITY", "S_HDG", "RW", "WS", "K_B", "K_B_NO_R", "R_TERM", "S_B", "CAPPED", "CAPITAL", "CAPITAL_UNHEDGED", "VALUE", "PARA", "source"]
           rows:
-            - ["ROW-001", "ROW", 1000.0, null, 0.0074, 7.4, null, null, null, null, null, null, null, null, null, "sa_cva_py 0.1.0: the rows given"]
-            - ["ROW-002", "ROW", 500.0, null, 0.0074, -3.7, null, null, null, null, null, null, null, null, null, "sa_cva_py 0.1.0: the rows given"]
-            - ["BUCKET-IR-DELTA-USD", "BUCKET", null, null, null, 3.7, 3.7184539798147296, 3.7, 0.13690000000000002, 3.7, false, null, null, null, "Ch.8 para 54(1); Ch.8 para 54(3)", "sa_cva_py 0.1.0: the rows given"]
-            - ["FACTOR-IR-DELTA-USD-01", "FACTOR", 1000.0, 500.0, 0.0074, 3.7, null, null, null, null, null, null, null, null, "Ch.8 para 57, Tables 3 and 4", "sa_cva_py 0.1.0: the rows given"]
-            - ["STEP-IR-DELTA-USD-1", "STEP", null, null, null, null, null, null, null, null, false, null, null, 3.7, "Ch.8 para 57, Tables 3 and 4", "sa_cva_py 0.1.0: the rows given"]
-            - ["STEP-IR-DELTA-USD-2", "STEP", null, null, null, null, null, null, null, null, false, null, null, 3.7184539798147296, "Ch.8 para 54(1); Ch.8 para 57, Tables 3 and 4", "sa_cva_py 0.1.0: the rows given"]
-            - ["STEP-IR-DELTA-USD-3", "STEP", null, null, null, null, null, null, null, null, false, null, null, 3.7, "Ch.8 para 54(3)", "sa_cva_py 0.1.0: the rows given"]
-            - ["CLASS-IR-DELTA", "CLASS", null, null, null, null, null, null, null, null, null, 3.7184539798147296, null, null, "Ch.8 para 55-56; Ch.8 para 41-42", "sa_cva_py 0.1.0: the rows given"]
-            - ["STEP-IR-DELTA-4", "STEP", null, null, null, null, null, null, null, null, null, null, null, 3.7184539798147296, "Ch.8 para 55-56; Ch.8 para 41-42", "sa_cva_py 0.1.0: the rows given"]
-            - ["TOTAL", "TOTAL", null, null, null, null, null, null, null, null, null, 3.7184539798147296, 7.4, null, "Ch.8 para 43-44, 46", "sa_cva_py 0.1.0: the rows given"]
-            - ["STEP-TOTAL-5", "STEP", null, null, null, null, null, null, null, null, null, null, null, 3.7184539798147296, "Ch.8 para 43-44, 46", "sa_cva_py 0.1.0: the rows given"]
-            - ["PARAM-m_cva", "PARAM", null, null, null, null, null, null, null, null, null, null, null, 1.0, "Ch.8 para 41-42", "sa_cva_py 0.1.0: the rows given"]
-            - ["PARAM-hedging_disallowance_r", "PARAM", null, null, null, null, null, null, null, null, null, null, null, 0.01, "Ch.8 para 54(1)", "sa_cva_py 0.1.0: the rows given"]
-            - ["PARAM-ir_delta_major", "PARAM", null, null, null, null, null, null, null, null, null, null, null, null, "Ch.8 para 57, Tables 3 and 4", "sa_cva_py 0.1.0: the rows given"]
-            - ["PARAM-ir_gamma", "PARAM", null, null, null, null, null, null, null, null, null, null, null, 0.5, "Ch.8 para 55-56", "sa_cva_py 0.1.0: the rows given"]
+            - ["ROW-001", "ROW", 1000.0, null, 0.0074, 7.4, null, null, null, null, null, null, null, null, null, "sa_cva_py 0.1.1: the rows given"]
+            - ["ROW-002", "ROW", 500.0, null, 0.0074, -3.7, null, null, null, null, null, null, null, null, null, "sa_cva_py 0.1.1: the rows given"]
+            - ["BUCKET-IR-DELTA-USD", "BUCKET", null, null, null, 3.7, 3.7184539798147296, 3.7, 0.13690000000000002, 3.7, false, null, null, null, "Ch.8 para 54(1); Ch.8 para 54(3)", "sa_cva_py 0.1.1: the rows given"]
+            - ["FACTOR-IR-DELTA-USD-01", "FACTOR", 1000.0, 500.0, 0.0074, 3.7, null, null, null, null, null, null, null, null, "Ch.8 para 57, Tables 3 and 4", "sa_cva_py 0.1.1: the rows given"]
+            - ["STEP-IR-DELTA-USD-1", "STEP", null, null, null, null, null, null, null, null, false, null, null, 3.7, "Ch.8 para 57, Tables 3 and 4", "sa_cva_py 0.1.1: the rows given"]
+            - ["STEP-IR-DELTA-USD-2", "STEP", null, null, null, null, null, null, null, null, false, null, null, 3.7184539798147296, "Ch.8 para 54(1); Ch.8 para 57, Tables 3 and 4", "sa_cva_py 0.1.1: the rows given"]
+            - ["STEP-IR-DELTA-USD-3", "STEP", null, null, null, null, null, null, null, null, false, null, null, 3.7, "Ch.8 para 54(3)", "sa_cva_py 0.1.1: the rows given"]
+            - ["CLASS-IR-DELTA", "CLASS", null, null, null, null, null, null, null, null, null, 3.7184539798147296, null, null, "Ch.8 para 55-56; Ch.8 para 41-42", "sa_cva_py 0.1.1: the rows given"]
+            - ["STEP-IR-DELTA-4", "STEP", null, null, null, null, null, null, null, null, null, null, null, 3.7184539798147296, "Ch.8 para 55-56; Ch.8 para 41-42", "sa_cva_py 0.1.1: the rows given"]
+            - ["TOTAL", "TOTAL", null, null, null, null, null, null, null, null, null, 3.7184539798147296, 7.4, null, "Ch.8 para 43-44, 46", "sa_cva_py 0.1.1: the rows given"]
+            - ["STEP-TOTAL-5", "STEP", null, null, null, null, null, null, null, null, null, null, null, 3.7184539798147296, "Ch.8 para 43-44, 46", "sa_cva_py 0.1.1: the rows given"]
+            - ["PARAM-m_cva", "PARAM", null, null, null, null, null, null, null, null, null, null, null, 1.0, "Ch.8 para 41-42", "sa_cva_py 0.1.1: the rows given"]
+            - ["PARAM-hedging_disallowance_r", "PARAM", null, null, null, null, null, null, null, null, null, null, null, 0.01, "Ch.8 para 54(1)", "sa_cva_py 0.1.1: the rows given"]
+            - ["PARAM-ir_delta_major", "PARAM", null, null, null, null, null, null, null, null, null, null, null, null, "Ch.8 para 57, Tables 3 and 4", "sa_cva_py 0.1.1: the rows given"]
+            - ["PARAM-ir_gamma", "PARAM", null, null, null, null, null, null, null, null, null, null, null, 0.5, "Ch.8 para 55-56", "sa_cva_py 0.1.1: the rows given"]
   - id: the-demo-book
     source: "the demo book (packs/sa_cva_py/config/playground-book.yaml): the Playground's first page and the tutorial"
     reference: true
@@ -214,8 +214,8 @@ cases:
           subset: true
           columns: ["ROW_ID", "ROW_NO", "NETTING_SET_ID", "RISK_CLASS", "SENS_TYPE", "BUCKET", "RISK_FACTOR", "SENS_SOURCE", "SENSITIVITY", "REFERENCE_NAME", "CREDIT_QUALITY", "business_date", "source"]
           rows:
-            - ["ROW-001", 1, "NS-001", "IR", "DELTA", "USD", "5Y", "CVA", 1000.0, null, null, "2026-12-02", "sa_cva_py 0.1.0: netting set NS-001 of 2026-12-02 from the lake"]
-            - ["ROW-002", 2, "NS-001", "IR", "DELTA", "USD", "5Y", "HEDGE", 500.0, null, null, "2026-12-02", "sa_cva_py 0.1.0: netting set NS-001 of 2026-12-02 from the lake"]
+            - ["ROW-001", 1, "NS-001", "IR", "DELTA", "USD", "5Y", "CVA", 1000.0, null, null, "2026-12-02", "sa_cva_py 0.1.1: netting set NS-001 of 2026-12-02 from the lake"]
+            - ["ROW-002", 2, "NS-001", "IR", "DELTA", "USD", "5Y", "HEDGE", 500.0, null, null, "2026-12-02", "sa_cva_py 0.1.1: netting set NS-001 of 2026-12-02 from the lake"]
   - id: a-row-the-maths-cannot-take-is-refused-in-words
     source: "the engine: a grid row with a source other than CVA or HEDGE (a ComputeError naming the row, PYT-4002 on a Python worker)"
     request: { outputs: [ sacva-playground ], params: { book-from: given, book: [ { risk-class: IR, sens-type: DELTA, bucket: USD, risk-factor: 5Y, sens-source: OTHER, sensitivity: 1.0 } ] }, visibility: all, seed: 0 }

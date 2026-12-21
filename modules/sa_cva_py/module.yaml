@@ -9,7 +9,7 @@
 
 format: 1
 id: sa_cva_py
-version: "0.1.0"
+version: "0.1.1"
 title: SA-CVA sample
 about: "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 8, a module written entirely in Python and the template for new ones"
 domain: sa_cva_py

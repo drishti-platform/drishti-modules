@@ -93,7 +93,7 @@ def test_the_engine_answers_the_demo_book_as_the_maths_does():
     classes = {(c["RISK_CLASS"], c["SENS_TYPE"]): round(c["CAPITAL"], 2) for c in of(rows, "CLASS")}
     assert classes == {("IR", "DELTA"): 1856.05, ("IR", "VEGA"): 14022.84, ("FX", "DELTA"): 16552.72, ("FX", "VEGA"): 25044.96, ("CCS", "DELTA"): 2221.59}
     assert [c.capital for c in sa.classes] == [c["CAPITAL"] for c in of(rows, "CLASS")]
-    assert t["source"] == "sa_cva_py 0.1.0: demo book CVA-DEMO" and t["PARAMS_VERSION"] == RULES.version
+    assert t["source"] == "sa_cva_py 0.1.1: demo book CVA-DEMO" and t["PARAMS_VERSION"] == RULES.version
 
 
 def test_the_bacva_beside_it_and_the_ratio():
@@ -191,7 +191,7 @@ def test_an_edited_book_is_computed_on_the_engine_and_the_cap_bites():
     assert chf["CAPPED"] is True and chf["S_B"] == chf["K_B"] and total(rows)["BUCKETS_CAPPED"] == 5
     assert round(chf["WS"], 2) == 11060.0 and round(chf["K_B"], 2) == 9293.84 and round(total(rows)["CAPITAL"], 2) == 68148.39
     assert total(rows)["CAPITAL"] == maths.sa_cva(playground.sens_of_book(book, RULES), RULES).capital
-    assert len(of(rows, "ROW")) == 26 and total(rows)["source"] == "sa_cva_py 0.1.0: the rows given"
+    assert len(of(rows, "ROW")) == 26 and total(rows)["source"] == "sa_cva_py 0.1.1: the rows given"
 
 
 def test_a_what_if_changes_the_parameter_and_says_so():
@@ -220,7 +220,7 @@ def test_one_netting_set_is_loaded_from_the_lake(tmp_path):
         return res.tables["sacva-book"].to_pylist()
     book = ask({"cva-sensitivities": lake}, **{"netting-set": "NS-1", "as-of": "2026-12-04"})
     assert [(r["ROW_NO"], r["SENS_SOURCE"], r["SENSITIVITY"]) for r in book] == [(1, "CVA", 1000.0), (2, "HEDGE", 500.0)]
-    assert {r["business_date"] for r in book} == {"2026-12-04"} and book[0]["source"] == "sa_cva_py 0.1.0: netting set NS-1 of 2026-12-04 from the lake"
+    assert {r["business_date"] for r in book} == {"2026-12-04"} and book[0]["source"] == "sa_cva_py 0.1.1: netting set NS-1 of 2026-12-04 from the lake"
     given = [{playground.field(k): r[k] for k in playground.BOOK_FIELDS if r[k] is not None} for r in book]    # as the page sends the grid back
     rows, _ = play(**{"book-from": "given", "book": given, "as-of": "2026-12-04"})
     assert [r["SENSITIVITY"] for r in of(rows, "ROW")] == [1000.0, 500.0] and total(rows)["business_date"] == "2026-12-04"
@@ -344,7 +344,9 @@ def test_the_page_calls_only_declared_endpoints_and_the_engines_answer_them():
     declared = {tuple(e.split()) for e in api["proxy"]}
     script = SCRIPT.read_text(encoding="utf-8")
     called = set(re.findall(r"call\('(GET|POST)', '(/[^']+)'", script))
-    assert called == declared == {("POST", "/sa-cva-sacva/output"), ("POST", "/sa-cva-bacva/output")}
+    assert called == {("POST", "/sa-cva-sacva/output"), ("POST", "/sa-cva-bacva/output")}
+    # the two GETs are the acceptance check's (doctor --acceptance asks through the console, signed in): an engine's one output by name
+    assert declared == called | {("GET", "/sa-cva-sacva/outputs/{output}"), ("GET", "/sa-cva-bacva/outputs/{output}")}
     for _, path in declared:
         engine = path.split("/")[1]
         assert (DESCRIPTORS / f"{engine}.engine.yaml").is_file() and (MODULE / "engines" / f"{engine}.yaml").is_file()
@@ -379,7 +381,10 @@ def test_the_page_passes_the_module_conformance_rules():
 def test_the_acceptance_check_reads_the_total_of_the_demo_book():
     doc = yaml.safe_load((MODULE / "tests" / "sa_cva_py.acceptance.yaml").read_text(encoding="utf-8"))
     check = next(c for c in doc["acceptance"]["checks"] if "Playground" in c["name"])
-    assert check["get"] == "/api/v1/engines/sa-cva-sacva/outputs/sacva-playground?book-from=demo" and check["via"] == "server"
+    assert check["get"] == "/m/sa_cva_py/api/sa-cva-sacva/outputs/sacva-playground?book-from=demo" and "via" not in check   # the console, signed in
+    assert ("GET", "/sa-cva-sacva/outputs/{output}") in {tuple(e.split()) for e in PLUGIN["api"]["proxy"]}
+    loaded = next(c for c in doc["acceptance"]["checks"] if c["name"].endswith("is loaded"))
+    assert loaded["get"] == "/m/sa_cva_py/play" and "via" not in loaded                          # a page of the module: /api/v1/modules/<id> is no route
     rows, _ = play(**{"book-from": "demo"})
     names = [n for n, _ in playground.SACVA_COLUMNS]                    # the host's rows are lists in the order of the columns
     want = {w["label"]: (w["field"], w["equals"]) for w in check["expect"]}

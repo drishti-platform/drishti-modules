@@ -9,7 +9,7 @@
 
 pack: sa_cva_py
 domain: sa_cva_py
-version: "0.1.0"
+version: "0.1.1"
 code: SACV
 title: SA-CVA sample
 description: "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 8, a module written entirely in Python and the template for new ones"

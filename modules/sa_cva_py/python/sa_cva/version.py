@@ -7,4 +7,4 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 """The sample's version, one place."""
-VERSION = "0.1.0"
+VERSION = "0.1.1"

@@ -8,7 +8,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 engine: 1
 id: sa-cva-sacva
-version: 0.1.0
+version: 0.1.1
 title: SA-CVA capital
 about: 'SA-CVA capital (OSFI CAR 2027 Ch.8 para 43-54) of the supplied sensitivities, per risk class, bucket and factor. Computed from supplied data under OSFI CAR 2027 Chapter 8: nothing is priced here. Written in Python and hosted by the worker shell. SAMPLE.'
 publisher: { id: drishti, name: Ashutosh Sinha }

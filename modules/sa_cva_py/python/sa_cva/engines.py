@@ -159,7 +159,7 @@ class SaCva(_Engine):
     word = "SACVA"
     reads = ["cva-sensitivities"]
     worked = "SaCva('IR delta, USD 5Y, sensitivity 1000, risk weight 0.74%') = 7.4"
-    version = "0.1.0"
+    version = VERSION
 
     def compute(self, req, inputs, progress=None):
         if getattr(req, "kind", self.kind) == self.playground:
@@ -218,7 +218,7 @@ class BaCva(_Engine):
     word = "BACVA"
     reads = ["cva-exposures"]
     worked = "BaCva('sovereign IG, EAD 1,000,000, maturity 1 year') = 2264.35"
-    version = "0.1.0"
+    version = VERSION
 
     def compute(self, req, inputs, progress=None):
         if getattr(req, "kind", self.kind) == self.playground:

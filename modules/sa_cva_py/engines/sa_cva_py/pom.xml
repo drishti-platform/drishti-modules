@@ -7,7 +7,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.ash.drishtiplatform.modules</groupId>
   <artifactId>sa_cva_py-engines</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
   <name>sa_cva_py: SAMPLE, SA-CVA and BA-CVA as two engines on the worker shell (one engine JAR)</name>
   <description>The module's two engines as ONE engine JAR for lib/engines: the generated classes (tools/refresh_engines.py), the engines-worker shell and the worker package bundled, the module's Python package and its parameter file under engine-code/. The module writes no Java of its own.</description>
   <properties>
@@ -123,7 +123,7 @@
             <id>drishti-conformance</id><phase>verify</phase><goals><goal>exec</goal></goals>
             <configuration><arguments>
               <argument>-jar</argument><argument>${drishti.server.jar}</argument><argument>module</argument><argument>verify</argument>
-              <argument>${project.build.directory}/dmod/sa_cva_py-0.1.0.dmod</argument><argument>--conformance</argument>
+              <argument>${project.build.directory}/dmod/sa_cva_py-0.1.1.dmod</argument><argument>--conformance</argument>
               <argument>--project</argument><argument>${project.basedir}/../..</argument>
               <argument>--modules-path</argument><argument>${drishti.modules.path}</argument>
             </arguments></configuration>

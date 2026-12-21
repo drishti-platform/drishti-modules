@@ -8,7 +8,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 engine: 1
 id: sa-cva-bacva
-version: 0.1.0
+version: 0.1.1
 title: Reduced BA-CVA capital
 about: 'Reduced BA-CVA capital (OSFI CAR 2027 Ch.8 para 15-16) of the supplied netting-set exposures. Computed from supplied data under OSFI CAR 2027 Chapter 8: nothing is priced here. Written in Python and hosted by the worker shell. SAMPLE.'
 publisher: { id: drishti, name: Ashutosh Sinha }
