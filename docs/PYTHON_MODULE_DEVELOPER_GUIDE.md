@@ -453,8 +453,10 @@ python3 tools/drishti.py doctor --acceptance
 python modules/sa_cva_py/tools/refresh_engines.py --check
 # 2. unit tests, no server
 python -m pytest modules/sa_cva_py
-# 3. pack the module (no Maven, no compiler); the server's commands need the install folder named
+# 3. pack the module (no Maven, no compiler); the server's commands need the install folder named, and the kit the Python its workers run
+#    (the one the server uses: the drishti.python that setup wrote, or the PATH's python3 when the guide's pip commands installed into it)
 export DRISHTI_HOME=<home>
+export DRISHTI_PYTHON="$(command -v python3)"
 java -jar <home>/lib/drishti-server-<version>-exec.jar module pack modules/sa_cva_py --out dist
 # 4. the engine kit on the package, then the package rules and the 18 checks
 java -jar <home>/lib/drishti-server-<version>-exec.jar module kit dist/sa_cva_py-0.2.0.dmod --cases modules/sa_cva_py/tests/kit
@@ -489,6 +491,7 @@ turn one of them off and it starts.
 
 | You see | Cause | Fix |
 |---|---|---|
+| `module kit` fails every case with ENG-7004, no Python interpreter | the kit's workers find no Python: it reads `DRISHTI_PYTHON` only, not the server's settings | `export DRISHTI_PYTHON=<the server's Python>` (step 3 of section 13) |
 | `refresh_engines.py --check` fails | a generated file differs from what the script writes (you changed an engine, contract or parameter) | run `refresh_engines.py` and commit what it writes |
 | the package is refused naming `engines.python` | a row without its descriptor or settings, a wrong `entry`, or a descriptor no row names | the message names the file; fix it and pack again |
 | an older server refuses the package (`kernel` or an unknown `engines` key) | the server's kernel API is older than 1.1 | install on a current server; keep `kernel: ">=1.1 <2.0"` |
