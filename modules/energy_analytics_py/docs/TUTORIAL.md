@@ -23,7 +23,7 @@ python -m energy_analytics check
 ```
 
 ```
-energy_analytics_py 0.1.0 on Python 3.13.15
+energy_analytics_py 0.2.0 on Python 3.13.15
   ok      numpy      needs >=2.0      installed 2.5.3
   ok      pandas     needs >=2.2      installed 3.0.6
   ok      polars     needs >=2.1      installed 2.2.0

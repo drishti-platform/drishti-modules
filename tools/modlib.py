@@ -51,6 +51,21 @@ def module_ids() -> list[str]:
     return sorted(p.name for p in MODULES.iterdir() if p.is_dir() and (p / "module.yaml").is_file())
 
 
+def pom_free(base: Path) -> bool:
+    """A module whose engines are Python classes named in module.yaml (``engines.python``) and that has no java/ part needs no Maven build: the
+    server packs, checks and installs it from its folder, so it has no pom and is not in the root pom."""
+    if (base / "java").is_dir() or not (base / "module.yaml").is_file():
+        return False
+    import yaml
+    m = yaml.safe_load((base / "module.yaml").read_text(encoding="utf-8")) or {}
+    return isinstance(m.get("engines"), dict) and "python" in m["engines"]
+
+
+def pom_ids() -> list[str]:
+    """The modules the root pom builds: every module but the pom-free ones."""
+    return [i for i in module_ids() if not pom_free(MODULES / i)]
+
+
 def root_pom(pin: str, ids: list[str]) -> str:
     mods = "\n".join(f"    <module>modules/{i}</module>" for i in ids)
     return XML_HEADER + f"""<!-- The parent and aggregator of every module of this repository (docs/MODULE_STANDARD.md, section 7). Its parent is the framework's
@@ -144,10 +159,15 @@ def java_pom(mid: str, ver: str) -> str:
 def write_poms(mid: str, ver: str, base: Path | None = None) -> None:
     """Writes the module's poms; the root pom too, when the module is one of this repository's modules/ (not for an example elsewhere)."""
     base = base or MODULES / mid
+    if pom_free(base):
+        (base / "pom.xml").unlink(missing_ok=True)
+        if base.parent == MODULES:
+            (REPO / "pom.xml").write_text(root_pom(sdk_pin(), pom_ids()), encoding="utf-8")
+        return
     java = (base / "java").is_dir()
     engines = (base / "engines" / mid / "pom.xml").is_file()          # its own pom (the engine JAR's build, hand-kept), never rewritten here
     (base / "pom.xml").write_text(module_pom(mid, ver, java, engines), encoding="utf-8")
     if java:
         (base / "java" / mid / "pom.xml").write_text(java_pom(mid, ver), encoding="utf-8")
     if base.parent == MODULES:
-        (REPO / "pom.xml").write_text(root_pom(sdk_pin(), module_ids()), encoding="utf-8")
+        (REPO / "pom.xml").write_text(root_pom(sdk_pin(), pom_ids()), encoding="utf-8")

@@ -6,7 +6,7 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""The parameters of the maths, read from packs/sa_cva_py/config/sacva-parameters.yaml (the one source; every value there cites its OSFI CAR Chapter 8
+"""The parameters of the maths, read from python/sa_cva/sacva-parameters.yaml (the one source; every value there cites its OSFI CAR Chapter 8
 paragraph). ``Rules`` answers the questions the maths asks (weight, within-bucket correlation, cross-bucket correlation, canonical bucket) and refuses
 in words what the table does not cover: an unknown bucket, factor, currency class or quality is never given a default."""
 from __future__ import annotations
@@ -21,12 +21,12 @@ class ParamsError(ValueError):
 
 
 def default_path() -> Path:
-    """The parameter file: beside the package (the engine JAR carries it there), else the module's pack (a checkout)."""
+    """The parameter file, beside the package (its one home: the worker's copy of the package carries it)."""
     here = Path(__file__).resolve().parent
-    for p in (here / PARAMETERS, here.parent.parent / "packs" / "sa_cva_py" / "config" / PARAMETERS):
+    for p in (here / PARAMETERS,):
         if p.is_file():
             return p
-    raise ParamsError(f"{PARAMETERS} was not found beside the sa_cva package or in the module's packs/sa_cva_py/config folder")
+    raise ParamsError(f"{PARAMETERS} was not found beside the sa_cva package")
 
 
 def load_table(path=None) -> dict:

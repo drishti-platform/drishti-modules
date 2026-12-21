@@ -32,7 +32,7 @@ OUT = Path(__file__).resolve().parent
 RULES = Rules.load()
 OSFI = {k: e["osfi"] for k, e in RULES.entries.items()}
 
-# ---- the demo book: 25 sensitivity rows, 5 netting sets, from its one home (packs/sa_cva_py/config/playground-book.yaml, the Playground's own) ----
+# ---- the demo book: 25 sensitivity rows, 5 netting sets, from its one home (python/sa_cva/playground-book.yaml, the Playground's own) ----
 BOOK: list[Sens] = [Sens(r["RISK_CLASS"], r["SENS_TYPE"], r["BUCKET"], r["RISK_FACTOR"], r["SENS_SOURCE"], r["SENSITIVITY"], r["REFERENCE_NAME"] or "",
                          r["CREDIT_QUALITY"] or "") for r in playground.demo_book()]
 EXPO = [Exposure(e["NETTING_SET_ID"], e["COUNTERPARTY_ID"], e["SECTOR"], e["CREDIT_QUALITY"], e["EAD"], e["EFFECTIVE_MATURITY"]) for e in playground.demo_exposures()]
@@ -156,9 +156,9 @@ def frame(fname, title, tag, intro, body, cmd="SACVA PLAY BOOK-CVA-DEMO"):
 <div class="bar"><span class="brand">DRISHTI</span><div class="cmd">{cmd}</div><div class="menus"><span>Views</span><span class="on">Engines</span><span>BI</span><span>Build</span><span>Admin</span><span>Help</span></div></div>
 {body}
 <p class="foot">Mock-up: the book is invented for the picture (synthetic names and amounts) but every figure on this page was computed by the sa_cva module's own maths
-(python/sa_cva/maths.py, parameters from packs/sa_cva_py/config/sacva-parameters.yaml, OSFI CAR 2027 Chapter 8, September 2026 edition), so the page obeys the rules. In the product
+(python/sa_cva/maths.py, parameters from python/sa_cva/sacva-parameters.yaml, OSFI CAR 2027 Chapter 8, September 2026 edition), so the page obeys the rules. In the product
 the Playground runs the same engines on the server and the page only shows the result; amounts are in the reporting currency; m_CVA = {RULES.m_cva:g}, R = {R_:g}.
-Links: <a href="../../../GUIDE.md">GUIDE.md</a> · <a href="../../../TUTORIAL.md">TUTORIAL.md</a> · <a href="../../../../packs/sa_cva_py/config/sacva-parameters.yaml">sacva-parameters.yaml</a>.</p>
+Links: <a href="../../../GUIDE.md">GUIDE.md</a> · <a href="../../../TUTORIAL.md">TUTORIAL.md</a> · <a href="../../../../python/sa_cva/sacva-parameters.yaml">sacva-parameters.yaml</a>.</p>
 </div></body></html>
 """)
 

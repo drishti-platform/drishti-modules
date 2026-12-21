@@ -9,7 +9,7 @@
 
 format: 1
 id: sa_cva_py
-version: "0.1.1"
+version: "0.2.0"
 title: SA-CVA sample
 about: "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 8, a module written entirely in Python and the template for new ones"
 domain: sa_cva_py
@@ -19,7 +19,7 @@ publisher:
   name: Ashutosh Sinha
 licence:
   feature: sa_cva_py
-kernel: ">=1.0 <2.0"
+kernel: ">=1.1 <2.0"
 rachana: ">=1.0"
 contracts: ">=1.0"
 plugin-api: ">=2.0"
@@ -45,8 +45,10 @@ functions:
 python:
   version: "3.11"
   path: [python]
-engines:
-  jars: [sa_cva_py.jar]                              # the two engines are ONE engine JAR (engines/sa_cva_py/ builds it); each one's settings are engines/<id>.yaml
+engines:                                             # no Java: each engine is a class of python/sa_cva; its descriptor is engines/descriptors/<id>.engine.yaml, its settings engines/<id>.yaml
+  python:
+    - {id: sa-cva-sacva, entry: "sa_cva.engines:SaCva"}
+    - {id: sa-cva-bacva, entry: "sa_cva.engines:BaCva"}
 cli: [cli/sa_cva_py_cli.py]
 lenses: lenses/sa_cva_py.yaml
 home:

@@ -39,7 +39,6 @@ def _load_tool(name: str, path: Path):
 
 
 refresh_engines = _load_tool("energy_analytics_py_refresh_engines", MODULE / "tools" / "refresh_engines.py")
-RESOURCES = MODULE / "engines" / "energy_analytics_py" / "src" / "main" / "resources"
 
 
 @dataclass
@@ -80,24 +79,13 @@ def test_the_generated_build_is_what_the_script_writes():
     assert refresh_engines.main(["--check"]) == 0
 
 
-def test_one_descriptor_class_and_service_line_per_engine():
-    services = (RESOURCES / "META-INF" / "services" / "com.ash.drishtiplatform.api.engine.Engine").read_text().split()
-    assert len(services) == len(engines.ENGINES) == 7
+def test_one_descriptor_per_engine():
     for e in engines.ENGINES:
-        d = yaml.safe_load((RESOURCES / "META-INF" / "drishti-engine" / f"{refresh_engines.engine_id(e.kind)}.engine.yaml").read_text())
+        d = yaml.safe_load((MODULE / "engines" / "descriptors" / f"{refresh_engines.engine_id(e.kind)}.engine.yaml").read_text())
         assert d["id"] == refresh_engines.engine_id(e.kind) and list(d["outputs"]) == [e.kind]
-        assert "worker" not in d, "the host pairs a descriptor with its class only without worker:"
+        assert "worker" not in d, "module.yaml's entry is the one place that names the class"
         assert set(d["inputs"]) == set(e.reads)
         assert [c["name"] for c in d["outputs"][e.kind]["columns"]] == [n for n, _ in OUTPUTS[e.kind]]
-        src = (MODULE / "engines" / "energy_analytics_py" / "src" / "main" / "java" / "com/ash/drishtiplatform/modules/energyanalyticspy/engines" / f"{refresh_engines.class_name(e.kind)}.java").read_text()
-        assert f'"python:energy_analytics.engines:{e.__name__}"' in src and "extends WorkerEngine" in src
-        assert f"com.ash.drishtiplatform.modules.energyanalyticspy.engines.{refresh_engines.class_name(e.kind)}" in services
-
-
-def test_the_package_index_lists_every_python_file():
-    listed = (RESOURCES / "engine-code" / "index.txt").read_text().split()
-    on_disk = sorted(p.relative_to(MODULE / "python").as_posix() for p in (MODULE / "python" / "energy_analytics").rglob("*.py"))
-    assert listed == on_disk and "energy_analytics/engines.py" in listed and "energy_analytics/schema.py" in listed
 
 
 def test_the_hosts_arrow_files_are_read_like_the_pools_streams(tmp_path):

@@ -1,7 +1,7 @@
 ---
 title: Python Module Developer Guide
 audience: developers who write a Drishti module whose logic is Python
-summary: "Write, test, pack and install a Drishti module whose engines are Python: layout, engines, the generated engine JAR, commands, data, tests, checks and troubleshooting, with the sa_cva_py sample built end to end"
+summary: "Write, test, pack and install a Drishti module whose engines are Python: layout, engines named in module.yaml (no Java), commands, data, tests, checks and troubleshooting, with the sa_cva_py sample built end to end"
 ---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
@@ -17,7 +17,7 @@ summary: "Write, test, pack and install a Drishti module whose engines are Pytho
 # Python Module Developer Guide
 
 This guide is for the developer who writes the **logic of a module in Python**: the maths, the engines that compute a kind from other kinds, the command line, the tests.
-You never write Java. The general rules of every module (naming, `module.yaml`, data, BI, UI, documents, checks C1 to C18, deploy) are in the
+You never write Java, and the module has no Java at all: no pom, no Maven step, no JDK beyond the server's own runtime. The general rules of every module (naming, `module.yaml`, data, BI, UI, documents, checks C1 to C18, deploy) are in the
 [Module Developer Guide](MODULE_DEVELOPER_GUIDE.md); this guide links to its sections instead of repeating them. The other languages:
 [Java](JAVA_MODULE_DEVELOPER_GUIDE.md) and [Rust](RUST_MODULE_DEVELOPER_GUIDE.md) (planned).
 
@@ -28,10 +28,10 @@ sensitivities and exposures. `modules/energy_analytics_py` (seven engines on pan
 python tools/modgen.py new --from sa_cva_py --id <your_module>
 ```
 
-The result has its own ids, package and engines and passes the layout and conformance checks on the first run.
+The result has its own ids, package and engines, has no Java and no pom, and passes the layout and conformance checks on the first run.
 
-Contents: 1 How a Python module runs · 2 Layout · 3 The Python package · 4 An engine · 5 Declare engines and kinds · 6 The generated engine JAR · 7 Commands and functions ·
-8 Data and the lake · 9 The command line · 10 Tests · 11 The Playground page · 12 Acceptance · 13 Pack, verify, install · 14 Coming next · 15 Troubleshooting.
+Contents: 1 How a Python module runs · 2 Layout · 3 The Python package · 4 An engine · 5 Declare engines and kinds · 6 Descriptors, settings and the digest · 7 Commands and functions ·
+8 Data and the lake · 9 The command line · 10 Tests · 11 The Playground page · 12 Acceptance · 13 Pack, verify, install · 14 Modules from before · 15 Troubleshooting.
 
 ---
 
@@ -40,11 +40,11 @@ Contents: 1 How a Python module runs · 2 Layout · 3 The Python package · 4 An
 ```
  .dmod package ──► server loads the module
                        │
-                       ├─ engine JAR (generated, ~9 lines of Java per engine)
-                       │       └─ names the Python class: "python:sa_cva.engines:SaCva"
+                       ├─ module.yaml engines.python: one row per engine
+                       │       └─ {id: sa-cva-sacva, entry: "sa_cva.engines:SaCva"}
                        │
                        └─ engines-worker: a supervised Python process pool
-                               imports your package from the JAR (engine-code/),
+                               imports your package (python/, checked against its digest),
                                hands each engine its input tables as Arrow files,
                                takes back the rows of the kind the engine writes
 ```
@@ -54,6 +54,9 @@ Contents: 1 How a Python module runs · 2 Layout · 3 The Python package · 4 An
 - The **worker** is a Python process pool the server supervises. It needs the node's Python (3.11 or later) and whatever libraries your module names. Drishti never
   installs a library: a missing one is refused at start with the exact `pip install` command printed for you to run.
 - Every figure is computed on the server. A page in the console only displays what an engine returned.
+- A Python engine is held to every rule an engine JAR is: its switch, the version pins, the kit certificate, the integrity check, `health()`, node limits, row rules and
+  entitlements, the error codes, module on, off and removal, cluster nodes and worker restart. The integrity check is a SHA-384 digest of the module id, the
+  `engines` and `python` sections of `module.yaml` and every file under `python/` (section 6).
 
 ## 2. Layout
 
@@ -62,17 +65,14 @@ modules/sa_cva_py/
   module.yaml              the manifest (section 5)
   functions.yaml           the command words and the generated engine catalogue (section 7)
   python/sa_cva/           YOUR PACKAGE: maths.py, params.py, engines.py, schema.py, cli.py, __main__.py ...
+  python/sa_cva/sacva-parameters.yaml, playground-book.yaml    the parameter file and the demo book, inside the package
   engines/
     sa-cva-sacva.yaml      the host's settings of each engine (one file per engine)
     sa-cva-bacva.yaml
-    sa_cva_py/             the Maven project of the engine JAR: GENERATED, except pom.xml and tck/cases/
-      pom.xml
-      tck/cases/<engine>/*.yaml     hand-worked cases the engine kit runs
-      src/main/java/...             generated one-class files
-      src/main/resources/META-INF/  generated descriptors and the services file
+    descriptors/<id>.engine.yaml    GENERATED: each engine's descriptor (inputs, parameters, output columns)
+    <id>.certificate.json  the kit certificate of each engine (section 10), when you ship one
   packs/sa_cva_py/
     contracts/             one contract per kind
-    config/                parameter file, demo book
     sutras/                the views (Sutras) of each kind
   data/needs.yaml          the kinds the module reads
   data/testdata/           seeded test data, JSONL
@@ -80,7 +80,7 @@ modules/sa_cva_py/
   console/                 plugin.yaml (routes, menus), pages/ (Playground)
   cli/sa_cva_py_cli.py     the module's `drishti.py` commands
   tools/                   generate_data.py, refresh_engines.py, build_content.py
-  tests/                   pytest files and the acceptance file
+  tests/                   pytest files, the acceptance file, kit/<engine>/*.yaml (the engine kit's cases)
   docs/                    README, guides, help.yaml, knowledge/, img/
 ```
 
@@ -90,6 +90,7 @@ The general layout and the files every module needs are in sections [4.2](MODULE
 - The module id ends in `_py` (`sa_cva_py`); `module.yaml` and the catalogue row carry `language: python`. The Python package has its own short name (`sa_cva`).
 - Put no `requirements.txt` and no `module-python.yaml` in the module: the folder guard refuses them. Libraries are named in `python.host-requires`.
 - Native or compiled files (`.so`, `.pyd`, `.dll`, `.dylib`) are refused inside the Python folders. Pure Python only, plus the libraries the node's own Python has.
+- No `pom.xml`, no `.java`, no `.jar`: a module whose engines are `engines.python` and that has no `java/` part is built, checked and installed with the server's own commands.
 
 ## 3. The Python package
 
@@ -106,7 +107,7 @@ returns rows. This is how `sa_cva_py` is split, and why every figure can be test
 | `cli.py`, `__main__.py` | `python -m sa_cva ...` (section 9) |
 | `version.py` | `VERSION`, the one place the package reads its version |
 
-A parameter file beats constants in code. From `packs/sa_cva_py/config/sacva-parameters.yaml`:
+A parameter file beats constants in code. From `python/sa_cva/sacva-parameters.yaml`:
 
 ```yaml
 version: 1
@@ -185,7 +186,7 @@ Rules for a good engine: **deterministic** (the same inputs and parameters give 
 
 Three files tie the package to the platform.
 
-**`module.yaml`** names the kinds the module provides, the command words, the Python the package needs and the engine JAR:
+**`module.yaml`** names the kinds the module provides, the command words, the Python the package needs and each engine with its class:
 
 ```yaml
 provides:
@@ -198,9 +199,17 @@ python:
   version: "3.11"
   path: [python]
 engines:
-  jars: [sa_cva_py.jar]
+  python:
+    - {id: sa-cva-sacva, entry: "sa_cva.engines:SaCva"}
+    - {id: sa-cva-bacva, entry: "sa_cva.engines:BaCva"}
 cli: [cli/sa_cva_py_cli.py]
+kernel: ">=1.1 <2.0"
 ```
+
+Each row of `engines.python` is one engine: `id` is its engine id (lower-case words joined by hyphens) and `entry` is `<package>.<module>:<Class>` in your package. The
+package checker refuses, in words, a row without its descriptor (`engines/descriptors/<id>.engine.yaml`) or its settings (`engines/<id>.yaml`), a descriptor whose `id`
+differs, an `entry` whose module or class is not in `python/`, and a descriptor no row names. `engines.python` needs a server whose kernel API is 1.1 or later, so set
+`kernel: ">=1.1 <2.0"`: an older server refuses the package by name instead of loading it without its engines.
 
 For a module that needs libraries beyond the standard library, add them under `python.host-requires` (`numpy: ">=2.0"`); see [section 9.1](MODULE_DEVELOPER_GUIDE.md#91-the-engine-pattern-energy_analytics_py)
 of the Module Developer Guide for the probe and the refusal. Vendored pure-Python wheels, pools and their limits are in [section 9.2](MODULE_DEVELOPER_GUIDE.md#92-the-python-section-and-its-limits).
@@ -235,30 +244,15 @@ drishti:
 `triggers: on: data-version` recomputes the output when new input data is loaded; `access.visibility: row-rules` makes every reader see only the rows the row rules allow.
 A site may put its own `config/engines/sa-cva-sacva.yaml` above this file to change a setting.
 
-## 6. The generated engine JAR
+## 6. Descriptors, settings and the digest
 
-Today the server finds an engine through a small JAR, so each Python engine has one generated Java class. **You do not write it.** `tools/refresh_engines.py` writes, from your
-package and your kind contracts:
+`tools/refresh_engines.py` writes, from your package and your kind contracts:
 
 | Generated | What |
 |---|---|
-| `engines/sa_cva_py/src/main/java/.../SaCvaEngine.java` | one class per engine naming the Python entry point |
-| `engines/sa_cva_py/src/main/resources/META-INF/drishti-engine/<id>.engine.yaml` | the engine's descriptor: inputs, parameters, output columns |
-| `engines/sa_cva_py/src/main/resources/META-INF/services/com.ash.drishtiplatform.api.engine.Engine` | the list of engine classes |
-| `engines/sa_cva_py/src/main/resources/engine-code/index.txt` | the index of your Python files |
-| `engines/sa-cva-*.yaml` | the host's settings sample |
-
-The class is nine lines. The entry point `python:<package>.<module>:<Class>` is the one thing it says:
-
-```java
-public final class SaCvaEngine extends WorkerEngine {
-
-    public SaCvaEngine() {
-        super(Descriptors.of(SaCvaEngine.class, "sa-cva-sacva"), SaCvaEngine.class.getClassLoader(),
-                "python:sa_cva.engines:SaCva");
-    }
-}
-```
+| `engines/descriptors/<id>.engine.yaml` | the engine's descriptor: inputs, parameters, output columns |
+| `engines/<id>.yaml` | the host's settings of the engine |
+| `python/sa_cva/schema.py` | the columns and types of each output kind |
 
 Run it after every change to an engine, a contract or a parameter, and commit what it writes:
 
@@ -270,17 +264,14 @@ python modules/sa_cva_py/tools/refresh_engines.py --check    # fail if a generat
 The descriptor of each engine is built from your code and contracts: `inputs` (the kind, the key, the columns), `params` (`as-of`, `parameters-file` and any what-if values, each with a type,
 a range and a label the console shows), and `outputs` (title, key, typed columns). Never edit a generated file; change the source and refresh.
 
-The JAR itself is built by the module's `engines/sa_cva_py/pom.xml`, which bundles the **engines-worker** shell, the worker package and your Python package (under `engine-code/`)
-together with the parameter file and demo book from `packs/`. Its properties are the whole configuration:
+**The digest.** The server identifies the module's Python engines by one SHA-384 digest over the module id, the `engines` and `python` sections of `module.yaml` and every
+file under `python/` (path and content). The same module gives the same digest from its folder and from its `.dmod`. The digest replaces the JAR digest everywhere an engine
+JAR has one: version pins, the kit certificate and the engine list in Admin. At every start the server checks the files against the package's own hashes; the worker's copy
+of the package lives in a folder named by the digest and is checked byte by byte, or rewritten, before each start. The node's interpreter and its installed libraries are
+outside the digest: they are checked by `python.version` and `python.host-requires`.
 
-```xml
-<dependency><groupId>com.ash.drishtiplatform.engines</groupId><artifactId>engines-worker</artifactId><version>${engines.version}</version></dependency>
-<dependency><groupId>com.ash.drishtiplatform.engines</groupId><artifactId>engines-python</artifactId><version>${engines.version}</version><classifier>worker</classifier></dependency>
-<resource><directory>../../python</directory><targetPath>engine-code</targetPath><includes><include>sa_cva/**/*.py</include></includes></resource>
-```
-
-`modgen new --from` gives the new module its own copy of this pom. Build it with `mvn -f modules/<id>/engines/<project>/pom.xml verify`; the build also runs the engine kit (section 10).
-The module's `.dmod` carries the JAR, so nothing is copied into `lib/engines` by hand.
+**Limits.** The package code is capped in size (the refusal names the limit); every path in it must be relative, with no `..`, no backslash, no colon, no
+Windows reserved name and no two names that differ only by case.
 
 ## 7. Commands and functions
 
@@ -382,7 +373,7 @@ def test_one_factor():
 
 The tests import the package by path (`sys.path.insert(0, ".../python")`), so they need nothing installed.
 
-**The engine kit (TCK).** `engines/<project>/tck/cases/<engine>/*.yaml` holds hand-worked cases the kit runs against the **packaged JAR over a real worker**, twice each, plus the laws every
+**The engine kit (TCK).** `tests/kit/<engine>/*.yaml` holds hand-worked cases the kit runs against **your engines through the same adapter the server uses, over a real worker**, twice each, plus the laws every
 engine must obey (repeatable, order-independent, filters equal the same rows given, isolation). A case names the rows in, the request and the answer expected:
 
 ```yaml
@@ -411,7 +402,15 @@ cases:
 ```
 
 Write a case for the happy path and one for each refusal: a missing table, a missing business date, a bad parameter. (The sample's cases list the full column set; shortened here.)
-The kit is run by a one-class integration test (`SaCvaKitIT` in the sample) under `mvn verify` in the engine project.
+Run the kit on the module folder or on its package; each engine that passes gets a certificate that names the digest of the module's Python code:
+
+```bash
+java -jar <home>/lib/drishti-server-<version>-exec.jar module kit modules/sa_cva_py                 # the cases in tests/kit; results in modules/sa_cva_py/target/kit
+java -jar <home>/lib/drishti-server-<version>-exec.jar module kit dist/sa_cva_py-0.2.0.dmod --cases modules/sa_cva_py/tests/kit
+```
+
+To ship a certificate, copy `target/kit/<id>/<id>.certificate.json` to `engines/<id>.certificate.json` and pack again; the certificate is taken from the package and
+matched by engine id, version and digest. A changed file under `python/` changes the digest, so run the kit again before you ship.
 
 ## 11. The Playground page
 
@@ -424,7 +423,7 @@ menus:
   - {menu: sa_cva_py, label: SA-CVA Playground, route: play, icon: calculator, desc: "Edit a small book ..."}
 ```
 
-The page calls the engine's playground output (`sacva-playground`) with `book-from: given` and the rows, or `demo` for the packaged demo book (`packs/sa_cva_py/config/playground-book.yaml`).
+The page calls the engine's playground output (`sacva-playground`) with `book-from: given` and the rows, or `demo` for the packaged demo book (`python/sa_cva/playground-book.yaml`).
 The engine computes it with the **same maths** as the daily capital, which is the rule for every Playground: grid, explanation and formula from one code path. The UI tiers, Home and Sutras
 are in [section 7](MODULE_DEVELOPER_GUIDE.md#7-ui) of the Module Developer Guide.
 
@@ -450,40 +449,51 @@ python3 tools/drishti.py doctor --acceptance
 ## 13. Pack, verify, install
 
 ```bash
-# 1. regenerate and check the generated build
+# 1. regenerate and check the generated files
 python modules/sa_cva_py/tools/refresh_engines.py --check
 # 2. unit tests, no server
 python -m pytest modules/sa_cva_py
-# 3. the engine JAR and the engine kit (needs Maven and JDK 25)
-mvn -B -f modules/sa_cva_py/engines/sa_cva_py/pom.xml verify
-# 4. pack the module and run the 18 checks
+# 3. pack the module (no Maven, no compiler)
 java -jar <home>/lib/drishti-server-<version>-exec.jar module pack modules/sa_cva_py --out dist
-java -jar <home>/lib/drishti-server-<version>-exec.jar module verify dist/sa_cva_py-0.1.1.dmod --conformance --project modules/sa_cva_py
+# 4. the engine kit on the package, then the package rules and the 18 checks
+java -jar <home>/lib/drishti-server-<version>-exec.jar module kit dist/sa_cva_py-0.2.0.dmod --cases modules/sa_cva_py/tests/kit
+java -jar <home>/lib/drishti-server-<version>-exec.jar module verify dist/sa_cva_py-0.2.0.dmod --conformance --project modules/sa_cva_py
 # 5. install into a modules folder, then restart
 java -jar <home>/lib/drishti-server-<version>-exec.jar module install dist --into <Drishti home>/modules
 ```
 
-`mvn -f modules/<id>/pom.xml verify` does steps 4 in one command; see [section 11](MODULE_DEVELOPER_GUIDE.md#11-build-pack-and-check) for the Maven settings and the checks C1 to C18.
-The `.dmod` carries the engine JAR and each engine's settings, so no file goes to `lib/engines` and no site file is needed. To try the module on a free port with its own data folder:
+The checks C1 to C18 are described in [section 11](MODULE_DEVELOPER_GUIDE.md#11-build-pack-and-check) of the Module Developer Guide.
+The `.dmod` carries the Python package, each engine's descriptor and settings and any certificate, so no file goes to `lib/engines` and no site file is needed.
+A module folder (not a package) runs its Python engines only on a single developer node with the developer switch on (`drishti.modules.dev`); a cluster and a production
+node take the `.dmod`. To try the module on a free port with its own data folder:
 
 ```bash
-python3 tools/drishti.py module run dist/sa_cva_py-0.1.1.dmod --port 18600 --dir <folder>
+python3 tools/drishti.py module run dist/sa_cva_py-0.2.0.dmod --port 18600 --dir <folder>
 ```
 
 Enabling the module, the application's modules list, loading its data and verifying in the console are in [section 12](MODULE_DEVELOPER_GUIDE.md#12-deploy-into-an-install).
 Then `python tools/drishti.py sa_cva_py build --lake <data folder>/delta/sa_cva_py` loads the sample data and the engines compute.
 
-## 14. Coming next: engines declared in module.yaml with no JAR
+## 14. Modules from before
 
-Today a small generated JAR is still needed: it is what tells the server a Python engine exists. This will go away. A later release will let a module declare its Python engines
-in `module.yaml` alone, and the server will register them without a JAR; `tools/refresh_engines.py` and the generated Java will then not be needed. Your Python package, your
-descriptors, your tests and your kit cases stay as they are, so write modules the way this guide shows today.
+A module packed before engines could be named in `module.yaml` ships a small engine JAR (`engines: {jars: [...]}`). It still loads as it did, and the two kinds of module can
+be on together. To move one to the new form: delete its `engines/<project>/` Java project and its `pom.xml`, move each descriptor to `engines/descriptors/<id>.engine.yaml`
+and the kit cases to `tests/kit/`, write the `engines.python` rows, raise `kernel:` to `">=1.1 <2.0"` and the module's version, and run the kit. The figures do not change:
+the same Python runs through the same worker.
+
+An engine id may be shipped by one module only. When two modules that are on ship the same engine id, the engine is blocked on every node and both modules are named;
+turn one of them off and it starts.
 
 ## 15. Troubleshooting
 
 | You see | Cause | Fix |
 |---|---|---|
 | `refresh_engines.py --check` fails | a generated file differs from what the script writes (you changed an engine, contract or parameter) | run `refresh_engines.py` and commit what it writes |
+| the package is refused naming `engines.python` | a row without its descriptor or settings, a wrong `entry`, or a descriptor no row names | the message names the file; fix it and pack again |
+| an older server refuses the package (`kernel` or an unknown `engines` key) | the server's kernel API is older than 1.1 | install on a current server; keep `kernel: ">=1.1 <2.0"` |
+| the engine is BLOCKED and two modules are named | both ship the same engine id | turn one module off |
+| the engine is BLOCKED in a cluster or production from a module folder | a folder runs Python engines only on a developer node | pack it and install the `.dmod` |
+| the certificate is not used | the Python code changed since the kit ran (another digest) | run `module kit` again and ship the new certificate |
 | the engine refuses start with a `PY` message naming a library | the node's Python lacks a library of `python.host-requires` | run the `pip install` command the message prints |
 | `ModuleNotFoundError: sa_cva` in a test | the test does not put `python/` on `sys.path` | insert `modules/<id>/python` as the sample tests do |
 | `ImportError: drishti_engine_python` outside the worker | the import is not guarded | use the `try`/`except ImportError` stand-ins (section 4) |

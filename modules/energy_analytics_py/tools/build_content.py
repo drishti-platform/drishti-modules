@@ -89,7 +89,7 @@ for kd, v in K.items():
     v["examples"].setdefault(IDS[kd], v["example_id"])
 
 S = {
-    "id": "energy_analytics_py", "domain": "energy_analytics_py", "version": "0.1.0", "code": "ENAN", "category": "Energy",
+    "id": "energy_analytics_py", "domain": "energy_analytics_py", "version": "0.2.0", "kernel": ">=1.1 <2.0", "code": "ENAN", "category": "Energy",
     "title": "Energy analytics", "menu": "energy_analytics_py", "icon": "graph-up",
     "about": "Statistics on the energy_markets tables: price profile, volatility, hub correlation, price duration, mix share, load-price fit, storage band; a module written entirely in Python",
         "home_about": "The statistics computed from the energy_markets tables: freshness by table, loads and what needs you",
@@ -156,7 +156,9 @@ S = {
                           ("Versus band average (Bcf)", "sum(storage.VS_BAND_AVG_BCF)", "amount0", "Working gas minus the band average.")]}]},
 }
 
-MODULE_EXTRA = 'python:\n  version: "3.11"                                  # the least Python on the node\n  path: [python]\n  host-requires:                                   # the node\'s own Python must have these (never installed by Drishti; the PY refusal prints the command)\n    numpy: ">=2.0"\n    pandas: ">=2.2"\n    polars: ">=2.1"\n    scipy: ">=1.13"\nengines:\n  jars: [energy_analytics_py.jar]                   # the seven engines are ONE engine JAR (engines/energy_analytics_py/ builds it); each one\'s settings are engines/<id>.yaml\nfeeds:\n  refresh:                                         # the old sidecar\'s `30 6 * * *`: the kernel recomputes the seven kinds at this time\n    schedule: {at: "06:30", days: daily}\n    kinds: all\n'
+ENGINES = ("engines:                                           # no Java: each engine is a class of python/energy_analytics; its descriptor is engines/descriptors/<id>.engine.yaml, its settings engines/<id>.yaml\n  python:\n"
+           + "".join(f'    - {{id: energy-analytics-{k}, entry: "energy_analytics.engines:{c}"}}\n' for k, c in [('price-profile', 'PriceProfile'), ('price-volatility', 'PriceVolatility'), ('hub-correlation', 'HubCorrelation'), ('price-duration', 'PriceDuration'), ('mix-share', 'MixShare'), ('load-price-fit', 'LoadPriceFit'), ('storage-band', 'StorageBand')]))
+MODULE_EXTRA = 'python:\n  version: "3.11"                                  # the least Python on the node\n  path: [python]\n  host-requires:                                   # the node\'s own Python must have these (never installed by Drishti; the PY refusal prints the command)\n    numpy: ">=2.0"\n    pandas: ">=2.2"\n    polars: ">=2.1"\n    scipy: ">=1.13"\n' + ENGINES + 'feeds:\n  refresh:                                         # the old sidecar\'s `30 6 * * *`: the kernel recomputes the seven kinds at this time\n    schedule: {at: "06:30", days: daily}\n    kinds: all\n'
 
 NEEDS = ["energy-hub", "power-price", "power-load", "generation-mix", "gas-storage"]
 
@@ -169,11 +171,12 @@ if __name__ == "__main__":
     modgen.put(MODULE / "data" / "needs.yaml", "# What the module reads: kinds and contract ranges of the energy_markets module, never where they live (the site binds them).\n"
                + modgen.dump({"needs": [{"kind": k, "contract": ">=1.0 <2", "required": True} for k in NEEDS]}))
     cli_file.write_text(cli_text, encoding="utf-8")
-    mf = MODULE / "module.yaml"                                  # the engines run on the engine host: the manifest names the Python package, the engine JAR and the daily recompute
+    mf = MODULE / "module.yaml"                                  # the engines run on the engine host: the manifest names the Python package, each engine's class and the daily recompute
     text = mf.read_text(encoding="utf-8")
     text = text.replace("\ncli:", "\n" + MODULE_EXTRA + "cli:", 1) if "\npython:" not in text else text
     text = text.replace("  memory-mb: 64", "  memory-mb: 1024                                  # the worker's own limit (was the sidecar's limits.memory-mb)")
     mf.write_text(text, encoding="utf-8")
+    modgen.modlib.write_poms(S["id"], S["version"], base=MODULE)  # engines.python and no java/: no pom, not in the root pom
     import functions_doc
     functions_doc.sync(S["id"], modgen.catalogue(S, MODULE))     # the commands of the hand-written CLI, not the template's
     functions_doc.run([S["id"]], check=False)

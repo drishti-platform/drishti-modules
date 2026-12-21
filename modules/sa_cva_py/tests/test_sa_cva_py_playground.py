@@ -27,7 +27,7 @@ from sa_cva import cli, engines, explain, maths, playground  # noqa: E402
 from sa_cva.params import ParamsError, Rules  # noqa: E402
 
 RULES = Rules.load()
-DESCRIPTORS = MODULE / "engines" / "sa_cva_py" / "src" / "main" / "resources" / "META-INF" / "drishti-engine"
+DESCRIPTORS = MODULE / "engines" / "descriptors"
 
 
 class Req:
@@ -74,7 +74,7 @@ def total(rows):
 def test_the_demo_book_is_25_rows_and_5_netting_sets_from_its_one_home():
     assert len(playground.demo_book()) == 25 and sum(1 for r in playground.demo_book() if r["SENS_SOURCE"] == "HEDGE") == 8
     assert [e["NETTING_SET_ID"] for e in playground.demo_exposures()] == ["NS-A1", "NS-B1", "NS-C1", "NS-D1", "NS-X1"]
-    assert playground.book_path() == MODULE / "packs" / "sa_cva_py" / "config" / "playground-book.yaml"
+    assert playground.book_path() == MODULE / "python" / "sa_cva" / "playground-book.yaml"
 
 
 def test_the_engine_answers_the_demo_book_as_the_maths_does():
@@ -93,7 +93,7 @@ def test_the_engine_answers_the_demo_book_as_the_maths_does():
     classes = {(c["RISK_CLASS"], c["SENS_TYPE"]): round(c["CAPITAL"], 2) for c in of(rows, "CLASS")}
     assert classes == {("IR", "DELTA"): 1856.05, ("IR", "VEGA"): 14022.84, ("FX", "DELTA"): 16552.72, ("FX", "VEGA"): 25044.96, ("CCS", "DELTA"): 2221.59}
     assert [c.capital for c in sa.classes] == [c["CAPITAL"] for c in of(rows, "CLASS")]
-    assert t["source"] == "sa_cva_py 0.1.1: demo book CVA-DEMO" and t["PARAMS_VERSION"] == RULES.version
+    assert t["source"] == "sa_cva_py 0.2.0: demo book CVA-DEMO" and t["PARAMS_VERSION"] == RULES.version
 
 
 def test_the_bacva_beside_it_and_the_ratio():
@@ -191,7 +191,7 @@ def test_an_edited_book_is_computed_on_the_engine_and_the_cap_bites():
     assert chf["CAPPED"] is True and chf["S_B"] == chf["K_B"] and total(rows)["BUCKETS_CAPPED"] == 5
     assert round(chf["WS"], 2) == 11060.0 and round(chf["K_B"], 2) == 9293.84 and round(total(rows)["CAPITAL"], 2) == 68148.39
     assert total(rows)["CAPITAL"] == maths.sa_cva(playground.sens_of_book(book, RULES), RULES).capital
-    assert len(of(rows, "ROW")) == 26 and total(rows)["source"] == "sa_cva_py 0.1.1: the rows given"
+    assert len(of(rows, "ROW")) == 26 and total(rows)["source"] == "sa_cva_py 0.2.0: the rows given"
 
 
 def test_a_what_if_changes_the_parameter_and_says_so():
@@ -220,7 +220,7 @@ def test_one_netting_set_is_loaded_from_the_lake(tmp_path):
         return res.tables["sacva-book"].to_pylist()
     book = ask({"cva-sensitivities": lake}, **{"netting-set": "NS-1", "as-of": "2026-12-04"})
     assert [(r["ROW_NO"], r["SENS_SOURCE"], r["SENSITIVITY"]) for r in book] == [(1, "CVA", 1000.0), (2, "HEDGE", 500.0)]
-    assert {r["business_date"] for r in book} == {"2026-12-04"} and book[0]["source"] == "sa_cva_py 0.1.1: netting set NS-1 of 2026-12-04 from the lake"
+    assert {r["business_date"] for r in book} == {"2026-12-04"} and book[0]["source"] == "sa_cva_py 0.2.0: netting set NS-1 of 2026-12-04 from the lake"
     given = [{playground.field(k): r[k] for k in playground.BOOK_FIELDS if r[k] is not None} for r in book]    # as the page sends the grid back
     rows, _ = play(**{"book-from": "given", "book": given, "as-of": "2026-12-04"})
     assert [r["SENSITIVITY"] for r in of(rows, "ROW")] == [1000.0, 500.0] and total(rows)["business_date"] == "2026-12-04"

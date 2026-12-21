@@ -6,7 +6,7 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-# engines/energy-analytics-hub-correlation.yaml: the host's settings of this engine, read while the module is on (the engine JAR the module ships is in this folder; a site's
+# engines/energy-analytics-hub-correlation.yaml: the host's settings of this engine, read while the module is on (its descriptor is in descriptors/; a site's
 # config/engines/energy-analytics-hub-correlation.yaml sits above it). The output is stored as the kind hub-correlation of the module.
 drishti:
   engines:

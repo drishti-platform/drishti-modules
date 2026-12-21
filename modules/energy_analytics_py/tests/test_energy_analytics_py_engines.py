@@ -37,17 +37,15 @@ def test_every_engine_equals_the_registry():
         assert (e.__doc__ or "").strip(), f"{e.__name__} has no description"
 
 
-def test_the_engines_are_the_jar_the_manifest_ships_and_not_python_engines():
+def test_the_manifest_names_each_engine_with_its_class_and_the_module_holds_no_java():
     m = yaml.safe_load((HERE.parent / "module.yaml").read_text(encoding="utf-8"))
-    assert "engines" not in m["python"] and "pool" not in m["python"]            # the old form (removed in i14) is not used: the engines are one JAR
-    assert m["engines"] == {"jars": ["energy_analytics_py.jar"]}
+    assert "engines" not in m["python"] and "pool" not in m["python"]            # the old form (removed in i14) is not used
     kinds = m["provides"]["kinds"]["energy_analytics_py"]
     assert kinds == [e.kind for e in engines.ENGINES]
     ids = [f"energy-analytics-{e.kind}" for e in engines.ENGINES]
     assert all((HERE.parent / "engines" / f"{i}.yaml").is_file() for i in ids)     # each engine's settings: engines/<id>.yaml
-    java = HERE.parent / "engines" / "energy_analytics_py" / "src" / "main" / "java"
-    named = sorted(x for f in java.rglob("*Engine.java") for x in __import__("re").findall(r'"python:energy_analytics\.engines:(\w+)"', f.read_text(encoding="utf-8")))
-    assert named == sorted(e.__name__ for e in engines.ENGINES)                   # the classes the JAR runs are the seven the manifest used to list
+    assert m["engines"] == {"python": [{"id": i, "entry": f"energy_analytics.engines:{e.__name__}"} for i, e in zip(ids, engines.ENGINES)]}
+    assert [p for p in HERE.parent.rglob("*") if p.suffix in (".java", ".jar", ".class") or p.name == "pom.xml"] == []
 
 
 def test_the_generator_reads_the_same_engines():

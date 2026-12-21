@@ -6,9 +6,9 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""SAMPLE. The engines and their build: the literals each engine carries equal the module's contracts and functions, the generated build (descriptors, one line of Java
-each, the package index with the parameter file, the host's settings samples) is what tools/refresh_engines.py writes, the worked examples in the docstrings hold, and
-the host's table files (Arrow files) are read like the kernel pool's streams."""
+"""SAMPLE. The engines and their build: the literals each engine carries equal the module's contracts and functions, the generated files (descriptors and the host's
+settings) are what tools/refresh_engines.py writes, module.yaml names each engine with its class and the module holds no Java, the worked examples in the
+docstrings hold, and the host's table files (Arrow files) are read like the kernel pool's streams."""
 from __future__ import annotations
 
 import importlib.util
@@ -38,7 +38,6 @@ def load_tool(name: str, path: Path):
 
 refresh_engines = load_tool("sa_cva_py_refresh_engines", MODULE / "tools" / "refresh_engines.py")
 PACK = MODULE / "packs" / "sa_cva_py"
-RESOURCES = MODULE / "engines" / "sa_cva_py" / "src" / "main" / "resources"
 RULES = Rules.load()
 
 
@@ -64,23 +63,20 @@ def test_the_generated_build_is_what_the_script_writes():
     assert refresh_engines.main(["--check"]) == 0
 
 
-def test_one_descriptor_class_and_service_line_per_engine():
-    services = (RESOURCES / "META-INF" / "services" / "com.ash.drishtiplatform.api.engine.Engine").read_text().split()
-    assert len(services) == len(engines.ENGINES) == 2
+def test_one_descriptor_and_one_manifest_row_per_engine_and_no_java():
+    rows = yaml.safe_load((MODULE / "module.yaml").read_text(encoding="utf-8"))["engines"]["python"]
+    assert len(rows) == len(engines.ENGINES) == 2
     for e in engines.ENGINES:
         eid = refresh_engines.engine_id(e.kind)
-        d = yaml.safe_load((RESOURCES / "META-INF" / "drishti-engine" / f"{eid}.engine.yaml").read_text())
+        d = yaml.safe_load((MODULE / "engines" / "descriptors" / f"{eid}.engine.yaml").read_text())
         assert d["id"] == eid and list(d["outputs"]) == [e.kind, e.playground, e.book] and "worker" not in d and set(d["inputs"]) == set(e.reads)
         assert [c["name"] for c in d["outputs"][e.kind]["columns"]] == [n for n, _ in OUTPUTS[e.kind]]
-        src = (MODULE / "engines" / "sa_cva_py" / "src" / "main" / "java" / "com/ash/drishtiplatform/modules/sacvapy/engines" / f"{refresh_engines.class_name(e.kind)}.java").read_text()
-        assert f'"python:sa_cva.engines:{e.__name__}"' in src and "extends WorkerEngine" in src
-        assert f"{refresh_engines.PACKAGE}.{refresh_engines.class_name(e.kind)}" in services
+        assert {"id": eid, "entry": f"sa_cva.engines:{e.__name__}"} in rows
+    assert [p for p in MODULE.rglob("*") if p.suffix in (".java", ".jar", ".class") or p.name == "pom.xml"] == []
 
 
-def test_the_package_index_lists_every_python_file_and_the_parameter_file():
-    listed = (RESOURCES / "engine-code" / "index.txt").read_text().split()
-    on_disk = sorted(p.relative_to(MODULE / "python").as_posix() for p in (MODULE / "python" / "sa_cva").rglob("*.py"))
-    assert listed == sorted(on_disk + ["sa_cva/sacva-parameters.yaml", "sa_cva/playground-book.yaml"])
+def test_the_parameter_file_and_the_demo_book_are_in_the_package():
+    assert (MODULE / "python" / "sa_cva" / "sacva-parameters.yaml").is_file() and (MODULE / "python" / "sa_cva" / "playground-book.yaml").is_file()
 
 
 def test_the_worked_examples_hold():

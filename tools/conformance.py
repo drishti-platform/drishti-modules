@@ -61,11 +61,33 @@ def server_version(home: Path) -> list[str]:
 
 def packing_project(module: Path) -> Path:
     """The project of a module that packs it: the Java project of a Java module, the engine project of a module with its own engines (engines/<id>/pom.xml),
-    else the module. The package goes to its ``target/dmod``, and the framework offers the packages beside it to the checked module."""
+    else the module (an all-Python module has no pom: the server's own pack and verify commands check it). The package goes to its ``target/dmod``, and the framework offers the packages beside it to the checked module."""
     for own in (module / "java" / module.name, module / "engines" / module.name):
         if (own / "pom.xml").is_file():
             return own
     return module
+
+
+def server_jar(home: Path) -> Path:
+    jars = sorted((home / "lib").glob("drishti-server*-exec.jar"))
+    if len(jars) != 1:
+        raise SystemExit(f"{home / 'lib'} must hold one drishti-server exec jar (found {len(jars)})")
+    return jars[0]
+
+
+def server_checks(home: Path, folder: Path, out: Path, required: list[Path], env: dict) -> str:
+    """Packs an all-Python module with the server's own command and runs the package rules and the conformance checks on the package: the same two
+    steps a module's pom runs, with no Maven and no compiler."""
+    java = [str(Path(env["JAVA_HOME"]) / "bin" / "java"), "-jar", str(server_jar(home)), "module"]
+    out.mkdir(parents=True, exist_ok=True)
+    packed = subprocess.run([*java, "pack", str(folder), "--out", str(out)], env=env, capture_output=True, text=True, check=False)
+    text = packed.stdout + packed.stderr
+    mine = sorted(out.glob(f"{folder.name}-*.dmod"))
+    if packed.returncode != 0 or not mine:
+        return text + "\nrefused: the module did not pack"
+    withs = [x for p in required for x in ("--with", str(p))]
+    done = subprocess.run([*java, "verify", str(mine[-1]), "--conformance", *withs], env=env, capture_output=True, text=True, check=False)
+    return text + done.stdout + done.stderr + ("" if done.returncode == 0 else "\nrefused: the checks failed")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -102,11 +124,16 @@ def main(argv: list[str] | None = None) -> int:
             if r in packages:
                 (build / "target" / "dmod").mkdir(parents=True, exist_ok=True)
                 shutil.copy2(packages[r], build / "target" / "dmod" / packages[r].name)
-        done = subprocess.run(["mvn", "-B", "-ntp", "-T", "1", "-s", str(home / "sdk" / "settings.xml"), "-f", "pom.xml", "verify",
-                               f"-Ddrishti.home={home}", *server_version(home)], cwd=folder, env=env, capture_output=True, text=True, check=False)
-        text = done.stdout + done.stderr
-        checks = re.findall(r"^(?:\[INFO\] )?(C\d+ .*: (?:passed|failed).*)$", text, re.M)
-        ok = done.returncode == 0 and "BUILD SUCCESS" in text
+        if not (folder / "pom.xml").is_file():                          # an all-Python module (engines.python, no java/): no Maven step, the server's own commands
+            text = server_checks(home, folder, build / "target" / "dmod", [packages[r] for r in requires(REPO / "modules" / m) if r in packages], env)
+            checks = re.findall(r"^(C\d+ .*: (?:passed|failed).*)$", text, re.M)
+            ok = "conformance checks passed" in text and "refused" not in text
+        else:
+            done = subprocess.run(["mvn", "-B", "-ntp", "-T", "1", "-s", str(home / "sdk" / "settings.xml"), "-f", "pom.xml", "verify",
+                                   f"-Ddrishti.home={home}", *server_version(home)], cwd=folder, env=env, capture_output=True, text=True, check=False)
+            text = done.stdout + done.stderr
+            checks = re.findall(r"^(?:\[INFO\] )?(C\d+ .*: (?:passed|failed).*)$", text, re.M)
+            ok = done.returncode == 0 and "BUILD SUCCESS" in text
         print(f"{m}: {'passed' if ok else 'FAILED'} ({len([c for c in checks if 'passed' in c])} checks passed)")
         if not ok:
             failed.append(m)

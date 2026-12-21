@@ -17,7 +17,7 @@
 **Domain folder:** `energy_analytics_py`. **Lake tables:** `energy_analytics_py.price-profile`, `energy_analytics_py.price-volatility`,
 `energy_analytics_py.hub-correlation`, `energy_analytics_py.price-duration`, `energy_analytics_py.mix-share`, `energy_analytics_py.load-price-fit`,
 `energy_analytics_py.storage-band`. Presence: R required, O optional. System columns on every table: `business_date` (the day the run was made for),
-`source` (`energy_analytics_py 0.1.0`) and `loaded_at`.
+`source` (`energy_analytics_py 0.2.0`) and `loaded_at`.
 
 **Every row explains itself.** `METHOD` states the statistic and its constants in words; `INPUTS` names the energy_markets tables, the price type and
 the dates and row counts the figure was computed from. Both are required on every row of every kind. These are **statistics on supplied data**: nothing
@@ -185,7 +185,7 @@ Drishti Lake Python loader; the pack's delta connector `energy_analytics_py_stor
 (`price-volatility`):
 
 ```json
-{"VOL_ID":"PVL-AESO-POOL-20261206-DAY_AHEAD","HUB_ID":"EHUB-AESO-POOL","PRICE_TYPE":"DAY_AHEAD","WINDOW_DAYS":30,"WINDOW_FROM":"2026-11-23","WINDOW_TO":"2026-12-06","OBSERVATIONS":13,"DAILY_VOLATILITY":0.083405,"VOLATILITY":1.593443,"ANNUALISATION_DAYS":365,"MEAN_LOG_CHANGE":-0.000709,"METHOD":"daily average of the hourly DAY_AHEAD prices (polars); ...","INPUTS":"energy.power-price DAY_AHEAD 2026-11-23..2026-12-06 (2352 rows)","business_date":"2026-12-06","source":"energy_analytics_py 0.1.0"}
+{"VOL_ID":"PVL-AESO-POOL-20261206-DAY_AHEAD","HUB_ID":"EHUB-AESO-POOL","PRICE_TYPE":"DAY_AHEAD","WINDOW_DAYS":30,"WINDOW_FROM":"2026-11-23","WINDOW_TO":"2026-12-06","OBSERVATIONS":13,"DAILY_VOLATILITY":0.083405,"VOLATILITY":1.593443,"ANNUALISATION_DAYS":365,"MEAN_LOG_CHANGE":-0.000709,"METHOD":"daily average of the hourly DAY_AHEAD prices (polars); ...","INPUTS":"energy.power-price DAY_AHEAD 2026-11-23..2026-12-06 (2352 rows)","business_date":"2026-12-06","source":"energy_analytics_py 0.2.0"}
 ```
 
 The sample data is synthetic (energy_markets' generator), so the statistics describe invented figures; the volatility of a synthetic series is high

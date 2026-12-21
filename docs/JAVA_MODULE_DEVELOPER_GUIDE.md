@@ -261,8 +261,8 @@ An engine project is a plain Maven jar whose only compile dependencies are the h
 ```
 
 Import the engine API's BOM in `dependencyManagement` for the version, build with JDK 25, and keep the build on your own Maven repository folder
-(`-Dmaven.repo.local=<folder>`). In a module repository the same project sits at `modules/<id>/engines/<project>/pom.xml`, as the Python sample's generated project does
-([Python guide, section 6](PYTHON_MODULE_DEVELOPER_GUIDE.md#6-the-generated-engine-jar)).
+(`-Dmaven.repo.local=<folder>`). In a module repository the same project sits at `modules/<id>/engines/<project>/pom.xml` (a Python module needs none: its engines are named in `module.yaml`,
+[Python guide, section 5](PYTHON_MODULE_DEVELOPER_GUIDE.md#5-declare-engines-and-kinds)).
 
 ## 7. Test with the kit
 

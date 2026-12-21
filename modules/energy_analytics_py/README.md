@@ -2,7 +2,7 @@
 module: energy_analytics_py
 title: Energy analytics
 domain: energy
-version: 0.1.0
+version: 0.2.0
 summary: Statistics on the energy_markets tables (profile, volatility, correlation, duration, mix, load fit, storage band), written entirely in Python
 ---
 <!--
@@ -33,16 +33,14 @@ types (`string`, `int64`, `float64`, `bool`), built by `table_of`; pyarrow is re
 
 ## The engines on the worker shell
 
-The seven analytics are **engines** of the platform's one engine host: `engines/energy_analytics_py/` is the Maven project of one engine JAR (`energy_analytics_py-engines`) that holds seven
-descriptors, seven generated classes (`class <Id>Engine extends WorkerEngine`, one line of Java each) and this module's Python package under
-`engine-code/`; the shell (`drishti-engines`, `engines-worker`) runs the Python classes of `energy_analytics.engines` as they are. Install is the engine
-host's, with the module: the JAR in the module's `engines/` folder is installed while the module is on, and the settings of each engine are `engines/<id>.yaml` (a site's `config/engines/<id>.yaml` sits above them). Everything under `engines/` except the
-Maven files and the kit cases is written by `python modules/energy_analytics_py/tools/refresh_engines.py` from the Python package and the kind contracts
+The seven analytics are **engines** of the platform's one engine host, with **no Java**: `module.yaml` names each one with its class (`engines.python`), and the
+shell (`engines-worker`) runs the Python classes of `energy_analytics.engines` as they are. The engines are hosted while the module is on; each one's descriptor is
+`engines/descriptors/<id>.engine.yaml` and its settings `engines/<id>.yaml` (a site's `config/engines/<id>.yaml` sits above them). Both are written by `python modules/energy_analytics_py/tools/refresh_engines.py` from the Python package and the kind contracts
 (`--check` fails when it is stale; a test runs it). The engines hand the host the columns of their contract in order, with the host's carriers (dates as
-ISO text). `mvn -f modules/energy_analytics_py/engines/energy_analytics_py/pom.xml verify` runs the engine kit on the packaged JAR over a real worker: the price-profile engine
-answers a hand-worked day of hourly prices 1 to 24 (mean 12.5, on-peak 14.5, off-peak 8.5). `module.yaml` names the JAR (`engines: {jars: [energy_analytics_py.jar]}`) and its
-`python:` section keeps the version, the package path and `host-requires`; the old pool route (`python.engines`) is no longer used. The build copies the JAR to `engines/energy_analytics_py.jar` for a
-run from source (git-ignored); the packer places it in the package.
+ISO text). `module kit` runs the engine kit on the module or its package over a real worker (cases in `tests/kit/`): the price-profile engine answers a
+hand-worked day of hourly prices 1 to 24 (mean 12.5, on-peak 14.5, off-peak 8.5). The `python:` section of `module.yaml` keeps the version, the package path and
+`host-requires`; the old pool route (`python.engines`) is no longer used. The module has no pom: the server's own `module pack` packs it, and it needs a server whose
+kernel API is 1.1 or later.
 
 ## What it is
 
@@ -54,7 +52,7 @@ or learn, and each row says how it was computed (`METHOD`) and from what (`INPUT
 | Part | Content | State |
 |---|---|---|
 | Python engines | package `python/energy_analytics` (polars, numpy, pandas, scipy), seven engines on the engine host's worker shell; `python -m energy_analytics check\|explain\|kinds` | built |
-| Python manifest part | `python:` of `module.yaml`: version, path, `host-requires` (numpy, pandas, polars, scipy); `engines.jars` names the one engine JAR; `resources.memory-mb` | built |
+| Python manifest part | `python:` of `module.yaml`: version, path, `host-requires` (numpy, pandas, polars, scipy); `engines.python` names each engine with its class; `resources.memory-mb` | built |
 | Pack and kinds | pack `energy_analytics_py`, domain `energy_analytics_py`: `price-profile`, `price-volatility`, `hub-correlation`, `price-duration`, `mix-share`, `load-price-fit`, `storage-band` | built |
 | Contracts and Sutras | one contract and one record page per kind | built |
 | Mnemonics | `PPROF`, `PVOL`, `HCORR`, `PDUR`, `MIXSH`, `LPFIT`, `SBAND` | built |
