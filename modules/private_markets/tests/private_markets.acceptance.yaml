@@ -9,4 +9,4 @@
 
 acceptance:
   checks:
-    - {name: private_markets is loaded, get: /api/v1/modules/private_markets, via: server}
+    - {name: private_markets is loaded, get: /modules/private_markets/commands}

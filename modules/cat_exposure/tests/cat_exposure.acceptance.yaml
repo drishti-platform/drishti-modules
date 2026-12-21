@@ -9,4 +9,4 @@
 
 acceptance:
   checks:
-    - {name: cat_exposure is loaded, get: /api/v1/modules/cat_exposure, via: server}
+    - {name: cat_exposure is loaded, get: /modules/cat_exposure/commands}

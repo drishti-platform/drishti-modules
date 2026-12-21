@@ -356,7 +356,8 @@ def about(S: dict) -> str:
 
 
 def acceptance(S: dict) -> str:
-    chk = [{"name": f"{S['id']} is loaded", "get": f"/api/v1/modules/{S['id']}", "via": "server"}] + list(S.get("acceptance", []))
+    # "is loaded": the console's page of the module's commands (signed in; 404 when the module is not loaded or not the person's): a route that exists
+    chk = [{"name": f"{S['id']} is loaded", "get": f"/modules/{S['id']}/commands"}] + list(S.get("acceptance", []))
     return HEADER + dump({"acceptance": {"checks": chk}})
 
 

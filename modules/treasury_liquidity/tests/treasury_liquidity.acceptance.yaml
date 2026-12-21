@@ -9,4 +9,4 @@
 
 acceptance:
   checks:
-    - {name: treasury_liquidity is loaded, get: /api/v1/modules/treasury_liquidity, via: server}
+    - {name: treasury_liquidity is loaded, get: /modules/treasury_liquidity/commands}

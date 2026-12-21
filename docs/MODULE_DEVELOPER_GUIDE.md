@@ -603,7 +603,7 @@ The acceptance file (what this repository's modules ship, which proves only that
 ```yaml
 acceptance:
   checks:
-    - {name: book_library is loaded, get: /api/v1/modules/book_library, via: server}
+    - {name: book_library is loaded, get: /modules/book_library/commands}
 ```
 
 A fuller check names a word and a figure: `open: ["/go?q=LIBBK%20BK-00001"]`, `get: <endpoint>`, `expect: [{label: ..., field: ..., equals: ...}]` (the format Banking's acceptance file uses).

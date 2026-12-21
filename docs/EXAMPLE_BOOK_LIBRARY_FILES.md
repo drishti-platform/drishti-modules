@@ -1575,7 +1575,7 @@ materialize: on-load
 
 acceptance:
   checks:
-    - {name: book_library is loaded, get: /api/v1/modules/book_library, via: server}
+    - {name: book_library is loaded, get: /modules/book_library/commands}
 ```
 
 ## `tools/build_content.py`

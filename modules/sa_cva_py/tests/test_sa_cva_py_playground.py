@@ -384,7 +384,7 @@ def test_the_acceptance_check_reads_the_total_of_the_demo_book():
     assert check["get"] == "/m/sa_cva_py/api/sa-cva-sacva/outputs/sacva-playground?book-from=demo" and "via" not in check   # the console, signed in
     assert ("GET", "/sa-cva-sacva/outputs/{output}") in {tuple(e.split()) for e in PLUGIN["api"]["proxy"]}
     loaded = next(c for c in doc["acceptance"]["checks"] if c["name"].endswith("is loaded"))
-    assert loaded["get"] == "/m/sa_cva_py/play" and "via" not in loaded                          # a page of the module: /api/v1/modules/<id> is no route
+    assert loaded["get"] == "/modules/sa_cva_py/commands" and "via" not in loaded              # the console page of its commands: /api/v1/modules/<id> is no route
     rows, _ = play(**{"book-from": "demo"})
     names = [n for n, _ in playground.SACVA_COLUMNS]                    # the host's rows are lists in the order of the columns
     want = {w["label"]: (w["field"], w["equals"]) for w in check["expect"]}

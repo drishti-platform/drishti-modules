@@ -1298,7 +1298,7 @@ keys: { F9: raw }
 ''',
     'tests/supply_chain.acceptance.yaml': '''acceptance:
   checks:
-    - {name: supply_chain is loaded, get: /api/v1/modules/supply_chain, via: server}
+    - {name: supply_chain is loaded, get: /modules/supply_chain/commands}
 ''',
 }}
 

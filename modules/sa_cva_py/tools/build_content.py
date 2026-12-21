@@ -138,9 +138,6 @@ if __name__ == "__main__":
         text = text.replace("\ncli:", f"\nengines:{ENGINES_NOTE}\n  python:\n{rows}cli:", 1)
     mf.write_text(text, encoding="utf-8")
     modgen.modlib.write_poms(S["id"], S["version"], base=MODULE)  # engines.python and no java/: no pom, not in the root pom
-    acc = MODULE / "tests" / f"{S['id']}.acceptance.yaml"            # "is loaded" through the console (a page of the module, signed in), not the
-    loaded = f"get: /api/v1/modules/{S['id']}, via: server"      # server's /api/v1/modules/<id> (no such route; and no token there)
-    acc.write_text(acc.read_text(encoding="utf-8").replace(loaded, f"get: /m/{S['id']}/play"), encoding="utf-8")
     import functions_doc
     functions_doc.sync(S["id"], modgen.catalogue(S, MODULE))
     functions_doc.run([S["id"]], check=False)

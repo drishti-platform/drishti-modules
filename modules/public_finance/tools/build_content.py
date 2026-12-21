@@ -1086,7 +1086,7 @@ keys: { F9: raw }
 ''',
     'tests/public_finance.acceptance.yaml': '''acceptance:
   checks:
-    - {name: public_finance is loaded, get: /api/v1/modules/public_finance, via: server}
+    - {name: public_finance is loaded, get: /modules/public_finance/commands}
 ''',
 }}
 

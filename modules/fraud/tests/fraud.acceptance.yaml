@@ -9,4 +9,4 @@
 
 acceptance:
   checks:
-    - {name: fraud is loaded, get: /api/v1/modules/fraud, via: server}
+    - {name: fraud is loaded, get: /modules/fraud/commands}

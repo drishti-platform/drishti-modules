@@ -9,4 +9,4 @@
 
 acceptance:
   checks:
-    - {name: insurance is loaded, get: /api/v1/modules/insurance, via: server}
+    - {name: insurance is loaded, get: /modules/insurance/commands}

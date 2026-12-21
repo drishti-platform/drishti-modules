@@ -434,7 +434,7 @@ are in [section 7](MODULE_DEVELOPER_GUIDE.md#7-ui) of the Module Developer Guide
 ```yaml
 acceptance:
   checks:
-    - {name: sa_cva_py is loaded, get: /m/sa_cva_py/play}
+    - {name: sa_cva_py is loaded, get: /modules/sa_cva_py/commands}
     - name: SA-CVA Playground demo book
       get: /m/sa_cva_py/api/sa-cva-sacva/outputs/sacva-playground?book-from=demo
       expect:
