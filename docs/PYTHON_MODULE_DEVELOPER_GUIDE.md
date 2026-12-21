@@ -453,7 +453,8 @@ python3 tools/drishti.py doctor --acceptance
 python modules/sa_cva_py/tools/refresh_engines.py --check
 # 2. unit tests, no server
 python -m pytest modules/sa_cva_py
-# 3. pack the module (no Maven, no compiler)
+# 3. pack the module (no Maven, no compiler); the server's commands need the install folder named
+export DRISHTI_HOME=<home>
 java -jar <home>/lib/drishti-server-<version>-exec.jar module pack modules/sa_cva_py --out dist
 # 4. the engine kit on the package, then the package rules and the 18 checks
 java -jar <home>/lib/drishti-server-<version>-exec.jar module kit dist/sa_cva_py-0.2.0.dmod --cases modules/sa_cva_py/tests/kit
