@@ -12,6 +12,8 @@
 
 **Start here: [Module Developer Guide](docs/MODULE_DEVELOPER_GUIDE.md)** (create, check and deploy a module; [one-page quickstart](docs/QUICKSTART.md); worked example in [examples/book_library](examples/book_library/)).
 
+By language: [Python](docs/PYTHON_MODULE_DEVELOPER_GUIDE.md) · [Java](docs/JAVA_MODULE_DEVELOPER_GUIDE.md) · [Rust](docs/RUST_MODULE_DEVELOPER_GUIDE.md) (planned: the intended design only).
+
 The first-party **modules** (`.dmod`) of the Drishti platform: content for a domain (data kinds and contracts, source mappings,
 lenses, homes, BI models and reports, glossary, console parts, and where needed a thin server part) that more than one application,
 or the Drishti Shell alone, can use.
@@ -62,7 +64,7 @@ drishti-modules/
   README.md  LICENSE  catalogue.yaml  sdk.pin  pom.xml  pytest.ini     the index, the pinned SDK version, the root parent pom, the one pytest configuration
   modules/<id>/                                                          one folder per module: the standard tree above, in full in docs/MODULE_STANDARD.md
   examples/book_library/                                                 the worked example of the Module Developer Guide
-  docs/                  MODULE_STANDARD.md  MODULE_DEVELOPER_GUIDE.md  QUICKSTART.md  DATA_CONVENTIONS.md  EXAMPLE_BOOK_LIBRARY_FILES.md  bring-your-data/
+  docs/                  MODULE_STANDARD.md  MODULE_DEVELOPER_GUIDE.md  PYTHON_/JAVA_/RUST_MODULE_DEVELOPER_GUIDE.md  QUICKSTART.md  DATA_CONVENTIONS.md  EXAMPLE_BOOK_LIBRARY_FILES.md  bring-your-data/
   tools/                 the generators (modgen*, docgen_fin, calcjava, functions_doc, modlib), the layout guard and the other guards, rename_ids.py
 ```
 

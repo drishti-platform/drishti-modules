@@ -24,6 +24,14 @@ Contents: 1 What a module is · 2 Prepare your environment · 3 Naming · 4 Crea
 9 Pure-Python modules · 10 Documents every module needs · 11 Build, pack and check · 12 Deploy into an install · 13 Test · 14 Release ·
 15 Troubleshooting · 16 Worked example: `book_library`.
 
+**Choose your language.** The rules in this guide apply to every module. The logic of a module is written in one of:
+
+| Language | Guide | Status |
+|---|---|---|
+| Python | [Python Module Developer Guide](PYTHON_MODULE_DEVELOPER_GUIDE.md) | available |
+| Java | [Java Module Developer Guide](JAVA_MODULE_DEVELOPER_GUIDE.md) | available |
+| Rust | [Rust Module Developer Guide](RUST_MODULE_DEVELOPER_GUIDE.md) | planned: the intended design only |
+
 Ten-step short form: [QUICKSTART.md](QUICKSTART.md). The files of the example, complete: [EXAMPLE_BOOK_LIBRARY_FILES.md](EXAMPLE_BOOK_LIBRARY_FILES.md) and
 `examples/book_library/`.
 
@@ -355,6 +363,8 @@ to the module). The kernel reads `functions: functions.yaml` (the file form) and
 ---
 
 ## 9. Pure-Python modules
+
+> The step-by-step guide for Python modules, with the `sa_cva_py` sample built end to end, is the [Python Module Developer Guide](PYTHON_MODULE_DEVELOPER_GUIDE.md). This section is the reference of the manifest's `python:` part.
 
 ### 9.1 The engine pattern (`energy_analytics_py`)
 
