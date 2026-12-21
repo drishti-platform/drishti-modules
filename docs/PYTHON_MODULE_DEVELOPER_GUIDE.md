@@ -469,7 +469,7 @@ A module folder (not a package) runs its Python engines only on a single develop
 node take the `.dmod`. To try the module on a free port with its own data folder:
 
 ```bash
-python3 tools/drishti.py module run dist/sa_cva_py-0.2.0.dmod --port 18600 --dir <folder>
+python3 <home>/tools/drishti.py module run dist/sa_cva_py-0.2.0.dmod --port 18600 --dir <folder>   # tools/drishti.py is the Drishti checkout's or install's
 ```
 
 Enabling the module, the application's modules list, loading its data and verifying in the console are in [section 12](MODULE_DEVELOPER_GUIDE.md#12-deploy-into-an-install).

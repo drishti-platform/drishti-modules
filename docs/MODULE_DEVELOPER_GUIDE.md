@@ -596,7 +596,7 @@ delta connector as shipped. On a running install the load is also Admin, Data lo
 | **Python package** | the worker's numbers by hand, the envelope, one end-to-end run | `python -m pytest` in the module's `python/` folder (pytest.ini: `testpaths = tests`); stdlib plus the libraries the module names |
 | **Package and conformance** | manifest, hash list, V1 to V8, C1 to C18 | `mvn verify` or `tools/conformance.py` (section 11) |
 | **Acceptance yaml** | the module is loaded; a word opens; a figure equals a golden figure | `tests/<id>.acceptance.yaml`, asked by `drishti.py doctor --acceptance` on a running install |
-| **Dev loop** | the kernel with this module only, on a free port, a data folder of its own | `python3 tools/drishti.py module run dist/<id>-<version>.dmod --port 18600 --dir <folder>` (`--dry-run` prints the command) |
+| **Dev loop** | the kernel with this module only, on a free port, a data folder of its own | `python3 <home>/tools/drishti.py module run dist/<id>-<version>.dmod --port 18600 --dir <folder>` (`--dry-run` prints the command) |
 
 The acceptance file (what this repository's modules ship, which proves only that the module loaded):
 
