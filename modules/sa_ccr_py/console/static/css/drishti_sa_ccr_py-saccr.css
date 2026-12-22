@@ -1,0 +1,65 @@
+/*
+ * Project Drishti · Any data. Any domain. One grammar.
+ *
+ * Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+ * All rights reserved.
+ *
+ * PROPRIETARY AND CONFIDENTIAL.
+ *
+ * See the LICENSE file in the root of this repository for the full terms.
+ */
+/* The SA-CCR page's layout, phone first: one column of cards; wider screens put them side by side. The theme's tokens only (every colour a
+   var(--d-...)), so each Drishti theme draws it. */
+.saccr { display: flex; flex-direction: column; gap: 0.75rem; padding: 0.5rem 0.75rem 1.5rem; }
+.saccr .drishti-card { background: var(--d-surface); border: 1px solid var(--d-border); border-radius: var(--d-radius); padding: 0.6rem 0.8rem; }
+.saccr-crumb { margin: -0.4rem 0 0; color: var(--d-muted); font-size: 0.85em; }
+.saccr-tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--d-border); overflow-x: auto; }
+.saccr-tab { background: none; border: 0; border-bottom: 2px solid transparent; color: var(--d-muted); padding: 0.45rem 0.9rem; font-weight: 600; white-space: nowrap; }
+.saccr-tab[aria-selected="true"] { color: var(--d-ink); border-bottom-color: var(--d-accent); }
+.saccr-status { margin: 0; color: var(--d-muted); font-size: 0.8em; }
+.saccr-error { margin: 0; padding: 0.4rem 0.7rem; border-radius: var(--d-radius-control); background: var(--d-bad-tint); color: var(--d-bad); font-weight: 600; }
+.saccr-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.saccr-big { margin: 0.1rem 0 0.5rem; color: var(--d-ink); font-family: var(--d-font-mono); font-size: 2em; font-weight: 700; }
+.saccr-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.saccr-three > div, .saccr-tile { display: flex; flex-direction: column; gap: 0.1rem; }
+.saccr-k { color: var(--d-muted); font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.03em; }
+.saccr-v { color: var(--d-ink); font-family: var(--d-font-mono); font-size: 1.1em; font-weight: 700; }
+.saccr-s { color: var(--d-muted); font-size: 0.8em; min-height: 1.1em; }
+.saccr-rule { margin: 0.6rem 0 0; color: var(--d-muted); font-size: 0.85em; }
+.saccr-note { margin: 0.3rem 0; color: var(--d-muted); font-size: 0.85em; }
+.saccr-chart { min-height: 13rem; }
+.saccr-chart-low { min-height: 9rem; }
+.saccr-list { list-style: none; margin: 0 0 0.5rem; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.saccr-row { display: grid; grid-template-columns: 1fr auto auto; gap: 0.6rem; align-items: center; width: 100%; padding: 0.5rem 0.6rem; min-height: 2.75rem;
+  background: var(--d-surface-2); color: var(--d-ink); border: 1px solid var(--d-border); border-radius: var(--d-radius-control); text-align: left; }
+.saccr-row:hover, .saccr-row:focus-visible { border-color: var(--d-accent); }
+.saccr-row-flag { color: var(--d-muted); font-size: 0.8em; }
+.saccr-row-v { font-family: var(--d-font-mono); font-weight: 700; }
+.saccr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem; }
+.saccr-field { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--d-muted); font-size: 0.85em; }
+.saccr-field input { background: var(--d-bg); color: var(--d-ink); border: 1px solid var(--d-border); border-radius: var(--d-radius-control); padding: 0.2rem 0.4rem; }
+.saccr-terms { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; margin: 0.4rem 0 0; font-size: 0.9em; }
+.saccr-terms dt { color: var(--d-muted); font-weight: 400; }
+.saccr-terms dd { margin: 0; color: var(--d-ink); font-family: var(--d-font-mono); }
+.saccr-ladder { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.saccr-step { padding: 0.45rem 0.7rem; border: 1px solid var(--d-border); border-left: 4px solid var(--d-accent); border-radius: var(--d-radius); background: var(--d-surface-2); }
+.saccr-step-h { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 0.2rem; font-size: 0.95em; font-weight: 700; color: var(--d-ink); }
+.saccr-formula { display: block; margin: 0.2rem 0; padding: 0.3rem 0.5rem; background: var(--d-bg-2); color: var(--d-ink); border-radius: var(--d-radius-control);
+  font-family: var(--d-font-mono); font-size: 0.82em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.saccr-step-note { margin: 0.2rem 0 0; color: var(--d-muted); font-size: 0.85em; }
+.saccr-chip { display: inline-block; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--d-accent-tint); color: var(--d-accent-strong); font-size: 0.75em;
+  font-weight: 600; text-decoration: none; }
+.saccr-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.saccr-tile { padding: 0.5rem 0.7rem; background: var(--d-surface); border: 1px solid var(--d-border); border-left: 4px solid var(--d-accent); border-radius: var(--d-radius); }
+.saccr-grid { min-height: 8rem; }
+.saccr-grid-low { min-height: 4.5rem; }
+.saccr-grid-tall { min-height: 18rem; }
+.saccr-actions { margin: 0; }
+.saccr-actions .btn { width: 100%; min-height: 2.75rem; }
+.saccr-files { margin: 0; padding-left: 1.2rem; line-height: 1.9; }
+.saccr-links { margin: 0; font-size: 0.85em; color: var(--d-muted); }
+@media (min-width: 900px) {
+  .saccr-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .saccr-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .saccr-actions .btn { width: auto; }
+}

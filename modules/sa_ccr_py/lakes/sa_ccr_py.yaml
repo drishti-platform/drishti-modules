@@ -71,6 +71,9 @@ tables:
       - MARGINED
       - ASSET_CLASS
       - HEDGING_SET
+      - THRESHOLD
+      - MTA
+      - NICA
       - V
       - C
       - RC

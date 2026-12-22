@@ -62,6 +62,9 @@ outputs:
       - { name: MARGINED, type: boolean, nullable: true, label: MARGINED }
       - { name: ASSET_CLASS, type: string, nullable: true, label: ASSET_CLASS }
       - { name: HEDGING_SET, type: string, nullable: true, label: HEDGING_SET }
+      - { name: THRESHOLD, type: number, nullable: true, label: THRESHOLD }
+      - { name: MTA, type: number, nullable: true, label: MTA }
+      - { name: NICA, type: number, nullable: true, label: NICA }
       - { name: V, type: number, nullable: true, label: V }
       - { name: C, type: number, nullable: true, label: C }
       - { name: RC, type: number, nullable: true, label: RC }
@@ -135,6 +138,28 @@ outputs:
       - { name: PARAMS_VERSION, type: integer, nullable: false, label: PARAMS_VERSION }
       - { name: business_date, type: date, nullable: true, label: business_date }
       - { name: source, type: string, nullable: false, label: source }
+      - { name: IS_INDEX, type: boolean, nullable: true, label: IS_INDEX }
+      - { name: START_YEARS, type: number, nullable: true, label: START_YEARS }
+      - { name: END_YEARS, type: number, nullable: true, label: END_YEARS }
+      - { name: MATURITY_YEARS, type: number, nullable: true, label: MATURITY_YEARS }
+      - { name: EXERCISE_YEARS, type: number, nullable: true, label: EXERCISE_YEARS }
+      - { name: OPTION_TYPE, type: string, nullable: true, label: OPTION_TYPE }
+      - { name: BOUGHT_SOLD, type: string, nullable: true, label: BOUGHT_SOLD }
+      - { name: STRIKE, type: number, nullable: true, label: STRIKE }
+      - { name: UNDERLYING_PRICE, type: number, nullable: true, label: UNDERLYING_PRICE }
+      - { name: SHIFT, type: number, nullable: true, label: SHIFT }
+      - { name: ATTACHMENT, type: number, nullable: true, label: ATTACHMENT }
+      - { name: DETACHMENT, type: number, nullable: true, label: DETACHMENT }
+      - { name: COUNTERPARTY_ID, type: string, nullable: true, label: COUNTERPARTY_ID }
+      - { name: CLEARED, type: boolean, nullable: true, label: CLEARED }
+      - { name: THRESHOLD, type: number, nullable: true, label: THRESHOLD }
+      - { name: MTA, type: number, nullable: true, label: MTA }
+      - { name: NICA, type: number, nullable: true, label: NICA }
+      - { name: VM_HELD, type: number, nullable: true, label: VM_HELD }
+      - { name: MPOR_DAYS, type: number, nullable: true, label: MPOR_DAYS }
+      - { name: MARGIN_FREQUENCY_DAYS, type: number, nullable: true, label: MARGIN_FREQUENCY_DAYS }
+      - { name: DISPUTES, type: integer, nullable: true, label: DISPUTES }
+      - { name: ILLIQUID_COLLATERAL, type: boolean, nullable: true, label: ILLIQUID_COLLATERAL }
   saccr-book:
     title: SA-CCR Playground book from the lake
     about: One netting set of the lake (its terms and trades of a business date, the latest when none is given) as the Playground's rows.

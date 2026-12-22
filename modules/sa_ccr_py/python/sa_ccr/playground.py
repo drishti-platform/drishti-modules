@@ -43,6 +43,12 @@ PLAY_COLUMNS = [
     ("EAD_UNMARGINED", "number"), ("CAPPED", "boolean"), ("MARGINED", "boolean"), ("MPOR", "number"), ("TRADES", "integer"), ("LABEL", "string"),
     ("FORMULA", "string"), ("VALUE", "number"), ("PARA", "string"), ("NOTE", "string"), ("EDITABLE", "boolean"), ("PARAMS_VERSION", "integer"),
     ("business_date", "date"), ("source", "string"),
+    # the inputs as given, so the page sends the book back whole: a trade's own fields (TRADE rows) and the set's terms (the SET row)
+    ("IS_INDEX", "boolean"), ("START_YEARS", "number"), ("END_YEARS", "number"), ("MATURITY_YEARS", "number"), ("EXERCISE_YEARS", "number"),
+    ("OPTION_TYPE", "string"), ("BOUGHT_SOLD", "string"), ("STRIKE", "number"), ("UNDERLYING_PRICE", "number"), ("SHIFT", "number"),
+    ("ATTACHMENT", "number"), ("DETACHMENT", "number"), ("COUNTERPARTY_ID", "string"), ("CLEARED", "boolean"), ("THRESHOLD", "number"),
+    ("MTA", "number"), ("NICA", "number"), ("VM_HELD", "number"), ("MPOR_DAYS", "number"), ("MARGIN_FREQUENCY_DAYS", "number"),
+    ("DISPUTES", "integer"), ("ILLIQUID_COLLATERAL", "boolean"),
 ]
 _NUMBER_FIELDS = {"NOTIONAL", "START_YEARS", "END_YEARS", "MATURITY_YEARS", "EXERCISE_YEARS", "STRIKE", "UNDERLYING_PRICE", "SHIFT", "ATTACHMENT",
                   "DETACHMENT", "MTM", "THRESHOLD", "MTA", "NICA", "VM_HELD", "MPOR_DAYS", "MARGIN_FREQUENCY_DAYS"}
@@ -185,9 +191,12 @@ def result_rows(r: maths.SetResult, rules: Rules, as_of: str = "", source: str =
     for i, f in enumerate(r.trades, 1):
         t = f.trade
         add(f"TRADE-{t.trade_id}", "TRADE", ROW_NO=i, TRADE_ID=t.trade_id, ASSET_CLASS=t.asset_class, HEDGING_SET=f.hedging_key, SUBCLASS=t.subclass or None,
-            REFERENCE=t.reference or None, TRANSACTION_TYPE=t.ttype, DIRECTION=(t.bought_sold if t.ttype == "OPTION" else t.direction), NOTIONAL=t.notional,
+            REFERENCE=t.reference or None, TRANSACTION_TYPE=t.ttype, DIRECTION=None if t.ttype == "OPTION" else t.direction, NOTIONAL=t.notional,
             MTM=t.mtm, SD=f.sd, ADJUSTED_NOTIONAL=f.d, DELTA=f.delta, D1=f.d1, MF=f.mf, EFFECTIVE_NOTIONAL=f.eff, BUCKET=f.bucket, SF=f.sf,
-            RHO=f.rho or None, SIGMA=f.sigma, FORMULA=explain.trade_formula(f), PARA=explain.PARA["TRADE"])
+            RHO=f.rho or None, SIGMA=f.sigma, FORMULA=explain.trade_formula(f), PARA=explain.PARA["TRADE"], IS_INDEX=t.is_index,
+            START_YEARS=t.start, END_YEARS=t.end, MATURITY_YEARS=t.maturity, EXERCISE_YEARS=t.exercise or None, OPTION_TYPE=t.option_type or None,
+            BOUGHT_SOLD=t.bought_sold or None, STRIKE=t.strike if t.ttype == "OPTION" else None, UNDERLYING_PRICE=t.price if t.ttype == "OPTION" else None,
+            SHIFT=t.shift or None, ATTACHMENT=t.attachment if t.ttype == "CDO_TRANCHE" else None, DETACHMENT=t.detachment if t.ttype == "CDO_TRANCHE" else None)
     for a in r.classes:
         for h in a.hedging_sets:
             for j, p in enumerate(h.parts, 1):
@@ -202,7 +211,9 @@ def result_rows(r: maths.SetResult, rules: Rules, as_of: str = "", source: str =
     not_here = rules.table.get("not_in_this_release") or []
     add("SET", "SET", ROW_NO=len(r.trades), V=r.v, C=r.c, RC=r.rc, RC_UNMARGINED=r.rc_unmargined, ADDON=r.addon, MULTIPLIER=r.multiplier, PFE=r.pfe,
         EAD=r.ead, EAD_MARGINED=r.ead_margined, EAD_UNMARGINED=r.ead_unmargined, CAPPED=r.capped, MARGINED=ns.margined, MPOR=r.mpor,
-        TRADES=len(r.trades), LABEL=ns.counterparty or None, PARA=f"{explain.PARA['EAD']}; {explain.PARA['MULT']}",
+        TRADES=len(r.trades), LABEL=ns.counterparty or None, COUNTERPARTY_ID=ns.counterparty or None, CLEARED=ns.cleared, THRESHOLD=ns.threshold,
+        MTA=ns.mta, NICA=ns.nica, VM_HELD=ns.vm, MPOR_DAYS=ns.mpor_days, MARGIN_FREQUENCY_DAYS=ns.margin_frequency, DISPUTES=ns.disputes,
+        ILLIQUID_COLLATERAL=ns.illiquid, PARA=f"{explain.PARA['EAD']}; {explain.PARA['MULT']}",
         NOTE=("Not in this release: " + " ".join(str(x) for x in not_here)) if not_here else None)
     for s in explain.steps(r, rules):
         add(f"STEP-{s['step']:02d}", "STEP", ROW_NO=s["step"], LABEL=s["title"], FORMULA=s["formula"], VALUE=s["value"], PARA=s["para"], NOTE=s["note"] or None)

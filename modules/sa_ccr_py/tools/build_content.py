@@ -71,7 +71,7 @@ K = {
         [("ROW_ID", "Row id", "id", "Identity"), ("LEVEL", "Level", "enum", "Identity"), ("RC", "Replacement cost", "number", "Amount"),
          ("ADDON", "Add-on", "number", "Amount"), ("EAD", "EAD", "number", "Amount")],
         "fmt($.EAD, 'amount0') + ' EAD ' + $.LEVEL", ["saccr-netting-sets", "saccr-trades"], "SACCR", "ROW_ID", ["ROW_ID"],
-        ["LEVEL", "COUNTERPARTY_ID", "NETTING_SET_ID", "MARGINED", "ASSET_CLASS", "HEDGING_SET", "V", "C", "RC", "EFFECTIVE_NOTIONAL", "ADDON",
+        ["LEVEL", "COUNTERPARTY_ID", "NETTING_SET_ID", "MARGINED", "ASSET_CLASS", "HEDGING_SET", "THRESHOLD", "MTA", "NICA", "V", "C", "RC", "EFFECTIVE_NOTIONAL", "ADDON",
          "MULTIPLIER", "PFE", "EAD", "EAD_UNMARGINED", "CAPPED", "MPOR", "NETTING_SETS", "TRADES"],
         enums={"LEVEL": ["TOTAL", "COUNTERPARTY", "NETTING_SET", "ASSET_CLASS", "HEDGING_SET"], "ASSET_CLASS": CLASSES},
         links={"NETTING_SET_ID": "saccr-netting-sets"}, name_field="LEVEL", examples={"ROW_ID": "SACCR-20261218-TOTAL", "LEVEL": "TOTAL"},
@@ -108,7 +108,7 @@ S = {
     "kinds": K,
     # the SA-CCR page: tabs Capital, Playground, Explain, Files; its numbers are the engine's outputs (saccr-ead from the lake, saccr-playground,
     # saccr-explain); the console reaches the engine through the module's API proxy (prefix engines)
-    "pages": [{"id": "saccr", "path": "/saccr", "page": "sa_ccr_py_saccr.html", "word": "CCRPLAY", "title": "SA-CCR", "icon": "shield",
+    "pages": [{"id": "capital", "path": "/capital", "page": "sa_ccr_py_saccr.html", "word": "CCRPLAY", "title": "SA-CCR", "icon": "shield",
                "desc": "The SA-CCR exposure at default: the total with RC and PFE, the add-ons by asset class, the largest netting sets; one netting set step "
                        "by step with each formula and its OSFI paragraph; a playground of 1 to 50 trades recomputed on the server; and the files."}],
     "api": {"prefix": "engines", "proxy": ["POST /sa-ccr/output", "GET /sa-ccr/outputs/{output}"]},

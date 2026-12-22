@@ -41,9 +41,12 @@ fields:
   - name: ASSET_CLASS
     type: text
     presence: optional
-    description: on ASSET_CLASS and HEDGING_SET rows
+    description: "on ASSET_CLASS and HEDGING_SET rows; an ASSET_CLASS row without a netting set sums the class's add-on over every netting set (before each set's multiplier)"
     enum: [IR, FX, CREDIT, EQUITY, COMMODITY]
   - {name: HEDGING_SET, type: text, presence: optional, description: on HEDGING_SET rows}
+  - {name: THRESHOLD, type: amount, presence: optional, description: "the netting set's threshold TH (margined sets, on NETTING_SET rows)"}
+  - {name: MTA, type: amount, presence: optional, description: its minimum transfer amount (margined sets)}
+  - {name: NICA, type: amount, presence: optional, description: its net independent collateral amount}
   - {name: V, type: amount, presence: optional, description: "the sum of the trades' MTM (para 98)"}
   - {name: C, type: amount, presence: optional, description: "the collateral: VM held + NICA"}
   - {name: RC, type: amount, presence: optional, description: "the replacement cost (para 105, 113); summed on COUNTERPARTY and TOTAL"}

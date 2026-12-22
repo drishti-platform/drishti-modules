@@ -12,7 +12,7 @@
 
 format: 1
 functions:
-  - {word: CCRPLAY, about: SA-CCR, opens: "page:saccr"}
+  - {word: CCRPLAY, about: SA-CCR, opens: "page:capital"}
   - {word: CCRNS, about: "SA-CCR netting sets", opens: "kind:saccr-netting-sets"}
   - {word: CCRTR, about: "SA-CCR trades", opens: "kind:saccr-trades"}
   - {word: SACCR, about: "SA-CCR exposure at default", opens: "kind:saccr-ead"}

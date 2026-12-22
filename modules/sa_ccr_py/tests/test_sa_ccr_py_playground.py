@@ -101,3 +101,11 @@ def test_the_proxy_rows():
     assert rows[0]["ASSET_CLASS"] == "CREDIT" and rows[0]["SUBCLASS"] == "BBB" and rows[0]["SCALE"] == pytest.approx(5400.0)
     with pytest.raises(P.PlaygroundError, match="at most 200"):
         P.proxy_rows([{"notional": 1}] * 201, R, "t")
+
+
+def test_the_answer_carries_the_book_whole_so_the_page_can_send_it_back():
+    rows = demo()
+    s = level(rows, "SET")[0]
+    terms = {k: s[k] for k in P.SET_FIELDS}
+    book = [{k: r[k] for k in P.TRADE_FIELDS} for r in level(rows, "TRADE")]
+    assert level(P.answer(terms, book, R), "SET")[0]["EAD"] == s["EAD"]

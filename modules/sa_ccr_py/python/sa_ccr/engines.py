@@ -113,7 +113,8 @@ def book_of(set_rows: list[dict], trade_rows: list[dict], as_of: str) -> tuple[l
 
 
 def ead_rows(results: list, as_of: str, rules: Rules) -> list[dict]:
-    """The rows of ``saccr-ead``: TOTAL, COUNTERPARTY, NETTING_SET, ASSET_CLASS and HEDGING_SET (the add-ons of the set's own margin terms)."""
+    """The rows of ``saccr-ead``: TOTAL, each asset class across the netting sets, COUNTERPARTY, NETTING_SET (with its margin terms), and each
+    set's ASSET_CLASS and HEDGING_SET add-ons."""
     d = as_of.replace("-", "")
 
     def row(level, rid, **v):
@@ -124,6 +125,11 @@ def ead_rows(results: list, as_of: str, rules: Rules) -> list[dict]:
 
     rows = [row("TOTAL", "TOTAL", EAD=sum(r.ead for r in results), RC=sum(r.rc for r in results), PFE=sum(r.pfe for r in results),
                 ADDON=sum(r.addon for r in results), NETTING_SETS=len(results), TRADES=sum(len(r.trades) for r in results))]
+    for ac in maths.ORDER:                                  # each asset class across the netting sets: the sum of their add-ons (before each set's multiplier)
+        mine = [a for r in results for a in r.classes if a.asset_class == ac]
+        if mine:
+            rows.append(row("ASSET_CLASS", f"CLASS-{ac}", ASSET_CLASS=ac, ADDON=sum(a.addon for a in mine),
+                            NETTING_SETS=sum(1 for r in results if any(a.asset_class == ac for a in r.classes))))
     by_cp: dict = {}
     for r in results:
         by_cp.setdefault(r.netting_set.counterparty or "", []).append(r)
@@ -134,7 +140,8 @@ def ead_rows(results: list, as_of: str, rules: Rules) -> list[dict]:
     for r in results:
         ns = r.netting_set
         common = {"COUNTERPARTY_ID": ns.counterparty or None, "NETTING_SET_ID": ns.netting_set}
-        rows.append(row("NETTING_SET", f"NS-{ns.netting_set}", **common, MARGINED=ns.margined, V=r.v, C=r.c, RC=r.rc, ADDON=r.addon,
+        rows.append(row("NETTING_SET", f"NS-{ns.netting_set}", **common, MARGINED=ns.margined, THRESHOLD=ns.threshold if ns.margined else None,
+                        MTA=ns.mta if ns.margined else None, NICA=ns.nica, V=r.v, C=r.c, RC=r.rc, ADDON=r.addon,
                         MULTIPLIER=r.multiplier, PFE=r.pfe, EAD=r.ead, EAD_UNMARGINED=r.ead_unmargined, CAPPED=r.capped,
                         MPOR=r.mpor if ns.margined else None, NETTING_SETS=1, TRADES=len(r.trades)))
         for a in r.classes:

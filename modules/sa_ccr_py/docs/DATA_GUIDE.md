@@ -75,8 +75,11 @@ business date** (convert a trade's dates before loading: days / 365). Amounts ar
 | COUNTERPARTY_ID | id | O | the counterparty (not on `TOTAL`) |
 | NETTING_SET_ID | id | O | the netting set (on `NETTING_SET` and below) |
 | MARGINED | flag | O | whether the netting set is margined |
-| ASSET_CLASS | code | O | on `ASSET_CLASS` and `HEDGING_SET` rows |
+| ASSET_CLASS | code | O | on `ASSET_CLASS` and `HEDGING_SET` rows; an `ASSET_CLASS` row without a netting set sums the class's add-on over every netting set (before each set's multiplier) |
 | HEDGING_SET | code | O | on `HEDGING_SET` rows |
+| THRESHOLD | amount | O | the netting set's threshold TH (margined sets, on `NETTING_SET` rows) |
+| MTA | amount | O | its minimum transfer amount (margined sets) |
+| NICA | amount | O | its net independent collateral amount |
 | V | amount | O | the sum of the trades' MTM (para 98) |
 | C | amount | O | the collateral: VM held + NICA |
 | RC | amount | O | the replacement cost (para 105, 113); summed on `COUNTERPARTY` and `TOTAL` |
