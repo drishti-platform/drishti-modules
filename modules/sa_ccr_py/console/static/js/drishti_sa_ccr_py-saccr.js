@@ -241,12 +241,12 @@
       } });
     $('#saccr-play-note').textContent = s.NOTE || '';
   }
-  /** Loads a book to edit (saccr-book: one netting set of the lake, or the demo book when ns is blank), then computes it. */
+  /** Loads a book to edit (saccr-book: one netting set of the lake; saccr-demo-book when ns is blank), then computes it. */
   function loadBook(ns) {
     say(ns ? 'Reading netting set ' + ns + ' from the lake…' : 'Reading the demo book…');
     error('');
-    const p = ns ? Object.assign({ 'netting-set': ns }, state.day ? { 'as-of': state.day } : {}) : { 'book-from': 'demo' };
-    return ask('saccr-book', p).then((rows) => {
+    const p = ns ? Object.assign({ 'netting-set': ns }, state.day ? { 'as-of': state.day } : {}) : {};
+    return ask(ns ? 'saccr-book' : 'saccr-demo-book', p).then((rows) => {
       state.terms = pick(rows.find((r) => r.LEVEL === 'SET') || {}, SET_FIELDS);
       state.book = rows.filter((r) => r.LEVEL === 'TRADE').map((r) => pick(r, TRADE_FIELDS));
       state.selected = null;

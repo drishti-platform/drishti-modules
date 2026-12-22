@@ -27,7 +27,7 @@ cases:
   - id: an-fx-forward-hand-worked
     source: "hand: see the suite description (OSFI CAR Ch.7)"
     reference: true
-    request: { outputs: [ saccr-ead ], params: { as-of: "2026-12-02" }, visibility: all, seed: 0 }
+    request: { outputs: [ saccr-ead ], params: {"as-of": "2026-12-02"}, visibility: all, seed: 0 }
     expect:
       status: complete
       tables:
@@ -36,7 +36,10 @@ cases:
           columns: ["ROW_ID", "LEVEL", "RC", "ADDON", "PFE", "EAD"]
           rows:
             - ["SACCR-20261202-TOTAL", "TOTAL", 0.0, 400000.0, 400000.0, 560000.0]
+            - ["SACCR-20261202-CLASS-FX", "ASSET_CLASS", null, 400000.0, null, null]
+            - ["SACCR-20261202-CP-CP-1", "COUNTERPARTY", 0.0, 400000.0, 400000.0, 560000.0]
             - ["SACCR-20261202-NS-NS-1", "NETTING_SET", 0.0, 400000.0, 400000.0, 560000.0]
+            - ["SACCR-20261202-NS-NS-1-FX", "ASSET_CLASS", null, 400000.0, null, null]
             - ["SACCR-20261202-NS-NS-1-FX-EURUSD", "HEDGING_SET", null, 400000.0, null, null]
   - id: no-saccr-trades-table
     source: "a table that is not there is an answer, naming it"

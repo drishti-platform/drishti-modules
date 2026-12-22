@@ -378,8 +378,8 @@ The answer shows:
 - every parameter in use with its paragraph.
 
 A trade that cannot be computed is refused in words that name it and give its code, for example `trade T7 of NS-DEMO: the maturity M is the
-remaining life in years, above 0 [SACCR-D11]`. The engine's Playground outputs are `saccr-playground` (`book-from`: `demo` or `given`, with `terms` and `book`) and `saccr-book`
-(one netting set of the lake). A Playground of the demo book, or of trades you type, needs no data loaded.
+remaining life in years, above 0 [SACCR-D11]`. The engine's Playground outputs are `saccr-playground` (`book-from`: `demo` or `given`, with `terms` and `book`), which computes a book,
+and `saccr-book` (one netting set of the lake) and `saccr-demo-book`, which give the rows to edit. A Playground of the demo book, or of trades you type, needs no data loaded.
 
 ## 7. The exposure what-if and pre-deal proxy
 
@@ -413,7 +413,8 @@ it (`engines.python`). `tools/refresh_engines.py` writes its descriptor (`engine
 |---|---|---|---|
 | `saccr-ead` | `saccr-trades`, `saccr-netting-sets` | `as-of` (blank: the latest), `parameters-file`, what-ifs | TOTAL; each asset class; each counterparty; each netting set; each set's asset classes and hedging sets |
 | `saccr-explain` | both | `netting-set`, `as-of` | the steps of section 2 for one set |
-| `saccr-book` | both | `netting-set`, `as-of`, what-ifs | the Playground's answer for one set of the lake (at most 50 trades) |
+| `saccr-book` | both | `netting-set`, `as-of` | one netting set of the lake as the Playground's rows to edit: its terms and trades (at most 50) |
+| `saccr-demo-book` | none | — | the demo book as the rows to edit |
 | `saccr-playground` | none | `book-from`, `terms`, `book`, what-ifs | the Playground's answer |
 | `saccr-proxy` | none | `candidates` (at most 200) | the scale of each candidate (section 7) |
 

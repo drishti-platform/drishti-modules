@@ -137,8 +137,8 @@ def test_the_page_asks_only_the_declared_proxy_and_sends_declared_params():
     assert PLUGIN["api"] == {"prefix": "engines", "proxy": ["POST /sa-ccr/output", "GET /sa-ccr/outputs/{output}"]}
     script = SCRIPT.read_text(encoding="utf-8")
     assert re.findall(r"fetch\(API \+ '([^']+)'", script) == ["sa-ccr/output"]
-    asked = set(re.findall(r"ask\('(saccr-[a-z]+)'", script))
-    assert asked == {"saccr-ead", "saccr-explain", "saccr-book", "saccr-playground"}
+    asked = {o for pair in re.findall(r"ask\((?:ns \? )?'(saccr-[a-z-]+)'(?: : '(saccr-[a-z-]+)')?", script) for o in pair if o}
+    assert asked == {"saccr-ead", "saccr-explain", "saccr-book", "saccr-demo-book", "saccr-playground"}
     outs = yaml.safe_load((PAGE_DIR.parent / "engines" / "descriptors" / "sa-ccr.engine.yaml").read_text())["outputs"]
     sent = set(re.findall(r"'((?:as|netting|book|multiplier|supervisory)-[a-z-]+|alpha|terms|book)'", script)) - asked
     assert sent <= set().union(*(set(outs[o].get("params", {})) for o in asked)), sent

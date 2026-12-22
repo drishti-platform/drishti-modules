@@ -89,7 +89,7 @@ def test_the_engine_literals_equal_the_modules_kinds_words_and_contracts():
     e = engines.SaCcr
     assert e.kind in module["provides"]["kinds"]["sa_ccr_py"] and e.word in {f["word"] for f in module["functions"]}
     assert set(e.reads) <= set(module["provides"]["kinds"]["sa_ccr_py"]) and contract(e.kind)["mnemonic"] == e.word
-    assert e.kinds == (e.kind, "saccr-playground", "saccr-book", "saccr-explain", "saccr-proxy")
+    assert e.kinds == (e.kind, "saccr-playground", "saccr-book", "saccr-demo-book", "saccr-explain", "saccr-proxy")
 
 
 def test_the_output_columns_are_the_contracts_columns():
@@ -208,8 +208,8 @@ def test_the_command_line_reads_the_same_figures():
 
 
 def test_the_book_output_gives_the_demo_book_without_a_table():
-    """Reset to demo book: saccr-book with book-from demo and no netting set reads no table and gives the demo book, which computes to the golden."""
-    book = engines.SaCcr().compute(Req("saccr-book", **{"book-from": "demo"}), None).tables["saccr-book"].to_pylist()
+    """Reset to demo book: saccr-demo-book reads no table and gives the demo book, which computes to the golden."""
+    book = engines.SaCcr().compute(Req("saccr-demo-book"), None).tables["saccr-demo-book"].to_pylist()
     terms = {k: v for k, v in next(r for r in book if r["LEVEL"] == "SET").items() if k in playground.SET_FIELDS and v is not None}
     trades = [{k: v for k, v in r.items() if k in playground.TRADE_FIELDS and v is not None} for r in book if r["LEVEL"] == "TRADE"]
     assert terms["NETTING_SET_ID"] == "NS-DEMO" and len(trades) == 11

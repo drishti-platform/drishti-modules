@@ -29,6 +29,7 @@ MAX_ROWS = 50
 MAX_CANDIDATES = 200
 OUTPUT = "saccr-playground"
 BOOK = "saccr-book"
+DEMO_BOOK = "saccr-demo-book"
 EXPLAIN = "saccr-explain"
 PROXY = "saccr-proxy"
 WHAT_IF_PARAMS = {p.replace("_", "-"): p for p in WHAT_IF}
@@ -61,7 +62,7 @@ EXPLAIN_COLUMNS = [("ROW_ID", "string"), ("NETTING_SET_ID", "string"), ("COUNTER
 PROXY_COLUMNS = [("ROW_ID", "string"), ("ROW_NO", "integer"), ("ID", "string"), ("ASSET_CLASS_GIVEN", "string"), ("ASSET_CLASS", "string"),
                  ("SUBCLASS", "string"), ("SF", "number"), ("SD", "number"), ("ADJUSTED_NOTIONAL", "number"), ("DELTA", "number"), ("SCALE", "number"),
                  ("PARA", "string"), ("PARAMS_VERSION", "integer"), ("source", "string")]
-COLUMNS = {OUTPUT: PLAY_COLUMNS, BOOK: BOOK_COLUMNS, EXPLAIN: EXPLAIN_COLUMNS, PROXY: PROXY_COLUMNS}
+COLUMNS = {OUTPUT: PLAY_COLUMNS, BOOK: BOOK_COLUMNS, DEMO_BOOK: BOOK_COLUMNS, EXPLAIN: EXPLAIN_COLUMNS, PROXY: PROXY_COLUMNS}
 
 
 class PlaygroundError(ValueError):

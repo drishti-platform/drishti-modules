@@ -39,7 +39,7 @@ classification are supplied.
 > **Version `0.1.0`.** Built and included:
 >
 > - the maths (standard library only) and the parameter file, with an OSFI paragraph on every value;
-> - the engine with five outputs;
+> - the engine with six outputs;
 > - the three kinds with contracts and Sutras;
 > - the page (Capital, Playground, Explain, Files);
 > - the seeded sample data, the command line, and the guide, data guide and tutorial;
@@ -54,7 +54,7 @@ classification are supplied.
 The engine's other outputs are:
 
 - `saccr-explain`: one netting set step by step;
-- `saccr-book` and `saccr-playground`: the Playground;
+- `saccr-book`, `saccr-demo-book` and `saccr-playground`: the Playground (the rows to edit, and their figures);
 - `saccr-proxy`: the supervisory scale `SF × d × |δ|` of a candidate trade, which Banking's exposure what-if and pre-deal check ask by
   engine id.
 

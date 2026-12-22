@@ -154,10 +154,11 @@ def ead_rows(results: list, as_of: str, rules: Rules) -> list[dict]:
 
 class SaCcr(_Engine):
     """SA-CCR exposure at default (OSFI CAR Ch.7 para 93-162) of the supplied trades and margin terms, per netting set, asset class and hedging set."""
-    kinds = ("saccr-ead", _play.OUTPUT, _play.BOOK, _play.EXPLAIN, _play.PROXY)
+    kinds = ("saccr-ead", _play.OUTPUT, _play.BOOK, _play.DEMO_BOOK, _play.EXPLAIN, _play.PROXY)
     kind = "saccr-ead"
     playground = _play.OUTPUT
     book = _play.BOOK
+    demo_book_output = _play.DEMO_BOOK
     explain_output = _play.EXPLAIN
     proxy = _play.PROXY
     word = "SACCR"
@@ -171,6 +172,8 @@ class SaCcr(_Engine):
             return self.play(req, inputs)
         if kind == self.book:
             return self.lake_book(req, inputs)
+        if kind == self.demo_book_output:
+            return self.demo_book(req, inputs)
         if kind == self.explain_output:
             return self.explain(req, inputs)
         if kind == self.proxy:
@@ -208,13 +211,14 @@ class SaCcr(_Engine):
         s = next(r for r in rows if r["LEVEL"] == "SET")
         return _Result(tables={self.playground: typed_table(rows, self.playground)}, meta={"rows": len(rows), "ead": s["EAD"]})
 
+    def demo_book(self, req, inputs):
+        """The demo book as the Playground's rows to edit (its netting set's terms and its trades); it reads no table."""
+        terms, trades = _play.demo_book()
+        rows = _play.book_rows(terms, trades, "", f"{SOURCE}: {_play.demo_name()}")
+        return _Result(tables={self.demo_book_output: typed_table(rows, self.demo_book_output)}, meta={"rows": len(rows)})
+
     def lake_book(self, req, inputs):
-        """The Playground's book as rows to edit: one netting set of the lake (its terms and trades of a business date, the latest when none
-        is given) when netting-set is named; otherwise the demo book (book-from demo), which reads no table."""
-        if not str(req.param("netting-set") or "") and str(req.param("book-from") or "") == "demo":
-            terms, trades = _play.demo_book()
-            rows = _play.book_rows(terms, trades, "", f"{SOURCE}: {_play.demo_name()}")
-            return _Result(tables={self.book: typed_table(rows, self.book)}, meta={"rows": len(rows)})
+        """One netting set of the lake (its terms and trades of a business date, the latest when none is given) as the Playground's rows to edit."""
         ns = str(req.param("netting-set") or "")
         try:
             terms, trades, day = _play.book_of_lake(read_rows(_need(inputs, SETS, self.book)), read_rows(_need(inputs, TRADES, self.book)),

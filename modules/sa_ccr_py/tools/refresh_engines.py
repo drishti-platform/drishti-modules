@@ -113,8 +113,11 @@ def descriptor() -> str:
     L += [f"  {P.OUTPUT}:", "    title: SA-CCR Playground", f"    about: {q(e.play.__doc__.strip())}",
           f"    params: {q(base + ['book-from', 'terms', 'book'] + wi)}", "    needs: []", "    optional: []", "    key: [ROW_ID]"]
     out_columns(L, P.PLAY_COLUMNS)
-    L += [f"  {P.BOOK}:", "    title: SA-CCR Playground book", f"    about: {q(' '.join(e.lake_book.__doc__.split()))}",
-          f"    params: {q(['as-of', 'netting-set', 'book-from'])}", "    needs: []", f"    optional: {q(list(e.reads))}", "    key: [ROW_ID]"]
+    L += [f"  {P.BOOK}:", "    title: SA-CCR Playground book from the lake", f"    about: {q(' '.join(e.lake_book.__doc__.split()))}",
+          f"    params: {q(['as-of', 'netting-set'])}", f"    needs: {q(list(e.reads))}", "    key: [ROW_ID]"]
+    out_columns(L, P.BOOK_COLUMNS, ("ROW_ID", "LEVEL", "ROW_NO", "source"))
+    L += [f"  {P.DEMO_BOOK}:", "    title: SA-CCR Playground demo book", f"    about: {q(' '.join(e.demo_book.__doc__.split()))}",
+          "    params: []", "    needs: []", "    optional: []", "    key: [ROW_ID]"]
     out_columns(L, P.BOOK_COLUMNS, ("ROW_ID", "LEVEL", "ROW_NO", "source"))
     L += [f"  {P.EXPLAIN}:", "    title: SA-CCR explanation of a netting set", f"    about: {q(e.explain.__doc__.strip())}",
           f"    params: {q(base + ['netting-set'] + wi)}", f"    needs: {q(list(e.reads))}", "    key: [ROW_ID]"]

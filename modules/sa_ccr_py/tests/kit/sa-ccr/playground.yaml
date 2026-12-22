@@ -1,0 +1,210 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+suite: sa-ccr/playground
+engine: sa-ccr
+since: "1.0"
+description: >-
+  The Playground's outputs over the suite's hand-worked netting set (an unmargined FX forward EURUSD of 10,000,000, maturity 1 year, MTM 0:
+  add-on 4 percent x 10,000,000 = 400,000; EAD = 1.4 x 400,000 = 560,000): saccr-playground with the book given, the demo book and a what-if;
+  saccr-book (a netting set of the tables), saccr-demo-book; saccr-explain.
+given:
+  snapshot: {}
+  inputs:
+    saccr-netting-sets:
+      rows:
+      - {NETTING_SET_ID: NS-1, COUNTERPARTY_ID: CP-1, MARGINED: false, CLEARED: false, THRESHOLD: 0.0, MTA: 0.0, NICA: 0.0, VM_HELD: 0.0, MPOR_DAYS: 0.0, MARGIN_FREQUENCY_DAYS: 1.0, DISPUTES: 0, ILLIQUID_COLLATERAL: false, business_date: '2026-12-02', source: hand}
+    saccr-trades:
+      rows:
+      - {TRADE_ID: T1, NETTING_SET_ID: NS-1, COUNTERPARTY_ID: CP-1, ASSET_CLASS: FX, HEDGING_SET: EURUSD, SUBCLASS: null, REFERENCE: null, IS_INDEX: false, TRANSACTION_TYPE: LINEAR, DIRECTION: LONG, NOTIONAL: 10000000.0, START_YEARS: 0.0, END_YEARS: 0.0, MATURITY_YEARS: 1.0, EXERCISE_YEARS: null, OPTION_TYPE: null, BOUGHT_SOLD: null, STRIKE: null, UNDERLYING_PRICE: null, SHIFT: null, ATTACHMENT: null, DETACHMENT: null, MTM: 0.0, business_date: '2026-12-02', source: hand}
+cases:
+  - id: the-fx-forward-given
+    source: "hand: the suite's FX forward given as the book: add-on 400,000, EAD 560,000 (Ch.7 para 93, 148)"
+    reference: true
+    request: { outputs: [ saccr-playground ], params: {"book-from": "given", "terms": [{"netting-set-id": "NS-1", "counterparty-id": "CP-1", "margined": false}], "book": [{"trade-id": "T1", "asset-class": "FX", "hedging-set": "EURUSD", "transaction-type": "LINEAR", "direction": "LONG", "notional": 10000000.0, "maturity-years": 1.0, "mtm": 0.0}]}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        saccr-playground:
+          subset: true
+          columns: ["ROW_ID", "LEVEL", "LABEL", "ADDON", "PFE", "EAD", "VALUE"]
+          rows:
+            - ["TRADE-T1", "TRADE", null, null, null, null, null]
+            - ["PART-FX-EURUSD-01", "PART", null, 400000.0, null, null, null]
+            - ["HS-FX-EURUSD", "HEDGING_SET", null, 400000.0, null, null, null]
+            - ["CLASS-FX", "ASSET_CLASS", null, 400000.0, null, null, null]
+            - ["SET", "SET", "CP-1", 400000.0, 400000.0, 560000.0, null]
+            - ["STEP-01", "STEP", "Net value V and collateral C", null, null, null, 0.0]
+            - ["STEP-02", "STEP", "Replacement cost", null, null, null, 0.0]
+            - ["STEP-03", "STEP", "Trade T1 (FX EURUSD)", null, null, null, 10000000.0]
+            - ["STEP-04", "STEP", "Add-on FX", null, null, null, 400000.0]
+            - ["STEP-05", "STEP", "Aggregate add-on", null, null, null, 400000.0]
+            - ["STEP-06", "STEP", "Multiplier", null, null, null, 1.0]
+            - ["STEP-07", "STEP", "PFE", null, null, null, 400000.0]
+            - ["STEP-08", "STEP", "EAD", null, null, null, 560000.0]
+            - ["PARAM-alpha", "PARAM", "alpha", null, null, null, 1.4]
+            - ["PARAM-multiplier_floor", "PARAM", "multiplier_floor", null, null, null, 0.05]
+            - ["PARAM-supervisory_duration_rate", "PARAM", "supervisory_duration_rate", null, null, null, 0.05]
+            - ["PARAM-time", "PARAM", "time", null, null, null, null]
+            - ["PARAM-supervisory_table", "PARAM", "supervisory_table", null, null, null, null]
+  - id: the-demo-book
+    source: "the demo book (python/sa_ccr/playground-book.yaml): BCBS 279 examples 1-3 under the margin terms of example 5, with an FX forward and an equity option; EAD 2,347,926.78"
+    request: { outputs: [ saccr-playground ], params: {"book-from": "demo"}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        saccr-playground:
+          subset: true
+          columns: ["ROW_ID", "LEVEL", "LABEL", "ADDON", "PFE", "EAD", "VALUE"]
+          rows:
+            - ["TRADE-CO-1", "TRADE", null, null, null, null, null]
+            - ["TRADE-CO-2", "TRADE", null, null, null, null, null]
+            - ["TRADE-CO-3", "TRADE", null, null, null, null, null]
+            - ["TRADE-CR-1", "TRADE", null, null, null, null, null]
+            - ["TRADE-CR-2", "TRADE", null, null, null, null, null]
+            - ["TRADE-CR-3", "TRADE", null, null, null, null, null]
+            - ["TRADE-EQ-1", "TRADE", null, null, null, null, null]
+            - ["TRADE-FX-1", "TRADE", null, null, null, null, null]
+            - ["TRADE-IR-1", "TRADE", null, null, null, null, null]
+            - ["TRADE-IR-2", "TRADE", null, null, null, null, null]
+            - ["TRADE-IR-3", "TRADE", null, null, null, null, null]
+            - ["PART-IR-EUR-01", "PART", null, null, null, null, null]
+            - ["HS-IR-EUR", "HEDGING_SET", null, 17895.39676924212, null, null, null]
+            - ["PART-IR-USD-01", "PART", null, null, null, null, null]
+            - ["PART-IR-USD-02", "PART", null, null, null, null, null]
+            - ["HS-IR-USD", "HEDGING_SET", null, 105193.74977781299, null, null, null]
+            - ["CLASS-IR", "ASSET_CLASS", null, 123089.1465470551, null, null, null]
+            - ["PART-FX-EURUSD-01", "PART", null, 78092.25313691494, null, null, null]
+            - ["HS-FX-EURUSD", "HEDGING_SET", null, 78092.25313691494, null, null, null]
+            - ["CLASS-FX", "ASSET_CLASS", null, 78092.25313691494, null, null, null]
+            - ["PART-CREDIT-CREDIT-01", "PART", null, 59673.62901807799, null, null, null]
+            - ["PART-CREDIT-CREDIT-02", "PART", null, 37577.260242615026, null, null, null]
+            - ["PART-CREDIT-CREDIT-03", "PART", null, -99360.43749326936, null, null, null]
+            - ["HS-CREDIT-CREDIT", "HEDGING_SET", null, 100145.80070366908, null, null, null]
+            - ["CLASS-CREDIT", "ASSET_CLASS", null, 100145.80070366908, null, null, null]
+            - ["PART-EQUITY-EQUITY-01", "PART", null, -204395.60007158172, null, null, null]
+            - ["HS-EQUITY-EQUITY", "HEDGING_SET", null, 204395.6000715817, null, null, null]
+            - ["CLASS-EQUITY", "ASSET_CLASS", null, 204395.6000715817, null, null, null]
+            - ["PART-COMMODITY-ENERGY-01", "PART", null, -638936.6165747585, null, null, null]
+            - ["HS-COMMODITY-ENERGY", "HEDGING_SET", null, 638936.6165747585, null, null, null]
+            - ["PART-COMMODITY-METALS-01", "PART", null, 638936.6165747585, null, null, null]
+            - ["HS-COMMODITY-METALS", "HEDGING_SET", null, 638936.6165747585, null, null, null]
+            - ["CLASS-COMMODITY", "ASSET_CLASS", null, 1277873.233149517, null, null, null]
+            - ["SET", "SET", "CP-DEMO", 1783596.0336087379, 1677090.5570850277, 2347926.7799190385, null]
+            - ["STEP-01", "STEP", "Net value V and collateral C", null, null, null, -220000.0]
+            - ["STEP-02", "STEP", "Replacement cost (margined)", null, null, null, 0.0]
+            - ["STEP-03", "STEP", "Trade CO-1 (COMMODITY ENERGY)", null, null, null, 3549647.86985977]
+            - ["STEP-04", "STEP", "Trade CO-2 (COMMODITY ENERGY)", null, null, null, -7099295.73971954]
+            - ["STEP-05", "STEP", "Trade CO-3 (COMMODITY METALS)", null, null, null, 3549647.86985977]
+            - ["STEP-06", "STEP", "Trade CR-1 (CREDIT)", null, null, null, 9888752.695425007]
+            - ["STEP-07", "STEP", "Trade CR-2 (CREDIT)", null, null, null, -18400081.017272104]
+            - ["STEP-08", "STEP", "Trade CR-3 (CREDIT)", null, null, null, 15703586.583704734]
+            - ["STEP-09", "STEP", "Trade EQ-1 (EQUITY)", null, null, null, -1021978.0003579085]
+            - ["STEP-10", "STEP", "Trade FX-1 (FX EURUSD)", null, null, null, 1952306.3284228735]
+            - ["STEP-11", "STEP", "Trade IR-1 (IR USD)", null, null, null, 27933552.112123594]
+            - ["STEP-12", "STEP", "Trade IR-2 (IR USD)", null, null, null, -12868839.924156532]
+            - ["STEP-13", "STEP", "Trade IR-3 (IR EUR)", null, null, null, -3579079.353848424]
+            - ["STEP-14", "STEP", "Add-on IR", null, null, null, 123089.1465470551]
+            - ["STEP-15", "STEP", "Add-on FX", null, null, null, 78092.25313691494]
+            - ["STEP-16", "STEP", "Add-on CREDIT", null, null, null, 100145.80070366908]
+            - ["STEP-17", "STEP", "Add-on EQUITY", null, null, null, 204395.6000715817]
+            - ["STEP-18", "STEP", "Add-on COMMODITY", null, null, null, 1277873.233149517]
+            - ["STEP-19", "STEP", "Aggregate add-on", null, null, null, 1783596.0336087379]
+            - ["STEP-20", "STEP", "Multiplier", null, null, null, 0.9402860992529691]
+            - ["STEP-21", "STEP", "PFE", null, null, null, 1677090.5570850277]
+            - ["STEP-22", "STEP", "EAD", null, null, null, 2347926.7799190385]
+            - ["PARAM-alpha", "PARAM", "alpha", null, null, null, 1.4]
+            - ["PARAM-multiplier_floor", "PARAM", "multiplier_floor", null, null, null, 0.05]
+            - ["PARAM-supervisory_duration_rate", "PARAM", "supervisory_duration_rate", null, null, null, 0.05]
+            - ["PARAM-time", "PARAM", "time", null, null, null, null]
+            - ["PARAM-supervisory_table", "PARAM", "supervisory_table", null, null, null, null]
+            - ["PARAM-mpor_floors", "PARAM", "mpor_floors", null, null, null, null]
+            - ["PARAM-margined_maturity_factor", "PARAM", "margined_maturity_factor", null, null, null, 1.5]
+            - ["PARAM-cap_at_unmargined", "PARAM", "cap_at_unmargined", null, null, null, null]
+            - ["PARAM-ir_maturity_buckets", "PARAM", "ir_maturity_buckets", null, null, null, null]
+            - ["PARAM-ir_bucket_correlations", "PARAM", "ir_bucket_correlations", null, null, null, null]
+  - id: a-what-if-alpha
+    source: "the what-if alpha 1.2: EAD = 1.2 x (RC + PFE) = 480,000"
+    request: { outputs: [ saccr-playground ], params: {"book-from": "given", "terms": [{"netting-set-id": "NS-1", "counterparty-id": "CP-1", "margined": false}], "book": [{"trade-id": "T1", "asset-class": "FX", "hedging-set": "EURUSD", "transaction-type": "LINEAR", "direction": "LONG", "notional": 10000000.0, "maturity-years": 1.0, "mtm": 0.0}], "alpha": 1.2}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        saccr-playground:
+          subset: true
+          columns: ["ROW_ID", "LEVEL", "LABEL", "ADDON", "PFE", "EAD", "VALUE"]
+          rows:
+            - ["TRADE-T1", "TRADE", null, null, null, null, null]
+            - ["PART-FX-EURUSD-01", "PART", null, 400000.0, null, null, null]
+            - ["HS-FX-EURUSD", "HEDGING_SET", null, 400000.0, null, null, null]
+            - ["CLASS-FX", "ASSET_CLASS", null, 400000.0, null, null, null]
+            - ["SET", "SET", "CP-1", 400000.0, 400000.0, 480000.0, null]
+            - ["STEP-01", "STEP", "Net value V and collateral C", null, null, null, 0.0]
+            - ["STEP-02", "STEP", "Replacement cost", null, null, null, 0.0]
+            - ["STEP-03", "STEP", "Trade T1 (FX EURUSD)", null, null, null, 10000000.0]
+            - ["STEP-04", "STEP", "Add-on FX", null, null, null, 400000.0]
+            - ["STEP-05", "STEP", "Aggregate add-on", null, null, null, 400000.0]
+            - ["STEP-06", "STEP", "Multiplier", null, null, null, 1.0]
+            - ["STEP-07", "STEP", "PFE", null, null, null, 400000.0]
+            - ["STEP-08", "STEP", "EAD", null, null, null, 480000.0]
+            - ["PARAM-alpha", "PARAM", "alpha", null, null, null, 1.2]
+            - ["PARAM-multiplier_floor", "PARAM", "multiplier_floor", null, null, null, 0.05]
+            - ["PARAM-supervisory_duration_rate", "PARAM", "supervisory_duration_rate", null, null, null, 0.05]
+            - ["PARAM-time", "PARAM", "time", null, null, null, null]
+            - ["PARAM-supervisory_table", "PARAM", "supervisory_table", null, null, null, null]
+  - id: one-netting-set-of-the-lake
+    source: "saccr-book: the netting set NS-1 of the given tables as the rows to edit"
+    request: { outputs: [ saccr-book ], params: {"netting-set": "NS-1", "as-of": "2026-12-02"}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        saccr-book:
+          subset: true
+          columns: ["ROW_ID", "LEVEL", "NETTING_SET_ID", "TRADE_ID", "ASSET_CLASS", "NOTIONAL", "MTM"]
+          rows:
+            - ["SET", "SET", "NS-1", null, null, null, null]
+            - ["TRADE-001", "TRADE", "NS-1", "T1", "FX", 10000000.0, 0.0]
+  - id: the-demo-book-to-edit
+    source: "saccr-demo-book: the demo book as the rows to edit, reading no table"
+    request: { outputs: [ saccr-demo-book ], params: {}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        saccr-demo-book:
+          subset: true
+          columns: ["ROW_ID", "LEVEL", "NETTING_SET_ID", "TRADE_ID", "ASSET_CLASS", "NOTIONAL", "MTM"]
+          rows:
+            - ["SET", "SET", "NS-DEMO", null, null, null, null]
+            - ["TRADE-001", "TRADE", "NS-DEMO", "IR-1", "IR", 10000000.0, 30000.0]
+            - ["TRADE-002", "TRADE", "NS-DEMO", "IR-2", "IR", 10000000.0, -20000.0]
+            - ["TRADE-003", "TRADE", "NS-DEMO", "IR-3", "IR", 5000000.0, 50000.0]
+            - ["TRADE-004", "TRADE", "NS-DEMO", "CR-1", "CREDIT", 10000000.0, 20000.0]
+            - ["TRADE-005", "TRADE", "NS-DEMO", "CR-2", "CREDIT", 10000000.0, -40000.0]
+            - ["TRADE-006", "TRADE", "NS-DEMO", "CR-3", "CREDIT", 10000000.0, 0.0]
+            - ["TRADE-007", "TRADE", "NS-DEMO", "CO-1", "COMMODITY", 10000000.0, -50000.0]
+            - ["TRADE-008", "TRADE", "NS-DEMO", "CO-2", "COMMODITY", 20000000.0, -30000.0]
+            - ["TRADE-009", "TRADE", "NS-DEMO", "CO-3", "COMMODITY", 10000000.0, 100000.0]
+            - ["TRADE-010", "TRADE", "NS-DEMO", "FX-1", "FX", 5500000.0, 40000.0]
+            - ["TRADE-011", "TRADE", "NS-DEMO", "EQ-1", "EQUITY", 5000000.0, -120000.0]
+  - id: the-explanation-of-a-netting-set
+    source: "saccr-explain: NS-1 step by step, each step with its paragraph"
+    request: { outputs: [ saccr-explain ], params: {"netting-set": "NS-1", "as-of": "2026-12-02"}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        saccr-explain:
+          subset: true
+          columns: ["ROW_ID", "STEP", "LABEL", "VALUE", "PARA"]
+          rows:
+            - ["NS-1-STEP-01", 1, "Net value V and collateral C", 0.0, "Ch.7 para 98, 105"]
+            - ["NS-1-STEP-02", 2, "Replacement cost", 0.0, "Ch.7 para 105"]
+            - ["NS-1-STEP-03", 3, "Trade T1 (FX EURUSD)", 10000000.0, "Ch.7 para 124-143"]
+            - ["NS-1-STEP-04", 4, "Add-on FX", 400000.0, "Ch.7 para 148-149"]
+            - ["NS-1-STEP-05", 5, "Aggregate add-on", 400000.0, "Ch.7 para 119"]
+            - ["NS-1-STEP-06", 6, "Multiplier", 1.0, "Ch.7 para 117-118"]
+            - ["NS-1-STEP-07", 7, "PFE", 400000.0, "Ch.7 para 119"]
+            - ["NS-1-STEP-08", 8, "EAD", 560000.0, "Ch.7 para 93"]
