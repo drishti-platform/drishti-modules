@@ -1,0 +1,23 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  saccr-by-counterparty:
+    title: SA-CCR EAD by counterparty and netting set
+    word: SACCRB
+    source: bi.saccr_ead
+    view: saccr-by-counterparty-default
+    views:
+      - id: saccr-by-counterparty-default
+        name: SA-CCR EAD by counterparty and netting set
+        detail: "RC, PFE and EAD of every netting set"
+        rows: [COUNTERPARTY_ID, NETTING_SET_ID]
+        columns: []
+        values:
+          - {measure: EAD, as: EAD}

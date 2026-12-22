@@ -1,0 +1,85 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: saccr-ead
+mnemonic: SACCR
+pack: sa_ccr_py
+version: "1.0"
+class: fundamental
+status: active
+title: SA-CCR exposure at default
+description: "The SA-CCR exposure at default of one business date under OSFI CAR Chapter 7: the total, each counterparty, each netting set (RC, add-on, multiplier, PFE, EAD) and each asset class and hedging set's add-on."
+source: "Supplied by the bank's trade and collateral systems (inputs) or computed by the sa_ccr_py engine under OSFI CAR Chapter 7 (EAD)"
+grain: "One row per total, counterparty, netting set, asset class and hedging set."
+key: [ROW_ID]
+id-pattern: [^SACCR-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: "daily, after the trades and margin terms of the business day are loaded"
+binding-hint:
+  lake-table: sa_ccr_py.saccr-ead
+  partition: [business_date]
+  test-data: [data/testdata/sa_ccr_py/saccr-ead]
+fields:
+  - {name: ROW_ID, type: id, presence: required, description: SACCR- + date + level + the names it is for (^SACCR-), example: SACCR-20261218-TOTAL, pattern: ^SACCR-}
+  - name: LEVEL
+    type: text
+    presence: required
+    description: "TOTAL, COUNTERPARTY, NETTING_SET, ASSET_CLASS or HEDGING_SET"
+    example: TOTAL
+    enum: [TOTAL, COUNTERPARTY, NETTING_SET, ASSET_CLASS, HEDGING_SET]
+  - {name: COUNTERPARTY_ID, type: id, presence: optional, description: the counterparty (not on TOTAL)}
+  - {name: NETTING_SET_ID, type: id, presence: optional, description: the netting set (on NETTING_SET and below), link: saccr-netting-sets}
+  - {name: MARGINED, type: boolean, presence: optional, description: whether the netting set is margined}
+  - name: ASSET_CLASS
+    type: text
+    presence: optional
+    description: "on ASSET_CLASS and HEDGING_SET rows; an ASSET_CLASS row without a netting set sums the class's add-on over every netting set (before each set's multiplier)"
+    enum: [IR, FX, CREDIT, EQUITY, COMMODITY]
+  - {name: HEDGING_SET, type: text, presence: optional, description: on HEDGING_SET rows}
+  - {name: THRESHOLD, type: amount, presence: optional, description: "the netting set's threshold TH (margined sets, on NETTING_SET rows)"}
+  - {name: MTA, type: amount, presence: optional, description: its minimum transfer amount (margined sets)}
+  - {name: NICA, type: amount, presence: optional, description: its net independent collateral amount}
+  - {name: V, type: amount, presence: optional, description: "the sum of the trades' MTM (para 98)"}
+  - {name: C, type: amount, presence: optional, description: "the collateral: VM held + NICA"}
+  - {name: RC, type: amount, presence: optional, description: "the replacement cost (para 105, 113); summed on COUNTERPARTY and TOTAL"}
+  - {name: EFFECTIVE_NOTIONAL, type: amount, presence: optional, description: "the hedging set's effective notional (IR: across the maturity buckets; others: the sum of the entities' or types' D)"}
+  - {name: ADDON, type: amount, presence: optional, description: "the add-on of the row's level: hedging set, asset class, or the set's aggregate (para 119)"}
+  - {name: MULTIPLIER, type: amount, presence: optional, description: the PFE multiplier (para 117-118)}
+  - {name: PFE, type: amount, presence: optional, description: multiplier × aggregate add-on}
+  - {name: EAD, type: amount, presence: optional, description: "α × (RC + PFE), for a margined set at most its unmargined EAD; summed on COUNTERPARTY and TOTAL"}
+  - {name: EAD_UNMARGINED, type: amount, presence: optional, description: the EAD the set would have without its margin agreement}
+  - {name: CAPPED, type: boolean, presence: optional, description: "true when a margined set's EAD is its unmargined EAD"}
+  - {name: MPOR, type: amount, presence: optional, description: "the margin period of risk used, in business days (margined sets)"}
+  - {name: NETTING_SETS, type: integer, presence: optional, description: how many netting sets the row covers}
+  - {name: TRADES, type: integer, presence: optional, description: how many trades the row covers}
+  - {name: PARAMS_VERSION, type: integer, presence: required, description: the version of saccr-parameters.yaml the figures used}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: NETTING_SET_ID, kind: saccr-netting-sets}
+validation:
+  - rule: required
+    fields: [ROW_ID, LEVEL, PARAMS_VERSION, business_date, source]
+  - rule: unique
+    key: [ROW_ID]
+    per: business_date
+  - {rule: pattern, field: ROW_ID, pattern: ^SACCR-}
+  - rule: enum
+    field: LEVEL
+    values: [TOTAL, COUNTERPARTY, NETTING_SET, ASSET_CLASS, HEDGING_SET]
+  - rule: enum
+    field: ASSET_CLASS
+    values: [IR, FX, CREDIT, EQUITY, COMMODITY]
+  - {rule: link, field: NETTING_SET_ID, kind: saccr-netting-sets}
+notes: []
+review:
+  - the parameters are OSFI CAR Chapter 7 (saccr-parameters.yaml); securities financing and the CCP default fund are not in this module

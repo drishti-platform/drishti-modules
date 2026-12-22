@@ -1,0 +1,58 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: saccr-netting-sets
+mnemonic: CCRNS
+pack: sa_ccr_py
+version: "1.0"
+class: fundamental
+status: active
+title: SA-CCR netting sets
+description: "The margin terms of each netting set as SA-CCR reads them: margined or not, threshold, MTA, NICA, variation margin held, MPOR and margin frequency."
+source: "Supplied by the bank's trade and collateral systems (inputs) or computed by the sa_ccr_py engine under OSFI CAR Chapter 7 (EAD)"
+grain: One row per netting set and business date.
+key: [NETTING_SET_ID]
+id-pattern: [^NS-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: "daily, supplied by the collateral system"
+binding-hint:
+  lake-table: sa_ccr_py.saccr-netting-sets
+  partition: [business_date]
+  test-data: [data/testdata/sa_ccr_py/saccr-netting-sets]
+fields:
+  - {name: NETTING_SET_ID, type: id, presence: required, description: "the netting set (^NS-), as the legal netting agreement names it", example: NS-0001, pattern: ^NS-}
+  - {name: COUNTERPARTY_ID, type: id, presence: required, description: its counterparty}
+  - {name: MARGINED, type: boolean, presence: required, description: "true when a variation margin agreement covers the set (para 112-114, 143)"}
+  - {name: CLEARED, type: boolean, presence: optional, description: "true for a set cleared through a central counterparty: the MPOR floor is 5 days (para 141)"}
+  - {name: THRESHOLD, type: amount, presence: optional, description: "TH, the positive exposure below which the counterparty posts no variation margin (0 when not margined)"}
+  - {name: MTA, type: amount, presence: optional, description: the minimum transfer amount of the margin agreement}
+  - {name: NICA, type: amount, presence: optional, description: "the net independent collateral amount: held minus posted, after haircuts; negative when the bank has posted more (para 112)"}
+  - {name: VM_HELD, type: amount, presence: optional, description: "the variation margin held, net of the margin posted, after haircuts (negative when posted)"}
+  - {name: MPOR_DAYS, type: amount, presence: optional, description: "the margin period of risk the agreement implies, in business days; the floors of para 141-142 apply under it (0: the floor)"}
+  - {name: MARGIN_FREQUENCY_DAYS, type: amount, presence: optional, description: "F, the remargining period in business days (1 for daily); the MPOR is max(floor, MPOR_DAYS) + F − 1"}
+  - {name: DISPUTES, type: integer, presence: optional, description: "margin call disputes in the previous two quarters that lasted longer than the MPOR: more than 2 doubles the floor (para 142)"}
+  - {name: ILLIQUID_COLLATERAL, type: boolean, presence: optional, description: "true when the set holds illiquid collateral or a hard-to-replace OTC derivative: floor 20 days (para 141)"}
+  - {name: REPORTING_CCY, type: text, presence: optional, description: the currency of the amounts}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [NETTING_SET_ID, COUNTERPARTY_ID, MARGINED, business_date, source]
+  - rule: unique
+    key: [NETTING_SET_ID]
+    per: business_date
+  - {rule: pattern, field: NETTING_SET_ID, pattern: ^NS-}
+  - {rule: range, field: MARGIN_FREQUENCY_DAYS, min: 0}
+  - {rule: range, field: MPOR_DAYS, min: 0}
+  - {rule: range, field: DISPUTES, min: 0}
+notes: []
+review: ["supplied: collateral after haircuts is the bank's"]

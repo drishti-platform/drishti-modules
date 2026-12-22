@@ -1,0 +1,90 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: sa_ccr_py
+format: delta
+defaults:
+  load-mode: replace
+tables:
+  sa_ccr_py.saccr-netting-sets:
+    uri: "${lake.root}/sa_ccr_py/saccr-netting-sets"
+    format: delta
+    contract: "saccr-netting-sets@1"
+    id: NETTING_SET_ID
+    promote:
+      - COUNTERPARTY_ID
+      - MARGINED
+      - CLEARED
+      - THRESHOLD
+      - MTA
+      - NICA
+      - VM_HELD
+      - MPOR_DAYS
+      - MARGIN_FREQUENCY_DAYS
+      - DISPUTES
+      - ILLIQUID_COLLATERAL
+    retention: 400
+  sa_ccr_py.saccr-trades:
+    uri: "${lake.root}/sa_ccr_py/saccr-trades"
+    format: delta
+    contract: "saccr-trades@1"
+    id: TRADE_ID
+    promote:
+      - NETTING_SET_ID
+      - COUNTERPARTY_ID
+      - ASSET_CLASS
+      - HEDGING_SET
+      - SUBCLASS
+      - REFERENCE
+      - IS_INDEX
+      - TRANSACTION_TYPE
+      - DIRECTION
+      - NOTIONAL
+      - START_YEARS
+      - END_YEARS
+      - MATURITY_YEARS
+      - EXERCISE_YEARS
+      - OPTION_TYPE
+      - BOUGHT_SOLD
+      - STRIKE
+      - UNDERLYING_PRICE
+      - SHIFT
+      - ATTACHMENT
+      - DETACHMENT
+      - MTM
+    retention: 400
+  sa_ccr_py.saccr-ead:
+    uri: "${lake.root}/sa_ccr_py/saccr-ead"
+    format: delta
+    contract: "saccr-ead@1"
+    id: ROW_ID
+    promote:
+      - LEVEL
+      - COUNTERPARTY_ID
+      - NETTING_SET_ID
+      - MARGINED
+      - ASSET_CLASS
+      - HEDGING_SET
+      - THRESHOLD
+      - MTA
+      - NICA
+      - V
+      - C
+      - RC
+      - EFFECTIVE_NOTIONAL
+      - ADDON
+      - MULTIPLIER
+      - PFE
+      - EAD
+      - EAD_UNMARGINED
+      - CAPPED
+      - MPOR
+      - NETTING_SETS
+      - TRADES
+    retention: 400

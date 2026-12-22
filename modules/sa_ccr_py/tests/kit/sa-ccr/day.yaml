@@ -1,0 +1,59 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+suite: sa-ccr/day
+engine: sa-ccr
+since: "1.0"
+description: >-
+  The SA-CCR engine over one hand-worked netting set: an unmargined FX forward EURUSD, notional 10,000,000, maturity 1 year, MTM 0.
+  RC = max(0 - 0, 0) = 0 (Ch.7 para 105); d = 10,000,000, delta +1, MF = sqrt(min(1, 1) / 1) = 1 (para 139), so D = 10,000,000; the FX
+  add-on is SF 4 percent (para 162, Table 2) x |D| = 400,000 (para 148); the multiplier is 1 (V - C not negative, para 118); PFE = 400,000;
+  EAD = 1.4 x (0 + 400,000) = 560,000 (para 93).
+given:
+  snapshot: {}
+  inputs:
+    saccr-netting-sets:
+      rows:
+        - { NETTING_SET_ID: "NS-1", COUNTERPARTY_ID: "CP-1", MARGINED: false, CLEARED: false, THRESHOLD: 0.0, MTA: 0.0, NICA: 0.0, VM_HELD: 0.0, MPOR_DAYS: 0.0, MARGIN_FREQUENCY_DAYS: 1.0, DISPUTES: 0, ILLIQUID_COLLATERAL: false, business_date: "2026-12-02", source: "hand" }
+    saccr-trades:
+      rows:
+        - { TRADE_ID: "T1", NETTING_SET_ID: "NS-1", COUNTERPARTY_ID: "CP-1", ASSET_CLASS: "FX", HEDGING_SET: "EURUSD", SUBCLASS: null, REFERENCE: null, IS_INDEX: false, TRANSACTION_TYPE: "LINEAR", DIRECTION: "LONG", NOTIONAL: 10000000.0, START_YEARS: 0.0, END_YEARS: 0.0, MATURITY_YEARS: 1.0, EXERCISE_YEARS: null, OPTION_TYPE: null, BOUGHT_SOLD: null, STRIKE: null, UNDERLYING_PRICE: null, SHIFT: null, ATTACHMENT: null, DETACHMENT: null, MTM: 0.0, business_date: "2026-12-02", source: "hand" }
+cases:
+  - id: an-fx-forward-hand-worked
+    source: "hand: see the suite description (OSFI CAR Ch.7)"
+    reference: true
+    request: { outputs: [ saccr-ead ], params: {"as-of": "2026-12-02"}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        saccr-ead:
+          subset: true
+          columns: ["ROW_ID", "LEVEL", "RC", "ADDON", "PFE", "EAD"]
+          rows:
+            - ["SACCR-20261202-TOTAL", "TOTAL", 0.0, 400000.0, 400000.0, 560000.0]
+            - ["SACCR-20261202-CLASS-FX", "ASSET_CLASS", null, 400000.0, null, null]
+            - ["SACCR-20261202-CP-CP-1", "COUNTERPARTY", 0.0, 400000.0, 400000.0, 560000.0]
+            - ["SACCR-20261202-NS-NS-1", "NETTING_SET", 0.0, 400000.0, 400000.0, 560000.0]
+            - ["SACCR-20261202-NS-NS-1-FX", "ASSET_CLASS", null, 400000.0, null, null]
+            - ["SACCR-20261202-NS-NS-1-FX-EURUSD", "HEDGING_SET", null, 400000.0, null, null]
+  - id: no-saccr-trades-table
+    source: "a table that is not there is an answer, naming it"
+    given: { inputs: { saccr-trades: absent } }
+    request: { outputs: [ saccr-ead ], params: { as-of: "2026-12-02" }, visibility: all, seed: 0 }
+    expect: { status: not-found, missing: [ { input: saccr-trades, outputs: [ saccr-ead ] } ] }
+  - id: the-proxy-scale-of-an-fx-candidate
+    source: "hand: SF 4 percent x d 10,000,000 x |delta| 1 = 400,000 (Ch.7 para 162); the exposure what-if's proxy asks this output"
+    request: { outputs: [ saccr-proxy ], params: { candidates: [ { id: "C1", asset-class: "FX", notional: 10000000.0, delta: 1.0, life-years: 1.0 } ] }, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        saccr-proxy:
+          subset: true
+          columns: ["ID", "ASSET_CLASS", "SF", "SCALE"]
+          rows:
+            - ["C1", "FX", 0.04, 400000.0]

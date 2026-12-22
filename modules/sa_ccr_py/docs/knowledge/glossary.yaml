@@ -1,0 +1,59 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  sa_ccr_py:
+    page: sa_ccr_py.md
+    title: SA-CCR
+terms:
+  - term: SA-CCR
+    domain: sa_ccr_py
+    meaning: "The standardised approach for counterparty credit risk: the exposure at default of a netting set is alpha (1.4) times the replacement cost plus the potential future exposure."
+    synonyms: [standardized approach for counterparty credit risk]
+    command: SACCR
+  - term: EAD
+    domain: sa_ccr_py
+    meaning: "Exposure at default: 1.4 × (RC + PFE) for a netting set; for a margined set at most its unmargined EAD."
+    synonyms: [exposure at default]
+    command: SACCR
+  - term: Replacement cost
+    domain: sa_ccr_py
+    meaning: "RC: what replacing the trades would cost if the counterparty defaulted today, after collateral; for a margined set at least the threshold plus the MTA minus the NICA."
+    synonyms: [RC]
+    command: SACCR
+  - term: PFE
+    domain: sa_ccr_py
+    meaning: "Potential future exposure: the PFE multiplier times the aggregate add-on."
+    synonyms: [potential future exposure]
+    command: SACCR
+  - term: Add-on
+    domain: sa_ccr_py
+    meaning: "The supervisory measure of how far a hedging set's value may move: the supervisory factor times its effective notional, combined across entities with prescribed correlations."
+    synonyms: [AddOn]
+    command: SACCR
+  - term: PFE multiplier
+    domain: sa_ccr_py
+    meaning: "Recognises over-collateralisation and negative value: min(1, 5% + 95% × exp((V − C) / (2 × 95% × AddOn)))."
+    synonyms: [multiplier]
+    command: SACCR
+  - {term: Hedging set, domain: sa_ccr_py, meaning: "Trades whose risks may offset: one currency for interest rate, one pair for FX, all credit, all equity, and four commodity groups.", command: SACCR}
+  - term: Supervisory duration
+    domain: sa_ccr_py
+    meaning: "SD = (exp(−0.05 S) − exp(−0.05 E)) / 0.05: turns an interest rate or credit notional into its adjusted notional."
+    synonyms: [SD]
+  - term: Maturity factor
+    domain: sa_ccr_py
+    meaning: "MF: √(min(M, 1 year) / 1 year) for an unmargined set, 1.5 × √(MPOR / 250) for a margined set."
+    synonyms: [MF]
+  - {term: NICA, domain: sa_ccr_py, meaning: "Net independent collateral amount: the collateral held that does not move with the value of the trades, minus that posted.", command: CCRNS}
+  - term: MPOR
+    domain: sa_ccr_py
+    meaning: "Margin period of risk: the business days between the last margin exchange and the close-out; floors of 10, 5 or 20 days."
+    synonyms: [margin period of risk]
+    command: CCRNS

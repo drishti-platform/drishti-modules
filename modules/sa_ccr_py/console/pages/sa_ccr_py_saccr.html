@@ -1,0 +1,117 @@
+{#
+  Project Drishti · Any data. Any domain. One grammar.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL.
+
+  See the LICENSE file in the root of this repository for the full terms.
+#}
+{# The SA-CCR page (route capital, word CCRPLAY): a composed page of the module. Every number on it is the module's engine's answer (engine
+   sa-ccr: saccr-ead for the day, saccr-explain for one netting set, saccr-playground and saccr-book for the Playground), through the module's API
+   proxy to the engine host, with the reader's row rules and masks; the script only draws the answer with Drishti Elements and sends the book back
+   when it changes. Phone first: one column, cards stacked; wider screens put the cards side by side. #}
+{% extends "kernel/page.html" %}
+{% block assets %}<link rel="stylesheet" href="{{ asset('css/drishti_sa_ccr_py-saccr.css') }}">{% endblock %}
+{% block page %}
+<div class="saccr" id="saccr" data-api="{{ api('') }}" data-help="{{ BASE }}/help/section/sa_ccr_py" data-view="{{ url_for('saccr', id='__ID__') }}"
+     data-trades="{{ url_for('ccrtr', id='__ID__') }}" data-sets="{{ url_for('ccrns', id='__ID__') }}">
+  {{ elements.header('SA-CCR', 'Exposure at default under OSFI CAR Chapter 7') }}
+  <p class="saccr-crumb" id="saccr-crumb">Banking · Counterparty credit · <span id="saccr-date">…</span></p>
+  <nav class="saccr-tabs" role="tablist" aria-label="SA-CCR views">
+    <button type="button" role="tab" class="saccr-tab" data-tab="capital" aria-selected="true" aria-controls="saccr-capital">Capital</button>
+    <button type="button" role="tab" class="saccr-tab" data-tab="play" aria-selected="false" aria-controls="saccr-play">Playground</button>
+    <button type="button" role="tab" class="saccr-tab" data-tab="explain" aria-selected="false" aria-controls="saccr-explain">Explain</button>
+    <button type="button" role="tab" class="saccr-tab" data-tab="files" aria-selected="false" aria-controls="saccr-files">Files</button>
+  </nav>
+  <p class="saccr-status" id="saccr-status" role="status" aria-live="polite">Reading the exposure of the latest day…</p>
+  <p class="saccr-error" id="saccr-error" role="alert" hidden></p>
+
+  {# ---- Capital: the day's EAD, the add-ons by asset class, the largest netting sets #}
+  <section id="saccr-capital" role="tabpanel" data-panel="capital">
+    <div class="saccr-cards">
+      {% call elements.card('Exposure at default', class='saccr-total') %}
+        <p class="saccr-big" id="saccr-ead">…</p>
+        <div class="saccr-three">
+          <div><span class="saccr-k">Replacement cost</span><span class="saccr-v" id="saccr-rc"></span></div>
+          <div><span class="saccr-k">PFE</span><span class="saccr-v" id="saccr-pfe"></span></div>
+          <div><span class="saccr-k">Netting sets</span><span class="saccr-v" id="saccr-sets"></span></div>
+        </div>
+        <p class="saccr-rule">EAD = 1.4 × (RC + PFE) · <a href="{{ BASE }}/help/section/sa_ccr_py#para-93">OSFI CAR ch. 7</a></p>
+      {% endcall %}
+      {% call elements.card('Add-ons by asset class', class='saccr-addons') %}
+        <div class="saccr-chart" id="saccr-addon-chart" aria-label="Add-ons by asset class"></div>
+        <p class="saccr-note">Each class summed over the netting sets, before each set's multiplier.</p>
+      {% endcall %}
+      {% call elements.card('Largest netting sets', class='saccr-largest') %}
+        <ol class="saccr-list" id="saccr-largest" aria-label="Largest netting sets by EAD"></ol>
+        <label class="saccr-field">Business date <input type="date" id="saccr-day"></label>
+      {% endcall %}
+    </div>
+  </section>
+
+  {# ---- Explain: one netting set, step by step #}
+  <section id="saccr-explain" role="tabpanel" data-panel="explain" hidden>
+    {% call elements.card('Netting set', class='saccr-set') %}
+      <div class="saccr-bar"><label class="saccr-field">Netting set <input type="text" id="saccr-ns" placeholder="NS-0007" size="9"></label>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="explain">Explain</button></div>
+      <dl class="saccr-terms" id="saccr-terms"></dl>
+    {% endcall %}
+    {% call elements.card('EAD, step by step') %}
+      <ol class="saccr-ladder" id="saccr-ladder"></ol>
+    {% endcall %}
+    {% call elements.card('Interest rate hedging sets', class='saccr-ir') %}
+      <div class="saccr-chart saccr-chart-low" id="saccr-ir-chart" aria-label="Interest rate hedging sets"></div>
+      <p class="saccr-note" id="saccr-ir-note"></p>
+    {% endcall %}
+    <p class="saccr-actions"><button type="button" class="btn btn-primary" data-act="to-play">Open in playground</button></p>
+  </section>
+
+  {# ---- Playground: one netting set of 1 to 50 trades, computed on the server #}
+  <section id="saccr-play" role="tabpanel" data-panel="play" hidden>
+    <div class="saccr-tiles" id="saccr-tiles">
+      <div class="saccr-tile" data-tile="ead"><span class="saccr-k">EAD</span><span class="saccr-v" data-v></span><span class="saccr-s" data-s></span></div>
+      <div class="saccr-tile" data-tile="rc"><span class="saccr-k">RC</span><span class="saccr-v" data-v></span><span class="saccr-s" data-s></span></div>
+      <div class="saccr-tile" data-tile="pfe"><span class="saccr-k">PFE</span><span class="saccr-v" data-v></span><span class="saccr-s" data-s></span></div>
+      <div class="saccr-tile" data-tile="mult"><span class="saccr-k">Multiplier</span><span class="saccr-v" data-v></span><span class="saccr-s" data-s></span></div>
+    </div>
+    {% call elements.card('Netting set terms') %}
+      {{ elements.grid('terms', 'The netting set\'s margin terms', 'saccr-grid saccr-grid-low') }}
+    {% endcall %}
+    {% call elements.card('Trades') %}
+      <div class="saccr-bar" role="toolbar" aria-label="The book">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="add">+ Row</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="remove">Remove row</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="demo">Reset to demo book</button>
+        <button type="button" class="btn btn-sm btn-primary" data-act="recompute">Recompute</button>
+      </div>
+      <p class="saccr-note">Edit a cell, paste cells copied from a spreadsheet (Ctrl+V) or add a row: the book is computed again on the server. A row that cannot be computed is refused in words that name it.</p>
+      {{ elements.grid('trades', 'Trades of the netting set', 'saccr-grid saccr-grid-tall') }}
+    {% endcall %}
+    {% call elements.card('Add-ons') %}
+      {{ elements.grid('addons', 'Hedging sets and asset classes', 'saccr-grid') }}
+    {% endcall %}
+    {% call elements.card('How the EAD is reached') %}
+      <ol class="saccr-ladder" id="saccr-play-ladder"></ol>
+    {% endcall %}
+    {% call elements.card('Parameters') %}
+      <div class="saccr-bar"><span class="saccr-note">Every parameter in use, with its OSFI paragraph. The three marked editable are what-ifs.</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="reset-params">Reset the parameters</button></div>
+      {{ elements.grid('params', 'Parameters', 'saccr-grid') }}
+    {% endcall %}
+    <p class="saccr-note" id="saccr-play-note"></p>
+  </section>
+
+  {# ---- Files: the day's records and the inputs, each with the record view's own CSV, JSON Lines and PDF #}
+  <section id="saccr-files" role="tabpanel" data-panel="files" hidden>
+    {% call elements.card('Files') %}
+      <p class="saccr-note">Each opens the record; its Download menu gives CSV and JSON Lines, Print gives the PDF. What you can see there is what your role may see.</p>
+      <ul class="saccr-files" id="saccr-file-list"></ul>
+    {% endcall %}
+  </section>
+
+  <p class="saccr-links"><a href="{{ BASE }}/help/section/sa_ccr_py">The guide and the tutorial</a> · the parameter file: <code>python/sa_ccr/saccr-parameters.yaml</code></p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/drishti_sa_ccr_py-saccr.js') }}"></script>{% endblock %}

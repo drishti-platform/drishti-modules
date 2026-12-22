@@ -1,0 +1,20 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+about: 1
+intro:
+  refresh: tools/generate_data.py
+  sources:
+    - {name: "Bank trade, valuation and collateral systems", licence: Supplied by the site; the module never prices, internal-only: false, used-for: the two input kinds}
+    - {name: "Synthetic sample (tools/generate_data.py, seed 13)", licence: Proprietary (part of Drishti); invented numbers, internal-only: false, used-for: every committed test file}
+    - {name: "OSFI CAR Chapter 7, section 7.1.7 (SA-CCR)", licence: Public regulatory guideline; its parameters are cited by paragraph in python/sa_ccr/saccr-parameters.yaml, internal-only: false, used-for: the EAD parameters}
+    - {name: Basel Framework CRE52 and BCBS 279 Annex 4, licence: "Public; the reference text and the worked examples the module's tests reproduce", internal-only: false, used-for: the reference and the tests}
+  sections:
+    What it is: "SA-CCR exposure at default per netting set under OSFI CAR Chapter 7 (replacement cost, PFE multiplier, add-ons by asset class, collateral and margin) from supplied trades; also the supervisory factor of the exposure what-if and pre-deal proxy"
+    Data sources and licences: "The committed test data is synthetic. The parameters are the published ones of OSFI Capital Adequacy Requirements Guideline, Chapter 7, each cited by paragraph."

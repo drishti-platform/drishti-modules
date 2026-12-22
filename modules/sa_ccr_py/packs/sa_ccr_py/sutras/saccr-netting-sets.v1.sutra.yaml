@@ -1,0 +1,81 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: saccr-netting-sets
+version: 1
+libraries: ["core@1"]
+description: "The margin terms of each netting set as SA-CCR reads them: margined or not, threshold, MTA, NICA, variation margin held, MPOR and margin frequency."
+doc:
+  summary: "The margin terms of each netting set as SA-CCR reads them: margined or not, threshold, MTA, NICA, variation margin held, MPOR and margin frequency."
+  description: "The margin terms of each netting set as SA-CCR reads them: margined or not, threshold, MTA, NICA, variation margin held, MPOR and margin frequency. One row per netting set and business date."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/saccr-netting-sets/NS-0001, CCRNS NS-0001]
+  category: Risk
+  tags: [sa_ccr_py, saccr-netting-sets, record]
+  use-when: "You have one sa-ccr netting sets (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One saccr-netting-sets record; the page reads NETTING_SET_ID, COUNTERPARTY_ID, MARGINED, CLEARED, THRESHOLD, MTA, NICA, VM_HELD and more."
+    sample-row:
+      NETTING_SET_ID: NS-0001
+      COUNTERPARTY_ID: CP-001
+      MARGINED: true
+      CLEARED: false
+      THRESHOLD: 0.0
+      MTA: 100000.0
+      NICA: 0.0
+      VM_HELD: -929641.72
+      MPOR_DAYS: 0.0
+      MARGIN_FREQUENCY_DAYS: 1.0
+      DISPUTES: 0
+      ILLIQUID_COLLATERAL: false
+      REPORTING_CCY: CAD
+      business_date: "2026-12-16"
+  example: CCRNS NS-0001
+  see-also: [saccr-trades, saccr-ead]
+  keywords: [sa_ccr_py, saccr-netting-sets]
+  since: "0.1.0"
+match:
+  kind: saccr-netting-sets
+  priority: 10
+title:
+  pill: Risk · SA-CCR netting sets
+  id: $.NETTING_SET_ID
+  with: $.COUNTERPARTY_ID
+strip:
+  - {label: Counterparty, bind: $.COUNTERPARTY_ID, emphasis: true}
+  - {label: Margined, bind: $.MARGINED}
+  - {label: Threshold, bind: $.THRESHOLD, fmt: amount0}
+  - {label: MTA, bind: $.MTA, fmt: amount0}
+  - {label: NICA, bind: $.NICA, fmt: amount0}
+  - {label: VM held, bind: $.VM_HELD, fmt: amount0}
+panels:
+  - id: detail
+    kind: kv
+    title: SA-CCR netting sets
+    columns:
+      - {label: Netting set id, bind: $.NETTING_SET_ID}
+      - {label: Counterparty id, bind: $.COUNTERPARTY_ID}
+      - {label: Margined, bind: $.MARGINED}
+      - {label: Cleared, bind: $.CLEARED}
+      - {label: Threshold, bind: $.THRESHOLD}
+      - {label: Mta, bind: $.MTA}
+      - {label: Nica, bind: $.NICA}
+      - {label: Vm held, bind: $.VM_HELD}
+      - {label: Mpor days, bind: $.MPOR_DAYS}
+      - {label: Margin frequency days, bind: $.MARGIN_FREQUENCY_DAYS}
+      - {label: Disputes, bind: $.DISPUTES}
+      - {label: Illiquid collateral, bind: $.ILLIQUID_COLLATERAL}
+      - {label: Reporting ccy, bind: $.REPORTING_CCY}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw
