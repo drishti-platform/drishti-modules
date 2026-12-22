@@ -343,6 +343,8 @@ def glossary(S: dict) -> str:
 def knowledge_page(S: dict) -> str:
     lines = [f"# {S['title']}", "", S["about"], "", "## Kinds", ""]
     lines += [f"- **{K['label']}** (`{K['mnemonic']}`, kind `{k}`): {K['description']}" for k, K in S["kinds"].items()]
+    for title, body in S.get("knowledge", []):                 # optional: sections a module adds for Ask (its method, where its figures come from)
+        lines += ["", f"## {title}", "", *body]
     lines += ["", "## Glossary", ""]
     lines += [f"- **{t}**: {m}" for t, m, _, _ in S["glossary"]]
     return "\n".join(lines) + "\n"
@@ -534,11 +536,11 @@ def register(groups, srv, ctx):
                 n, key, seen = 0, KINDS[k][1].split("+"), set()
                 for f, r in _rows(k):
                     n += 1
-                    ident = tuple(r.get(x) for x in key)
-                    if None in ident or ident in seen:
+                    ident = tuple(r.get(x) for x in key)                        # a key is unique within its business date
+                    if None in ident or (ident, r.get("business_date")) in seen:
                         bad += 1
                         print(f"{k}: row {n}: missing or repeated key {key}")
-                    seen.add(ident)
+                    seen.add((ident, r.get("business_date")))
                     if not r.get("business_date") or not r.get("source"):
                         bad += 1
                         print(f"{k}: row {n}: business_date or source missing")

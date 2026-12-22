@@ -1,5 +1,26 @@
-# Project Drishti · Any data. Any domain. One grammar. Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved. PROPRIETARY AND CONFIDENTIAL.
-# The exposure what-if proxy's scale SF x d x |delta| as Banking's Java computed it before the SA-CCR table moved to this module (drishti-banking ExposureWhatIf at 4349b4c3): asset class, notional, delta, life in years, the double's bits, the value.
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+"""The exposure what-if proxy's scale SF x d x |delta| equals, bit for bit, what Banking's Java computed before the supervisory factors moved
+into this module: 486 cases (asset class, notional, delta, life in years, the double's bits, the value), recorded from Banking's
+ExposureWhatIf as it was then. The module now answers the scale; these figures hold it to the one it replaces."""
+from __future__ import annotations
+
+import struct
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "python"))
+from sa_ccr import maths as M  # noqa: E402
+from sa_ccr.params import Rules  # noqa: E402
+
+GOLDEN = """\
 Rates	100.0	1.0	0.0027397260273972603	4563959768329004032	0.0013697691917491372
 Rates	100.0	1.0	0.5	4598063561969651104	0.24690087971667385
 Rates	100.0	1.0	1.0	4602457345743715080	0.48770575499285984
@@ -486,3 +507,17 @@ Inflation	-5000000.0	0.5	1.0	4667928591185312389	12192.643874821495
 Inflation	-5000000.0	0.5	1.0027397260273974	4667946498996614453	12225.217993820648
 Inflation	-5000000.0	0.5	4.75	4677496569099276339	52850.777254730834
 Inflation	-5000000.0	0.5	10.0	4681496165004626586	98367.33507184163
+"""
+
+
+def bits(x: float) -> int:
+    return struct.unpack("<q", struct.pack("<d", x))[0]
+
+
+def test_the_proxy_scale_equals_the_java_it_replaces_bit_for_bit():
+    rules, n = Rules.load(), 0
+    for line in GOLDEN.splitlines():
+        c, no, d, m, b, _ = line.split("\t")
+        assert bits(M.proxy_scale("x", c, float(no), float(d), float(m), rules).scale) == int(b), line
+        n += 1
+    assert n == 486

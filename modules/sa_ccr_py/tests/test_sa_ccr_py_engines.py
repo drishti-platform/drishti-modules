@@ -191,3 +191,17 @@ def test_the_sample_data_is_what_the_generator_writes():
     assert engines.ead_rows(maths.ead_all(sets, trades, RULES), "2026-12-18", RULES) == rows("saccr-ead")
     assert 200 <= len(sets) <= 500 and len(trades) <= 10_000
     assert generate_data.SOURCE.format(seed=13) == rows("saccr-trades")[0]["source"]
+
+
+def test_the_command_line_reads_the_same_figures():
+    import io
+    from sa_ccr import cli
+    out = io.StringIO()
+    assert cli.main(["ead", "--day", "2026-12-18", "--top", "2"], out) == 0
+    assert f"SA-CCR EAD 2026-12-18: {rows('saccr-ead')[0]['EAD']:,.0f}" in out.getvalue()
+    out = io.StringIO()
+    assert cli.main(["explain", "--day", "2026-12-18", "--netting-set", "NS-0007"], out) == 0 and "[Ch.7 para 93" in out.getvalue()
+    out = io.StringIO()
+    assert cli.main(["proxy", "--asset-class", "FX", "--notional", "1e7"], out) == 0 and "= 400,000.00" in out.getvalue()
+    out = io.StringIO()
+    assert cli.main(["explain", "--day", "2026-12-18", "--netting-set", "NS-9999"], out) == 2 and out.getvalue().startswith("refused")

@@ -14,7 +14,7 @@
 2. **Ours** (Drishti's own hand-worked cases S1 to S7, written before the code from the paragraphs alone, each figure to the cent): one of each
    asset class, a negative-value netting set, a margined set with and without disputes, a credit index and a shifted swaption.
 3. **The proxy against the Java it replaces**: the exposure what-if's scale SF x d x |delta| equals, bit for bit, what Banking's Java computed
-   before the supervisory factors moved into this module (tests/golden/java-proxy-scales.tsv, 486 cases), and the stand-in Banking's tests use."""
+   before the supervisory factors moved into this module (tests/test_sa_ccr_py_java_golden.py, 486 cases), and the stand-in Banking's tests use."""
 from __future__ import annotations
 
 import json
@@ -143,17 +143,6 @@ def test_a_trade_that_cannot_be_computed_is_refused_naming_it(change, code):
 # ---- 3. the proxy against the Java it replaces -------------------------------------------------------------------------------------------
 def bits(x: float) -> int:
     return struct.unpack("<q", struct.pack("<d", x))[0]
-
-
-def test_the_proxy_scale_equals_the_java_it_replaces_bit_for_bit():
-    n = 0
-    for line in (HERE / "golden" / "java-proxy-scales.tsv").read_text(encoding="utf-8").splitlines():
-        if line.startswith("#"):
-            continue
-        c, no, d, m, b, _ = line.split("\t")
-        assert bits(M.proxy_scale("x", c, float(no), float(d), float(m), R).scale) == int(b), line
-        n += 1
-    assert n == 486
 
 
 def test_the_tck_candidate_and_banking_s_stand_in_agree_with_the_module():
