@@ -123,6 +123,8 @@ def test_the_ead_output_through_compute_equals_the_sample(tmp_path):
     assert t.column_names == [n for n, _ in OUTPUTS["saccr-ead"]]
     assert t.to_pylist() == [{k: v for k, v in x.items()} for x in rows("saccr-ead")]
     assert r.meta["ead"] == pytest.approx(rows("saccr-ead")[0]["EAD"])
+    latest = engines.SaCcr().compute(Req("saccr-ead"), lake(tmp_path)).tables["saccr-ead"].to_pylist()   # no as-of: the latest day
+    assert latest == t.to_pylist()
 
 
 def test_the_book_the_explanation_and_the_playground_agree(tmp_path):

@@ -168,10 +168,12 @@ class SaCcr(_Engine):
             return self.explain(req, inputs)
         if kind == self.proxy:
             return self.scales(req, inputs)
-        as_of, rules = as_of_of(req), rules_of(req)
-        sets, trades = book_of(read_rows(_need(inputs, SETS, self.kind)), read_rows(_need(inputs, TRADES, self.kind)), as_of)
+        rules = rules_of(req)
+        set_rows, trade_rows = read_rows(_need(inputs, SETS, self.kind)), read_rows(_need(inputs, TRADES, self.kind))
+        as_of = as_of_of(req) if req.param("as-of") else _play.latest(set_rows, "")[0]     # blank: the latest date the netting sets hold
+        sets, trades = book_of(set_rows, trade_rows, as_of)
         if not sets:
-            raise ComputeError(f"no netting sets for {as_of} in {SETS} [SACCR-D21]")
+            raise ComputeError(f"no netting sets for {as_of or 'any date'} in {SETS} [SACCR-D21]")
         try:
             results = maths.ead_all(sets, trades, rules)
         except (maths.MathsError, ParamsError) as e:
