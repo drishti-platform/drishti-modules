@@ -98,7 +98,14 @@ Sutras, the page and the sample data. It needs no Java, no pom and no Maven step
 3. **Switch it on.** An administrator switches the module on under Admin, Modules. When it is off, its page, kinds and engine are not
    served, and Banking's `addon` what-if and pre-deal proxy say in words that the module is needed.
 4. **Load the sample data** (optional) into the module's lake (by default `<data folder>/delta/sa_ccr_py`):
-   `python tools/drishti.py sa_ccr_py build --lake <data folder>/delta/sa_ccr_py`.
+   `python tools/drishti.py sa_ccr_py build --lake <data folder>/delta/sa_ccr_py`. From a drishti-modules checkout beside the framework, the
+   command group is found through the modules folder, named with the settings:
+   ```
+   printf "drishti.home=$PWD\n" > modules-here.ini
+   DRISHTI_MODULES_HOME=<drishti-modules>/modules python tools/drishti.py --settings modules-here.ini sa_ccr_py verify
+   ```
+   `DRISHTI_MODULES_HOME` names the folder that holds the modules (`<drishti-modules>/modules`, not the repository root), and a folder
+   outside the framework is read only when a settings file is named.
    Your own data goes in the same two input kinds (the data guide).
 
 **Pins and certificate.** The module needs a server whose kernel API is 1.1 or later and below 2 (`kernel: ">=1.1 <2.0"` in

@@ -74,7 +74,7 @@ DRISHTI_MODULES_HOME=../drishti-modules/modules python tools/drishti.py --settin
 ```
 
 `verify` checks every record's key within its date, and its `business_date` and `source`. It prints, for example,
-`le-exposures: 4926 rows checked`. `build` loads the four kinds into the module's lake.
+`le-exposures: 4802 rows checked` (both quarter ends). `build` loads the four kinds into the module's lake.
 
 **YAML.** Your own data goes in the three input kinds, one JSON object per line. Every field is in the data guide. A counterparty, one of its
 group, an exposure with a guarantee, and Tier 1:

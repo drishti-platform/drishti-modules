@@ -196,6 +196,8 @@ over its limit, one province is exempt, and one G-SIB counts against the tighter
 - Groups come from the connections the bank supplies. The module applies B-2's tests to them but does not discover connections.
 - The OSFI930-shaped file is for review: it is not the return, and nothing is filed.
 - The Playground holds at most 50 counterparties and 50 exposures.
+- A row rule that hides a group's parent or a guarantee's provider from a role makes the group or the substitution unknown to it: the engine
+  refuses that entity in words (`LEX-D06`, `LEX-D12`) rather than answer with part of the group.
 - Each input table must hold every column of its kind. An optional column may be empty on a row (see the data guide).
 
 ## Documents

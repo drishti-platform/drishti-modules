@@ -196,7 +196,8 @@ def test_a_row_rule_holds_on_the_python_engine_s_input(server, people):
     admin = _rows(_get(server, "/api/v1/engines/large-exposures/outputs/large-exposures", "drishti-dev-admin", ["admin"], **{"as-of": DAY}))
     ruled = _rows(_get(server, "/api/v1/engines/large-exposures/outputs/large-exposures", "ruth", ["ruled"], **{"as-of": DAY}))
     shipped = _shipped("large-exposures")
-    assert [r["NET"] for r in admin] == pytest.approx([r["NET"] for r in kind(cps, xs)], rel=1e-12) == pytest.approx([r["NET"] for r in shipped], rel=1e-12)
+    assert [r["NET"] for r in admin] == pytest.approx([r["NET"] for r in kind(cps, xs)], rel=1e-12)
+    assert [r["NET"] for r in admin] == pytest.approx([r["NET"] for r in shipped], rel=1e-12)
     expect = [r for r in kind(mine(cps), mine(xs)) if r["LEVEL"] == "TOTAL" or r["COUNTERPARTY_ID"] == MINE]
     assert [(r["ROW_ID"], r["NET"]) for r in ruled] == [(r["ROW_ID"], pytest.approx(r["NET"], rel=1e-12)) for r in expect]
     assert {r["COUNTERPARTY_ID"] for r in ruled if r["LEVEL"] != "TOTAL"} == {MINE}
