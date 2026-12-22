@@ -1,0 +1,135 @@
+{#
+  Project Drishti · Any data. Any domain. One grammar.
+
+  Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+  All rights reserved.
+
+  PROPRIETARY AND CONFIDENTIAL.
+
+  See the LICENSE file in the root of this repository for the full terms.
+#}
+{# The Large exposures page (route concentration, word LEXP): a composed page of the module. Every number on it is the module's engine's answer
+   (engine large-exposures: the kind large-exposures for the quarter end, le-explain for one group, le-osfi930 for the return's layout,
+   le-playground and le-demo-book for the Playground), through the module's API proxy to the engine host, with the reader's row rules and masks;
+   the script only draws the answer with Drishti Elements and sends the book back when it changes. Phone first: one column, cards stacked; wider
+   screens put the cards side by side. #}
+{% extends "kernel/page.html" %}
+{% block assets %}<link rel="stylesheet" href="{{ asset('css/drishti_large_exposures_py-le.css') }}">{% endblock %}
+{% block page %}
+<div class="lex" id="lex" data-api="{{ api('') }}" data-help="{{ BASE }}/help/section/large_exposures_py" data-view="{{ url_for('lex', id='__ID__') }}"
+     data-counterparty="{{ url_for('lecp', id='__ID__') }}" data-capital="{{ url_for('let1', id='__ID__') }}">
+  {{ elements.header('Large exposures', 'Concentration against Tier 1 under OSFI Guideline B-2') }}
+  <p class="lex-crumb">Banking · Concentration · quarter end <span id="lex-date">…</span></p>
+  <nav class="lex-tabs" role="tablist" aria-label="Large exposures views">
+    <button type="button" role="tab" class="lex-tab" data-tab="overview" aria-selected="true" aria-controls="lex-overview">Overview</button>
+    <button type="button" role="tab" class="lex-tab" data-tab="group" aria-selected="false" aria-controls="lex-group">Group</button>
+    <button type="button" role="tab" class="lex-tab" data-tab="play" aria-selected="false" aria-controls="lex-play">Playground</button>
+    <button type="button" role="tab" class="lex-tab" data-tab="files" aria-selected="false" aria-controls="lex-files">Files</button>
+  </nav>
+  <p class="lex-status" id="lex-status" role="status" aria-live="polite">Reading the large exposures of the latest quarter end…</p>
+  <p class="lex-error" id="lex-error" role="alert" hidden></p>
+
+  {# ---- Overview: the switches, the three tiles, the bars against 10 % and the limit, the OSFI930 layout #}
+  <section id="lex-overview" role="tabpanel" data-panel="overview">
+    <div class="lex-switch" role="radiogroup" aria-label="Which list">
+      <button type="button" class="lex-seg" data-list="largest" aria-checked="true" role="radio">Largest <span id="lex-n">20</span></button>
+      <button type="button" class="lex-seg" data-list="large" aria-checked="false" role="radio">≥ 10 % of Tier 1</button>
+      <button type="button" class="lex-seg" data-list="osfi930" aria-checked="false" role="radio">OSFI930 file</button>
+    </div>
+    <div class="lex-tiles">
+      <div class="lex-tile"><span class="lex-k">Tier 1</span><span class="lex-v" id="lex-tier1"></span><span class="lex-s">millions</span></div>
+      <div class="lex-tile"><span class="lex-k">≥ 10 %</span><span class="lex-v" id="lex-large"></span><span class="lex-s">exposures</span></div>
+      <div class="lex-tile lex-tile-bad"><span class="lex-k">Breaches</span><span class="lex-v" id="lex-breaches"></span><span class="lex-s" id="lex-breach-s"></span></div>
+    </div>
+    <div id="lex-bars-panel">
+      {% call elements.card('% of Tier 1 · after mitigation', class='lex-bars') %}
+        <div class="lex-chart" id="lex-chart" aria-label="Share of Tier 1 after mitigation, with the 10 % and limit lines"></div>
+        <ol class="lex-list" id="lex-list" aria-label="Counterparties and groups"></ol>
+        <p class="lex-note">List size is a setting: 20 by default (OSFI B-2), e.g. 100 for an internal review.
+          <label class="lex-field">Largest <input type="number" id="lex-largest" min="1" max="500" value="20"></label>
+          <label class="lex-field">Quarter end <input type="date" id="lex-day"></label></p>
+      {% endcall %}
+    </div>
+    <div id="lex-osfi-panel" hidden>
+      {% call elements.card('OSFI930 Large Exposures Return · for review') %}
+        <div class="lex-bar" role="toolbar" aria-label="Worksheet">
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-act="sheet" data-sheet="CONNECTED">Connected counterparties</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-act="sheet" data-sheet="INDIVIDUAL">Individual counterparties</button>
+          <button type="button" class="btn btn-sm btn-primary" data-act="csv">Download CSV</button>
+        </div>
+        <p class="lex-note">Laid out like the return's worksheets, amounts in thousands, for the bank's own review: nothing is filed. The XLSX comes from <code>python -m large_exposures osfi930 --xlsx</code>.</p>
+        {{ elements.grid('osfi', 'OSFI930 worksheet', 'lex-grid lex-grid-tall') }}
+      {% endcall %}
+    </div>
+  </section>
+
+  {# ---- Group: one group or counterparty, from gross exposure to the share of Tier 1, its members and why they are grouped #}
+  <section id="lex-group" role="tabpanel" data-panel="group" hidden>
+    <div class="lex-bar"><label class="lex-field">Group or counterparty <input type="text" id="lex-entity" placeholder="GRP-CP-001" size="12"></label>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-act="explain">Explain</button></div>
+    {% call elements.card('', class='lex-head') %}
+      <p class="lex-name" id="lex-g-name"></p>
+      <p class="lex-big" id="lex-g-share"></p><p class="lex-k">% of Tier 1</p>
+      <p class="lex-over" id="lex-g-over"></p>
+    {% endcall %}
+    {% call elements.card('Gross exposure → credit risk mitigation → exposure after mitigation') %}
+      <ol class="lex-flow" id="lex-flow"></ol>
+    {% endcall %}
+    {% call elements.card('Members', class='lex-members') %}
+      <div class="lex-chart lex-chart-low" id="lex-m-chart" aria-label="Members by exposure after mitigation"></div>
+      <ol class="lex-list" id="lex-m-list"></ol>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-act="all-members" id="lex-m-all" hidden></button>
+    {% endcall %}
+    {% call elements.card('Why grouped', class='lex-why') %}
+      <p id="lex-why"></p>
+    {% endcall %}
+    {% call elements.card('Every step') %}
+      <ol class="lex-ladder" id="lex-ladder"></ol>
+    {% endcall %}
+  </section>
+
+  {# ---- Playground: Tier 1, counterparties and exposures (up to 50 each) computed on the server #}
+  <section id="lex-play" role="tabpanel" data-panel="play" hidden>
+    {% call elements.card('Tier 1') %}
+      {{ elements.grid('capital', 'Tier 1 and the bank', 'lex-grid lex-grid-low') }}
+    {% endcall %}
+    {% call elements.card('Counterparties') %}
+      <div class="lex-bar" role="toolbar" aria-label="The book">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="add-cp">+ Counterparty</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="add-x">+ Exposure</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="remove">Remove row</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="demo">Reset to demo book</button>
+        <button type="button" class="btn btn-sm btn-primary" data-act="recompute">Recompute</button>
+      </div>
+      <p class="lex-note">Edit a cell, paste cells copied from a spreadsheet (Ctrl+V) or add a row: the book is computed again on the server. A row that cannot be computed is refused in words that name it.</p>
+      {{ elements.grid('cps', 'Counterparties and their connections', 'lex-grid') }}
+    {% endcall %}
+    {% call elements.card('Exposures and mitigation') %}
+      {{ elements.grid('xs', 'Exposures', 'lex-grid lex-grid-tall') }}
+    {% endcall %}
+    {% call elements.card('Groups and counterparties against Tier 1') %}
+      {{ elements.grid('results', 'Results', 'lex-grid') }}
+    {% endcall %}
+    {% call elements.card('How the share of Tier 1 is reached') %}
+      <ol class="lex-ladder" id="lex-play-ladder"></ol>
+    {% endcall %}
+    {% call elements.card('Parameters') %}
+      <div class="lex-bar"><span class="lex-note">Every parameter in use, with its B-2 paragraph. The two marked editable are what-ifs.</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-act="reset-params">Reset the parameters</button></div>
+      {{ elements.grid('params', 'Parameters', 'lex-grid') }}
+    {% endcall %}
+    <p class="lex-note" id="lex-play-note"></p>
+  </section>
+
+  {# ---- Files: the quarter's records, each with the record view's own CSV, JSON Lines and PDF #}
+  <section id="lex-files" role="tabpanel" data-panel="files" hidden>
+    {% call elements.card('Files') %}
+      <p class="lex-note">Each opens the record; its Download menu gives CSV and JSON Lines, Print gives the PDF. What you can see there is what your role may see.</p>
+      <ul class="lex-files" id="lex-file-list"></ul>
+    {% endcall %}
+  </section>
+
+  <p class="lex-links"><a href="{{ BASE }}/help/section/large_exposures_py">The guide and the tutorial</a> · the parameter file: <code>python/large_exposures/le-parameters.yaml</code></p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/drishti_large_exposures_py-le.js') }}"></script>{% endblock %}

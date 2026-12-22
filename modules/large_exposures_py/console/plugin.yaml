@@ -1,0 +1,69 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+format: 2
+module: large_exposures_py
+title: Large exposures
+routes:
+  - {id: concentration, path: /concentration, page: large_exposures_py_le.html, function: LEXP, title: Large exposures}
+  - {id: lecp, path: "/large_exposures_py/le-counterparties/{id}", sutra: large_exposures_py/le-counterparties, function: LECP, title: Large exposure counterparties}
+  - {id: leex, path: "/large_exposures_py/le-exposures/{id}", sutra: large_exposures_py/le-exposures, function: LEEX, title: Large exposure exposures}
+  - {id: let1, path: "/large_exposures_py/le-capital/{id}", sutra: large_exposures_py/le-capital, function: LET1, title: Tier 1 capital for large exposures}
+  - {id: lex, path: "/large_exposures_py/large-exposures/{id}", sutra: large_exposures_py/large-exposures, function: LEX, title: Large exposures}
+menus:
+  - {menu: large_exposures_py, label: Large exposures, route: concentration, icon: shield, desc: "Large exposures at the quarter end: the largest 20 and those at or above 10 % of Tier 1 with the 10 % and 25 % lines; one group step by step from gross exposure to mitigation, with why each member is in it; a playground of exposures, mitigation and Tier 1 recomputed on the server; the OSFI930-shaped file."}
+  - menu: large_exposures_py
+    label: Large exposure counterparties
+    route: lecp
+    params:
+      id: CP-001
+    icon: shield
+    desc: "Each counterparty with the facts B-2 connects counterparties by: its parent, the voting rights the parent holds, the share of its receipts from the parent, other control and dependence indicators, its systemic status and any exemption."
+  - menu: large_exposures_py
+    label: Large exposure exposures
+    route: leex
+    params:
+      id: LEE-20260930-00001
+    icon: shield
+    desc: "Each exposure to a counterparty as B-2 measures it: its type (on-balance, off-balance, securities financing, derivative, trading, structure, central counterparty), its amount, CCF category or netting set, and its credit risk mitigation with the provider."
+  - menu: large_exposures_py
+    label: Tier 1 capital for large exposures
+    route: let1
+    params:
+      id: T1-BANK
+    icon: shield
+    desc: "The reporting bank's Tier 1 capital at each date (CAR Chapter 2) and whether it is a D-SIB or a G-SIB: the base every large exposure is measured against."
+  - menu: large_exposures_py
+    label: Large exposures
+    route: lex
+    params:
+      id: LEX-20260930-TOTAL
+    icon: shield
+    desc: "Each counterparty and group of connected counterparties after credit risk mitigation against Tier 1 under OSFI Guideline B-2: the OSFI930 columns, the share of Tier 1, the 10 % threshold, the limit, a breach and the amount over, the rank; each member with why it is in its group."
+home:
+  cards:
+    - {title: Large exposures, route: concentration, cmd: LEXP}
+    - title: Large exposure counterparties
+      route: lecp
+      params:
+        id: CP-001
+      cmd: LECP CP-001
+    - title: Large exposure exposures
+      route: leex
+      params:
+        id: LEE-20260930-00001
+      cmd: LEEX LEE-20260930-00001
+    - title: Tier 1 capital for large exposures
+      route: let1
+      params:
+        id: T1-BANK
+      cmd: LET1 T1-BANK
+api:
+  prefix: engines
+  proxy: [POST /large-exposures/output, "GET /large-exposures/outputs/{output}"]

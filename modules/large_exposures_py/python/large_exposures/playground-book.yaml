@@ -1,0 +1,33 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The Playground's demo book: invented names and figures, worked by hand in docs/GUIDE.md (worked examples 1 to 3). Tier 1 is 1,000,000,000.
+# Alder group (three members: the parent, one by control, one by dependence) is 27.03 % of Tier 1 after mitigation, over its 25 % limit by
+# 20,333,333; Gamma Bank AG, a G-SIB, is 17 % with the 50,000,000 it guarantees (limit 20 %); the Province is exempt (B-2 ¶14(f)) at 18 %.
+book: "Demo book: Alder group, a G-SIB guarantor and an exempt province"
+capital:
+  CAPITAL_ID: T1-DEMO
+  TIER1: 1000000000
+  INSTITUTION_TYPE: DSIB
+counterparties:
+  - {COUNTERPARTY_ID: CP-A, NAME: Alder Holdings, SIB_STATUS: NONE}
+  - {COUNTERPARTY_ID: CP-B, NAME: Alder Rail, PARENT_ID: CP-A, VOTING_SHARE: 0.80, SIB_STATUS: NONE}
+  - {COUNTERPARTY_ID: CP-C, NAME: Birch Supplies, PARENT_ID: CP-A, REVENUE_SHARE: 0.60, SIB_STATUS: NONE}
+  - {COUNTERPARTY_ID: CP-G, NAME: Gamma Bank AG, SIB_STATUS: GSIB}
+  - {COUNTERPARTY_ID: CP-P, NAME: Province of Ontario, SIB_STATUS: NONE, EXEMPT_CODE: 14F}
+exposures:
+  - {EXPOSURE_ID: E1, COUNTERPARTY_ID: CP-A, EXPOSURE_TYPE: ON_BALANCE, AMOUNT: 150000000}
+  - {EXPOSURE_ID: E2, COUNTERPARTY_ID: CP-A, EXPOSURE_TYPE: OFF_BALANCE, AMOUNT: 100000000, CCF_CATEGORY: COMMITMENT}
+  - {EXPOSURE_ID: E3, COUNTERPARTY_ID: CP-B, EXPOSURE_TYPE: ON_BALANCE, AMOUNT: 80000000, CRM_TYPE: GUARANTEE, CRM_AMOUNT: 50000000, CRM_PROVIDER_ID: CP-G}
+  - {EXPOSURE_ID: E4, COUNTERPARTY_ID: CP-B, EXPOSURE_TYPE: SFT, AMOUNT: 30000000, CRM_TYPE: FINANCIAL_COLLATERAL, CRM_AMOUNT: 25000000}
+  - {EXPOSURE_ID: E5, COUNTERPARTY_ID: CP-C, EXPOSURE_TYPE: DERIVATIVE, NETTING_SET_ID: NS-DEMO-1, EAD_SUPPLIED: 12000000}
+  - {EXPOSURE_ID: E6, COUNTERPARTY_ID: CP-C, EXPOSURE_TYPE: ON_BALANCE, AMOUNT: 40000000, RESIDUAL_YEARS: 3.25, CRM_TYPE: FINANCIAL_COLLATERAL,
+     CRM_AMOUNT: 20000000, CRM_ORIGINAL_YEARS: 2, CRM_RESIDUAL_YEARS: 1.25}
+  - {EXPOSURE_ID: E7, COUNTERPARTY_ID: CP-G, EXPOSURE_TYPE: ON_BALANCE, AMOUNT: 120000000}
+  - {EXPOSURE_ID: E8, COUNTERPARTY_ID: CP-P, EXPOSURE_TYPE: ON_BALANCE, AMOUNT: 180000000}

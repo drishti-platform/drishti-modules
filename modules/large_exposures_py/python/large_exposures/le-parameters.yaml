@@ -1,0 +1,83 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The parameters of the large exposures maths: the one source; no number of the method is written in the code. Each entry cites its paragraph
+# of OSFI Guideline B-2, Large Exposure Limits (b2:), or the OSFI Capital Adequacy Requirements (CAR) Guideline section B-2 sends the reader to
+# (car:). An entry of Drishti's own (ours: true) is not a regulatory value and says what it is for. Shares are fractions of Tier 1 capital
+# (0.25 is 25 %); B-2 paragraph 2 makes Tier 1 capital (CAR Chapter 2) the capital base.
+version: 1
+edition: "OSFI Guideline B-2, Large Exposure Limits (2019); OSFI930 Large Exposures Return instructions; CAR 2024 Chapters 3 to 5 where B-2 points to them"
+parameters:
+  - {id: reporting_threshold, value: 0.10, b2: "B-2 ¶3", note: "a large exposure: the exposure to a counterparty or a group of connected counterparties equals or exceeds 10 % of Tier 1"}
+  - {id: limit_general, value: 0.25, b2: "B-2 ¶7.1.3, ¶7.2.2", note: "the limit on the exposure to any counterparty or group of connected counterparties"}
+  - id: sib_limits
+    b2: "B-2 ¶7.1.1, ¶7.1.2, ¶7.2.1"
+    note: "the tighter limits between systemically important banks: the reporting bank's kind (GSIB or DSIB) against the most systemic member of the counterparty or group"
+    GSIB: {GSIB: 0.15, DSIB: 0.20}
+    DSIB: {GSIB: 0.20, DSIB: 0.20}
+  - {id: largest_n, value: 20, b2: "B-2 ¶4(d)", note: "the largest exposures to counterparties subject to the limits are reported whatever their size; a request's `largest` changes the list's length (for example 100 for an internal review)"}
+  - {id: interdependence_investigation, value: 0.05, b2: "B-2 ¶68", note: "above 5 % of Tier 1 to one counterparty, its economic interdependence with others is investigated thoroughly"}
+  - {id: control_voting_share, value: 0.50, b2: "B-2 ¶66(a)", note: "control: one counterparty owns more than 50 % of the voting rights of the other"}
+  - {id: dependence_revenue_share, value: 0.50, b2: "B-2 ¶69(a)", note: "economic interdependence: 50 % or more of one counterparty's gross receipts or gross expenditures come from transactions with the other"}
+  - {id: ccf_floor, value: 0.10, b2: "B-2 ¶17.2", note: "an off-balance sheet item counts at least 10 % of its amount"}
+  - id: ccf
+    b2: "B-2 ¶17.2"
+    car: "CAR Ch.3 §3.3"
+    note: "the credit conversion factors of the standardised approach, by the category the bank supplies; a category the table does not hold is refused"
+    COMMITMENT_UCC: {value: 0.10, about: "commitments the bank may cancel unconditionally at any time without notice"}
+    COMMITMENT: {value: 0.40, about: "other commitments, whatever their maturity"}
+    TRADE_LC: {value: 0.20, about: "short-term self-liquidating trade letters of credit"}
+    NIF_RUF: {value: 0.50, about: "note issuance and revolving underwriting facilities"}
+    TRANSACTION_CONTINGENT: {value: 0.50, about: "transaction-related contingent items: performance bonds, bid bonds, warranties"}
+    DIRECT_CREDIT_SUBSTITUTE: {value: 1.00, about: "direct credit substitutes: general guarantees, standby letters of credit serving as financial guarantees, acceptances"}
+    SECURITIES_LENDING: {value: 1.00, about: "lending of the bank's securities or posting of securities as collateral"}
+    FORWARD_PURCHASE: {value: 1.00, about: "forward asset purchases, forward forward deposits and partly paid shares"}
+  - id: crm_maturity
+    b2: "B-2 ¶22"
+    car: "CAR Ch.5 (maturity mismatch)"
+    min_original_years: 1.0
+    min_residual_years: 0.25
+    cap_years: 5.0
+    note: "protection shorter than the exposure counts only when its original maturity is at least 1 year and its residual maturity at least 3 months; then P × (t − 0.25) / (T − 0.25), T = min(5, the exposure's residual maturity), t = min(T, the protection's)"
+  - id: crm_types
+    b2: "B-2 ¶19, ¶23, ¶24(a)-(d), ¶25"
+    note: "the eligible kinds of mitigation; each lowers the exposure by its supplied value after supervisory haircuts, at most the exposure; a guarantee or credit derivative (and collateral whose issuer is named) moves that amount to the provider"
+    kinds: [NONE, FINANCIAL_COLLATERAL, GUARANTEE, CREDIT_DERIVATIVE, NETTING]
+    substitute: [FINANCIAL_COLLATERAL, GUARANTEE, CREDIT_DERIVATIVE]
+  - id: exemptions
+    b2: "B-2 ¶14, ¶15"
+    note: "exposures exempt from the limits: kept, reported and labelled, never hidden; an amount deducted from capital (a) and a 1,250 % risk weight (footnote 9) are the bank's to judge"
+    14A: "amounts deducted from regulatory capital (other than investments in banking, financial or insurance entities)"
+    14B: "the Government of Canada and the Bank of Canada"
+    14C: "Level 1 high-quality liquid assets (LAR Chapter 2)"
+    14D: "sovereigns and their central banks with a 0 % risk weight, funded in the domestic currency"
+    14E: "other entities with a 0 % risk weight (CAR 3.1.2)"
+    14F: "public sector entities treated as their sovereign (Canadian provinces and territories, and others B-2 lists)"
+    14G: "multilateral development banks with a 0 % risk weight"
+    14H: "underwriting positions in capital and TLAC instruments held five working days or fewer"
+    14I: "other TLAC instruments held under the market-making exemption (CAR 2.3.3)"
+    14J: "intraday interbank exposures"
+    14K: "exposures to qualifying central counterparties for clearing"
+  - {id: exempt_links, value: [14B, 14D, 14E, 14F, 14G], b2: "B-2 ¶71", note: "counterparties connected only through one of these exempt entities are not combined into a group"}
+  - id: exposure_types
+    b2: "B-2 ¶16, ¶17.1-17.4, ¶26-62"
+    note: "how each supplied exposure is measured; the OSFI930 column it falls in"
+    ON_BALANCE: {measure: "the accounting value, net of specific allowances and valuation adjustments (B-2 ¶17.1)", column: ON_BALANCE}
+    OFF_BALANCE: {measure: "the amount × the CCF of its category, at least 10 % (B-2 ¶17.2)", column: OFF_BALANCE}
+    SFT: {measure: "the exposure before collateral; the collateral after supervisory haircuts is its mitigation (B-2 ¶17.4, comprehensive approach)", column: SFT}
+    DERIVATIVE: {measure: "the SA-CCR exposure at default of the netting set (B-2 ¶17.3): the sa-ccr engine's, or the EAD supplied", column: DERIVATIVES}
+    TRADING: {measure: "the trading book position after offsetting, as the bank supplies it (B-2 ¶34-46)", column: TRADING}
+    STRUCTURE: {measure: "the exposure to a fund or securitisation after the bank's look-through (B-2 ¶47-62)", column: STRUCTURES}
+    CCP_CLEARING: {measure: "a clearing exposure to a central counterparty (B-2 ¶29)", column: CCP_CLEARING}
+  - {id: sib_indicator, value: {NONE: 0, DSIB: 1, GSIB: 2}, b2: "OSFI930 instructions (Canadian DSIB / GSIB indicator)", note: "2 when a counterparty of the group is a G-SIB, 1 when one is a Canadian D-SIB that is not, 0 otherwise"}
+  - {id: what_if, ours: true, value: [reporting_threshold, limit_general], note: "the numbers the Playground may change for one answer; the file is never changed"}
+not_in_this_release:
+  - "The look-through of funds and securitisations (B-2 ¶47-62) is the bank's: their exposures are supplied after it."
+  - "The trading book offsetting (B-2 ¶34-46) is the bank's: positions are supplied after it."
+  - "Collateral and guarantees are supplied after supervisory haircuts; the module checks their maturity, not their eligibility (CRM_ELIGIBLE is the bank's word)."

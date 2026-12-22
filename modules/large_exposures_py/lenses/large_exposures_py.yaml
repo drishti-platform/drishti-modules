@@ -1,0 +1,28 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+edition: large_exposures_py
+title: Drishti Large exposures
+description: "Concentration under OSFI Guideline B-2: each group's exposure after mitigation against Tier 1, with each step, its parameter and its paragraph"
+menus:
+  top: [large_exposures_py, views, bi, admin, help]
+  views: [terminal, search, forms, functions, datamap, data, reports]
+  help: [help-centre, knowledge, about]
+  footer: [help, about, release-notes]
+  placeholder: "LEX <id>, LECP <id>, LEEX <id>, LET1 <id>  then <GO>"
+home:
+  home: large_exposures_py
+  sections:
+    stats: off
+    grammar: off
+    pipeline: off
+    capabilities: off
+    views: off
+quality:
+  stale-days: 100

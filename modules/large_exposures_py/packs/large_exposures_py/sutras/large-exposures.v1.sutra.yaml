@@ -1,0 +1,125 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: large-exposures
+version: 1
+libraries: ["core@1"]
+description: "Each counterparty and group of connected counterparties after credit risk mitigation against Tier 1 under OSFI Guideline B-2: the OSFI930 columns, the share of Tier 1, the 10 % threshold, the limit, a breach and the amount over, the rank; each member with why it is in its group."
+doc:
+  summary: "Each counterparty and group of connected counterparties after credit risk mitigation against Tier 1 under OSFI Guideline B-2: the OSFI930 columns, the share of Tier 1, the 10 % threshold, the limit, a breach and the amount over, the rank; each member with why it is in its group."
+  description: "Each counterparty and group of connected counterparties after credit risk mitigation against Tier 1 under OSFI Guideline B-2: the OSFI930 columns, the share of Tier 1, the 10 % threshold, the limit, a breach and the amount over, the rank; each member with why it is in its group. One row per total, entity (a group or a counterparty alone) and member."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/large-exposures/LEX-20260930-TOTAL, LEX LEX-20260930-TOTAL]
+  category: Risk
+  tags: [large_exposures_py, large-exposures, record]
+  use-when: "You have one large exposures (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One large-exposures record; the page reads ROW_ID, LEVEL, ENTITY_ID, ENTITY_TYPE, ENTITY_NAME, COUNTERPARTY_ID, NAME, LEI and more."
+    sample-row:
+      ROW_ID: LEX-20260630-TOTAL
+      LEVEL: TOTAL
+      ENTITY_ID: null
+      ENTITY_TYPE: null
+      ENTITY_NAME: null
+      COUNTERPARTY_ID: null
+      NAME: null
+      LEI: null
+      MEMBERS: null
+      LINK_REASON: null
+      LINK_TEST: null
+      CONNECTION_TYPE: null
+      COMMON_RISK_NAME: null
+      SIB_INDICATOR: null
+      ON_BALANCE: 11795634411.139997
+      OFF_BALANCE: 1840122876.278001
+      SFT: 2723490129.1200004
+      DERIVATIVES: 4810537726.74
+      TRADING: 1221246117.4900002
+      STRUCTURES: 662542401.3799999
+      CCP_CLEARING: 0.0
+      GROSS: 23053573662.148
+      CRM_PROVIDER: 380246247.53349286
+      CRM_SFT: 1211717294.9278033
+      CRM_OTHER: 1233193736.68714
+      NET: 20988908878.066547
+      EXEMPT_NET: 2079201000.0
+      EXEMPT_PROVIDER: 320894611.0538871
+      EXEMPT_TOTAL: 2400095611.0538874
+      EXEMPT_CODE: null
+      SHARE_OF_TIER1: 2.1817992596742775
+      GROSS_SHARE_OF_TIER1: null
+      EXEMPT_SHARE_OF_TIER1: 0.24949018825923985
+      LIMIT: null
+      LIMIT_PARA: null
+      LARGE: null
+      LARGE_BEFORE_CRM: null
+      EXEMPT_LARGE: null
+      BREACH: null
+      OVER_AMOUNT: null
+      OVER_SHARE: null
+      RANK: null
+      IN_LARGEST: null
+      INVESTIGATE: null
+      NOTE: Tier 1 from T1-BANK; limits as for a DSIB
+      TIER1: 9620000000.0
+      INSTITUTION_TYPE: DSIB
+      LARGEST_N: 20
+      ENTITIES: 156
+      LARGE_COUNT: 4
+      BREACHES: 0
+      INDUSTRY_SYSTEM: null
+      INDUSTRY_CODE: null
+      PARAMS_VERSION: 1
+      business_date: "2026-06-30"
+  example: LEX LEX-20260930-TOTAL
+  see-also: [le-counterparties, le-exposures, le-capital]
+  keywords: [large_exposures_py, large-exposures]
+  since: "0.1.0"
+match:
+  kind: large-exposures
+  priority: 10
+title:
+  pill: Risk · Large exposures
+  id: $.ROW_ID
+  with: $.ENTITY_NAME
+strip:
+  - {label: Level, bind: $.LEVEL, emphasis: true}
+  - {label: Entity, bind: $.ENTITY_NAME}
+  - {label: After mitigation, bind: $.NET, fmt: amount0}
+  - {label: "% of Tier 1", bind: $.SHARE_OF_TIER1, fmt: pct2}
+  - {label: Limit, bind: $.LIMIT, fmt: pct0}
+  - {label: Breach, bind: $.BREACH}
+panels:
+  - id: detail
+    kind: kv
+    title: Large exposures
+    columns:
+      - {label: Row id, bind: $.ROW_ID}
+      - {label: Level, bind: $.LEVEL}
+      - {label: Entity id, bind: $.ENTITY_ID}
+      - {label: Entity type, bind: $.ENTITY_TYPE}
+      - {label: Entity name, bind: $.ENTITY_NAME}
+      - {label: Counterparty id, bind: $.COUNTERPARTY_ID}
+      - {label: Name, bind: $.NAME}
+      - {label: Lei, bind: $.LEI}
+      - {label: Members, bind: $.MEMBERS}
+      - {label: Link reason, bind: $.LINK_REASON}
+      - {label: Link test, bind: $.LINK_TEST}
+      - {label: Connection type, bind: $.CONNECTION_TYPE}
+      - {label: Common risk name, bind: $.COMMON_RISK_NAME}
+      - {label: Sib indicator, bind: $.SIB_INDICATOR}
+      - {label: On balance, bind: $.ON_BALANCE}
+      - {label: Off balance, bind: $.OFF_BALANCE}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

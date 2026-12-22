@@ -1,0 +1,56 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.large_exposures
+version: "1.0.0"
+title: Large exposures
+description: "Each group and counterparty against Tier 1 under OSFI B-2, with its members."
+tags: [large_exposures_py]
+from:
+  kind: large-exposures
+columns:
+  LEVEL:
+    path: $.LEVEL
+    type: string
+  ENTITY_NAME:
+    path: $.ENTITY_NAME
+    type: string
+  NAME:
+    path: $.NAME
+    type: string
+  LINK_REASON:
+    path: $.LINK_REASON
+    type: string
+  GROSS:
+    path: $.GROSS
+    type: decimal
+    format: amount0
+  NET:
+    path: $.NET
+    type: decimal
+    format: amount0
+  EXEMPT_TOTAL:
+    path: $.EXEMPT_TOTAL
+    type: decimal
+    format: amount0
+  SHARE_OF_TIER1:
+    path: $.SHARE_OF_TIER1
+    type: decimal
+    format: pct2
+  LIMIT:
+    path: $.LIMIT
+    type: decimal
+    format: pct0
+  BREACH:
+    path: $.BREACH
+    type: boolean
+refresh:
+  on-load: true
+materialize: on-load

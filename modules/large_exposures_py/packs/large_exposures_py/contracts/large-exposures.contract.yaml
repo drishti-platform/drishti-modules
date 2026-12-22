@@ -1,0 +1,122 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: large-exposures
+mnemonic: LEX
+pack: large_exposures_py
+version: "1.0"
+class: fundamental
+status: active
+title: Large exposures
+description: "Each counterparty and group of connected counterparties after credit risk mitigation against Tier 1 under OSFI Guideline B-2: the OSFI930 columns, the share of Tier 1, the 10 % threshold, the limit, a breach and the amount over, the rank; each member with why it is in its group."
+source: "Supplied by the bank's credit, collateral and capital systems (inputs) or computed by the large_exposures_py engine under OSFI Guideline B-2 (large-exposures)"
+grain: "One row per total, entity (a group or a counterparty alone) and member."
+key: [ROW_ID]
+id-pattern: [^LEX-]
+dated-by: business_date
+cadence:
+  frequency: quarterly
+  due: "quarterly, after the quarter's exposures, mitigation and Tier 1 are loaded"
+binding-hint:
+  lake-table: large_exposures_py.large-exposures
+  partition: [business_date]
+  test-data: [data/testdata/large_exposures_py/large-exposures]
+fields:
+  - {name: ROW_ID, type: id, presence: required, description: "LEX- + date + -TOTAL, -E- + the entity, or -M- + the counterparty (^LEX-)", example: LEX-20260930-TOTAL, pattern: ^LEX-}
+  - name: LEVEL
+    type: text
+    presence: required
+    description: "TOTAL, ENTITY (a group of connected counterparties, or a counterparty alone) or MEMBER (a counterparty of an entity)"
+    example: TOTAL
+    enum: [TOTAL, ENTITY, MEMBER]
+  - {name: ENTITY_ID, type: id, presence: optional, description: the group (GRP- + its top counterparty) or the counterparty alone}
+  - name: ENTITY_TYPE
+    type: text
+    presence: optional
+    description: GROUP or COUNTERPARTY
+    enum: [GROUP, COUNTERPARTY]
+  - {name: ENTITY_NAME, type: text, presence: optional, description: "the name of the group's top counterparty, or of the counterparty alone"}
+  - {name: COUNTERPARTY_ID, type: id, presence: optional, description: "the counterparty (MEMBER rows, and an entity of one)", link: le-counterparties}
+  - {name: NAME, type: text, presence: optional, description: its name}
+  - {name: LEI, type: text, presence: optional, description: its LEI}
+  - {name: MEMBERS, type: integer, presence: optional, description: how many counterparties the entity holds}
+  - name: LINK_REASON
+    type: text
+    presence: optional
+    description: "why the member is in its group: PARENT (the top), CONTROL, DEPENDENCE or BOTH"
+    enum: [PARENT, CONTROL, DEPENDENCE, BOTH]
+  - {name: LINK_TEST, type: text, presence: optional, description: "the test that holds, in words, with its B-2 paragraph"}
+  - {name: CONNECTION_TYPE, type: text, presence: optional, description: "the entity's connection (OSFI930): control, economic interdependence, or both"}
+  - {name: COMMON_RISK_NAME, type: text, presence: optional, description: "OSFI930's common risk name: the member the bank has the largest exposure to"}
+  - {name: SIB_INDICATOR, type: integer, presence: optional, description: "OSFI930's indicator: 2 a G-SIB in it, 1 a Canadian D-SIB, 0 neither"}
+  - {name: ON_BALANCE, type: amount, presence: optional, description: "the exposures before mitigation by OSFI930 column, exempt exposures not included (B-2 ¶17)"}
+  - {name: OFF_BALANCE, type: amount, presence: optional, description: "the exposures before mitigation by OSFI930 column, exempt exposures not included (B-2 ¶17)"}
+  - {name: SFT, type: amount, presence: optional, description: "the exposures before mitigation by OSFI930 column, exempt exposures not included (B-2 ¶17)"}
+  - {name: DERIVATIVES, type: amount, presence: optional, description: "the exposures before mitigation by OSFI930 column, exempt exposures not included (B-2 ¶17)"}
+  - {name: TRADING, type: amount, presence: optional, description: "the exposures before mitigation by OSFI930 column, exempt exposures not included (B-2 ¶17)"}
+  - {name: STRUCTURES, type: amount, presence: optional, description: "the exposures before mitigation by OSFI930 column, exempt exposures not included (B-2 ¶17)"}
+  - {name: CCP_CLEARING, type: amount, presence: optional, description: "the exposures before mitigation by OSFI930 column, exempt exposures not included (B-2 ¶17)"}
+  - {name: GROSS, type: amount, presence: optional, description: "their sum: the exposure before mitigation"}
+  - {name: CRM_PROVIDER, type: amount, presence: optional, description: the exposure arising from the counterparty acting as a provider of mitigation (B-2 ¶25)}
+  - {name: CRM_SFT, type: amount, presence: optional, description: eligible collateral on securities financing (comprehensive approach)}
+  - {name: CRM_OTHER, type: amount, presence: optional, description: "other eligible mitigation: collateral, guarantees, credit derivatives, netting"}
+  - {name: NET, type: amount, presence: optional, description: "GROSS + CRM_PROVIDER − CRM_SFT − CRM_OTHER: the exposure after mitigation, subject to the limit"}
+  - {name: EXEMPT_NET, type: amount, presence: optional, description: exempt exposures after mitigation (B-2 ¶14)}
+  - {name: EXEMPT_PROVIDER, type: amount, presence: optional, description: exempt exposures arising from an exempt counterparty acting as a provider of mitigation}
+  - {name: EXEMPT_TOTAL, type: amount, presence: optional, description: EXEMPT_NET + EXEMPT_PROVIDER}
+  - {name: EXEMPT_CODE, type: text, presence: optional, description: "the B-2 ¶14 codes of the counterparty or the entity's members"}
+  - {name: SHARE_OF_TIER1, type: amount, presence: optional, description: "NET / Tier 1, a fraction"}
+  - {name: GROSS_SHARE_OF_TIER1, type: amount, presence: optional, description: GROSS / Tier 1}
+  - {name: EXEMPT_SHARE_OF_TIER1, type: amount, presence: optional, description: EXEMPT_TOTAL / Tier 1}
+  - {name: LIMIT, type: amount, presence: optional, description: "the entity's limit as a fraction of Tier 1: 0.25, or the tighter 0.20 or 0.15 between systemically important banks (B-2 ¶7)"}
+  - {name: LIMIT_PARA, type: text, presence: optional, description: the paragraph of that limit}
+  - {name: LARGE, type: boolean, presence: optional, description: "NET at or above 10 % of Tier 1 (B-2 ¶3)"}
+  - {name: LARGE_BEFORE_CRM, type: boolean, presence: optional, description: "GROSS at or above 10 % of Tier 1 (B-2 ¶4(b))"}
+  - {name: EXEMPT_LARGE, type: boolean, presence: optional, description: "EXEMPT_TOTAL at or above 10 % of Tier 1 (B-2 ¶4(c))"}
+  - {name: BREACH, type: boolean, presence: optional, description: NET above the limit (B-2 ¶5)}
+  - {name: OVER_AMOUNT, type: amount, presence: optional, description: how much NET is above the limit}
+  - {name: OVER_SHARE, type: amount, presence: optional, description: the same as a fraction of Tier 1}
+  - {name: RANK, type: integer, presence: optional, description: "the entity's place by NET among those with an exposure subject to the limits, largest first"}
+  - {name: IN_LARGEST, type: boolean, presence: optional, description: "RANK within the list's length (20 by default, B-2 ¶4(d))"}
+  - {name: INVESTIGATE, type: boolean, presence: optional, description: "a counterparty alone above 5 % of Tier 1: its economic interdependence with others is to be investigated (B-2 ¶68)"}
+  - {name: NOTE, type: text, presence: optional, description: "the breach, a large-before-mitigation-only entity, a parent named without a test, in words"}
+  - {name: TIER1, type: amount, presence: optional, description: Tier 1 at the date}
+  - {name: INSTITUTION_TYPE, type: text, presence: optional, description: "the reporting bank's kind (TOTAL)"}
+  - {name: LARGEST_N, type: integer, presence: optional, description: "the list's length used (TOTAL)"}
+  - {name: ENTITIES, type: integer, presence: optional, description: how many entities were measured (TOTAL)}
+  - {name: LARGE_COUNT, type: integer, presence: optional, description: "entities at or above 10 % of Tier 1, subject to the limits or exempt (TOTAL)"}
+  - {name: BREACHES, type: integer, presence: optional, description: entities over their limit (TOTAL)}
+  - {name: INDUSTRY_SYSTEM, type: text, presence: optional, description: "the member's industry classification system"}
+  - {name: INDUSTRY_CODE, type: text, presence: optional, description: its code}
+  - {name: PARAMS_VERSION, type: integer, presence: required, description: the version of le-parameters.yaml the figures used}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: COUNTERPARTY_ID, kind: le-counterparties}
+validation:
+  - rule: required
+    fields: [ROW_ID, LEVEL, PARAMS_VERSION, business_date, source]
+  - rule: unique
+    key: [ROW_ID]
+    per: business_date
+  - {rule: pattern, field: ROW_ID, pattern: ^LEX-}
+  - rule: enum
+    field: LEVEL
+    values: [TOTAL, ENTITY, MEMBER]
+  - rule: enum
+    field: ENTITY_TYPE
+    values: [GROUP, COUNTERPARTY]
+  - rule: enum
+    field: LINK_REASON
+    values: [PARENT, CONTROL, DEPENDENCE, BOTH]
+  - {rule: link, field: COUNTERPARTY_ID, kind: le-counterparties}
+notes: []
+review:
+  - "the parameters are OSFI Guideline B-2 (le-parameters.yaml); look-through, trading book offsetting and haircuts are the bank's"

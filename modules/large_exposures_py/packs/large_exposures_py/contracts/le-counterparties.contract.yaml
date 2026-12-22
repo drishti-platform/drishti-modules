@@ -1,0 +1,90 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: le-counterparties
+mnemonic: LECP
+pack: large_exposures_py
+version: "1.0"
+class: fundamental
+status: active
+title: Large exposure counterparties
+description: "Each counterparty with the facts B-2 connects counterparties by: its parent, the voting rights the parent holds, the share of its receipts from the parent, other control and dependence indicators, its systemic status and any exemption."
+source: "Supplied by the bank's credit, collateral and capital systems (inputs) or computed by the large_exposures_py engine under OSFI Guideline B-2 (large-exposures)"
+grain: One row per counterparty and business date.
+key: [COUNTERPARTY_ID]
+id-pattern: [^CP-]
+dated-by: business_date
+cadence:
+  frequency: quarterly
+  due: "quarterly, after the quarter's exposures, mitigation and Tier 1 are loaded"
+binding-hint:
+  lake-table: large_exposures_py.le-counterparties
+  partition: [business_date]
+  test-data: [data/testdata/large_exposures_py/le-counterparties]
+fields:
+  - {name: COUNTERPARTY_ID, type: id, presence: required, description: "the counterparty (^CP-), as the bank's credit systems name it; the same id as the SA-CCR module's counterparties", example: CP-001, pattern: ^CP-}
+  - {name: NAME, type: text, presence: required, description: "its legal name (OSFI930: Counterparty name)"}
+  - {name: LEI, type: text, presence: optional, description: its 20-character Legal Entity Identifier; blank when it has none (the export then uses COUNTERPARTY_ID)}
+  - {name: PARENT_ID, type: id, presence: optional, description: "the counterparty it may be connected to: the one that controls it, or the one it depends on economically (must be in this table)", link: le-counterparties}
+  - {name: VOTING_SHARE, type: amount, presence: optional, description: "the fraction of its voting rights PARENT_ID holds, 0 to 1: more than 0.5 is control (B-2 ¶66(a))"}
+  - name: CONTROL_INDICATOR
+    type: text
+    presence: optional
+    description: "another control test that holds with PARENT_ID: 66B to 66F (B-2 ¶66(b)-(f): majority by agreement, ownership or management, common ownership, board appointment, contract)"
+    enum: [66B, 66C, 66D, 66E, 66F]
+  - {name: REVENUE_SHARE, type: amount, presence: optional, description: "the fraction of its gross receipts or expenditures from PARENT_ID, 0 to 1: 0.5 or more is economic interdependence (B-2 ¶69(a))"}
+  - name: DEPENDENCE_INDICATOR
+    type: text
+    presence: optional
+    description: "another dependence test that holds with PARENT_ID: 69B to 69G (B-2 ¶69(b)-(g): a large guarantee, a hard-to-replace buyer, the same repayment source, distress, insolvency, the same funding)"
+    enum: [69B, 69C, 69D, 69E, 69F, 69G]
+  - {name: CONNECTION_NOTE, type: text, presence: optional, description: "the bank's own words on the connection (kept with the record; the module states its own reason)"}
+  - name: SIB_STATUS
+    type: text
+    presence: optional
+    description: "GSIB, DSIB (a Canadian D-SIB that is not a G-SIB) or NONE (default): sets the tighter limit (B-2 ¶7) and the OSFI930 indicator"
+    example: NONE
+    enum: [NONE, DSIB, GSIB]
+  - name: EXEMPT_CODE
+    type: text
+    presence: optional
+    description: "an exemption of B-2 ¶14 that covers every exposure to it, 14A to 14K (for example 14B the Government of Canada, 14F a province)"
+    enum: [14A, 14B, 14C, 14D, 14E, 14F, 14G, 14H, 14I, 14J, 14K]
+  - {name: COUNTRY, type: text, presence: optional, description: its country of incorporation (ISO 3166 alpha-2)}
+  - {name: INDUSTRY_SYSTEM, type: text, presence: optional, description: "the industry classification system and version (OSFI930), as NAICS 2022"}
+  - {name: INDUSTRY_CODE, type: text, presence: optional, description: its code in that system}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: PARENT_ID, kind: le-counterparties}
+validation:
+  - rule: required
+    fields: [COUNTERPARTY_ID, NAME, business_date, source]
+  - rule: unique
+    key: [COUNTERPARTY_ID]
+    per: business_date
+  - {rule: pattern, field: COUNTERPARTY_ID, pattern: ^CP-}
+  - rule: enum
+    field: SIB_STATUS
+    values: [NONE, DSIB, GSIB]
+  - rule: enum
+    field: EXEMPT_CODE
+    values: [14A, 14B, 14C, 14D, 14E, 14F, 14G, 14H, 14I, 14J, 14K]
+  - rule: enum
+    field: CONTROL_INDICATOR
+    values: [66B, 66C, 66D, 66E, 66F]
+  - rule: enum
+    field: DEPENDENCE_INDICATOR
+    values: [69B, 69C, 69D, 69E, 69F, 69G]
+  - {rule: link, field: PARENT_ID, kind: le-counterparties}
+  - {rule: range, field: VOTING_SHARE, min: 0, max: 1}
+  - {rule: range, field: REVENUE_SHARE, min: 0, max: 1}
+notes: []
+review: ["supplied: the connections are the bank's facts; the module applies B-2's tests to them"]

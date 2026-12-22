@@ -1,0 +1,76 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: le-counterparties
+version: 1
+libraries: ["core@1"]
+description: "Each counterparty with the facts B-2 connects counterparties by: its parent, the voting rights the parent holds, the share of its receipts from the parent, other control and dependence indicators, its systemic status and any exemption."
+doc:
+  summary: "Each counterparty with the facts B-2 connects counterparties by: its parent, the voting rights the parent holds, the share of its receipts from the parent, other control and dependence indicators, its systemic status and any exemption."
+  description: "Each counterparty with the facts B-2 connects counterparties by: its parent, the voting rights the parent holds, the share of its receipts from the parent, other control and dependence indicators, its systemic status and any exemption. One row per counterparty and business date."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/le-counterparties/CP-001, LECP CP-001]
+  category: Risk
+  tags: [large_exposures_py, le-counterparties, record]
+  use-when: "You have one large exposure counterparties (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One le-counterparties record; the page reads COUNTERPARTY_ID, NAME, LEI, PARENT_ID, VOTING_SHARE, CONTROL_INDICATOR, REVENUE_SHARE, DEPENDENCE_INDICATOR and more."
+    sample-row:
+      COUNTERPARTY_ID: CP-001
+      NAME: Maple Group Holdings Inc.
+      LEI: 5493MAPLEGRO91973770
+      SIB_STATUS: NONE
+      COUNTRY: CA
+      INDUSTRY_SYSTEM: NAICS 2022
+      INDUSTRY_CODE: "551112"
+      business_date: "2026-06-30"
+  example: LECP CP-001
+  see-also: [le-exposures, large-exposures]
+  keywords: [large_exposures_py, le-counterparties]
+  since: "0.1.0"
+match:
+  kind: le-counterparties
+  priority: 10
+title:
+  pill: Risk · Large exposure counterparties
+  id: $.COUNTERPARTY_ID
+  with: $.NAME
+strip:
+  - {label: Name, bind: $.NAME, emphasis: true}
+  - {label: Parent, bind: $.PARENT_ID}
+  - {label: Voting share, bind: $.VOTING_SHARE, fmt: pct0}
+  - {label: Receipts share, bind: $.REVENUE_SHARE, fmt: pct0}
+  - {label: SIB, bind: $.SIB_STATUS}
+  - {label: Exempt, bind: $.EXEMPT_CODE}
+panels:
+  - id: detail
+    kind: kv
+    title: Large exposure counterparties
+    columns:
+      - {label: Counterparty id, bind: $.COUNTERPARTY_ID}
+      - {label: Name, bind: $.NAME}
+      - {label: Lei, bind: $.LEI}
+      - {label: Parent id, bind: $.PARENT_ID}
+      - {label: Voting share, bind: $.VOTING_SHARE}
+      - {label: Control indicator, bind: $.CONTROL_INDICATOR}
+      - {label: Revenue share, bind: $.REVENUE_SHARE}
+      - {label: Dependence indicator, bind: $.DEPENDENCE_INDICATOR}
+      - {label: Connection note, bind: $.CONNECTION_NOTE}
+      - {label: Sib status, bind: $.SIB_STATUS}
+      - {label: Exempt code, bind: $.EXEMPT_CODE}
+      - {label: Country, bind: $.COUNTRY}
+      - {label: Industry system, bind: $.INDUSTRY_SYSTEM}
+      - {label: Industry code, bind: $.INDUSTRY_CODE}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

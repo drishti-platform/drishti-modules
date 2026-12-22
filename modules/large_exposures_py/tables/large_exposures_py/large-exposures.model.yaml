@@ -1,0 +1,36 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: large-exposures
+version: "1.0.0"
+title: Large exposures
+description: Exposure after mitigation and its share of Tier 1 by group and counterparty.
+tags: [large_exposures_py]
+tables:
+  e:
+    table: bi.large_exposures
+    role: fact
+measures:
+  After mitigation:
+    expr: sum(e.NET)
+    format: amount0
+    description: "The exposure after mitigation (sum the ENTITY rows, or the MEMBER rows of one group)."
+  Gross:
+    expr: sum(e.GROSS)
+    format: amount0
+    description: The exposure before mitigation.
+  Exempt:
+    expr: sum(e.EXEMPT_TOTAL)
+    format: amount0
+    description: "Exempt exposures, outside the limit."
+  Share of Tier 1:
+    expr: max(e.SHARE_OF_TIER1)
+    format: pct2
+    description: The exposure after mitigation over Tier 1.

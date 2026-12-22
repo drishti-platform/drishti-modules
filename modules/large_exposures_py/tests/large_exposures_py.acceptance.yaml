@@ -1,0 +1,16 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+acceptance:
+  checks:
+    - {name: large_exposures_py is loaded, get: /modules/large_exposures_py/commands}
+    - name: Large exposures Playground demo book
+      get: /m/large_exposures_py/api/large-exposures/outputs/le-playground?book-from=demo
+      expect:
+        - {field: tables.0.rows.0.22, label: "Alder group % of Tier 1", equals: 0.2703333333333333}

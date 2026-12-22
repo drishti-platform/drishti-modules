@@ -1,0 +1,204 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+pack: large_exposures_py
+domain: large_exposures_py
+version: "0.1.0"
+code: LEXP
+title: Large exposures
+description: "Large exposures under OSFI Guideline B-2: each counterparty and group of connected counterparties after credit risk mitigation against Tier 1, the 10 % threshold, the 25 % limit (tighter between systemically important banks), exemptions, the largest 20 and an OSFI930-shaped export"
+kinds: [le-counterparties, le-exposures, le-capital, large-exposures]
+sutras: sutras
+mnemonics:
+  LECP:
+    kind: le-counterparties
+    label: Large exposure counterparties
+  LEEX:
+    kind: le-exposures
+    label: Large exposure exposures
+  LET1:
+    kind: le-capital
+    label: Tier 1 capital for large exposures
+  LEX:
+    kind: large-exposures
+    label: Large exposures
+graph:
+  id-patterns:
+    - {pattern: ^CP-, kind: le-counterparties}
+    - {pattern: ^LEE-, kind: le-exposures}
+    - {pattern: ^T1-, kind: le-capital}
+    - {pattern: ^LEX-, kind: large-exposures}
+  fields:
+    PARENT_ID:
+      kind: le-counterparties
+      label: Parent id
+    COUNTERPARTY_ID:
+      kind: le-counterparties
+      label: Counterparty id
+    CRM_PROVIDER_ID:
+      kind: le-counterparties
+      label: Crm provider id
+  badges:
+    le-counterparties: $.NAME
+    le-exposures: "$.EXPOSURE_TYPE + ' ' + fmt($.AMOUNT, 'amount0') + ' ' + $.COUNTERPARTY_ID"
+    le-capital: "fmt($.TIER1, 'amount0') + ' Tier 1'"
+    large-exposures: "$.LEVEL + ' ' + fmt($.SHARE_OF_TIER1, 'pct2') + ' of Tier 1'"
+connectors:
+  large_exposures_py_store:
+    plugin: delta
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds: [le-counterparties, le-exposures, le-capital, large-exposures]
+    settings:
+      layout:
+        le-counterparties:
+          search: true
+        le-exposures:
+          search: true
+        le-capital:
+          search: true
+        large-exposures:
+          search: true
+      lake: large_exposures_py
+      lake-tables: "large_exposures_py.le-counterparties,large_exposures_py.le-exposures,large_exposures_py.le-capital,large_exposures_py.large-exposures"
+      mode.le-counterparties: snapshot
+      mode.le-exposures: snapshot
+      mode.le-capital: snapshot
+      mode.large-exposures: snapshot
+lake:
+  tables:
+    large_exposures_py.le-counterparties:
+      id: COUNTERPARTY_ID
+      promote:
+        - NAME
+        - LEI
+        - PARENT_ID
+        - VOTING_SHARE
+        - CONTROL_INDICATOR
+        - REVENUE_SHARE
+        - DEPENDENCE_INDICATOR
+        - CONNECTION_NOTE
+        - SIB_STATUS
+        - EXEMPT_CODE
+        - COUNTRY
+        - INDUSTRY_SYSTEM
+        - INDUSTRY_CODE
+      retention: 400
+    large_exposures_py.le-exposures:
+      id: EXPOSURE_ID
+      promote:
+        - COUNTERPARTY_ID
+        - EXPOSURE_TYPE
+        - BOOK
+        - AMOUNT
+        - CCF_CATEGORY
+        - NETTING_SET_ID
+        - EAD_SUPPLIED
+        - CRM_TYPE
+        - CRM_AMOUNT
+        - CRM_PROVIDER_ID
+        - CRM_ELIGIBLE
+        - CRM_ORIGINAL_YEARS
+        - CRM_RESIDUAL_YEARS
+        - RESIDUAL_YEARS
+        - EXEMPT_CODE
+      retention: 400
+    large_exposures_py.le-capital:
+      id: CAPITAL_ID
+      promote: [TIER1, INSTITUTION_TYPE, ENTITY_NAME]
+      retention: 400
+    large_exposures_py.large-exposures:
+      id: ROW_ID
+      promote:
+        - LEVEL
+        - ENTITY_ID
+        - ENTITY_TYPE
+        - ENTITY_NAME
+        - COUNTERPARTY_ID
+        - NAME
+        - LEI
+        - MEMBERS
+        - LINK_REASON
+        - LINK_TEST
+        - CONNECTION_TYPE
+        - COMMON_RISK_NAME
+        - SIB_INDICATOR
+        - ON_BALANCE
+        - OFF_BALANCE
+        - SFT
+        - DERIVATIVES
+        - TRADING
+        - STRUCTURES
+        - CCP_CLEARING
+        - GROSS
+        - CRM_PROVIDER
+        - CRM_SFT
+        - CRM_OTHER
+        - NET
+        - EXEMPT_NET
+        - EXEMPT_PROVIDER
+        - EXEMPT_TOTAL
+        - EXEMPT_CODE
+        - SHARE_OF_TIER1
+        - GROSS_SHARE_OF_TIER1
+        - EXEMPT_SHARE_OF_TIER1
+        - LIMIT
+        - LIMIT_PARA
+        - LARGE
+        - LARGE_BEFORE_CRM
+        - EXEMPT_LARGE
+        - BREACH
+        - OVER_AMOUNT
+        - OVER_SHARE
+        - RANK
+        - IN_LARGEST
+        - INVESTIGATE
+        - NOTE
+        - TIER1
+        - INSTITUTION_TYPE
+        - LARGEST_N
+        - ENTITIES
+        - LARGE_COUNT
+        - BREACHES
+        - INDUSTRY_SYSTEM
+        - INDUSTRY_CODE
+      retention: 400
+routes:
+  le-counterparties: large_exposures_py_store
+  le-exposures: large_exposures_py_store
+  le-capital: large_exposures_py_store
+  large-exposures: large_exposures_py_store
+form:
+  le-counterparties:
+    - {path: COUNTERPARTY_ID, label: Counterparty, type: id, group: Identity}
+    - {path: NAME, label: Name, type: text, group: Identity}
+    - {path: PARENT_ID, label: Parent, type: id, group: Connection}
+    - {path: SIB_STATUS, label: Systemic status, type: enum, group: Limits}
+    - {path: EXEMPT_CODE, label: Exemption, type: enum, group: Limits}
+  le-exposures:
+    - {path: EXPOSURE_ID, label: Exposure, type: id, group: Identity}
+    - {path: COUNTERPARTY_ID, label: Counterparty, type: id, group: Identity}
+    - {path: EXPOSURE_TYPE, label: Type, type: enum, group: Exposure}
+    - {path: AMOUNT, label: Amount, type: number, group: Amount}
+    - {path: CRM_AMOUNT, label: Mitigation, type: number, group: Amount}
+  le-capital:
+    - {path: CAPITAL_ID, label: Capital, type: id, group: Identity}
+    - {path: TIER1, label: Tier 1, type: number, group: Amount}
+    - {path: INSTITUTION_TYPE, label: Bank, type: enum, group: Identity}
+  large-exposures:
+    - {path: ROW_ID, label: Row id, type: id, group: Identity}
+    - {path: LEVEL, label: Level, type: enum, group: Identity}
+    - {path: NET, label: After mitigation, type: number, group: Amount}
+    - {path: SHARE_OF_TIER1, label: "% of Tier 1", type: number, group: Amount}
+    - {path: BREACH, label: Breach, type: enum, group: Limits}
+console:
+  examples:
+    - [LECP CP-001, "Maple Group Holdings, the top of a group of 12"]
+    - [LEEX LEE-20260930-00001, An exposure to a Maple group counterparty]
+    - [LET1 T1-BANK, Tier 1 capital at the quarter end]
+    - [LEX LEX-20260930-TOTAL, The large exposures of the quarter end]

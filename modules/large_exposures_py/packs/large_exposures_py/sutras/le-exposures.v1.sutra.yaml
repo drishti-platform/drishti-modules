@@ -1,0 +1,78 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: le-exposures
+version: 1
+libraries: ["core@1"]
+description: "Each exposure to a counterparty as B-2 measures it: its type (on-balance, off-balance, securities financing, derivative, trading, structure, central counterparty), its amount, CCF category or netting set, and its credit risk mitigation with the provider."
+doc:
+  summary: "Each exposure to a counterparty as B-2 measures it: its type (on-balance, off-balance, securities financing, derivative, trading, structure, central counterparty), its amount, CCF category or netting set, and its credit risk mitigation with the provider."
+  description: "Each exposure to a counterparty as B-2 measures it: its type (on-balance, off-balance, securities financing, derivative, trading, structure, central counterparty), its amount, CCF category or netting set, and its credit risk mitigation with the provider. One row per exposure and business date."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/le-exposures/LEE-20260930-00001, LEEX LEE-20260930-00001]
+  category: Risk
+  tags: [large_exposures_py, le-exposures, record]
+  use-when: "You have one large exposure exposures (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One le-exposures record; the page reads EXPOSURE_ID, COUNTERPARTY_ID, EXPOSURE_TYPE, BOOK, AMOUNT, CCF_CATEGORY, NETTING_SET_ID, EAD_SUPPLIED and more."
+    sample-row:
+      EXPOSURE_ID: LEE-20260630-00001
+      COUNTERPARTY_ID: CP-001
+      EXPOSURE_TYPE: DERIVATIVE
+      BOOK: BANKING
+      NETTING_SET_ID: NS-0001
+      EAD_SUPPLIED: 5295381.67
+      business_date: "2026-06-30"
+      REPORTING_CCY: CAD
+  example: LEEX LEE-20260930-00001
+  see-also: [le-counterparties, large-exposures]
+  keywords: [large_exposures_py, le-exposures]
+  since: "0.1.0"
+match:
+  kind: le-exposures
+  priority: 10
+title:
+  pill: Risk · Large exposure exposures
+  id: $.EXPOSURE_ID
+  with: $.COUNTERPARTY_ID
+strip:
+  - {label: Counterparty, bind: $.COUNTERPARTY_ID, emphasis: true}
+  - {label: Type, bind: $.EXPOSURE_TYPE}
+  - {label: Amount, bind: $.AMOUNT, fmt: amount0}
+  - {label: Mitigation, bind: $.CRM_TYPE}
+  - {label: Mitigation amount, bind: $.CRM_AMOUNT, fmt: amount0}
+  - {label: Provider, bind: $.CRM_PROVIDER_ID}
+panels:
+  - id: detail
+    kind: kv
+    title: Large exposure exposures
+    columns:
+      - {label: Exposure id, bind: $.EXPOSURE_ID}
+      - {label: Counterparty id, bind: $.COUNTERPARTY_ID}
+      - {label: Exposure type, bind: $.EXPOSURE_TYPE}
+      - {label: Book, bind: $.BOOK}
+      - {label: Amount, bind: $.AMOUNT}
+      - {label: Ccf category, bind: $.CCF_CATEGORY}
+      - {label: Netting set id, bind: $.NETTING_SET_ID}
+      - {label: Ead supplied, bind: $.EAD_SUPPLIED}
+      - {label: Crm type, bind: $.CRM_TYPE}
+      - {label: Crm amount, bind: $.CRM_AMOUNT}
+      - {label: Crm provider id, bind: $.CRM_PROVIDER_ID}
+      - {label: Crm eligible, bind: $.CRM_ELIGIBLE}
+      - {label: Crm original years, bind: $.CRM_ORIGINAL_YEARS}
+      - {label: Crm residual years, bind: $.CRM_RESIDUAL_YEARS}
+      - {label: Residual years, bind: $.RESIDUAL_YEARS}
+      - {label: Exempt code, bind: $.EXEMPT_CODE}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

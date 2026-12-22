@@ -1,0 +1,62 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: le-capital
+version: 1
+libraries: ["core@1"]
+description: "The reporting bank's Tier 1 capital at each date (CAR Chapter 2) and whether it is a D-SIB or a G-SIB: the base every large exposure is measured against."
+doc:
+  summary: "The reporting bank's Tier 1 capital at each date (CAR Chapter 2) and whether it is a D-SIB or a G-SIB: the base every large exposure is measured against."
+  description: "The reporting bank's Tier 1 capital at each date (CAR Chapter 2) and whether it is a D-SIB or a G-SIB: the base every large exposure is measured against. One row per business date."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/le-capital/T1-BANK, LET1 T1-BANK]
+  category: Risk
+  tags: [large_exposures_py, le-capital, record]
+  use-when: "You have one tier 1 capital for large exposures (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One le-capital record; the page reads CAPITAL_ID, TIER1, INSTITUTION_TYPE, ENTITY_NAME, REPORTING_CCY and more."
+    sample-row:
+      CAPITAL_ID: T1-BANK
+      TIER1: 9620000000.0
+      INSTITUTION_TYPE: DSIB
+      ENTITY_NAME: Drishti Bank
+      REPORTING_CCY: CAD
+      business_date: "2026-06-30"
+  example: LET1 T1-BANK
+  see-also: [large-exposures]
+  keywords: [large_exposures_py, le-capital]
+  since: "0.1.0"
+match:
+  kind: le-capital
+  priority: 10
+title:
+  pill: Risk · Tier 1 capital for large exposures
+  id: $.CAPITAL_ID
+  with: $.CAPITAL_ID
+strip:
+  - {label: Tier 1, bind: $.TIER1, fmt: amount0, emphasis: true}
+  - {label: Bank, bind: $.INSTITUTION_TYPE}
+  - {label: Name, bind: $.ENTITY_NAME}
+panels:
+  - id: detail
+    kind: kv
+    title: Tier 1 capital for large exposures
+    columns:
+      - {label: Capital id, bind: $.CAPITAL_ID}
+      - {label: Tier1, bind: $.TIER1}
+      - {label: Institution type, bind: $.INSTITUTION_TYPE}
+      - {label: Entity name, bind: $.ENTITY_NAME}
+      - {label: Reporting ccy, bind: $.REPORTING_CCY}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

@@ -1,0 +1,59 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+domains:
+  large_exposures_py:
+    page: large_exposures_py.md
+    title: Large exposures
+terms:
+  - term: Large exposure
+    domain: large_exposures_py
+    meaning: "An exposure to one counterparty or group of connected counterparties at or above 10 % of Tier 1 capital, after credit risk mitigation (OSFI B-2 ¶3)."
+    synonyms: [large exposures]
+    command: LEX
+  - term: Large exposure limit
+    domain: large_exposures_py
+    meaning: "The most a bank may have to one counterparty or group: 25 % of Tier 1; 20 % for a D-SIB's exposure to another D-SIB or a G-SIB, 15 % between G-SIBs (OSFI B-2 ¶7)."
+    synonyms: [LE limit]
+    command: LEX
+  - term: Group of connected counterparties
+    domain: large_exposures_py
+    meaning: "Counterparties joined by control (more than 50 % of the voting rights, or another control indicator) or by economic interdependence, whose exposures count as one (OSFI B-2 ¶63-74)."
+    synonyms: [connected counterparties, common risk]
+    command: LEX
+  - term: Economic interdependence
+    domain: large_exposures_py
+    meaning: "One counterparty's failure would likely bring down the other: 50 % or more of its receipts from it, a large guarantee, a shared funding or repayment source (OSFI B-2 ¶69)."
+    synonyms: [economic dependence]
+    command: LECP
+  - term: Credit risk mitigation
+    domain: large_exposures_py
+    meaning: "Eligible collateral, guarantees, credit derivatives and netting that lower an exposure; the provider takes on the same exposure (substitution, OSFI B-2 ¶18-25)."
+    synonyms: [CRM]
+    command: LEEX
+  - term: Exempt exposure
+    domain: large_exposures_py
+    meaning: "An exposure B-2 ¶14 keeps outside the limit (the Government of Canada, provinces, 0 % risk-weight sovereigns, intraday interbank, clearing with a qualifying CCP); still reported."
+    synonyms: [exemption]
+    command: LEX
+  - term: Tier 1 capital
+    domain: large_exposures_py
+    meaning: "Common Equity Tier 1 plus Additional Tier 1 capital under CAR Chapter 2: the base of every large exposure share."
+    synonyms: [T1]
+    command: LET1
+  - term: OSFI930
+    domain: large_exposures_py
+    meaning: "The Large Exposures Return D-SIBs file each quarter: connected counterparties and individual counterparties, before and after mitigation, in thousands."
+    synonyms: [Large Exposures Return]
+    command: LEXP
+  - term: Credit conversion factor
+    domain: large_exposures_py
+    meaning: "The share of an off-balance sheet amount that counts as exposure: 10 % to 100 % by category, at least 10 % for large exposures."
+    synonyms: [CCF]
+    command: LEEX

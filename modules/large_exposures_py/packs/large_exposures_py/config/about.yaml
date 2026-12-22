@@ -1,0 +1,20 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+about: 1
+intro:
+  refresh: tools/generate_data.py
+  sources:
+    - {name: "Bank credit, collateral and capital systems", licence: Supplied by the site; the module never values or files, internal-only: false, used-for: the three input kinds}
+    - {name: "Synthetic sample (tools/generate_data.py, seed 13)", licence: Proprietary (part of Drishti); invented names and numbers, internal-only: false, used-for: every committed test file}
+    - {name: "OSFI Guideline B-2, Large Exposure Limits", licence: Public regulatory guideline; its values are cited by paragraph in python/large_exposures/le-parameters.yaml, internal-only: false, used-for: "the thresholds, limits, tests and exemptions"}
+    - {name: OSFI930 Large Exposures Return instructions, licence: Public reporting instructions; the export follows their two worksheets and columns, internal-only: false, used-for: the OSFI930-shaped export}
+  sections:
+    What it is: "Large exposures under OSFI Guideline B-2: each counterparty and group of connected counterparties after credit risk mitigation against Tier 1, the 10 % threshold, the 25 % limit (tighter between systemically important banks), exemptions, the largest 20 and an OSFI930-shaped export"
+    Data sources and licences: "The committed test data is synthetic. The parameters are those of OSFI Guideline B-2, Large Exposure Limits, each cited by paragraph."

@@ -1,0 +1,23 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+presets:
+  large-exposures-by-entity:
+    title: Large exposures by group and counterparty
+    word: LEXB
+    source: bi.large_exposures
+    view: large-exposures-by-entity-default
+    views:
+      - id: large-exposures-by-entity-default
+        name: Large exposures by group and counterparty
+        detail: the exposure after mitigation and its share of Tier 1 of every group and counterparty
+        rows: [ENTITY_NAME, NAME]
+        columns: []
+        values:
+          - {measure: NET, as: NET}

@@ -1,0 +1,279 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+engine: 1
+id: large-exposures
+version: 0.1.0
+title: Large exposures under OSFI Guideline B-2
+about: 'Large exposures under OSFI Guideline B-2: each counterparty and group of connected counterparties after credit risk mitigation, against Tier 1, its threshold and its limit. Computed from supplied data under OSFI Guideline B-2: nothing is valued or filed here. Written in Python and hosted by the worker shell.'
+publisher: { id: drishti, name: Ashutosh Sinha }
+product: drishti-engines
+api: "0.1.3"
+snapshot:
+  dimensions: []
+inputs:
+  le-counterparties:
+    contract: large-exposures-py/le-counterparties@1
+    about: The le-counterparties rows of the large_exposures_py module, read as the person who asks.
+    key: [COUNTERPARTY_ID]
+    columns: [COUNTERPARTY_ID, NAME, LEI, PARENT_ID, VOTING_SHARE, CONTROL_INDICATOR, REVENUE_SHARE, DEPENDENCE_INDICATOR, CONNECTION_NOTE, SIB_STATUS, EXEMPT_CODE, COUNTRY, INDUSTRY_SYSTEM, INDUSTRY_CODE, business_date]
+    mode: session
+    per: []
+    required: false
+  le-exposures:
+    contract: large-exposures-py/le-exposures@1
+    about: The le-exposures rows of the large_exposures_py module, read as the person who asks.
+    key: [EXPOSURE_ID]
+    columns: [EXPOSURE_ID, COUNTERPARTY_ID, EXPOSURE_TYPE, BOOK, AMOUNT, CCF_CATEGORY, NETTING_SET_ID, EAD_SUPPLIED, CRM_TYPE, CRM_AMOUNT, CRM_PROVIDER_ID, CRM_ELIGIBLE, CRM_ORIGINAL_YEARS, CRM_RESIDUAL_YEARS, RESIDUAL_YEARS, EXEMPT_CODE, business_date]
+    mode: session
+    per: []
+    required: false
+  le-capital:
+    contract: large-exposures-py/le-capital@1
+    about: The le-capital rows of the large_exposures_py module, read as the person who asks.
+    key: [CAPITAL_ID]
+    columns: [CAPITAL_ID, TIER1, INSTITUTION_TYPE, business_date]
+    mode: session
+    per: []
+    required: false
+  saccr-ead:
+    contract: sa-ccr-py/saccr-ead@1
+    about: The SA-CCR engine's EAD by netting set (the sa_ccr_py module, when installed), read as the person who asks.
+    key: [ROW_ID]
+    columns: [ROW_ID, LEVEL, NETTING_SET_ID, EAD, business_date]
+    mode: session
+    per: []
+    required: false
+options:
+  column-types: { type: list, items: text, default: ['le-counterparties.VOTING_SHARE:number', 'le-counterparties.REVENUE_SHARE:number', 'le-counterparties.business_date:date', 'le-exposures.AMOUNT:number', 'le-exposures.EAD_SUPPLIED:number', 'le-exposures.CRM_AMOUNT:number', 'le-exposures.CRM_ELIGIBLE:boolean', 'le-exposures.CRM_ORIGINAL_YEARS:number', 'le-exposures.CRM_RESIDUAL_YEARS:number', 'le-exposures.RESIDUAL_YEARS:number', 'le-exposures.business_date:date', 'le-capital.TIER1:number', 'le-capital.business_date:date', 'saccr-ead.EAD:number', 'saccr-ead.business_date:date'], label: Column types, help: "INPUT.COLUMN:type of the columns that are not text." }
+params:
+  as-of: { type: text, default: '', label: as-of, help: "the business date; blank: the latest the exposures hold" }
+  parameters-file: { type: text, default: '', label: parameters-file }
+  largest: { type: number, min: 1, max: 500, label: Largest, help: "the length of the largest-exposures list (default: the parameter file's, 20)" }
+  entity: { type: text, default: '', label: Entity, help: "the group (GRP-CP-001) or counterparty (CP-007) to explain" }
+  book-from: { type: enum, options: [demo, given], default: demo, label: Book, help: "demo: the demo book; given: the rows of the request" }
+  capital: { type: records, fields: { capital-id: { type: text }, tier1: { type: number }, institution-type: { type: text } }, label: Tier 1, help: "one row: Tier 1 and the bank's kind (book-from: given)" }
+  counterparties: { type: records, fields: { counterparty-id: { type: text }, name: { type: text }, lei: { type: text }, parent-id: { type: text }, voting-share: { type: number }, control-indicator: { type: text }, revenue-share: { type: number }, dependence-indicator: { type: text }, connection-note: { type: text }, sib-status: { type: text }, exempt-code: { type: text }, country: { type: text }, industry-system: { type: text }, industry-code: { type: text } }, label: Counterparties, help: "at most 50 (book-from: given)" }
+  exposures: { type: records, fields: { exposure-id: { type: text }, counterparty-id: { type: text }, exposure-type: { type: text }, book: { type: text }, amount: { type: number }, ccf-category: { type: text }, netting-set-id: { type: text }, ead-supplied: { type: number }, crm-type: { type: text }, crm-amount: { type: number }, crm-provider-id: { type: text }, crm-eligible: { type: bool }, crm-original-years: { type: number }, crm-residual-years: { type: number }, residual-years: { type: number }, exempt-code: { type: text } }, label: Exposures, help: "at most 50 (book-from: given)" }
+  reporting-threshold: { type: number, min: 0.01, max: 0.5, label: reporting-threshold, help: "a what-if value of reporting_threshold; absent: the parameter file's" }
+  limit-general: { type: number, min: 0.01, max: 1, label: limit-general, help: "a what-if value of limit_general; absent: the parameter file's" }
+outputs:
+  large-exposures:
+    title: Large exposures
+    about: 'Large exposures under OSFI Guideline B-2: each counterparty and group of connected counterparties after credit risk mitigation, against Tier 1, its threshold and its limit.'
+    params: [as-of, parameters-file, largest]
+    needs: [le-counterparties, le-exposures, le-capital]
+    optional: [saccr-ead]
+    key: [ROW_ID]
+    columns:
+      - { name: ROW_ID, type: string, nullable: false, label: ROW_ID }
+      - { name: LEVEL, type: string, nullable: false, label: LEVEL }
+      - { name: ENTITY_ID, type: string, nullable: true, label: ENTITY_ID }
+      - { name: ENTITY_TYPE, type: string, nullable: true, label: ENTITY_TYPE }
+      - { name: ENTITY_NAME, type: string, nullable: true, label: ENTITY_NAME }
+      - { name: COUNTERPARTY_ID, type: string, nullable: true, label: COUNTERPARTY_ID }
+      - { name: NAME, type: string, nullable: true, label: NAME }
+      - { name: LEI, type: string, nullable: true, label: LEI }
+      - { name: MEMBERS, type: integer, nullable: true, label: MEMBERS }
+      - { name: LINK_REASON, type: string, nullable: true, label: LINK_REASON }
+      - { name: LINK_TEST, type: string, nullable: true, label: LINK_TEST }
+      - { name: CONNECTION_TYPE, type: string, nullable: true, label: CONNECTION_TYPE }
+      - { name: COMMON_RISK_NAME, type: string, nullable: true, label: COMMON_RISK_NAME }
+      - { name: SIB_INDICATOR, type: integer, nullable: true, label: SIB_INDICATOR }
+      - { name: ON_BALANCE, type: number, nullable: true, label: ON_BALANCE }
+      - { name: OFF_BALANCE, type: number, nullable: true, label: OFF_BALANCE }
+      - { name: SFT, type: number, nullable: true, label: SFT }
+      - { name: DERIVATIVES, type: number, nullable: true, label: DERIVATIVES }
+      - { name: TRADING, type: number, nullable: true, label: TRADING }
+      - { name: STRUCTURES, type: number, nullable: true, label: STRUCTURES }
+      - { name: CCP_CLEARING, type: number, nullable: true, label: CCP_CLEARING }
+      - { name: GROSS, type: number, nullable: true, label: GROSS }
+      - { name: CRM_PROVIDER, type: number, nullable: true, label: CRM_PROVIDER }
+      - { name: CRM_SFT, type: number, nullable: true, label: CRM_SFT }
+      - { name: CRM_OTHER, type: number, nullable: true, label: CRM_OTHER }
+      - { name: NET, type: number, nullable: true, label: NET }
+      - { name: EXEMPT_NET, type: number, nullable: true, label: EXEMPT_NET }
+      - { name: EXEMPT_PROVIDER, type: number, nullable: true, label: EXEMPT_PROVIDER }
+      - { name: EXEMPT_TOTAL, type: number, nullable: true, label: EXEMPT_TOTAL }
+      - { name: EXEMPT_CODE, type: string, nullable: true, label: EXEMPT_CODE }
+      - { name: SHARE_OF_TIER1, type: number, nullable: true, label: SHARE_OF_TIER1 }
+      - { name: GROSS_SHARE_OF_TIER1, type: number, nullable: true, label: GROSS_SHARE_OF_TIER1 }
+      - { name: EXEMPT_SHARE_OF_TIER1, type: number, nullable: true, label: EXEMPT_SHARE_OF_TIER1 }
+      - { name: LIMIT, type: number, nullable: true, label: LIMIT }
+      - { name: LIMIT_PARA, type: string, nullable: true, label: LIMIT_PARA }
+      - { name: LARGE, type: boolean, nullable: true, label: LARGE }
+      - { name: LARGE_BEFORE_CRM, type: boolean, nullable: true, label: LARGE_BEFORE_CRM }
+      - { name: EXEMPT_LARGE, type: boolean, nullable: true, label: EXEMPT_LARGE }
+      - { name: BREACH, type: boolean, nullable: true, label: BREACH }
+      - { name: OVER_AMOUNT, type: number, nullable: true, label: OVER_AMOUNT }
+      - { name: OVER_SHARE, type: number, nullable: true, label: OVER_SHARE }
+      - { name: RANK, type: integer, nullable: true, label: RANK }
+      - { name: IN_LARGEST, type: boolean, nullable: true, label: IN_LARGEST }
+      - { name: INVESTIGATE, type: boolean, nullable: true, label: INVESTIGATE }
+      - { name: NOTE, type: string, nullable: true, label: NOTE }
+      - { name: TIER1, type: number, nullable: true, label: TIER1 }
+      - { name: INSTITUTION_TYPE, type: string, nullable: true, label: INSTITUTION_TYPE }
+      - { name: LARGEST_N, type: integer, nullable: true, label: LARGEST_N }
+      - { name: ENTITIES, type: integer, nullable: true, label: ENTITIES }
+      - { name: LARGE_COUNT, type: integer, nullable: true, label: LARGE_COUNT }
+      - { name: BREACHES, type: integer, nullable: true, label: BREACHES }
+      - { name: INDUSTRY_SYSTEM, type: string, nullable: true, label: INDUSTRY_SYSTEM }
+      - { name: INDUSTRY_CODE, type: string, nullable: true, label: INDUSTRY_CODE }
+      - { name: PARAMS_VERSION, type: integer, nullable: false, label: PARAMS_VERSION }
+      - { name: business_date, type: date, nullable: false, label: business_date }
+      - { name: source, type: string, nullable: false, label: source }
+  le-explain:
+    title: Large exposures explanation of a group or counterparty
+    about: 'One counterparty or group of the lake step by step: why grouped, gross, mitigation, exempt, the share of Tier 1, the threshold, the limit.'
+    params: [as-of, parameters-file, largest, entity, reporting-threshold, limit-general]
+    needs: [le-counterparties, le-exposures, le-capital]
+    optional: [saccr-ead]
+    key: [ROW_ID]
+    columns:
+      - { name: ROW_ID, type: string, nullable: false, label: ROW_ID }
+      - { name: ENTITY_ID, type: string, nullable: false, label: ENTITY_ID }
+      - { name: ENTITY_NAME, type: string, nullable: true, label: ENTITY_NAME }
+      - { name: STEP, type: integer, nullable: false, label: STEP }
+      - { name: LABEL, type: string, nullable: true, label: LABEL }
+      - { name: FORMULA, type: string, nullable: true, label: FORMULA }
+      - { name: VALUE, type: number, nullable: true, label: VALUE }
+      - { name: PARA, type: string, nullable: true, label: PARA }
+      - { name: NOTE, type: string, nullable: true, label: NOTE }
+      - { name: PARAMS_VERSION, type: integer, nullable: false, label: PARAMS_VERSION }
+      - { name: business_date, type: date, nullable: true, label: business_date }
+      - { name: source, type: string, nullable: false, label: source }
+  le-osfi930:
+    title: OSFI930-shaped worksheets
+    about: "The two worksheets of the OSFI930 Large Exposures Return (Connected Counterparties, Individual Counterparties) for the bank's own review: amounts in thousands, shares in percent; nothing is filed."
+    params: [as-of, parameters-file, largest]
+    needs: [le-counterparties, le-exposures, le-capital]
+    optional: [saccr-ead]
+    key: [ROW_ID]
+    columns:
+      - { name: ROW_ID, type: string, nullable: false, label: ROW_ID }
+      - { name: SHEET, type: string, nullable: false, label: SHEET }
+      - { name: ROW_NO, type: integer, nullable: false, label: ROW_NO }
+      - { name: COMMON_RISK_NAME, type: string, nullable: true, label: COMMON_RISK_NAME }
+      - { name: COMMON_RISK_ID, type: string, nullable: true, label: COMMON_RISK_ID }
+      - { name: SIB_INDICATOR, type: integer, nullable: true, label: SIB_INDICATOR }
+      - { name: COUNTERPARTY_NAME, type: string, nullable: true, label: COUNTERPARTY_NAME }
+      - { name: COUNTERPARTY_LEI, type: string, nullable: true, label: COUNTERPARTY_LEI }
+      - { name: INDUSTRY_SYSTEM, type: string, nullable: true, label: INDUSTRY_SYSTEM }
+      - { name: INDUSTRY_CODE, type: string, nullable: true, label: INDUSTRY_CODE }
+      - { name: CONNECTION_TYPE, type: string, nullable: true, label: CONNECTION_TYPE }
+      - { name: ON_BALANCE, type: number, nullable: true, label: ON_BALANCE }
+      - { name: OFF_BALANCE, type: number, nullable: true, label: OFF_BALANCE }
+      - { name: SFT, type: number, nullable: true, label: SFT }
+      - { name: DERIVATIVES, type: number, nullable: true, label: DERIVATIVES }
+      - { name: TRADING, type: number, nullable: true, label: TRADING }
+      - { name: STRUCTURES, type: number, nullable: true, label: STRUCTURES }
+      - { name: CCP_CLEARING, type: number, nullable: true, label: CCP_CLEARING }
+      - { name: TOTAL_BEFORE_CRM, type: number, nullable: true, label: TOTAL_BEFORE_CRM }
+      - { name: CRM_PROVIDER, type: number, nullable: true, label: CRM_PROVIDER }
+      - { name: CRM_SFT, type: number, nullable: true, label: CRM_SFT }
+      - { name: CRM_OTHER, type: number, nullable: true, label: CRM_OTHER }
+      - { name: AGGREGATE, type: number, nullable: true, label: AGGREGATE }
+      - { name: AGGREGATE_PCT, type: number, nullable: true, label: AGGREGATE_PCT }
+      - { name: EXEMPT_AFTER_CRM, type: number, nullable: true, label: EXEMPT_AFTER_CRM }
+      - { name: EXEMPT_PROVIDER, type: number, nullable: true, label: EXEMPT_PROVIDER }
+      - { name: EXEMPT_TOTAL, type: number, nullable: true, label: EXEMPT_TOTAL }
+      - { name: EXEMPT_PCT, type: number, nullable: true, label: EXEMPT_PCT }
+      - { name: COMMENTS, type: string, nullable: true, label: COMMENTS }
+      - { name: business_date, type: date, nullable: true, label: business_date }
+      - { name: source, type: string, nullable: false, label: source }
+  le-playground:
+    title: Large exposures Playground
+    about: 'The Large Exposures Playground: Tier 1, counterparties and exposures (the demo book, or up to 50 of each given) computed and explained.'
+    params: [as-of, parameters-file, largest, entity, book-from, capital, counterparties, exposures, reporting-threshold, limit-general]
+    needs: []
+    optional: []
+    key: [ROW_ID]
+    columns:
+      - { name: ROW_ID, type: string, nullable: false, label: ROW_ID }
+      - { name: LEVEL, type: string, nullable: false, label: LEVEL }
+      - { name: ROW_NO, type: integer, nullable: true, label: ROW_NO }
+      - { name: ENTITY_ID, type: string, nullable: true, label: ENTITY_ID }
+      - { name: ENTITY_TYPE, type: string, nullable: true, label: ENTITY_TYPE }
+      - { name: ENTITY_NAME, type: string, nullable: true, label: ENTITY_NAME }
+      - { name: COUNTERPARTY_ID, type: string, nullable: true, label: COUNTERPARTY_ID }
+      - { name: NAME, type: string, nullable: true, label: NAME }
+      - { name: EXPOSURE_ID, type: string, nullable: true, label: EXPOSURE_ID }
+      - { name: EXPOSURE_TYPE, type: string, nullable: true, label: EXPOSURE_TYPE }
+      - { name: LINK_REASON, type: string, nullable: true, label: LINK_REASON }
+      - { name: LINK_TEST, type: string, nullable: true, label: LINK_TEST }
+      - { name: AMOUNT, type: number, nullable: true, label: AMOUNT }
+      - { name: CCF, type: number, nullable: true, label: CCF }
+      - { name: GROSS, type: number, nullable: true, label: GROSS }
+      - { name: CRM, type: number, nullable: true, label: CRM }
+      - { name: CRM_PROVIDER_ID, type: string, nullable: true, label: CRM_PROVIDER_ID }
+      - { name: CRM_PROVIDER, type: number, nullable: true, label: CRM_PROVIDER }
+      - { name: AFTER_CRM, type: number, nullable: true, label: AFTER_CRM }
+      - { name: EXEMPT_CODE, type: string, nullable: true, label: EXEMPT_CODE }
+      - { name: NET, type: number, nullable: true, label: NET }
+      - { name: EXEMPT_TOTAL, type: number, nullable: true, label: EXEMPT_TOTAL }
+      - { name: SHARE_OF_TIER1, type: number, nullable: true, label: SHARE_OF_TIER1 }
+      - { name: EXEMPT_SHARE_OF_TIER1, type: number, nullable: true, label: EXEMPT_SHARE_OF_TIER1 }
+      - { name: LIMIT, type: number, nullable: true, label: LIMIT }
+      - { name: LARGE, type: boolean, nullable: true, label: LARGE }
+      - { name: BREACH, type: boolean, nullable: true, label: BREACH }
+      - { name: OVER_AMOUNT, type: number, nullable: true, label: OVER_AMOUNT }
+      - { name: RANK, type: integer, nullable: true, label: RANK }
+      - { name: TIER1, type: number, nullable: true, label: TIER1 }
+      - { name: LABEL, type: string, nullable: true, label: LABEL }
+      - { name: FORMULA, type: string, nullable: true, label: FORMULA }
+      - { name: VALUE, type: number, nullable: true, label: VALUE }
+      - { name: PARA, type: string, nullable: true, label: PARA }
+      - { name: NOTE, type: string, nullable: true, label: NOTE }
+      - { name: EDITABLE, type: boolean, nullable: true, label: EDITABLE }
+      - { name: PARAMS_VERSION, type: integer, nullable: false, label: PARAMS_VERSION }
+      - { name: business_date, type: date, nullable: true, label: business_date }
+      - { name: source, type: string, nullable: false, label: source }
+  le-demo-book:
+    title: Large exposures Playground demo book
+    about: The demo book as the Playground's rows to edit (its capital, counterparties and exposures); it reads no table.
+    params: []
+    needs: []
+    optional: []
+    key: [ROW_ID]
+    columns:
+      - { name: ROW_ID, type: string, nullable: false, label: ROW_ID }
+      - { name: LEVEL, type: string, nullable: false, label: LEVEL }
+      - { name: ROW_NO, type: integer, nullable: false, label: ROW_NO }
+      - { name: CAPITAL_ID, type: string, nullable: true, label: CAPITAL_ID }
+      - { name: TIER1, type: number, nullable: true, label: TIER1 }
+      - { name: INSTITUTION_TYPE, type: string, nullable: true, label: INSTITUTION_TYPE }
+      - { name: COUNTERPARTY_ID, type: string, nullable: true, label: COUNTERPARTY_ID }
+      - { name: NAME, type: string, nullable: true, label: NAME }
+      - { name: LEI, type: string, nullable: true, label: LEI }
+      - { name: PARENT_ID, type: string, nullable: true, label: PARENT_ID }
+      - { name: VOTING_SHARE, type: number, nullable: true, label: VOTING_SHARE }
+      - { name: CONTROL_INDICATOR, type: string, nullable: true, label: CONTROL_INDICATOR }
+      - { name: REVENUE_SHARE, type: number, nullable: true, label: REVENUE_SHARE }
+      - { name: DEPENDENCE_INDICATOR, type: string, nullable: true, label: DEPENDENCE_INDICATOR }
+      - { name: CONNECTION_NOTE, type: string, nullable: true, label: CONNECTION_NOTE }
+      - { name: SIB_STATUS, type: string, nullable: true, label: SIB_STATUS }
+      - { name: EXEMPT_CODE, type: string, nullable: true, label: EXEMPT_CODE }
+      - { name: COUNTRY, type: string, nullable: true, label: COUNTRY }
+      - { name: INDUSTRY_SYSTEM, type: string, nullable: true, label: INDUSTRY_SYSTEM }
+      - { name: INDUSTRY_CODE, type: string, nullable: true, label: INDUSTRY_CODE }
+      - { name: EXPOSURE_ID, type: string, nullable: true, label: EXPOSURE_ID }
+      - { name: EXPOSURE_TYPE, type: string, nullable: true, label: EXPOSURE_TYPE }
+      - { name: BOOK, type: string, nullable: true, label: BOOK }
+      - { name: AMOUNT, type: number, nullable: true, label: AMOUNT }
+      - { name: CCF_CATEGORY, type: string, nullable: true, label: CCF_CATEGORY }
+      - { name: NETTING_SET_ID, type: string, nullable: true, label: NETTING_SET_ID }
+      - { name: EAD_SUPPLIED, type: number, nullable: true, label: EAD_SUPPLIED }
+      - { name: CRM_TYPE, type: string, nullable: true, label: CRM_TYPE }
+      - { name: CRM_AMOUNT, type: number, nullable: true, label: CRM_AMOUNT }
+      - { name: CRM_PROVIDER_ID, type: string, nullable: true, label: CRM_PROVIDER_ID }
+      - { name: CRM_ELIGIBLE, type: boolean, nullable: true, label: CRM_ELIGIBLE }
+      - { name: CRM_ORIGINAL_YEARS, type: number, nullable: true, label: CRM_ORIGINAL_YEARS }
+      - { name: CRM_RESIDUAL_YEARS, type: number, nullable: true, label: CRM_RESIDUAL_YEARS }
+      - { name: RESIDUAL_YEARS, type: number, nullable: true, label: RESIDUAL_YEARS }
+      - { name: business_date, type: date, nullable: true, label: business_date }
+      - { name: source, type: string, nullable: false, label: source }

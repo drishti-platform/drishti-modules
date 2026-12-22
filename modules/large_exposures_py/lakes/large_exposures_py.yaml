@@ -1,0 +1,122 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+lake: large_exposures_py
+format: delta
+defaults:
+  load-mode: replace
+tables:
+  large_exposures_py.le-counterparties:
+    uri: "${lake.root}/large_exposures_py/le-counterparties"
+    format: delta
+    contract: "le-counterparties@1"
+    id: COUNTERPARTY_ID
+    promote:
+      - NAME
+      - LEI
+      - PARENT_ID
+      - VOTING_SHARE
+      - CONTROL_INDICATOR
+      - REVENUE_SHARE
+      - DEPENDENCE_INDICATOR
+      - CONNECTION_NOTE
+      - SIB_STATUS
+      - EXEMPT_CODE
+      - COUNTRY
+      - INDUSTRY_SYSTEM
+      - INDUSTRY_CODE
+    retention: 400
+  large_exposures_py.le-exposures:
+    uri: "${lake.root}/large_exposures_py/le-exposures"
+    format: delta
+    contract: "le-exposures@1"
+    id: EXPOSURE_ID
+    promote:
+      - COUNTERPARTY_ID
+      - EXPOSURE_TYPE
+      - BOOK
+      - AMOUNT
+      - CCF_CATEGORY
+      - NETTING_SET_ID
+      - EAD_SUPPLIED
+      - CRM_TYPE
+      - CRM_AMOUNT
+      - CRM_PROVIDER_ID
+      - CRM_ELIGIBLE
+      - CRM_ORIGINAL_YEARS
+      - CRM_RESIDUAL_YEARS
+      - RESIDUAL_YEARS
+      - EXEMPT_CODE
+    retention: 400
+  large_exposures_py.le-capital:
+    uri: "${lake.root}/large_exposures_py/le-capital"
+    format: delta
+    contract: "le-capital@1"
+    id: CAPITAL_ID
+    promote: [TIER1, INSTITUTION_TYPE, ENTITY_NAME]
+    retention: 400
+  large_exposures_py.large-exposures:
+    uri: "${lake.root}/large_exposures_py/large-exposures"
+    format: delta
+    contract: "large-exposures@1"
+    id: ROW_ID
+    promote:
+      - LEVEL
+      - ENTITY_ID
+      - ENTITY_TYPE
+      - ENTITY_NAME
+      - COUNTERPARTY_ID
+      - NAME
+      - LEI
+      - MEMBERS
+      - LINK_REASON
+      - LINK_TEST
+      - CONNECTION_TYPE
+      - COMMON_RISK_NAME
+      - SIB_INDICATOR
+      - ON_BALANCE
+      - OFF_BALANCE
+      - SFT
+      - DERIVATIVES
+      - TRADING
+      - STRUCTURES
+      - CCP_CLEARING
+      - GROSS
+      - CRM_PROVIDER
+      - CRM_SFT
+      - CRM_OTHER
+      - NET
+      - EXEMPT_NET
+      - EXEMPT_PROVIDER
+      - EXEMPT_TOTAL
+      - EXEMPT_CODE
+      - SHARE_OF_TIER1
+      - GROSS_SHARE_OF_TIER1
+      - EXEMPT_SHARE_OF_TIER1
+      - LIMIT
+      - LIMIT_PARA
+      - LARGE
+      - LARGE_BEFORE_CRM
+      - EXEMPT_LARGE
+      - BREACH
+      - OVER_AMOUNT
+      - OVER_SHARE
+      - RANK
+      - IN_LARGEST
+      - INVESTIGATE
+      - NOTE
+      - TIER1
+      - INSTITUTION_TYPE
+      - LARGEST_N
+      - ENTITIES
+      - LARGE_COUNT
+      - BREACHES
+      - INDUSTRY_SYSTEM
+      - INDUSTRY_CODE
+    retention: 400

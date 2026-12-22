@@ -1,0 +1,146 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+suite: large-exposures/day
+engine: large-exposures
+since: "1.0"
+description: >-
+  The demo book (python/large_exposures/playground-book.yaml) as lake rows, Tier 1 1,000,000,000, the reporting bank a D-SIB. Alder Holdings
+  controls Alder Rail (80 % of votes, B-2 ¶66(a)) and Birch Supplies depends on it (60 % of receipts, ¶69(a)): one group. Gross = 150,000,000 +
+  100,000,000 x 40 % (CCF, ¶17.2) + 80,000,000 + 30,000,000 + 12,000,000 (EAD supplied) + 40,000,000 = 352,000,000; mitigation = guarantee 50,000,000
+  (moved to Gamma Bank AG, ¶25) + SFT collateral 25,000,000 + collateral 20,000,000 x (1.25 - 0.25) / (3.25 - 0.25) = 6,666,666.67 (¶22); after
+  mitigation 270,333,333.33 = 27.03 % of Tier 1, over the 25 % limit (¶7.2.2) by 20,333,333.33. Gamma Bank AG, a G-SIB: 120,000,000 + 50,000,000 =
+  17 % against 20 % (¶7.2.1). The Province of Ontario: 180,000,000 exempt (¶14(f)), 18 %.
+given:
+  snapshot: {}
+  inputs:
+    le-capital:
+      rows:
+        - {CAPITAL_ID: T1-DEMO, TIER1: 1000000000, INSTITUTION_TYPE: DSIB, business_date: '2026-09-30', source: hand}
+    le-counterparties:
+      rows:
+        - {COUNTERPARTY_ID: CP-A, NAME: Alder Holdings, LEI: null, PARENT_ID: null, VOTING_SHARE: null, CONTROL_INDICATOR: null, REVENUE_SHARE: null, DEPENDENCE_INDICATOR: null, CONNECTION_NOTE: null, SIB_STATUS: NONE, EXEMPT_CODE: null, COUNTRY: null, INDUSTRY_SYSTEM: null, INDUSTRY_CODE: null, business_date: '2026-09-30', source: hand}
+        - {COUNTERPARTY_ID: CP-B, NAME: Alder Rail, LEI: null, PARENT_ID: CP-A, VOTING_SHARE: 0.8, CONTROL_INDICATOR: null, REVENUE_SHARE: null, DEPENDENCE_INDICATOR: null, CONNECTION_NOTE: null, SIB_STATUS: NONE, EXEMPT_CODE: null, COUNTRY: null, INDUSTRY_SYSTEM: null, INDUSTRY_CODE: null, business_date: '2026-09-30', source: hand}
+        - {COUNTERPARTY_ID: CP-C, NAME: Birch Supplies, LEI: null, PARENT_ID: CP-A, VOTING_SHARE: null, CONTROL_INDICATOR: null, REVENUE_SHARE: 0.6, DEPENDENCE_INDICATOR: null, CONNECTION_NOTE: null, SIB_STATUS: NONE, EXEMPT_CODE: null, COUNTRY: null, INDUSTRY_SYSTEM: null, INDUSTRY_CODE: null, business_date: '2026-09-30', source: hand}
+        - {COUNTERPARTY_ID: CP-G, NAME: Gamma Bank AG, LEI: null, PARENT_ID: null, VOTING_SHARE: null, CONTROL_INDICATOR: null, REVENUE_SHARE: null, DEPENDENCE_INDICATOR: null, CONNECTION_NOTE: null, SIB_STATUS: GSIB, EXEMPT_CODE: null, COUNTRY: null, INDUSTRY_SYSTEM: null, INDUSTRY_CODE: null, business_date: '2026-09-30', source: hand}
+        - {COUNTERPARTY_ID: CP-P, NAME: Province of Ontario, LEI: null, PARENT_ID: null, VOTING_SHARE: null, CONTROL_INDICATOR: null, REVENUE_SHARE: null, DEPENDENCE_INDICATOR: null, CONNECTION_NOTE: null, SIB_STATUS: NONE, EXEMPT_CODE: 14F, COUNTRY: null, INDUSTRY_SYSTEM: null, INDUSTRY_CODE: null, business_date: '2026-09-30', source: hand}
+    le-exposures:
+      rows:
+        - {EXPOSURE_ID: E1, COUNTERPARTY_ID: CP-A, EXPOSURE_TYPE: ON_BALANCE, BOOK: null, AMOUNT: 150000000, CCF_CATEGORY: null, NETTING_SET_ID: null, EAD_SUPPLIED: null, CRM_TYPE: null, CRM_AMOUNT: null, CRM_PROVIDER_ID: null, CRM_ELIGIBLE: null, CRM_ORIGINAL_YEARS: null, CRM_RESIDUAL_YEARS: null, RESIDUAL_YEARS: null, EXEMPT_CODE: null, business_date: '2026-09-30', source: hand}
+        - {EXPOSURE_ID: E2, COUNTERPARTY_ID: CP-A, EXPOSURE_TYPE: OFF_BALANCE, BOOK: null, AMOUNT: 100000000, CCF_CATEGORY: COMMITMENT, NETTING_SET_ID: null, EAD_SUPPLIED: null, CRM_TYPE: null, CRM_AMOUNT: null, CRM_PROVIDER_ID: null, CRM_ELIGIBLE: null, CRM_ORIGINAL_YEARS: null, CRM_RESIDUAL_YEARS: null, RESIDUAL_YEARS: null, EXEMPT_CODE: null, business_date: '2026-09-30', source: hand}
+        - {EXPOSURE_ID: E3, COUNTERPARTY_ID: CP-B, EXPOSURE_TYPE: ON_BALANCE, BOOK: null, AMOUNT: 80000000, CCF_CATEGORY: null, NETTING_SET_ID: null, EAD_SUPPLIED: null, CRM_TYPE: GUARANTEE, CRM_AMOUNT: 50000000, CRM_PROVIDER_ID: CP-G, CRM_ELIGIBLE: null, CRM_ORIGINAL_YEARS: null, CRM_RESIDUAL_YEARS: null, RESIDUAL_YEARS: null, EXEMPT_CODE: null, business_date: '2026-09-30', source: hand}
+        - {EXPOSURE_ID: E4, COUNTERPARTY_ID: CP-B, EXPOSURE_TYPE: SFT, BOOK: null, AMOUNT: 30000000, CCF_CATEGORY: null, NETTING_SET_ID: null, EAD_SUPPLIED: null, CRM_TYPE: FINANCIAL_COLLATERAL, CRM_AMOUNT: 25000000, CRM_PROVIDER_ID: null, CRM_ELIGIBLE: null, CRM_ORIGINAL_YEARS: null, CRM_RESIDUAL_YEARS: null, RESIDUAL_YEARS: null, EXEMPT_CODE: null, business_date: '2026-09-30', source: hand}
+        - {EXPOSURE_ID: E5, COUNTERPARTY_ID: CP-C, EXPOSURE_TYPE: DERIVATIVE, BOOK: null, AMOUNT: null, CCF_CATEGORY: null, NETTING_SET_ID: NS-DEMO-1, EAD_SUPPLIED: 12000000, CRM_TYPE: null, CRM_AMOUNT: null, CRM_PROVIDER_ID: null, CRM_ELIGIBLE: null, CRM_ORIGINAL_YEARS: null, CRM_RESIDUAL_YEARS: null, RESIDUAL_YEARS: null, EXEMPT_CODE: null, business_date: '2026-09-30', source: hand}
+        - {EXPOSURE_ID: E6, COUNTERPARTY_ID: CP-C, EXPOSURE_TYPE: ON_BALANCE, BOOK: null, AMOUNT: 40000000, CCF_CATEGORY: null, NETTING_SET_ID: null, EAD_SUPPLIED: null, CRM_TYPE: FINANCIAL_COLLATERAL, CRM_AMOUNT: 20000000, CRM_PROVIDER_ID: null, CRM_ELIGIBLE: null, CRM_ORIGINAL_YEARS: 2, CRM_RESIDUAL_YEARS: 1.25, RESIDUAL_YEARS: 3.25, EXEMPT_CODE: null, business_date: '2026-09-30', source: hand}
+        - {EXPOSURE_ID: E7, COUNTERPARTY_ID: CP-G, EXPOSURE_TYPE: ON_BALANCE, BOOK: null, AMOUNT: 120000000, CCF_CATEGORY: null, NETTING_SET_ID: null, EAD_SUPPLIED: null, CRM_TYPE: null, CRM_AMOUNT: null, CRM_PROVIDER_ID: null, CRM_ELIGIBLE: null, CRM_ORIGINAL_YEARS: null, CRM_RESIDUAL_YEARS: null, RESIDUAL_YEARS: null, EXEMPT_CODE: null, business_date: '2026-09-30', source: hand}
+        - {EXPOSURE_ID: E8, COUNTERPARTY_ID: CP-P, EXPOSURE_TYPE: ON_BALANCE, BOOK: null, AMOUNT: 180000000, CCF_CATEGORY: null, NETTING_SET_ID: null, EAD_SUPPLIED: null, CRM_TYPE: null, CRM_AMOUNT: null, CRM_PROVIDER_ID: null, CRM_ELIGIBLE: null, CRM_ORIGINAL_YEARS: null, CRM_RESIDUAL_YEARS: null, RESIDUAL_YEARS: null, EXEMPT_CODE: null, business_date: '2026-09-30', source: hand}
+    saccr-ead:
+      rows:
+        - {ROW_ID: SACCR-20260930-NS-NS-DEMO-1, LEVEL: NETTING_SET, NETTING_SET_ID: NS-DEMO-1, EAD: 12000000.0, business_date: '2026-09-30'}
+cases:
+  - id: the-demo-book-hand-worked
+    source: "hand: see the suite description (OSFI Guideline B-2)"
+    reference: true
+    request: { outputs: [ large-exposures ], params: {"as-of": "2026-09-30"}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        large-exposures:
+          subset: true
+          columns: ["ROW_ID", "LEVEL", "ENTITY_ID", "GROSS", "CRM_PROVIDER", "CRM_SFT", "CRM_OTHER", "NET", "EXEMPT_TOTAL", "SHARE_OF_TIER1", "LIMIT", "LARGE", "BREACH", "OVER_AMOUNT", "RANK", "IN_LARGEST"]
+          rows:
+            - [LEX-20260930-TOTAL, TOTAL, null, 472000000.0, 50000000.0, 25000000.0, 56666666.666666664, 440333333.3333333, 180000000.0, 0.4403333333333333, null, null, null, null, null, null]
+            - [LEX-20260930-E-GRP-CP-A, ENTITY, GRP-CP-A, 352000000.0, 0.0, 25000000.0, 56666666.666666664, 270333333.3333333, 0.0, 0.2703333333333333, 0.25, true, true, 20333333.333333313, 1, true]
+            - [LEX-20260930-M-CP-A, MEMBER, GRP-CP-A, 190000000.0, 0.0, 0.0, 0.0, 190000000.0, 0.0, 0.19, null, null, null, null, null, null]
+            - [LEX-20260930-M-CP-C, MEMBER, GRP-CP-A, 52000000.0, 0.0, 0.0, 6666666.666666667, 45333333.333333336, 0.0, 0.04533333333333334, null, null, null, null, null, null]
+            - [LEX-20260930-M-CP-B, MEMBER, GRP-CP-A, 110000000.0, 0.0, 25000000.0, 50000000.0, 35000000.0, 0.0, 0.035, null, null, null, null, null, null]
+            - [LEX-20260930-E-CP-P, ENTITY, CP-P, 0.0, 0.0, 0.0, 0.0, 0.0, 180000000.0, 0.0, 0.25, false, false, null, null, false]
+            - [LEX-20260930-M-CP-P, MEMBER, CP-P, 0.0, 0.0, 0.0, 0.0, 0.0, 180000000.0, 0.0, null, null, null, null, null, null]
+            - [LEX-20260930-E-CP-G, ENTITY, CP-G, 120000000.0, 50000000.0, 0.0, 0.0, 170000000.0, 0.0, 0.17, 0.2, true, false, null, 2, true]
+            - [LEX-20260930-M-CP-G, MEMBER, CP-G, 120000000.0, 50000000.0, 0.0, 0.0, 170000000.0, 0.0, 0.17, null, null, null, null, null, null]
+  - id: the-largest-one
+    source: "ours: the list length is a setting (B-2 ¶4(d) asks for 20); with 1 only the Alder group is in it"
+    request: { outputs: [ large-exposures ], params: {"as-of": "2026-09-30", "largest": 1}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        large-exposures:
+          subset: true
+          columns: ["ROW_ID", "RANK", "IN_LARGEST", "LARGEST_N"]
+          rows:
+            - [LEX-20260930-TOTAL, null, null, 1]
+            - [LEX-20260930-E-GRP-CP-A, 1, true, null]
+            - [LEX-20260930-M-CP-A, null, null, null]
+            - [LEX-20260930-M-CP-C, null, null, null]
+            - [LEX-20260930-M-CP-B, null, null, null]
+            - [LEX-20260930-E-CP-P, null, false, null]
+            - [LEX-20260930-M-CP-P, null, null, null]
+            - [LEX-20260930-E-CP-G, 2, false, null]
+            - [LEX-20260930-M-CP-G, null, null, null]
+  - id: the-osfi930-layout
+    source: "hand: the same figures in thousands, the return's two worksheets"
+    request: { outputs: [ le-osfi930 ], params: {"as-of": "2026-09-30"}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        le-osfi930:
+          subset: true
+          columns: ["ROW_ID", "SHEET", "COMMON_RISK_NAME", "COUNTERPARTY_NAME", "SIB_INDICATOR", "TOTAL_BEFORE_CRM", "AGGREGATE", "AGGREGATE_PCT", "EXEMPT_TOTAL"]
+          rows:
+            - [CONNECTED-001, CONNECTED, Alder Holdings, null, 0, 352000.0, 270333.333, 27.0333, 0.0]
+            - [CONNECTED-002, CONNECTED, Province of Ontario, null, 0, 0.0, 0.0, 0.0, 180000.0]
+            - [CONNECTED-003, CONNECTED, Gamma Bank AG, null, 2, 120000.0, 170000.0, 17.0, 0.0]
+            - [INDIVIDUAL-0001, INDIVIDUAL, Alder Holdings, Alder Holdings, 0, 190000.0, 190000.0, 19.0, 0.0]
+            - [INDIVIDUAL-0002, INDIVIDUAL, Alder Holdings, Birch Supplies, 0, 52000.0, 45333.333, 4.5333, 0.0]
+            - [INDIVIDUAL-0003, INDIVIDUAL, Alder Holdings, Alder Rail, 0, 110000.0, 35000.0, 3.5, 0.0]
+            - [INDIVIDUAL-0004, INDIVIDUAL, Province of Ontario, Province of Ontario, 0, 0.0, 0.0, 0.0, 180000.0]
+            - [INDIVIDUAL-0005, INDIVIDUAL, Gamma Bank AG, Gamma Bank AG, 2, 120000.0, 170000.0, 17.0, 0.0]
+  - id: the-sa-ccr-ead-is-taken
+    source: "hand: with the SA-CCR engine's EAD of NS-DEMO-1 at 20,000,000 instead of the 12,000,000 supplied (B-2 ¶17.3): gross 360,000,000, after mitigation 278,333,333.33 = 27.83 %"
+    given: {inputs: {saccr-ead: {rows: [{ROW_ID: SACCR-20260930-NS-NS-DEMO-1, LEVEL: NETTING_SET, NETTING_SET_ID: NS-DEMO-1, EAD: 20000000.0, business_date: '2026-09-30'}]}}}
+    request: { outputs: [ large-exposures ], params: {"as-of": "2026-09-30"}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        large-exposures:
+          subset: true
+          columns: ["ROW_ID", "GROSS", "NET", "SHARE_OF_TIER1"]
+          rows:
+            - [LEX-20260930-TOTAL, 480000000.0, 448333333.3333333, 0.4483333333333333]
+            - [LEX-20260930-E-GRP-CP-A, 360000000.0, 278333333.3333333, 0.2783333333333333]
+            - [LEX-20260930-M-CP-A, 190000000.0, 190000000.0, 0.19]
+            - [LEX-20260930-M-CP-C, 60000000.0, 53333333.333333336, 0.05333333333333334]
+            - [LEX-20260930-M-CP-B, 110000000.0, 35000000.0, 0.035]
+            - [LEX-20260930-E-CP-P, 0.0, 0.0, 0.0]
+            - [LEX-20260930-M-CP-P, 0.0, 0.0, 0.0]
+            - [LEX-20260930-E-CP-G, 120000000.0, 170000000.0, 0.17]
+            - [LEX-20260930-M-CP-G, 120000000.0, 170000000.0, 0.17]
+  - id: the-sa-ccr-ead-in-the-osfi930-layout
+    source: "hand: the same, in thousands: total before CRM 360,000, aggregate 278,333.33, 27.83 %"
+    given: {inputs: {saccr-ead: {rows: [{ROW_ID: SACCR-20260930-NS-NS-DEMO-1, LEVEL: NETTING_SET, NETTING_SET_ID: NS-DEMO-1, EAD: 20000000.0, business_date: '2026-09-30'}]}}}
+    request: { outputs: [ le-osfi930 ], params: {"as-of": "2026-09-30"}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        le-osfi930:
+          subset: true
+          columns: ["ROW_ID", "DERIVATIVES", "TOTAL_BEFORE_CRM", "AGGREGATE", "AGGREGATE_PCT"]
+          rows:
+            - [CONNECTED-001, 20000.0, 360000.0, 278333.333, 27.8333]
+            - [CONNECTED-002, 0.0, 0.0, 0.0, 0.0]
+            - [CONNECTED-003, 0.0, 120000.0, 170000.0, 17.0]
+            - [INDIVIDUAL-0001, 0.0, 190000.0, 190000.0, 19.0]
+            - [INDIVIDUAL-0002, 20000.0, 60000.0, 53333.333, 5.3333]
+            - [INDIVIDUAL-0003, 0.0, 110000.0, 35000.0, 3.5]
+            - [INDIVIDUAL-0004, 0.0, 0.0, 0.0, 0.0]
+            - [INDIVIDUAL-0005, 0.0, 120000.0, 170000.0, 17.0]
+  - id: no-capital-table
+    source: "a table that is not there is an answer, naming it"
+    given: {inputs: {le-capital: absent}}
+    request: { outputs: [ large-exposures ], params: {"as-of": "2026-09-30"}, visibility: all, seed: 0 }
+    expect: {status: not-found, missing: [{input: le-capital, outputs: [large-exposures]}]}

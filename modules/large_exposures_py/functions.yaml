@@ -1,0 +1,26 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The command catalogue of this module (docs/MODULE_STANDARD.md, section 4). The calc: and engines: sections are GENERATED from the code
+# (python tools/functions_doc.py <id>) and never edited; the other sections are authored.
+
+format: 1
+functions:
+  - {word: LEXP, about: "Large exposures", opens: "page:concentration"}
+  - {word: LECP, about: "Large exposure counterparties", opens: "kind:le-counterparties"}
+  - {word: LEEX, about: "Large exposure exposures", opens: "kind:le-exposures"}
+  - {word: LET1, about: "Tier 1 capital for large exposures", opens: "kind:le-capital"}
+  - {word: LEX, about: "Large exposures", opens: "kind:large-exposures"}
+pivot-words: [LEXB]
+cli: {group: large_exposures_py, file: "cli/large_exposures_py_cli.py", commands: [kinds, lookup, build, verify]}
+api:
+  - "POST /m/large_exposures_py/api/large-exposures/output"
+  - "GET /m/large_exposures_py/api/large-exposures/outputs/{output}"
+engines:
+  - {name: LargeExposures, entry: "large_exposures.engines:LargeExposures", kind: large-exposures, word: LEX, reads: [le-counterparties, le-exposures, le-capital], worked: "LargeExposures('Alder group, Tier 1 1,000,000,000: gross 352,000,000, mitigation 81,666,667; share of Tier 1 after mitigation') = 0.27033333", about: "Large exposures under OSFI Guideline B-2: each counterparty and group of connected counterparties after credit risk mitigation, against Tier 1, its threshold and its limit."}

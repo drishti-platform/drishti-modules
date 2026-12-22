@@ -1,0 +1,212 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+suite: large-exposures/playground
+engine: large-exposures
+since: "1.0"
+description: >-
+  The Playground's outputs over the demo book: le-playground with the demo book, a what-if of the general limit (30 %: the
+  Alder group is then within it), le-explain of the Alder group from the lake rows, and le-demo-book.
+given:
+  snapshot: {}
+  inputs:
+    le-capital:
+      rows:
+        - {CAPITAL_ID: T1-DEMO, TIER1: 1000000000, INSTITUTION_TYPE: DSIB, business_date: '2026-09-30', source: hand}
+    le-counterparties:
+      rows:
+        - {COUNTERPARTY_ID: CP-A, NAME: Alder Holdings, LEI: null, PARENT_ID: null, VOTING_SHARE: null, CONTROL_INDICATOR: null, REVENUE_SHARE: null, DEPENDENCE_INDICATOR: null, CONNECTION_NOTE: null, SIB_STATUS: NONE, EXEMPT_CODE: null, COUNTRY: null, INDUSTRY_SYSTEM: null, INDUSTRY_CODE: null, business_date: '2026-09-30', source: hand}
+        - {COUNTERPARTY_ID: CP-B, NAME: Alder Rail, LEI: null, PARENT_ID: CP-A, VOTING_SHARE: 0.8, CONTROL_INDICATOR: null, REVENUE_SHARE: null, DEPENDENCE_INDICATOR: null, CONNECTION_NOTE: null, SIB_STATUS: NONE, EXEMPT_CODE: null, COUNTRY: null, INDUSTRY_SYSTEM: null, INDUSTRY_CODE: null, business_date: '2026-09-30', source: hand}
+        - {COUNTERPARTY_ID: CP-C, NAME: Birch Supplies, LEI: null, PARENT_ID: CP-A, VOTING_SHARE: null, CONTROL_INDICATOR: null, REVENUE_SHARE: 0.6, DEPENDENCE_INDICATOR: null, CONNECTION_NOTE: null, SIB_STATUS: NONE, EXEMPT_CODE: null, COUNTRY: null, INDUSTRY_SYSTEM: null, INDUSTRY_CODE: null, business_date: '2026-09-30', source: hand}
+        - {COUNTERPARTY_ID: CP-G, NAME: Gamma Bank AG, LEI: null, PARENT_ID: null, VOTING_SHARE: null, CONTROL_INDICATOR: null, REVENUE_SHARE: null, DEPENDENCE_INDICATOR: null, CONNECTION_NOTE: null, SIB_STATUS: GSIB, EXEMPT_CODE: null, COUNTRY: null, INDUSTRY_SYSTEM: null, INDUSTRY_CODE: null, business_date: '2026-09-30', source: hand}
+        - {COUNTERPARTY_ID: CP-P, NAME: Province of Ontario, LEI: null, PARENT_ID: null, VOTING_SHARE: null, CONTROL_INDICATOR: null, REVENUE_SHARE: null, DEPENDENCE_INDICATOR: null, CONNECTION_NOTE: null, SIB_STATUS: NONE, EXEMPT_CODE: 14F, COUNTRY: null, INDUSTRY_SYSTEM: null, INDUSTRY_CODE: null, business_date: '2026-09-30', source: hand}
+    le-exposures:
+      rows:
+        - {EXPOSURE_ID: E1, COUNTERPARTY_ID: CP-A, EXPOSURE_TYPE: ON_BALANCE, BOOK: null, AMOUNT: 150000000, CCF_CATEGORY: null, NETTING_SET_ID: null, EAD_SUPPLIED: null, CRM_TYPE: null, CRM_AMOUNT: null, CRM_PROVIDER_ID: null, CRM_ELIGIBLE: null, CRM_ORIGINAL_YEARS: null, CRM_RESIDUAL_YEARS: null, RESIDUAL_YEARS: null, EXEMPT_CODE: null, business_date: '2026-09-30', source: hand}
+        - {EXPOSURE_ID: E2, COUNTERPARTY_ID: CP-A, EXPOSURE_TYPE: OFF_BALANCE, BOOK: null, AMOUNT: 100000000, CCF_CATEGORY: COMMITMENT, NETTING_SET_ID: null, EAD_SUPPLIED: null, CRM_TYPE: null, CRM_AMOUNT: null, CRM_PROVIDER_ID: null, CRM_ELIGIBLE: null, CRM_ORIGINAL_YEARS: null, CRM_RESIDUAL_YEARS: null, RESIDUAL_YEARS: null, EXEMPT_CODE: null, business_date: '2026-09-30', source: hand}
+        - {EXPOSURE_ID: E3, COUNTERPARTY_ID: CP-B, EXPOSURE_TYPE: ON_BALANCE, BOOK: null, AMOUNT: 80000000, CCF_CATEGORY: null, NETTING_SET_ID: null, EAD_SUPPLIED: null, CRM_TYPE: GUARANTEE, CRM_AMOUNT: 50000000, CRM_PROVIDER_ID: CP-G, CRM_ELIGIBLE: null, CRM_ORIGINAL_YEARS: null, CRM_RESIDUAL_YEARS: null, RESIDUAL_YEARS: null, EXEMPT_CODE: null, business_date: '2026-09-30', source: hand}
+        - {EXPOSURE_ID: E4, COUNTERPARTY_ID: CP-B, EXPOSURE_TYPE: SFT, BOOK: null, AMOUNT: 30000000, CCF_CATEGORY: null, NETTING_SET_ID: null, EAD_SUPPLIED: null, CRM_TYPE: FINANCIAL_COLLATERAL, CRM_AMOUNT: 25000000, CRM_PROVIDER_ID: null, CRM_ELIGIBLE: null, CRM_ORIGINAL_YEARS: null, CRM_RESIDUAL_YEARS: null, RESIDUAL_YEARS: null, EXEMPT_CODE: null, business_date: '2026-09-30', source: hand}
+        - {EXPOSURE_ID: E5, COUNTERPARTY_ID: CP-C, EXPOSURE_TYPE: DERIVATIVE, BOOK: null, AMOUNT: null, CCF_CATEGORY: null, NETTING_SET_ID: NS-DEMO-1, EAD_SUPPLIED: 12000000, CRM_TYPE: null, CRM_AMOUNT: null, CRM_PROVIDER_ID: null, CRM_ELIGIBLE: null, CRM_ORIGINAL_YEARS: null, CRM_RESIDUAL_YEARS: null, RESIDUAL_YEARS: null, EXEMPT_CODE: null, business_date: '2026-09-30', source: hand}
+        - {EXPOSURE_ID: E6, COUNTERPARTY_ID: CP-C, EXPOSURE_TYPE: ON_BALANCE, BOOK: null, AMOUNT: 40000000, CCF_CATEGORY: null, NETTING_SET_ID: null, EAD_SUPPLIED: null, CRM_TYPE: FINANCIAL_COLLATERAL, CRM_AMOUNT: 20000000, CRM_PROVIDER_ID: null, CRM_ELIGIBLE: null, CRM_ORIGINAL_YEARS: 2, CRM_RESIDUAL_YEARS: 1.25, RESIDUAL_YEARS: 3.25, EXEMPT_CODE: null, business_date: '2026-09-30', source: hand}
+        - {EXPOSURE_ID: E7, COUNTERPARTY_ID: CP-G, EXPOSURE_TYPE: ON_BALANCE, BOOK: null, AMOUNT: 120000000, CCF_CATEGORY: null, NETTING_SET_ID: null, EAD_SUPPLIED: null, CRM_TYPE: null, CRM_AMOUNT: null, CRM_PROVIDER_ID: null, CRM_ELIGIBLE: null, CRM_ORIGINAL_YEARS: null, CRM_RESIDUAL_YEARS: null, RESIDUAL_YEARS: null, EXEMPT_CODE: null, business_date: '2026-09-30', source: hand}
+        - {EXPOSURE_ID: E8, COUNTERPARTY_ID: CP-P, EXPOSURE_TYPE: ON_BALANCE, BOOK: null, AMOUNT: 180000000, CCF_CATEGORY: null, NETTING_SET_ID: null, EAD_SUPPLIED: null, CRM_TYPE: null, CRM_AMOUNT: null, CRM_PROVIDER_ID: null, CRM_ELIGIBLE: null, CRM_ORIGINAL_YEARS: null, CRM_RESIDUAL_YEARS: null, RESIDUAL_YEARS: null, EXEMPT_CODE: null, business_date: '2026-09-30', source: hand}
+    saccr-ead:
+      rows:
+        - {ROW_ID: SACCR-20260930-NS-NS-DEMO-1, LEVEL: NETTING_SET, NETTING_SET_ID: NS-DEMO-1, EAD: 12000000.0, business_date: '2026-09-30'}
+cases:
+  - id: the-demo-book
+    source: "hand: see the day suite (the same book)"
+    reference: true
+    request: { outputs: [ le-playground ], params: {"book-from": "demo"}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        le-playground:
+          subset: true
+          columns: ["ROW_ID", "LEVEL", "ENTITY_ID", "NET", "SHARE_OF_TIER1", "LIMIT", "BREACH", "LABEL", "VALUE"]
+          rows:
+            - [ENTITY-GRP-CP-A, ENTITY, GRP-CP-A, 270333333.3333333, 0.2703333333333333, 0.25, true, null, null]
+            - [MEMBER-CP-A, MEMBER, GRP-CP-A, 190000000.0, 0.19, null, null, null, null]
+            - [MEMBER-CP-B, MEMBER, GRP-CP-A, 35000000.0, 0.035, null, null, null, null]
+            - [MEMBER-CP-C, MEMBER, GRP-CP-A, 45333333.333333336, 0.04533333333333334, null, null, null, null]
+            - [ENTITY-CP-P, ENTITY, CP-P, 0.0, 0.0, 0.25, false, null, null]
+            - [MEMBER-CP-P, MEMBER, CP-P, 0.0, 0.0, null, null, null, null]
+            - [ENTITY-CP-G, ENTITY, CP-G, 170000000.0, 0.17, 0.2, false, null, null]
+            - [MEMBER-CP-G, MEMBER, CP-G, 170000000.0, 0.17, null, null, null, null]
+            - [EXPOSURE-E1, EXPOSURE, null, null, null, null, null, null, null]
+            - [EXPOSURE-E2, EXPOSURE, null, null, null, null, null, null, null]
+            - [EXPOSURE-E3, EXPOSURE, null, null, null, null, null, null, null]
+            - [EXPOSURE-E4, EXPOSURE, null, null, null, null, null, null, null]
+            - [EXPOSURE-E5, EXPOSURE, null, null, null, null, null, null, null]
+            - [EXPOSURE-E6, EXPOSURE, null, null, null, null, null, null, null]
+            - [EXPOSURE-E7, EXPOSURE, null, null, null, null, null, null, null]
+            - [EXPOSURE-E8, EXPOSURE, null, null, null, null, null, null, null]
+            - [STEP-01, STEP, GRP-CP-A, null, null, null, null, Tier 1 capital, 1000000000.0]
+            - [STEP-02, STEP, GRP-CP-A, null, null, null, null, Why grouped, 3.0]
+            - [STEP-03, STEP, GRP-CP-A, null, null, null, null, Gross exposure, 352000000.0]
+            - [STEP-04, STEP, GRP-CP-A, null, null, null, null, Credit risk mitigation, -81666666.66666666]
+            - [STEP-05, STEP, GRP-CP-A, null, null, null, null, Exposure after mitigation, 270333333.3333333]
+            - [STEP-06, STEP, GRP-CP-A, null, null, null, null, Share of Tier 1, 0.2703333333333333]
+            - [STEP-07, STEP, GRP-CP-A, null, null, null, null, Reporting threshold, 0.1]
+            - [STEP-08, STEP, GRP-CP-A, null, null, null, null, Limit, 0.25]
+            - [STEP-09, STEP, GRP-CP-A, null, null, null, null, Rank, 1.0]
+            - [PARAM-reporting_threshold, PARAM, null, null, null, null, null, reporting_threshold, 0.1]
+            - [PARAM-limit_general, PARAM, null, null, null, null, null, limit_general, 0.25]
+            - [PARAM-sib_limits, PARAM, null, null, null, null, null, sib_limits, null]
+            - [PARAM-largest_n, PARAM, null, null, null, null, null, largest_n, 20.0]
+            - [PARAM-interdependence_investigation, PARAM, null, null, null, null, null, interdependence_investigation, 0.05]
+            - [PARAM-control_voting_share, PARAM, null, null, null, null, null, control_voting_share, 0.5]
+            - [PARAM-dependence_revenue_share, PARAM, null, null, null, null, null, dependence_revenue_share, 0.5]
+            - [PARAM-ccf_floor, PARAM, null, null, null, null, null, ccf_floor, 0.1]
+            - [PARAM-ccf, PARAM, null, null, null, null, null, ccf, null]
+            - [PARAM-crm_types, PARAM, null, null, null, null, null, crm_types, null]
+            - [PARAM-crm_maturity, PARAM, null, null, null, null, null, crm_maturity, null]
+            - [PARAM-exemptions, PARAM, null, null, null, null, null, exemptions, null]
+            - [NOTE, NOTE, null, null, null, null, null, null, null]
+  - id: a-what-if-limit
+    source: "the what-if limit 30 %: 27.03 % is within it, no breach"
+    request: { outputs: [ le-playground ], params: {"book-from": "demo", "limit-general": 0.3}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        le-playground:
+          subset: true
+          columns: ["ROW_ID", "LEVEL", "ENTITY_ID", "NET", "SHARE_OF_TIER1", "LIMIT", "BREACH", "LABEL", "VALUE"]
+          rows:
+            - [ENTITY-GRP-CP-A, ENTITY, GRP-CP-A, 270333333.3333333, 0.2703333333333333, 0.3, false, null, null]
+            - [MEMBER-CP-A, MEMBER, GRP-CP-A, 190000000.0, 0.19, null, null, null, null]
+            - [MEMBER-CP-B, MEMBER, GRP-CP-A, 35000000.0, 0.035, null, null, null, null]
+            - [MEMBER-CP-C, MEMBER, GRP-CP-A, 45333333.333333336, 0.04533333333333334, null, null, null, null]
+            - [ENTITY-CP-P, ENTITY, CP-P, 0.0, 0.0, 0.3, false, null, null]
+            - [MEMBER-CP-P, MEMBER, CP-P, 0.0, 0.0, null, null, null, null]
+            - [ENTITY-CP-G, ENTITY, CP-G, 170000000.0, 0.17, 0.2, false, null, null]
+            - [MEMBER-CP-G, MEMBER, CP-G, 170000000.0, 0.17, null, null, null, null]
+            - [EXPOSURE-E1, EXPOSURE, null, null, null, null, null, null, null]
+            - [EXPOSURE-E2, EXPOSURE, null, null, null, null, null, null, null]
+            - [EXPOSURE-E3, EXPOSURE, null, null, null, null, null, null, null]
+            - [EXPOSURE-E4, EXPOSURE, null, null, null, null, null, null, null]
+            - [EXPOSURE-E5, EXPOSURE, null, null, null, null, null, null, null]
+            - [EXPOSURE-E6, EXPOSURE, null, null, null, null, null, null, null]
+            - [EXPOSURE-E7, EXPOSURE, null, null, null, null, null, null, null]
+            - [EXPOSURE-E8, EXPOSURE, null, null, null, null, null, null, null]
+            - [STEP-01, STEP, GRP-CP-A, null, null, null, null, Tier 1 capital, 1000000000.0]
+            - [STEP-02, STEP, GRP-CP-A, null, null, null, null, Why grouped, 3.0]
+            - [STEP-03, STEP, GRP-CP-A, null, null, null, null, Gross exposure, 352000000.0]
+            - [STEP-04, STEP, GRP-CP-A, null, null, null, null, Credit risk mitigation, -81666666.66666666]
+            - [STEP-05, STEP, GRP-CP-A, null, null, null, null, Exposure after mitigation, 270333333.3333333]
+            - [STEP-06, STEP, GRP-CP-A, null, null, null, null, Share of Tier 1, 0.2703333333333333]
+            - [STEP-07, STEP, GRP-CP-A, null, null, null, null, Reporting threshold, 0.1]
+            - [STEP-08, STEP, GRP-CP-A, null, null, null, null, Limit, 0.3]
+            - [STEP-09, STEP, GRP-CP-A, null, null, null, null, Rank, 1.0]
+            - [PARAM-reporting_threshold, PARAM, null, null, null, null, null, reporting_threshold, 0.1]
+            - [PARAM-limit_general, PARAM, null, null, null, null, null, limit_general, 0.3]
+            - [PARAM-sib_limits, PARAM, null, null, null, null, null, sib_limits, null]
+            - [PARAM-largest_n, PARAM, null, null, null, null, null, largest_n, 20.0]
+            - [PARAM-interdependence_investigation, PARAM, null, null, null, null, null, interdependence_investigation, 0.05]
+            - [PARAM-control_voting_share, PARAM, null, null, null, null, null, control_voting_share, 0.5]
+            - [PARAM-dependence_revenue_share, PARAM, null, null, null, null, null, dependence_revenue_share, 0.5]
+            - [PARAM-ccf_floor, PARAM, null, null, null, null, null, ccf_floor, 0.1]
+            - [PARAM-ccf, PARAM, null, null, null, null, null, ccf, null]
+            - [PARAM-crm_types, PARAM, null, null, null, null, null, crm_types, null]
+            - [PARAM-crm_maturity, PARAM, null, null, null, null, null, crm_maturity, null]
+            - [PARAM-exemptions, PARAM, null, null, null, null, null, exemptions, null]
+            - [NOTE, NOTE, null, null, null, null, null, null, null]
+  - id: the-alder-group-explained
+    source: "hand: the steps of the day suite's group"
+    request: { outputs: [ le-explain ], params: {"as-of": "2026-09-30", "entity": "GRP-CP-A"}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        le-explain:
+          subset: true
+          columns: ["ROW_ID", "STEP", "LABEL", "VALUE", "PARA"]
+          rows:
+            - [GRP-CP-A-STEP-01, 1, Tier 1 capital, 1000000000.0, B-2 ¶2]
+            - [GRP-CP-A-STEP-02, 2, Why grouped, 3.0, B-2 ¶63-71]
+            - [GRP-CP-A-STEP-03, 3, Gross exposure, 352000000.0, B-2 ¶16-17]
+            - [GRP-CP-A-STEP-04, 4, Credit risk mitigation, -81666666.66666666, B-2 ¶18-24]
+            - [GRP-CP-A-STEP-05, 5, Exposure after mitigation, 270333333.3333333, B-2 ¶18]
+            - [GRP-CP-A-STEP-06, 6, Share of Tier 1, 0.2703333333333333, 'B-2 ¶2, ¶5']
+            - [GRP-CP-A-STEP-07, 7, Reporting threshold, 0.1, B-2 ¶3-4]
+            - [GRP-CP-A-STEP-08, 8, Limit, 0.25, B-2 ¶7.2.2; B-2 ¶5-8]
+            - [GRP-CP-A-STEP-09, 9, Rank, 1.0, B-2 ¶4(d)]
+  - id: a-book-given
+    source: "hand: Tier 1 1,000,000 (a D-SIB); one loan of 300,000 to CP-1 = 30 % of Tier 1, over the 25 % limit by 50,000 (B-2 ¶3, ¶7.2.2)"
+    reference: true
+    request: { outputs: [ le-playground ], params: {"book-from": "given", "capital": [{"capital-id": "T1-X", "tier1": 1000000.0, "institution-type": "DSIB"}], "counterparties": [{"counterparty-id": "CP-1", "name": "One"}], "exposures": [{"exposure-id": "X1", "counterparty-id": "CP-1", "exposure-type": "ON_BALANCE", "amount": 300000.0}]}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        le-playground:
+          subset: true
+          columns: ["ROW_ID", "LEVEL", "ENTITY_ID", "NET", "SHARE_OF_TIER1", "LIMIT", "BREACH", "LABEL", "VALUE"]
+          rows:
+            - [ENTITY-CP-1, ENTITY, CP-1, 300000.0, 0.3, 0.25, true, null, null]
+            - [MEMBER-CP-1, MEMBER, CP-1, 300000.0, 0.3, null, null, null, null]
+            - [EXPOSURE-X1, EXPOSURE, null, null, null, null, null, null, null]
+            - [STEP-01, STEP, CP-1, null, null, null, null, Tier 1 capital, 1000000.0]
+            - [STEP-02, STEP, CP-1, null, null, null, null, Connected counterparties, 1.0]
+            - [STEP-03, STEP, CP-1, null, null, null, null, Gross exposure, 300000.0]
+            - [STEP-04, STEP, CP-1, null, null, null, null, Credit risk mitigation, -0.0]
+            - [STEP-05, STEP, CP-1, null, null, null, null, Exposure after mitigation, 300000.0]
+            - [STEP-06, STEP, CP-1, null, null, null, null, Share of Tier 1, 0.3]
+            - [STEP-07, STEP, CP-1, null, null, null, null, Reporting threshold, 0.1]
+            - [STEP-08, STEP, CP-1, null, null, null, null, Limit, 0.25]
+            - [STEP-09, STEP, CP-1, null, null, null, null, Rank, 1.0]
+            - [PARAM-reporting_threshold, PARAM, null, null, null, null, null, reporting_threshold, 0.1]
+            - [PARAM-limit_general, PARAM, null, null, null, null, null, limit_general, 0.25]
+            - [PARAM-sib_limits, PARAM, null, null, null, null, null, sib_limits, null]
+            - [PARAM-largest_n, PARAM, null, null, null, null, null, largest_n, 20.0]
+            - [PARAM-interdependence_investigation, PARAM, null, null, null, null, null, interdependence_investigation, 0.05]
+            - [PARAM-control_voting_share, PARAM, null, null, null, null, null, control_voting_share, 0.5]
+            - [PARAM-dependence_revenue_share, PARAM, null, null, null, null, null, dependence_revenue_share, 0.5]
+            - [NOTE, NOTE, null, null, null, null, null, null, null]
+  - id: the-demo-book-rows
+    source: "the demo book as rows to edit"
+    request: { outputs: [ le-demo-book ], params: {}, visibility: all, seed: 0 }
+    expect:
+      status: complete
+      tables:
+        le-demo-book:
+          subset: true
+          columns: ["ROW_ID", "LEVEL", "COUNTERPARTY_ID", "EXPOSURE_ID", "AMOUNT", "TIER1"]
+          rows:
+            - [CAPITAL, CAPITAL, null, null, null, 1000000000.0]
+            - [COUNTERPARTY-001, COUNTERPARTY, CP-A, null, null, null]
+            - [COUNTERPARTY-002, COUNTERPARTY, CP-B, null, null, null]
+            - [COUNTERPARTY-003, COUNTERPARTY, CP-C, null, null, null]
+            - [COUNTERPARTY-004, COUNTERPARTY, CP-G, null, null, null]
+            - [COUNTERPARTY-005, COUNTERPARTY, CP-P, null, null, null]
+            - [EXPOSURE-001, EXPOSURE, CP-A, E1, 150000000.0, null]
+            - [EXPOSURE-002, EXPOSURE, CP-A, E2, 100000000.0, null]
+            - [EXPOSURE-003, EXPOSURE, CP-B, E3, 80000000.0, null]
+            - [EXPOSURE-004, EXPOSURE, CP-B, E4, 30000000.0, null]
+            - [EXPOSURE-005, EXPOSURE, CP-C, E5, null, null]
+            - [EXPOSURE-006, EXPOSURE, CP-C, E6, 40000000.0, null]
+            - [EXPOSURE-007, EXPOSURE, CP-G, E7, 120000000.0, null]
+            - [EXPOSURE-008, EXPOSURE, CP-P, E8, 180000000.0, null]

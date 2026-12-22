@@ -1,0 +1,55 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: le-capital
+mnemonic: LET1
+pack: large_exposures_py
+version: "1.0"
+class: fundamental
+status: active
+title: Tier 1 capital for large exposures
+description: "The reporting bank's Tier 1 capital at each date (CAR Chapter 2) and whether it is a D-SIB or a G-SIB: the base every large exposure is measured against."
+source: "Supplied by the bank's credit, collateral and capital systems (inputs) or computed by the large_exposures_py engine under OSFI Guideline B-2 (large-exposures)"
+grain: One row per business date.
+key: [CAPITAL_ID]
+id-pattern: [^T1-]
+dated-by: business_date
+cadence:
+  frequency: quarterly
+  due: "quarterly, from the capital return"
+binding-hint:
+  lake-table: large_exposures_py.le-capital
+  partition: [business_date]
+  test-data: [data/testdata/large_exposures_py/le-capital]
+fields:
+  - {name: CAPITAL_ID, type: id, presence: required, description: "the capital figure (^T1-), as T1-BANK", example: T1-BANK, pattern: ^T1-}
+  - {name: TIER1, type: amount, presence: required, description: "Tier 1 capital under CAR Chapter 2 at the date, in the reporting currency (B-2 ¶2); above 0"}
+  - name: INSTITUTION_TYPE
+    type: text
+    presence: required
+    description: "the reporting bank: DSIB (a Canadian D-SIB) or GSIB (a Canadian G-SIB): sets the limits of B-2 ¶7"
+    enum: [DSIB, GSIB]
+  - {name: ENTITY_NAME, type: text, presence: optional, description: "the reporting bank's name"}
+  - {name: REPORTING_CCY, type: text, presence: optional, description: the currency of the amounts}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+validation:
+  - rule: required
+    fields: [CAPITAL_ID, TIER1, INSTITUTION_TYPE, business_date, source]
+  - rule: unique
+    key: [CAPITAL_ID]
+    per: business_date
+  - {rule: pattern, field: CAPITAL_ID, pattern: ^T1-}
+  - rule: enum
+    field: INSTITUTION_TYPE
+    values: [DSIB, GSIB]
+  - {rule: range, field: TIER1, min: 0}
+notes: []
+review: ["supplied: Tier 1 is the bank's capital figure"]

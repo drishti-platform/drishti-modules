@@ -1,0 +1,121 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: le-exposures
+mnemonic: LEEX
+pack: large_exposures_py
+version: "1.0"
+class: fundamental
+status: active
+title: Large exposure exposures
+description: "Each exposure to a counterparty as B-2 measures it: its type (on-balance, off-balance, securities financing, derivative, trading, structure, central counterparty), its amount, CCF category or netting set, and its credit risk mitigation with the provider."
+source: "Supplied by the bank's credit, collateral and capital systems (inputs) or computed by the large_exposures_py engine under OSFI Guideline B-2 (large-exposures)"
+grain: One row per exposure and business date.
+key: [EXPOSURE_ID]
+id-pattern: [^LEE-]
+dated-by: business_date
+cadence:
+  frequency: quarterly
+  due: "quarterly, after the quarter's exposures, mitigation and Tier 1 are loaded"
+binding-hint:
+  lake-table: large_exposures_py.le-exposures
+  partition: [business_date]
+  test-data: [data/testdata/large_exposures_py/le-exposures]
+fields:
+  - {name: EXPOSURE_ID, type: id, presence: required, description: "the exposure (^LEE- in the shipped sample; a site's own ids are kept as they are)", example: LEE-20260930-00001, pattern: ^LEE-}
+  - {name: COUNTERPARTY_ID, type: id, presence: required, description: the counterparty the exposure is to; it must be in le-counterparties the same day, link: le-counterparties}
+  - name: EXPOSURE_TYPE
+    type: text
+    presence: required
+    description: "ON_BALANCE, OFF_BALANCE, SFT, DERIVATIVE, TRADING, STRUCTURE or CCP_CLEARING (B-2 ¶16-17, ¶26-62): the OSFI930 column it falls in"
+    example: ON_BALANCE
+    enum: [ON_BALANCE, OFF_BALANCE, SFT, DERIVATIVE, TRADING, STRUCTURE, CCP_CLEARING]
+  - name: BOOK
+    type: text
+    presence: optional
+    description: BANKING (default) or TRADING
+    enum: [BANKING, TRADING]
+  - {name: AMOUNT, type: amount, presence: optional, description: "ON_BALANCE: the accounting value net of specific allowances and valuation adjustments; OFF_BALANCE: the amount before its CCF; SFT: the exposure before collateral; TRADING, STRUCTURE, CCP_CLEARING: the exposure as the bank measures it (not read for DERIVATIVE)"}
+  - name: CCF_CATEGORY
+    type: text
+    presence: optional
+    description: "OFF_BALANCE: COMMITMENT_UCC, COMMITMENT, TRADE_LC, NIF_RUF, TRANSACTION_CONTINGENT, DIRECT_CREDIT_SUBSTITUTE, SECURITIES_LENDING or FORWARD_PURCHASE (CAR Ch.3 §3.3; at least 10 %, B-2 ¶17.2)"
+    enum:
+      - COMMITMENT_UCC
+      - COMMITMENT
+      - TRADE_LC
+      - NIF_RUF
+      - TRANSACTION_CONTINGENT
+      - DIRECT_CREDIT_SUBSTITUTE
+      - SECURITIES_LENDING
+      - FORWARD_PURCHASE
+  - {name: NETTING_SET_ID, type: id, presence: optional, description: "DERIVATIVE: the netting set whose SA-CCR EAD is the exposure; one row a netting set"}
+  - {name: EAD_SUPPLIED, type: amount, presence: optional, description: "DERIVATIVE: the EAD the bank supplies, used when the SA-CCR engine has no figure for the netting set"}
+  - name: CRM_TYPE
+    type: text
+    presence: optional
+    description: "NONE (default), FINANCIAL_COLLATERAL, GUARANTEE, CREDIT_DERIVATIVE or NETTING (B-2 ¶19, ¶23-24)"
+    example: NONE
+    enum: [NONE, FINANCIAL_COLLATERAL, GUARANTEE, CREDIT_DERIVATIVE, NETTING]
+  - {name: CRM_AMOUNT, type: amount, presence: optional, description: the value of the mitigation after supervisory haircuts; at most the exposure is recognised}
+  - {name: CRM_PROVIDER_ID, type: id, presence: optional, description: "the guarantor, the protection seller or the issuer of the collateral: the exposure moves to it by the amount recognised (B-2 ¶25); blank for cash held or netting", link: le-counterparties}
+  - {name: CRM_ELIGIBLE, type: boolean, presence: optional, description: "false when the mitigation is not eligible under the standardised approach (B-2 ¶19-20): it is then not recognised (default true)"}
+  - {name: CRM_ORIGINAL_YEARS, type: amount, presence: optional, description: "the original maturity of the protection, in years"}
+  - {name: CRM_RESIDUAL_YEARS, type: amount, presence: optional, description: "its residual maturity, in years"}
+  - {name: RESIDUAL_YEARS, type: amount, presence: optional, description: "the exposure's residual maturity, in years: a shorter protection counts as B-2 ¶22 allows"}
+  - name: EXEMPT_CODE
+    type: text
+    presence: optional
+    description: "an exemption of B-2 ¶14 for this exposure alone, as 14H (underwriting), 14J (intraday interbank) or 14K (clearing with a qualifying CCP)"
+    enum: [14A, 14B, 14C, 14D, 14E, 14F, 14G, 14H, 14I, 14J, 14K]
+  - {name: REPORTING_CCY, type: text, presence: optional, description: the currency of the amounts}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: COUNTERPARTY_ID, kind: le-counterparties}
+  - {field: CRM_PROVIDER_ID, kind: le-counterparties}
+validation:
+  - rule: required
+    fields: [EXPOSURE_ID, COUNTERPARTY_ID, EXPOSURE_TYPE, business_date, source]
+  - rule: unique
+    key: [EXPOSURE_ID]
+    per: business_date
+  - {rule: pattern, field: EXPOSURE_ID, pattern: ^LEE-}
+  - rule: enum
+    field: EXPOSURE_TYPE
+    values: [ON_BALANCE, OFF_BALANCE, SFT, DERIVATIVE, TRADING, STRUCTURE, CCP_CLEARING]
+  - rule: enum
+    field: BOOK
+    values: [BANKING, TRADING]
+  - rule: enum
+    field: CRM_TYPE
+    values: [NONE, FINANCIAL_COLLATERAL, GUARANTEE, CREDIT_DERIVATIVE, NETTING]
+  - rule: enum
+    field: EXEMPT_CODE
+    values: [14A, 14B, 14C, 14D, 14E, 14F, 14G, 14H, 14I, 14J, 14K]
+  - rule: enum
+    field: CCF_CATEGORY
+    values:
+      - COMMITMENT_UCC
+      - COMMITMENT
+      - TRADE_LC
+      - NIF_RUF
+      - TRANSACTION_CONTINGENT
+      - DIRECT_CREDIT_SUBSTITUTE
+      - SECURITIES_LENDING
+      - FORWARD_PURCHASE
+  - {rule: link, field: COUNTERPARTY_ID, kind: le-counterparties}
+  - {rule: link, field: CRM_PROVIDER_ID, kind: le-counterparties}
+  - {rule: range, field: AMOUNT, min: 0}
+  - {rule: range, field: CRM_AMOUNT, min: 0}
+  - {rule: range, field: EAD_SUPPLIED, min: 0}
+notes: []
+review:
+  - "supplied, never valued here: amounts, collateral after haircuts, look-through and offsetting are the bank's"
