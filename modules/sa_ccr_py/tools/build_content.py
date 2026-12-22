@@ -45,7 +45,7 @@ K = {
          ("NICA", "NICA", "amount0"), ("VM held", "VM_HELD", "amount0")],
         [("NETTING_SET_ID", "Netting set", "id", "Identity"), ("COUNTERPARTY_ID", "Counterparty", "id", "Identity"), ("MARGINED", "Margined", "enum", "Margin"),
          ("THRESHOLD", "Threshold", "number", "Margin"), ("MTA", "MTA", "number", "Margin"), ("NICA", "NICA", "number", "Margin")],
-        "$.COUNTERPARTY_ID + (if $.MARGINED then ', margined' else ', unmargined')", ["saccr-trades", "saccr-ead"], "CCRNS", "NETTING_SET_ID",
+        "'Counterparty ' + $.COUNTERPARTY_ID", ["saccr-trades", "saccr-ead"], "CCRNS", "NETTING_SET_ID",
         ["NETTING_SET_ID"], SET_COLUMNS, ranges={"MARGIN_FREQUENCY_DAYS": (0, None), "MPOR_DAYS": (0, None), "DISPUTES": (0, None)},
         name_field="COUNTERPARTY_ID", examples={"NETTING_SET_ID": "NS-0001"}, due="daily, supplied by the collateral system",
         review=["supplied: collateral after haircuts is the bank's"]),

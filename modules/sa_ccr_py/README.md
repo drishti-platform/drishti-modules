@@ -167,6 +167,7 @@ day, for 2026-12-16 to 2026-12-18.
 - The trades' SA-CCR classification is supplied, not mapped from product types.
 - The EAD is the answer; risk weights and RWA belong to the bank's capital engine.
 - The Playground holds at most 50 trades.
+- Each input table must hold every column of its kind; an optional column may be empty on a row (the data guide).
 
 ## Documents
 

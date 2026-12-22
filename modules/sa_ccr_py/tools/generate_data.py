@@ -131,6 +131,8 @@ def day_of(book: list[dict], sets: list[dict], days_on: int, rnd: random.Random,
                 r[k] = round(max(r[k] - dt, 0.0), 6)
         if r["TRANSACTION_TYPE"] == "OPTION" and (r["EXERCISE_YEARS"] or 0) <= 0:
             continue
+        if r["TRANSACTION_TYPE"] == "OPTION" and r["SHIFT"] is None:
+            r["SHIFT"] = 0.0                                    # no shift (para 134): written, so every day's table holds the SHIFT column
         r["MTM"] = float(round(r["MTM"] + rnd.gauss(0, 0.002) * r["NOTIONAL"], 2))
         r["TRADE_ID"] = r["TRADE_ID"]
         trades.append({**r, "business_date": day, "source": src})

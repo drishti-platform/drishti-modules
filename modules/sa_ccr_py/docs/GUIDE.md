@@ -442,6 +442,8 @@ with the glossary in `docs/knowledge/glossary.yaml`).
 - The trades' classification (asset class, hedging set, subclass, rating, the times S, E, M, T) is supplied; the module does not map product
   types to it.
 - A netting set of more than 50 trades opens in the Playground only through its record and Explain; `saccr-book` refuses it in words.
+- Each input table must hold every column of its kind; an optional column may be empty on a row, but a missing column is answered as not
+  found (the data guide).
 - The data shipped with the module is synthetic: about 300 netting sets and 3,000 trades a day over three days.
 
 ## COMMANDS

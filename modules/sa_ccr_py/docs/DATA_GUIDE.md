@@ -19,6 +19,11 @@ connector; `business_date`; as-of; contract attributes) are in `docs/DATA_CONVEN
 Presence: R required, O optional. System columns on every table: `business_date`, `source` and `loaded_at`. Times are in **years from the
 business date** (convert a trade's dates before loading: days / 365). Amounts are in the netting set's reporting currency.
 
+Every column of a kind must be in its table, even when it is optional. An optional column may be empty on a row, but the table must hold it.
+The engine asks for the columns it reads, and a table that lacks one is answered as not found, naming the column (for example
+`missing columns: SHIFT`). When loading from JSONL, write an optional field on at least one row of the day (an option's `SHIFT` of `0.0`
+does this), or add the column to the table.
+
 ## saccr-netting-sets (key NETTING_SET_ID; id `NS-`; one row per netting set and business date)
 
 | Column | Type | Presence | Meaning |

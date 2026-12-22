@@ -35,7 +35,7 @@ graph:
       kind: saccr-netting-sets
       label: Netting set id
   badges:
-    saccr-netting-sets: "$.COUNTERPARTY_ID + (if $.MARGINED then ', margined' else ', unmargined')"
+    saccr-netting-sets: "'Counterparty ' + $.COUNTERPARTY_ID"
     saccr-trades: "$.ASSET_CLASS + ' ' + fmt($.NOTIONAL, 'amount0') + ' ' + $.NETTING_SET_ID"
     saccr-ead: "fmt($.EAD, 'amount0') + ' EAD ' + $.LEVEL"
 connectors:

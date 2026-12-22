@@ -142,9 +142,16 @@ def people(server):
 
 def _get(server, path: str, user: str, roles: list[str], **params) -> dict:
     url = server["base"] + path + ("?" + urllib.parse.urlencode(params) if params else "")
-    req = urllib.request.Request(url, headers={"Authorization": "Bearer " + _token(server["secret"], user, roles)})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        return json.loads(r.read())
+    for _ in range(30):                                          # 429: the engine's worker is still starting; the host says when to come back
+        req = urllib.request.Request(url, headers={"Authorization": "Bearer " + _token(server["secret"], user, roles)})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code != 429:
+                raise
+            time.sleep(min(float(e.headers.get("Retry-After") or 2), 5))
+    raise AssertionError(f"{path}: still 429 after 30 tries")
 
 
 def _total(answer: dict) -> dict:
@@ -219,9 +226,9 @@ def _ask(server, method: str, path: str, user: str, roles: list[str], body=None,
 
 
 def _figures(row: dict) -> list[str]:
-    """The trade's MTM as an answer could spell it: plain and grouped, to the cent or whole."""
+    """The trade's MTM as an answer could spell it: plain and grouped, to the cent or whole, its digits with any minus sign (a page writes −)."""
     v = float(row["MTM"])
-    return [f"{v:.2f}", f"{v:,.2f}", f"{v:,.0f}", f"{v:.0f}", repr(v)]
+    return [f"{v:.2f}", f"{v:,.2f}", f"{v:,.0f}", f"{v:.0f}", repr(v), f"{abs(v):,.2f}", f"{abs(v):,.0f}", f"{abs(v):.2f}"]
 
 
 def _ways(row: dict) -> dict[str, list[tuple]]:

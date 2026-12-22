@@ -58,7 +58,7 @@ def q(v) -> str:
 
 
 def records(fields) -> str:
-    return "{ " + ", ".join(f"{field(f)}: {{ type: {'number' if f in NUMBERS else 'boolean' if f in FLAGS else 'text'} }}" for f in fields) + " }"
+    return "{ " + ", ".join(f"{field(f)}: {{ type: {'number' if f in NUMBERS else 'bool' if f in FLAGS else 'text'} }}" for f in fields) + " }"
 
 
 def used(c: dict) -> list[tuple[str, str, bool]]:
