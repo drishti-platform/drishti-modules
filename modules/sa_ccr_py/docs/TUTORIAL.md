@@ -8,250 +8,312 @@
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
-# sa_ccr_py: tutorial (SAMPLE)
+# SA-CCR: the tutorial
 
-> Version 0.1.0. About 30 minutes. You load the module's sample data, read a day's SA-CVA capital, open the **SA-CVA Playground**, change its book and
-> its parameters and watch the capital move, read the explanation step by step, and get the same figures from the command line. Each step shows what
-> you do in the console, the command that does the same, and the file behind it. The data is synthetic; the method is OSFI CAR 2027 Chapter 8.
+> About 30 minutes. In this tutorial you:
+>
+> - install the module and load its sample data;
+> - read a day's exposure at default and its add-ons by asset class;
+> - open one netting set and follow its EAD step by step to the OSFI paragraphs;
+> - take the set into the Playground, change a trade and a parameter, and watch the EAD move;
+> - download the figures;
+> - ask the engine directly;
+> - see the scale Banking's exposure what-if takes from the module.
+>
+> Each step shows what you do in the console, the command that does the same, and the file behind it. The data is synthetic; the method is
+> OSFI CAR Chapter 7.
 
-What you need: a Drishti server with the `sa_ccr_py` module on, the console beside it, and a Python with the module's `python` folder on its path for
-the command line. Every number below is what the module computes with `python/sa_ccr/sacva-parameters.yaml` version 1.
+What you need:
 
-## Step 1. Load the sample data
+- a Drishti server with the console beside it;
+- the module's package `sa_ccr_py-0.1.0.dmod`, or its folder;
+- for the command line, a Python 3.11 or later with PyYAML and pyarrow.
 
-The module ships three business days of seeded test data (2026-12-04 to 2026-12-06): 40 netting sets, their CVA sensitivities and hedges, and their
-exposures. One command loads them into the module's lake and computes the capital of each day:
+Every figure below is what the module computes with `python/sa_ccr/saccr-parameters.yaml` version 1.
+
+## Step 1. Install the module
+
+**Console.** Under Admin, Modules, the module appears as SA-CCR once its package is in the server's modules folder. An administrator
+switches it on there. Its menu entry SA-CCR and the word `CCRPLAY` then open the page.
+
+**Command line.** From the Drishti folder, with the modules folder beside it:
 
 ```bash
-python3 tools/drishti.py sa_ccr_py build --lake <data folder>/delta/sa_ccr_py
+java -jar lib/drishti-server-*-exec.jar module pack ../drishti-modules/modules/sa_ccr_py --out dist
+java -jar lib/drishti-server-*-exec.jar module install dist --into <modules folder>
 ```
 
-The folder is the module's lake `sa_ccr_py`, which has no `root:` of its own: the server reads it at `<data folder>/delta/sa_ccr_py` unless a
-`[lake.sa_ccr_py]` section of your settings names another `root=`. Load into that same folder, or the engines answer *not found*.
+Restart the server after the install. `module list --loaded` then shows `sa_ccr_py 0.1.0`.
 
-The last lines name the capital written for each day (`sacva-capital 2026-12-04` to `bacva-capital 2026-12-06`). The module's lake and its tables are
-declared in `lakes/sa_ccr_py.yaml`:
+**YAML.** The package says what it needs in its `module.yaml`. The engine is Python, named by its class, with no Java:
 
 ```yaml
-lake: sa_ccr_py
-format: delta
-tables:
-  sa_ccr_py.cva-sensitivities:
-    uri: "${lake.root}/sa_ccr_py/cva-sensitivities"
-    contract: "cva-sensitivities@1"
-    id: SENS_ID
-  sa_ccr_py.cva-exposures:
-    uri: "${lake.root}/sa_ccr_py/cva-exposures"
-    contract: "cva-exposures@1"
-    id: EXPOSURE_ID
+id: sa_ccr_py
+version: "0.1.0"
+kernel: ">=1.1 <2.0"
+engines:
+  python:
+    - {id: sa-ccr, entry: "sa_ccr.engines:SaCcr"}
 ```
 
-## Step 2. Find the module in the console
+On an application, also put `sa_ccr_py` in the distribution's `modules:` list.
 
-Sign in and open the menu of the module (the compass in the top bar). The **SA-CVA Playground** comes first, then a record of each kind; the module's
-Home lists the same cards.
+## Step 2. Load the sample data
 
-![The module's menu: the SA-CVA Playground first, then the records of each kind](img/01-menu.jpg)
+The module ships three business days of seeded data, 2026-12-16 to 2026-12-18. Each day has 300 netting sets of 120 counterparties and
+about 3,000 trades.
 
-Every page is also one command away: type its word in the command bar and press Enter. `SACCCVAPLAY <GO>` opens the Playground, `SACCSACVA <GO>` the SA-CVA
-capital, `SACCBACVA <GO>` the BA-CVA capital.
-
-## Step 3. See a day's capital
-
-`SACCSACVA SACCSACVA-20261204-TOTAL <GO>` opens the SA-CVA capital of 4 December 2026, computed over the whole bank's 40 netting sets: 403,777.14.
-
-![The SA-CVA capital of 2026-12-04](img/02-capital.jpg)
-
-The same from the command line, with every class and bucket:
+**Command line.**
 
 ```bash
-cd modules/sa_ccr_py/python
-python -m sa_ccr capital --day 2026-12-04
+python tools/drishti.py sa_ccr_py verify
+python tools/drishti.py sa_ccr_py build --lake <data folder>/delta/sa_ccr_py
 ```
 
-A bank-wide figure is the sum of hundreds of rows. To see how a capital figure is made, and how it moves when one row changes, use the Playground.
+`verify` checks every record's key within its day and its `business_date` and `source`. It prints, for example,
+`saccr-trades: 8904 rows checked`. `build` loads both input kinds into the module's lake.
 
-## Step 4. Open the SA-CVA Playground
+**YAML.** Your own data goes in the same two kinds, one JSON object per line. A netting set and one of its trades (every field is in the
+data guide):
 
-`SACCCVAPLAY <GO>` opens the Playground with the demo book: 25 sensitivity rows (8 of them hedges) across IR, FX and the counterparty credit spread (CCS),
-and five netting sets. The book is sent to the module's engines on the server; the tiles are their answer:
+```json
+{"NETTING_SET_ID": "NS-0007", "COUNTERPARTY_ID": "CP-007", "MARGINED": true, "CLEARED": false, "THRESHOLD": 1000000.0, "MTA": 500000.0, "NICA": 0.0, "VM_HELD": 2521040.23, "MPOR_DAYS": 15.0, "MARGIN_FREQUENCY_DAYS": 1.0, "DISPUTES": 0, "ILLIQUID_COLLATERAL": false, "REPORTING_CCY": "CAD", "business_date": "2026-12-18", "source": "sa_ccr_py synthetic sample (seed 13)"}
+{"TRADE_ID": "TRD-00053", "NETTING_SET_ID": "NS-0007", "COUNTERPARTY_ID": "CP-007", "ASSET_CLASS": "FX", "HEDGING_SET": "USDJPY", "IS_INDEX": false, "TRANSACTION_TYPE": "LINEAR", "DIRECTION": "SHORT", "NOTIONAL": 11490000.0, "MATURITY_YEARS": 0.760421, "MTM": -214286.29, "REPORTING_CCY": "CAD", "business_date": "2026-12-18", "source": "sa_ccr_py synthetic sample (seed 13)"}
+```
 
-| Tile | Demo book |
-|---|---|
-| SA-CVA capital | 59,698.15 |
-| Without the hedges | 93,987.46: the hedges save 34,289.31 (36.5 percent) |
-| Buckets capped | 4 of 9 |
-| m_CVA | 1 |
-| BA-CVA (reduced) | 124,201.86: the SA-CVA is 0.48 of it |
+The lake form `lakes/sa_ccr_py.yaml` names the two tables and the columns they promote.
 
-![The Playground with the demo book: the tiles and the positions grid](img/03-playground.jpg)
+## Step 3. Read the day's EAD
 
-Each grid row comes back from the server with its risk weight (RW) and weighted sensitivity (WS = RW × sensitivity; a hedge counts against the CVA).
+**Console.** Open SA-CCR from the menu, or type `CCRPLAY`. The Capital tab opens on the latest day.
 
-The demo book has one home, the pack file `python/sa_ccr/playground-book.yaml`. Change it there and the Playground, its tests and its command
-line all open with the new book:
+![The Capital tab on a phone: total EAD, RC, PFE, netting sets, the add-ons by asset class and the largest netting sets](img/01-capital.png)
+
+On 2026-12-18 the page shows:
+
+- EAD 4,810,537,727, replacement cost 142,065,026, PFE 3,297,147,557 and 300 netting sets;
+- the rule EAD = 1.4 × (RC + PFE), linked to paragraph 93 of the guide;
+- the add-ons by asset class: equity is the largest (1,519,732,838), then commodity, interest rate, FX and credit;
+- the ten largest netting sets, NS-0232 first, with EAD 146,650,041.
+
+The date field above the list picks another day. On a wider screen the three cards sit side by side:
+
+![The Capital tab on a wide screen](img/07-capital-wide.png)
+
+**Command line.** The same figures without a server, from `modules/sa_ccr_py/python`:
+
+```bash
+python -m sa_ccr ead --day 2026-12-18 --top 3
+```
+
+```
+SA-CCR EAD 2026-12-18: 4,810,537,727  RC 142,065,026  PFE 3,297,147,557  (300 netting sets, 2968 trades; parameters version 1, OSFI CAR Ch.7)
+  add-on IR               472,136,976  (265 netting sets)
+  add-on FX               385,928,949  (228 netting sets)
+  add-on CREDIT           336,150,007  (182 netting sets)
+  add-on EQUITY         1,519,732,838  (161 netting sets)
+  add-on COMMODITY        670,486,185  (138 netting sets)
+  largest 3 netting sets:
+    NS-0232 CP-112   unmargined EAD      146,650,041  RC     13,814,542  PFE     90,935,488
+    NS-0231 CP-111   unmargined EAD      127,730,596  RC        770,756  PFE     90,465,384
+    NS-0043 CP-043   unmargined EAD      110,172,529  RC              0  PFE     78,694,664
+```
+
+**YAML.** The figures come from the parameter file. The two values behind the headline rule:
 
 ```yaml
-book: CVA-DEMO
-sensitivities:
-  # RISK_CLASS, SENS_TYPE, BUCKET, RISK_FACTOR, SENS_SOURCE (CVA or HEDGE), SENSITIVITY, and for CCS: REFERENCE_NAME, CREDIT_QUALITY
-  - [IR, DELTA, USD, 5Y, CVA, 120000]
-  - [IR, DELTA, USD, 5Y, HEDGE, 70000]
-  - [IR, DELTA, CHF, PARALLEL, CVA, 18000]
-  - [CCS, DELTA, "2", 5Y, CVA, 25000, BANKA, IG]
-exposures:
-  # NETTING_SET_ID, COUNTERPARTY_ID, SECTOR, CREDIT_QUALITY, EAD, EFFECTIVE_MATURITY (years)
-  - [NS-A1, BANKA, FIN, IG, 1000000, 3.2]
+- {id: alpha, value: 1.4, osfi: "Ch.7 para 93", basel: "CRE52.1", note: "EAD = alpha x (RC + PFE)"}
+- {id: multiplier_floor, value: 0.05, osfi: "Ch.7 para 118", basel: "CRE52.23", ...}
 ```
 
-The same answer on the command line:
+## Step 4. Open one netting set
+
+**Console.** Tap a netting set in the list, or open the Explain tab, type `NS-0007` and press Explain.
+
+![The Explain tab: the set's terms, the EAD step by step and the interest rate hedging sets](img/03-explain-ns-0007.png)
+
+The terms come first: counterparty CP-007, margined, threshold 1,000,000, MTA 500,000, NICA 0, EAD 28,176,483. Then each step, its formula on
+its own line and its paragraph as a chip that opens the guide:
+
+1. V = 3,763,973.69 and C = 2,521,040.23.
+2. RC = max(V − C, TH + MTA − NICA, 0) = 1,500,000. The threshold and MTA set the floor here.
+3. Each trade's D = δ × d × MF. The set is margined with an MPOR of 15 days, so MF = 1.5 × √(15 / 250) for every trade.
+4. The add-ons: interest rate 5,906,282, FX 1,639,443, credit 3,505,458, equity 5,870,545 and commodity 1,704,330.
+5. The multiplier is 1, since V − C is not negative, so PFE = 18,626,059.
+6. EAD margined = 1.4 × (1,500,000 + 18,626,059) = 28,176,483. The same set unmargined would be 71,672,549, so no cap applies.
+
+Below the steps, the interest rate hedging sets are drawn as bars, one per currency, with the supervisory factor (0.50%) and the bucket
+correlations (1.4, 1.4, 0.6).
+
+**Command line.**
 
 ```bash
-python -m sa_ccr playground
+python -m sa_ccr explain --day 2026-12-18 --netting-set NS-0007
+```
+
+It prints the same steps with the same figures, each ending in its paragraph, `[Ch.7 para 112-114]` and so on.
+
+**YAML.** The margin terms that set the floor of RC are the netting set's record (step 2 above). The interest rate correlations are in the
+parameter file:
+
+```yaml
+- {id: ir_bucket_correlations, b1b2: 1.4, b2b3: 1.4, b1b3: 0.6, offset: true, osfi: "Ch.7 para 147 (step 5)", basel: "CRE52.57", ...}
+```
+
+## Step 5. Take the set into the Playground
+
+**Console.** On the Explain tab, press **Open in playground**. The Playground loads NS-0007's terms and its 25 trades from the lake and
+computes them on the server. The tiles show EAD 28,176,482.75, RC 1,500,000.00, PFE 18,626,059.11 and multiplier 1.0000.
+
+![The Playground with NS-0007: tiles, terms, trades, add-ons, the steps and the parameters](img/04-playground-ns-0007.png)
+
+Now change the book:
+
+- edit a trade's notional or MTM;
+- paste cells copied from a spreadsheet;
+- press **+ Row** to add a trade, or click one and press **Remove row**.
+
+Each change is computed again on the server. A trade that cannot be computed is refused in words that name it, for example a maturity of 0:
+`trade NEW-26 of NS-0007: the maturity M is the remaining life in years, above 0 [SACCR-D11]`.
+
+**Command line.**
+
+```bash
+python -m sa_ccr playground --netting-set NS-0007 --day 2026-12-18
 ```
 
 ```
-SA-CVA Playground, demo book CVA-DEMO: 25 rows, parameters version 1
-  SA-CVA capital 59,698.15   without the hedges 93,987.46   buckets capped 4 of 9   m_CVA 1
-  BA-CVA (reduced) 124,201.86   SA-CVA / BA-CVA 0.48
+SA-CCR Playground, netting set NS-0007 of 2026-12-18: 25 trades, parameters version 1
+  EAD 28,176,482.75   RC 1,500,000.00   PFE 18,626,059.11   add-on 18,626,059.11   multiplier 1.000000   MPOR 15 days
+  add-on IR            5,906,281.65  [Ch.7 para 147]
   ...
-  IR  DELTA √ΣK_b²     1,556.44  + cross (γ 0.5)      299.61  + m_CVA      0.00  =     1,856.05
-      IR DELTA CHF  Σ WS       284.40  K_b       284.40  S_b       284.40
-      IR DELTA EUR  Σ WS       353.00  K_b       336.41  S_b       336.41  capped
-      IR DELTA USD  Σ WS     1,621.50  K_b     1,492.80  S_b     1,492.80  capped
 ```
 
-## Step 5. Read the buckets and the class waterfall
-
-Under the grid, **Buckets** draws Σ WS, K_b and S_b of every bucket, and the grid beside it adds K_b without the hedge term and the hedge term itself.
-A bucket is **capped** when its net weighted sensitivity is larger than its K_b: S_b is then held at ±K_b (para 54(3)). In the demo book CCS 2, CCS 3,
-IR EUR and IR USD are capped.
-
-**Class capital** is each class's waterfall: the root of the sum of the squared K_b, the cross-bucket term with its γ (para 54(2)), what m_CVA adds
-(para 41) and the class capital. For IR delta: 1,556.44 + 299.61 = 1,856.05. The last chart adds the classes up to the SA-CVA capital.
-
-![The buckets of the demo book and the IR delta waterfall](img/04-buckets.jpg)
-
-Click a bucket (its bar or its grid row) to pick it: the class waterfall, the hedge card and the Explain tab follow it.
-
-## Step 6. Edit the book and watch the cap bite
-
-Change the sensitivity of row 10 (IR DELTA CHF PARALLEL) from 18,000 to **400,000**: double-click the cell, type, press Enter. The book goes to the
-server again: the capital becomes 65,214.13 and the CHF bucket is not capped yet (one factor: Σ WS = K_b).
-
-Now click **+ Row** and fill the new row 26 with IR, DELTA, CHF, **INFL**, CVA, **300,000**. Two CHF factors with a correlation below one (para 58)
-make the bucket's K_b smaller than its Σ WS: 9,293.84 against 11,060.00. The CHF bucket is capped, **5 of 9** buckets are capped and the SA-CVA
-capital is **68,148.39**.
-
-![Row 10 at 400,000 and a CHF inflation row: 5 of 9 buckets capped, capital 68,148.39](img/05-edit.jpg)
-
-![The CHF bucket now capped: S_b held at K_b](img/05b-chf-bucket.jpg)
-
-Cells copied from Excel paste over the rows with Ctrl+V. A row the maths cannot take is refused in words naming the row, and the figures shown stay those
-of the last book computed. Type `7Y` as the factor of row 26, for example:
-
-```
-row 26: IR DELTA of CHF: the factor '7Y' is not one of ['PARALLEL', 'INFL'] (Ch.8 para 58)
-```
-
-**Remove row** takes the picked row out; **Reset to the demo book** starts over.
-
-## Step 7. See what the hedges do
-
-Pick the IR USD bucket. The **Hedge** card shows the weighted sensitivities of the CVA rows (2,509.50) and of the hedge rows (888.00), the hedge term
-R × Σ(RW × hedge)² of para 54(1) (4,052.24), and K_b with and without it (1,492.80 and 1,491.44): R = 0.01, so the hedge is never free.
-
-![The hedge card of the IR USD bucket](img/06b-hedge-card.jpg)
-
-Tick **Without the hedge rows** and the book is computed again without its 8 hedges: the capital becomes 93,987.46, the figure the second tile showed.
-
-![The book without its hedge rows: 93,987.46](img/06-hedges.jpg)
-
-## Step 8. Try a parameter (what-if)
-
-**Parameters** lists every parameter the book uses, with its value and its OSFI paragraph. Four are what-ifs you can change on the page: m_CVA (0 to
-10), the hedging disallowance R, γ of IR and γ of FX (0 to 1). Set m_CVA to **1.25**: every class capital is multiplied by 1.25 (para 41-42) and the
-capital becomes **74,622.69**. The m_CVA tile says a what-if is in force; **Reset the parameters** goes back to the file.
-
-![m_CVA at 1.25: the capital is 74,622.69](img/07-what-if.jpg)
-
-![Every parameter in use with its OSFI paragraph; the four what-ifs are editable](img/07b-parameters.jpg)
-
-```bash
-python -m sa_ccr playground --m-cva 1.25
-```
-
-```
-SA-CVA Playground, demo book CVA-DEMO: 25 rows, parameters version 1, what-if m-cva 1.25
-  SA-CVA capital 74,622.69   without the hedges 117,484.32   buckets capped 4 of 9   m_CVA 1.25
-```
-
-A value outside its range is refused in words (`the what-if value of m_cva must be between 0 and 10 (found 11)`). To change a value for good, copy the
-parameter file, change it there and pass the copy as the `parameters-file` option. Every entry names its OSFI paragraph:
+**YAML.** The Playground holds 1 to 50 trades. Press **Reset to demo book** to load the demo book instead. It is a margined set of eleven
+trades: the Basel Committee's worked examples 1 to 3 under the margin terms of its example 5, with an FX forward and an equity option. Its
+EAD is 2,347,926.78.
 
 ```yaml
+# python/sa_ccr/playground-book.yaml
+netting_set: {NETTING_SET_ID: NS-DEMO, COUNTERPARTY_ID: CP-DEMO, MARGINED: true, THRESHOLD: 0, MTA: 5000, NICA: 150000, VM_HELD: 50000, MARGIN_FREQUENCY_DAYS: 5, ...}
+trades:
+  - {TRADE_ID: IR-1, ASSET_CLASS: IR, HEDGING_SET: USD, DIRECTION: LONG, NOTIONAL: 10000000, END_YEARS: 10, MATURITY_YEARS: 10, MTM: 30000}
+  ...
+```
+
+![The Playground with the demo book](img/05-playground-demo.png)
+
+## Step 6. Change a parameter (what-if)
+
+**Console.** In the Parameters grid, three values are editable: alpha, the multiplier floor and the supervisory duration rate. Set alpha to
+1.2. With NS-0007 loaded, the EAD falls from 28,176,482.75 to 24,151,270.93, which is 1.2 × (RC + PFE). Press **Reset the parameters** to
+go back to the file's values.
+
+**Command line.**
+
+```bash
+python -m sa_ccr playground --netting-set NS-0007 --day 2026-12-18 --alpha 1.2
+```
+
+The command prints `EAD 24,151,270.93`. With the demo book (`python -m sa_ccr playground --alpha 1.2`) it prints `EAD 2,012,508.67`.
+
+**YAML.** A what-if changes the figure for the request that sends it, and nothing else. To change a value for good, put it in a parameter
+file of your own and name it with the request's `parameters-file` option. Each value keeps its paragraph:
+
+```yaml
+version: 2
 parameters:
-  - id: m_cva
-    value: 1.0
-    osfi: "Ch.8 para 41-42"
+  - {id: alpha, value: 1.4, osfi: "Ch.7 para 93", basel: "CRE52.1", note: "EAD = alpha x (RC + PFE)"}
+  ...
 ```
 
-## Step 9. Read the Explain tab
+## Step 7. Download the figures
 
-Open **Explain** and pick a bucket. The ladder walks through five steps, each with its formula filled in with the book's numbers, its OSFI paragraph and
-a note in words:
+**Console.** The Files tab lists the day's total, the netting set you explained and its terms. Each opens the record view, whose Download
+menu gives CSV and JSON Lines and whose Print gives the PDF.
 
-1. **Weight each factor**: WS_k = RW_k × (s_k CVA − s_k hedge).
-2. **Bucket capital K_b**: the root of the squared weighted sensitivities, their correlations and the hedge term; the note says what the hedge term adds.
-3. **Cap the bucket sum S_b**: Σ WS held within ±K_b; the note says when the cap is active.
-4. **Class capital**: m_CVA × √(Σ K_b² + Σ γ S_b S_c).
-5. **Total**: the class capitals added up, with what the hedges save.
+![The Files tab](img/06-files.png)
 
-The factor and pair grids beneath show each factor's sensitivities and weight, and each pair's correlation.
+What you get is what your role may see. A role whose rule shows some counterparties gets their records only. The files of a record's view
+are refused to a limited view, and column masks apply as on the page.
 
-![The Explain tab for the IR USD bucket](img/08-explain.jpg)
-
-The words come from the module's `explain` (`python/sa_ccr/explain.py`); the same for a day of the lake:
+**Command line.** The same files through the API, signed in (a bearer token or the console's session):
 
 ```bash
-python -m sa_ccr explain --day 2026-12-04 --class IR
+curl -s -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+     -d '{"type": "view", "id": "saccr-ead/SACCR-20261218-NS-NS-0007"}' \
+     http://<server>/api/v1/export/csv -o ns-0007.csv
 ```
 
-## Step 10. Load a netting set from the lake
+Replace `csv` with `jsonl` or `pdf` for the other formats.
 
-Type **NS-003** in **Netting set**, pick **4 Dec 2026** and click **Load from the lake**. The engines read that netting set's 23 sensitivities and its
-exposure from the data of step 1, and they become the book: capital 9,753.18, 10,084.30 without its hedges, 4 of 7 buckets capped. Edit it as in step 6;
-the lake is never changed. A netting set of more than 50 rows is refused: its capital is the SACCSACVA record's.
+**YAML.** Row rules are set per role in the server's settings. For example, a role that sees one counterparty:
 
-![Netting set NS-003 of 2026-12-04 loaded from the lake](img/09-lake.jpg)
+```yaml
+drishti:
+  security:
+    roles:
+      ruled:
+        kinds: [saccr-trades, saccr-netting-sets, saccr-ead]
+        rows:
+          saccr-trades: "COUNTERPARTY_ID = 'CP-001'"
+          saccr-netting-sets: "COUNTERPARTY_ID = 'CP-001'"
+```
+
+## Step 8. Ask the engine directly
+
+The page draws what the engine answers, so any client can ask the same.
+
+**Command line.** Signed in to the console, post to the module's API:
 
 ```bash
-python -m sa_ccr playground --netting-set NS-003 --day 2026-12-04
+curl -s -X POST -H "Content-Type: application/json" -b cookies.txt \
+     -d '{"outputs": ["saccr-explain"], "params": {"netting-set": "NS-0007", "as-of": "2026-12-18"}}' \
+     http://<console>/m/sa_ccr_py/api/sa-ccr/output
 ```
 
-## Step 11. Ask the engines directly
+The answer is a table `saccr-explain` with one row a step: `LABEL`, `FORMULA`, `VALUE`, `PARA`, `NOTE`. Ask, the console's assistant, is
+handed the record's own explanation and the module's knowledge page, so a question such as "why is NS-0007's RC 1.5 million?" is answered
+from the same steps.
 
-The page draws what the engines answer, so any client can ask the same. Signed in to the console, post to the module's API:
+**YAML.** The engine's outputs and their parameters are in its descriptor, `engines/descriptors/sa-ccr.engine.yaml`:
 
-```http
-POST /m/sa_ccr_py/api/sa-ccr-sacva/output
-Content-Type: application/json
-
-{"outputs": ["sacva-playground"],
- "params": {"book-from": "given", "m-cva": 1.25,
-            "book": [{"risk-class": "IR", "sens-type": "DELTA", "bucket": "USD", "risk-factor": "5Y", "sens-source": "CVA", "sensitivity": 1000}]}}
+```yaml
+outputs:
+  saccr-explain:
+    needs: [saccr-trades, saccr-netting-sets]
+    params: {as-of: ..., netting-set: ..., parameters-file: ...}
 ```
 
-On the server the same output is `GET /api/v1/engines/sa-ccr-sacva/outputs/sacva-playground?book-from=demo`. The answer is one table with a row per
-thing the page shows, told apart by `LEVEL`: `ROW`, `FACTOR`, `PAIR`, `BUCKET`, `CLASS`, `TOTAL`, `STEP` (the explain ladder) and `PARAM`; each row is
-a list in the order of the table's columns. The BA-CVA beside it is `bacva-playground` of `sa-ccr-bacva`; a book of the lake is `sacva-book` and
-`bacva-book` with `netting-set` and `as-of`.
+## Step 9. The scale behind Banking's exposure what-if
 
-## Step 12. Make your own module from this one
+Banking's exposure what-if (method `addon`) and its pre-deal check without a template ask this module for each candidate trade's
+supervisory scale, SF × d × |δ|.
+
+**Command line.**
 
 ```bash
-python tools/modgen.py new --from sa_ccr_py --id my_capital_py
+python -m sa_ccr proxy --asset-class Rates --notional 10000000 --life-years 5
 ```
 
-The copy has its own ids, package, engine classes, Playground page and command word, and passes `tools/test_module_layout.py` and
-`tools/conformance.py`. Replace the maths in `python/<package>/maths.py` with yours and the demo book in `python/<package>/playground-book.yaml`.
+```
+'Rates' reads as IR: scale = SF 0.50% x d (10,000,000 x SD 4.423984 = 44,239,843.39) x |delta| 1 = 221,199.22  [Ch.7 para 162 (Table 2); ...]
+```
+
+**Console.** In Banking's exposure what-if, a candidate of 10,000,000 in Rates over 5 years uses that scale. If the SA-CCR module is off,
+the what-if answers in words that it needs the module, and the exact method (paths) still works.
+
+**YAML.** The proxy's reading of an asset class is in the parameter file, marked as Drishti's own and not a regulatory value:
+
+```yaml
+- id: proxy
+  ours: true
+  keywords: [[fx, FX], [foreign, FX], [credit, CREDIT], [equity, EQUITY], [structured, EQUITY], [commodity, COMMODITY]]
+  otherwise: IR
+  subclass: {CREDIT: BBB, EQUITY: single, COMMODITY: OTHER}
+```
+
+## Where next
+
+- `docs/GUIDE.md`: every step with its formula, parameter and paragraph, and a worked example per asset class.
+- `docs/DATA_GUIDE.md`: every field of the two input kinds, its validation and its refusal code.
