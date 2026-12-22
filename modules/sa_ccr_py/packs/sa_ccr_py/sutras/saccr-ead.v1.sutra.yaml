@@ -90,6 +90,22 @@ panels:
       - {label: Effective notional, bind: $.EFFECTIVE_NOTIONAL}
       - {label: Addon, bind: $.ADDON}
       - {label: Multiplier, bind: $.MULTIPLIER}
+  - id: supplied
+    kind: table
+    title: "Supplied by the bank: the same netting set"
+    source:
+      kind: sa-ccr
+      where: "@.NETTING_SET == $.NETTING_SET_ID"
+      limit: 5
+    rows: $src
+    empty: No SA-CCR figure supplied for this netting set
+    columns:
+      - {label: Supplied figure, bind: "@.CALC_ID", link: true}
+      - {label: EAD supplied, bind: "@.EAD", fmt: amount0}
+      - {label: EAD here, bind: $.EAD, fmt: amount0}
+      - {label: Difference (supplied − here), bind: "@.EAD - $.EAD", fmt: signed0, tone: sign}
+      - {label: RC supplied, bind: "@.REPLACEMENT_COST", fmt: amount0}
+      - {label: Add-on supplied, bind: "@.ADD_ON", fmt: amount0}
   - {use: "source-footer@1"}
 keys:
   F9: raw

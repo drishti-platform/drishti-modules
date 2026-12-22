@@ -42,8 +42,16 @@ KINDS = {
         "SACCR",
         "ROW_ID",
         "SA-CCR exposure at default"
+    ],
+    "sa-ccr": [
+        "CCRSUP",
+        "CALC_ID",
+        "SA-CCR figures supplied"
     ]
 }
+
+#: kinds read from a table of another lake (the table keeps its folder): {kind: {lake, domain}}
+TABLES = {"sa-ccr": {"lake": "demo", "domain": "credit"}}
 
 
 def _rows(kind):
@@ -74,6 +82,10 @@ def register(groups, srv, ctx):
                     print(f"{k}: {v}")
             return 0
         kinds = [a.only] if a.only else list(KINDS)
+        if c == "build" and not a.only:
+            for k in [k for k in kinds if k in TABLES]:
+                print(f"{k}: not loaded here; it is a table of the lake {TABLES[k]['lake']}: build --lake <that lake> --only {k}")
+            kinds = [k for k in kinds if k not in TABLES]
         if c == "verify":
             bad = 0
             for k in kinds:
@@ -93,10 +105,11 @@ def register(groups, srv, ctx):
         if c == "build":
             drishti = Path(ctx["root"]) / "tools" / "drishti.py"
             for k in kinds:
+                dom = TABLES.get(k, {}).get("domain", DOMAIN)                # the lake domain of its table; the files stay in the module folder
                 files = sorted((MODULE / "data" / "testdata" / DOMAIN / k).glob("*.jsonl*"))
                 for f in files:
                     date = re.search(r"(\d{4}-\d{2}-\d{2})", f.name).group(1)
-                    cmd_l = [sys.executable, str(drishti), "lake", "build", "--from", str(f), "--lake", a.lake, "--new-table", "--domain", DOMAIN,
+                    cmd_l = [sys.executable, str(drishti), "lake", "build", "--from", str(f), "--lake", a.lake, "--new-table", "--domain", dom,
                              "--kind", k, "--table", k, "--key", KINDS[k][1].split("+")[0], "--as-of", date, "--mode", "overwrite-dates", "-q"]
                     print(" ".join(cmd_l) if a.dry_run else f"{k} {date}")
                     if not a.dry_run:

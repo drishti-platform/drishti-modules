@@ -12,3 +12,4 @@ needs:
   - {kind: saccr-netting-sets, contract: ">=1.0 <2", required: false}
   - {kind: saccr-trades, contract: ">=1.0 <2", required: false}
   - {kind: saccr-ead, contract: ">=1.0 <2", required: false}
+  - {kind: sa-ccr, contract: ">=1.0 <2", required: false}

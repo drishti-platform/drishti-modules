@@ -354,6 +354,20 @@ cards, with the cards side by side on a wider screen. It has four tabs.
 
 The page computes nothing itself: every figure is a cell of the engine's answer.
 
+### The SA-CCR record and the bank's own figure
+
+`SACCR <id>` opens one row of the day's EAD (`SACCR SACCR-20261218-TOTAL`, or a netting set's row such as `SACCR-20261218-NS-NS-0003`). `SACCR`
+is this module's word alone. When the bank supplies its own SA-CCR figures (the kind `sa-ccr`, computed by another engine), a netting set's row
+carries a panel "Supplied by the bank: the same netting set": the supplied record, its EAD, this module's EAD, the difference (supplied minus
+here), and the supplied replacement cost and add-on. A row with no supplied figure for its netting set says "No SA-CCR figure supplied
+for this netting set". One function
+answers SA-CCR; the supplied figure is set beside it, never in its place.
+
+The supplied figures were Banking's kind; they moved here whole, with their contract and their page (`CCRSUP <id>`, for example
+`CCRSUP SACCR-NS-0003`), which shows the add-on by asset class, the hedging sets and a check of the EAD identity
+alpha × (RC + multiplier × add-on). Their table did not move: `credit.sa-ccr` of the lake `demo`, so a site loads them exactly as before
+(the data guide gives the command). A netting set record of another module that names a supplied figure in its field `SACCR` links to it.
+
 ## 6. The Playground
 
 The Playground computes one netting set of 1 to 50 trades on the server again whenever the book changes.
@@ -445,7 +459,10 @@ with the glossary in `docs/knowledge/glossary.yaml`).
 - A netting set of more than 50 trades opens in the Playground only through its record and Explain; `saccr-book` refuses it in words.
 - Each input table must hold every column of its kind; an optional column may be empty on a row, but a missing column is answered as not
   found (the data guide).
-- The data shipped with the module is synthetic: about 300 netting sets and 3,000 trades a day over three days.
+- The data shipped with the module is synthetic: about 300 netting sets and 3,000 trades a day over three days, and the bank's own figures
+  for twelve of the netting sets on the last day.
+- The supplied figures are set beside the module's for the same netting set id only; another system's ids are not mapped to the module's.
+- A supplied id must begin `SACCR-` and a letter; an id with a digit after `SACCR-` is taken for one of the module's computed rows.
 
 ## COMMANDS
 

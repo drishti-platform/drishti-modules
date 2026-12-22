@@ -7,6 +7,7 @@ SA-CCR exposure at default per netting set under OSFI CAR Chapter 7 (replacement
 - **SA-CCR netting sets** (`CCRNS`, kind `saccr-netting-sets`): The margin terms of each netting set as SA-CCR reads them: margined or not, threshold, MTA, NICA, variation margin held, MPOR and margin frequency.
 - **SA-CCR trades** (`CCRTR`, kind `saccr-trades`): The derivative trades of each netting set with the attributes SA-CCR reads: asset class, hedging set, notional, the times S, E, M and T, the option inputs and the mark-to-market.
 - **SA-CCR exposure at default** (`SACCR`, kind `saccr-ead`): The SA-CCR exposure at default of one business date under OSFI CAR Chapter 7: the total, each counterparty, each netting set (RC, add-on, multiplier, PFE, EAD) and each asset class and hedging set's add-on.
+- **SA-CCR figures supplied** (`CCRSUP`, kind `sa-ccr`): The bank's own SA-CCR figures of a netting set (replacement cost, add-ons by asset class, multiplier, EAD and RWA), as another engine computed them: read, never recomputed; the SA-CCR page sets them beside this module's.
 
 ## How the EAD is computed
 

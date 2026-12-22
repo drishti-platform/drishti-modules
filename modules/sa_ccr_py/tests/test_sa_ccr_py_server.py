@@ -88,10 +88,11 @@ def server(tmp_path_factory):
     mods, data = work / "modules", work / "data"
     mods.mkdir()
     shutil.copy(dmod, mods / dmod.name)
-    lake = data / "delta" / "sa_ccr_py"
-    for kind, key in (("saccr-trades", "TRADE_ID"), ("saccr-netting-sets", "NETTING_SET_ID")):
+    # the module's own tables, and the bank's supplied figures in the table they have always had (credit.sa-ccr of the lake demo)
+    for kind, key, lake, domain in (("saccr-trades", "TRADE_ID", "sa_ccr_py", "sa_ccr_py"), ("saccr-netting-sets", "NETTING_SET_ID", "sa_ccr_py", "sa_ccr_py"),
+                                    ("saccr-ead", "ROW_ID", "sa_ccr_py", "sa_ccr_py"), ("sa-ccr", "CALC_ID", "demo", "credit")):
         f = MODULE / "data" / "testdata" / "sa_ccr_py" / kind / f"{kind}.{DAY}.jsonl.gz"
-        load = subprocess.run([PY, str(HOME / "tools" / "drishti.py"), "lake", "build", "--from", str(f), "--lake", str(lake), "--new-table", "--domain", "sa_ccr_py",
+        load = subprocess.run([PY, str(HOME / "tools" / "drishti.py"), "lake", "build", "--from", str(f), "--lake", str(data / "delta" / lake), "--new-table", "--domain", domain,
                                "--kind", kind, "--table", kind, "--key", key, "--as-of", DAY, "--mode", "overwrite-dates", "-q"],
                               env={**os.environ, "TMPDIR": str(work / "tmp")}, capture_output=True, text=True, timeout=600)
         assert load.returncode in (0, 2), load.stdout + load.stderr
@@ -199,6 +200,29 @@ def test_a_row_rule_holds_on_the_python_engine_s_input(server, people):
     ruled = _total(_get(server, "/api/v1/engines/sa-ccr/outputs/saccr-ead", "ruth", ["ruled"], **{"as-of": DAY}))
     assert admin["EAD"] == pytest.approx(total(sets, trades), rel=1e-12) == pytest.approx(_shipped("saccr-ead")[0]["EAD"], rel=1e-12)
     assert ruled["EAD"] == pytest.approx(total(mine_sets, mine_trades), rel=1e-12) and ruled["EAD"] != pytest.approx(admin["EAD"])
+
+
+def _panel(view: dict, pid: str) -> dict:
+    return next(p for p in view.get("panels", []) if p.get("id") == pid)
+
+
+def test_the_saccr_page_sets_the_bank_s_supplied_figure_beside_the_module_s(server):
+    # one function, SACCR: the module's row of a netting set, and the bank's own figure of that set (kind sa-ccr) beside it with the difference
+    supplied = {r["NETTING_SET"]: r for r in _shipped("sa-ccr")}
+    mine = {r["NETTING_SET_ID"]: r for r in _shipped("saccr-ead") if r["LEVEL"] == "NETTING_SET"}
+    record = _get(server, "/api/v1/views/sa-ccr/SACCR-NS-0003", "drishti-dev-admin", ["admin"])
+    assert record["mnemonic"] == "CCRSUP" and '"error"' not in json.dumps(record), json.dumps(record)[:600]
+    raw = _get(server, "/api/v1/entities/sa-ccr/SACCR-NS-0003/raw", "drishti-dev-admin", ["admin"])["data"]
+    assert raw["EAD"] == supplied["NS-0003"]["EAD"] == 249916 and raw["NETTING_SET"] == "NS-0003"
+    page = _get(server, "/api/v1/views/saccr-ead/SACCR-20261218-NS-NS-0003", "drishti-dev-admin", ["admin"])
+    panel = json.dumps(_panel(page, "supplied"))
+    assert '"error"' not in panel and "SACCR-NS-0003" in panel, panel[:800]
+    diff = supplied["NS-0003"]["EAD"] - mine["NS-0003"]["EAD"]
+    assert round(diff) == -7605, diff
+    assert "249,916" in panel and "257,521" in panel and "7,605" in panel, panel[:1200]      # supplied, here, and the difference
+    # a netting set with no supplied figure: the panel is there and empty, never an error
+    empty = json.dumps(_panel(_get(server, "/api/v1/views/saccr-ead/SACCR-20261218-NS-NS-0200", "drishti-dev-admin", ["admin"]), "supplied"))
+    assert '"error"' not in empty and "SACCR-NS-" not in empty, empty[:800]
 
 
 def test_nothing_in_the_run_folder_is_java_code(server):

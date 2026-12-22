@@ -18,7 +18,7 @@ description: "The SA-CCR exposure at default of one business date under OSFI CAR
 source: "Supplied by the bank's trade and collateral systems (inputs) or computed by the sa_ccr_py engine under OSFI CAR Chapter 7 (EAD)"
 grain: "One row per total, counterparty, netting set, asset class and hedging set."
 key: [ROW_ID]
-id-pattern: [^SACCR-]
+id-pattern: ["^SACCR-[0-9]"]
 dated-by: business_date
 cadence:
   frequency: daily
@@ -28,7 +28,7 @@ binding-hint:
   partition: [business_date]
   test-data: [data/testdata/sa_ccr_py/saccr-ead]
 fields:
-  - {name: ROW_ID, type: id, presence: required, description: SACCR- + date + level + the names it is for (^SACCR-), example: SACCR-20261218-TOTAL, pattern: ^SACCR-}
+  - {name: ROW_ID, type: id, presence: required, description: SACCR- + date + level + the names it is for (^SACCR-), example: SACCR-20261218-TOTAL, pattern: "^SACCR-[0-9]"}
   - name: LEVEL
     type: text
     presence: required
@@ -72,7 +72,7 @@ validation:
   - rule: unique
     key: [ROW_ID]
     per: business_date
-  - {rule: pattern, field: ROW_ID, pattern: ^SACCR-}
+  - {rule: pattern, field: ROW_ID, pattern: "^SACCR-[0-9]"}
   - rule: enum
     field: LEVEL
     values: [TOTAL, COUNTERPARTY, NETTING_SET, ASSET_CLASS, HEDGING_SET]

@@ -214,13 +214,14 @@ def sutra(S: dict, kind: str, K: dict, fields: list[dict], sample: dict) -> str:
            "match": {"kind": kind, "priority": 10},
            "title": {"pill": f"{S['category']} · {K['label']}", "id": f"$.{idf}", "with": f"$.{K['name_field']}"},
            "strip": strip,
-           "panels": [{"id": "detail", "kind": "kv", "title": K["label"], "columns": cols}, {"use": "source-footer@1"}],
+           "panels": [{"id": "detail", "kind": "kv", "title": K["label"], "columns": cols}, *K.get("panels", []), {"use": "source-footer@1"}],
            "keys": {"F9": "raw"}}
     return HEADER + dump(doc)
 
 
 def pack(S: dict) -> str:
     kinds = list(S["kinds"])
+    own = [k for k, K in S["kinds"].items() if not K.get("table")]   # a kind with a table: names another lake's table (a table is never moved with a module)
     conn = f"{S['id']}_store"
     doc = {"pack": S["pack"], "domain": S["domain"], "version": S["version"], "code": S["code"], "title": S["title"],
            "description": S["about"], "kinds": kinds, "sutras": "sutras",
@@ -228,13 +229,18 @@ def pack(S: dict) -> str:
            "graph": {"id-patterns": [{"pattern": K["id_pattern"][0], "kind": k} for k, K in S["kinds"].items()],
                      "fields": {f: {"kind": kd, "label": f.replace("_", " ").capitalize()} for K in S["kinds"].values() for f, kd in K.get("links", {}).items()},
                      "badges": {k: K["badge"] for k, K in S["kinds"].items() if K.get("badge")}},
-           "connectors": {conn: {"plugin": "delta", "enabled": "${DRISHTI_LAKE_ENABLED:true}", "kinds": kinds,
-                                 "settings": {"layout": {k: {"search": True} for k in kinds}, "lake": S["lake"],
-                                              "lake-tables": ",".join(f"{S['domain']}.{k}" for k in kinds),
-                                              **{f"mode.{k}": K.get("mode", "effective") for k, K in S["kinds"].items()}}}},
-           "lake": {"tables": {f"{S['domain']}.{k}": {"id": K["id_field"], "promote": K["promote"], "retention": K.get("retention", 260)}
-                               for k, K in S["kinds"].items()}},
-           "routes": {k: conn for k in kinds},
+           "connectors": {conn: {"plugin": "delta", "enabled": "${DRISHTI_LAKE_ENABLED:true}", "kinds": own,
+                                 "settings": {"layout": {k: {"search": True} for k in own}, "lake": S["lake"],
+                                              "lake-tables": ",".join(f"{S['domain']}.{k}" for k in own),
+                                              **{f"mode.{k}": K.get("mode", "effective") for k, K in S["kinds"].items() if k in own}}},
+                          **{K["table"]["connector"]: {"plugin": "delta", "enabled": "${DRISHTI_LAKE_ENABLED:true}", "kinds": [k],
+                                                       "settings": {"layout": {k: {"search": True}}, "lake": K["table"]["lake"],
+                                                                    "lake-tables": f"{K['table']['domain']}.{k}"}}
+                             for k, K in S["kinds"].items() if K.get("table")}},
+           "lake": {"tables": {**{f"{S['domain']}.{k}": {"id": K["id_field"], "promote": K["promote"], "retention": K.get("retention", 260)}
+                                  for k, K in S["kinds"].items() if k in own},
+                               **{f"{K['table']['domain']}.{k}": None for k, K in S["kinds"].items() if K.get("table")}}},
+           "routes": {k: (S["kinds"][k]["table"]["connector"] if S["kinds"][k].get("table") else conn) for k in kinds},
            "form": {k: [{"path": f, "label": lab, "type": ty, "group": g} for f, lab, ty, g in K["form"]] for k, K in S["kinds"].items()},
            "console": {"examples": [[f"{K['mnemonic']} {K['example_id']}", K["example_text"]] for K in S["kinds"].values()]}}
     return HEADER + dump(doc)
@@ -244,7 +250,7 @@ def lake_file(S: dict) -> str:
     doc = {"lake": S["lake"], "format": "delta", "defaults": {"load-mode": "replace"},
            "tables": {f"{S['domain']}.{k}": {"uri": f"${{lake.root}}/{S['domain']}/{k}", "format": "delta", "contract": f"{k}@1",
                                              "id": K["id_field"], "promote": K["promote"], "retention": K.get("retention", 260)}
-                      for k, K in S["kinds"].items()}}
+                      for k, K in S["kinds"].items() if not K.get("table")}}
     return HEADER + dump(doc)
 
 
@@ -354,6 +360,8 @@ def about(S: dict) -> str:
     doc = {"about": 1, "intro": {"refresh": "; ".join(f"tools/{s}" for s in S["refresh_scripts"]),
                                  "sources": [{"name": n, "licence": lic, "internal-only": internal, "used-for": used} for n, lic, internal, used in S["sources"]],
                                  "sections": {"What it is": S["about"], "Data sources and licences": S["licences"]}}}
+    if S.get("about_kinds"):                             # the About text and glossary of a kind's page (its explain)
+        doc = {"about": 1, "kinds": S["about_kinds"], "intro": doc["intro"]}
     return HEADER + dump(doc)
 
 
@@ -451,6 +459,8 @@ def generate(S: dict, module: Path, guide: Path, sdk_pin: str) -> None:
     fields = parse_guide(guide, list(S["kinds"]))
     pk = module / "packs" / S["pack"]
     for k, K in S["kinds"].items():
+        if K.get("owned"):                          # its contract and Sutra are written by people (a kind moved in whole): kept as they are
+            continue
         put(pk / "contracts" / f"{k}.contract.yaml", contract(S, k, K, fields[k] + K.get("extra_fields", []))[len(HEADER):])
         put(pk / "sutras" / f"{k}.v1.sutra.yaml", sutra(S, k, K, fields[k], sample_row(module, S["domain"], k))[len(HEADER):])
     put(pk / "pack.yaml", pack(S)[len(HEADER):])
@@ -583,6 +593,21 @@ def cli_py(S: dict) -> str:
     kinds = {k: (K["mnemonic"], "+".join(K["key"]), K["label"]) for k, K in S["kinds"].items()}
     t = CLI_TEMPLATE.replace("@ID_VAR@", S["id"].replace("-", "_")).replace("@ID@", S["id"]).replace("@DOMAIN@", S["domain"]).replace("@TITLE@", S["title"])
     t = t.replace("@KINDS@", json.dumps(kinds, indent=4))
+    tables = {k: K["table"] for k, K in S["kinds"].items() if K.get("table")}
+    if tables:                                            # kinds read from another lake's table: their files load into that lake, by --only
+        t = t.replace("\n\ndef _rows(kind):", "\n#: kinds read from a table of another lake (the table keeps its folder): {kind: {lake, domain}}\n"
+                      f"TABLES = {json.dumps({k: {'lake': v['lake'], 'domain': v['domain']} for k, v in tables.items()})}\n\n\ndef _rows(kind):")
+        t = t.replace("""        kinds = [a.only] if a.only else list(KINDS)
+        if c == "verify":""", """        kinds = [a.only] if a.only else list(KINDS)
+        if c == "build" and not a.only:
+            for k in [k for k in kinds if k in TABLES]:
+                print(f"{k}: not loaded here; it is a table of the lake {TABLES[k]['lake']}: build --lake <that lake> --only {k}")
+            kinds = [k for k in kinds if k not in TABLES]
+        if c == "verify":""")
+        t = t.replace('files = sorted((MODULE / "data" / "testdata" / DOMAIN / k).glob("*.jsonl*"))',
+                      'dom = TABLES.get(k, {}).get("domain", DOMAIN)                # the lake domain of its table; the files stay in the module folder\n'
+                      '                files = sorted((MODULE / "data" / "testdata" / DOMAIN / k).glob("*.jsonl*"))')
+        t = t.replace('"--new-table", "--domain", DOMAIN,', '"--new-table", "--domain", dom,')
     return HEADER.replace("# ", "# ").rstrip("\n") + "\n" + t
 
 

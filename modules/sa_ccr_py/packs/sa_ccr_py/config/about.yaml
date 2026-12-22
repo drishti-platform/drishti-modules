@@ -8,6 +8,52 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 about: 1
+kinds:
+  sa-ccr:
+    title: SA-CCR figures supplied
+    about: "The bank's own SA-CCR exposure at default of ${$.NETTING_SET} is ${fmt($.EAD, 'compact')} USD: replacement cost ${fmt($.REPLACEMENT_COST, 'compact')} plus an add-on of ${fmt($.ADD_ON, 'compact')} scaled by a multiplier of ${fmt($.MULTIPLIER, 'price2')}; its risk-weighted assets are ${fmt($.RWA, 'compact')}."
+    glossary:
+      ALPHA:
+        term: Alpha
+        means: The supervisory multiplier applied to the replacement cost plus the potential future exposure; 1.4 under SA-CCR.
+      ADD_ONS:
+        term: Add-ons by asset class
+        means: "The potential future exposure add-on of each asset class, before the multiplier and the aggregation into the netting set add-on."
+      REPLACEMENT_COST:
+        term: Replacement cost
+        means: "The loss if the counterparty defaulted today and the trades were replaced at current market value, less collateral; never below zero."
+        unit: USD
+      ADD_ON:
+        term: Aggregate add-on
+        means: "The potential increase in exposure over the next year, built from the add-ons of each asset class with supervisory factors and correlations."
+        unit: USD
+      MULTIPLIER:
+        term: PFE multiplier
+        means: "A factor between 5% and 1 that reduces the add-on when the netting set is over-collateralised or its value is negative."
+        unit: factor
+      EAD:
+        term: Exposure at default
+        means: "The SA-CCR exposure: 1.4 times the replacement cost plus the potential future exposure, where the potential future exposure is the multiplier times the add-on."
+        unit: USD
+      RWA:
+        term: Risk-weighted assets
+        means: The exposure at default multiplied by the risk weight of the counterparty. Capital is a percentage of it.
+        unit: USD
+      HEDGING_SETS.ASSET_CLASS:
+        term: Asset class
+        means: "The regulatory asset class: interest rate, FX, credit, equity or commodity."
+      HEDGING_SETS.HEDGING_SET:
+        term: Hedging set
+        means: "The group of trades within an asset class that can offset one another, for example by currency for interest rates."
+      HEDGING_SETS.EFFECTIVE_NOTIONAL:
+        term: Effective notional
+        means: "The hedging set's notional after supervisory delta and maturity adjustments and netting inside the set."
+        unit: USD
+        sign: "Positive is net long, negative net short."
+      HEDGING_SETS.SF:
+        term: Supervisory factor
+        means: The regulatory percentage applied to the effective notional to get the add-on.
+        unit: "% of effective notional"
 intro:
   refresh: tools/generate_data.py
   sources:

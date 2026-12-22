@@ -15,6 +15,7 @@ routes:
   - {id: ccrns, path: "/sa_ccr_py/saccr-netting-sets/{id}", sutra: sa_ccr_py/saccr-netting-sets, function: CCRNS, title: SA-CCR netting sets}
   - {id: ccrtr, path: "/sa_ccr_py/saccr-trades/{id}", sutra: sa_ccr_py/saccr-trades, function: CCRTR, title: SA-CCR trades}
   - {id: saccr, path: "/sa_ccr_py/saccr-ead/{id}", sutra: sa_ccr_py/saccr-ead, function: SACCR, title: SA-CCR exposure at default}
+  - {id: ccrsup, path: "/sa_ccr_py/sa-ccr/{id}", sutra: sa_ccr_py/sa-ccr, function: CCRSUP, title: SA-CCR figures supplied}
 menus:
   - {menu: sa_ccr_py, label: SA-CCR, route: capital, icon: shield, desc: "The SA-CCR exposure at default: the total with RC and PFE, the add-ons by asset class, the largest netting sets; one netting set step by step with each formula and its OSFI paragraph; a playground of 1 to 50 trades recomputed on the server; and the files."}
   - menu: sa_ccr_py
@@ -38,6 +39,13 @@ menus:
       id: SACCR-20261218-TOTAL
     icon: shield
     desc: "The SA-CCR exposure at default of one business date under OSFI CAR Chapter 7: the total, each counterparty, each netting set (RC, add-on, multiplier, PFE, EAD) and each asset class and hedging set's add-on."
+  - menu: sa_ccr_py
+    label: SA-CCR figures supplied
+    route: ccrsup
+    params:
+      id: SACCR-NS-0003
+    icon: shield
+    desc: "The bank's own SA-CCR figures of a netting set (replacement cost, add-ons by asset class, multiplier, EAD and RWA), as another engine computed them: read, never recomputed; the SA-CCR page sets them beside this module's."
 home:
   cards:
     - {title: SA-CCR, route: capital, cmd: CCRPLAY}

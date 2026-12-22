@@ -15,7 +15,7 @@ menus:
   views: [terminal, search, forms, functions, datamap, data, reports]
   help: [help-centre, knowledge, about]
   footer: [help, about, release-notes]
-  placeholder: "SACCR <id>, CCRNS <id>, CCRTR <id>  then <GO>"
+  placeholder: "SACCR <id>, CCRNS <id>, CCRTR <id>, CCRSUP <id>  then <GO>"
 home:
   home: sa_ccr_py
   sections:

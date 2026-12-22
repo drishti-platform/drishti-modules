@@ -40,7 +40,7 @@ classification are supplied.
 >
 > - the maths (standard library only) and the parameter file, with an OSFI paragraph on every value;
 > - the engine with six outputs;
-> - the three kinds with contracts and Sutras;
+> - the three kinds with contracts and Sutras, and the bank's own supplied SA-CCR figures (`sa-ccr`) beside the module's;
 > - the page (Capital, Playground, Explain, Files);
 > - the seeded sample data, the command line, and the guide, data guide and tutorial;
 > - the scale behind Banking's exposure what-if and pre-deal proxy.
@@ -62,17 +62,23 @@ The engine's other outputs are:
 
 ## Data structures
 
-Two input kinds are supplied by the site. One kind is written by the engine. Every field, its type, unit and validation, and the refusal
-code of each problem are in `docs/DATA_GUIDE.md`.
+Two input kinds are supplied by the site. One kind is written by the engine. A fourth, optional, holds the bank's own SA-CCR figures when a
+site supplies them. Every field, its type, unit and validation, and the refusal code of each problem are in `docs/DATA_GUIDE.md`.
 
 | Kind | Word | Key | Grain | Main fields |
 |---|---|---|---|---|
 | `saccr-netting-sets` | `CCRNS` | `NETTING_SET_ID` | one netting set a day | `COUNTERPARTY_ID`, `MARGINED`, `CLEARED`, `THRESHOLD`, `MTA`, `NICA`, `VM_HELD`, `MPOR_DAYS`, `MARGIN_FREQUENCY_DAYS`, `DISPUTES`, `ILLIQUID_COLLATERAL` |
 | `saccr-trades` | `CCRTR` | `TRADE_ID` | one trade a day | `NETTING_SET_ID`, `COUNTERPARTY_ID`, `ASSET_CLASS`, `HEDGING_SET`, `SUBCLASS`, `REFERENCE`, `IS_INDEX`, `TRANSACTION_TYPE`, `DIRECTION`, `NOTIONAL`, `START_YEARS`, `END_YEARS`, `MATURITY_YEARS`, `EXERCISE_YEARS`, `OPTION_TYPE`, `BOUGHT_SOLD`, `STRIKE`, `UNDERLYING_PRICE`, `SHIFT`, `ATTACHMENT`, `DETACHMENT`, `MTM` |
 | `saccr-ead` | `SACCR` | `ROW_ID` | one row per level a day | `LEVEL` (TOTAL, ASSET_CLASS, COUNTERPARTY, NETTING_SET, HEDGING_SET), `RC`, `ADDON`, `MULTIPLIER`, `PFE`, `EAD`, `EAD_UNMARGINED`, `CAPPED`, `MPOR`, `PARAMS_VERSION` |
+| `sa-ccr` | `CCRSUP` | `CALC_ID` | one supplied calculation of a netting set a day | `NETTING_SET`, `REPLACEMENT_COST`, `ADD_ON`, `MULTIPLIER`, `EAD`, `RWA`, `ADD_ONS`, `HEDGING_SETS`, `ALPHA` |
 
 Amounts are in the reporting currency; times are in years from the business date. The BI table `saccr_ead`, with the pivot preset `SACCRB`,
 reads the output.
+
+`SACCR` is this module's word alone: the SA-CCR page of a netting set shows the module's figure and, when the bank supplies its own figure
+for that netting set, the supplied one and the difference. The supplied figures (`sa-ccr`) were Banking's kind; they moved here with their
+contract. Their table is unchanged, `credit.sa-ccr` of the lake `demo` (`<data folder>/delta/demo/credit/sa-ccr`), so a site's figures load
+the same way and read the same; `CCRSUP <id>` opens one.
 
 ## The page
 
@@ -106,7 +112,8 @@ Sutras, the page and the sample data. It needs no Java, no pom and no Maven step
    ```
    `DRISHTI_MODULES_HOME` names the folder that holds the modules (`<drishti-modules>/modules`, not the repository root), and a folder
    outside the framework is read only when a settings file is named.
-   Your own data goes in the same two input kinds (the data guide).
+   Your own data goes in the same two input kinds (the data guide). The sample's supplied figures load into the lake `demo`, where a site's
+   own have always gone: `python tools/drishti.py sa_ccr_py build --lake <data folder>/delta/demo --only sa-ccr`.
 
 **Pins and certificate.** The module needs a server whose kernel API is 1.1 or later and below 2 (`kernel: ">=1.1 <2.0"` in
 `module.yaml`). It is built against the SDK named in `sdk.pin`. The server hosts the engine the package names, checked against the digest of
@@ -135,7 +142,7 @@ proves each cell of the access grid for SA-CCR.
 
 | Surface | What |
 |---|---|
-| Command-bar words | `CCRPLAY`, `CCRNS`, `CCRTR`, `SACCR` |
+| Command-bar words | `CCRPLAY`, `CCRNS`, `CCRTR`, `SACCR`, `CCRSUP` |
 | Pivot words | `SACCRB` |
 | CLI group | `python tools/drishti.py sa_ccr_py <command>`: `kinds`, `lookup`, `build`, `verify` |
 | API | `POST /m/sa_ccr_py/api/sa-ccr/output` |
@@ -173,6 +180,9 @@ day, for 2026-12-16 to 2026-12-18.
 - Collateral is supplied after haircuts; the supervisory haircuts are not applied.
 - The trades' SA-CCR classification is supplied, not mapped from product types.
 - The EAD is the answer; risk weights and RWA belong to the bank's capital engine.
+- The supplied figures are compared on EAD, replacement cost and add-on for the same netting set id only; the module does not map another
+  system's netting set ids to its own.
+- Supplied ids must begin `SACCR-` and a letter: an id with a digit after `SACCR-` is taken for one of the module's computed rows.
 - The Playground holds at most 50 trades.
 - Each input table must hold every column of its kind; an optional column may be empty on a row (the data guide).
 
@@ -186,4 +196,4 @@ day, for 2026-12-16 to 2026-12-18.
 
 | Version | What changed |
 |---|---|
-| 0.1.0 | First version: the EAD of every netting set under OSFI CAR Chapter 7 (RC margined and unmargined, the multiplier, the add-ons of the five asset classes, the cap at the unmargined EAD); the parameter file with every paragraph; the page (Capital, Playground, Explain, Files); the engine `sa-ccr` with no Java; the command line; the sample data; the scale behind Banking's exposure what-if and pre-deal proxy. |
+| 0.1.0 | First version: the EAD of every netting set under OSFI CAR Chapter 7 (RC margined and unmargined, the multiplier, the add-ons of the five asset classes, the cap at the unmargined EAD); the parameter file with every paragraph; the page (Capital, Playground, Explain, Files); the engine `sa-ccr` with no Java; the command line; the sample data; the scale behind Banking's exposure what-if and pre-deal proxy. The word `SACCR` and the supplied figures (`sa-ccr`, its contract, word `CCRSUP`) are this module's: the SA-CCR page sets a supplied figure beside the module's, with the difference. |

@@ -313,6 +313,32 @@ the what-if answers in words that it needs the module, and the exact method (pat
   subclass: {CREDIT: BBB, EQUITY: single, COMMODITY: OTHER}
 ```
 
+## Step 10. Set the bank's own figure beside the module's
+
+A bank often has its own SA-CCR engine. Its figures are the kind `sa-ccr` (word `CCRSUP`), loaded into the table they have always used,
+`credit.sa-ccr` of the lake `demo`. The module's sample holds them for twelve netting sets of 2026-12-18.
+
+**Command line.** Load the sample's supplied figures, then read one:
+
+```bash
+python tools/drishti.py sa_ccr_py build --lake <data folder>/delta/demo --only sa-ccr
+python tools/drishti.py sa_ccr_py lookup sa-ccr SACCR-NS-0003
+```
+
+`build` prints `sa-ccr 2026-12-18`. A site's own file loads the same way as before the module owned the kind (the data guide gives the
+`lake build` line).
+
+**Console.** Type `SACCR SACCR-20261218-NS-NS-0003`: the netting set's row of the day's EAD. Under its figures, the panel "Supplied by the
+bank: the same netting set" shows the supplied record `SACCR-NS-0003`, its EAD, the module's EAD and the difference. NS-0001 and NS-0002 show
+a difference of 0; the other ten differ by up to 3 %. Type `CCRSUP SACCR-NS-0003` for the supplied record itself: its add-on by asset class
+and the check alpha × (RC + multiplier × add-on).
+
+**YAML.** One supplied record (every field is in the data guide):
+
+```json
+{"CALC_ID":"SACCR-NS-0003","REPLACEMENT_COST":0,"ADD_ON":224026,"MULTIPLIER":0.7968,"EAD":249916,"RWA":249916,"ADD_ONS":[{"ASSET_CLASS":"Foreign exchange","ADD_ON":224026}],"HEDGING_SETS":[],"NETTING_SET":"NS-0003","ALPHA":1.4,"business_date":"2026-12-18","source":"bank's own SA-CCR engine (synthetic sample)"}
+```
+
 ## Where next
 
 - `docs/GUIDE.md`: every step with its formula, parameter and paragraph, and a worked example per asset class.

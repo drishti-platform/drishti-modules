@@ -16,6 +16,7 @@ functions:
   - {word: CCRNS, about: "SA-CCR netting sets", opens: "kind:saccr-netting-sets"}
   - {word: CCRTR, about: "SA-CCR trades", opens: "kind:saccr-trades"}
   - {word: SACCR, about: "SA-CCR exposure at default", opens: "kind:saccr-ead"}
+  - {word: CCRSUP, about: "SA-CCR figures supplied", opens: "kind:sa-ccr"}
 pivot-words: [SACCRB]
 cli: {group: sa_ccr_py, file: "cli/sa_ccr_py_cli.py", commands: [kinds, lookup, build, verify]}
 api:

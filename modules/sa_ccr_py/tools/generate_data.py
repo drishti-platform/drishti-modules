@@ -10,6 +10,10 @@
 trades of every asset class and transaction type, then for each of three business dates the book a day older and re-marked, and the EAD
 computed from it by the module's own engine. The same seed gives the same bytes. The figures are invented; nothing here is a bank's position.
 
+It also writes the bank's own SA-CCR figures for twelve netting sets of the last date (the kind ``sa-ccr``, the table ``credit.sa-ccr`` of
+the lake ``demo``): the module's figures moved by up to 3 % either way, as another engine's would be, so that the SA-CCR page shows a
+difference beside the module's figure.
+
     python modules/sa_ccr_py/tools/generate_data.py [--seed 13] [--days 2026-12-16,2026-12-17,2026-12-18]
 """
 from __future__ import annotations
@@ -37,6 +41,25 @@ COMMODITIES = [("ENERGY", "OIL_GAS", "Crude oil"), ("ENERGY", "OIL_GAS", "Natura
                ("METALS", "METALS", "Gold"), ("METALS", "METALS", "Copper"), ("AGRICULTURAL", "AGRICULTURAL", "Wheat"),
                ("AGRICULTURAL", "AGRICULTURAL", "Corn"), ("OTHER", "OTHER", "Freight")]
 SOURCE = "sa_ccr_py synthetic sample (seed {seed})"
+CLASS_NAMES = {"IR": "Interest rate", "FX": "Foreign exchange", "CREDIT": "Credit", "EQUITY": "Equity", "COMMODITY": "Commodity"}
+CURRENCIES = {"AUD", "CAD", "CHF", "EUR", "GBP", "JPY", "USD"}      # the hedging sets the supplied kind's contract lists
+
+
+def supplied(ead: list[dict], rnd: random.Random, day: str, src: str, count: int = 12) -> list[dict]:
+    """The bank's own SA-CCR figures (kind sa-ccr) for the first ``count`` netting sets: each moved by up to 3 % from the module's, two left equal."""
+    out = []
+    for i, ns in enumerate([r for r in ead if r["LEVEL"] == "NETTING_SET"][:count]):
+        f = 1.0 if i < 2 else 1 + rnd.uniform(-0.03, 0.03)
+        mine = [r for r in ead if r.get("NETTING_SET_ID") == ns["NETTING_SET_ID"]]
+        ead_s = round(ns["EAD"] * f)
+        out.append({"CALC_ID": f"SACCR-{ns['NETTING_SET_ID']}", "REPLACEMENT_COST": round(ns["RC"] * f), "ADD_ON": round(ns["ADDON"] * f),
+                    "MULTIPLIER": round(ns["MULTIPLIER"], 4), "EAD": ead_s, "RWA": ead_s,           # a 100 % risk weight
+                    "ADD_ONS": [{"ASSET_CLASS": CLASS_NAMES[r["ASSET_CLASS"]], "ADD_ON": round(r["ADDON"] * f)} for r in mine if r["LEVEL"] == "ASSET_CLASS"],
+                    "HEDGING_SETS": [{"ASSET_CLASS": CLASS_NAMES[r["ASSET_CLASS"]], "HEDGING_SET": r["HEDGING_SET"], "EFFECTIVE_NOTIONAL": round(r["EFFECTIVE_NOTIONAL"]),
+                                      "SF": round(r["ADDON"] / abs(r["EFFECTIVE_NOTIONAL"]), 6)}
+                                     for r in mine if r["LEVEL"] == "HEDGING_SET" and r["HEDGING_SET"] in CURRENCIES and r["EFFECTIVE_NOTIONAL"]],
+                    "NETTING_SET": ns["NETTING_SET_ID"], "ALPHA": 1.4, "business_date": day, "source": src})
+    return out
 
 
 def write_jsonl(path: Path, rows: list[dict]) -> None:
@@ -165,6 +188,7 @@ def main(argv=None) -> int:
             book.append(trade(rnd, n, s))
     dest = MODULE / "data" / "testdata" / "sa_ccr_py"
     shutil.rmtree(dest, ignore_errors=True)
+    bank = dest / "sa-ccr"                                              # the bank's own figures, loaded into credit.sa-ccr of the lake demo
     days = a.days.split(",")
     first = date.fromisoformat(days[0])
     src = SOURCE.format(seed=a.seed)
@@ -178,6 +202,9 @@ def main(argv=None) -> int:
             total += len(rows)
             print(f"{d} {kind:18} {len(rows):5} rows")
         print(f"{d} EAD {ead[0]['EAD']:,.0f} over {ead[0]['NETTING_SETS']} netting sets")
+    mine = supplied(ead, random.Random(f"{a.seed}-supplied"), days[-1], "bank's own SA-CCR engine (synthetic sample)")
+    write_jsonl(bank / f"sa-ccr.{days[-1]}.jsonl.gz", mine)
+    print(f"{days[-1]} sa-ccr (supplied)  {len(mine):5} rows")
     print(f"{total} rows in all")
     return 0
 

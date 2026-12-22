@@ -23,12 +23,12 @@ SRC = "Supplied by the bank's trade and collateral systems (inputs) or computed 
 
 
 def kind(label, desc, grain, idp, ex_id, ex_text, strip, form, badge, see, mnemonic, id_field, key, promote, enums=None, ranges=None, links=None,
-         due="daily, after the trades and margin terms of the business day are loaded", name_field=None, examples=None, review=None):
+         due="daily, after the trades and margin terms of the business day are loaded", name_field=None, examples=None, review=None, panels=None):
     return {"label": label, "description": desc, "grain": grain, "id_pattern": [idp], "example_id": ex_id, "example_text": ex_text, "strip": strip, "form": form,
             "badge": badge, "see_also": see, "enums": enums or {}, "ranges": ranges or {}, "links": links or {}, "due": due, "name_field": name_field,
             "examples": examples or {}, "review": review or [], "source": SRC, "dated_by": "business_date", "frequency": "daily", "retention": 400,
             "mnemonic": mnemonic, "id_field": id_field, "key": key, "promote": promote, "patterns": {id_field: idp},
-            "mode": "snapshot"}                   # one row a key a business day (a day replaced whole): the lake reads it as columns, which the engine needs
+            "mode": "snapshot", **({"panels": panels} if panels else {})}                   # one row a key a business day (a day replaced whole): the lake reads it as columns, which the engine needs
 
 
 CLASSES = ["IR", "FX", "CREDIT", "EQUITY", "COMMODITY"]
@@ -65,7 +65,7 @@ K = {
         due="daily, supplied by the trade and valuation systems", review=["supplied, never priced here: the MTM and the option inputs are the bank's"]),
     "saccr-ead": kind(
         "SA-CCR exposure at default", "The SA-CCR exposure at default of one business date under OSFI CAR Chapter 7: the total, each counterparty, each netting set (RC, add-on, multiplier, PFE, EAD) and each asset class and hedging set's add-on.",
-        "One row per total, counterparty, netting set, asset class and hedging set.", "^SACCR-", "SACCR-20261218-TOTAL", "The SA-CCR EAD of 18 December",
+        "One row per total, counterparty, netting set, asset class and hedging set.", "^SACCR-[0-9]", "SACCR-20261218-TOTAL", "The SA-CCR EAD of 18 December",
         [("Level", "LEVEL", None), ("Counterparty", "COUNTERPARTY_ID", None), ("Netting set", "NETTING_SET_ID", None), ("RC", "RC", "amount0"),
          ("PFE", "PFE", "amount0"), ("EAD", "EAD", "amount0")],
         [("ROW_ID", "Row id", "id", "Identity"), ("LEVEL", "Level", "enum", "Identity"), ("RC", "Replacement cost", "number", "Amount"),
@@ -75,7 +75,28 @@ K = {
          "MULTIPLIER", "PFE", "EAD", "EAD_UNMARGINED", "CAPPED", "MPOR", "NETTING_SETS", "TRADES"],
         enums={"LEVEL": ["TOTAL", "COUNTERPARTY", "NETTING_SET", "ASSET_CLASS", "HEDGING_SET"], "ASSET_CLASS": CLASSES},
         links={"NETTING_SET_ID": "saccr-netting-sets"}, name_field="LEVEL", examples={"ROW_ID": "SACCR-20261218-TOTAL", "LEVEL": "TOTAL"},
-        review=["the parameters are OSFI CAR Chapter 7 (saccr-parameters.yaml); securities financing and the CCP default fund are not in this module"]),
+        review=["the parameters are OSFI CAR Chapter 7 (saccr-parameters.yaml); securities financing and the CCP default fund are not in this module"],
+        # the bank's own figure for the same netting set, when one is supplied (kind sa-ccr): beside this module's, with the difference
+        panels=[{"id": "supplied", "kind": "table", "title": "Supplied by the bank: the same netting set",
+                 "source": {"kind": "sa-ccr", "where": "@.NETTING_SET == $.NETTING_SET_ID", "limit": 5}, "rows": "$src",
+                 "empty": "No SA-CCR figure supplied for this netting set",
+                 "columns": [{"label": "Supplied figure", "bind": "@.CALC_ID", "link": True},
+                             {"label": "EAD supplied", "bind": "@.EAD", "fmt": "amount0"},
+                             {"label": "EAD here", "bind": "$.EAD", "fmt": "amount0"},
+                             {"label": "Difference (supplied − here)", "bind": "@.EAD - $.EAD", "fmt": "signed0", "tone": "sign"},
+                             {"label": "RC supplied", "bind": "@.REPLACEMENT_COST", "fmt": "amount0"},
+                             {"label": "Add-on supplied", "bind": "@.ADD_ON", "fmt": "amount0"}]}]),
+    # the bank's own SA-CCR figures, supplied: the kind and its contract came from Banking whole (its contract and Sutra are owned by people and
+    # kept as they are); the table keeps its folder, credit.sa-ccr of the lake demo, so a site's figures load and read as before
+    "sa-ccr": {**kind(
+        "SA-CCR figures supplied", "The bank's own SA-CCR figures of a netting set (replacement cost, add-ons by asset class, multiplier, EAD and RWA), as another engine computed them: read, never recomputed; the SA-CCR page sets them beside this module's.",
+        "One row per netting set's calculation and business date, keyed by CALC_ID.", "^SACCR-[A-Z]", "SACCR-NS-0003", "The bank's own SA-CCR figures of netting set NS-0003",
+        [("RC", "REPLACEMENT_COST", "amount0"), ("Add-on", "ADD_ON", "amount0"), ("EAD", "EAD", "amount0"), ("RWA", "RWA", "amount0")],
+        [("CALC_ID", "Calc id", "id", "Identity"), ("NETTING_SET", "Netting set", "id", "Identity"), ("EAD", "EAD", "number", "Amount")],
+        "fmt($.EAD, 'amount0') + ' EAD supplied ' + $.NETTING_SET", ["saccr-ead", "saccr-netting-sets"], "CCRSUP", "CALC_ID", ["CALC_ID"],
+        ["NETTING_SET", "REPLACEMENT_COST", "ADD_ON", "MULTIPLIER", "EAD", "RWA"], links={"SACCR": "sa-ccr"},          # a netting set record's SACCR field (a site's own) opens the supplied figure
+        name_field="NETTING_SET", due="daily, supplied by the bank's own SA-CCR engine"),
+        "owned": True, "table": {"lake": "demo", "domain": "credit", "connector": "sa_ccr_py_supplied"}},
 }
 
 S = {
@@ -84,7 +105,7 @@ S = {
     "about": "SA-CCR exposure at default per netting set under OSFI CAR Chapter 7 (replacement cost, PFE multiplier, add-ons by asset class, collateral and margin) from supplied trades; also the supervisory factor of the exposure what-if and pre-deal proxy",
     "home_about": "The SA-CCR exposure at default of every netting set from the trades and margin terms loaded, with freshness and what needs you",
     "lens_title": "Drishti SA-CCR", "lens_about": "Counterparty credit exposure at default under SA-CCR: each figure with its formula, its parameters and the OSFI paragraph",
-    "placeholder": "SACCR <id>, CCRNS <id>, CCRTR <id>  then <GO>", "stale_days": 2,
+    "placeholder": "SACCR <id>, CCRNS <id>, CCRTR <id>, CCRSUP <id>  then <GO>", "stale_days": 2,
     "requires": {},
     "refresh_scripts": ["generate_data.py"],
     "sources": [("Bank trade, valuation and collateral systems", "Supplied by the site; the module never prices", False, "the two input kinds"),
@@ -127,6 +148,49 @@ S = {
                  ("NICA", "Net independent collateral amount: the collateral held that does not move with the value of the trades, minus that posted.", [], "CCRNS"),
                  ("MPOR", "Margin period of risk: the business days between the last margin exchange and the close-out; floors of 10, 5 or 20 days.", ["margin period of risk"], "CCRNS")],
     "kinds": K,
+    # the About text and glossary of the supplied figures' page (its explain), as Banking gave them when the kind was Banking's
+    "about_kinds": {'sa-ccr': {'title': 'SA-CCR figures supplied',
+                'about': "The bank's own SA-CCR exposure at default of ${$.NETTING_SET} is ${fmt($.EAD, 'compact')} USD: replacement cost "
+                         "${fmt($.REPLACEMENT_COST, 'compact')} plus an add-on of ${fmt($.ADD_ON, 'compact')} scaled by a multiplier of "
+                         "${fmt($.MULTIPLIER, 'price2')}; its risk-weighted assets are ${fmt($.RWA, 'compact')}.",
+                'glossary': {'ALPHA': {'term': 'Alpha',
+                                       'means': 'The supervisory multiplier applied to the replacement cost plus the potential future exposure; 1.4 '
+                                                'under SA-CCR.'},
+                             'ADD_ONS': {'term': 'Add-ons by asset class',
+                                         'means': 'The potential future exposure add-on of each asset class, before the multiplier and the aggregation '
+                                                  'into the netting set add-on.'},
+                             'REPLACEMENT_COST': {'term': 'Replacement cost',
+                                                  'means': 'The loss if the counterparty defaulted today and the trades were replaced at current market '
+                                                           'value, less collateral; never below zero.',
+                                                  'unit': 'USD'},
+                             'ADD_ON': {'term': 'Aggregate add-on',
+                                        'means': 'The potential increase in exposure over the next year, built from the add-ons of each asset class with '
+                                                 'supervisory factors and correlations.',
+                                        'unit': 'USD'},
+                             'MULTIPLIER': {'term': 'PFE multiplier',
+                                            'means': 'A factor between 5% and 1 that reduces the add-on when the netting set is over-collateralised or '
+                                                     'its value is negative.',
+                                            'unit': 'factor'},
+                             'EAD': {'term': 'Exposure at default',
+                                     'means': 'The SA-CCR exposure: 1.4 times the replacement cost plus the potential future exposure, where the '
+                                              'potential future exposure is the multiplier times the add-on.',
+                                     'unit': 'USD'},
+                             'RWA': {'term': 'Risk-weighted assets',
+                                     'means': 'The exposure at default multiplied by the risk weight of the counterparty. Capital is a percentage of it.',
+                                     'unit': 'USD'},
+                             'HEDGING_SETS.ASSET_CLASS': {'term': 'Asset class',
+                                                          'means': 'The regulatory asset class: interest rate, FX, credit, equity or commodity.'},
+                             'HEDGING_SETS.HEDGING_SET': {'term': 'Hedging set',
+                                                          'means': 'The group of trades within an asset class that can offset one another, for example '
+                                                                   'by currency for interest rates.'},
+                             'HEDGING_SETS.EFFECTIVE_NOTIONAL': {'term': 'Effective notional',
+                                                                 'means': "The hedging set's notional after supervisory delta and maturity adjustments "
+                                                                          'and netting inside the set.',
+                                                                 'unit': 'USD',
+                                                                 'sign': 'Positive is net long, negative net short.'},
+                             'HEDGING_SETS.SF': {'term': 'Supervisory factor',
+                                                 'means': 'The regulatory percentage applied to the effective notional to get the add-on.',
+                                                 'unit': '% of effective notional'}}}},
     # the SA-CCR page: tabs Capital, Playground, Explain, Files; its numbers are the engine's outputs (saccr-ead from the lake, saccr-playground,
     # saccr-explain); the console reaches the engine through the module's API proxy (prefix engines)
     "pages": [{"id": "capital", "path": "/capital", "page": "sa_ccr_py_saccr.html", "word": "CCRPLAY", "title": "SA-CCR", "icon": "shield",

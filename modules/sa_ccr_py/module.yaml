@@ -27,7 +27,7 @@ elements: ">=4.0 <5"
 landing: "home:sa_ccr_py"
 provides:
   kinds:
-    sa_ccr_py: [saccr-netting-sets, saccr-trades, saccr-ead]
+    sa_ccr_py: [saccr-netting-sets, saccr-trades, saccr-ead, sa-ccr]
 packs:
   folder: packs
   list: [sa_ccr_py]
@@ -41,6 +41,7 @@ functions:
   - {word: CCRNS}
   - {word: CCRTR}
   - {word: SACCR}
+  - {word: CCRSUP}
 python:
   version: "3.11"
   path: [python]

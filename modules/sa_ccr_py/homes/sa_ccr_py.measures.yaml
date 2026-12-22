@@ -27,4 +27,5 @@ mnemonics:
   - {mnemonic: CCRNS, about: SA-CCR netting sets}
   - {mnemonic: CCRTR, about: SA-CCR trades}
   - {mnemonic: SACCR, about: SA-CCR exposure at default}
+  - {mnemonic: CCRSUP, about: SA-CCR figures supplied}
   - {mnemonic: LOADS, about: Data loads and their state}

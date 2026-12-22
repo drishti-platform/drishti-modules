@@ -13,7 +13,7 @@ version: "0.1.0"
 code: SACR
 title: SA-CCR
 description: "SA-CCR exposure at default per netting set under OSFI CAR Chapter 7 (replacement cost, PFE multiplier, add-ons by asset class, collateral and margin) from supplied trades; also the supervisory factor of the exposure what-if and pre-deal proxy"
-kinds: [saccr-netting-sets, saccr-trades, saccr-ead]
+kinds: [saccr-netting-sets, saccr-trades, saccr-ead, sa-ccr]
 sutras: sutras
 mnemonics:
   CCRNS:
@@ -25,19 +25,27 @@ mnemonics:
   SACCR:
     kind: saccr-ead
     label: SA-CCR exposure at default
+  CCRSUP:
+    kind: sa-ccr
+    label: SA-CCR figures supplied
 graph:
   id-patterns:
     - {pattern: ^NS-, kind: saccr-netting-sets}
     - {pattern: ^TRD-, kind: saccr-trades}
-    - {pattern: ^SACCR-, kind: saccr-ead}
+    - {pattern: "^SACCR-[0-9]", kind: saccr-ead}
+    - {pattern: "^SACCR-[A-Z]", kind: sa-ccr}
   fields:
     NETTING_SET_ID:
       kind: saccr-netting-sets
       label: Netting set id
+    SACCR:
+      kind: sa-ccr
+      label: Saccr
   badges:
     saccr-netting-sets: "'Counterparty ' + $.COUNTERPARTY_ID"
     saccr-trades: "$.ASSET_CLASS + ' ' + fmt($.NOTIONAL, 'amount0') + ' ' + $.NETTING_SET_ID"
     saccr-ead: "fmt($.EAD, 'amount0') + ' EAD ' + $.LEVEL"
+    sa-ccr: "fmt($.EAD, 'amount0') + ' EAD supplied ' + $.NETTING_SET"
 connectors:
   sa_ccr_py_store:
     plugin: delta
@@ -56,6 +64,16 @@ connectors:
       mode.saccr-netting-sets: snapshot
       mode.saccr-trades: snapshot
       mode.saccr-ead: snapshot
+  sa_ccr_py_supplied:
+    plugin: delta
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds: [sa-ccr]
+    settings:
+      layout:
+        sa-ccr:
+          search: true
+      lake: demo
+      lake-tables: credit.sa-ccr
 lake:
   tables:
     sa_ccr_py.saccr-netting-sets:
@@ -125,10 +143,12 @@ lake:
         - NETTING_SETS
         - TRADES
       retention: 400
+    credit.sa-ccr: null
 routes:
   saccr-netting-sets: sa_ccr_py_store
   saccr-trades: sa_ccr_py_store
   saccr-ead: sa_ccr_py_store
+  sa-ccr: sa_ccr_py_supplied
 form:
   saccr-netting-sets:
     - {path: NETTING_SET_ID, label: Netting set, type: id, group: Identity}
@@ -149,8 +169,13 @@ form:
     - {path: RC, label: Replacement cost, type: number, group: Amount}
     - {path: ADDON, label: Add-on, type: number, group: Amount}
     - {path: EAD, label: EAD, type: number, group: Amount}
+  sa-ccr:
+    - {path: CALC_ID, label: Calc id, type: id, group: Identity}
+    - {path: NETTING_SET, label: Netting set, type: id, group: Identity}
+    - {path: EAD, label: EAD, type: number, group: Amount}
 console:
   examples:
     - [CCRNS NS-0001, Netting set NS-0001 with its margin terms]
     - [CCRTR TRD-00001, An interest rate swap of netting set NS-0001]
     - [SACCR SACCR-20261218-TOTAL, The SA-CCR EAD of 18 December]
+    - [CCRSUP SACCR-NS-0003, "The bank's own SA-CCR figures of netting set NS-0003"]

@@ -12,10 +12,12 @@
 
 The SA-CCR module computes the exposure at default (EAD) of every netting set under OSFI CAR Chapter 7, section 7.1.7, with the Basel
 Framework CRE52 as reference. It reads two **supplied** kinds, the trades and the netting sets' margin terms, and writes one **computed** kind, the
-EAD. Drishti never prices: the mark-to-market, the option inputs and the collateral are the bank's. General rules (JSONL, then Delta, then
+EAD. It also reads the bank's own SA-CCR figures when a site supplies them (`sa-ccr`), to set them beside its own. Drishti never prices:
+the mark-to-market, the option inputs and the collateral are the bank's. General rules (JSONL, then Delta, then
 connector; `business_date`; as-of; contract attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
-**Domain folder:** `sa_ccr_py`. **Lake tables:** `sa_ccr_py.saccr-trades`, `sa_ccr_py.saccr-netting-sets`, `sa_ccr_py.saccr-ead`.
+**Domain folder:** `sa_ccr_py`. **Lake tables:** `sa_ccr_py.saccr-trades`, `sa_ccr_py.saccr-netting-sets`, `sa_ccr_py.saccr-ead`, and
+`credit.sa-ccr` of the lake `demo` for the supplied figures (that table keeps its folder, `<data folder>/delta/demo/credit/sa-ccr`).
 Presence: R required, O optional. System columns on every table: `business_date`, `source` and `loaded_at`. Times are in **years from the
 business date** (convert a trade's dates before loading: days / 365). Amounts are in the netting set's reporting currency.
 
@@ -71,7 +73,7 @@ does this), or add the column to the table.
 | MTM | amount | R | the trade's mark-to-market, signed, from the bank's valuation |
 | REPORTING_CCY | code | O | the currency of the amounts |
 
-## saccr-ead (key ROW_ID; id `SACCR-`; one row per total, counterparty, netting set, asset class and hedging set)
+## saccr-ead (key ROW_ID; id `SACCR-` and a digit; one row per total, counterparty, netting set, asset class and hedging set)
 
 | Column | Type | Presence | Meaning |
 |---|---|---|---|
@@ -99,6 +101,38 @@ does this), or add the column to the table.
 | NETTING_SETS | integer | O | how many netting sets the row covers |
 | TRADES | integer | O | how many trades the row covers |
 | PARAMS_VERSION | integer | R | the version of `saccr-parameters.yaml` the figures used |
+
+## sa-ccr (key CALC_ID; id `SACCR-` and a letter; one row per netting set's calculation and business date)
+
+The bank's own SA-CCR figures, computed by another engine and supplied: the module reads them and never recomputes them. Their table is
+`credit.sa-ccr` of the lake `demo`, where a site has always loaded them (with Banking, before this module owned the kind): they load the same
+way, into the same table, and the same records read the same. The word is `CCRSUP`; the SA-CCR page (`SACCR`) of a netting set shows the
+supplied figure of that set beside its own, with the difference. The contract (`packs/sa_ccr_py/contracts/sa-ccr.contract.yaml`) is
+written by people and kept as it is.
+
+| Column | Type | Presence | Meaning |
+|---|---|---|---|
+| CALC_ID | id | R | the record's id, `SACCR-` and a letter (`SACCR-NS-0003`); ids with a digit after `SACCR-` are this module's computed rows |
+| REPLACEMENT_COST | amount (USD) | R | the loss if the counterparty defaulted today and the trades were replaced, less collateral; never below zero |
+| ADD_ON | amount (USD) | R | the aggregate add-on: the potential increase in exposure over the next year, from each asset class's add-on |
+| MULTIPLIER | rate | R | the PFE multiplier, between 5 % and 1 |
+| EAD | amount (USD) | R | the exposure at default: alpha × (replacement cost + multiplier × add-on) |
+| RWA | amount (USD) | R | the risk-weighted assets of the EAD |
+| ADD_ONS | record list | R | the add-on of each asset class: `ASSET_CLASS` (`Interest rate`, `Foreign exchange`, `Credit`, `Equity`, `Commodity`) and `ADD_ON` |
+| HEDGING_SETS | record list | R | each hedging set: `ASSET_CLASS`, `HEDGING_SET` (a currency), `EFFECTIVE_NOTIONAL` and `SF` (the supervisory factor) |
+| NETTING_SET | id | R | the netting set the figures are for (`NS-…`), the same id as in `saccr-netting-sets` |
+| ALPHA | rate | R | the alpha used, 1.4 |
+
+A netting set record of another module that names a supplied figure in a field `SACCR` links to it.
+
+Load a site's figures as before, one file per business date, into the lake `demo`:
+
+```
+python tools/drishti.py lake build --from sa-ccr.2026-12-18.jsonl.gz --lake demo --domain credit --kind sa-ccr --table sa-ccr --key CALC_ID --as-of 2026-12-18 --mode overwrite-dates
+```
+
+The module's sample (twelve netting sets of its own book on 2026-12-18, each figure moved by up to 3 % from the module's own, two left equal)
+is in `data/testdata/sa_ccr_py/sa-ccr` and loads into `credit.sa-ccr` with `python tools/drishti.py sa_ccr_py build --lake <data folder>/delta/demo --only sa-ccr`.
 
 ## Validation and the codes of refusals
 
@@ -135,6 +169,7 @@ A parameter file that is incomplete, cites no paragraph, or holds an unknown ent
 
 ```json
 {"NETTING_SET_ID":"NS-0001","business_date":"2026-12-18","COUNTERPARTY_ID":"CP-001","MARGINED":true,"CLEARED":false,"THRESHOLD":0.0,"MTA":250000.0,"NICA":1000000.0,"VM_HELD":-150000.0,"MPOR_DAYS":0.0,"MARGIN_FREQUENCY_DAYS":1.0,"DISPUTES":0,"ILLIQUID_COLLATERAL":false,"REPORTING_CCY":"CAD"}
+{"CALC_ID":"SACCR-NS-0003","REPLACEMENT_COST":0,"ADD_ON":224026,"MULTIPLIER":0.7968,"EAD":249916,"RWA":249916,"ADD_ONS":[{"ASSET_CLASS":"Foreign exchange","ADD_ON":224026}],"HEDGING_SETS":[],"NETTING_SET":"NS-0003","ALPHA":1.4,"business_date":"2026-12-18","source":"bank's own SA-CCR engine (synthetic sample)"}
 {"TRADE_ID":"TRD-20261218-00001","business_date":"2026-12-18","NETTING_SET_ID":"NS-0001","COUNTERPARTY_ID":"CP-001","ASSET_CLASS":"IR","HEDGING_SET":"USD","TRANSACTION_TYPE":"LINEAR","DIRECTION":"LONG","NOTIONAL":25000000.0,"START_YEARS":0.0,"END_YEARS":7.5,"MATURITY_YEARS":7.5,"MTM":-180000.0,"REPORTING_CCY":"CAD"}
 ```
 
