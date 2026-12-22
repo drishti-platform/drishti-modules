@@ -1,0 +1,92 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: saccr-ead
+version: 1
+libraries: ["core@1"]
+description: "The SA-CCR exposure at default of one business date under OSFI CAR Chapter 7: the total, each counterparty, each netting set (RC, add-on, multiplier, PFE, EAD) and each asset class and hedging set's add-on."
+doc:
+  summary: "The SA-CCR exposure at default of one business date under OSFI CAR Chapter 7: the total, each counterparty, each netting set (RC, add-on, multiplier, PFE, EAD) and each asset class and hedging set's add-on."
+  description: "The SA-CCR exposure at default of one business date under OSFI CAR Chapter 7: the total, each counterparty, each netting set (RC, add-on, multiplier, PFE, EAD) and each asset class and hedging set's add-on. One row per total, counterparty, netting set, asset class and hedging set."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/saccr-ead/SACCR-20261218-TOTAL, SACCR SACCR-20261218-TOTAL]
+  category: Risk
+  tags: [sa_ccr_py, saccr-ead, record]
+  use-when: "You have one sa-ccr exposure at default (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One saccr-ead record; the page reads ROW_ID, LEVEL, COUNTERPARTY_ID, NETTING_SET_ID, MARGINED, ASSET_CLASS, HEDGING_SET, V and more."
+    sample-row:
+      ROW_ID: SACCR-20261216-TOTAL
+      LEVEL: TOTAL
+      COUNTERPARTY_ID: null
+      NETTING_SET_ID: null
+      MARGINED: null
+      ASSET_CLASS: null
+      HEDGING_SET: null
+      V: null
+      C: null
+      RC: 140061943.01
+      EFFECTIVE_NOTIONAL: null
+      ADDON: 3387372131.954664
+      MULTIPLIER: null
+      PFE: 3297719181.6795716
+      EAD: 4808566268.661406
+      EAD_UNMARGINED: null
+      CAPPED: null
+      MPOR: null
+      NETTING_SETS: 300
+      TRADES: 2968
+      PARAMS_VERSION: 1
+      business_date: "2026-12-16"
+  example: SACCR SACCR-20261218-TOTAL
+  see-also: [saccr-netting-sets, saccr-trades]
+  keywords: [sa_ccr_py, saccr-ead]
+  since: "0.1.0"
+match:
+  kind: saccr-ead
+  priority: 10
+title:
+  pill: Risk · SA-CCR exposure at default
+  id: $.ROW_ID
+  with: $.LEVEL
+strip:
+  - {label: Level, bind: $.LEVEL, emphasis: true}
+  - {label: Counterparty, bind: $.COUNTERPARTY_ID}
+  - {label: Netting set, bind: $.NETTING_SET_ID}
+  - {label: RC, bind: $.RC, fmt: amount0}
+  - {label: PFE, bind: $.PFE, fmt: amount0}
+  - {label: EAD, bind: $.EAD, fmt: amount0}
+panels:
+  - id: detail
+    kind: kv
+    title: SA-CCR exposure at default
+    columns:
+      - {label: Row id, bind: $.ROW_ID}
+      - {label: Level, bind: $.LEVEL}
+      - {label: Counterparty id, bind: $.COUNTERPARTY_ID}
+      - {label: Netting set id, bind: $.NETTING_SET_ID}
+      - {label: Margined, bind: $.MARGINED}
+      - {label: Asset class, bind: $.ASSET_CLASS}
+      - {label: Hedging set, bind: $.HEDGING_SET}
+      - {label: V, bind: $.V}
+      - {label: C, bind: $.C}
+      - {label: Rc, bind: $.RC}
+      - {label: Effective notional, bind: $.EFFECTIVE_NOTIONAL}
+      - {label: Addon, bind: $.ADDON}
+      - {label: Multiplier, bind: $.MULTIPLIER}
+      - {label: Pfe, bind: $.PFE}
+      - {label: Ead, bind: $.EAD}
+      - {label: Ead unmargined, bind: $.EAD_UNMARGINED}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw

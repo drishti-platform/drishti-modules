@@ -1,0 +1,14 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# What the module reads: kinds and contract ranges, never where they live (the site binds them).
+needs:
+  - {kind: saccr-netting-sets, contract: ">=1.0 <2", required: false}
+  - {kind: saccr-trades, contract: ">=1.0 <2", required: false}
+  - {kind: saccr-ead, contract: ">=1.0 <2", required: false}

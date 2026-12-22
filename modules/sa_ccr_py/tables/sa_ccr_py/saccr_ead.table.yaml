@@ -1,0 +1,52 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+table: bi.saccr_ead
+version: "1.0.0"
+title: SA-CCR EAD
+description: "SA-CCR exposure at default by level, counterparty, netting set, asset class and hedging set."
+tags: [sa_ccr_py]
+from:
+  kind: saccr-ead
+columns:
+  LEVEL:
+    path: $.LEVEL
+    type: string
+  COUNTERPARTY_ID:
+    path: $.COUNTERPARTY_ID
+    type: string
+  NETTING_SET_ID:
+    path: $.NETTING_SET_ID
+    type: string
+  ASSET_CLASS:
+    path: $.ASSET_CLASS
+    type: string
+  HEDGING_SET:
+    path: $.HEDGING_SET
+    type: string
+  RC:
+    path: $.RC
+    type: decimal
+    format: amount0
+  ADDON:
+    path: $.ADDON
+    type: decimal
+    format: amount0
+  PFE:
+    path: $.PFE
+    type: decimal
+    format: amount0
+  EAD:
+    path: $.EAD
+    type: decimal
+    format: amount0
+refresh:
+  on-load: true
+materialize: on-load

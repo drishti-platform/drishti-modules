@@ -1,0 +1,16 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+acceptance:
+  checks:
+    - {name: sa_ccr_py is loaded, get: /modules/sa_ccr_py/commands}
+    - name: SA-CCR Playground demo book
+      get: /m/sa_ccr_py/api/sa-ccr/outputs/saccr-playground?book-from=demo
+      expect:
+        - {field: tables.0.rows.33.33, label: EAD, equals: 2347926.78}

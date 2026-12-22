@@ -1,0 +1,110 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+kind: saccr-trades
+mnemonic: CCRTR
+pack: sa_ccr_py
+version: "1.0"
+class: fundamental
+status: active
+title: SA-CCR trades
+description: "The derivative trades of each netting set with the attributes SA-CCR reads: asset class, hedging set, notional, the times S, E, M and T, the option inputs and the mark-to-market."
+source: "Supplied by the bank's trade and collateral systems (inputs) or computed by the sa_ccr_py engine under OSFI CAR Chapter 7 (EAD)"
+grain: One row per trade and business date.
+key: [TRADE_ID]
+id-pattern: [^TRD-]
+dated-by: business_date
+cadence:
+  frequency: daily
+  due: "daily, supplied by the trade and valuation systems"
+binding-hint:
+  lake-table: sa_ccr_py.saccr-trades
+  partition: [business_date]
+  test-data: [data/testdata/sa_ccr_py/saccr-trades]
+fields:
+  - {name: TRADE_ID, type: id, presence: required, description: "the trade (^TRD- in the shipped sample; a site's own ids are kept as they are)", example: TRD-00001, pattern: ^TRD-}
+  - {name: NETTING_SET_ID, type: id, presence: required, description: the netting set the trade belongs to; its terms must be in saccr-netting-sets the same day, link: saccr-netting-sets}
+  - {name: COUNTERPARTY_ID, type: id, presence: optional, description: "the counterparty (the netting set's; kept here for row rules and lookups)"}
+  - name: ASSET_CLASS
+    type: text
+    presence: required
+    description: "IR, FX, CREDIT, EQUITY or COMMODITY: the primary risk driver (para 124-126)"
+    example: IR
+    enum: [IR, FX, CREDIT, EQUITY, COMMODITY]
+  - {name: HEDGING_SET, type: text, presence: optional, description: "IR: the currency (USD); FX: the pair (EURUSD); COMMODITY: ENERGY, METALS, AGRICULTURAL or OTHER; BASIS and VOLATILITY trades: the pair or factor of their own set; credit and equity: blank (one set each)"}
+  - {name: SUBCLASS, type: text, presence: optional, description: "CREDIT single name: the rating AAA to CCC; CREDIT index: IG or SG; COMMODITY: ELECTRICITY, OIL_GAS, METALS, AGRICULTURAL or OTHER"}
+  - {name: REFERENCE, type: text, presence: optional, description: "CREDIT and EQUITY: the entity or index; COMMODITY: the commodity type (trades of one type offset fully, para 160)"}
+  - {name: IS_INDEX, type: boolean, presence: optional, description: "true for an index (credit or equity): its own factor and correlation"}
+  - name: TRANSACTION_TYPE
+    type: text
+    presence: optional
+    description: "LINEAR (default), OPTION, CDO_TRANCHE, BASIS (factor ½, para 137) or VOLATILITY (factor 5, para 138)"
+    example: LINEAR
+    enum: [LINEAR, OPTION, CDO_TRANCHE, BASIS, VOLATILITY]
+  - name: DIRECTION
+    type: text
+    presence: optional
+    description: "LONG (default) or SHORT in the primary risk factor (para 133); for credit, protection bought is LONG (it gains when the spread widens)"
+    example: LONG
+    enum: [LONG, SHORT]
+  - {name: NOTIONAL, type: amount, presence: required, description: "IR and credit: the notional; FX: the foreign leg in the reporting currency; equity and commodity: units × price (para 127-129)"}
+  - {name: START_YEARS, type: amount, presence: optional, description: "S, years to the start of the period referenced (IR and credit; 0 when it has started)"}
+  - {name: END_YEARS, type: amount, presence: optional, description: "E, years to the end of the period referenced (IR and credit: required)"}
+  - {name: MATURITY_YEARS, type: amount, presence: required, description: "M, the latest date the contract may still be active, in years (above 0)"}
+  - {name: EXERCISE_YEARS, type: amount, presence: optional, description: "T, the latest exercise date of an option, in years"}
+  - name: OPTION_TYPE
+    type: text
+    presence: optional
+    description: CALL or PUT (options)
+    enum: [CALL, PUT]
+  - name: BOUGHT_SOLD
+    type: text
+    presence: optional
+    description: BOUGHT or SOLD (options)
+    enum: [BOUGHT, SOLD]
+  - {name: STRIKE, type: amount, presence: optional, description: "K, the option's strike (a rate for a swaption)"}
+  - {name: UNDERLYING_PRICE, type: amount, presence: optional, description: "P, the underlying's price (a forward rate for a swaption)"}
+  - {name: SHIFT, type: amount, presence: optional, description: "λ, the shift for negative rates or prices (para 134; 0 by default)"}
+  - {name: ATTACHMENT, type: amount, presence: optional, description: "A, a CDO tranche's attachment point (0 to 1)"}
+  - {name: DETACHMENT, type: amount, presence: optional, description: "D, its detachment point (above A, at most 1)"}
+  - {name: MTM, type: amount, presence: required, description: "the trade's mark-to-market, signed, from the bank's valuation"}
+  - {name: REPORTING_CCY, type: text, presence: optional, description: the currency of the amounts}
+  - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
+  - {name: source, type: text, presence: required, description: Where the row came from}
+  - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
+links:
+  - {field: NETTING_SET_ID, kind: saccr-netting-sets}
+validation:
+  - rule: required
+    fields: [TRADE_ID, NETTING_SET_ID, ASSET_CLASS, NOTIONAL, MATURITY_YEARS, MTM, business_date, source]
+  - rule: unique
+    key: [TRADE_ID]
+    per: business_date
+  - {rule: pattern, field: TRADE_ID, pattern: ^TRD-}
+  - rule: enum
+    field: ASSET_CLASS
+    values: [IR, FX, CREDIT, EQUITY, COMMODITY]
+  - rule: enum
+    field: TRANSACTION_TYPE
+    values: [LINEAR, OPTION, CDO_TRANCHE, BASIS, VOLATILITY]
+  - rule: enum
+    field: DIRECTION
+    values: [LONG, SHORT]
+  - rule: enum
+    field: OPTION_TYPE
+    values: [CALL, PUT]
+  - rule: enum
+    field: BOUGHT_SOLD
+    values: [BOUGHT, SOLD]
+  - {rule: link, field: NETTING_SET_ID, kind: saccr-netting-sets}
+  - {rule: range, field: MATURITY_YEARS, min: 0}
+  - {rule: range, field: ATTACHMENT, min: 0, max: 1}
+  - {rule: range, field: DETACHMENT, min: 0, max: 1}
+notes: []
+review: ["supplied, never priced here: the MTM and the option inputs are the bank's"]

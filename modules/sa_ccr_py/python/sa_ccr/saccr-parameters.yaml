@@ -1,0 +1,70 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+# The parameters of the SA-CCR maths: the one source; no number of the method is written in the code. Each entry cites its paragraph of OSFI
+# Capital Adequacy Requirements (CAR) Guideline, Chapter 7 (Settlement and Counterparty Risk), 2024 edition, section 7.1.7 (osfi:), and the
+# Basel Framework paragraph it follows (basel:, CRE52, in force from 2023-01-01). An entry OSFI does not number on its own cites the Basel
+# paragraph alone; an entry of Drishti's own (ours: true) is not a regulatory value and says what it is for. OSFI adopts the Basel values
+# of section 7.1.7 unchanged.
+version: 1
+edition: "OSFI CAR 2024 Chapter 7, section 7.1.7 (SA-CCR); Basel Framework CRE52"
+parameters:
+  - {id: alpha, value: 1.4, osfi: "Ch.7 para 93", basel: "CRE52.1", note: "EAD = alpha x (RC + PFE)"}
+  - {id: cap_at_unmargined, value: true, basel: "CRE52.2", note: "the EAD of a margined netting set is capped at the EAD of the same set computed as unmargined"}
+  - {id: multiplier_floor, value: 0.05, osfi: "Ch.7 para 118", basel: "CRE52.23", note: "multiplier = min(1, floor + (1 - floor) exp((V - C) / (2 (1 - floor) AddOn)))"}
+  - {id: supervisory_duration_rate, value: 0.05, osfi: "Ch.7 para 127", basel: "CRE52.34", note: "SD = (exp(-r S) - exp(-r E)) / r, interest rate and credit"}
+  - {id: time, business_days_per_year: 250, min_business_days: 10, osfi: "Ch.7 para 127, 139-140", basel: "CRE52.34, CRE52.48",
+     note: "one year is 250 business days; the maturity M and the supervisory duration are floored at 10 business days"}
+  - {id: mpor_floors, bilateral: 10, cleared: 5, large_or_illiquid: 20, large_netting_set_trades: 5000, disputes_over: 2, dispute_factor: 2,
+     osfi: "Ch.7 para 141-142", basel: "CRE52.50-51",
+     note: "MPOR = max(floor, the CSA's MPOR) + margin frequency - 1; the floor is 20 days for a set of more than 5000 trades or with illiquid collateral, doubled after more than 2 disputes in two quarters"}
+  - {id: margined_maturity_factor, value: 1.5, osfi: "Ch.7 para 143", basel: "CRE52.52", note: "MF = 1.5 x sqrt(MPOR / 250) for every trade of a margined set"}
+  - {id: ir_maturity_buckets, bounds_years: [1, 5], osfi: "Ch.7 para 147 (step 3)", basel: "CRE52.56", note: "bucket 1: E < 1 year; bucket 2: 1 <= E <= 5; bucket 3: E > 5"}
+  - {id: ir_bucket_correlations, b1b2: 1.4, b2b3: 1.4, b1b3: 0.6, offset: true, osfi: "Ch.7 para 147 (step 5)", basel: "CRE52.57",
+     note: "EN = sqrt(D1^2 + D2^2 + D3^2 + 1.4 D1 D2 + 1.4 D2 D3 + 0.6 D1 D3); offset false: |D1| + |D2| + |D3|"}
+  - {id: basis_factor, value: 0.5, osfi: "Ch.7 para 137, 164", basel: "CRE52.28", note: "a basis transaction forms its own hedging set with SF x 0.5"}
+  - {id: volatility_factor, value: 5, osfi: "Ch.7 para 138, 164", basel: "CRE52.29", note: "a volatility transaction forms its own hedging set with SF x 5"}
+  - {id: cdo_delta, numerator: 15, slope: 14, osfi: "Ch.7 para 133", basel: "CRE52.40", note: "delta = +-15 / ((1 + 14 A) (1 + 14 D)): + purchased protection (long the credit spread), - sold"}
+  - id: supervisory_table
+    osfi: "Ch.7 para 162 (Table 2)"
+    basel: "CRE52.72"
+    note: "supervisory factor SF, correlation rho and supervisory option volatility sigma by asset class and subclass; a 50% volatility for swaptions in every currency (footnote 41)"
+    IR: {sf: 0.005, sigma: 0.50}
+    FX: {sf: 0.04, sigma: 0.15}
+    CREDIT:
+      single: {rho: 0.5, sigma: 1.00, sf: {AAA: 0.0038, AA: 0.0038, A: 0.0042, BBB: 0.0054, BB: 0.0106, B: 0.016, CCC: 0.06}}
+      index: {rho: 0.8, sigma: 0.80, sf: {IG: 0.0038, SG: 0.0106}}
+    EQUITY:
+      single: {sf: 0.32, rho: 0.5, sigma: 1.20}
+      index: {sf: 0.20, rho: 0.8, sigma: 0.75}
+    COMMODITY:
+      rho: 0.4
+      hedging_sets: [ENERGY, METALS, AGRICULTURAL, OTHER]
+      subclasses:
+        ELECTRICITY: {sf: 0.40, sigma: 1.50}
+        OIL_GAS: {sf: 0.18, sigma: 0.70}
+        METALS: {sf: 0.18, sigma: 0.70}
+        AGRICULTURAL: {sf: 0.18, sigma: 0.70}
+        OTHER: {sf: 0.18, sigma: 0.70}
+  # Drishti's own: the exposure what-if's and the pre-deal check's proxy (Banking's exposure, method addon) asks this module for each candidate's
+  # SA-CCR scale SF x d x |delta|. A candidate names its asset class in words (Rates, FX, Credit, ...): the first keyword it contains picks the
+  # class (no keyword: interest rate); the proxy takes the class's subclass below; d is the notional times the supervisory duration from today
+  # (S = 0, E = the candidate's life, no floor) for interest rate, the notional for the others (for credit the full method also discounts by the
+  # duration: keeping the notional is the larger, the conservative figure).
+  - id: proxy
+    ours: true
+    note: "the exposure what-if's proxy: an asset class named in words, its subclass, and the adjusted notional (interest rate by duration, others by notional)"
+    keywords: [[fx, FX], [foreign, FX], [credit, CREDIT], [equity, EQUITY], [structured, EQUITY], [commodity, COMMODITY]]
+    otherwise: IR
+    subclass: {CREDIT: BBB, EQUITY: single, COMMODITY: OTHER}
+    duration_for: [IR]
+not_in_this_release:
+  - "Securities financing transactions (CRE22) and the central-counterparty default fund (para 196 onward) are outside SA-CCR here."
+  - "The netting set's collateral C and NICA are supplied after haircuts; the module does not apply the supervisory haircuts to collateral holdings."
+  - "Risk-weighted assets: the EAD is the module's answer; the counterparty's risk weight is the bank's capital engine's."

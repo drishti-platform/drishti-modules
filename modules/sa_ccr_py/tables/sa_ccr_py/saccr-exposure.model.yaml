@@ -1,0 +1,36 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 3
+model: saccr-exposure
+version: "1.0.0"
+title: SA-CCR exposure
+description: "EAD, RC, PFE and add-ons by counterparty and netting set."
+tags: [sa_ccr_py]
+tables:
+  e:
+    table: bi.saccr_ead
+    role: fact
+measures:
+  EAD:
+    expr: sum(e.EAD)
+    format: amount0
+    description: "Exposure at default (sum the NETTING_SET rows, or read the TOTAL)."
+  RC:
+    expr: sum(e.RC)
+    format: amount0
+    description: Replacement cost.
+  PFE:
+    expr: sum(e.PFE)
+    format: amount0
+    description: Potential future exposure.
+  Add-on:
+    expr: sum(e.ADDON)
+    format: amount0
+    description: "The add-on of the row's level."

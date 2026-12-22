@@ -1,0 +1,153 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+pack: sa_ccr_py
+domain: sa_ccr_py
+version: "0.1.0"
+code: SACR
+title: SA-CCR
+description: "SA-CCR exposure at default per netting set under OSFI CAR Chapter 7 (replacement cost, PFE multiplier, add-ons by asset class, collateral and margin) from supplied trades; also the supervisory factor of the exposure what-if and pre-deal proxy"
+kinds: [saccr-netting-sets, saccr-trades, saccr-ead]
+sutras: sutras
+mnemonics:
+  CCRNS:
+    kind: saccr-netting-sets
+    label: SA-CCR netting sets
+  CCRTR:
+    kind: saccr-trades
+    label: SA-CCR trades
+  SACCR:
+    kind: saccr-ead
+    label: SA-CCR exposure at default
+graph:
+  id-patterns:
+    - {pattern: ^NS-, kind: saccr-netting-sets}
+    - {pattern: ^TRD-, kind: saccr-trades}
+    - {pattern: ^SACCR-, kind: saccr-ead}
+  fields:
+    NETTING_SET_ID:
+      kind: saccr-netting-sets
+      label: Netting set id
+  badges:
+    saccr-netting-sets: "$.COUNTERPARTY_ID + (if $.MARGINED then ', margined' else ', unmargined')"
+    saccr-trades: "$.ASSET_CLASS + ' ' + fmt($.NOTIONAL, 'amount0') + ' ' + $.NETTING_SET_ID"
+    saccr-ead: "fmt($.EAD, 'amount0') + ' EAD ' + $.LEVEL"
+connectors:
+  sa_ccr_py_store:
+    plugin: delta
+    enabled: "${DRISHTI_LAKE_ENABLED:true}"
+    kinds: [saccr-netting-sets, saccr-trades, saccr-ead]
+    settings:
+      layout:
+        saccr-netting-sets:
+          search: true
+        saccr-trades:
+          search: true
+        saccr-ead:
+          search: true
+      lake: sa_ccr_py
+      lake-tables: "sa_ccr_py.saccr-netting-sets,sa_ccr_py.saccr-trades,sa_ccr_py.saccr-ead"
+      mode.saccr-netting-sets: snapshot
+      mode.saccr-trades: snapshot
+      mode.saccr-ead: snapshot
+lake:
+  tables:
+    sa_ccr_py.saccr-netting-sets:
+      id: NETTING_SET_ID
+      promote:
+        - COUNTERPARTY_ID
+        - MARGINED
+        - CLEARED
+        - THRESHOLD
+        - MTA
+        - NICA
+        - VM_HELD
+        - MPOR_DAYS
+        - MARGIN_FREQUENCY_DAYS
+        - DISPUTES
+        - ILLIQUID_COLLATERAL
+      retention: 400
+    sa_ccr_py.saccr-trades:
+      id: TRADE_ID
+      promote:
+        - NETTING_SET_ID
+        - COUNTERPARTY_ID
+        - ASSET_CLASS
+        - HEDGING_SET
+        - SUBCLASS
+        - REFERENCE
+        - IS_INDEX
+        - TRANSACTION_TYPE
+        - DIRECTION
+        - NOTIONAL
+        - START_YEARS
+        - END_YEARS
+        - MATURITY_YEARS
+        - EXERCISE_YEARS
+        - OPTION_TYPE
+        - BOUGHT_SOLD
+        - STRIKE
+        - UNDERLYING_PRICE
+        - SHIFT
+        - ATTACHMENT
+        - DETACHMENT
+        - MTM
+      retention: 400
+    sa_ccr_py.saccr-ead:
+      id: ROW_ID
+      promote:
+        - LEVEL
+        - COUNTERPARTY_ID
+        - NETTING_SET_ID
+        - MARGINED
+        - ASSET_CLASS
+        - HEDGING_SET
+        - V
+        - C
+        - RC
+        - EFFECTIVE_NOTIONAL
+        - ADDON
+        - MULTIPLIER
+        - PFE
+        - EAD
+        - EAD_UNMARGINED
+        - CAPPED
+        - MPOR
+        - NETTING_SETS
+        - TRADES
+      retention: 400
+routes:
+  saccr-netting-sets: sa_ccr_py_store
+  saccr-trades: sa_ccr_py_store
+  saccr-ead: sa_ccr_py_store
+form:
+  saccr-netting-sets:
+    - {path: NETTING_SET_ID, label: Netting set, type: id, group: Identity}
+    - {path: COUNTERPARTY_ID, label: Counterparty, type: id, group: Identity}
+    - {path: MARGINED, label: Margined, type: enum, group: Margin}
+    - {path: THRESHOLD, label: Threshold, type: number, group: Margin}
+    - {path: MTA, label: MTA, type: number, group: Margin}
+    - {path: NICA, label: NICA, type: number, group: Margin}
+  saccr-trades:
+    - {path: TRADE_ID, label: Trade, type: id, group: Identity}
+    - {path: NETTING_SET_ID, label: Netting set, type: id, group: Identity}
+    - {path: ASSET_CLASS, label: Asset class, type: enum, group: Trade}
+    - {path: NOTIONAL, label: Notional, type: number, group: Amount}
+    - {path: MTM, label: MTM, type: number, group: Amount}
+  saccr-ead:
+    - {path: ROW_ID, label: Row id, type: id, group: Identity}
+    - {path: LEVEL, label: Level, type: enum, group: Identity}
+    - {path: RC, label: Replacement cost, type: number, group: Amount}
+    - {path: ADDON, label: Add-on, type: number, group: Amount}
+    - {path: EAD, label: EAD, type: number, group: Amount}
+console:
+  examples:
+    - [CCRNS NS-0001, Netting set NS-0001 with its margin terms]
+    - [CCRTR TRD-00001, An interest rate swap of netting set NS-0001]
+    - [SACCR SACCR-20261218-TOTAL, The SA-CCR EAD of 18 December]

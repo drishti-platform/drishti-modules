@@ -1,0 +1,25 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+# engines/sa-ccr.yaml: the host's settings of this engine, read while the module is on (its descriptor is in descriptors/; a site's
+# config/engines/sa-ccr.yaml sits above it). The output is stored as the kind saccr-ead of the module.
+drishti:
+  engines:
+    sa-ccr:
+      enabled: true
+      inputs:
+        saccr-trades: { kinds: [ saccr-trades ] }
+        saccr-netting-sets: { kinds: [ saccr-netting-sets ] }
+      asks:
+        refresh: { outputs: [ saccr-ead ], as: system }
+      outputs:
+        saccr-ead: { store: { lake: "${lake.root}/sa_ccr_py", table: saccr-ead, mode: by-snapshot } }
+      triggers:
+        - { on: data-version, ask: refresh }
+      access:
+        visibility: row-rules

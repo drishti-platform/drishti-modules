@@ -1,0 +1,223 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+engine: 1
+id: sa-ccr
+version: 0.1.0
+title: SA-CCR exposure at default
+about: 'SA-CCR exposure at default (OSFI CAR Ch.7 para 93-162) of the supplied trades and margin terms, per netting set, asset class and hedging set. Computed from supplied data under OSFI CAR Chapter 7: nothing is priced here. Written in Python and hosted by the worker shell.'
+publisher: { id: drishti, name: Ashutosh Sinha }
+product: drishti-engines
+api: "0.1.3"
+snapshot:
+  dimensions: []
+inputs:
+  saccr-trades:
+    contract: sa-ccr-py/saccr-trades@1
+    about: The saccr-trades rows of the sa_ccr_py module, read as the person who asks.
+    key: [TRADE_ID]
+    columns: [TRADE_ID, NETTING_SET_ID, COUNTERPARTY_ID, ASSET_CLASS, HEDGING_SET, SUBCLASS, REFERENCE, IS_INDEX, TRANSACTION_TYPE, DIRECTION, NOTIONAL, START_YEARS, END_YEARS, MATURITY_YEARS, EXERCISE_YEARS, OPTION_TYPE, BOUGHT_SOLD, STRIKE, UNDERLYING_PRICE, SHIFT, ATTACHMENT, DETACHMENT, MTM, business_date]
+    mode: session
+    per: []
+    required: false
+  saccr-netting-sets:
+    contract: sa-ccr-py/saccr-netting-sets@1
+    about: The saccr-netting-sets rows of the sa_ccr_py module, read as the person who asks.
+    key: [NETTING_SET_ID]
+    columns: [NETTING_SET_ID, COUNTERPARTY_ID, MARGINED, CLEARED, THRESHOLD, MTA, NICA, VM_HELD, MPOR_DAYS, MARGIN_FREQUENCY_DAYS, DISPUTES, ILLIQUID_COLLATERAL, business_date]
+    mode: session
+    per: []
+    required: false
+options:
+  column-types: { type: list, items: text, default: ['saccr-trades.IS_INDEX:boolean', 'saccr-trades.NOTIONAL:number', 'saccr-trades.START_YEARS:number', 'saccr-trades.END_YEARS:number', 'saccr-trades.MATURITY_YEARS:number', 'saccr-trades.EXERCISE_YEARS:number', 'saccr-trades.STRIKE:number', 'saccr-trades.UNDERLYING_PRICE:number', 'saccr-trades.SHIFT:number', 'saccr-trades.ATTACHMENT:number', 'saccr-trades.DETACHMENT:number', 'saccr-trades.MTM:number', 'saccr-trades.business_date:date', 'saccr-netting-sets.MARGINED:boolean', 'saccr-netting-sets.CLEARED:boolean', 'saccr-netting-sets.THRESHOLD:number', 'saccr-netting-sets.MTA:number', 'saccr-netting-sets.NICA:number', 'saccr-netting-sets.VM_HELD:number', 'saccr-netting-sets.MPOR_DAYS:number', 'saccr-netting-sets.MARGIN_FREQUENCY_DAYS:number', 'saccr-netting-sets.DISPUTES:integer', 'saccr-netting-sets.ILLIQUID_COLLATERAL:boolean', 'saccr-netting-sets.business_date:date'], label: Column types, help: "INPUT.COLUMN:type of the columns that are not text." }
+params:
+  as-of: { type: text, default: '', label: as-of }
+  parameters-file: { type: text, default: '', label: parameters-file }
+  netting-set: { type: text, default: '', label: Netting set, help: "the netting set a book or an explanation is read from the lake for" }
+  book-from: { type: enum, options: [demo, given], default: demo, label: Book, help: "demo: the demo book; given: the terms and rows of the request" }
+  terms: { type: records, fields: { netting-set-id: { type: text }, counterparty-id: { type: text }, margined: { type: boolean }, cleared: { type: boolean }, threshold: { type: number }, mta: { type: number }, nica: { type: number }, vm-held: { type: number }, mpor-days: { type: number }, margin-frequency-days: { type: number }, disputes: { type: number }, illiquid-collateral: { type: boolean } }, label: Netting set terms, help: "one row: the netting set's margin terms (book-from: given)" }
+  book: { type: records, fields: { trade-id: { type: text }, asset-class: { type: text }, hedging-set: { type: text }, subclass: { type: text }, reference: { type: text }, is-index: { type: boolean }, transaction-type: { type: text }, direction: { type: text }, notional: { type: number }, start-years: { type: number }, end-years: { type: number }, maturity-years: { type: number }, exercise-years: { type: number }, option-type: { type: text }, bought-sold: { type: text }, strike: { type: number }, underlying-price: { type: number }, shift: { type: number }, attachment: { type: number }, detachment: { type: number }, mtm: { type: number } }, label: Trades, help: "the trades of the netting set, at most 50 (book-from: given)" }
+  candidates: { type: records, fields: { id: { type: text }, asset-class: { type: text }, notional: { type: number }, delta: { type: number }, life-years: { type: number } }, label: Candidates, help: "the what-if's candidate trades, at most 200: the asset class in words, the notional, the delta and the life in years" }
+  alpha: { type: number, min: 1, max: 3, label: alpha, help: "a what-if value of alpha; absent: the parameter file's" }
+  multiplier-floor: { type: number, min: 0, max: 1, label: multiplier-floor, help: "a what-if value of multiplier_floor; absent: the parameter file's" }
+  supervisory-duration-rate: { type: number, min: 0.0001, max: 0.5, label: supervisory-duration-rate, help: "a what-if value of supervisory_duration_rate; absent: the parameter file's" }
+outputs:
+  saccr-ead:
+    title: SA-CCR exposure at default
+    about: SA-CCR exposure at default (OSFI CAR Ch.7 para 93-162) of the supplied trades and margin terms, per netting set, asset class and hedging set.
+    params: [as-of, parameters-file]
+    needs: [saccr-trades, saccr-netting-sets]
+    optional: []
+    key: [ROW_ID]
+    columns:
+      - { name: ROW_ID, type: string, nullable: false, label: ROW_ID }
+      - { name: LEVEL, type: string, nullable: false, label: LEVEL }
+      - { name: COUNTERPARTY_ID, type: string, nullable: true, label: COUNTERPARTY_ID }
+      - { name: NETTING_SET_ID, type: string, nullable: true, label: NETTING_SET_ID }
+      - { name: MARGINED, type: boolean, nullable: true, label: MARGINED }
+      - { name: ASSET_CLASS, type: string, nullable: true, label: ASSET_CLASS }
+      - { name: HEDGING_SET, type: string, nullable: true, label: HEDGING_SET }
+      - { name: V, type: number, nullable: true, label: V }
+      - { name: C, type: number, nullable: true, label: C }
+      - { name: RC, type: number, nullable: true, label: RC }
+      - { name: EFFECTIVE_NOTIONAL, type: number, nullable: true, label: EFFECTIVE_NOTIONAL }
+      - { name: ADDON, type: number, nullable: true, label: ADDON }
+      - { name: MULTIPLIER, type: number, nullable: true, label: MULTIPLIER }
+      - { name: PFE, type: number, nullable: true, label: PFE }
+      - { name: EAD, type: number, nullable: true, label: EAD }
+      - { name: EAD_UNMARGINED, type: number, nullable: true, label: EAD_UNMARGINED }
+      - { name: CAPPED, type: boolean, nullable: true, label: CAPPED }
+      - { name: MPOR, type: number, nullable: true, label: MPOR }
+      - { name: NETTING_SETS, type: integer, nullable: true, label: NETTING_SETS }
+      - { name: TRADES, type: integer, nullable: true, label: TRADES }
+      - { name: PARAMS_VERSION, type: integer, nullable: false, label: PARAMS_VERSION }
+      - { name: business_date, type: date, nullable: false, label: business_date }
+      - { name: source, type: string, nullable: false, label: source }
+  saccr-playground:
+    title: SA-CCR Playground
+    about: 'The SA-CCR Playground: one netting set (the demo book, or the terms and 1 to 50 trades given) computed and explained step by step.'
+    params: [as-of, parameters-file, book-from, terms, book, alpha, multiplier-floor, supervisory-duration-rate]
+    needs: []
+    optional: []
+    key: [ROW_ID]
+    columns:
+      - { name: ROW_ID, type: string, nullable: false, label: ROW_ID }
+      - { name: LEVEL, type: string, nullable: false, label: LEVEL }
+      - { name: ROW_NO, type: integer, nullable: true, label: ROW_NO }
+      - { name: NETTING_SET_ID, type: string, nullable: true, label: NETTING_SET_ID }
+      - { name: TRADE_ID, type: string, nullable: true, label: TRADE_ID }
+      - { name: ASSET_CLASS, type: string, nullable: true, label: ASSET_CLASS }
+      - { name: HEDGING_SET, type: string, nullable: true, label: HEDGING_SET }
+      - { name: PART, type: string, nullable: true, label: PART }
+      - { name: SUBCLASS, type: string, nullable: true, label: SUBCLASS }
+      - { name: REFERENCE, type: string, nullable: true, label: REFERENCE }
+      - { name: TRANSACTION_TYPE, type: string, nullable: true, label: TRANSACTION_TYPE }
+      - { name: DIRECTION, type: string, nullable: true, label: DIRECTION }
+      - { name: NOTIONAL, type: number, nullable: true, label: NOTIONAL }
+      - { name: MTM, type: number, nullable: true, label: MTM }
+      - { name: SD, type: number, nullable: true, label: SD }
+      - { name: ADJUSTED_NOTIONAL, type: number, nullable: true, label: ADJUSTED_NOTIONAL }
+      - { name: DELTA, type: number, nullable: true, label: DELTA }
+      - { name: D1, type: number, nullable: true, label: D1 }
+      - { name: MF, type: number, nullable: true, label: MF }
+      - { name: EFFECTIVE_NOTIONAL, type: number, nullable: true, label: EFFECTIVE_NOTIONAL }
+      - { name: BUCKET, type: integer, nullable: true, label: BUCKET }
+      - { name: SF, type: number, nullable: true, label: SF }
+      - { name: RHO, type: number, nullable: true, label: RHO }
+      - { name: SIGMA, type: number, nullable: true, label: SIGMA }
+      - { name: ADDON, type: number, nullable: true, label: ADDON }
+      - { name: SYSTEMATIC, type: number, nullable: true, label: SYSTEMATIC }
+      - { name: IDIOSYNCRATIC, type: number, nullable: true, label: IDIOSYNCRATIC }
+      - { name: V, type: number, nullable: true, label: V }
+      - { name: C, type: number, nullable: true, label: C }
+      - { name: RC, type: number, nullable: true, label: RC }
+      - { name: RC_UNMARGINED, type: number, nullable: true, label: RC_UNMARGINED }
+      - { name: MULTIPLIER, type: number, nullable: true, label: MULTIPLIER }
+      - { name: PFE, type: number, nullable: true, label: PFE }
+      - { name: EAD, type: number, nullable: true, label: EAD }
+      - { name: EAD_MARGINED, type: number, nullable: true, label: EAD_MARGINED }
+      - { name: EAD_UNMARGINED, type: number, nullable: true, label: EAD_UNMARGINED }
+      - { name: CAPPED, type: boolean, nullable: true, label: CAPPED }
+      - { name: MARGINED, type: boolean, nullable: true, label: MARGINED }
+      - { name: MPOR, type: number, nullable: true, label: MPOR }
+      - { name: TRADES, type: integer, nullable: true, label: TRADES }
+      - { name: LABEL, type: string, nullable: true, label: LABEL }
+      - { name: FORMULA, type: string, nullable: true, label: FORMULA }
+      - { name: VALUE, type: number, nullable: true, label: VALUE }
+      - { name: PARA, type: string, nullable: true, label: PARA }
+      - { name: NOTE, type: string, nullable: true, label: NOTE }
+      - { name: EDITABLE, type: boolean, nullable: true, label: EDITABLE }
+      - { name: PARAMS_VERSION, type: integer, nullable: false, label: PARAMS_VERSION }
+      - { name: business_date, type: date, nullable: true, label: business_date }
+      - { name: source, type: string, nullable: false, label: source }
+  saccr-book:
+    title: SA-CCR Playground book from the lake
+    about: One netting set of the lake (its terms and trades of a business date, the latest when none is given) as the Playground's rows.
+    params: [as-of, netting-set]
+    needs: [saccr-trades, saccr-netting-sets]
+    key: [ROW_ID]
+    columns:
+      - { name: ROW_ID, type: string, nullable: false, label: ROW_ID }
+      - { name: LEVEL, type: string, nullable: false, label: LEVEL }
+      - { name: ROW_NO, type: integer, nullable: false, label: ROW_NO }
+      - { name: NETTING_SET_ID, type: string, nullable: true, label: NETTING_SET_ID }
+      - { name: COUNTERPARTY_ID, type: string, nullable: true, label: COUNTERPARTY_ID }
+      - { name: MARGINED, type: boolean, nullable: true, label: MARGINED }
+      - { name: CLEARED, type: boolean, nullable: true, label: CLEARED }
+      - { name: THRESHOLD, type: number, nullable: true, label: THRESHOLD }
+      - { name: MTA, type: number, nullable: true, label: MTA }
+      - { name: NICA, type: number, nullable: true, label: NICA }
+      - { name: VM_HELD, type: number, nullable: true, label: VM_HELD }
+      - { name: MPOR_DAYS, type: number, nullable: true, label: MPOR_DAYS }
+      - { name: MARGIN_FREQUENCY_DAYS, type: number, nullable: true, label: MARGIN_FREQUENCY_DAYS }
+      - { name: DISPUTES, type: integer, nullable: true, label: DISPUTES }
+      - { name: ILLIQUID_COLLATERAL, type: boolean, nullable: true, label: ILLIQUID_COLLATERAL }
+      - { name: TRADE_ID, type: string, nullable: true, label: TRADE_ID }
+      - { name: ASSET_CLASS, type: string, nullable: true, label: ASSET_CLASS }
+      - { name: HEDGING_SET, type: string, nullable: true, label: HEDGING_SET }
+      - { name: SUBCLASS, type: string, nullable: true, label: SUBCLASS }
+      - { name: REFERENCE, type: string, nullable: true, label: REFERENCE }
+      - { name: IS_INDEX, type: boolean, nullable: true, label: IS_INDEX }
+      - { name: TRANSACTION_TYPE, type: string, nullable: true, label: TRANSACTION_TYPE }
+      - { name: DIRECTION, type: string, nullable: true, label: DIRECTION }
+      - { name: NOTIONAL, type: number, nullable: true, label: NOTIONAL }
+      - { name: START_YEARS, type: number, nullable: true, label: START_YEARS }
+      - { name: END_YEARS, type: number, nullable: true, label: END_YEARS }
+      - { name: MATURITY_YEARS, type: number, nullable: true, label: MATURITY_YEARS }
+      - { name: EXERCISE_YEARS, type: number, nullable: true, label: EXERCISE_YEARS }
+      - { name: OPTION_TYPE, type: string, nullable: true, label: OPTION_TYPE }
+      - { name: BOUGHT_SOLD, type: string, nullable: true, label: BOUGHT_SOLD }
+      - { name: STRIKE, type: number, nullable: true, label: STRIKE }
+      - { name: UNDERLYING_PRICE, type: number, nullable: true, label: UNDERLYING_PRICE }
+      - { name: SHIFT, type: number, nullable: true, label: SHIFT }
+      - { name: ATTACHMENT, type: number, nullable: true, label: ATTACHMENT }
+      - { name: DETACHMENT, type: number, nullable: true, label: DETACHMENT }
+      - { name: MTM, type: number, nullable: true, label: MTM }
+      - { name: business_date, type: date, nullable: true, label: business_date }
+      - { name: source, type: string, nullable: false, label: source }
+  saccr-explain:
+    title: SA-CCR explanation of a netting set
+    about: 'One netting set of the lake step by step: V and C, RC, each trade, each asset class, the multiplier, PFE and EAD, each with its paragraph.'
+    params: [as-of, parameters-file, netting-set, alpha, multiplier-floor, supervisory-duration-rate]
+    needs: [saccr-trades, saccr-netting-sets]
+    key: [ROW_ID]
+    columns:
+      - { name: ROW_ID, type: string, nullable: false, label: ROW_ID }
+      - { name: NETTING_SET_ID, type: string, nullable: false, label: NETTING_SET_ID }
+      - { name: COUNTERPARTY_ID, type: string, nullable: true, label: COUNTERPARTY_ID }
+      - { name: STEP, type: integer, nullable: false, label: STEP }
+      - { name: LABEL, type: string, nullable: true, label: LABEL }
+      - { name: FORMULA, type: string, nullable: true, label: FORMULA }
+      - { name: VALUE, type: number, nullable: true, label: VALUE }
+      - { name: PARA, type: string, nullable: true, label: PARA }
+      - { name: NOTE, type: string, nullable: true, label: NOTE }
+      - { name: PARAMS_VERSION, type: integer, nullable: false, label: PARAMS_VERSION }
+      - { name: business_date, type: date, nullable: true, label: business_date }
+      - { name: source, type: string, nullable: false, label: source }
+  saccr-proxy:
+    title: SA-CCR scale of the exposure what-if's candidates
+    about: 'The supervisory scale SF x d x |delta| of each candidate of the exposure what-if and the pre-deal check (Drishti''s own proxy on SA-CCR''s factors): the class read from the candidate''s asset-class words, d its notional times the supervisory duration for interest rate.'
+    params: [parameters-file, candidates]
+    needs: []
+    optional: []
+    key: [ROW_ID]
+    columns:
+      - { name: ROW_ID, type: string, nullable: false, label: ROW_ID }
+      - { name: ROW_NO, type: integer, nullable: false, label: ROW_NO }
+      - { name: ID, type: string, nullable: true, label: ID }
+      - { name: ASSET_CLASS_GIVEN, type: string, nullable: true, label: ASSET_CLASS_GIVEN }
+      - { name: ASSET_CLASS, type: string, nullable: true, label: ASSET_CLASS }
+      - { name: SUBCLASS, type: string, nullable: true, label: SUBCLASS }
+      - { name: SF, type: number, nullable: true, label: SF }
+      - { name: SD, type: number, nullable: true, label: SD }
+      - { name: ADJUSTED_NOTIONAL, type: number, nullable: true, label: ADJUSTED_NOTIONAL }
+      - { name: DELTA, type: number, nullable: true, label: DELTA }
+      - { name: SCALE, type: number, nullable: false, label: SCALE }
+      - { name: PARA, type: string, nullable: true, label: PARA }
+      - { name: PARAMS_VERSION, type: integer, nullable: false, label: PARAMS_VERSION }
+      - { name: source, type: string, nullable: false, label: source }

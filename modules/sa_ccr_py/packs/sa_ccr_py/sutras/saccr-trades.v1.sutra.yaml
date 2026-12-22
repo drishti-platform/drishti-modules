@@ -1,0 +1,96 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+
+rachana: 1.3
+sutra: saccr-trades
+version: 1
+libraries: ["core@1"]
+description: "The derivative trades of each netting set with the attributes SA-CCR reads: asset class, hedging set, notional, the times S, E, M and T, the option inputs and the mark-to-market."
+doc:
+  summary: "The derivative trades of each netting set with the attributes SA-CCR reads: asset class, hedging set, notional, the times S, E, M and T, the option inputs and the mark-to-market."
+  description: "The derivative trades of each netting set with the attributes SA-CCR reads: asset class, hedging set, notional, the times S, E, M and T, the option inputs and the mark-to-market. One row per trade and business date."
+  params: {}
+  emits: []
+  expects: []
+  examples: [/v/saccr-trades/TRD-00001, CCRTR TRD-00001]
+  category: Risk
+  tags: [sa_ccr_py, saccr-trades, record]
+  use-when: "You have one sa-ccr trades (its id, or a link from another screen) and want to read it in full."
+  avoid-when: "You want many records of this kind side by side: use the pack's list or the BI pivot; this page shows one."
+  data:
+    in-words: "One saccr-trades record; the page reads TRADE_ID, NETTING_SET_ID, COUNTERPARTY_ID, ASSET_CLASS, HEDGING_SET, SUBCLASS, REFERENCE, IS_INDEX and more."
+    sample-row:
+      TRADE_ID: TRD-00001
+      NETTING_SET_ID: NS-0001
+      COUNTERPARTY_ID: CP-001
+      ASSET_CLASS: IR
+      HEDGING_SET: GBP-SOFR/TERM
+      SUBCLASS: null
+      REFERENCE: null
+      IS_INDEX: false
+      TRANSACTION_TYPE: BASIS
+      DIRECTION: LONG
+      NOTIONAL: 19310000.0
+      START_YEARS: 0.0
+      END_YEARS: 2.3594
+      MATURITY_YEARS: 2.3594
+      EXERCISE_YEARS: null
+      OPTION_TYPE: null
+      BOUGHT_SOLD: null
+      STRIKE: null
+      UNDERLYING_PRICE: null
+      SHIFT: null
+      ATTACHMENT: null
+      DETACHMENT: null
+      MTM: 253126.09
+      REPORTING_CCY: CAD
+      business_date: "2026-12-16"
+  example: CCRTR TRD-00001
+  see-also: [saccr-netting-sets, saccr-ead]
+  keywords: [sa_ccr_py, saccr-trades]
+  since: "0.1.0"
+match:
+  kind: saccr-trades
+  priority: 10
+title:
+  pill: Risk · SA-CCR trades
+  id: $.TRADE_ID
+  with: $.NETTING_SET_ID
+strip:
+  - {label: Netting set, bind: $.NETTING_SET_ID, emphasis: true}
+  - {label: Class, bind: $.ASSET_CLASS}
+  - {label: Hedging set, bind: $.HEDGING_SET}
+  - {label: Type, bind: $.TRANSACTION_TYPE}
+  - {label: Notional, bind: $.NOTIONAL, fmt: amount0}
+  - {label: Maturity, bind: $.MATURITY_YEARS, fmt: amount2}
+  - {label: MTM, bind: $.MTM, fmt: amount0}
+panels:
+  - id: detail
+    kind: kv
+    title: SA-CCR trades
+    columns:
+      - {label: Trade id, bind: $.TRADE_ID}
+      - {label: Netting set id, bind: $.NETTING_SET_ID}
+      - {label: Counterparty id, bind: $.COUNTERPARTY_ID}
+      - {label: Asset class, bind: $.ASSET_CLASS}
+      - {label: Hedging set, bind: $.HEDGING_SET}
+      - {label: Subclass, bind: $.SUBCLASS}
+      - {label: Reference, bind: $.REFERENCE}
+      - {label: Is index, bind: $.IS_INDEX}
+      - {label: Transaction type, bind: $.TRANSACTION_TYPE}
+      - {label: Direction, bind: $.DIRECTION}
+      - {label: Notional, bind: $.NOTIONAL}
+      - {label: Start years, bind: $.START_YEARS}
+      - {label: End years, bind: $.END_YEARS}
+      - {label: Maturity years, bind: $.MATURITY_YEARS}
+      - {label: Exercise years, bind: $.EXERCISE_YEARS}
+      - {label: Option type, bind: $.OPTION_TYPE}
+  - {use: "source-footer@1"}
+keys:
+  F9: raw
