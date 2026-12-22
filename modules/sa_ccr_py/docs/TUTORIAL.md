@@ -87,7 +87,7 @@ The lake form `lakes/sa_ccr_py.yaml` names the two tables and the columns they p
 
 **Console.** Open SA-CCR from the menu, or type `CCRPLAY`. The Capital tab opens on the latest day.
 
-![The Capital tab on a phone: total EAD, RC, PFE, netting sets, the add-ons by asset class and the largest netting sets](img/01-capital.png)
+![The Capital tab on a phone: total EAD, RC, PFE, netting sets, the add-ons by asset class and the largest netting sets](img/01-capital.jpg)
 
 On 2026-12-18 the page shows:
 
@@ -98,7 +98,7 @@ On 2026-12-18 the page shows:
 
 The date field above the list picks another day. On a wider screen the three cards sit side by side:
 
-![The Capital tab on a wide screen](img/07-capital-wide.png)
+![The Capital tab on a wide screen](img/07-capital-wide.jpg)
 
 **Command line.** The same figures without a server, from `modules/sa_ccr_py/python`:
 
@@ -130,7 +130,7 @@ SA-CCR EAD 2026-12-18: 4,810,537,727  RC 142,065,026  PFE 3,297,147,557  (300 ne
 
 **Console.** Tap a netting set in the list, or open the Explain tab, type `NS-0007` and press Explain.
 
-![The Explain tab: the set's terms, the EAD step by step and the interest rate hedging sets](img/03-explain-ns-0007.png)
+![The Explain tab: the set's terms, the EAD step by step and the interest rate hedging sets](img/03-explain-ns-0007.jpg)
 
 The terms come first: counterparty CP-007, margined, threshold 1,000,000, MTA 500,000, NICA 0, EAD 28,176,483. Then each step, its formula on
 its own line and its paragraph as a chip that opens the guide:
@@ -165,7 +165,7 @@ parameter file:
 **Console.** On the Explain tab, press **Open in playground**. The Playground loads NS-0007's terms and its 25 trades from the lake and
 computes them on the server. The tiles show EAD 28,176,482.75, RC 1,500,000.00, PFE 18,626,059.11 and multiplier 1.0000.
 
-![The Playground with NS-0007: tiles, terms, trades, add-ons, the steps and the parameters](img/04-playground-ns-0007.png)
+![The Playground with NS-0007: tiles, terms, trades, add-ons, the steps and the parameters](img/04-playground-ns-0007.jpg)
 
 Now change the book:
 
@@ -201,7 +201,7 @@ trades:
   ...
 ```
 
-![The Playground with the demo book](img/05-playground-demo.png)
+![The Playground with the demo book](img/05-playground-demo.jpg)
 
 ## Step 6. Change a parameter (what-if)
 
@@ -232,7 +232,7 @@ parameters:
 **Console.** The Files tab lists the day's total, the netting set you explained and its terms. Each opens the record view, whose Download
 menu gives CSV and JSON Lines and whose Print gives the PDF.
 
-![The Files tab](img/06-files.png)
+![The Files tab](img/06-files.jpg)
 
 What you get is what your role may see. A role whose rule shows some counterparties gets their records only. The files of a record's view
 are refused to a limited view, and column masks apply as on the page.

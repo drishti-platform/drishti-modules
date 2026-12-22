@@ -22,6 +22,8 @@
 .saccr-big { margin: 0.1rem 0 0.5rem; color: var(--d-ink); font-family: var(--d-font-mono); font-size: 2em; font-weight: 700; }
 .saccr-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
 .saccr-three > div, .saccr-tile { display: flex; flex-direction: column; gap: 0.1rem; }
+.saccr-three > div { min-width: 0; }
+.saccr-three .saccr-v { font-size: 0.95em; overflow-wrap: anywhere; }
 .saccr-k { color: var(--d-muted); font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.03em; }
 .saccr-v { color: var(--d-ink); font-family: var(--d-font-mono); font-size: 1.1em; font-weight: 700; }
 .saccr-s { color: var(--d-muted); font-size: 0.8em; min-height: 1.1em; }

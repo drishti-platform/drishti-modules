@@ -37,7 +37,10 @@
       body: JSON.stringify({ outputs: [output], params: params || {} }) }).then((r) => r.json().catch(() => ({})).then((j) => {
       if (!r.ok) { throw new Error(j.detail || j.message || ('the server answered HTTP ' + r.status)); }
       const t = (j.tables || []).find((x) => x.name === output);
-      if (!t) { throw new Error('the answer has no ' + output + ' table'); }
+      if (!t) {                                               // an answer without the table says why: its status and what is missing
+        const why = [].concat(j.missing || [], j.notes || []).map((m) => (typeof m === 'string' ? m : JSON.stringify(m))).join('; ');
+        throw new Error('no ' + output + ' (' + String(j.status || 'no table').toLowerCase().replace(/_/g, ' ') + ')' + (why ? ': ' + why : ''));
+      }
       const names = (t.columns || []).map((c) => (typeof c === 'string' ? c : c.name));
       return (t.rows || []).map((row) => (Array.isArray(row) ? Object.fromEntries(names.map((n, i) => [n, row[i]])) : row));
     }));
@@ -100,7 +103,7 @@
       li.className = 'saccr-step';
       const h = document.createElement('h3');
       h.className = 'saccr-step-h';
-      h.textContent = (s.STEP || s.ROW_NO) + '. ' + s.LABEL + ' ';
+      h.textContent = (host.children.length + 1) + '. ' + s.LABEL + ' ';
       h.appendChild(para(s.PARA));
       li.appendChild(h);
       String(s.FORMULA || '').split('; ').forEach((line) => {               // each formula on its own line
@@ -167,7 +170,13 @@
         const dt = document.createElement('dt'), dd = document.createElement('dd');
         dt.textContent = kv[0]; dd.textContent = kv[1]; terms.appendChild(dt); terms.appendChild(dd);
       });
-      ladder($('#saccr-ladder'), steps);
+      const each = steps.filter((x) => /^Trade /.test(x.LABEL));       // the set's steps; each trade's own line is the Playground's
+      ladder($('#saccr-ladder'), steps.filter((x) => !/^Trade /.test(x.LABEL)));
+      if (each.length) {
+        const li = document.createElement('li'); li.className = 'saccr-step-note';
+        li.textContent = each.length + ' trades, each D = δ × d × MF (' + (each[0].PARA || '') + '): open the set in the Playground to see each one.';
+        $('#saccr-ladder').insertBefore(li, $('#saccr-ladder').children[2] || null);
+      }
       const ir = state.ead.filter((r) => r.LEVEL === 'HEDGING_SET' && r.NETTING_SET_ID === ns && r.ASSET_CLASS === 'IR');
       chart('saccr-ir-chart', { kind: 'bar', orient: 'horizontal', legend: 'none', labels: true,
         data: { rows: ir.map((h) => ({ hs: h.HEDGING_SET, addon: h.ADDON })) }, x: 'hs', y: { field: 'addon', format: 'compact' } }, 160);

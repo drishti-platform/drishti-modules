@@ -205,3 +205,13 @@ def test_the_command_line_reads_the_same_figures():
     assert cli.main(["proxy", "--asset-class", "FX", "--notional", "1e7"], out) == 0 and "= 400,000.00" in out.getvalue()
     out = io.StringIO()
     assert cli.main(["explain", "--day", "2026-12-18", "--netting-set", "NS-9999"], out) == 2 and out.getvalue().startswith("refused")
+
+
+def test_the_book_output_gives_the_demo_book_without_a_table():
+    """Reset to demo book: saccr-book with book-from demo and no netting set reads no table and gives the demo book, which computes to the golden."""
+    book = engines.SaCcr().compute(Req("saccr-book", **{"book-from": "demo"}), None).tables["saccr-book"].to_pylist()
+    terms = {k: v for k, v in next(r for r in book if r["LEVEL"] == "SET").items() if k in playground.SET_FIELDS and v is not None}
+    trades = [{k: v for k, v in r.items() if k in playground.TRADE_FIELDS and v is not None} for r in book if r["LEVEL"] == "TRADE"]
+    assert terms["NETTING_SET_ID"] == "NS-DEMO" and len(trades) == 11
+    play = engines.SaCcr().compute(Req("saccr-playground", **{"book-from": "given", "terms": [terms], "book": trades}), None)
+    assert next(r for r in play.tables["saccr-playground"].to_pylist() if r["LEVEL"] == "SET")["EAD"] == pytest.approx(2_347_926.78, abs=0.01)
