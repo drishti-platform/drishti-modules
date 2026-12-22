@@ -78,6 +78,11 @@ engine picks the business date, and only the columns the code reads are asked fo
 the Playground outputs need none (`book-from` is `demo` or `given`), so a Playground of the demo book or of rows you type needs no data loaded. A netting set of
 more than 50 sensitivities is refused by `sacva-book` in words: its capital is the SACVA record's.
 
+Each input is read as the person who asks, so their row rules hold on every way out: a person whose rule shows some counterparties gets the capital, the
+Playground's lake book and the pages of those counterparties only, and a record of another is answered as one that does not exist (the page and the
+explanation that Ask is handed alike); the raw record, the CSV, JSONL and PDF of a record's view are refused to a limited view; a role that may not open
+`cva-sensitivities` is refused on each of them.
+
 ## COMMANDS
 
 <!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
