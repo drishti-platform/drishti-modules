@@ -224,16 +224,16 @@ def _ways(row: dict) -> dict[str, list[tuple]]:
     }
 
 
-def test_the_access_grid_names_this_file_for_its_sa_cva_cells():
+def test_the_access_grid_names_this_file_for_its_cells():
     if not GRID.is_file():
         pytest.skip("the access grid's repository (drishti-banking) is not beside this one")
     named = sorted(line.split("\t")[0] for line in GRID.read_text(encoding="utf-8").splitlines()
-                   if line.startswith("sa-cva.") and "test_sa_cva_py_server.py#test_the_access_grids_sa_cva_cells" in line)
+                   if line.startswith("sa-cva.") and "test_sa_cva_py_server.py#test_the_access_grid_cells_of_this_module" in line)
     assert named == sorted(CELLS)
 
 
 @pytest.mark.parametrize("cell", CELLS)
-def test_the_access_grids_sa_cva_cells(server, people, cell):
+def test_the_access_grid_cells_of_this_module(server, people, cell):
     _, way, role = cell.split(".")
     user, roles = people[role]
     every = [r for r in _shipped("cva-sensitivities") if r["business_date"] == DAY]
