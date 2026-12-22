@@ -137,7 +137,7 @@ proves each cell of the access grid for SA-CCR.
 
 | Engine | Word | Kind it writes | Reads | What it does | Worked example |
 |---|---|---|---|---|---|
-| `SaCcr` | `SACCR` | `saccr-ead` | `saccr-trades`, `saccr-netting-sets` | SA-CCR exposure at default (OSFI CAR Ch.7 para 93-162) of the supplied trades and margin terms, per netting set, asset class and hedging set. | `SaCcr('FX forward EURUSD 10,000,000, 1 year, unmargined, MTM 0') = 560,000` |
+| `SaCcr` | `SACCR` | `saccr-ead` | `saccr-trades`, `saccr-netting-sets` | SA-CCR exposure at default (OSFI CAR Ch.7 para 93-162) of the supplied trades and margin terms, per netting set, asset class and hedging set. | `SaCcr('FX forward EURUSD 10,000,000, 1 year, unmargined, MTM 0') = 560000` |
 
 <!-- commands:end -->
 
@@ -174,4 +174,9 @@ day, for 2026-12-16 to 2026-12-18.
 - [docs/GUIDE.md](docs/GUIDE.md): the method step by step, worked examples, the page, the engine.
 - [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md): every field and refusal code.
 - [docs/TUTORIAL.md](docs/TUTORIAL.md): step by step with the UI, the command line and the YAML.
-- [CHANGELOG.md](CHANGELOG.md)
+
+## Changes
+
+| Version | What changed |
+|---|---|
+| 0.1.0 | First version: the EAD of every netting set under OSFI CAR Chapter 7 (RC margined and unmargined, the multiplier, the add-ons of the five asset classes, the cap at the unmargined EAD); the parameter file with every paragraph; the page (Capital, Playground, Explain, Files); the engine `sa-ccr` with no Java; the command line; the sample data; the scale behind Banking's exposure what-if and pre-deal proxy. |

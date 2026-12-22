@@ -452,7 +452,7 @@ with the glossary in `docs/knowledge/glossary.yaml`).
 
 | Engine | Word | Kind it writes | Reads | What it does | Worked example |
 |---|---|---|---|---|---|
-| `SaCcr` | `SACCR` | `saccr-ead` | `saccr-trades`, `saccr-netting-sets` | SA-CCR exposure at default (OSFI CAR Ch.7 para 93-162) of the supplied trades and margin terms, per netting set, asset class and hedging set. | `SaCcr('FX forward EURUSD 10,000,000, 1 year, unmargined, MTM 0') = 560,000` |
+| `SaCcr` | `SACCR` | `saccr-ead` | `saccr-trades`, `saccr-netting-sets` | SA-CCR exposure at default (OSFI CAR Ch.7 para 93-162) of the supplied trades and margin terms, per netting set, asset class and hedging set. | `SaCcr('FX forward EURUSD 10,000,000, 1 year, unmargined, MTM 0') = 560000` |
 
 <!-- commands:end -->
 

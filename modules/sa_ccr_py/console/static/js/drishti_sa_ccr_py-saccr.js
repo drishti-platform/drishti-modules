@@ -29,7 +29,7 @@
   const whole = new Intl.NumberFormat('en-CA', { maximumFractionDigits: 0 });
   const m0 = (v) => (v === null || v === undefined ? '' : whole.format(v).replace('-', '−'));
   const $ = (sel) => root.querySelector(sel);
-  const state = { day: '', ead: [], ns: '', steps: [], terms: {}, book: [], play: [], bookFrom: 'demo', whatIf: {}, selected: null, busy: 0, timer: 0 };
+  const state = { day: '', ead: [], ns: '', steps: [], terms: {}, book: [], play: [], whatIf: {}, selected: null, busy: 0, timer: 0 };
 
   // ---- the calls ------------------------------------------------------------------------------------------------------------------------
   function ask(output, params) {
@@ -181,11 +181,8 @@
 
   // ---- the Playground -------------------------------------------------------------------------------------------------------------------
   function askPlay() {
-    const p = Object.assign({}, state.whatIf);
+    const p = Object.assign({ 'book-from': 'given', terms: [record(state.terms, SET_FIELDS)], book: state.book.map((r) => record(r, TRADE_FIELDS)) }, state.whatIf);
     if (state.day) { p['as-of'] = state.day; }
-    if (state.bookFrom === 'demo') { p['book-from'] = 'demo'; } else {
-      p['book-from'] = 'given'; p.terms = [record(state.terms, SET_FIELDS)]; p.book = state.book.map((r) => record(r, TRADE_FIELDS));
-    }
     return ask('saccr-playground', p);
   }
   function recompute(why) {
@@ -195,17 +192,12 @@
     askPlay().then((rows) => {
       if (n !== state.busy) { return; }
       state.play = rows;
-      if (state.bookFrom === 'demo') {                        // the demo book, as the engine read it, is the book from now on
-        state.book = rows.filter((r) => r.LEVEL === 'TRADE').map((r) => pick(r, TRADE_FIELDS));
-        state.terms = pick(rows.find((r) => r.LEVEL === 'SET') || {}, SET_FIELDS);
-        state.bookFrom = 'demo-read';
-      }
       drawPlay();
       const s = rows.find((r) => r.LEVEL === 'SET') || {};
       say('Computed on the server by the sa-ccr engine · ' + (s.source || '') + ' · parameters version ' + (s.PARAMS_VERSION || ''));
     }).catch((e) => { if (n === state.busy) { refused(e); } });
   }
-  function soon(why) { if (state.bookFrom === 'demo-read') { state.bookFrom = 'given'; } clearTimeout(state.timer); state.timer = setTimeout(() => recompute(why), 250); }
+  function soon(why) { clearTimeout(state.timer); state.timer = setTimeout(() => recompute(why), 250); }
   function tile(name, v, s) { const el = root.querySelector('[data-tile="' + name + '"]'); el.querySelector('[data-v]').textContent = v; el.querySelector('[data-s]').textContent = s || ''; }
   function drawPlay() {
     const rows = state.play, s = rows.find((r) => r.LEVEL === 'SET') || {};
@@ -240,17 +232,19 @@
       } });
     $('#saccr-play-note').textContent = s.NOTE || '';
   }
-  function toPlay(ns) {
-    say('Reading netting set ' + ns + ' from the lake…');
+  /** Loads a book to edit (saccr-book: one netting set of the lake, or the demo book when ns is blank), then computes it. */
+  function loadBook(ns) {
+    say(ns ? 'Reading netting set ' + ns + ' from the lake…' : 'Reading the demo book…');
     error('');
-    ask('saccr-book', Object.assign({ 'netting-set': ns }, state.day ? { 'as-of': state.day } : {})).then((rows) => {
+    const p = ns ? Object.assign({ 'netting-set': ns }, state.day ? { 'as-of': state.day } : {}) : { 'book-from': 'demo' };
+    return ask('saccr-book', p).then((rows) => {
       state.terms = pick(rows.find((r) => r.LEVEL === 'SET') || {}, SET_FIELDS);
       state.book = rows.filter((r) => r.LEVEL === 'TRADE').map((r) => pick(r, TRADE_FIELDS));
-      state.bookFrom = 'given';
-      tab('play');
-      recompute('netting set ' + ns + ' from the lake');
+      state.selected = null;
+      recompute(ns ? 'netting set ' + ns + ' from the lake' : 'the demo book');
     }).catch(refused);
   }
+  function toPlay(ns) { tab('play', true); loadBook(ns); }
 
   // ---- Files ----------------------------------------------------------------------------------------------------------------------------
   function files() {
@@ -263,10 +257,10 @@
   }
 
   // ---- the controls ---------------------------------------------------------------------------------------------------------------------
-  function tab(name) {
+  function tab(name, loading) {
     root.querySelectorAll('.saccr-tab').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.tab === name)));
     root.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== name; });
-    if (name === 'play' && !state.play.length) { recompute('the demo book'); }
+    if (name === 'play' && !loading && !state.book.length) { loadBook(''); }
     if (name === 'files') { files(); }
   }
   root.querySelectorAll('.saccr-tab').forEach((b) => b.addEventListener('click', () => tab(b.dataset.tab)));
@@ -280,12 +274,13 @@
     else if (act === 'to-play') { if (!state.ns) { error('Pick a netting set first.'); } else { toPlay(state.ns); } }
     else if (act === 'add') {
       if (state.book.length >= 50) { error('The Playground holds at most 50 trades.'); return; }
-      state.book.push({ TRADE_ID: 'NEW-' + (state.book.length + 1), ASSET_CLASS: 'FX', HEDGING_SET: 'EURUSD', DIRECTION: 'LONG', NOTIONAL: 1000000, MATURITY_YEARS: 1, MTM: 0 });
-      state.bookFrom = 'given'; recompute('a trade added');
+      state.book.push({ TRADE_ID: 'NEW-' + (state.book.length + 1), ASSET_CLASS: 'FX', HEDGING_SET: 'EURUSD', TRANSACTION_TYPE: 'LINEAR', DIRECTION: 'LONG',
+        NOTIONAL: 1000000, MATURITY_YEARS: 1, MTM: 0 });
+      recompute('a trade added');
     } else if (act === 'remove') {
       if (state.selected === null || !state.book[state.selected]) { error('Click a trade first, then Remove row.'); return; }
-      state.book.splice(state.selected, 1); state.selected = null; state.bookFrom = 'given'; recompute('a trade removed');
-    } else if (act === 'demo') { Object.assign(state, { bookFrom: 'demo', book: [], terms: {}, whatIf: {} }); recompute('the demo book'); }
+      state.book.splice(state.selected, 1); state.selected = null; recompute('a trade removed');
+    } else if (act === 'demo') { state.whatIf = {}; loadBook(''); }
     else if (act === 'reset-params') { state.whatIf = {}; recompute('the parameter file'); }
     else if (act === 'recompute') { recompute(''); }
   });

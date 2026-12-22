@@ -114,7 +114,7 @@ def test_the_worked_example_holds():
     t = maths.Trade("T", "NS", "FX", "EURUSD", "", "", False, "LINEAR", "LONG", 1e7, 0, 0, 1.0, 0, "", "", 0, 0, 0, 0, 0, 0.0)
     ns = maths.NettingSet("NS", "CP", False, False, 0, 0, 0, 0, 0, 1, 0, False)
     assert maths.netting_set_ead(ns, [t], RULES).ead == pytest.approx(560_000, rel=1e-12)
-    assert "= 560,000" in engines.SaCcr.worked
+    assert engines.SaCcr.worked.endswith(" = 560000")
 
 
 def test_the_ead_output_through_compute_equals_the_sample(tmp_path):

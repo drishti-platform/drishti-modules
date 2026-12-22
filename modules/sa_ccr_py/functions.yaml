@@ -22,4 +22,4 @@ api:
   - "POST /m/sa_ccr_py/api/sa-ccr/output"
   - "GET /m/sa_ccr_py/api/sa-ccr/outputs/{output}"
 engines:
-  - {name: SaCcr, entry: "sa_ccr.engines:SaCcr", kind: saccr-ead, word: SACCR, reads: [saccr-trades, saccr-netting-sets], worked: "SaCcr('FX forward EURUSD 10,000,000, 1 year, unmargined, MTM 0') = 560,000", about: "SA-CCR exposure at default (OSFI CAR Ch.7 para 93-162) of the supplied trades and margin terms, per netting set, asset class and hedging set."}
+  - {name: SaCcr, entry: "sa_ccr.engines:SaCcr", kind: saccr-ead, word: SACCR, reads: [saccr-trades, saccr-netting-sets], worked: "SaCcr('FX forward EURUSD 10,000,000, 1 year, unmargined, MTM 0') = 560000", about: "SA-CCR exposure at default (OSFI CAR Ch.7 para 93-162) of the supplied trades and margin terms, per netting set, asset class and hedging set."}

@@ -162,7 +162,7 @@ class SaCcr(_Engine):
     proxy = _play.PROXY
     word = "SACCR"
     reads = ["saccr-trades", "saccr-netting-sets"]
-    worked = "SaCcr('FX forward EURUSD 10,000,000, 1 year, unmargined, MTM 0') = 560,000"
+    worked = "SaCcr('FX forward EURUSD 10,000,000, 1 year, unmargined, MTM 0') = 560000"
     version = VERSION
 
     def compute(self, req, inputs, progress=None):
@@ -209,7 +209,12 @@ class SaCcr(_Engine):
         return _Result(tables={self.playground: typed_table(rows, self.playground)}, meta={"rows": len(rows), "ead": s["EAD"]})
 
     def lake_book(self, req, inputs):
-        """One netting set of the lake (its terms and trades of a business date, the latest when none is given) as the Playground's rows."""
+        """The Playground's book as rows to edit: one netting set of the lake (its terms and trades of a business date, the latest when none
+        is given) when netting-set is named; otherwise the demo book (book-from demo), which reads no table."""
+        if not str(req.param("netting-set") or "") and str(req.param("book-from") or "") == "demo":
+            terms, trades = _play.demo_book()
+            rows = _play.book_rows(terms, trades, "", f"{SOURCE}: {_play.demo_name()}")
+            return _Result(tables={self.book: typed_table(rows, self.book)}, meta={"rows": len(rows)})
         ns = str(req.param("netting-set") or "")
         try:
             terms, trades, day = _play.book_of_lake(read_rows(_need(inputs, SETS, self.book)), read_rows(_need(inputs, TRADES, self.book)),

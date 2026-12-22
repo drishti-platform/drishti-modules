@@ -103,12 +103,15 @@ def test_the_proxy_rows():
         P.proxy_rows([{"notional": 1}] * 201, R, "t")
 
 
-def test_the_answer_carries_the_book_whole_so_the_page_can_send_it_back():
-    rows = demo()
-    s = level(rows, "SET")[0]
-    terms = {k: s[k] for k in P.SET_FIELDS}
-    book = [{k: r[k] for k in P.TRADE_FIELDS} for r in level(rows, "TRADE")]
-    assert level(P.answer(terms, book, R), "SET")[0]["EAD"] == s["EAD"]
+def test_the_book_output_gives_the_demo_book_and_it_comes_back_whole():
+    """The page edits the rows saccr-book gives (the demo book, or a netting set of the lake) and sends them back as the book."""
+    terms, trades = P.demo_book()
+    rows = P.book_rows(terms, trades, "", "demo")
+    s = [r for r in rows if r["LEVEL"] == "SET"][0]
+    back_terms = {k: s[k] for k in P.SET_FIELDS if s[k] is not None}
+    back_book = [{k: r[k] for k in P.TRADE_FIELDS if r[k] is not None} for r in rows if r["LEVEL"] == "TRADE"]
+    assert level(P.answer(back_terms, back_book, R), "SET")[0]["EAD"] == level(demo(), "SET")[0]["EAD"]
+    assert len(P.COLUMNS[P.OUTPUT]) <= 60 and all(len(c) <= 60 for c in P.COLUMNS.values())   # the host reserves 4 MB a column (256 MB: 64)
 
 
 # ---- the page --------------------------------------------------------------------------------------------------------------------------
