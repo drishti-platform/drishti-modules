@@ -9,7 +9,7 @@
 
 pack: sa_cva_py
 domain: sa_cva_py
-version: "0.2.2"
+version: "0.2.1"
 code: SACV
 title: SA-CVA sample
 description: "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 8, a module written entirely in Python and the template for new ones"
@@ -34,11 +34,7 @@ graph:
     - {pattern: ^EXP-, kind: cva-exposures}
     - {pattern: ^SACVA-, kind: sacva-capital}
     - {pattern: ^BACVA-, kind: bacva-capital}
-  fields:
-    COUNTERPARTY_ID:
-      kind: cva-exposures
-      label: Counterparty id
-      scope: pack
+  fields: {}
   badges:
     cva-sensitivities: "fmt($.SENSITIVITY, 'amount2') + ' ' + $.RISK_CLASS + ' ' + $.RISK_FACTOR"
     cva-exposures: "fmt($.EAD, 'amount0') + ' EAD, ' + $.CREDIT_QUALITY"
