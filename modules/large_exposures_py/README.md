@@ -2,7 +2,7 @@
 module: large_exposures_py
 title: Large exposures
 domain: large_exposures_py
-version: 0.1.0
+version: 0.1.1
 summary: "Large exposures under OSFI Guideline B-2: each counterparty and group of connected counterparties after credit risk mitigation against Tier 1, the 10 % threshold, the 25 % limit (tighter between systemically important banks), exemptions, the largest 20 and an OSFI930-shaped export; written entirely in Python"
 ---
 <!--
@@ -50,7 +50,7 @@ The module is written entirely in Python, with no Java. Its engine `large-exposu
 The module id is `large_exposures_py` and the Python package is `large_exposures`. Nothing is valued here: the exposures, the collateral after
 haircuts, the look-through and the offsetting are supplied by the bank.
 
-> **Version `0.1.0`.** Built and included:
+> **Version `0.1.1`.** Built and included:
 >
 > - the maths (standard library only) and the parameter file, with a B-2 paragraph on every value;
 > - the engine with five outputs;
@@ -103,12 +103,12 @@ the output.
 
 ## Install
 
-The module ships as one package, `large_exposures_py-0.1.0.dmod`. The package holds the Python package, the engine's descriptor and settings,
+The module ships as one package, `large_exposures_py-0.1.1.dmod`. The package holds the Python package, the engine's descriptor and settings,
 the contracts, the Sutras, the page and the sample data. It needs no Java, no pom and no Maven step, and nothing goes into `lib/engines`.
 
 1. **Make the package** from a Drishti install or checkout, with the modules repository beside it:
    `java -jar lib/drishti-server-*-exec.jar module pack <drishti-modules>/modules/large_exposures_py --out dist`
-2. **Check it.** `java -jar lib/drishti-server-*-exec.jar module verify dist/large_exposures_py-0.1.0.dmod --conformance` runs the module
+2. **Check it.** `java -jar lib/drishti-server-*-exec.jar module verify dist/large_exposures_py-0.1.1.dmod --conformance` runs the module
    rules (C1 to C18).
 3. **Install it** with `java -jar lib/drishti-server-*-exec.jar module install dist --into <modules folder>`, then restart the server. On an
    application, also add `large_exposures_py` to the distribution's `modules:`.
@@ -131,7 +131,7 @@ the contracts, the Sutras, the page and the sample data. It needs no Java, no po
 - The module needs a server whose kernel API is 1.2 or later and below 2 (`kernel: ">=1.2 <2.0"` in `module.yaml`).
 - It is built against the SDK named in `sdk.pin`.
 - The server hosts the engine the package names, checked against the digest of its Python code.
-- `java -jar lib/drishti-server-*-exec.jar module kit dist/large_exposures_py-0.1.0.dmod --cases modules/large_exposures_py/tests/kit` runs
+- `java -jar lib/drishti-server-*-exec.jar module kit dist/large_exposures_py-0.1.1.dmod --cases modules/large_exposures_py/tests/kit` runs
   the engine kit (the hand-worked day and Playground suites) on the package over a real worker. A site that requires certified engines keeps
   that run's certificate beside the package.
 
@@ -212,4 +212,5 @@ over its limit, one province is exempt, and one G-SIB counts against the tighter
 
 | Version | What changed |
 |---|---|
+| 0.1.1 | The command line works when the module is installed as a package (`build` and `verify` read its data out of the `.dmod` and stop with an error when no data file is found), `build` passes the `--settings` it was given on to the loader, lays each table out as the pack declares (promoted columns) and stops on the loader's first non-zero exit code. |
 | 0.1.0 | First version. Covers groups of connected counterparties with the reason for each member, the B-2 exposure measure with SA-CCR derivatives, mitigation by substitution, labelled exemptions, the 10 % threshold, the 25 % limit and the tighter limits between systemically important banks, and the largest-N list as a setting. Includes the OSFI930-shaped CSV and XLSX, the page (Overview, Group, Playground, Files), the engine `large-exposures` with no Java, the command line and the sample data. |

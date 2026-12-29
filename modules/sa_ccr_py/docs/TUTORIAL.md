@@ -26,7 +26,7 @@
 What you need:
 
 - a Drishti server with the console beside it;
-- the module's package `sa_ccr_py-0.1.0.dmod`, or its folder;
+- the module's package `sa_ccr_py-0.1.1.dmod`, or its folder;
 - for the command line, a Python 3.11 or later with PyYAML and pyarrow.
 
 Every figure below is what the module computes with `python/sa_ccr/saccr-parameters.yaml` version 1.
@@ -43,13 +43,13 @@ java -jar lib/drishti-server-*-exec.jar module pack ../drishti-modules/modules/s
 java -jar lib/drishti-server-*-exec.jar module install dist --into <modules folder>
 ```
 
-Restart the server after the install. `module list --loaded` then shows `sa_ccr_py 0.1.0`.
+Restart the server after the install. `module list --loaded` then shows `sa_ccr_py 0.1.1`.
 
 **YAML.** The package says what it needs in its `module.yaml`. The engine is Python, named by its class, with no Java:
 
 ```yaml
 id: sa_ccr_py
-version: "0.1.0"
+version: "0.1.1"
 kernel: ">=1.2 <2.0"
 engines:
   python:

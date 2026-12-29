@@ -100,7 +100,7 @@ K = {
 }
 
 S = {
-    "id": "sa_ccr_py", "domain": "sa_ccr_py", "version": "0.1.0", "kernel": ">=1.2 <2.0", "code": "SACR", "category": "Risk",
+    "id": "sa_ccr_py", "domain": "sa_ccr_py", "version": "0.1.1", "kernel": ">=1.2 <2.0", "code": "SACR", "category": "Risk",
     "title": "SA-CCR", "menu": "sa_ccr_py", "icon": "shield",
     "about": "SA-CCR exposure at default per netting set under OSFI CAR Chapter 7 (replacement cost, PFE multiplier, add-ons by asset class, collateral and margin) from supplied trades; also the supervisory factor of the exposure what-if and pre-deal proxy",
     "home_about": "The SA-CCR exposure at default of every netting set from the trades and margin terms loaded, with freshness and what needs you",

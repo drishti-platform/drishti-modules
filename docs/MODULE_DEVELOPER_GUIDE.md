@@ -252,8 +252,8 @@ python3 tools/drishti.py <id> build --lake <folder> --dry-run    # prints the la
 python3 tools/drishti.py <id> build --lake <folder>          # one `lake build` per kind and date: Delta tables <domain>.<kind>, partitioned by business_date
 ```
 
-`build` runs the framework's `drishti.py lake build --from <file> --lake <lake> --new-table --domain <domain> --kind <kind> --table <kind> --key <ID> --as-of <date>
---mode overwrite-dates` (`overwrite-dates` replaces only the dates in the input, so re-running a day is safe). `--lake` is a **folder** or the **name of a lake of
+`build` runs the framework's `drishti.py [--settings <the files you gave>] lake build --from <file> --lake <lake> --pack <the module's pack of the kind> --domain <domain> --kind <kind> --key <ID> --as-of <date>
+--mode overwrite-dates` (`overwrite-dates` replaces only the dates in the input, so re-running a day is safe). The table is laid out as the pack declares (its promoted columns), as every load does; the settings files of your command go to the loader; the first load that exits non-zero stops `build` with that exit code; and `build` and `verify` stop with an error when they find no data file. Installed as a package (`.dmod`), the module's data files and packs are read out of the package. `--lake` is a **folder** or the **name of a lake of
 `config/lakes/`**; a bare name that no lake file of the install defines is resolved as a name and fails (section 15). The module's own `lakes/<name>.yaml`
 declares the tables (`uri: ${lake.root}/<domain>/<kind>`, `format: delta`, `contract`, `id`, `promote`, `retention`). The pack's `delta` connector then reads them.
 Iceberg is a parity alternative; nothing is Delta-only.
@@ -269,6 +269,10 @@ Iceberg is a parity alternative; nothing is Delta-only.
   of its attributes. Across modules the shared keys are country = ISO 3166-1 alpha-2 (`COUNTRY_ISO2`), admin-1 = ISO 3166-2 (`ADMIN1_ISO`), time zone = IANA name,
   currency = ISO 4217; `geography` owns the country, admin-1, city and time-zone kinds. To join to it, name it in `requires: {optional: {geography: ...}}` and list its
   kinds in `data/needs.yaml` with `required: false`.
+  A link becomes the pack's graph field of that name, and the server holds one graph field per name for all the modules it loads: two modules that link
+  one field name to different kinds, or with different labels, cannot be switched on together (the later pack is refused). Link a field only to the kind its
+  values are the key of, and give a shared key the label the other modules give it; `tools/test_pack_claims.py` loads the packs of every module together and
+  fails on any new clash.
 
 ---
 
@@ -304,7 +308,10 @@ attribute, `javascript:` URL or remote origin (C5). Vendored libraries are the c
 - **Home** (`homes/<home>.home.yaml` and `<home>.measures.yaml`): the page that opens first. The `.home.yaml` names the `layout` (areas and panels such as `health`,
   `exceptions`, `table-days`, `load-log`); the `.measures.yaml` names the KPIs, exceptions and the words the page links to. Home panels built from the platform's own
   measures (table freshness, loads, what needs you) work with no code; domain panels are added later.
-- **Landing page.** `landing: "home:<home>"` in `module.yaml` names what opens first for `module <id>` and the module switcher (check C17 holds it to the module's own package).
+  Area names are the module's own, except `status`, `kpis` and `launch`: the page draws those rows itself (the status line above, the KPI strip, the
+  command words below), so an area with one of those names overlaps them and the Home is refused (`DRS-2059`); `tools/test_module_landing.py` guards it.
+- **Landing page.** `landing: "home:<home>"` in `module.yaml` names what opens first for `module <id>` and the module switcher (check C17 holds it to the module's own package):
+  the address `/home/<home>`, which shows that Home whatever the person's start Home or an administrator's View as is.
   **No Home command word:** the Home opens by landing; a word declared in `functions:` must have a route (section 15, C11).
 
 ### 7.3 Console parts: `console/plugin.yaml` (format 2)

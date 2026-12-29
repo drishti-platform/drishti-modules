@@ -26,7 +26,7 @@
 What you need:
 
 - a Drishti server with the console beside it;
-- the module's package `large_exposures_py-0.1.0.dmod`, or its folder;
+- the module's package `large_exposures_py-0.1.1.dmod`, or its folder;
 - for the command line, Python 3.11 or later with PyYAML and pyarrow.
 
 Every figure below is what the module computes with `python/large_exposures/le-parameters.yaml` version 1.
@@ -40,7 +40,7 @@ switches it on there. Its menu entry, Large exposures, and the word `LEXP` then 
 
 ```bash
 java -jar lib/drishti-server-*-exec.jar module pack ../drishti-modules/modules/large_exposures_py --out dist
-java -jar lib/drishti-server-*-exec.jar module verify dist/large_exposures_py-0.1.0.dmod --conformance
+java -jar lib/drishti-server-*-exec.jar module verify dist/large_exposures_py-0.1.1.dmod --conformance
 java -jar lib/drishti-server-*-exec.jar module install dist --into <modules folder>
 ```
 
