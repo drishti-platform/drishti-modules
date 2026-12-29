@@ -23,8 +23,8 @@ Everything here is the convention every module follows, the framework's existing
    `${lake.root}` (a named `[lake.<name>]` section of the app's `.ini`). Iceberg is a parity alternative; nothing here is Delta-only.
 4. **The connector** is a `delta` connector declared in the module's pack, enabled by the lake switch, with the table's `domain`, its
    `layout` columns and the type-ahead index settings. Packs are tested with the demo connector **off**.
-5. **Public data** is refreshed by one standalone script per source (`tools/refresh_<source>.py`, with `.sh` and `.ps1` wrappers
-   where the framework still asks for them); the script writes into the test-data layout above. Never one combined script.
+5. **Public data** is refreshed by one standalone script per source (`tools/refresh_<source>.py`);
+   the script writes into the test-data layout above. Never one combined script.
 
 ## 2. Table naming, keys and the business date
 
@@ -38,7 +38,7 @@ Everything here is the convention every module follows, the framework's existing
 - **History (as-of):** a query asks for a business date and gets the table as it stood then (the latest snapshot on or before that
   date for reference tables). Reference rows that are valid over a period also carry `VALID_FROM` and `VALID_TO` (null = open).
 
-- **Module ids:** module ids use only lower-case letters, digits and `_`, with at least one letter; a module whose logic is entirely Python has an id ending in `_py` (e.g. `energy_analytics_py`) and its catalogue row carries `language: python`. Existing ids still carry hyphens until the one-pass rename (`tools/rename_ids.py`).
+- **Module ids:** module ids use only lower-case letters, digits and `_`, with at least one letter; a module whose logic is entirely Python has an id ending in `_py` (e.g. `energy_analytics_py`) and its catalogue row carries `language: python`.
 
 ## 3. Contracts
 
