@@ -51,7 +51,7 @@ java -jar lib/drishti-server-*-exec.jar module install dist --into <modules fold
 ```yaml
 id: large_exposures_py
 version: 0.1.0
-kernel: ">=1.1 <2.0"
+kernel: ">=1.2 <2.0"
 requires:
   optional:
     sa_ccr_py: ">=0.1 <1"

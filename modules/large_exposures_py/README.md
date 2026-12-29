@@ -124,9 +124,11 @@ the contracts, the Sutras, the page and the sample data. It needs no Java, no po
    `DRISHTI_MODULES_HOME` names the folder that holds the modules (`<drishti-modules>/modules`, not the repository root). A folder outside the
    Drishti checkout is read only when `--settings` names a settings file. Your own data goes in the same three input kinds (the data guide).
 
+**Reading inputs.** The engines read their inputs through the worker SDK's `inputs.columns(..)`, the one reader of the platform.
+
 **Pins and certificate.**
 
-- The module needs a server whose kernel API is 1.1 or later and below 2 (`kernel: ">=1.1 <2.0"` in `module.yaml`).
+- The module needs a server whose kernel API is 1.2 or later and below 2 (`kernel: ">=1.2 <2.0"` in `module.yaml`).
 - It is built against the SDK named in `sdk.pin`.
 - The server hosts the engine the package names, checked against the digest of its Python code.
 - `java -jar lib/drishti-server-*-exec.jar module kit dist/large_exposures_py-0.1.0.dmod --cases modules/large_exposures_py/tests/kit` runs

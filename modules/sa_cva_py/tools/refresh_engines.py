@@ -102,6 +102,7 @@ def descriptor(e) -> str:
               f"    key: {q(list(c['key']))}", f"    columns: {q(cols)}", "    mode: session", "    per: []",
               "    required: false"]                 # the capital and book outputs need it; the Playground output is answered without it
     L += ["options:", f"  column-types: {{ type: list, items: text, default: {q(types)}, label: Column types, help: \"INPUT.COLUMN:type of the columns that are not text.\" }}",
+          "  worker-inputs: { type: enum, options: [files, mapped], default: mapped, label: Worker inputs, help: \"mapped: the engine reads through the SDK's columns, so a hot date is read in place when the caller sees all of it; files: always a written copy.\" }",
           "params:"]
     for n, t, d in params():
         L.append(f"  {n}: {{ type: {t}, default: {q(d)}, label: {n} }}")

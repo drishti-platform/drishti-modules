@@ -25,6 +25,7 @@ real figure needs. The module id is `sa_cva_py` (the `-py` suffix marks a pure-P
 > **Status: SAMPLE, version `0.2.0`.** Built: the maths (standard library only), the parameter table with an OSFI paragraph on every value, two engines, four kinds with
 > contracts and Sutras, the SA-CVA Playground, the seeded sample data, the command line and the engine kit run. The module has no Java: on a server its two engines are named in
 > `module.yaml` (`engines.python`) and hosted from the package, and they read `cva-sensitivities` and `cva-exposures` from the module's lake.
+> The engines read their inputs through the worker SDK's `inputs.columns(..)`; a hot date is read in place when the caller sees every row and field.
 
 ## What it computes
 
@@ -53,7 +54,7 @@ the worker (the tests, the command line) the module falls back to plain stand-in
 the package `sa_cva` carries the parameter file and the Playground's demo book. `python modules/sa_cva_py/tools/refresh_engines.py` writes each engine's descriptor
 (`engines/descriptors/<id>.engine.yaml`) and settings (`engines/<id>.yaml`) from the package and the contracts (`--check` fails when it is stale).
 `java -jar lib/drishti-server-*-exec.jar module pack modules/sa_cva_py --out dist` packs it, and `module kit dist/sa_cva_py-0.2.0.dmod --cases modules/sa_cva_py/tests/kit`
-runs the engine kit on the package over a real worker. The module needs a server whose kernel API is 1.1 or later (`kernel: ">=1.1 <2.0"`). Install on a server: the `.dmod` alone (`java -jar lib/drishti-server-*-exec.jar module install <folder of the .dmod> --into <modules folder>`, then a
+runs the engine kit on the package over a real worker. The module needs a server whose kernel API is 1.2 or later (`kernel: ">=1.2 <2.0"`). Install on a server: the `.dmod` alone (`java -jar lib/drishti-server-*-exec.jar module install <folder of the .dmod> --into <modules folder>`, then a
 restart; on an application, also its id in the distribution's `modules:`). The package carries the Python package and each engine's descriptor and settings (`engines/<id>.yaml`), so
 nothing goes to `lib/engines` and no site file is needed; a site that wants other settings puts its own `config/engines/sa-cva-sacva.yaml` or
 `config/engines/sa-cva-bacva.yaml` above them. The sample data goes to the module's lake, by default `<data folder>/delta/sa_cva_py` (no `[lake.sa_cva_py]` section):

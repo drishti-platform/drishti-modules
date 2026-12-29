@@ -42,16 +42,6 @@ except ImportError:                                    # anywhere else (the test
             self.rows, self.tables, self.meta, self.files = rows or [], tables or {}, meta or {}, files or []
 
 
-def read_rows(path: str) -> list[dict]:
-    """One input table as a list of row dicts: the host's table files are Arrow files, the kernel's pool wrote Arrow streams."""
-    import pyarrow as pa
-    with open(path, "rb") as f:
-        magic = f.read(6)
-    with pa.OSFile(path, "rb") as src:
-        t = pa.ipc.open_file(src).read_all() if magic == b"ARROW1" else pa.ipc.open_stream(src).read_all()
-    return t.to_pylist()
-
-
 def as_of_of(req) -> str:
     v = req.param("as-of")
     try:
@@ -89,10 +79,11 @@ def typed_table(rows: list[dict], kind: str):
     return pa.table({n: pa.array([r.get(n) for r in rows], type=arrow[t]) for n, t in cols})
 
 
-def _need(inputs, kind: str, output: str) -> str:
+def _need(inputs, kind: str, output: str) -> list[dict]:
+    """The rows of the input ``kind``, through the SDK's columnar reader."""
     if kind not in inputs.names():
         raise ComputeError(f"{output} reads the table {kind}, which is not there")
-    return inputs.path(kind)
+    return inputs.columns(kind).dicts()
 
 
 def _on(rows: list[dict], as_of: str) -> list[dict]:
@@ -179,7 +170,7 @@ class SaCcr(_Engine):
         if kind == self.proxy:
             return self.scales(req, inputs)
         rules = rules_of(req)
-        set_rows, trade_rows = read_rows(_need(inputs, SETS, self.kind)), read_rows(_need(inputs, TRADES, self.kind))
+        set_rows, trade_rows = _need(inputs, SETS, self.kind), _need(inputs, TRADES, self.kind)
         as_of = as_of_of(req) if req.param("as-of") else _play.latest(set_rows, "")[0]     # blank: the latest date the netting sets hold
         sets, trades = book_of(set_rows, trade_rows, as_of)
         if not sets:
@@ -221,7 +212,7 @@ class SaCcr(_Engine):
         """One netting set of the lake (its terms and trades of a business date, the latest when none is given) as the Playground's rows to edit."""
         ns = str(req.param("netting-set") or "")
         try:
-            terms, trades, day = _play.book_of_lake(read_rows(_need(inputs, SETS, self.book)), read_rows(_need(inputs, TRADES, self.book)),
+            terms, trades, day = _play.book_of_lake(_need(inputs, SETS, self.book), _need(inputs, TRADES, self.book),
                                                     str(req.param("as-of") or ""), ns)
         except _play.PlaygroundError as e:
             raise ComputeError(str(e)) from None
@@ -233,7 +224,7 @@ class SaCcr(_Engine):
         ns = str(req.param("netting-set") or "")
         if not ns:
             raise ComputeError("name the netting set to explain (netting-set, as NS-0003)")
-        set_rows, trade_rows = read_rows(_need(inputs, SETS, self.explain_output)), read_rows(_need(inputs, TRADES, self.explain_output))
+        set_rows, trade_rows = _need(inputs, SETS, self.explain_output), _need(inputs, TRADES, self.explain_output)
         day, dates = _play.latest(set_rows, str(req.param("as-of") or ""))
         sets, trades = book_of([r for r in set_rows if str(r.get("NETTING_SET_ID")) == ns], trade_rows, day)
         if not sets:

@@ -27,6 +27,7 @@ inputs:
     required: false
 options:
   column-types: { type: list, items: text, default: ['cva-sensitivities.SENSITIVITY:number', 'cva-sensitivities.business_date:date'], label: Column types, help: "INPUT.COLUMN:type of the columns that are not text." }
+  worker-inputs: { type: enum, options: [files, mapped], default: mapped, label: Worker inputs, help: "mapped: the engine reads through the SDK's columns, so a hot date is read in place when the caller sees all of it; files: always a written copy." }
 params:
   as-of: { type: text, default: '', label: as-of }
   parameters-file: { type: text, default: '', label: parameters-file }

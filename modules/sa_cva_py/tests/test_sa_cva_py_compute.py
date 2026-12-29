@@ -30,21 +30,17 @@ class Req:
         return self.p.get(name, default)
 
 
-class In:
-    def __init__(self, tmp_path, tables):
-        self.f = {}
-        for kind, rows in tables.items():
-            p = tmp_path / f"{kind}.arrow"
-            t = pa.Table.from_pylist(rows)
-            with pa.OSFile(str(p), "wb") as sink, pa.ipc.new_file(sink, t.schema) as w:
-                w.write_table(t)
-            self.f[kind] = str(p)
-
-    def names(self):
-        return sorted(self.f)
-
-    def path(self, n):
-        return self.f[n]
+def In(tmp_path, tables):
+    """The host's hand-over as the SDK reads it: each input table as a table file under the scratch folder."""
+    from drishti_engine_python import frames
+    from drishti_engine_python.contract import Inputs as SdkInputs
+    files = {}
+    for kind, rs in tables.items():
+        (tmp_path / "in").mkdir(exist_ok=True)
+        t = pa.Table.from_pylist(rs)
+        frames.write_file(t, tmp_path / "in" / f"{kind}.arrows")
+        files[kind] = f"in/{kind}.arrows"
+    return SdkInputs(str(tmp_path), files)
 
 
 def sens_row(i, rc, st, bucket, factor, source, amount, **extra):
