@@ -112,6 +112,18 @@ def book_of(set_rows: list[dict], trade_rows: list[dict], as_of: str) -> tuple[l
     return sets, trades
 
 
+def intake_finding(sets: list, trades: list, as_of: str) -> dict:
+    """The intake as a data quality finding of the netting sets (the engine API's findings, kept by Drishti's data quality): the netting sets
+    of the date that no trade of the date names (an EAD of zero: often a trade feed that is late or cut). Counts and up to 20 netting set ids,
+    never a value; a warn. A trade naming a set with no terms row is refused before this (SACCR-D15)."""
+    used = {t.netting_set for t in trades}
+    empty = sorted(x.netting_set for x in sets if x.netting_set not in used)
+    words = (f"{len(empty)} of {len(sets)} netting sets have no trade on {as_of}: their EAD is zero" if empty
+             else f"every one of the {len(sets)} netting sets has a trade on {as_of}")
+    return {"kind": SETS, "date": as_of, "rule": "netting-set-has-trades", "onFail": "warn", "checked": len(sets), "failing": len(empty),
+            "words": words, "sampleKeys": empty[:20]}
+
+
 def ead_rows(results: list, as_of: str, rules: Rules) -> list[dict]:
     """The rows of ``saccr-ead``: TOTAL, each asset class across the netting sets, COUNTERPARTY, NETTING_SET (with its margin terms), and each
     set's ASSET_CLASS and HEDGING_SET add-ons."""
@@ -189,7 +201,8 @@ class SaCcr(_Engine):
         except (maths.MathsError, ParamsError) as e:
             raise ComputeError(str(e)) from None
         rows = ead_rows(results, as_of, rules)
-        return _Result(tables={self.kind: typed_table(rows, self.kind)}, meta={"rows": len(rows), "ead": rows[0]["EAD"]})
+        return _Result(tables={self.kind: typed_table(rows, self.kind)},
+                       meta={"rows": len(rows), "ead": rows[0]["EAD"], "findings": [intake_finding(sets, trades, as_of)]})
 
     def play(self, req, inputs):
         """The SA-CCR Playground: one netting set (the demo book, or the terms and 1 to 50 trades given) computed and explained step by step."""

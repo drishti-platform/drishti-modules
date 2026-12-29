@@ -127,6 +127,16 @@ def test_the_ead_output_through_compute_equals_the_sample(tmp_path):
     assert latest == t.to_pylist()
 
 
+def test_the_ead_answer_reports_its_intake_as_a_data_quality_finding(tmp_path):
+    """meta.findings (engine API 0.1.12): the netting sets with no trade on the date, counted, with up to 20 of their ids."""
+    r = engines.SaCcr().compute(Req("saccr-ead", **{"as-of": "2026-12-18"}), lake(tmp_path))
+    (f,) = r.meta["findings"]
+    assert f["kind"] == "saccr-netting-sets" and f["date"] == "2026-12-18" and f["rule"] == "netting-set-has-trades" and f["onFail"] == "warn"
+    assert f["checked"] == len(rows("saccr-netting-sets")) and len(f["sampleKeys"]) == min(20, f["failing"])
+    g = engines.intake_finding([maths.NettingSet("NS-EMPTY")], [], "2026-12-18")
+    assert g["checked"] == 1 and g["failing"] == 1 and g["sampleKeys"] == ["NS-EMPTY"] and "no trade" in g["words"]
+
+
 def test_the_book_the_explanation_and_the_playground_agree(tmp_path):
     inputs = lake(tmp_path)
     ns = "NS-0007"
