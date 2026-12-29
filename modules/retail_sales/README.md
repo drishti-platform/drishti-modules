@@ -50,7 +50,7 @@ module that exercises the framework's BI, pivot and maps most fully. No forecast
 |---|---|
 | Command-bar words | `RSTO`, `RPRD`, `RCUS`, `RSAL`, `RPRM`, `RSTK`, `RCAL` |
 | Pivot words | `RSAL`, `RPRM`, `RSTK` |
-| CLI group | `python tools/drishti.py retail_sales <command>`: `about`, `show`, `build`, `verify` |
+| CLI group | `python tools/drishti.py retail_sales <command>`: `about`, `show`, `build`, `verify`, `stores`, `products`, `promotions`, `sales`, `stock-outs` |
 | Calc functions | `retail_growth`, `retail_lfl_flag`, `retail_basket_value` |
 
 | Function | Arguments | What it does | Example | Worked value |
