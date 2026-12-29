@@ -364,7 +364,7 @@ home:
     'module.yaml': '''# The climate_and_emissions module's manifest (docs/GUIDE.md): content (packs, lenses, homes, BI, console parts) and a thin Java entry; no server logic.
 format: 1
 id: climate_and_emissions
-version: 0.1.0
+version: 0.1.1
 title: Climate and emissions
 about: "Emissions by country, sector and facility, hazard indicators by place, and the corporate and financed emissions a customer supplies (shown as supplied; nothing is modelled)"
 domain: climate
@@ -896,7 +896,7 @@ fields:
     'packs/climate_and_emissions/pack.yaml': '''# Climate and emissions pack of the climate_and_emissions module: Emissions by country, sector and facility, hazard indicators by place, and the corporate and financed emissions a customer supplies (shown as supplied; nothing is modelled).
 pack: climate_and_emissions
 domain: climate
-version: 0.1.0
+version: 0.1.1
 code: CLM
 title: Climate and emissions
 description: "Emissions by country, sector and facility, hazard indicators by place, and the corporate and financed emissions a customer supplies (shown as supplied; nothing is modelled)"
@@ -1153,6 +1153,55 @@ keys: { F9: raw }
     - {name: climate_and_emissions is loaded, get: /modules/climate_and_emissions/commands}
 ''',
 }}
+
+
+#: the command line (cli/climate_and_emissions_cli.py), written from the one template by `python tools/modgen.py cli`
+CLI = {
+    "id": "climate_and_emissions",
+    "domain": "climate",
+    "title": "Climate and emissions",
+    "widths": [
+        14,
+        14
+    ],
+    "kinds": {
+        "emission-country": {
+            "mnemonic": "CLEC",
+            "key": [
+                "EC_ID"
+            ],
+            "label": "Country emissions"
+        },
+        "emission-asset": {
+            "mnemonic": "CLEA",
+            "key": [
+                "EA_ID"
+            ],
+            "label": "Facility emissions"
+        },
+        "hazard-zone": {
+            "mnemonic": "CLHZ",
+            "key": [
+                "HZ_ID"
+            ],
+            "label": "Hazard zone"
+        },
+        "corporate-emission": {
+            "mnemonic": "CLCO",
+            "key": [
+                "CE_ID"
+            ],
+            "label": "Corporate emissions"
+        },
+        "financed-emission": {
+            "mnemonic": "CLFE",
+            "key": [
+                "FE_ID"
+            ],
+            "label": "Financed emissions"
+        }
+    }
+}
 
 if __name__ == "__main__":
     run(SPEC, MODULE)

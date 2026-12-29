@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/limits
 **Command line:**
 
 ```
-python tools/drishti.py module add limits-0.1.0.dmod --reason "add limits"
+python tools/drishti.py module add limits-0.1.1.dmod --reason "add limits"
 python tools/drishti.py module list
 ```
 

@@ -9,7 +9,7 @@
 
 pack: cat_exposure
 domain: cat
-version: "0.1.0"
+version: "0.1.1"
 code: CAT
 title: Catastrophe exposure
 description: "Insured locations by peril zone on maps, accumulation against capacity, and model losses shown as supplied"

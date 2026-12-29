@@ -390,7 +390,7 @@ home:
     'module.yaml': '''# The supply_chain module's manifest (docs/GUIDE.md): content (packs, lenses, homes, BI, console parts) and a thin Java entry; no server logic.
 format: 1
 id: supply_chain
-version: 0.1.0
+version: 0.1.1
 title: Supply chain
 about: "Orders, shipments, stock, suppliers, items and network nodes, with on-time-in-full worked out as plain aggregation of supplied dates and quantities"
 domain: supply_chain
@@ -979,7 +979,7 @@ fields:
     'packs/supply_chain/pack.yaml': '''# Supply chain pack of the supply_chain module: Orders, shipments, stock, suppliers, items and network nodes, with on-time-in-full worked out as plain aggregation of supplied dates and quantities.
 pack: supply_chain
 domain: supply_chain
-version: 0.1.0
+version: 0.1.1
 code: SCH
 title: Supply chain
 description: "Orders, shipments, stock, suppliers, items and network nodes, with on-time-in-full worked out as plain aggregation of supplied dates and quantities"
@@ -1301,6 +1301,62 @@ keys: { F9: raw }
     - {name: supply_chain is loaded, get: /modules/supply_chain/commands}
 ''',
 }}
+
+
+#: the command line (cli/supply_chain_cli.py), written from the one template by `python tools/modgen.py cli`
+CLI = {
+    "id": "supply_chain",
+    "domain": "supply_chain",
+    "title": "Supply chain",
+    "widths": [
+        14,
+        14
+    ],
+    "kinds": {
+        "supplier": {
+            "mnemonic": "SCSU",
+            "key": [
+                "SUPPLIER_ID"
+            ],
+            "label": "Supplier"
+        },
+        "item": {
+            "mnemonic": "SCIT",
+            "key": [
+                "ITEM_ID"
+            ],
+            "label": "Item"
+        },
+        "node": {
+            "mnemonic": "SCND",
+            "key": [
+                "NODE_ID"
+            ],
+            "label": "Network node"
+        },
+        "order-line": {
+            "mnemonic": "SCOL",
+            "key": [
+                "ORDER_LINE_ID"
+            ],
+            "label": "Order line"
+        },
+        "shipment": {
+            "mnemonic": "SCSH",
+            "key": [
+                "SHIPMENT_ID"
+            ],
+            "label": "Shipment"
+        },
+        "stock": {
+            "mnemonic": "SCST",
+            "key": [
+                "STOCK_ID"
+            ],
+            "label": "Stock position"
+        }
+    }
+}
 
 if __name__ == "__main__":
     run(SPEC, MODULE)

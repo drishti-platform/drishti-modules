@@ -20,11 +20,11 @@ The data is synthetic. Replace `<lake folder>` with your own folder.
 **From the command line:**
 
 ```
-python tools/drishti.py module add supply_chain-0.1.0.dmod --reason "add supply_chain"
+python tools/drishti.py module add supply_chain-0.1.1.dmod --reason "add supply_chain"
 python tools/drishti.py module list
 ```
 
-You should see `supply_chain 0.1.0` listed as installed.
+You should see `supply_chain 0.1.1` listed as installed.
 
 **YAML:** the module declares what it provides and what it only prefers (`module.yaml`):
 

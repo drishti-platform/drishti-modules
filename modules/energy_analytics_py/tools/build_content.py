@@ -88,8 +88,11 @@ for kd, v in K.items():
     v.update({"mnemonic": WORDS[kd], "id_field": IDS[kd], "key": m.KEY, "promote": PROMOTE[kd], "patterns": {IDS[kd]: v["id_pattern"][0]}})
     v["examples"].setdefault(IDS[kd], v["example_id"])
 
+#: its command line is its own (it runs the module's Python package, it loads no data): modgen.py cli leaves it as it is
+CLI_OWN = True
+
 S = {
-    "id": "energy_analytics_py", "domain": "energy_analytics_py", "version": "0.2.0", "kernel": ">=1.1 <2.0", "code": "ENAN", "category": "Energy",
+    "id": "energy_analytics_py", "domain": "energy_analytics_py", "version": "0.2.1", "kernel": ">=1.1 <2.0", "code": "ENAN", "category": "Energy",
     "title": "Energy analytics", "menu": "energy_analytics_py", "icon": "graph-up",
     "about": "Statistics on the energy_markets tables: price profile, volatility, hub correlation, price duration, mix share, load-price fit, storage band; a module written entirely in Python",
         "home_about": "The statistics computed from the energy_markets tables: freshness by table, loads and what needs you",

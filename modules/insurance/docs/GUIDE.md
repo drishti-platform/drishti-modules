@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/insurance
 **From the command line:**
 
 ```
-python tools/drishti.py module add insurance-0.1.0.dmod --reason "add insurance"
+python tools/drishti.py module add insurance-0.1.1.dmod --reason "add insurance"
 python tools/drishti.py module list
 ```
 

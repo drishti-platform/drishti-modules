@@ -9,7 +9,7 @@
 
 pack: aml
 domain: aml
-version: "0.1.0"
+version: "0.1.1"
 code: AML
 title: Anti-money laundering
 description: "Transaction monitoring data, alerts, cases, customer risk ratings and the SAR/STR workflow; scores and alerts are shown as supplied"

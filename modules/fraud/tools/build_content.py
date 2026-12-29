@@ -101,6 +101,7 @@ CATEGORY code R The fraud type of the event
 ROLES_KINDS = list(K_)
 
 S = {
+    "version": "0.1.1", "changes": [("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
     "id": "fraud", "domain": "fraud", "code": "FRD", "title": "Fraud", "menu": "fraud", "icon": "exclamation-diamond", "fincrime": True, "personal": True,
     "about": "Fraud events, alerts, rule hits, investigator queues, chargebacks and losses for card, account, application and payment fraud; scores as supplied",
     "intro": "Card, account-takeover, application, payment-scam and cheque fraud: the events a fraud engine scored, the alerts and rule hits it raised, the investigator queues, chargebacks and booked losses. "

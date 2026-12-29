@@ -9,7 +9,7 @@
 
 pack: compliance_controls
 domain: compliance
-version: "0.1.0"
+version: "0.1.1"
 code: CMP
 title: Compliance controls
 description: "Obligations, controls, control tests, attestations, findings and evidence references"

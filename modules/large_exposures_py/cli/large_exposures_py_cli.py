@@ -13,7 +13,6 @@ test data loaded into a Delta lake, and a check of that data against the module'
     drishti.py large_exposures_py lookup <kind> <id> [--json]
     drishti.py large_exposures_py build --lake <name or folder> [--only <kind>] [--dry-run]
     drishti.py large_exposures_py verify [--only <kind>]
-
 Nothing here names a folder: the module's own folder is where this file is installed (or, read straight out of its package, the package:
 its data files and packs are unpacked into a scratch folder for the command and removed after), the lake is the one you name.
 """
@@ -52,6 +51,7 @@ KINDS = {
         "Large exposures"
     ]
 }
+RULES = {}
 
 
 def _package():
@@ -85,12 +85,34 @@ def _all_files(home, kinds, CliError):
     return out
 
 
-def _rows(f):
+def _read(f):
     op = gzip.open if f.suffix == ".gz" else open
     with op(f, "rt", encoding="utf-8") as fh:
         for line in fh:
             if line.strip():
                 yield json.loads(line)
+
+
+def _rows(home, kind):
+    """(file, row) of every data row of the kind, file by file."""
+    for f in _files(home, kind):
+        for r in _read(f):
+            yield f, r
+
+
+def _rule_message(rule, r):
+    """What a row breaks of one of the module's rules (differ, order, present; ``when`` limits it to some values), else None."""
+    w = rule.get("when")
+    if w and r.get(w[0]) not in w[1]:
+        return None
+    a, b = r.get(rule["a"]), r.get(rule.get("b", "_"))
+    if rule["type"] == "differ" and a is not None and b is not None and a == b:
+        return rule.get("text") or f"{rule['a']} and {rule['b']} must differ"
+    if rule["type"] == "order" and a is not None and b is not None and a > b:
+        return rule.get("text") or f"{rule['a']} must not be after {rule['b']}"
+    if rule["type"] == "present" and r.get(rule["a"]) is None:
+        return rule.get("text") or f"{rule['a']} must be present"
+    return None
 
 
 def _pack_of(home, kind, CliError):
@@ -127,15 +149,15 @@ def register(groups, srv, ctx):
                 for k, v in (res.get("record") or res).items():
                     print(f"{k}: {v}")
             return 0
-        kinds = [a.only] if a.only else list(KINDS)
         with _home() as home:
+            kinds = [a.only] if a.only else list(KINDS)
             files = _all_files(home, kinds, CliError)
             if c == "verify":
                 bad = 0
                 for k in kinds:
                     n, key, seen = 0, KINDS[k][1].split("+"), set()
                     for f in files[k]:
-                        for r in _rows(f):
+                        for r in _read(f):
                             n += 1
                             ident = tuple(r.get(x) for x in key)                        # a key is unique within its business date
                             if None in ident or (ident, r.get("business_date")) in seen:
@@ -145,6 +167,11 @@ def register(groups, srv, ctx):
                             if not r.get("business_date") or not r.get("source"):
                                 bad += 1
                                 print(f"{k}: row {n}: business_date or source missing")
+                            for rule in RULES.get(k, []):
+                                m = _rule_message(rule, r)
+                                if m:
+                                    bad += 1
+                                    print(f"{k}: row {n}: {m}")
                     print(f"{k}: {n} rows checked" + ("" if files[k] else " (no data file)"))
                 return 1 if bad else 0
             if c == "build":

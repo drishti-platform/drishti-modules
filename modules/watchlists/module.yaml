@@ -9,7 +9,7 @@
 
 format: 1
 id: watchlists
-version: "0.1.0"
+version: "0.1.1"
 title: Watch lists
 about: "Sanctions, politically-exposed-person and internal watch lists as data, joined to parties by supplied identifier; keyed matching only, no fuzzy matching"
 domain: watchlists

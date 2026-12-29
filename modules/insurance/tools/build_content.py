@@ -23,7 +23,7 @@ import modgen  # noqa: E402
 
 S = {'id': 'insurance',
  'domain': 'insurance',
- 'version': '0.1.0',
+ 'version': '0.1.1',
  'code': 'INSR',
  'category': 'Insurance',
  'title': 'Insurance',

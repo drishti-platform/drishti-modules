@@ -355,7 +355,7 @@ Every module **exposes and documents** its commands: a module is not done withou
 |---|---|---|
 | **Command words** (mnemonics) | `functions.yaml` `functions:` (the same words as `module.yaml` `functions:`) and a route with `function: LIBBK` in `console/plugin.yaml` | type the word, then `<GO>`; with an id it opens the record |
 | **Pivot words** | `console/pivot-presets.yaml`; listed in `functions.yaml` `pivot-words:` | `LIBBRN BY BRANCH` |
-| **CLI group** | the file `cli/<id>_cli.py` defines `register(groups, srv, ctx)`; `functions.yaml` `cli:` lists it | `python tools/drishti.py <id> kinds\|lookup\|build\|verify\|tally` |
+| **CLI group** | the file `cli/<id>_cli.py` defines `register(groups, srv, ctx)`; `functions.yaml` `cli:` lists it. It is written from one template (`cli_py` of `tools/modgen.py`: build, verify, the module's rules, `tally` and commands of its own); `python tools/modgen.py cli [ids]` writes every module's again from its `tools/build_content.py` (`S`, or `CLI` for a module whose content is not field-table generated; `CLI_OWN = True` keeps a command line of its own) | `python tools/drishti.py <id> kinds\|lookup\|build\|verify\|tally` |
 | **Functions** (Rachana, calc) | in `java/<id>/` (`<Camel>Functions`: the `Provided` entries, `EXAMPLES`, `WORKED`) or `python/<pkg>/functions.py`; **generated** into `functions.yaml` `calc:` | a content module has none of its own; Rachana joins work on any kind |
 | **Engines** (Python modules) | `python/<pkg>/engines.py`; **generated** into `functions.yaml` `engines:` | `<pkg>.engines:<Class>` |
 | **API proxy** | `api:` in `console/plugin.yaml`; listed in `functions.yaml` `api:` | `GET /m/<id>/api/<kind>/{id}` goes to `/api/v1/<prefix>/<kind>/{id}` |

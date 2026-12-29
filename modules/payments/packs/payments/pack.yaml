@@ -9,7 +9,7 @@
 
 pack: payments
 domain: payments
-version: "0.1.0"
+version: "0.1.1"
 code: PAY
 title: Payments
 description: "Payment flows, cut-offs, exceptions, settlement positions and fraud flags as supplied"

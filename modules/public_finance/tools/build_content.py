@@ -349,7 +349,7 @@ home:
     'module.yaml': '''# The public_finance module's manifest (docs/GUIDE.md): content (packs, lenses, homes, BI, console parts) and a thin Java entry; no server logic.
 format: 1
 id: public_finance
-version: 0.1.0
+version: 0.1.1
 title: Public finance
 about: "Government budgets, spending, debt and procurement awards from open-government sources, as published"
 domain: public_finance
@@ -830,7 +830,7 @@ fields:
     'packs/public_finance/pack.yaml': '''# Public finance pack of the public_finance module: Government budgets, spending, debt and procurement awards from open-government sources, as published.
 pack: public_finance
 domain: public_finance
-version: 0.1.0
+version: 0.1.1
 code: PFN
 title: Public finance
 description: "Government budgets, spending, debt and procurement awards from open-government sources, as published"
@@ -1089,6 +1089,55 @@ keys: { F9: raw }
     - {name: public_finance is loaded, get: /modules/public_finance/commands}
 ''',
 }}
+
+
+#: the command line (cli/public_finance_cli.py), written from the one template by `python tools/modgen.py cli`
+CLI = {
+    "id": "public_finance",
+    "domain": "public_finance",
+    "title": "Public finance",
+    "widths": [
+        14,
+        14
+    ],
+    "kinds": {
+        "jurisdiction": {
+            "mnemonic": "PFJU",
+            "key": [
+                "JURISDICTION_ID"
+            ],
+            "label": "Jurisdiction"
+        },
+        "budget-line": {
+            "mnemonic": "PFBL",
+            "key": [
+                "BL_ID"
+            ],
+            "label": "Budget line"
+        },
+        "spending": {
+            "mnemonic": "PFSP",
+            "key": [
+                "SPEND_ID"
+            ],
+            "label": "Spending"
+        },
+        "debt": {
+            "mnemonic": "PFDB",
+            "key": [
+                "DEBT_ID"
+            ],
+            "label": "Debt"
+        },
+        "award": {
+            "mnemonic": "PFAW",
+            "key": [
+                "AWARD_KEY"
+            ],
+            "label": "Award"
+        }
+    }
+}
 
 if __name__ == "__main__":
     run(SPEC, MODULE)

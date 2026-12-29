@@ -9,7 +9,7 @@
 
 format: 1
 id: public_health
-version: "0.1.0"
+version: "0.1.1"
 title: Public health
 about: "Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography"
 domain: phealth

@@ -22,7 +22,14 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parent.parent
-GENERATED = ("sa_cva_py", "sa_ccr_py", "large_exposures_py")
+#: every module whose command line is written from the one template (tools/modgen.py cli_py); a module's own (CLI_OWN) is not
+GENERATED = tuple(sorted(f.parent.parent.name for f in (REPO / "modules").glob("*/cli/*_cli.py") if "def _pack_of(" in f.read_text(encoding="utf-8")))
+OWN = ("energy_analytics_py", "it_operations", "retail_sales")
+
+
+def test_every_module_but_those_with_a_command_line_of_their_own_uses_the_one_template():
+    every = {f.parent.parent.name for f in (REPO / "modules").glob("*/cli/*_cli.py")}
+    assert set(GENERATED) == every - set(OWN) and {"sa_cva_py", "aml", "workforce", "watchlists"} <= set(GENERATED)
 
 
 class CliError(Exception):
@@ -115,3 +122,15 @@ def test_without_settings_the_child_gets_none(tmp_path, monkeypatch, capsys):
     _run(mod, "sa_cva_py", ["build", "--lake", "demo", "--dry-run", "--only", "sacva-capital"])
     out = capsys.readouterr().out
     assert "lake build" in out and "--settings" not in out and "--pack" in out
+
+
+def test_tally_and_a_modules_own_command_read_the_package(tmp_path, capsys):
+    mod = _load(_dmod(tmp_path, "aml"), "aml")
+    assert _run(mod, "aml", ["tally", "aml-alert", "--by", "STATUS"]) == 0
+    assert capsys.readouterr().out.strip(), "a count per value"
+    wl = _load(_dmod(tmp_path, "watchlists"), "watchlists")
+    parties = tmp_path / "parties.jsonl"
+    parties.write_text('{"PARTY_ID": "P1", "ID_TYPE": "LEI", "ID_VALUE": "none"}\n', encoding="utf-8")
+    assert _run(wl, "watchlists", ["match", "--parties", str(parties)]) == 0
+    assert "listed; matched on identifiers only" in capsys.readouterr().out
+    assert _run(mod, "aml", ["verify"]) == 0, "the module's rules hold on its own data"

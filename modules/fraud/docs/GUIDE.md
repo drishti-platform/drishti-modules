@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/fraud
 **Command line:**
 
 ```
-python tools/drishti.py module add fraud-0.1.0.dmod --reason "add fraud"
+python tools/drishti.py module add fraud-0.1.1.dmod --reason "add fraud"
 python tools/drishti.py module list
 ```
 

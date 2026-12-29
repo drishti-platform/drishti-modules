@@ -23,7 +23,7 @@ import modgen  # noqa: E402
 
 S = {'id': 'hospital_operations',
  'domain': 'hospital',
- 'version': '0.1.0',
+ 'version': '0.1.1',
  'code': 'HOPS',
  'category': 'Health',
  'title': 'Hospital operations',

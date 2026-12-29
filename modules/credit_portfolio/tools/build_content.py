@@ -90,6 +90,7 @@ VALUATION_DATE date R Date of the appraisal
 }
 
 S = {
+    "version": "0.1.1", "changes": [("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
     "id": "credit_portfolio", "domain": "credit", "code": "CRP", "title": "Credit portfolio", "menu": "credit", "icon": "bank", "personal": True,
     "about": "Loans, ratings, collateral, delinquency and provision inputs as supplied: obligors, facilities, balances, rating events, expected credit loss",
     "intro": "The credit book as the credit systems supply it: obligors and their ratings, facilities, daily balances with arrears and stage, rating events, collateral, and the expected-credit-loss inputs and result. "

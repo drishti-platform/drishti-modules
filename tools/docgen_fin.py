@@ -10,6 +10,7 @@
 README (front matter, contributions, commands), GUIDE, DATA_GUIDE (the field tables modgen reads back) and TUTORIAL."""
 from __future__ import annotations
 
+import modgen  # noqa: E402
 import json
 import re
 
@@ -178,6 +179,7 @@ def readme(S, module) -> str:
           "## Landing page", "",
           f"`module.yaml` declares `landing: {S['landing']}` (the {S['title']} Home). `module {S['id']}` (command line or command box) and the UI module "
           "switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` and checks it (conformance C17).", ""]
+    L += modgen.changes_table(S.get("changes"))
     return "\n".join(L)
 
 

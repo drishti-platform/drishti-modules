@@ -9,7 +9,7 @@
 
 pack: clinical_trials
 domain: trials
-version: "0.1.0"
+version: "0.1.1"
 code: CTRL
 title: Clinical trials
 description: "Trial registry (ClinicalTrials.gov public data), sites, arms, and a sponsor's own enrolment as supplied"
