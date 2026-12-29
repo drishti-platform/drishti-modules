@@ -71,6 +71,19 @@ panels:
       - {label: Country, bind: $.COUNTRY}
       - {label: Industry system, bind: $.INDUSTRY_SYSTEM}
       - {label: Industry code, bind: $.INDUSTRY_CODE}
+  - id: connection
+    kind: form
+    title: Note on the connection
+    area: right
+    submitLabel: Send the note for approval
+    form:                                  # write-back: kept as a correction on the record after one approver (never the sender), with a reason;
+      save: {kind: le-counterparties, target: overlay, approval: one, reason: required}   # the form of the action le-counterparty.note-connection
+      fields:
+        - {id: connection_note, label: Connection note, bind: CONNECTION_NOTE, type: textarea, required: true, max-length: 1000,
+           placeholder: "Why this counterparty is, or is not, connected to its parent"}
+    on:
+      submit:
+        - {host: le-counterparty.note-connection}
   - {use: "source-footer@1"}
 keys:
   F9: raw

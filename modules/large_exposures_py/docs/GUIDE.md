@@ -362,6 +362,12 @@ Open the page from the menu (Large exposures), with the word `LEXP`, or at `/m/l
 The page computes nothing itself. Every figure is a cell of the engine's answer, and the page draws it with Elements (`drishti-chart`,
 `drishti-grid`).
 
+**A note on a counterparty's connection.** A counterparty's own page (`LECP CP-001`) has the form **Note on the connection**: the bank's words
+on why the counterparty is, or is not, connected to its parent (`CONNECTION_NOTE`, B-2 ¶66 and ¶69). Sending it needs a reason; the note is
+kept on the record as a correction once another person approves it (never the sender). The same change is the module's action
+`le-counterparty.note-connection` (`actions:` in `module.yaml`), the one way a screen or a generated application asks for it: the server offers
+it only to a person who may edit the field, checks the request again and answers in words.
+
 ## 7. The Playground
 
 The Playground computes a book of up to 50 counterparties and 50 exposures, with its Tier 1, on the server again whenever the book changes. It

@@ -63,5 +63,15 @@ docs:
   tutorials: [docs/TUTORIAL.md]
   knowledge: docs/knowledge/large_exposures_py.md
   glossary: docs/knowledge/glossary.yaml
+actions:                                             # the change a screen or a generated application may ask for (one form with save: of the pack)
+  - id: le-counterparty.note-connection
+    title: Note on a counterparty's connection
+    about: "Records the bank's own words on why a counterparty is, or is not, connected to its parent; the note waits for one approver"
+    kind: le-counterparties
+    form: le-counterparties#connection
+    input: [connection_note]
+    confirm: "Send this connection note for approval: it is kept on the counterparty's record once another person approves it"
+    approval: one
+    audit: le-connection-note
 resources:
   memory-mb: 64
