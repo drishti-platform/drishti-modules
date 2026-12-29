@@ -42,13 +42,12 @@ S = {
     "optional": {"geography": ">=0.1 <1", "market_data": ">=1.0 <2"}, "optional_kinds": {"geography": ["country", "admin1", "time-zone"], "market_data": ["commodity"]},
     "refresh_scripts": ["refresh_eia.py", "refresh_entsoe.py", "refresh_aeso.py", "refresh_ieso.py", "generate_data.py"],
     "sources": [("US Energy Information Administration (EIA) Open Data", "US government work, public domain; free API key in EIA_API_KEY (never committed)", False, "US demand, generation by fuel, prices, gas storage, Henry Hub"),
-                ("ENTSO-E Transparency Platform", "free reuse with attribution under the platform's terms; free token in ENTSOE_TOKEN; to be confirmed in the public-data audit", True, "European load, generation, day-ahead prices, outages"),
-                ("AESO (Alberta)", "the AESO's published terms of use; to be confirmed in the public-data audit", True, "pool price, load, generation"),
-                ("IESO (Ontario)", "IESO open data licence; to be confirmed in the public-data audit", True, "price, demand, generation"),
+                ("ENTSO-E Transparency Platform", "free reuse with attribution under the platform's terms; free token in ENTSOE_TOKEN; check the current terms", True, "European load, generation, day-ahead prices, outages"),
+                ("AESO (Alberta)", "the AESO's published terms of use; check the current terms", True, "pool price, load, generation"),
+                ("IESO (Ontario)", "IESO open data licence; check the current terms", True, "price, demand, generation"),
                 ("Synthetic generator (tools/generate_data.py)", "Proprietary (part of Drishti); fictitious figures, look-alike zone names", False, "every committed test file")],
     "licences": "The committed test data is synthetic: look-alike zone names with invented figures from a seeded generator, so tests need no key or network. "
-                "Real data is fetched by the refresh scripts on a site that holds the keys. EIA is public domain; ENTSO-E, AESO and IESO terms are to be confirmed "
-                "in the public-data audit, and real extracts from those three are internal-only until then.",
+                "Real data is fetched by the refresh scripts on a site that holds the keys. EIA is public domain; ENTSO-E, AESO and IESO terms are still to be confirmed, and real extracts from those three are internal-only until then.",
     "presets": [{"id": "price-by-hub-by-hour", "title": "Price by hub by hour", "word": "ENPRICE", "source": "bi.energy_power_price", "detail": "Average price by hub and hour ending",
                  "rows": ["HUB_ID"], "columns": ["HOUR_ENDING"], "values": ["Average price"]},
                 {"id": "generation-by-fuel", "title": "Generation by fuel by area", "word": "ENMIX", "source": "bi.energy_generation_mix", "detail": "Generation by area and fuel",

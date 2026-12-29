@@ -47,7 +47,7 @@ sources:
   internal-only: false
   used-for: every committed test file
 - name: 'Open government sources: USAspending, Fiscal Data, Open Canada, TED (refresh scripts planned)'
-  licence: open terms as the owner understands them; re-checked before any data is committed; IMF data is excluded
+  licence: open terms (check the current terms before any data is committed); IMF data is excluded
   internal-only: true
   used-for: award, spending, debt and budget-line
 refresh: tools/generate_data.py
@@ -213,7 +213,7 @@ The committed test data is synthetic, from a seeded generator. The public source
 | Source | Licence | Internal only | Used for |
 |---|---|---|---|
 | Synthetic generator (tools/generate_data.py) | Proprietary (part of Drishti); fictitious figures | no | every committed test file |
-| Open government sources: USAspending, Fiscal Data, Open Canada, TED (refresh scripts planned) | open terms as the owner understands them; re-checked before any data is committed; IMF data is excluded | yes | award, spending, debt and budget-line |
+| Open government sources: USAspending, Fiscal Data, Open Canada, TED (refresh scripts planned) | open terms (check the current terms before any data is committed); IMF data is excluded | yes | award, spending, debt and budget-line |
 
 Every kind's links to its data contract and its example and where its data comes from (an external source and the data feed that pulls it, a generator of synthetic data, or a Drishti engine) are below: *Data contracts* and *Data retrieval*.
 

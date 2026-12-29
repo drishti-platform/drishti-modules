@@ -202,7 +202,7 @@ Screens (Sutras):
 
 ## Data sources and licences
 
-No participant-level data is held at all: enrolment is a count per site and date. Site investigator names are not stored (a role only). A sponsor's own enrolment and targets are **commercial-confidential**: row rule on `SPONSOR` so a user sees only the sponsors they are entitled to; registry rows are public. Licences are the owner's understanding, to be re-checked in the public-data audit.
+No participant-level data is held at all: enrolment is a count per site and date. Site investigator names are not stored (a role only). A sponsor's own enrolment and targets are **commercial-confidential**: row rule on `SPONSOR` so a user sees only the sponsors they are entitled to; registry rows are public. Check each source's current terms before its data is committed or shipped.
 
 | Source | Licence | Internal only | Used for |
 |---|---|---|---|

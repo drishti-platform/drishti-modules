@@ -61,10 +61,10 @@ ISO 4217. Geography owns the country, admin-1, city and time-zone kinds.
 
 ## 5. Public versus internal-only
 
-Every public source is listed with its licence and terms in the module's DATA_GUIDE. **Licences and terms listed in the
-documents are the owner's understanding and must be re-checked in the public-data audit before any data is committed or shipped.**
-Data whose terms forbid redistribution is "internal only": used in demos on the owner's machine, switched off in shipped bundles, and
-raised with the owner before any external or client use (as with the IMF data and prices of the stock modules).
+Every public source is listed with its licence and terms in the module's DATA_GUIDE. **The licences and terms listed in the
+documents are a summary: check each source's current terms before its data is committed or shipped.**
+Data whose terms forbid redistribution is "internal only": used only in local demos, switched off in shipped bundles, and
+cleared before any external or client use.
 No real personal data is ever committed. Customer data is never committed.
 
 ## 6. Sample data

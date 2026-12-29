@@ -50,7 +50,7 @@ and are organisations; the module does not match them to other parties by fuzzy 
 
 ## Data sources
 
-| Source | Gives | Licence (owner's understanding; re-check in the public-data audit) |
+| Source | Gives | Licence (check the source's current terms) |
 |---|---|---|
 | USAspending.gov | US federal awards and spending | US government data, open (re-check) |
 | US Treasury Fiscal Data | US debt to the penny, outstanding by security type | US government data, open (re-check) |

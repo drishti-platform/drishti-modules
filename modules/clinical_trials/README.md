@@ -74,7 +74,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Data sources
 
-| Source | Gives | Licence and terms (to be re-checked in the public-data audit) |
+| Source | Gives | Licence and terms (check the source's current terms) |
 |---|---|---|
 | ClinicalTrials.gov API v2 (US National Library of Medicine) | studies, sites, arms, interventions, enrolment as registered | US government work; the site asks that the source and retrieval date are stated. Re-check in the audit. |
 | Sponsor enrolment feed (customer) | actual enrolment per site per date for the sponsor's own studies | customer data, never committed; the synthetic generator stands in |

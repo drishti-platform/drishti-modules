@@ -68,7 +68,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Data and licences
 
-| Source | Gives | Licence (to be re-checked in the public-data audit) |
+| Source | Gives | Licence (check the source's current terms) |
 |---|---|---|
 | Natural Earth | country shapes and label points, admin-1 regions at 50m | public domain |
 | GeoNames | country attributes, cities, postal areas, admin-1 names | Creative Commons Attribution 4.0: **attribute GeoNames (geonames.org)** |

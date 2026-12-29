@@ -41,7 +41,7 @@ depends-on:
   - DRISHTI_LAKE_ENABLED
 sources:
 - name: WHO Global Health Observatory OData API
-  licence: 'CC BY-NC-SA 3.0 IGO: attribution, non-commercial, share-alike. **Internal demos only** until the owner decides; raised before any external or client use'
+  licence: 'CC BY-NC-SA 3.0 IGO: attribution, non-commercial, share-alike. **Internal demos only** until the terms are cleared for external or client use'
   internal-only: true
   used-for: indicator definitions and values by country and year
 - name: CDC open data (data.cdc.gov)
@@ -193,11 +193,11 @@ Screens (Sutras):
 
 ## Data sources and licences
 
-Aggregate public data only; no individual-level data of any kind. Small counts (below 5) in a source are kept as published and flagged in `SUPPRESSED`; the module never tries to reconstruct a suppressed figure. The WHO licence is the only access concern (non-commercial): WHO-sourced rows carry `source=who-gho` so a bundle can exclude them. Licences are the owner's understanding, to be re-checked in the public-data audit.
+Aggregate public data only; no individual-level data of any kind. Small counts (below 5) in a source are kept as published and flagged in `SUPPRESSED`; the module never tries to reconstruct a suppressed figure. The WHO licence is the only access concern (non-commercial): WHO-sourced rows carry `source=who-gho` so a bundle can exclude them. Check each source's current terms before its data is committed or shipped.
 
 | Source | Licence | Internal only | Used for |
 |---|---|---|---|
-| WHO Global Health Observatory OData API | CC BY-NC-SA 3.0 IGO: attribution, non-commercial, share-alike. **Internal demos only** until the owner decides; raised before any external or client use | yes | indicator definitions and values by country and year |
+| WHO Global Health Observatory OData API | CC BY-NC-SA 3.0 IGO: attribution, non-commercial, share-alike. **Internal demos only** until the terms are cleared for external or client use | yes | indicator definitions and values by country and year |
 | CDC open data (data.cdc.gov) | US government data, generally public domain; each dataset's licence field must be read in the audit | no | US surveillance counts, vaccination coverage |
 | Our World in Data vaccination series, optional | CC BY 4.0 for most series; attribution; re-check | no | vaccination coverage |
 | Synthetic generator (seeded) | generated | no | a small stand-in so demos run offline and WHO data stays out of shipped bundles |

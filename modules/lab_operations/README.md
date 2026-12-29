@@ -74,7 +74,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Data sources
 
-| Source | Gives | Licence and terms (to be re-checked in the public-data audit) |
+| Source | Gives | Licence and terms (check the source's current terms) |
 |---|---|---|
 | Synthetic generator (seeded) | all kinds | generated; the committed sample |
 | Customer LIMS and instrument exports | all kinds | customer data, never committed |

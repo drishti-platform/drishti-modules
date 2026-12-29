@@ -49,7 +49,7 @@ S = {'id': 'clinical_trials',
              ('WHO ICTRP (optional, later)', 'terms to be confirmed; internal only until checked', True, 'registrations from non-US registries')],
  'licences': 'No participant-level data is held at all: enrolment is a count per site and date. Site investigator names are not stored (a role '
              "only). A sponsor's own enrolment and targets are **commercial-confidential**: row rule on `SPONSOR` so a user sees only the sponsors "
-             "they are entitled to; registry rows are public. Licences are the owner's understanding, to be re-checked in the public-data audit.",
+             "they are entitled to; registry rows are public. Check each source's current terms before its data is committed or shipped.",
  'presets': [{'id': 'studies-by-phase',
               'title': 'Studies by phase and status',
               'word': 'CTPHASE',

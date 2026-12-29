@@ -69,7 +69,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Data sources
 
-| Source | Gives | Terms (to be re-checked in the public-data audit) |
+| Source | Gives | Terms (check the source's current terms) |
 |---|---|---|
 | Synthetic generator (`tools/generate_data.py`) | every committed test row: look-alike zone names, invented figures, fixed seed | proprietary, part of Drishti |
 | US EIA Open Data (`tools/refresh_eia.py`) | US demand, generation, prices, gas storage, Henry Hub | public domain; free API key in `EIA_API_KEY`, never committed |

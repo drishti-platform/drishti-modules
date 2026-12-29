@@ -6,8 +6,7 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""Refresh script of the ENTSO-E Transparency Platform (RESTful API, XML; free reuse with attribution under the platform's terms, to be
-confirmed in the public-data audit: real extracts are internal-only until then): writes ``power-load``, ``generation-mix``, ``power-price``
+"""Refresh script of the ENTSO-E Transparency Platform (RESTful API, XML; free reuse with attribution under the platform's terms, terms still to be confirmed: real extracts are internal-only until then): writes ``power-load``, ``generation-mix``, ``power-price``
 (day-ahead) and ``outage`` for a bidding zone as JSONL.gz into the test-data layout. The token is read from ``$ENTSOE_TOKEN`` and never written
 anywhere. Needs the network; not run by the build or the tests; UNTESTED against the live API.
 

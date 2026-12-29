@@ -51,15 +51,15 @@ sources:
   internal-only: false
   used-for: US demand, generation by fuel, prices, gas storage, Henry Hub
 - name: ENTSO-E Transparency Platform
-  licence: free reuse with attribution under the platform's terms; free token in ENTSOE_TOKEN; to be confirmed in the public-data audit
+  licence: free reuse with attribution under the platform's terms; free token in ENTSOE_TOKEN; check the current terms
   internal-only: true
   used-for: European load, generation, day-ahead prices, outages
 - name: AESO (Alberta)
-  licence: the AESO's published terms of use; to be confirmed in the public-data audit
+  licence: the AESO's published terms of use; check the current terms
   internal-only: true
   used-for: pool price, load, generation
 - name: IESO (Ontario)
-  licence: IESO open data licence; to be confirmed in the public-data audit
+  licence: IESO open data licence; check the current terms
   internal-only: true
   used-for: price, demand, generation
 - name: Synthetic generator (tools/generate_data.py)
@@ -271,14 +271,14 @@ Screens (Sutras):
 
 ## Data sources and licences
 
-The committed test data is synthetic: look-alike zone names with invented figures from a seeded generator, so tests need no key or network. Real data is fetched by the refresh scripts on a site that holds the keys. EIA is public domain; ENTSO-E, AESO and IESO terms are to be confirmed in the public-data audit, and real extracts from those three are internal-only until then.
+The committed test data is synthetic: look-alike zone names with invented figures from a seeded generator, so tests need no key or network. Real data is fetched by the refresh scripts on a site that holds the keys. EIA is public domain; ENTSO-E, AESO and IESO terms are still to be confirmed, and real extracts from those three are internal-only until then.
 
 | Source | Licence | Internal only | Used for |
 |---|---|---|---|
 | US Energy Information Administration (EIA) Open Data | US government work, public domain; free API key in EIA_API_KEY (never committed) | no | US demand, generation by fuel, prices, gas storage, Henry Hub |
-| ENTSO-E Transparency Platform | free reuse with attribution under the platform's terms; free token in ENTSOE_TOKEN; to be confirmed in the public-data audit | yes | European load, generation, day-ahead prices, outages |
-| AESO (Alberta) | the AESO's published terms of use; to be confirmed in the public-data audit | yes | pool price, load, generation |
-| IESO (Ontario) | IESO open data licence; to be confirmed in the public-data audit | yes | price, demand, generation |
+| ENTSO-E Transparency Platform | free reuse with attribution under the platform's terms; free token in ENTSOE_TOKEN; check the current terms | yes | European load, generation, day-ahead prices, outages |
+| AESO (Alberta) | the AESO's published terms of use; check the current terms | yes | pool price, load, generation |
+| IESO (Ontario) | IESO open data licence; check the current terms | yes | price, demand, generation |
 | Synthetic generator (tools/generate_data.py) | Proprietary (part of Drishti); fictitious figures, look-alike zone names | no | every committed test file |
 
 Every kind's links to its data contract and its example and where its data comes from (an external source and the data feed that pulls it, a generator of synthetic data, or a Drishti engine) are below: *Data contracts* and *Data retrieval*.

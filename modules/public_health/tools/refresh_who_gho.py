@@ -8,7 +8,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 """Refresh `indicator` and `indicator-value` from the WHO Global Health Observatory OData API.
 
-WHO data is CC BY-NC-SA 3.0 IGO: internal demos only until the owner decides (rows carry source=who-gho so a bundle can exclude them).
+WHO data is CC BY-NC-SA 3.0 IGO: internal demos only until the terms are cleared (rows carry source=who-gho so a bundle can exclude them).
 Writes JSONL only, into <out>/phealth/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz. Not run in the build (needs the network); UNTESTED against the live API.
 
     python refresh_who_gho.py --out <module>/data/testdata --indicator WHOSIS_000001

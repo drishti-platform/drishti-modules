@@ -116,7 +116,7 @@ tools:                          # GenUI and MCP tool suggestions
   its descriptor `engines/descriptors/<engine-id>.engine.yaml` and its settings `engines/<engine-id>.yaml` (inputs, the asks, where the output is stored), both written by
   `tools/refresh_engines.py` from the package and the kind contracts; a kit certificate, when shipped, is `engines/<engine-id>.certificate.json`. The kit cases are
   `tests/kit/<engine-id>/*.yaml`. Such a module has **no pom, no `.java` and no `.jar`**, and `kernel: ">=1.1 <2.0"`. **`python.engines` and `python.pool` are the old form**
-  (frozen, removed in i14): no module of this repository uses them (a test guards it).
+  (frozen): no module of this repository uses them (a test guards it).
 - Vendored wheels in `python/wheels/`, pure (`py3-none-any`) only; no native file anywhere in `python/`.
 - No `python/tests/` and no `pytest.ini`: tests are `tests/test_<id>_<topic>.py`, so one `pytest` run from the repository root collects them all.
 - Host libraries (numpy, pandas, polars, scipy) that cannot be vendored are declared as `python.host-requires` in `module.yaml` (checked by the kernel on every node where the

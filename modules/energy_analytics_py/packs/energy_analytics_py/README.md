@@ -286,7 +286,7 @@ Screens (Sutras):
 
 ## Data sources and licences
 
-The committed test data is computed from the synthetic energy_markets sample, so its figures describe invented prices. On a site with real data the statistics inherit the terms of the inputs: real ENTSO-E, AESO and IESO extracts stay internal-only until the public-data audit says otherwise.
+The committed test data is computed from the synthetic energy_markets sample, so its figures describe invented prices. On a site with real data the statistics inherit the terms of the inputs: real ENTSO-E, AESO and IESO extracts stay internal-only until their terms are confirmed.
 
 | Source | Licence | Internal only | Used for |
 |---|---|---|---|

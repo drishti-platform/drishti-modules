@@ -64,7 +64,7 @@ Each catalogue row (`catalogue.yaml`) says `use: shell` or `use: add-on`.
 
 ### 1.3 The one-way rule
 
-> Module projects can include and refer to core Drishti, but not the other way round. (Owner, 2026-12-06)
+> Module projects can include and refer to core Drishti, but not the other way round.
 
 - A module builds against the framework's **published SDK, pinned** in `sdk.pin`; it may link the framework's documents and run its tools.
 - The framework never depends on, reads, names or links a module or the modules repository. (A framework test that needs a module uses the
@@ -341,7 +341,7 @@ key-value panel; edit the Sutra by hand for charts, lists and links once the pag
 
 ## 8. Commands
 
-Every module **exposes and documents** its commands (owner, 2026-12-06): a module is not done without it. The one place is **`functions.yaml`** at the module's top
+Every module **exposes and documents** its commands: a module is not done without it. The one place is **`functions.yaml`** at the module's top
 (the [folder standard](MODULE_STANDARD.md), section 4); the code is the source of a function and everything else is generated from it and checked.
 
 | Surface | Authored in | Notes |
@@ -455,8 +455,6 @@ mvn -B -f modules/<id>/pom.xml -s <Drishti home>/sdk/settings.xml verify -Ddrish
 
 `python tools/conformance.py --home <Drishti home> [--m2 <maven repository>] [<id> ...]` does the same for several modules (none named: all of them) in a staged copy in a temporary folder, in dependency
 order, putting the packages a module `requires:` beside it; it never writes the repository, and it exits 0 only when every module passed.
-
-Heavy builds in our lanes go through `~/.cache/drishti-lanes/heavy.sh` with one Maven thread (`-T 1`).
 
 ### 11.2 Without Maven: `module pack` and `module verify`
 
@@ -622,10 +620,10 @@ a load of every kind into Delta and a read through the connector, the page walk 
 3. **Catalogue row** (`catalogue.yaml`): `{id, family, state, version, use: shell|add-on, data: public|customer|synthetic|derived, requires: [...], optional: [...], language: python (only for pure-Python), about}`;
    `state` goes from `planned` through `documents` and `code-written` to `built` (and later released); while the file is hand-kept you edit the row, later it is generated from the released `module.yaml`.
 4. **Tag** `<id>/<version>`; the release asset is `<id>-<version>.dmod` with its SHA-256 (the `.sha256` `module pack` wrote). Applications and the Shell pin a **catalogue release** (the set of
-   module versions proven together on one framework version, owner-gated) or exact versions in a lock file.
+   module versions proven together on one framework version) or exact versions in a lock file.
 5. **Changelog.** This repository has no `CHANGELOG` file yet: write the change in the commit message and in the tag, and keep the module's README *Status* table current. (Documents
    themselves carry no version history.)
-6. **Commit** as the repository owner's identity, with no AI attribution lines; never force-push; no tag or push to `main` without the owner's OK.
+6. **Commit** the release changes; never force-push.
 
 ---
 
@@ -644,7 +642,7 @@ and from the commits of this repository.
 | the Delta load refuses a file, or loads it under the current date | the file name has no `<YYYY-MM-DD>` (`loan.jsonl.gz`, or the date first with no kind) | name files `<kind>.<YYYY-MM-DD>.jsonl.gz`, or pass `--as-of` |
 | `lake build ...: no lake named geo in <config/lakes>` | `--lake geo` is resolved as a **lake name of the install's `config/lakes/`**, not as a folder `./geo` | pass a folder (`--lake <folder>`), or declare the lake in the install's lake files |
 | Maven: `Non-resolvable parent POM ... drishti-module-parent:<version>` | `-s <home>/sdk/settings.xml` missing, `sdk.pin` and the pom's parent version differ, the SDK of another revision, or Maven offline without that repository | pass `-s`, use the pin's version, run `drishti.py build sdk` for that revision |
-| Maven: `The string "--" is not permitted within comments` (a parse error of the pom) | a `--` inside an XML comment of the pom (in a command-line example, for instance) | write the option without the double hyphen in comments (the generator was fixed for this) |
+| Maven: `The string "--" is not permitted within comments` (a parse error of the pom) | a `--` inside an XML comment of the pom (in a command-line example, for instance) | write the option without the double hyphen in comments |
 | a check passes or fails on a module you have since changed | a **stale `.dmod`** sits in `target/dmod` beside the one verified: packages beside it are offered as the source of required modules, first match in range wins | `mvn clean` (or delete the folder) before verifying; name the right packages with `--with` |
 | C11, C13, C14 "the module did not load" | a hard `requires:` module is not beside the package | `--with <required>.dmod`, or put it in the same folder |
 | the module is refused at the API-range check (V3) | `kernel:` or another range of the manifest excludes this install | widen the range to what you tested |

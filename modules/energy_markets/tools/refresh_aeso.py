@@ -6,7 +6,7 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""Refresh script of the AESO (Alberta Electric System Operator) public API (to be confirmed in the public-data audit: real extracts are
+"""Refresh script of the AESO (Alberta Electric System Operator) public API (terms still to be confirmed: real extracts are
 internal-only until then): writes ``power-price`` (pool price), ``power-load`` (Alberta internal load) and ``generation-mix`` (the current
 supply and demand snapshot by fuel) as JSONL.gz into the test-data layout. The key is read from ``$AESO_API_KEY`` and never written anywhere.
 Needs the network; not run by the build or the tests; UNTESTED against the live API (the endpoint paths follow the AESO API portal and are to be

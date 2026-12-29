@@ -112,7 +112,7 @@ debt is a daily series. Presence: R required, O optional. Common columns: `busin
 | `tools/refresh_ted.py` | award (EU) | weekly | attribution (re-check) |
 | `tools/generate_data.py` (seeded) | all kinds, synthetic | on demand | synthetic |
 
-One script per source, never combined. Terms are the owner's understanding, re-checked before data is committed. IMF data is excluded.
+One script per source, never combined. Check each source's current terms before its data is committed. IMF data is excluded.
 
 ## Loading
 

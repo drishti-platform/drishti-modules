@@ -50,7 +50,7 @@ data and attributes that were not found.
 
 ## Data sources
 
-| Source | Gives | Licence (owner's understanding; re-check in the public-data audit) |
+| Source | Gives | Licence (check the source's current terms) |
 |---|---|---|
 | EDGAR (JRC / PBL) | country and sector emissions by gas and year | free for use with attribution (re-check) |
 | Climate TRACE | facility and asset-level emissions estimates, by sector | CC BY 4.0 (re-check) |

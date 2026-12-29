@@ -102,7 +102,7 @@ The 'listed?' answer for a party: an exact match of the party's identifier to a 
 
 ## Sources and refresh
 
-The authorities publish the real lists (for example the OFAC, UN, EU and OSFI lists); a site loads them as JSONL with its own refresh script. Their terms are to be confirmed in the public-data audit before any real list is committed or shown externally. Nothing real is committed here: the generator makes invented lists. The `party-listing` rows come from the module's exact-identifier join (`watchlists match`).
+The authorities publish the real lists (for example the OFAC, UN, EU and OSFI lists); a site loads them as JSONL with its own refresh script. Confirm their terms before any real list is committed or shown externally. Nothing real is committed here: the generator makes invented lists. The `party-listing` rows come from the module's exact-identifier join (`watchlists match`).
 
 ## Loading
 

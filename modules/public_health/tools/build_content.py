@@ -40,8 +40,7 @@ S = {'id': 'public_health',
  'stale_days': 3,
  'refresh_scripts': ['generate_data.py', 'refresh_who_gho.py'],
  'sources': [('WHO Global Health Observatory OData API',
-              'CC BY-NC-SA 3.0 IGO: attribution, non-commercial, share-alike. **Internal demos only** until the owner decides; raised before any '
-              'external or client use',
+              'CC BY-NC-SA 3.0 IGO: attribution, non-commercial, share-alike. **Internal demos only** until the terms are cleared for external or client use',
               True,
               'indicator definitions and values by country and year'),
              ('CDC open data (data.cdc.gov)',
@@ -52,8 +51,7 @@ S = {'id': 'public_health',
              ('Synthetic generator (seeded)', 'generated', False, 'a small stand-in so demos run offline and WHO data stays out of shipped bundles')],
  'licences': 'Aggregate public data only; no individual-level data of any kind. Small counts (below 5) in a source are kept as published and flagged '
              'in `SUPPRESSED`; the module never tries to reconstruct a suppressed figure. The WHO licence is the only access concern '
-             "(non-commercial): WHO-sourced rows carry `source=who-gho` so a bundle can exclude them. Licences are the owner's understanding, to be "
-             're-checked in the public-data audit.',
+             "(non-commercial): WHO-sourced rows carry `source=who-gho` so a bundle can exclude them. Check each source's current terms before its data is committed or shipped.",
  'presets': [{'id': 'cases-by-country',
               'title': 'Cases by country',
               'word': 'PHCASE',

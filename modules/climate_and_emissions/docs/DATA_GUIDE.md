@@ -123,7 +123,7 @@ the supplied values; the module only sums, groups and compares them.
 | `tools/refresh_hazard_indices.py` | hazard-zone | annual | open with attribution (re-check) |
 | `tools/generate_data.py` (seeded) | corporate-emission, financed-emission | on demand | synthetic |
 
-One script per source; none is combined. Licences are the owner's understanding and are re-checked before any data is committed.
+One script per source; none is combined. Check each source's current terms before its data is committed.
 
 ## Loading
 

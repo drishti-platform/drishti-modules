@@ -6,8 +6,7 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""Refresh script of the IESO (Independent Electricity System Operator, Ontario) public reports (IESO open data licence, to be confirmed in
-the public-data audit: real extracts are internal-only until then): writes ``power-price`` (HOEP, the hourly Ontario energy price),
+"""Refresh script of the IESO (Independent Electricity System Operator, Ontario) public reports (IESO open data licence, terms still to be confirmed: real extracts are internal-only until then): writes ``power-price`` (HOEP, the hourly Ontario energy price),
 ``power-load`` (Ontario demand) and ``generation-mix`` (output by fuel) as JSONL.gz into the test-data layout. The reports need no key. Needs
 the network; not run by the build or the tests; UNTESTED against the live reports (the report names follow the IESO public report site).
 

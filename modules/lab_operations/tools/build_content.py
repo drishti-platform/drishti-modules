@@ -48,7 +48,7 @@ S = {'id': 'lab_operations',
  'licences': '`sample.SUBJECT_REF` is a pseudonymous token and is masked by default (hash). Collection dates stay at day precision and no names, '
              'dates of birth or addresses exist in any kind. When a sample is linked to genomics, only ids are shared: `GENOMICS_SAMPLE_ID` '
              "(optional). Study sponsors' sample volumes are **commercial** and covered by the same row rule as clinical_trials. Synthetic data only "
-             "is committed. Licences are the owner's understanding, to be re-checked in the public-data audit.",
+             "is committed. Check each source's current terms before its data is committed or shipped.",
  'presets': [{'id': 'samples-by-type',
               'title': 'Samples by type and status',
               'word': 'LBSAMP',

@@ -47,7 +47,7 @@ sources:
   internal-only: false
   used-for: every committed test file
 - name: EDGAR, Climate TRACE and hazard indices (refresh scripts planned)
-  licence: attribution or CC BY 4.0 as the owner understands it; re-checked before any data is committed
+  licence: attribution or CC BY 4.0 (check the current terms before any data is committed)
   internal-only: true
   used-for: emission-country, emission-asset and hazard-zone
 refresh: tools/generate_data.py
@@ -223,7 +223,7 @@ The committed test data is synthetic, from a seeded generator. The public source
 | Source | Licence | Internal only | Used for |
 |---|---|---|---|
 | Synthetic generator (tools/generate_data.py) | Proprietary (part of Drishti); fictitious figures | no | every committed test file |
-| EDGAR, Climate TRACE and hazard indices (refresh scripts planned) | attribution or CC BY 4.0 as the owner understands it; re-checked before any data is committed | yes | emission-country, emission-asset and hazard-zone |
+| EDGAR, Climate TRACE and hazard indices (refresh scripts planned) | attribution or CC BY 4.0 (check the current terms before any data is committed) | yes | emission-country, emission-asset and hazard-zone |
 
 Every kind's links to its data contract and its example and where its data comes from (an external source and the data feed that pulls it, a generator of synthetic data, or a Drishti engine) are below: *Data contracts* and *Data retrieval*.
 
