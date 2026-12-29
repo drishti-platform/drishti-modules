@@ -209,5 +209,5 @@ notes:
 - 'Dated by the lake''s business_date partition: `drishti.py lake build` writes each test-data file''s day into it; the documents carry no date
   field of their own.'
 review:
-- 'source: the bank's own SA-CCR engine; the sample (data/testdata/sa_ccr_py/sa-ccr) is synthetic, twelve netting sets of the module's own book.'
-- 'A CALC_ID begins SACCR- and a letter (SACCR-NS-0001): ids that begin SACCR- and a digit are the module's computed figures (saccr-ead).'
+- 'source: the bank''s own SA-CCR engine; the sample (data/testdata/sa_ccr_py/sa-ccr) is synthetic, twelve netting sets of the module''s own book.'
+- 'A CALC_ID begins SACCR- and a letter (SACCR-NS-0001): ids that begin SACCR- and a digit are the module''s computed figures (saccr-ead).'
