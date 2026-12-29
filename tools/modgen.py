@@ -227,7 +227,8 @@ def pack(S: dict) -> str:
            "description": S["about"], "kinds": kinds, "sutras": "sutras",
            "mnemonics": {K["mnemonic"]: {"kind": k, "label": K["label"]} for k, K in S["kinds"].items()},
            "graph": {"id-patterns": [{"pattern": K["id_pattern"][0], "kind": k} for k, K in S["kinds"].items()],
-                     "fields": {f: {"kind": kd, "label": f.replace("_", " ").capitalize()} for K in S["kinds"].values() for f, kd in K.get("links", {}).items()},
+                     "fields": {f: {"kind": kd, "label": f.replace("_", " ").capitalize(), **({"scope": "pack"} if f in S.get("pack_fields", ()) else {})}
+                                for K in S["kinds"].values() for f, kd in K.get("links", {}).items()},
                      "badges": {k: K["badge"] for k, K in S["kinds"].items() if K.get("badge")}},
            "connectors": {conn: {"plugin": "delta", "enabled": "${DRISHTI_LAKE_ENABLED:true}", "kinds": own,
                                  "settings": {"layout": {k: {"search": True} for k in own}, "lake": S["lake"],

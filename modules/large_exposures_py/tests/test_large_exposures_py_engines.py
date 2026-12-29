@@ -90,7 +90,7 @@ def test_the_engine_literals_equal_the_modules_kinds_words_and_contracts():
     e = engines.LargeExposures
     kinds = module["provides"]["kinds"]["large_exposures_py"]
     assert e.kind in kinds and set(e.reads) <= set(kinds) and contract(e.kind)["mnemonic"] == e.word
-    assert e.word in {f["word"] for f in module["functions"]} and module["version"] == "0.1.1" and module["kernel"] == ">=1.2 <2.0"
+    assert e.word in {f["word"] for f in module["functions"]} and module["version"] == "0.1.2" and module["kernel"] == ">=1.2 <2.0"
     assert e.kinds == (e.kind, "le-explain", "le-osfi930", "le-playground", "le-demo-book") and e.optional == ["saccr-ead"]
     assert module["requires"] == {"optional": {"sa_ccr_py": ">=0.1 <1"}}
 

@@ -9,7 +9,8 @@
 """Every module of the catalogue can be switched on together: the packs of all of them pass the server's claim rules at once.
 
 The server merges the packs it loads one name at a time (its pack loader): a kind belongs to one pack; a mnemonic, a graph field, a badge, the
-columns or pivot of a kind, a role, a connector and a route are each claimed under one name ("field COUNTERPARTY_ID"). Two packs that do not
+columns or pivot of a kind, a role, a connector and a route are each claimed under one name ("field COUNTERPARTY_ID"; a field with
+``scope: pack`` under the pack's own, "field COUNTERPARTY_ID@<pack>"). Two packs that do not
 extend each other and declare one name differently refuse the later pack, so a module that loads alone can fail beside another. This test
 applies the same rule to the packs of every module in modules/ (the catalogue's built and code-written modules) and names each clash.
 """
@@ -24,7 +25,7 @@ MODULES = REPO / "modules"
 
 #: clashes that were there when this guard came, each between any two of the modules named; this list only shrinks (an entry that no longer
 #: clashes fails the test too). The same target with different labels: one label to agree on. Different target kinds: a field name two
-#: domains both use, which needs the claim of a field linked with ``scope: pack`` to be the pack's own (a framework design question).
+#: domains both use; give the field ``scope: pack``.
 KNOWN = {
     "field COUNTRY_ISO2": ({"climate_and_emissions", "geography", "it_operations", "public_finance", "retail_sales", "supply_chain", "workforce"},
                            "one target (country), labels differ"),
@@ -32,7 +33,6 @@ KNOWN = {
                          "one target (admin1), labels differ"),
     "field CITY_ID": ({"retail_sales", "supply_chain"}, "one target (city), labels differ"),
     "field FACILITY_ID": ({"credit_portfolio", "hospital_operations"}, "two domains' facilities"),
-    "field COUNTERPARTY_ID": ({"climate_and_emissions", "large_exposures_py"}, "two domains' counterparties"),
     "field FUND_ID": ({"asset_management", "private_markets"}, "two domains' funds"),
     "field CUSTOMER_ID": ({"aml", "retail_sales"}, "two domains' customers"),
     "field ACCOUNT_ID": ({"aml", "treasury_liquidity"}, "two domains' accounts"),
@@ -66,8 +66,10 @@ def claims(manifest: dict) -> list[tuple[str, object]]:
         out.append((f"mnemonic {word}", (d.get("kind"), d.get("label", word))))
     for name, f in (graph.get("fields") or {}).items():
         f = f or {}
-        scope = owned if f.get("scope") == "pack" else None          # scope: pack adds this pack's kinds to what it declares
-        out.append((f"field {name}", (f.get("kind"), f.get("label"), tuple(scope) if scope else None)))
+        if f.get("scope") == "pack":                                  # this pack's own claim: no other pack's can clash with it
+            out.append((f"field {name}@{manifest.get('pack')}", (f.get("kind"), f.get("label"), tuple(owned))))
+        else:
+            out.append((f"field {name}", (f.get("kind"), f.get("label"))))
     for kind, expr in (graph.get("badges") or {}).items():
         out.append((f"badge {kind}", expr))
     for kind, cols in (manifest.get("columns") or {}).items():
@@ -140,3 +142,5 @@ def test_the_rule_finds_the_clash_that_refused_a_module():
     assert not clashes([("ma", "a", a), ("ma2", "a2", dict(a, pack="a2", kinds=["a2-x"]))])          # declared identically: one claim
     assert not clashes([("ma", "a", a), ("mb", "b", dict(b, extends=["a"]))])                       # a child overrides its parent
     assert clashes([("ma", "a", a), ("mb", "b", dict(a, pack="b", kinds=["a-exposures"]))])[0][0] == "kind a-exposures"
+    own = lambda m: dict(m, graph={"fields": {"COUNTERPARTY_ID": dict(m["graph"]["fields"]["COUNTERPARTY_ID"], scope="pack")}})   # noqa: E731
+    assert not clashes([("ma", "a", own(a)), ("mb", "b", own(b))]) and not clashes([("ma", "a", own(a)), ("mb", "b", b)])
