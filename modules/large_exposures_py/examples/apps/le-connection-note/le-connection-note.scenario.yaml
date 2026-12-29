@@ -1,0 +1,21 @@
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved.
+# Proprietary and confidential: see the LICENSE file at the root of this repository.
+# Scenario for le-connection-note. Every write is a dry run.
+app: le-connection-note
+needs: {permissions: [large-exposures.read, large-exposures.propose], tables: [bi.large_exposures, bi.le_counterparties], actions: [le-counterparty.note-connection]}
+steps:
+- {open: groups}
+- expect: {panel: breaches, rows: "only ENTITY rows with BREACH true"}
+- follow: {panel: groups, row: 1}
+- expect: {page: group, args: {name: "the ENTITY_NAME of row 1"}}
+- expect: {panel: members, rows: "only MEMBER rows of that group"}
+- follow: {panel: members, row: 1}
+- expect: {page: note}
+- submit: {panel: send, values: {}}
+  expect: {outcome: refused}
+- submit: {panel: send, values: {connection_note: "Controlled through a voting agreement", reason: "Quarterly review"}}
+  expect: {outcome: sent, dryRun: true, approval: one}
+- expect: {panel: facts, "Connection note now": "unchanged until a second person approves"}
+outcomes:
+- A reader without large-exposures.propose does not see the note page (RCH-5001 when asked for).
+- The sender cannot approve their own note.

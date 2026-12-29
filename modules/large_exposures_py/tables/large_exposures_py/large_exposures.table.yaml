@@ -16,6 +16,15 @@ tags: [large_exposures_py]
 from:
   kind: large-exposures
 columns:
+  ROW_ID:
+    path: $.ROW_ID
+    type: string
+  ENTITY_ID:
+    path: $.ENTITY_ID
+    type: string
+  COUNTERPARTY_ID:
+    path: $.COUNTERPARTY_ID
+    type: string
   LEVEL:
     path: $.LEVEL
     type: string

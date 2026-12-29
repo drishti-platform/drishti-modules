@@ -1,0 +1,40 @@
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved.
+# Proprietary and confidential: see the LICENSE file at the root of this repository.
+rachana: 1.10
+sutra: le-connection-note-note
+version: 1
+app: le-connection-note
+title: {id: args.id}
+args:
+  id: {type: text, required: true}
+data:
+  item: {table: bi.le_counterparties, key: COUNTERPARTY_ID, as: record, where: '@.COUNTERPARTY_ID == args.id'}
+on:
+  note-sent:
+  - refresh:
+      data: [item]
+panels:
+- id: facts
+  kind: kv
+  title: The counterparty
+  rows: $.item
+  fields:
+  - {label: Counterparty, bind: '@.NAME'}
+  - {label: Parent, bind: '@.PARENT_ID'}
+  - {label: Voting share, bind: '@.VOTING_SHARE', fmt: pct0}
+  - {label: Receipts share, bind: '@.REVENUE_SHARE', fmt: pct0}
+  - {label: Connection note now, bind: '@.CONNECTION_NOTE'}
+- id: send
+  kind: form
+  title: Note on the connection
+  form:
+    fields:
+    - {id: connection_note, label: Connection note, type: textarea, required: true, max-length: 1000}
+    - {id: reason, label: Reason, type: textarea, required: true}
+  submitLabel: Send the note for approval
+  on:
+    submit:
+    - host: le-counterparty.note-connection
+      with: {id: args.id, connection_note: event.connection_note, reason: event.reason}
+    - fire: note-sent
+      with: {id: args.id}

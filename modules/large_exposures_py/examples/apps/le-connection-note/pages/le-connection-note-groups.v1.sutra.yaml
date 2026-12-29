@@ -1,0 +1,41 @@
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved.
+# Proprietary and confidential: see the LICENSE file at the root of this repository.
+rachana: 1.10
+sutra: le-connection-note-groups
+version: 1
+app: le-connection-note
+title: {id: '''Groups against Tier 1'''}
+data:
+  rows: {table: bi.large_exposures, key: ROW_ID}
+panels:
+- id: breaches
+  kind: table
+  title: Over the limit
+  rows: $.rows
+  where: '@.LEVEL == ''ENTITY'' && @.BREACH'
+  columns:
+  - label: Group
+    bind: '@.ENTITY_NAME'
+    link:
+      page: group
+      args: {name: '@.ENTITY_NAME'}
+  - {label: After mitigation, bind: '@.NET', fmt: amount0}
+  - {label: Share of Tier 1, bind: '@.SHARE_OF_TIER1', fmt: pct2}
+  - {label: Limit, bind: '@.LIMIT', fmt: pct0}
+- id: groups
+  kind: table
+  title: Every group
+  rows: $.rows
+  where: '@.LEVEL == ''ENTITY'''
+  search: true
+  columns:
+  - label: Group
+    bind: '@.ENTITY_NAME'
+    link:
+      page: group
+      args: {name: '@.ENTITY_NAME'}
+  - {label: Gross, bind: '@.GROSS', fmt: amount0}
+  - {label: After mitigation, bind: '@.NET', fmt: amount0}
+  - {label: Share of Tier 1, bind: '@.SHARE_OF_TIER1', fmt: pct2}
+  - {label: Limit, bind: '@.LIMIT', fmt: pct0}
+  - {label: Breach, bind: '@.BREACH'}
