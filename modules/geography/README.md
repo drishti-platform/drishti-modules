@@ -2,7 +2,7 @@
 module: geography
 title: geography
 domain: geography
-version: 0.1.0
+version: 0.1.1
 summary: "Countries, admin-1 regions, cities, postal areas and time zones: the join keys of every map"
 ---
 <!--
@@ -97,3 +97,10 @@ content is rewritten by `python modules/geography/tools/build_content.py` (the s
 
 `module.yaml` declares `landing: home:geography` (the Reference Home). `module geography` (command line or command box) and the
 UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` and checks it (conformance C17).
+
+## Changes
+
+| Version | What changed |
+|---|---|
+| 0.1.1 | The Home opens from the module menu and the landing links: its watch-list area is named `watch`, no longer the status row the page draws itself, which made the Home refuse to open. The command line works when the module is installed as a package (`build` and `verify` read its data out of the `.dmod` and stop with an error when no data file is found), `build` passes the `--settings` it was given on to the loader, lays each table out as the pack declares (promoted columns) and stops on the loader's first non-zero exit code. |
+| 0.1.0 | First version. |

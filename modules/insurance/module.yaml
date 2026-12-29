@@ -9,7 +9,7 @@
 
 format: 1
 id: insurance
-version: "0.1.0"
+version: "0.1.1"
 title: Insurance
 about: "Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties"
 domain: insurance

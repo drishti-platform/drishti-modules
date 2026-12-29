@@ -1441,5 +1441,9 @@ SPEC = {"id": "retail_sales", "files": {
                            {'name': 'functions-listed', 'via': 'server', 'get': '/api/v1/functions', 'expect': [{'field': 'functions'}]}]}}, 80),
 }}
 
+
+#: its command line is its own (about, show and report commands over the server; build derives tables): modgen.py cli leaves it as it is
+CLI_OWN = True
+
 if __name__ == "__main__":
     run(SPEC, MODULE)

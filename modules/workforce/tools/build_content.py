@@ -321,7 +321,7 @@ home:
     'module.yaml': '''# The workforce module's manifest (docs/GUIDE.md): content (packs, lenses, homes, BI, console parts) and a thin Java entry; no server logic.
 format: 1
 id: workforce
-version: 0.1.0
+version: 0.1.1
 title: Workforce
 about: "Headcount, organisation, joiners and leavers, absence and pay bands as aggregations of supplied counts; synthetic data only, no personal details"
 domain: workforce
@@ -779,7 +779,7 @@ fields:
     'packs/workforce/pack.yaml': '''# Workforce pack of the workforce module: Headcount, organisation, joiners and leavers, absence and pay bands as aggregations of supplied counts; synthetic data only, no personal details.
 pack: workforce
 domain: workforce
-version: 0.1.0
+version: 0.1.1
 code: WRK
 title: Workforce
 description: "Headcount, organisation, joiners and leavers, absence and pay bands as aggregations of supplied counts; synthetic data only, no personal details"
@@ -1050,6 +1050,55 @@ keys: { F9: raw }
     - {name: workforce is loaded, get: /modules/workforce/commands}
 ''',
 }}
+
+
+#: the command line (cli/workforce_cli.py), written from the one template by `python tools/modgen.py cli`
+CLI = {
+    "id": "workforce",
+    "domain": "workforce",
+    "title": "Workforce",
+    "widths": [
+        14,
+        14
+    ],
+    "kinds": {
+        "org-unit": {
+            "mnemonic": "WFOU",
+            "key": [
+                "ORG_UNIT_ID"
+            ],
+            "label": "Organisation unit"
+        },
+        "headcount": {
+            "mnemonic": "WFHC",
+            "key": [
+                "HC_ID"
+            ],
+            "label": "Headcount"
+        },
+        "movement": {
+            "mnemonic": "WFMV",
+            "key": [
+                "MV_ID"
+            ],
+            "label": "Movement"
+        },
+        "absence": {
+            "mnemonic": "WFAB",
+            "key": [
+                "AB_ID"
+            ],
+            "label": "Absence"
+        },
+        "pay-band": {
+            "mnemonic": "WFPB",
+            "key": [
+                "PAY_BAND_ID"
+            ],
+            "label": "Pay band"
+        }
+    }
+}
 
 if __name__ == "__main__":
     run(SPEC, MODULE)

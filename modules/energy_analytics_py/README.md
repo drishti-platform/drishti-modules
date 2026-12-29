@@ -2,7 +2,7 @@
 module: energy_analytics_py
 title: Energy analytics
 domain: energy
-version: 0.2.0
+version: 0.2.1
 summary: Statistics on the energy_markets tables (profile, volatility, correlation, duration, mix, load fit, storage band), written entirely in Python
 ---
 <!--
@@ -111,3 +111,9 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 Nothing is fetched. The worker reads the energy_markets tables of your lake; the module's sample is computed from the synthetic energy_markets sample,
 so its figures describe invented prices. Real inputs carry the terms of their sources (see the energy_markets README).
+
+## Changes
+
+| Version | What changed |
+|---|---|
+| 0.2.1 | The Home opens from the module menu and the landing links: its watch-list area is named `watch`, no longer the status row the page draws itself, which made the Home refuse to open. The engines and their outputs are unchanged (engine version 0.2.0). |

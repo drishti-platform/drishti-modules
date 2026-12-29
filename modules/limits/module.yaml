@@ -9,7 +9,7 @@
 
 format: 1
 id: limits
-version: "0.1.0"
+version: "0.1.1"
 title: Limits
 about: "A limit on any measure at any scope: utilisation, headroom and breaches, with four-eyes limit requests"
 domain: limits

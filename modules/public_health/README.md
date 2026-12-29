@@ -2,7 +2,7 @@
 module: public_health
 title: Public health
 domain: phealth
-version: 0.1.0
+version: 0.1.1
 summary: Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography
 ---
 <!--
@@ -100,3 +100,10 @@ Administrators install `public_health-<version>.dmod` from a catalogue release; 
 ## Landing page
 
 `module.yaml` declares `landing: home:public_health`. `module public_health` (command line or the console's command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` and checks it (conformance C17).
+
+## Changes
+
+| Version | What changed |
+|---|---|
+| 0.1.1 | The Home opens from the module menu and the landing links: its watch-list area is named `watch`, no longer the status row the page draws itself, which made the Home refuse to open. The command line works when the module is installed as a package (`build` and `verify` read its data out of the `.dmod` and stop with an error when no data file is found), `build` passes the `--settings` it was given on to the loader, lays each table out as the pack declares (promoted columns) and stops on the loader's first non-zero exit code. |
+| 0.1.0 | First version. |

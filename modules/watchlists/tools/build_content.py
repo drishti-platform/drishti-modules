@@ -81,11 +81,11 @@ EXTRA = {
     "handler": '''        if c == "match":
             norm = lambda v: re.sub(r"[^A-Z0-9]", "", str(v).upper())   # noqa: E731
             dates = {}
-            for f, r in _rows("watchlist-entry"):
+            for f, r in _rows(home, "watchlist-entry"):
                 dates.setdefault(r["ENTRY_ID"], (f.name, r["STATUS"]))
             active = {e for e, (_, st) in dates.items() if st == "ACTIVE"}
             idx = {}
-            for f, r in _rows("watchlist-identifier"):
+            for f, r in _rows(home, "watchlist-identifier"):
                 if r["ENTRY_ID"] in active:
                     idx.setdefault((r["ID_TYPE"], norm(r["ID_VALUE"])), set()).add(r["ENTRY_ID"])
             n = 0
@@ -101,6 +101,7 @@ EXTRA = {
 }
 
 S = {
+    "version": "0.1.1", "changes": [("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
     "id": "watchlists", "domain": "watchlists", "code": "WLS", "title": "Watch lists", "menu": "watchlists", "icon": "list-check", "fincrime": True, "personal": False,
     "about": "Sanctions, politically-exposed-person and internal watch lists as data, joined to parties by supplied identifier; keyed matching only, no fuzzy matching",
     "intro": "Sanctions, PEP and internal watch lists as data: the lists, their entries, identifiers and aliases, and a 'listed?' answer for parties. "

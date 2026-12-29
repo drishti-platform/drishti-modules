@@ -9,7 +9,7 @@
 
 format: 1
 id: private_markets
-version: "0.1.0"
+version: "0.1.1"
 title: Private markets
 about: "Funds, commitments, capital calls, distributions and reported NAV and fair values of private markets investments, as supplied"
 domain: pmarkets

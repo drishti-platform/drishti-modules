@@ -118,6 +118,7 @@ REGULATOR_REF text O The reference the regulator returned
 ALLK = list(K_)
 
 S = {
+    "version": "0.1.1", "changes": [("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
     "id": "fcu", "domain": "fcu", "code": "FCU", "title": "Financial crime unit", "menu": "fcu", "icon": "briefcase", "fincrime": True, "personal": True,
     "about": "Investigations, subjects, evidence, link analysis, decisions and regulator reporting of a financial crime unit",
     "intro": "The case-management view of a financial crime unit: investigations that may start from an AML case or a fraud alert, their subjects, the supplied links between them (the link graph), "
