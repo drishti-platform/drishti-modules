@@ -64,23 +64,18 @@ class Req:
         return self.params.get(name)
 
 
-class Inputs:
-    """The host's hand-over: each input table as an Arrow file."""
-    def __init__(self, tmp: Path, tables: dict):
-        self.paths = {}
-        for k, rs in tables.items():
-            cols = list(dict.fromkeys(c for r in rs for c in r))         # the host hands every column of the table, empty where a row has none
-            t = pa.Table.from_pylist([{c: r.get(c) for c in cols} for r in rs])
-            p = tmp / f"{k}.arrow"
-            with pa.OSFile(str(p), "wb") as sink, pa.ipc.new_file(sink, t.schema) as w:
-                w.write_table(t)
-            self.paths[k] = str(p)
-
-    def names(self):
-        return list(self.paths)
-
-    def path(self, k):
-        return self.paths[k]
+def Inputs(tmp_path, tables):
+    """The host's hand-over as the SDK reads it: each input table as a table file under the scratch folder."""
+    from drishti_engine_python import frames
+    from drishti_engine_python.contract import Inputs as SdkInputs
+    files = {}
+    for kind, rs in tables.items():
+        (tmp_path / "in").mkdir(exist_ok=True)
+        cols = list(dict.fromkeys(c for r in rs for c in r))         # the host hands every column of the table, empty where a row has none
+        t = pa.Table.from_pylist([{c: r.get(c) for c in cols} for r in rs])
+        frames.write_file(t, tmp_path / "in" / f"{kind}.arrows")
+        files[kind] = f"in/{kind}.arrows"
+    return SdkInputs(str(tmp_path), files)
 
 
 def lake(tmp_path, saccr=False):
@@ -95,7 +90,7 @@ def test_the_engine_literals_equal_the_modules_kinds_words_and_contracts():
     e = engines.LargeExposures
     kinds = module["provides"]["kinds"]["large_exposures_py"]
     assert e.kind in kinds and set(e.reads) <= set(kinds) and contract(e.kind)["mnemonic"] == e.word
-    assert e.word in {f["word"] for f in module["functions"]} and module["version"] == "0.1.0" and module["kernel"] == ">=1.1 <2.0"
+    assert e.word in {f["word"] for f in module["functions"]} and module["version"] == "0.1.0" and module["kernel"] == ">=1.2 <2.0"
     assert e.kinds == (e.kind, "le-explain", "le-osfi930", "le-playground", "le-demo-book") and e.optional == ["saccr-ead"]
     assert module["requires"] == {"optional": {"sa_ccr_py": ">=0.1 <1"}}
 

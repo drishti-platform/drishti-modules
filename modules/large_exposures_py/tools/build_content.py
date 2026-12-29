@@ -99,7 +99,7 @@ K = {
 }
 
 S = {
-    "id": "large_exposures_py", "domain": "large_exposures_py", "version": "0.1.0", "kernel": ">=1.1 <2.0", "code": "LEXP", "category": "Risk",
+    "id": "large_exposures_py", "domain": "large_exposures_py", "version": "0.1.0", "kernel": ">=1.2 <2.0", "code": "LEXP", "category": "Risk",
     "title": "Large exposures", "menu": "large_exposures_py", "icon": "shield",
     "about": "Large exposures under OSFI Guideline B-2: each counterparty and group of connected counterparties after credit risk mitigation against Tier 1, the 10 % threshold, the 25 % limit (tighter between systemically important banks), exemptions, the largest 20 and an OSFI930-shaped export",
     "home_about": "The bank's exposure to each counterparty and group against Tier 1 at the quarter end: large exposures, breaches, exemptions and the largest 20",

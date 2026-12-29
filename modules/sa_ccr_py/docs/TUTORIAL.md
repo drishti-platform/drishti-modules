@@ -50,7 +50,7 @@ Restart the server after the install. `module list --loaded` then shows `sa_ccr_
 ```yaml
 id: sa_ccr_py
 version: "0.1.0"
-kernel: ">=1.1 <2.0"
+kernel: ">=1.2 <2.0"
 engines:
   python:
     - {id: sa-ccr, entry: "sa_ccr.engines:SaCcr"}

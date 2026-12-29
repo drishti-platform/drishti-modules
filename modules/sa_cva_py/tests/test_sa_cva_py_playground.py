@@ -40,25 +40,21 @@ class Req:
         return self.p.get(name, default)
 
 
-class In:
-    def __init__(self, tmp_path, tables):
-        self.f = {}
-        for kind, rows in tables.items():
-            p = tmp_path / f"{kind}.arrow"
-            t = pa.Table.from_pylist(rows)
-            with pa.OSFile(str(p), "wb") as sink, pa.ipc.new_file(sink, t.schema) as w:
-                w.write_table(t)
-            self.f[kind] = str(p)
-
-    def names(self):
-        return sorted(self.f)
-
-    def path(self, n):
-        return self.f[n]
+def In(tmp_path, tables):
+    """The host's hand-over as the SDK reads it: each input table as a table file under the scratch folder."""
+    from drishti_engine_python import frames
+    from drishti_engine_python.contract import Inputs as SdkInputs
+    files = {}
+    for kind, rs in tables.items():
+        (tmp_path / "in").mkdir(exist_ok=True)
+        t = pa.Table.from_pylist(rs)
+        frames.write_file(t, tmp_path / "in" / f"{kind}.arrows")
+        files[kind] = f"in/{kind}.arrows"
+    return SdkInputs(str(tmp_path), files)
 
 
 def play(tmp_path=None, tables=None, **p):
-    res = engines.SaCva().compute(Req("sacva-playground", **p), In(tmp_path, tables or {}) if tmp_path else In.__new__(In), None)
+    res = engines.SaCva().compute(Req("sacva-playground", **p), In(tmp_path, tables or {}), None)
     return res.tables["sacva-playground"].to_pylist(), res
 
 
@@ -98,7 +94,7 @@ def test_the_engine_answers_the_demo_book_as_the_maths_does():
 
 def test_the_bacva_beside_it_and_the_ratio():
     sa = total(play(**{"book-from": "demo"})[0])["CAPITAL"]
-    res = engines.BaCva().compute(Req("bacva-playground", **{"book-from": "demo", "sacva-total": sa}), In.__new__(In), None)
+    res = engines.BaCva().compute(Req("bacva-playground", **{"book-from": "demo", "sacva-total": sa}), In(None, {}), None)
     rows = res.tables["bacva-playground"].to_pylist()
     ba = maths.ba_cva([maths.Exposure(*e.values()) for e in playground.demo_exposures()], RULES)
     t = total(rows)
@@ -315,7 +311,7 @@ def test_a_book_given_as_records_is_the_same_book():
     book = [{playground.field(k): v for k, v in r.items() if v is not None} for r in playground.demo_book()]
     assert "risk-class" in book[0] and total(play(**{"book-from": "given", "book": book})[0])["CAPITAL"] == total(play(**{"book-from": "demo"})[0])["CAPITAL"]
     expo = [{playground.field(k): v for k, v in r.items()} for r in playground.demo_exposures()]
-    res = engines.BaCva().compute(Req("bacva-playground", **{"book-from": "given", "exposures": expo}), In.__new__(In), None)
+    res = engines.BaCva().compute(Req("bacva-playground", **{"book-from": "given", "exposures": expo}), In(None, {}), None)
     assert round(total(res.tables["bacva-playground"].to_pylist())["CAPITAL"], 2) == 124201.86
 
 

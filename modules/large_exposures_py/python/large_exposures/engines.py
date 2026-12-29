@@ -48,16 +48,6 @@ COLUMNS = {_play.OUTPUT: _play.PLAY_COLUMNS, _play.DEMO_BOOK: _play.BOOK_COLUMNS
            _play.OSFI930: report.OSFI930_COLUMNS}
 
 
-def read_rows(path: str) -> list[dict]:
-    """One input table as a list of row dicts: the host's table files are Arrow files, the kernel's pool wrote Arrow streams."""
-    import pyarrow as pa
-    with open(path, "rb") as f:
-        magic = f.read(6)
-    with pa.OSFile(path, "rb") as src:
-        t = pa.ipc.open_file(src).read_all() if magic == b"ARROW1" else pa.ipc.open_stream(src).read_all()
-    return t.to_pylist()
-
-
 def rules_of(req, what_ifs: bool = False) -> Rules:
     """The parameters (the request's ``parameters-file`` when given, else the file beside the package); with ``what_ifs`` (the Playground and
     the explanation), the request's what-if values over them. The kind and the return are always the file's."""
@@ -91,10 +81,11 @@ def typed_table(rows: list[dict], kind: str):
     return pa.table({n: pa.array([r.get(n) for r in rows], type=arrow[t]) for n, t in cols})
 
 
-def _need(inputs, kind: str, output: str) -> str:
+def _need(inputs, kind: str, output: str) -> list[dict]:
+    """The rows of the input ``kind``, through the SDK's columnar reader."""
     if kind not in inputs.names():
         raise ComputeError(f"{output} reads the table {kind}, which is not there")
-    return inputs.path(kind)
+    return inputs.columns(kind).dicts()
 
 
 def _dates(rows: list[dict]) -> list[str]:
@@ -161,8 +152,8 @@ class LargeExposures(_Engine):
 
     def day(self, req, inputs, rules: Rules, output: str) -> tuple[maths.Run, str]:
         """The run of one business date (``as-of``; blank: the latest date the exposures hold)."""
-        cp_rows, x_rows = read_rows(_need(inputs, COUNTERPARTIES, output)), read_rows(_need(inputs, EXPOSURES, output))
-        cap_rows = read_rows(_need(inputs, CAPITAL, output))
+        cp_rows, x_rows = _need(inputs, COUNTERPARTIES, output), _need(inputs, EXPOSURES, output)
+        cap_rows = _need(inputs, CAPITAL, output)
         v = req.param("as-of")
         if v:
             try:
@@ -175,7 +166,7 @@ class LargeExposures(_Engine):
                 raise ComputeError("le-exposures holds no rows [LEX-D18]")
             as_of = days[-1]
         cap, cps, xs = book_of(cp_rows, x_rows, cap_rows, as_of)
-        saccr = saccr_map(read_rows(inputs.path(SACCR)), as_of) if SACCR in inputs.names() else None
+        saccr = saccr_map(inputs.columns(SACCR).dicts(), as_of) if SACCR in inputs.names() else None
         try:
             return maths.run(cap, cps, xs, rules, saccr, largest_of(req)), as_of
         except (maths.MathsError, ParamsError) as e:

@@ -8,7 +8,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 """The sample's engines: ``SaCva`` writes kind ``sacva-capital`` and ``BaCva`` writes ``bacva-capital``, the entry points ``sa_cva.engines:<Class>``.
 
-Each reads its input tables as the host hands them over (Arrow files, or the kernel pool's Arrow streams), asks the pure maths for the figures and returns the
+Each reads its input tables through the SDK's columnar reader (a written copy of the caller's rows, or the host's own file), asks the pure maths for the figures and returns the
 rows of its kind. The capital is computed here, on the server side of the platform; nothing is computed in the console. A refusal is a ``ComputeError`` in
 words. The module opens no lake. Facts are literals so the docs and the tests read them without importing this file."""
 from __future__ import annotations
@@ -35,16 +35,6 @@ except ImportError:                                    # anywhere else (the test
     class _Result:
         def __init__(self, rows=None, tables=None, meta=None, files=None):
             self.rows, self.tables, self.meta, self.files = rows or [], tables or {}, meta or {}, files or []
-
-
-def read_rows(path: str) -> list[dict]:
-    """One input table as a list of row dicts: the host's table files are Arrow files, the kernel's pool wrote Arrow streams."""
-    import pyarrow as pa
-    with open(path, "rb") as f:
-        magic = f.read(6)
-    with pa.OSFile(path, "rb") as src:
-        t = pa.ipc.open_file(src).read_all() if magic == b"ARROW1" else pa.ipc.open_stream(src).read_all()
-    return t.to_pylist()
 
 
 def as_of_of(req) -> str:
@@ -76,10 +66,11 @@ def typed_table(rows: list[dict], kind: str):
     return pa.table({n: pa.array([r.get(n) for r in rows], type=arrow[t]) for n, t in cols})
 
 
-def _need(inputs, kind: str, output: str) -> str:
+def _need(inputs, kind: str, output: str) -> list[dict]:
+    """The rows of the input ``kind``, through the SDK's columnar reader."""
     if kind not in inputs.names():
         raise ComputeError(f"{output} reads the table {kind}, which is not there")
-    return inputs.path(kind)
+    return inputs.columns(kind).dicts()
 
 
 def _num(row: dict, key: str, what: str) -> float:
@@ -167,7 +158,7 @@ class SaCva(_Engine):
         if getattr(req, "kind", self.kind) == self.book:
             return self.lake_book(req, inputs)
         as_of, rules = as_of_of(req), rules_of(req)
-        sens = sens_of(read_rows(_need(inputs, "cva-sensitivities", self.kind)), as_of)
+        sens = sens_of(_need(inputs, "cva-sensitivities", self.kind), as_of)
         if not sens:
             raise ComputeError(f"no sensitivities for {as_of} in cva-sensitivities")
         try:
@@ -195,7 +186,7 @@ class SaCva(_Engine):
         """One netting set of the lake's sensitivities of a business date (the latest when none is given) as the Playground's grid rows."""
         ns = str(req.param("netting-set") or "")
         try:
-            book, day = _play.book_of_lake(read_rows(_need(inputs, "cva-sensitivities", self.book)), str(req.param("as-of") or ""), ns)
+            book, day = _play.book_of_lake(_need(inputs, "cva-sensitivities", self.book), str(req.param("as-of") or ""), ns)
             if len(book) > _play.MAX_ROWS:
                 raise _play.PlaygroundError(f"netting set {ns} has {len(book)} sensitivities on {day}; the Playground holds at most {_play.MAX_ROWS}: open SACVA for it")
         except _play.PlaygroundError as e:
@@ -226,7 +217,7 @@ class BaCva(_Engine):
         if getattr(req, "kind", self.kind) == self.book:
             return self.lake_book(req, inputs)
         as_of, rules = as_of_of(req), rules_of(req)
-        exposures = exposures_of(read_rows(_need(inputs, "cva-exposures", self.kind)), as_of)
+        exposures = exposures_of(_need(inputs, "cva-exposures", self.kind), as_of)
         if not exposures:
             raise ComputeError(f"no netting sets for {as_of} in cva-exposures")
         try:
@@ -255,7 +246,7 @@ class BaCva(_Engine):
         """The lake's netting sets of a business date (the latest when none is given): one, or every one when no netting set is named."""
         ns = str(req.param("netting-set") or "")
         try:
-            expo, day = _play.exposures_of_lake(read_rows(_need(inputs, "cva-exposures", self.book)), str(req.param("as-of") or ""), ns)
+            expo, day = _play.exposures_of_lake(_need(inputs, "cva-exposures", self.book), str(req.param("as-of") or ""), ns)
         except _play.PlaygroundError as e:
             raise ComputeError(str(e)) from None
         rows = _play.exposure_rows(expo, day, f"{SOURCE}: {('netting set ' + ns) if ns else 'every netting set'} of {day} from the lake")

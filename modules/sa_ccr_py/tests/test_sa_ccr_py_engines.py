@@ -62,22 +62,17 @@ class Req:
         return self.params.get(name)
 
 
-class Inputs:
-    """The host's hand-over: each input table as an Arrow file."""
-    def __init__(self, tmp: Path, tables: dict):
-        self.paths = {}
-        for k, rs in tables.items():
-            t = pa.Table.from_pylist(rs)
-            p = tmp / f"{k}.arrow"
-            with pa.OSFile(str(p), "wb") as sink, pa.ipc.new_file(sink, t.schema) as w:
-                w.write_table(t)
-            self.paths[k] = str(p)
-
-    def names(self):
-        return list(self.paths)
-
-    def path(self, k):
-        return self.paths[k]
+def Inputs(tmp_path, tables):
+    """The host's hand-over as the SDK reads it: each input table as a table file under the scratch folder."""
+    from drishti_engine_python import frames
+    from drishti_engine_python.contract import Inputs as SdkInputs
+    files = {}
+    for kind, rs in tables.items():
+        (tmp_path / "in").mkdir(exist_ok=True)
+        t = pa.Table.from_pylist(rs)
+        frames.write_file(t, tmp_path / "in" / f"{kind}.arrows")
+        files[kind] = f"in/{kind}.arrows"
+    return SdkInputs(str(tmp_path), files)
 
 
 def lake(tmp_path):
@@ -182,15 +177,6 @@ def test_a_number_given_as_text_is_refused_with_its_code():
 def test_a_day_the_lake_does_not_hold_is_refused(tmp_path):
     with pytest.raises(engines.ComputeError, match="SACCR-D21"):
         engines.SaCcr().compute(Req("saccr-ead", **{"as-of": "2026-12-01"}), lake(tmp_path))
-
-
-def test_the_hosts_arrow_files_are_read_like_the_pools_streams(tmp_path):
-    t = pa.table({"a": [1, 2]})
-    with pa.OSFile(str(tmp_path / "f.arrow"), "wb") as sink, pa.ipc.new_file(sink, t.schema) as w:
-        w.write_table(t)
-    with pa.OSFile(str(tmp_path / "s.arrows"), "wb") as sink, pa.ipc.new_stream(sink, t.schema) as w:
-        w.write_table(t)
-    assert engines.read_rows(str(tmp_path / "f.arrow")) == engines.read_rows(str(tmp_path / "s.arrows")) == [{"a": 1}, {"a": 2}]
 
 
 def test_the_sample_data_is_what_the_generator_writes():

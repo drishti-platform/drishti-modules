@@ -32,6 +32,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
+from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
@@ -74,9 +75,9 @@ def _no_toolchain_env(work: Path, extra: dict) -> dict:
     return env
 
 
-@pytest.fixture(scope="module")
-def server(tmp_path_factory):
-    work = tmp_path_factory.mktemp("sa-cva-server")
+@contextmanager
+def _serve(work: Path, *extra: str):
+    """A server from the module's .dmod alone, its sample data loaded, with the extra command-line settings."""
     (work / "tmp").mkdir()
     env = _no_toolchain_env(work, {})
     dist = work / "dist"
@@ -105,7 +106,7 @@ def server(tmp_path_factory):
                              f"--drishti.modules.home={mods}", f"--drishti.data.dir={data}", f"--drishti.placement.file={work / 'placement.yaml'}",
                              "--drishti.security.enabled=true", "--drishti.security.roles.ruled.kinds[0]=cva-sensitivities", "--drishti.security.roles.ruled.kinds[1]=sacva-capital",
                              "--drishti.security.roles.ruled.raw=true", f"--drishti.security.roles.ruled.rows.cva-sensitivities={RULE}",
-                             "--drishti.security.roles.closed.kinds[0]=cva-exposures", "--drishti.security.roles.closed.raw=true"],
+                             "--drishti.security.roles.closed.kinds[0]=cva-exposures", "--drishti.security.roles.closed.raw=true", *extra],
                             env=_no_toolchain_env(work, {"DRISHTI_TOKEN_SECRET": secret}), stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     base = f"http://127.0.0.1:{port}"
     try:
@@ -124,6 +125,12 @@ def server(tmp_path_factory):
         except subprocess.TimeoutExpired:
             os.killpg(proc.pid, signal.SIGKILL)
         log.close()
+
+
+@pytest.fixture(scope="module")
+def server(tmp_path_factory):
+    with _serve(tmp_path_factory.mktemp("sa-cva-server")) as s:
+        yield s
 
 
 @pytest.fixture(scope="module")
@@ -179,6 +186,47 @@ def test_a_row_rule_holds_on_the_python_engine_s_input(server, people):
     ruled = _total(_get(server, "/api/v1/engines/sa-cva-sacva/outputs/sacva-capital", "ruth", ["ruled"], **{"as-of": DAY}))
     assert admin["CAPITAL"] == pytest.approx(total(want_all), rel=1e-12) == pytest.approx(total(_shipped("sacva-capital")), rel=1e-12)
     assert ruled["CAPITAL"] == pytest.approx(total(want_mine), rel=1e-12) and ruled["CAPITAL"] != pytest.approx(admin["CAPITAL"])
+
+
+def _rows(server, output: str, **params) -> list[dict]:
+    t = _get(server, f"/api/v1/engines/sa-cva-sacva/outputs/{output}", "drishti-dev-admin", ["admin"], **params)["tables"][0]
+    cols = [c if isinstance(c, str) else c["name"] for c in t["columns"]]
+    return [dict(zip(cols, row)) for row in t["rows"]]
+
+
+def _wait_hot(server, suffix: str) -> None:
+    """Waits until the hot memory has built the day of a table whose target ends with ``suffix``."""
+    for _ in range(120):
+        entries = _get(server, "/api/v1/admin/hot", "drishti-dev-admin", ["admin"])["entries"]
+        if any(e["target"].endswith(suffix) and str(e["date"]) == DAY and e["file"] for e in entries):
+            return
+        time.sleep(1)
+    pytest.fail(f"no hot file of {suffix} for {DAY}: the sample's table is not kept hot, so no input of it is read in place")
+
+
+@pytest.mark.parametrize("hot", [False, True], ids=["written", "read-in-place"])
+def test_every_capital_cell_equals_the_shipped_one(tmp_path_factory, hot):
+    """The proof of the reader: cold (a written copy) and hot (the host's file read in place) give the rows of the shipped ``sacva-capital``,
+    computed before the engines read through the SDK's columns, cell for cell; only the version column may differ."""
+    shipped = {r["ROW_ID"]: r for r in _shipped("sacva-capital") if r["business_date"] == DAY}
+    with _serve(tmp_path_factory.mktemp("sa-cva-proof"), f"--drishti.hot.enabled={str(hot).lower()}",
+                "--logging.level.com.ash.drishtiplatform.engines=DEBUG") as s:
+        if hot:                                                    # another question first, so the day is built and the one below is new
+            _rows(s, "sacva-book", **{"as-of": DAY, "netting-set": OTHER_NS})
+            _wait_hot(s, "-cva-sensitivities")
+        rows = _rows(s, "sacva-capital", **{"as-of": DAY})
+        assert ("leases sent to the worker: [cva-sensitivities" in (s["work"] / "server.log").read_text()) is hot     # the wire
+    assert {r["ROW_ID"] for r in rows} == set(shipped)
+    for r in rows:
+        want = shipped[r["ROW_ID"]]
+        for column, value in r.items():
+            if column in ("source", "loaded_at"):
+                continue
+            expected = want.get(column)
+            if isinstance(expected, float):
+                assert value == pytest.approx(expected, rel=1e-12), (r["ROW_ID"], column)
+            else:
+                assert value == expected, (r["ROW_ID"], column)
 
 
 def test_nothing_in_the_run_folder_is_java_code(server):

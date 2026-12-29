@@ -115,7 +115,9 @@ Sutras, the page and the sample data. It needs no Java, no pom and no Maven step
    Your own data goes in the same two input kinds (the data guide). The sample's supplied figures load into the lake `demo`, where a site's
    own have always gone: `python tools/drishti.py sa_ccr_py build --lake <data folder>/delta/demo --only sa-ccr`.
 
-**Pins and certificate.** The module needs a server whose kernel API is 1.1 or later and below 2 (`kernel: ">=1.1 <2.0"` in
+**Reading inputs.** The engines read their inputs through the worker SDK's `inputs.columns(..)`, the one reader of the platform.
+
+**Pins and certificate.** The module needs a server whose kernel API is 1.2 or later and below 2 (`kernel: ">=1.2 <2.0"` in
 `module.yaml`). It is built against the SDK named in `sdk.pin`. The server hosts the engine the package names, checked against the digest of
 its Python code. `java -jar lib/drishti-server-*-exec.jar module kit dist/sa_ccr_py-0.1.0.dmod --cases modules/sa_ccr_py/tests/kit` runs the
 engine kit on the package over a real worker; a site that requires certified engines keeps that run's certificate beside the package.

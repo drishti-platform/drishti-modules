@@ -90,15 +90,6 @@ def pytest_approx(v, rel=1e-12):
     return pytest.approx(v, rel=rel)
 
 
-def test_the_hosts_arrow_files_are_read_like_the_pools_streams(tmp_path):
-    t = pa.table({"a": [1, 2]})
-    with pa.OSFile(str(tmp_path / "f.arrow"), "wb") as sink, pa.ipc.new_file(sink, t.schema) as w:
-        w.write_table(t)
-    with pa.OSFile(str(tmp_path / "s.arrows"), "wb") as sink, pa.ipc.new_stream(sink, t.schema) as w:
-        w.write_table(t)
-    assert engines.read_rows(str(tmp_path / "f.arrow")) == engines.read_rows(str(tmp_path / "s.arrows")) == [{"a": 1}, {"a": 2}]
-
-
 def test_the_sample_data_is_what_the_generator_writes_and_the_engines_agree(tmp_path):
     import gzip
     import json
