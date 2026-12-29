@@ -81,7 +81,8 @@ modules/sa_cva_py/
   cli/sa_cva_py_cli.py     the module's `drishti.py` commands
   tools/                   generate_data.py, refresh_engines.py, build_content.py
   tests/                   pytest files, the acceptance file, kit/<engine>/*.yaml (the engine kit's cases)
-  docs/                    README, guides, help.yaml, knowledge/, img/
+  docs/                    GUIDE.md, DATA_GUIDE.md, TUTORIAL.md, help.yaml, knowledge/, img/
+  README.md                beside module.yaml
 ```
 
 The general layout and the files every module needs are in sections [4.2](MODULE_DEVELOPER_GUIDE.md#42-the-module-layout) and
@@ -346,7 +347,7 @@ python -m sa_cva playground                          # what the Playground shows
 ```
 
 `__main__.py` is three lines; `cli.py` builds an `argparse` parser and reads the data with a small `read_kind(data, kind, day)` helper that opens `.jsonl` or `.jsonl.gz`.
-If the module needs libraries, `python -m <package> check` should print what is missing and the `pip` command to run (see section 9.1 of the hub guide).
+If the module needs libraries, `python -m <package> check` should print what is missing and the `pip` command to run (see section 9.1 of the Module Developer Guide).
 The operator-facing commands (`kinds`, `lookup`, `build`, `verify`) live in `cli/<id>_cli.py` and run as `python tools/drishti.py <id> <command>`.
 
 ## 10. Tests
@@ -506,6 +507,6 @@ turn one of them off and it starts.
 | `no lake named ...` from `build` | `--lake` was given a name, not a folder | pass the folder path |
 | C9 or V2 refuses the package | a native file in the Python folder or a wheel | pure Python only; name libraries in `host-requires` |
 | two runs give different bytes | a clock, a random number or an unsorted set in the engine | remove it; seed or sort |
-| the module is not there after copying the `.dmod` | no restart, a refusal in Admin, Modules, or the module switch is off | restart and read the refusal; see section 12.7 of the hub guide |
+| the module is not there after copying the `.dmod` | no restart, a refusal in Admin, Modules, or the module switch is off | restart and read the refusal; see section 12.7 of the Module Developer Guide |
 
 More messages and fixes of every module kind: [section 15](MODULE_DEVELOPER_GUIDE.md#15-troubleshooting) of the Module Developer Guide.
