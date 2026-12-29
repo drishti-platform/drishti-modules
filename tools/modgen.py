@@ -304,9 +304,9 @@ def home(S: dict) -> tuple[str, str]:
     h = S["home"]
     doc = {"home": h, "title": S["title"], "description": S["home_about"], "modules": [S["id"]], "template": "home@1", "arrange": "allow",
            "measures": f"{h}.measures.yaml", "layout": "wall",
-           "layouts": {"wall": {"columns": [5, 4, 3], "areas": ["status status attention", "days days health", "log visit visit"],
-                                "large": {"columns": [5, 4, 3, 4], "areas": ["status status attention visit", "days days health visit", "log log log log"]},
-                                "panels": {"status": ["watchlist"], "attention": ["exceptions", "needs"], "days": ["table-days"],
+           "layouts": {"wall": {"columns": [5, 4, 3], "areas": ["watch watch attention", "days days health", "log visit visit"],
+                                "large": {"columns": [5, 4, 3, 4], "areas": ["watch watch attention visit", "days days health visit", "log log log log"]},
+                                "panels": {"watch": ["watchlist"], "attention": ["exceptions", "needs"], "days": ["table-days"],
                                            "health": ["health"], "log": ["load-log"], "visit": ["activity"]}}}}
     meas = {"home": h, "reference": {"cut-off": "17:00", "zone": "site", "day": "previous-business-day"},
             "kpis": [{"label": "Tables tracked", "engine": "platform", "measure": "KINDS", "fmt": "count", "open": "LOADS"},

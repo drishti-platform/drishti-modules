@@ -308,7 +308,10 @@ attribute, `javascript:` URL or remote origin (C5). Vendored libraries are the c
 - **Home** (`homes/<home>.home.yaml` and `<home>.measures.yaml`): the page that opens first. The `.home.yaml` names the `layout` (areas and panels such as `health`,
   `exceptions`, `table-days`, `load-log`); the `.measures.yaml` names the KPIs, exceptions and the words the page links to. Home panels built from the platform's own
   measures (table freshness, loads, what needs you) work with no code; domain panels are added later.
-- **Landing page.** `landing: "home:<home>"` in `module.yaml` names what opens first for `module <id>` and the module switcher (check C17 holds it to the module's own package).
+  Area names are the module's own, except `status`, `kpis` and `launch`: the page draws those rows itself (the status line above, the KPI strip, the
+  command words below), so an area with one of those names overlaps them and the Home is refused (`DRS-2059`); `tools/test_module_landing.py` guards it.
+- **Landing page.** `landing: "home:<home>"` in `module.yaml` names what opens first for `module <id>` and the module switcher (check C17 holds it to the module's own package):
+  the address `/home/<home>`, which shows that Home whatever the person's start Home or an administrator's View as is.
   **No Home command word:** the Home opens by landing; a word declared in `functions:` must have a route (section 15, C11).
 
 ### 7.3 Console parts: `console/plugin.yaml` (format 2)

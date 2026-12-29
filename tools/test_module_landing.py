@@ -19,6 +19,8 @@ import yaml
 
 MODULES = Path(__file__).resolve().parent.parent / "modules"
 PYTHON = ("sa_cva_py", "sa_ccr_py", "large_exposures_py")
+#: the rows the page draws itself above and below a Home's areas (HomeTemplate.STATUS, KPIS, LAUNCH): an area of the same name overlaps them (DRS-2059)
+RESERVED = {"status", "kpis", "launch"}
 
 
 def _landed():
@@ -44,3 +46,14 @@ def test_the_landing_names_a_home_the_module_ships_with_its_cards(module):
     layouts = home.get("layouts") or {}
     panels = [p for lay in layouts.values() for ps in (lay.get("panels") or {}).values() for p in ps] if layouts else home.get("panels") or []
     assert panels, f"{module}: the Home has cards"
+    for name, lay in layouts.items():
+        for pic in (lay.get("areas") or [], (lay.get("large") or {}).get("areas") or []):
+            used = {a for row in pic for a in str(row).split()}
+            assert not used & RESERVED, f"{module}: layout {name} names the area(s) {sorted(used & RESERVED)}, which the page draws itself"
+            assert used <= set(lay.get("panels") or {}), f"{module}: layout {name} has areas with no panels: {sorted(used - set(lay.get('panels') or {}))}"
+
+
+def test_the_book_library_example_keeps_the_reserved_rows_free():
+    home = yaml.safe_load((MODULES.parent / "examples" / "book_library" / "homes" / "book_library.home.yaml").read_text(encoding="utf-8"))
+    used = {a for lay in home["layouts"].values() for pic in (lay.get("areas") or [], (lay.get("large") or {}).get("areas") or []) for row in pic for a in row.split()}
+    assert not used & RESERVED
