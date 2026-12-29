@@ -11,7 +11,7 @@
 # SA-CVA Playground: mock-ups
 
 Three screens for the SA-CVA Playground (the rule: every metric ships a Playground, so a small editable grid of up to 50 rows, the result recomputed live, a step-by-step
-explanation with the formula and the actual numbers, and links to the guide). The product owner picks one. Every file is self-contained (system fonts, no CDN); the dark theme
+explanation with the formula and the actual numbers, and links to the guide). Every file is self-contained (system fonts, no CDN); the dark theme
 is the default, add `#light` to the address for the light one. Every figure is computed by the module's own maths from one demo book (25 sensitivity rows, 5 netting sets):
 SA-CVA 59,698.15 (93,987.46 without the hedges), reduced BA-CVA 124,201.86.
 
