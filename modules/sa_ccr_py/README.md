@@ -2,7 +2,7 @@
 module: sa_ccr_py
 title: SA-CCR
 domain: sa_ccr_py
-version: 0.1.0
+version: 0.1.1
 summary: "SA-CCR exposure at default per netting set under OSFI CAR Chapter 7, written entirely in Python; also the supervisory scale of Banking's exposure what-if and pre-deal proxy"
 ---
 <!--
@@ -36,7 +36,7 @@ The module is written entirely in Python, with no Java. Its engine `sa-ccr` runs
 module id is `sa_ccr_py` and the Python package is `sa_ccr`. Nothing is priced here: the trades' mark-to-market, the collateral and the
 classification are supplied.
 
-> **Version `0.1.0`.** Built and included:
+> **Version `0.1.1`.** Built and included:
 >
 > - the maths (standard library only) and the parameter file, with an OSFI paragraph on every value;
 > - the engine with six outputs;
@@ -93,7 +93,7 @@ the same way and read the same; `CCRSUP <id>` opens one.
 
 ## Install
 
-The module ships as one package, `sa_ccr_py-0.1.0.dmod`. It holds the Python package, the engine's descriptor and settings, the contracts, the
+The module ships as one package, `sa_ccr_py-0.1.1.dmod`. It holds the Python package, the engine's descriptor and settings, the contracts, the
 Sutras, the page and the sample data. It needs no Java, no pom and no Maven step, and nothing goes into `lib/engines`.
 
 1. **Make the package** (from a Drishti install or checkout, with the modules folder beside it):
@@ -119,7 +119,7 @@ Sutras, the page and the sample data. It needs no Java, no pom and no Maven step
 
 **Pins and certificate.** The module needs a server whose kernel API is 1.2 or later and below 2 (`kernel: ">=1.2 <2.0"` in
 `module.yaml`). It is built against the SDK named in `sdk.pin`. The server hosts the engine the package names, checked against the digest of
-its Python code. `java -jar lib/drishti-server-*-exec.jar module kit dist/sa_ccr_py-0.1.0.dmod --cases modules/sa_ccr_py/tests/kit` runs the
+its Python code. `java -jar lib/drishti-server-*-exec.jar module kit dist/sa_ccr_py-0.1.1.dmod --cases modules/sa_ccr_py/tests/kit` runs the
 engine kit on the package over a real worker; a site that requires certified engines keeps that run's certificate beside the package.
 
 **Settings.** The engine's settings are in `engines/sa-ccr.yaml`; a site's `config/engines/sa-ccr.yaml` sits above them. A request's
@@ -198,4 +198,5 @@ day, for 2026-12-16 to 2026-12-18.
 
 | Version | What changed |
 |---|---|
+| 0.1.1 | The command line works when the module is installed as a package (`build` and `verify` read its data out of the `.dmod` and stop with an error when no data file is found), `build` passes the `--settings` it was given on to the loader, lays each table out as the pack declares (promoted columns) and stops on the loader's first non-zero exit code. |
 | 0.1.0 | First version: the EAD of every netting set under OSFI CAR Chapter 7 (RC margined and unmargined, the multiplier, the add-ons of the five asset classes, the cap at the unmargined EAD); the parameter file with every paragraph; the page (Capital, Playground, Explain, Files); the engine `sa-ccr` with no Java; the command line; the sample data; the scale behind Banking's exposure what-if and pre-deal proxy. The word `SACCR` and the supplied figures (`sa-ccr`, its contract, word `CCRSUP`) are this module's: the SA-CCR page sets a supplied figure beside the module's, with the difference. |

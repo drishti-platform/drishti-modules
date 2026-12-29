@@ -35,7 +35,7 @@ fields:
     description: TOTAL or COUNTERPARTY
     example: TOTAL
     enum: [TOTAL, COUNTERPARTY]
-  - {name: COUNTERPARTY_ID, type: id, presence: optional, description: on a COUNTERPARTY row, link: cva-exposures}
+  - {name: COUNTERPARTY_ID, type: id, presence: optional, description: on a COUNTERPARTY row}
   - {name: SCVA, type: amount, presence: required, description: "the stand-alone CVA (para 16); on TOTAL: their sum"}
   - {name: K_REDUCED, type: amount, presence: optional, description: "on TOTAL: the reduced capital before the discount scalar (para 15)"}
   - {name: CAPITAL, type: amount, presence: optional, description: "on TOTAL: DS times K_reduced"}
@@ -43,8 +43,6 @@ fields:
   - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
   - {name: source, type: text, presence: required, description: Where the row came from}
   - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}
-links:
-  - {field: COUNTERPARTY_ID, kind: cva-exposures}
 validation:
   - rule: required
     fields: [ROW_ID, LEVEL, SCVA, PARAMS_VERSION, business_date, source]
@@ -55,6 +53,5 @@ validation:
   - rule: enum
     field: LEVEL
     values: [TOTAL, COUNTERPARTY]
-  - {rule: link, field: COUNTERPARTY_ID, kind: cva-exposures}
 notes: []
 review: [the full version with hedges is not in this sample]
