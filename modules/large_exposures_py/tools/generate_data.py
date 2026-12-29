@@ -7,7 +7,7 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 """Writes the module's synthetic test data, seeded (default seed 13): 300 counterparties (about 45 groups of connected counterparties, the rest
-alone) with about 2,400 exposures of every type, Tier 1 capital, for two quarter ends (at a release cut: the last 10 business days, tools/sample_dates.py), and the ``large-exposures`` kind computed from them by the
+alone) with about 2,400 exposures of every type, Tier 1 capital, for two quarter ends (at a release cut: the last 10 business days and the two latest quarter ends, tools/sample_dates.py), and the ``large-exposures`` kind computed from them by the
 module's own engine code. The same seed gives the same bytes. The names and figures are invented; nothing here is a bank's position.
 
 On 2026-09-30: Maple Group (12 members) is 27.4 % of Tier 1 after mitigation, over its 25 % limit; Northbank AG, a G-SIB, is 18.9 % against
@@ -215,10 +215,15 @@ def exposures(rnd: random.Random, cps: list[dict], day: str, tier1: float, scale
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--seed", type=int, default=13)
-    ap.add_argument("--cut", help="the release date: the last 10 business days ending at it (also DRISHTI_CUT_DATE), each with the current book")
+    ap.add_argument("--cut", help="the release date: the last 10 business days ending at it and the two latest quarter ends (also DRISHTI_CUT_DATE)")
     a = ap.parse_args(argv)
     cut = sample_dates.cut_date(a.cut)
-    days = {d: DAYS["2026-09-30"] for d in sample_dates.business_days(cut)} if cut else DAYS
+    days = {d: d for d in DAYS}                                        # date to label (tools/sample_dates.py)
+    if cut:
+        older, newer = DAYS
+        quarters = sample_dates.quarter_ends(cut)
+        days = {d: newer for d in sample_dates.business_days(cut)}     # every day of the window holds the current book
+        days.update({quarters[0]: older, quarters[1]: newer})
     out = MODULE / "data" / "testdata" / DOMAIN
     shutil.rmtree(out, ignore_errors=True)
     src = SOURCE.format(seed=a.seed)
@@ -226,11 +231,12 @@ def main(argv=None) -> int:
     cps = counterparties(rnd)
     sets = saccr_sets()
     rules = Rules.load()
-    for day, (tier1, scale) in days.items():
+    for day, label in sorted(days.items()):
+        tier1, scale = DAYS[label]
         stamp = {"business_date": day, "source": src}
         cp_rows = [{**{k: v for k, v in c.items() if v is not None}, **stamp} for c in cps]
         x_rows = [{**{k: v for k, v in x.items() if v is not None}, **stamp, "REPORTING_CCY": "CAD"}
-                  for x in exposures(random.Random(f"{a.seed}-{day}"), cps, day, tier1, scale, sets)]
+                  for x in exposures(random.Random(f"{a.seed}-{label}"), cps, day, tier1, scale, sets)]
         cap = [{"CAPITAL_ID": "T1-BANK", "TIER1": tier1, "INSTITUTION_TYPE": "DSIB", "ENTITY_NAME": "Drishti Bank", "REPORTING_CCY": "CAD", **stamp}]
         for kind, rows in (("le-counterparties", cp_rows), ("le-exposures", x_rows), ("le-capital", cap)):
             write_jsonl(out / kind / f"{kind}.{day}.jsonl.gz", rows)

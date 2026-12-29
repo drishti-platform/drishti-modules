@@ -22,6 +22,9 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 MODULE = HERE.parent
+sys.path.insert(0, str(MODULE.parents[1] / "tools"))
+import sample_dates  # noqa: E402
+SAMPLE_DAY = sample_dates.written(MODULE)[-3]
 sys.path.insert(0, str(MODULE / "python"))
 from sa_cva import cli, engines, explain, maths, playground  # noqa: E402
 from sa_cva.params import ParamsError, Rules  # noqa: E402
@@ -400,5 +403,5 @@ def test_the_command_line_prints_the_playground():
     assert "SA-CVA capital 59,698.15" in text and "without the hedges 93,987.46" in text and "buckets capped 4 of 9" in text
     assert "BA-CVA (reduced) 124,201.86" in text and "IR DELTA USD" in text
     out = io.StringIO()
-    assert cli.main(["playground", "--netting-set", "NS-003", "--day", "2026-12-04"], out) == 0
-    assert "netting set NS-003 of 2026-12-04" in out.getvalue() and "buckets capped 4 of 7" in out.getvalue()
+    assert cli.main(["playground", "--netting-set", "NS-003", "--day", SAMPLE_DAY], out) == 0
+    assert f"netting set NS-003 of {SAMPLE_DAY}" in out.getvalue() and "buckets capped 4 of 7" in out.getvalue()

@@ -37,6 +37,8 @@ from pathlib import Path
 import pytest
 
 MODULE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(MODULE.parents[1] / "tools"))
+import sample_dates  # noqa: E402
 sys.path.insert(0, str(MODULE / "python"))
 from sa_ccr import engines, maths  # noqa: E402
 from sa_ccr.params import Rules  # noqa: E402
@@ -45,7 +47,7 @@ HOME = Path(os.environ.get("DRISHTI_HOME", "/nonexistent"))
 JARS = sorted((HOME / "lib").glob("drishti-server-*-exec.jar")) if HOME.is_dir() else []
 PY = os.environ.get("DRISHTI_PYTHON", "")
 JAVA = Path(os.environ.get("DRISHTI_JAVA", "/usr/lib/jvm/java-25-openjdk-amd64/bin/java"))
-DAY = "2026-12-18"
+DAY = sample_dates.written(MODULE)[-1]
 GOLDEN = 2_347_926.78                  # tests/sa_ccr_py.acceptance.yaml: the EAD of the demo book
 RULE = "COUNTERPARTY_ID = 'CP-001'"
 
@@ -214,14 +216,14 @@ def test_the_saccr_page_sets_the_bank_s_supplied_figure_beside_the_module_s(serv
     assert record["mnemonic"] == "CCRSUP" and '"error"' not in json.dumps(record), json.dumps(record)[:600]
     raw = _get(server, "/api/v1/entities/sa-ccr/SACCR-NS-0003/raw", "drishti-dev-admin", ["admin"])["data"]
     assert raw["EAD"] == supplied["NS-0003"]["EAD"] == 249916 and raw["NETTING_SET"] == "NS-0003"
-    page = _get(server, "/api/v1/views/saccr-ead/SACCR-20261218-NS-NS-0003", "drishti-dev-admin", ["admin"])
+    page = _get(server, f"/api/v1/views/saccr-ead/SACCR-{DAY.replace('-', '')}-NS-NS-0003", "drishti-dev-admin", ["admin"])
     panel = json.dumps(_panel(page, "supplied"))
     assert '"error"' not in panel and "SACCR-NS-0003" in panel, panel[:800]
     diff = supplied["NS-0003"]["EAD"] - mine["NS-0003"]["EAD"]
     assert round(diff) == -7605, diff
     assert "249,916" in panel and "257,521" in panel and "7,605" in panel, panel[:1200]      # supplied, here, and the difference
     # a netting set with no supplied figure: the panel is there and empty, never an error
-    empty = json.dumps(_panel(_get(server, "/api/v1/views/saccr-ead/SACCR-20261218-NS-NS-0200", "drishti-dev-admin", ["admin"]), "supplied"))
+    empty = json.dumps(_panel(_get(server, f"/api/v1/views/saccr-ead/SACCR-{DAY.replace('-', '')}-NS-NS-0200", "drishti-dev-admin", ["admin"]), "supplied"))
     assert '"error"' not in empty and "SACCR-NS-" not in empty, empty[:800]
 
 

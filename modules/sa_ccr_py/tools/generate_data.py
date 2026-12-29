@@ -193,12 +193,13 @@ def main(argv=None) -> int:
     shutil.rmtree(dest, ignore_errors=True)
     bank = dest / "sa-ccr"                                              # the bank's own figures, loaded into credit.sa-ccr of the lake demo
     cut = sample_dates.cut_date(a.cut)
-    days = sample_dates.business_days(cut) if cut else a.days.split(",")
-    first = date.fromisoformat(days[0])
+    labels = a.days.split(",")
+    days = sample_dates.plan(cut, labels)
+    first = date.fromisoformat(labels[0])
     src = SOURCE.format(seed=a.seed)
     total = 0
-    for d in days:
-        terms, trades = day_of(book, sets, (date.fromisoformat(d) - first).days, random.Random(f"{a.seed}-{d}"), d, src)
+    for d, label in days:                                              # a day is seeded and aged by its label (tools/sample_dates.py)
+        terms, trades = day_of(book, sets, (date.fromisoformat(label) - first).days, random.Random(f"{a.seed}-{label}"), d, src)
         s, t = engines.book_of(terms, trades, d)
         ead = engines.ead_rows(maths.ead_all(s, t, rules), d, rules)
         for kind, rows in (("saccr-netting-sets", terms), ("saccr-trades", trades), ("saccr-ead", ead)):
@@ -206,9 +207,9 @@ def main(argv=None) -> int:
             total += len(rows)
             print(f"{d} {kind:18} {len(rows):5} rows")
         print(f"{d} EAD {ead[0]['EAD']:,.0f} over {ead[0]['NETTING_SETS']} netting sets")
-    mine = supplied(ead, random.Random(f"{a.seed}-supplied"), days[-1], "bank's own SA-CCR engine (synthetic sample)")
-    write_jsonl(bank / f"sa-ccr.{days[-1]}.jsonl.gz", mine)
-    print(f"{days[-1]} sa-ccr (supplied)  {len(mine):5} rows")
+    mine = supplied(ead, random.Random(f"{a.seed}-supplied"), days[-1][0], "bank's own SA-CCR engine (synthetic sample)")
+    write_jsonl(bank / f"sa-ccr.{days[-1][0]}.jsonl.gz", mine)
+    print(f"{days[-1][0]} sa-ccr (supplied)  {len(mine):5} rows")
     print(f"{total} rows in all")
     return 0
 

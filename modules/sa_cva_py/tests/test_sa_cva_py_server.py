@@ -38,6 +38,8 @@ from pathlib import Path
 import pytest
 
 MODULE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(MODULE.parents[1] / "tools"))
+import sample_dates  # noqa: E402
 sys.path.insert(0, str(MODULE / "python"))
 from sa_cva import engines, maths  # noqa: E402
 from sa_cva.params import Rules  # noqa: E402
@@ -46,7 +48,7 @@ HOME = Path(os.environ.get("DRISHTI_HOME", "/nonexistent"))
 JARS = sorted((HOME / "lib").glob("drishti-server-*-exec.jar")) if HOME.is_dir() else []
 PY = os.environ.get("DRISHTI_PYTHON", "")
 JAVA = Path(os.environ.get("DRISHTI_JAVA", "/usr/lib/jvm/java-25-openjdk-amd64/bin/java"))
-DAY = "2026-12-04"
+DAY = sample_dates.written(MODULE)[-3]
 GOLDEN = 59698.15                      # tests/sa_cva_py.acceptance.yaml: the SA-CVA capital of the demo book, the same in 0.1.1
 RULE = "COUNTERPARTY_ID = 'CP001'"
 
@@ -300,7 +302,7 @@ def test_the_access_grid_cells_of_this_module(server, people, cell):
         if role == "none" and status == 200 and way != "json-api":
             assert row["SENS_ID"] not in text, f"{cell}: {said[-1]}"
         if role == "limited" and way in ("page", "ask-ai"):   # the hidden record is answered as one that does not exist: nothing tells it is there
-            gone = "SNS-20261204-99999"
+            gone = f"SNS-{DAY.replace('-', '')}-99999"
             s_gone, t_gone = _ask(server, method, path.replace(row["SENS_ID"], gone), user, roles, body, **params)
             assert (status, text.replace(row["SENS_ID"], "?")) == (s_gone, t_gone.replace(gone, "?")), f"{cell}: {said[-1]} / {s_gone} {t_gone[:300]}"
     assert any(told), f"{cell}: the administrator's answer tells the figure by none of the requests, so the check proves nothing: {said}"

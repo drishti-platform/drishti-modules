@@ -24,6 +24,8 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 MODULE = HERE.parent
+sys.path.insert(0, str(MODULE.parents[1] / "tools"))
+import sample_dates  # noqa: E402
 sys.path.insert(0, str(MODULE / "python"))
 from sa_ccr import engines, maths, playground  # noqa: E402
 from sa_ccr.params import Rules  # noqa: E402
@@ -43,14 +45,15 @@ refresh_engines = load_tool("sa_ccr_py_refresh_engines", MODULE / "tools" / "ref
 PACK = MODULE / "packs" / "sa_ccr_py"
 DATA = MODULE / "data" / "testdata" / "sa_ccr_py"
 RULES = Rules.load()
-DAYS = ("2026-12-16", "2026-12-17", "2026-12-18")
+DAYS = tuple(sample_dates.written(MODULE))
+LATEST = DAYS[-1]
 
 
 def contract(kind):
     return yaml.safe_load((PACK / "contracts" / f"{kind}.contract.yaml").read_text(encoding="utf-8"))
 
 
-def rows(kind, day="2026-12-18"):
+def rows(kind, day=LATEST):
     return [json.loads(x) for x in gzip.open(DATA / kind / f"{kind}.{day}.jsonl.gz", "rt")]
 
 
@@ -113,7 +116,7 @@ def test_the_worked_example_holds():
 
 
 def test_the_ead_output_through_compute_equals_the_sample(tmp_path):
-    r = engines.SaCcr().compute(Req("saccr-ead", **{"as-of": "2026-12-18"}), lake(tmp_path))
+    r = engines.SaCcr().compute(Req("saccr-ead", **{"as-of": LATEST}), lake(tmp_path))
     t = r.tables["saccr-ead"]
     assert t.column_names == [n for n, _ in OUTPUTS["saccr-ead"]]
     assert t.to_pylist() == [{k: v for k, v in x.items()} for x in rows("saccr-ead")]
@@ -124,11 +127,11 @@ def test_the_ead_output_through_compute_equals_the_sample(tmp_path):
 
 def test_the_ead_answer_reports_its_intake_as_a_data_quality_finding(tmp_path):
     """meta.findings (engine API 0.1.12): the netting sets with no trade on the date, counted, with up to 20 of their ids."""
-    r = engines.SaCcr().compute(Req("saccr-ead", **{"as-of": "2026-12-18"}), lake(tmp_path))
+    r = engines.SaCcr().compute(Req("saccr-ead", **{"as-of": LATEST}), lake(tmp_path))
     (f,) = r.meta["findings"]
-    assert f["kind"] == "saccr-netting-sets" and f["date"] == "2026-12-18" and f["rule"] == "netting-set-has-trades" and f["onFail"] == "warn"
+    assert f["kind"] == "saccr-netting-sets" and f["date"] == LATEST and f["rule"] == "netting-set-has-trades" and f["onFail"] == "warn"
     assert f["checked"] == len(rows("saccr-netting-sets")) and len(f["sampleKeys"]) == min(20, f["failing"])
-    g = engines.intake_finding([maths.NettingSet("NS-EMPTY")], [], "2026-12-18")
+    g = engines.intake_finding([maths.NettingSet("NS-EMPTY")], [], LATEST)
     assert g["checked"] == 1 and g["failing"] == 1 and g["sampleKeys"] == ["NS-EMPTY"] and "no trade" in g["words"]
 
 
@@ -136,7 +139,7 @@ def test_the_book_the_explanation_and_the_playground_agree(tmp_path):
     inputs = lake(tmp_path)
     ns = "NS-0007"
     book = engines.SaCcr().compute(Req("saccr-book", **{"netting-set": ns}), inputs).tables["saccr-book"].to_pylist()
-    assert book[0]["LEVEL"] == "SET" and book[0]["business_date"] == "2026-12-18" and all(b["NETTING_SET_ID"] == ns for b in book)
+    assert book[0]["LEVEL"] == "SET" and book[0]["business_date"] == LATEST and all(b["NETTING_SET_ID"] == ns for b in book)
     terms = {k: book[0][k] for k in playground.SET_FIELDS}
     trades = [{k: b[k] for k in playground.TRADE_FIELDS} for b in book[1:]]
     play = engines.SaCcr().compute(Req("saccr-playground", **{"book-from": "given", "terms": [terms], "book": trades}), inputs)
@@ -164,14 +167,14 @@ def test_a_bad_row_is_refused_in_words_with_its_code(tmp_path, bad, code):
     trades[0] = {**trades[0], **bad}
     inputs = Inputs(tmp_path, {"saccr-trades": trades, "saccr-netting-sets": rows("saccr-netting-sets")})
     with pytest.raises(engines.ComputeError, match=code):
-        engines.SaCcr().compute(Req("saccr-ead", **{"as-of": "2026-12-18"}), inputs)
+        engines.SaCcr().compute(Req("saccr-ead", **{"as-of": LATEST}), inputs)
 
 
 def test_a_number_given_as_text_is_refused_with_its_code():
     trades = rows("saccr-trades")
     trades[0] = {**trades[0], "NOTIONAL": "ten"}
     with pytest.raises(engines.ComputeError, match="NOTIONAL must be a number.*SACCR-D16"):
-        engines.book_of(rows("saccr-netting-sets"), trades, "2026-12-18")
+        engines.book_of(rows("saccr-netting-sets"), trades, LATEST)
 
 
 def test_a_day_the_lake_does_not_hold_is_refused(tmp_path):
@@ -183,8 +186,8 @@ def test_the_sample_data_is_what_the_generator_writes():
     generate_data = load_tool("sa_ccr_py_generate_data", MODULE / "tools" / "generate_data.py")
     for kind in ("saccr-netting-sets", "saccr-trades", "saccr-ead"):
         assert sorted(p.name for p in (DATA / kind).glob("*.jsonl.gz")) == [f"{kind}.{d}.jsonl.gz" for d in DAYS]
-    sets, trades = engines.book_of(rows("saccr-netting-sets"), rows("saccr-trades"), "2026-12-18")
-    assert engines.ead_rows(maths.ead_all(sets, trades, RULES), "2026-12-18", RULES) == rows("saccr-ead")
+    sets, trades = engines.book_of(rows("saccr-netting-sets"), rows("saccr-trades"), LATEST)
+    assert engines.ead_rows(maths.ead_all(sets, trades, RULES), LATEST, RULES) == rows("saccr-ead")
     assert 200 <= len(sets) <= 500 and len(trades) <= 10_000
     assert generate_data.SOURCE.format(seed=13) == rows("saccr-trades")[0]["source"]
 
@@ -193,14 +196,14 @@ def test_the_command_line_reads_the_same_figures():
     import io
     from sa_ccr import cli
     out = io.StringIO()
-    assert cli.main(["ead", "--day", "2026-12-18", "--top", "2"], out) == 0
-    assert f"SA-CCR EAD 2026-12-18: {rows('saccr-ead')[0]['EAD']:,.0f}" in out.getvalue()
+    assert cli.main(["ead", "--day", LATEST, "--top", "2"], out) == 0
+    assert f"SA-CCR EAD {LATEST}: {rows('saccr-ead')[0]['EAD']:,.0f}" in out.getvalue()
     out = io.StringIO()
-    assert cli.main(["explain", "--day", "2026-12-18", "--netting-set", "NS-0007"], out) == 0 and "[Ch.7 para 93" in out.getvalue()
+    assert cli.main(["explain", "--day", LATEST, "--netting-set", "NS-0007"], out) == 0 and "[Ch.7 para 93" in out.getvalue()
     out = io.StringIO()
     assert cli.main(["proxy", "--asset-class", "FX", "--notional", "1e7"], out) == 0 and "= 400,000.00" in out.getvalue()
     out = io.StringIO()
-    assert cli.main(["explain", "--day", "2026-12-18", "--netting-set", "NS-9999"], out) == 2 and out.getvalue().startswith("refused")
+    assert cli.main(["explain", "--day", LATEST, "--netting-set", "NS-9999"], out) == 2 and out.getvalue().startswith("refused")
 
 
 def test_the_book_output_gives_the_demo_book_without_a_table():

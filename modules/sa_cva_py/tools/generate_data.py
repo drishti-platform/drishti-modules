@@ -97,8 +97,8 @@ def main(argv=None) -> int:
     shutil.rmtree(dest, ignore_errors=True)
     total = 0
     cut = sample_dates.cut_date(a.cut)
-    for d in sample_dates.business_days(cut) if cut else a.days.split(","):
-        rnd = random.Random(f"{a.seed}-{d}")
+    for d, label in sample_dates.plan(cut, a.days.split(",")):
+        rnd = random.Random(f"{a.seed}-{label}")
         exposures, sens = day_rows(rnd, d, counterparties(random.Random(a.seed)), a.seed)
         sa = engines.sacva_rows(maths.sa_cva(engines.sens_of(sens, d), rules), d, rules)
         ba = engines.bacva_rows(maths.ba_cva(engines.exposures_of(exposures, d), rules), d, rules)
