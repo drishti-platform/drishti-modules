@@ -16,7 +16,7 @@ summary: "Create, check and deploy a Drishti module in ten steps, each linking t
 # Module quickstart
 
 Ten steps from nothing to a module in an install. The reasons, the options and the errors are in the [Module Developer Guide](MODULE_DEVELOPER_GUIDE.md).
-Steps 1 to 6 run today for the example `book_library`; step 7 (the Maven build) was run before the folder standard and is queued for the next drill (guide section 16.3); steps 8 to 10 are verified against the framework's guides and are to be walked on a server. The layout is the [folder standard](MODULE_STANDARD.md).
+Steps 1 to 6 run today for the example `book_library`; steps 8 to 10 follow the framework's guides and are to be walked on a server. The layout is the [folder standard](MODULE_STANDARD.md).
 
 1. **Prepare** JDK 25, Maven with your own repository folder (a Python module with `engines.python` needs neither: only the server's exec jar and its Java runtime), the SDK folder `<Drishti home>/sdk` and `lib/drishti-server-<version>-exec.jar`, and the version in `sdk.pin`.
    `export JAVA_HOME=<JDK 25>  MAVEN_OPTS="-Dmaven.repo.local=<your Maven repository>"` ([chapter 2](MODULE_DEVELOPER_GUIDE.md#2-prepare-your-environment)).

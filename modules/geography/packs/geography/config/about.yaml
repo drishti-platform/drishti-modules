@@ -16,4 +16,4 @@ intro:
     - {name: IANA time zone database (iana.org/time-zones), licence: public domain, internal-only: false, used-for: time-zone}
   sections:
     What it is: "Countries, admin-1 regions, cities, postal areas and time zones: the join keys of every map"
-    Data sources and licences: "All public; none internal-only; no customer data. Natural Earth and the IANA tz database are public domain. GeoNames data is Creative Commons Attribution 4.0: this module's about and docs attribute GeoNames (geonames.org). Licences are the owner's understanding and are re-checked in the public-data audit before any release."
+    Data sources and licences: "All public; none internal-only; no customer data. Natural Earth and the IANA tz database are public domain. GeoNames data is Creative Commons Attribution 4.0: this module's about and docs attribute GeoNames (geonames.org). Check each source's current terms before a release that carries its data."

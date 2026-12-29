@@ -51,8 +51,7 @@ S = {'id': 'insurance',
  'licences': '`policy.INSURED_NAME` and `claim.CLAIMANT_REF` are personal in real data and are **masked by default** (redact and hash); the '
              'synthetic data uses invented names only. Addresses are at region level (admin-1 and country) unless a customer opts in to postal area. '
              'Premium, reserve and treaty terms are **commercial-confidential**: row rule on `LINE_OF_BUSINESS` and `BUSINESS_UNIT`. Health-related '
-             "claims (`CLAIM_CAUSE`) are coded broadly and masked in the same way. Licences are the owner's understanding, to be re-checked in the "
-             'public-data audit.',
+             "claims (`CLAIM_CAUSE`) are coded broadly and masked in the same way. Check each source's current terms before its data is committed or shipped.",
  'presets': [{'id': 'claims-by-line',
               'title': 'Claim movements by line',
               'word': 'INMOV',

@@ -39,7 +39,7 @@ shell (`engines-worker`) runs the Python classes of `energy_analytics.engines` a
 (`--check` fails when it is stale; a test runs it). The engines hand the host the columns of their contract in order, with the host's carriers (dates as
 ISO text). `module kit` runs the engine kit on the module or its package over a real worker (cases in `tests/kit/`): the price-profile engine answers a
 hand-worked day of hourly prices 1 to 24 (mean 12.5, on-peak 14.5, off-peak 8.5). The `python:` section of `module.yaml` keeps the version, the package path and
-`host-requires`; the old pool route (`python.engines`) is no longer used. The module has no pom: the server's own `module pack` packs it, and it needs a server whose
+`host-requires`. The module has no pom: the server's own `module pack` packs it, and it needs a server whose
 kernel API is 1.1 or later.
 
 ## What it is

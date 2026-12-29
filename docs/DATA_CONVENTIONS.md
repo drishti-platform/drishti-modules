@@ -23,8 +23,8 @@ Everything here is the convention every module follows, the framework's existing
    `${lake.root}` (a named `[lake.<name>]` section of the app's `.ini`). Iceberg is a parity alternative; nothing here is Delta-only.
 4. **The connector** is a `delta` connector declared in the module's pack, enabled by the lake switch, with the table's `domain`, its
    `layout` columns and the type-ahead index settings. Packs are tested with the demo connector **off**.
-5. **Public data** is refreshed by one standalone script per source (`tools/refresh_<source>.py`, with `.sh` and `.ps1` wrappers
-   where the framework still asks for them); the script writes into the test-data layout above. Never one combined script.
+5. **Public data** is refreshed by one standalone script per source (`tools/refresh_<source>.py`);
+   the script writes into the test-data layout above. Never one combined script.
 
 ## 2. Table naming, keys and the business date
 
@@ -38,7 +38,7 @@ Everything here is the convention every module follows, the framework's existing
 - **History (as-of):** a query asks for a business date and gets the table as it stood then (the latest snapshot on or before that
   date for reference tables). Reference rows that are valid over a period also carry `VALID_FROM` and `VALID_TO` (null = open).
 
-- **Module ids:** module ids use only lower-case letters, digits and `_`, with at least one letter; a module whose logic is entirely Python has an id ending in `_py` (e.g. `energy_analytics_py`) and its catalogue row carries `language: python`. Existing ids still carry hyphens until the one-pass rename (`tools/rename_ids.py`).
+- **Module ids:** module ids use only lower-case letters, digits and `_`, with at least one letter; a module whose logic is entirely Python has an id ending in `_py` (e.g. `energy_analytics_py`) and its catalogue row carries `language: python`.
 
 ## 3. Contracts
 
@@ -61,10 +61,10 @@ ISO 4217. Geography owns the country, admin-1, city and time-zone kinds.
 
 ## 5. Public versus internal-only
 
-Every public source is listed with its licence and terms in the module's DATA_GUIDE. **Licences and terms listed in the
-documents are the owner's understanding and must be re-checked in the public-data audit before any data is committed or shipped.**
-Data whose terms forbid redistribution is "internal only": used in demos on the owner's machine, switched off in shipped bundles, and
-raised with the owner before any external or client use (as with the IMF data and prices of the stock modules).
+Every public source is listed with its licence and terms in the module's DATA_GUIDE. **The licences and terms listed in the
+documents are a summary: check each source's current terms before its data is committed or shipped.**
+Data whose terms forbid redistribution is "internal only": used only in local demos, switched off in shipped bundles, and
+cleared before any external or client use.
 No real personal data is ever committed. Customer data is never committed.
 
 ## 6. Sample data

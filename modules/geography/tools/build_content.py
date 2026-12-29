@@ -36,8 +36,7 @@ S = {
                 ("GeoNames (geonames.org)", "Creative Commons Attribution 4.0: attribute GeoNames", False, "country attributes, cities, postal areas"),
                 ("IANA time zone database (iana.org/time-zones)", "public domain", False, "time-zone")],
     "licences": "All public; none internal-only; no customer data. Natural Earth and the IANA tz database are public domain. GeoNames data is "
-                "Creative Commons Attribution 4.0: this module's about and docs attribute GeoNames (geonames.org). Licences are the owner's "
-                "understanding and are re-checked in the public-data audit before any release.",
+                "Creative Commons Attribution 4.0: this module's about and docs attribute GeoNames (geonames.org). Check each source's current terms before a release that carries its data.",
     "presets": [{"id": "places-by-country", "title": "Places by country and region", "word": "GEOPLACES", "source": "geography.country",
                  "detail": "Countries by region and subregion, with population", "rows": ["REGION", "SUBREGION"], "values": ["Population (m)", "Countries"]},
                 {"id": "cities-by-population", "title": "Cities by population band", "word": "GEOCITIES", "source": "geography.city",

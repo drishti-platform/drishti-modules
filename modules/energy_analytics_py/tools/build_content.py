@@ -100,7 +100,7 @@ S = {
     "sources": [("energy_markets module", "Proprietary (part of Drishti); the inputs are whatever the site loaded into energy_markets", False, "every figure"),
                 ("Synthetic sample (tools/generate_data.py)", "Proprietary (part of Drishti); computed from the energy_markets synthetic sample", False, "every committed test file")],
     "licences": "The committed test data is computed from the synthetic energy_markets sample, so its figures describe invented prices. On a site with real data the "
-                "statistics inherit the terms of the inputs: real ENTSO-E, AESO and IESO extracts stay internal-only until the public-data audit says otherwise.",
+                "statistics inherit the terms of the inputs: real ENTSO-E, AESO and IESO extracts stay internal-only until their terms are confirmed.",
     "presets": [{"id": "mix-by-area-fuel", "title": "Mix share by area and fuel", "word": "EAMIX", "source": "bi.energy_mix_share", "detail": "Fuel share of the area's generation",
                  "rows": ["AREA_ID", "FUEL"], "values": ["Fuel share %"]},
                 {"id": "hub-correlation-matrix", "title": "Hub correlation matrix", "word": "EACORR", "source": "bi.energy_hub_correlation", "detail": "Correlation of daily prices, hub against hub",

@@ -154,4 +154,4 @@ with the demo connector off. Example line (`power-price`, from the shipped data)
   real-time); power-load 2,352; generation-mix 8,064 (four areas: ERCOT, CAISO, IESO, DE-LU; 14 days); gas-price 20 (two gas hubs, ten business
   days); gas-storage 156 (26 weekly reports, six regions); outage 296. About 520 KB compressed.
 - **Real data** is fetched by the refresh scripts, once built, on a site with the keys. EIA is public domain; ENTSO-E, AESO and IESO terms are
-  to be confirmed in the public-data audit, and their real extracts are **internal-only** until then.
+  still to be confirmed, and their real extracts are **internal-only** until then.

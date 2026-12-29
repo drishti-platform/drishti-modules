@@ -74,9 +74,9 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Data sources
 
-| Source | Gives | Licence and terms (to be re-checked in the public-data audit) |
+| Source | Gives | Licence and terms (check the source's current terms) |
 |---|---|---|
-| WHO Global Health Observatory OData API | indicator definitions and values by country and year | CC BY-NC-SA 3.0 IGO: attribution, non-commercial, share-alike. **Internal demos only** until the owner decides; raised before any external or client use |
+| WHO Global Health Observatory OData API | indicator definitions and values by country and year | CC BY-NC-SA 3.0 IGO: attribution, non-commercial, share-alike. **Internal demos only** until the terms are cleared for external or client use |
 | CDC open data (data.cdc.gov) | US surveillance counts, vaccination coverage | US government data, generally public domain; each dataset's licence field must be read in the audit |
 | Our World in Data vaccination series, optional | vaccination coverage | CC BY 4.0 for most series; attribution; re-check |
 | Synthetic generator (seeded) | a small stand-in so demos run offline and WHO data stays out of shipped bundles | generated |

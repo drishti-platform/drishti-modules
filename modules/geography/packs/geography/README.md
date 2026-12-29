@@ -239,7 +239,7 @@ Screens (Sutras):
 
 ## Data sources and licences
 
-All public; none internal-only; no customer data. Natural Earth and the IANA tz database are public domain. GeoNames data is Creative Commons Attribution 4.0: this module's about and docs attribute GeoNames (geonames.org). Licences are the owner's understanding and are re-checked in the public-data audit before any release.
+All public; none internal-only; no customer data. Natural Earth and the IANA tz database are public domain. GeoNames data is Creative Commons Attribution 4.0: this module's about and docs attribute GeoNames (geonames.org). Check each source's current terms before a release that carries its data.
 
 | Source | Licence | Internal only | Used for |
 |---|---|---|---|

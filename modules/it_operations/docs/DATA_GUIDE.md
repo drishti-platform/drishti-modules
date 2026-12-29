@@ -150,7 +150,7 @@ JSONL under `${module.dir}/data/testdata/ops/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz
 
 ## Sample data plan, public versus internal
 
-All **synthetic** (or the owner's own cluster), nothing public. Profiles (the window ends 2026-11-30):
+All **synthetic** (or your own cluster's metrics), nothing public. Profiles (the window ends 2026-11-30):
 
 | Profile | Services | Hosts | Metrics | Incidents | Changes | SLOs and results | Cost | Committed |
 |---|---|---|---|---|---|---|---|---|
@@ -158,4 +158,4 @@ All **synthetic** (or the owner's own cluster), nothing public. Profiles (the wi
 | small | 40 | 300 | 20 hosts, 7 days, 5-minute steps (about 600K) | 400 | 300 | 80 SLOs, 90 days | 6 accounts, 90 days (about 50K lines) | no, generated on demand |
 | standard | 120 | 900 | 60 hosts, 14 days, 5-minute steps | 1,500 | 1,200 | 240 SLOs, 180 days | 10 accounts, 180 days | no, generated on demand |
 
-Own-cluster metrics and drill figures are **internal-only** (never committed). The committed sample holds only generated data.
+Own-cluster metrics are **internal-only** (never committed). The committed sample holds only generated data.

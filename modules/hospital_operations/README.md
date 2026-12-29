@@ -75,7 +75,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 
 ## Data sources
 
-| Source | Gives | Licence and terms (to be re-checked in the public-data audit) |
+| Source | Gives | Licence and terms (check the source's current terms) |
 |---|---|---|
 | Synthetic generator (seeded) | all kinds | generated; the committed sample |
 | Public statistics, optional (for example NHS England waiting-time and bed-availability releases, Open Government Licence) | facility-level aggregates for `waiting-time` and `bed-census` | Open Government Licence v3.0; attribution; re-check in the audit |
