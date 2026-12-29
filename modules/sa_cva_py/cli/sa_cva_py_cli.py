@@ -162,7 +162,7 @@ def register(groups, srv, ctx):
                         if not a.dry_run:
                             rc = subprocess.run(cmd_l).returncode
                             if rc != 0:
-                                raise CliError(f"lake build of {k} {date} failed (exit {rc}: 2 rows rejected, 1 failure, 3 the table is locked)", rc)
+                                raise CliError(f"lake build of {k} {date} failed with exit code {rc} (lake build: 1 a failure, 2 rows rejected, 3 the table locked)", rc)
                 return 0
         return 2
 
