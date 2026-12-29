@@ -49,7 +49,7 @@ restarting; it is removed by taking the file out. The framework (the kernel) nev
 |---|---|---|---|
 | **Content module** | YAML, data, docs only: pack (kinds, contracts, Sutras), lake form, lens, Home, BI, console plugin, glossary, a CLI group file | `geography`, `energy_markets`, `book_library` | no module code on the server; the kernel draws the pages and the connector reads the data |
 | **Module with Java** | the above plus `java/<project>/` (a Maven project): the `DrishtiModule` entry class, REST controllers, engines, `KindProvider`s | the framework's stock `market_data` | its own class loader in the server; manifest section `java:` |
-| **Module with Python** | the above plus Python packages the kernel's worker pool runs (`python:` section: vendored pure-Python wheels only) | `energy_analytics_py` | see chapter 9 |
+| **Module with Python** | the above plus a Python package in `python/` whose engine classes the server's engine worker runs (`engines.python`; no Java, no pom) | `energy_analytics_py` | see chapter 9 |
 
 Most modules are content modules. Start there: a module with no code can still have its own lens, Home page, BI models, words and help.
 
