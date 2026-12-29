@@ -210,12 +210,12 @@ def test_every_capital_cell_equals_the_shipped_one(tmp_path_factory, hot):
     computed before the engines read through the SDK's columns, cell for cell; only the version column may differ."""
     shipped = {r["ROW_ID"]: r for r in _shipped("sacva-capital") if r["business_date"] == DAY}
     with _serve(tmp_path_factory.mktemp("sa-cva-proof"), f"--drishti.hot.enabled={str(hot).lower()}",
-                "--logging.level.com.ash.drishtiplatform.engines.worker=DEBUG") as s:
+                "--logging.level.com.ash.drishtiplatform.engines=DEBUG") as s:
         if hot:                                                    # another question first, so the day is built and the one below is new
             _rows(s, "sacva-book", **{"as-of": DAY, "netting-set": OTHER_NS})
             _wait_hot(s, "-cva-sensitivities")
         rows = _rows(s, "sacva-capital", **{"as-of": DAY})
-        assert ("is read in place" in (s["work"] / "server.log").read_text()) is hot
+        assert ("leases sent to the worker: [cva-sensitivities" in (s["work"] / "server.log").read_text()) is hot     # the wire
     assert {r["ROW_ID"] for r in rows} == set(shipped)
     for r in rows:
         want = shipped[r["ROW_ID"]]

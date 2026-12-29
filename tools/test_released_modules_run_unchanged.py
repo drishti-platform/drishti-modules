@@ -6,8 +6,8 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""The modules as they were before the engines read through the SDK's columns (their 0.2.0, or 0.1.0 where that is the first) run unchanged on the
-new server: each is taken from ``DRISHTI_BASELINE_REF`` of this repository, packed with the server's own command and put through the engine kit
+"""The modules 0.2.0 as on develop (ab25457), before the engines read through the SDK's columns (0.1.0 where that is a module's first), run
+unchanged on the new server: each is taken from ``DRISHTI_BASELINE_REF`` of this repository, packed with the server's own command and put through the engine kit
 with its own cases of that time. Marked ``server``: needs ``DRISHTI_HOME`` and ``DRISHTI_PYTHON``."""
 from __future__ import annotations
 
