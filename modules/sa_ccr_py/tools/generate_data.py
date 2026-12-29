@@ -7,14 +7,14 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 """Writes the module's synthetic test data, seeded (default seed 13): one book of 300 netting sets of 120 counterparties and about 3,000
-trades of every asset class and transaction type, then for each of three business dates the book a day older and re-marked, and the EAD
+trades of every asset class and transaction type, then for each sample date (at a release cut the last 10 business days, tools/sample_dates.py) the book a day older and re-marked, and the EAD
 computed from it by the module's own engine. The same seed gives the same bytes. The figures are invented; nothing here is a bank's position.
 
 It also writes the bank's own SA-CCR figures for twelve netting sets of the last date (the kind ``sa-ccr``, the table ``credit.sa-ccr`` of
 the lake ``demo``): the module's figures moved by up to 3 % either way, as another engine's would be, so that the SA-CCR page shows a
 difference beside the module's figure.
 
-    python modules/sa_ccr_py/tools/generate_data.py [--seed 13] [--days 2026-12-16,2026-12-17,2026-12-18]
+    python modules/sa_ccr_py/tools/generate_data.py [--seed 13] [--cut 2027-01-05] [--days 2026-12-16,2026-12-17,2026-12-18]
 """
 from __future__ import annotations
 
@@ -31,6 +31,8 @@ MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE / "python"))
 from sa_ccr import engines, maths  # noqa: E402
 from sa_ccr.params import Rules  # noqa: E402
+sys.path.insert(0, str(MODULE.parents[1] / "tools"))
+import sample_dates  # noqa: E402
 
 CCY = ["USD", "EUR", "CAD", "GBP", "JPY"]
 PAIRS = ["EURUSD", "USDCAD", "GBPUSD", "USDJPY", "EURCAD"]
@@ -176,6 +178,7 @@ def day_of(book: list[dict], sets: list[dict], days_on: int, rnd: random.Random,
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--seed", type=int, default=13)
+    ap.add_argument("--cut", help="the release date: the last 10 business days ending at it (also DRISHTI_CUT_DATE)")
     ap.add_argument("--days", default="2026-12-16,2026-12-17,2026-12-18")
     a = ap.parse_args(argv)
     rules = Rules.load()
@@ -189,7 +192,8 @@ def main(argv=None) -> int:
     dest = MODULE / "data" / "testdata" / "sa_ccr_py"
     shutil.rmtree(dest, ignore_errors=True)
     bank = dest / "sa-ccr"                                              # the bank's own figures, loaded into credit.sa-ccr of the lake demo
-    days = a.days.split(",")
+    cut = sample_dates.cut_date(a.cut)
+    days = sample_dates.business_days(cut) if cut else a.days.split(",")
     first = date.fromisoformat(days[0])
     src = SOURCE.format(seed=a.seed)
     total = 0
