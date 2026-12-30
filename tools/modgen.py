@@ -380,7 +380,7 @@ def help_yaml(S: dict) -> str:
 def module_yaml(S: dict) -> str:
     doc = {"format": 1, "id": S["id"], "version": S["version"], "title": S["title"], "about": S["about"], "domain": S["domain"],
            "origin": "first-party", "publisher": {"id": "drishti", "name": "Ashutosh Sinha"}, "licence": {"feature": S["id"]},
-           "kernel": S.get("kernel", ">=1.0 <2.0"), "rachana": ">=1.0", "contracts": ">=1.0", "plugin-api": ">=2.0", "elements": ">=4.0 <5",
+           "kernel": S.get("kernel", ">=1.0 <2.0"), "rachana": ">=1.0", "contracts": ">=1.0", "plugin-api": ">=2.0", "elements": ">=5.0 <6",
            "landing": S["landing"],
            **({"requires": {**S.get("requires", {}), "optional": S["optional"]}} if S.get("optional") else {"requires": S["requires"]} if S.get("requires") else {}),
            "provides": {"kinds": {S["pack"]: list(S["kinds"])}}, "packs": {"folder": "packs", "list": [S["pack"]]},
@@ -604,6 +604,17 @@ def _pack_of(home, kind, CliError):
     raise CliError(f"no pack of the module declares the kind {kind} (looked in {home / 'packs'})", 1)
 
 
+def _row_id(pack, kind):
+    \"\"\"The field that identifies one record of the kind, as lake build takes it (one field): the pack's table id (``lake: tables:
+    <domain>.<kind>: id:``, the same as a named lake's file), else the kind's key when that is one field, else None (lake build decides).\"\"\"
+    import yaml
+    m = yaml.safe_load((pack / "pack.yaml").read_text(encoding="utf-8")) or {}
+    tables = (m.get("lake") or {}).get("tables") or {}
+    entry = tables.get(f"{DOMAIN}.{kind}") or tables.get(kind) or {}
+    key = KINDS[kind][1]
+    return entry.get("id") or (key if "+" not in key else None)
+
+
 def _settings_args():
     \"\"\"``--settings`` as this drishti.py run was given it (with its profiles): the child lake build reads the same settings files.\"\"\"
     javacmd = sys.modules.get("javacmd")          # drishti.py's own record of the settings files it was started with
@@ -662,10 +673,12 @@ def register(groups, srv, ctx):
                 for k in kinds:
                     if not files[k]:
                         print(f"{k}: no data file, nothing to load")
+                    pack = _pack_of(home, k, CliError) if files[k] else None
+                    rid = _row_id(pack, k) if pack else None       # the whole record id: never one part of a compound key
                     for f in files[k]:
                         date = re.search(r"(\\d{4}-\\d{2}-\\d{2})", f.name).group(1)
                         cmd_l = [sys.executable, str(drishti), *_settings_args(), "lake", "build", "--from", str(f), "--lake", a.lake,
-                                 "--pack", str(_pack_of(home, k, CliError)), "--domain", DOMAIN, "--kind", k, "--key", KINDS[k][1].split("+")[0],
+                                 "--pack", str(pack), "--domain", DOMAIN, "--kind", k, *(["--key", rid] if rid else []),
                                  "--as-of", date, "--mode", "overwrite-dates", "-q"]
                         print(" ".join(cmd_l) if a.dry_run else f"{k} {date}")
                         if not a.dry_run:

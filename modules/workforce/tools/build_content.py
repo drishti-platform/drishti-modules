@@ -335,7 +335,7 @@ kernel: '>=1.0 <2.0'
 rachana: '>=1.0'
 contracts: '>=1.0'
 plugin-api: '>=2.0'
-elements: '>=4.0 <5'
+elements: '>=5.0 <6'
 landing: home:workforce   # the Home that opens first for `module workforce` and in the module switcher
 requires:
   optional:
