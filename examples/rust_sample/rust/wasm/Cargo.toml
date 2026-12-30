@@ -1,0 +1,19 @@
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved.
+# Proprietary: see the LICENSE file at the root of this repository.
+
+[package]
+name = "rust_sample_wasm"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.98.1"
+publish = false
+license-file = "../../../../LICENSE"
+description = "rust_sample as one WebAssembly file (ABI 1)"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+drishti-wasm-abi = { path = "../vendor/drishti-wasm-abi" }
+rust_sample = { path = ".." }

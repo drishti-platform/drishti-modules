@@ -1,0 +1,31 @@
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved.
+# Proprietary: see the LICENSE file at the root of this repository.
+#
+# The sample browser kernel: rust_sample (plain functions over slices, no unsafe), the file crate wasm/ (the cdylib built into the
+# module's .wasm) and the ABI crate vendored under vendor/drishti-wasm-abi (the only unsafe code). No crate from a registry.
+
+[package]
+name = "rust_sample"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.98.1"
+publish = false
+license-file = "../../../LICENSE"
+description = "Sample browser kernel: the lower tail of a P&L vector and sums by group"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+
+[workspace]
+members = [".", "vendor/drishti-wasm-abi", "wasm"]
+resolver = "2"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+debug = false
