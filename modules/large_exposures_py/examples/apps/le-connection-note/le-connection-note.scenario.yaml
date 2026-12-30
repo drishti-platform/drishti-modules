@@ -2,7 +2,7 @@
 # Proprietary and confidential: see the LICENSE file at the root of this repository.
 # Scenario for le-connection-note. Every write is a dry run.
 app: le-connection-note
-needs: {permissions: [large-exposures.read, large-exposures.propose], tables: [bi.large_exposures, bi.le_counterparties], actions: [le-counterparty.note-connection]}
+needs: {tables: [bi.large_exposures, bi.le_counterparties], actions: [le-counterparty.note-connection]}
 steps:
 - {open: groups}
 - expect: {panel: breaches, rows: "only ENTITY rows with BREACH true"}
@@ -17,5 +17,5 @@ steps:
   expect: {outcome: sent, dryRun: true, approval: one}
 - expect: {panel: facts, "Connection note now": "unchanged until a second person approves"}
 outcomes:
-- A reader without large-exposures.propose does not see the note page (RCH-5001 when asked for).
+- The note is sent only by a person who may edit the record (the action le-counterparty.note-connection).
 - The sender cannot approve their own note.

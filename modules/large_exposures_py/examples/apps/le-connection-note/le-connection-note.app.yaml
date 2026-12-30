@@ -7,12 +7,11 @@ app: le-connection-note
 version: 1
 title: Large exposures and connections
 doc: {summary: "See each group against its limit, open its members and send a note on a connection for approval."}
-requires: [large-exposures.read]
 start: groups
 pages:
   groups: {sutra: le-connection-note-groups@1, title: Groups}
   group: {sutra: le-connection-note-group@1, title: Members}
-  note: {sutra: le-connection-note-note@1, title: Connection note, requires: large-exposures.propose}
+  note: {sutra: le-connection-note-note@1, title: Connection note}
 nav:
 - label: Large exposures
   entries:
