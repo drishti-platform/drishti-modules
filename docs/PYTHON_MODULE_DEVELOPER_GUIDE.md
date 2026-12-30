@@ -19,7 +19,7 @@ summary: "Write, test, pack and install a Drishti module whose engines are Pytho
 This guide is for the developer who writes the **logic of a module in Python**: the maths, the engines that compute a kind from other kinds, the command line, the tests.
 You never write Java. The general rules of every module (naming, `module.yaml`, data, BI, UI, documents, checks C1 to C18, deploy) are in the
 [Module Developer Guide](MODULE_DEVELOPER_GUIDE.md); this guide links to its sections instead of repeating them. The other languages:
-[Java](JAVA_MODULE_DEVELOPER_GUIDE.md) and [Rust](RUST_MODULE_DEVELOPER_GUIDE.md) (browser kernels; draft).
+[Java](JAVA_MODULE_DEVELOPER_GUIDE.md) and [Rust](RUST_MODULE_DEVELOPER_GUIDE.md) (browser kernels).
 
 The worked example is **`modules/sa_cva_py`**, a complete module that computes SA-CVA and reduced BA-CVA capital (OSFI CAR 2027 Chapter 8) from supplied
 sensitivities and exposures. `modules/energy_analytics_py` (seven engines on pandas and numpy) is the second reference. Copy `sa_cva_py` to start:

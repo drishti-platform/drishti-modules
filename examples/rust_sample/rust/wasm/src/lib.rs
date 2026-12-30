@@ -31,7 +31,7 @@ fn tail_stats(items: &[Item<'_>]) -> Result<Vec<Out>, Refusal> {
         return Err(not_understood());
     };
     let a = rust_sample::tail_stats(values, validity, level).map_err(refusal)?;
-    Ok(vec![Out::Number(a.var), Out::F64(a.tail)])
+    Ok(vec![Out::Number(a.loss), Out::F64(a.tail)])
 }
 
 fn group_sum(items: &[Item<'_>]) -> Result<Vec<Out>, Refusal> {
@@ -51,7 +51,7 @@ pub static TABLE: [Function; 2] = [
     Function {
         name: "tail_stats",
         ins: &[("pnl", Type::F64), ("level", Type::Number)],
-        outs: &[("var", Type::Number), ("tail", Type::F64)],
+        outs: &[("loss", Type::Number), ("tail", Type::F64)],
         run: tail_stats,
     },
     Function {
@@ -68,7 +68,7 @@ pub const ABI_JSON: &str = concat!(
     env!("CARGO_PKG_VERSION"),
     r#"","functions":["#,
     r#"{"name":"tail_stats","in":[{"name":"pnl","type":"f64[]"},{"name":"level","type":"number"}],"#,
-    r#""out":[{"name":"var","type":"number"},{"name":"tail","type":"f64[]"}]},"#,
+    r#""out":[{"name":"loss","type":"number"},{"name":"tail","type":"f64[]"}]},"#,
     r#"{"name":"group_sum","in":[{"name":"keys","type":"u32[]"},{"name":"groups","type":"integer"},{"name":"values","type":"f64[]"}],"#,
     r#""out":[{"name":"sums","type":"f64[]"},{"name":"counts","type":"i64[]"}]}]}"#,
 );

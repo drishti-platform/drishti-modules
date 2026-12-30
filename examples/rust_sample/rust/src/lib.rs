@@ -20,7 +20,7 @@ pub const MAX_GROUPS: usize = 1_000_000;
 #[derive(Debug, Clone, PartialEq)]
 pub struct TailStats {
     /// The k-th worst value reported as a loss.
-    pub var: f64,
+    pub loss: f64,
     /// The k worst values as supplied, worst first.
     pub tail: Vec<f64>,
 }
@@ -36,6 +36,9 @@ fn domain<T>(words: &str) -> Result<T, Error> {
 }
 
 /// Whether row `i` has a value under an Arrow validity bitmap (bit 0 of byte 0 is row 0; no bitmap means every row).
+///
+/// Precondition: a bitmap holds at least `i / 8 + 1` bytes, or this panics. Callers of the public functions give one bit per row
+/// (`rows.div_ceil(8)` bytes), as the ABI crate does for every column it reads.
 fn present(validity: Option<&[u8]>, i: usize) -> bool {
     validity.is_none_or(|b| b[i / 8] >> (i % 8) & 1 == 1)
 }
@@ -43,7 +46,10 @@ fn present(validity: Option<&[u8]>, i: usize) -> bool {
 /// Historical tail of `pnl` at confidence `level` (0 < level < 1), over the present values only.
 ///
 /// With the `n` values sorted ascending and the tail size `t = n (1 - level)`, snapped to the nearest integer when within
-/// `1e-9 max(1, t)` of it: `k = max(1, ceil t)`, `var = -s[k-1]` and `tail = s[0 .. k]`.
+/// `1e-9 max(1, t)` of it: `k = max(1, ceil t)`, `loss = -s[k-1]` and `tail = s[0 .. k]`.
+///
+/// This is a sample's own rule, to show how a kernel is written; it is not Drishti's VaR. A `validity` bitmap needs one bit per
+/// value of `pnl`.
 pub fn tail_stats(pnl: &[f64], validity: Option<&[u8]>, level: f64) -> Result<TailStats, Error> {
     if !(level > 0.0 && level < 1.0) {
         return domain("level must be above 0 and below 1");
@@ -68,9 +74,9 @@ pub fn tail_stats(pnl: &[f64], validity: Option<&[u8]>, level: f64) -> Result<Ta
         t = nearest;
     }
     let k = (t.ceil() as usize).clamp(1, s.len());
-    let var = -s[k - 1];
+    let loss = -s[k - 1];
     s.truncate(k);
-    Ok(TailStats { var, tail: s })
+    Ok(TailStats { loss, tail: s })
 }
 
 /// Sums and counts by group code.
@@ -83,6 +89,7 @@ pub struct GroupSums {
 }
 
 /// Adds `values` into the group named by `keys` (codes `0 .. groups`). A row with a missing key or a missing value is left out.
+/// A validity bitmap needs one bit per row.
 pub fn group_sum(
     keys: &[u32],
     key_validity: Option<&[u8]>,

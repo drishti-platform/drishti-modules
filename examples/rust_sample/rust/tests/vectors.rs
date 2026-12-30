@@ -55,7 +55,7 @@ fn tail_stats_vectors() {
     for line in cases(include_str!("../../vectors/tail_stats.jsonl")) {
         let (pnl, validity) = column(&array(line, "pnl"));
         let got = tail_stats(&pnl, Some(&validity), number(line, "level")).expect("an answer");
-        assert_eq!(got.var, number(line, "var"), "{line}");
+        assert_eq!(got.loss, number(line, "loss"), "{line}");
         assert_eq!(got.tail, plain(array(line, "tail")), "{line}");
         n += 1;
     }

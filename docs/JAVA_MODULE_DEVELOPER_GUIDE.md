@@ -19,7 +19,7 @@ summary: "Write a Drishti engine in Java: the Engine API, descriptors, sessions,
 This guide is for the developer who writes an **engine in Java**: a class that computes a kind (a table) from other kinds, on the server, with the platform's lifecycle, memory
 accounting, cancellation and visibility rules. The general rules of every module (naming, `module.yaml`, data, BI, UI, documents, checks C1 to C18, deploy) are in the
 [Module Developer Guide](MODULE_DEVELOPER_GUIDE.md); this guide links to its sections instead of repeating them. The other languages: [Python](PYTHON_MODULE_DEVELOPER_GUIDE.md)
-and [Rust](RUST_MODULE_DEVELOPER_GUIDE.md) (browser kernels; draft).
+and [Rust](RUST_MODULE_DEVELOPER_GUIDE.md) (browser kernels).
 
 **Choose Java when** the engine needs the full contract (sessions over a snapshot, incremental changes, partitions, explanations, a formula workbook), or when it must run at
 the speed of the JVM next to the server's own memory. Choose [Python](PYTHON_MODULE_DEVELOPER_GUIDE.md) for maths that is easier to write and read in Python.

@@ -30,7 +30,7 @@ Contents: 1 What a module is · 2 Prepare your environment · 3 Naming · 4 Crea
 |---|---|---|
 | Python | [Python Module Developer Guide](PYTHON_MODULE_DEVELOPER_GUIDE.md) | available |
 | Java | [Java Module Developer Guide](JAVA_MODULE_DEVELOPER_GUIDE.md) | available |
-| Rust | [Rust Module Developer Guide](RUST_MODULE_DEVELOPER_GUIDE.md) | draft: browser kernels only; packing not available yet |
+| Rust | [Rust Module Developer Guide](RUST_MODULE_DEVELOPER_GUIDE.md) | browser kernels only |
 
 Ten-step short form: [QUICKSTART.md](QUICKSTART.md). The files of the example, complete: [EXAMPLE_BOOK_LIBRARY_FILES.md](EXAMPLE_BOOK_LIBRARY_FILES.md) and
 `examples/book_library/`.

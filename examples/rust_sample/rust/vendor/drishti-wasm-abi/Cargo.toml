@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved.
 # Drishti Math. Proprietary: see the LICENSE file at the root of this repository.
 #
-# ABI 1 of Drishti browser kernels: request and response blocks, dr_alloc, dr_free, dr_call, the drishti.abi
+# ABI 1 of Drishti browser kernels (FD-1 section 3): request and response blocks, dr_alloc, dr_free, dr_call, the drishti.abi
 # section, the dr_export! macro. The only crate of the workspace that holds unsafe code. No dependencies.
 
 [package]

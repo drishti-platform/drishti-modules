@@ -2,7 +2,7 @@
  * Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved.
  * Drishti Math. Proprietary: see the LICENSE file at the root of this repository.
  */
-//! ABI 1 of Drishti browser kernels.
+//! ABI 1 of Drishti browser kernels (FD-1 section 3).
 //!
 //! A file exports exactly `memory`, `dr_alloc(len, align) -> ptr`, `dr_free(ptr, len, align)` and `dr_call(fn, req, req_len) -> ptr`,
 //! and carries a custom section `drishti.abi` (UTF-8 JSON) that names its functions with their inputs and outputs. Requests and

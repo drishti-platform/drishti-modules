@@ -1,7 +1,7 @@
 ---
 title: Rust Module Developer Guide
 audience: developers who plan to write a browser kernel in Rust for a Drishti module
-summary: "A browser kernel in Rust: a WebAssembly file (ABI 1) that a page runs on columns it holds. The server does not run it. Packing and page calls are not available yet."
+summary: "A browser kernel in Rust: a WebAssembly file (ABI 1) that a page runs on columns it holds. The server does not run it."
 ---
 <!--
   Project Drishti · Any data. Any domain. One grammar.
@@ -15,9 +15,6 @@ summary: "A browser kernel in Rust: a WebAssembly file (ABI 1) that a page runs 
 -->
 
 # Rust Module Developer Guide: a browser kernel
-
-> **Draft.** The sample kernel and its tests work as written here. Building a module's browser file, packing it and calling it from a
-> page are not available yet; sections 6 and 7 describe the design.
 
 The worked example is [examples/rust_sample](../examples/rust_sample/). Everything else of a module (data, contracts, pages, commands)
 is as in the [Module Developer Guide](MODULE_DEVELOPER_GUIDE.md). Compute that the server runs is written in
@@ -52,7 +49,8 @@ Keep the maths apart from the file. A kernel in `rust/src` takes slices and retu
 - A missing value arrives as a bit in a validity bitmap: decide what it means and say so.
 
 `tail_stats` sorts the present values ascending, takes the tail size `t = n (1 - level)` (snapped to a whole number when it is
-within rounding of one), sets `k = max(1, ceil t)` and answers `var = -s[k-1]` with the `k` worst values. `group_sum` adds each
+within rounding of one), sets `k = max(1, ceil t)` and answers `loss = -s[k-1]` with the `k` worst values. That is
+the sample's own rule, not Drishti's VaR. `group_sum` adds each
 value into the group of its key, in row order.
 
 ## 4. Put it behind the ABI
@@ -74,25 +72,3 @@ cargo test --offline --locked --workspace --target wasm32-unknown-unknown --no-r
 ```
 
 The second command compiles the exports, which exist only for the browser target.
-
-## 6. Build, pack and install (not available yet)
-
-The module tool will build the file with fixed compiler flags and a declared memory maximum, refuse a file that imports anything
-or uses instructions outside the profile, record its SHA-256, and refuse a committed file that its source does not build. Without
-`cargo` it reports "not verified"; a release build fails. `module.yaml` will name the file and the functions a page may call:
-
-```yaml
-browser:
-  wasm:
-    - {file: lib/kernel.wasm, functions: [tail_stats, group_sum]}
-rust: {crate: rust, toolchain: "1.98.1"}
-```
-
-## 7. Call it from a page (not available yet)
-
-```js
-const answer = await an.call(table, 'rust_sample.tail_stats', args);
-```
-
-The named columns are copied into a fresh instance of the file for that one call, and the instance is dropped after the answer.
-The file never sees the table's memory.
