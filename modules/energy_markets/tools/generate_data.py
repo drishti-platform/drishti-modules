@@ -86,7 +86,8 @@ def main() -> None:
     hubs = [{"HUB_ID": f"EHUB-{h[0]}", "NAME": h[1], "KIND": h[2], "MARKET": h[3], "AREA_ID": h[4], "COUNTRY_ISO2": h[5], "ADMIN1_ISO": h[6],
              "TZ_NAME": h[7], "LAT": h[8], "LON": h[9], "CURRENCY": h[10], "PRICE_UNIT": h[11],
              "COMMODITY_REF": "CMD-HENRY-HUB-NATURAL-GAS" if h[0] == "EIA-HENRY-HUB" else None} for h in HUBS]
-    write(root, "energy-hub", end.isoformat(), hubs)
+    hub_day = end - timedelta(days=max(0, end.weekday() - 4))   # the last business day on or before --end: the server rolls a date back to one
+    write(root, "energy-hub", hub_day.isoformat(), hubs)
 
     for day in days:
         ds = day.isoformat()

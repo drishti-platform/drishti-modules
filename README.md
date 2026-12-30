@@ -113,7 +113,7 @@ There are no checked-in run configurations.
 
 ## Compatibility
 
-Modules are built against the Drishti API version in [`sdk.pin`](sdk.pin) and declare the framework ranges they need in `module.yaml` (`kernel`, `rachana`, `elements: '>=4.0 <5'`).
+Modules are built against the Drishti API version in [`sdk.pin`](sdk.pin) and declare the framework ranges they need in `module.yaml` (`kernel`, `rachana`, `elements: '>=5.0 <6'`).
 The versions that go together are in the index repository's `COMPATIBILITY.md`.
 Engines that read through `inputs.columns(..)` need the worker SDK with that reader (Drishti Engines, the release that adds `columns.py`: 0.7.0).
 After a change to a module's Python code, `python tools/recertify.py --home <Drishti home>` writes the shipped kit certificates again.
