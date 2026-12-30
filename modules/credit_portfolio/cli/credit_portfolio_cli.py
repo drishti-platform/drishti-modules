@@ -7,25 +7,28 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 """The ``credit_portfolio`` command group of the credit_portfolio module (module.yaml ``cli:``): the module's kinds and command words, one record, the module's
-synthetic test data loaded into a Delta lake, a check of that data against the module's contracts and rules, and a count by a field.
+test data loaded into a Delta lake, and a check of that data against the module's contracts and rules.
 
     drishti.py credit_portfolio kinds
     drishti.py credit_portfolio lookup <kind> <id> [--json]
     drishti.py credit_portfolio build --lake <name or folder> [--only <kind>] [--dry-run]
     drishti.py credit_portfolio verify [--only <kind>]
     drishti.py credit_portfolio tally <kind> --by <FIELD> [--sum <FIELD>]
-Nothing here names a folder: the module's own folder is where this file is installed, the lake is the one you name.
+Nothing here names a folder: the module's own folder is where this file is installed (or, read straight out of its package, the package:
+its data files and packs are unpacked into a scratch folder for the command and removed after), the lake is the one you name.
 """
 import argparse
+import contextlib
 import gzip
 import json
 import re
 import subprocess
 import sys
+import tempfile
 import urllib.parse
+import zipfile
 from pathlib import Path
 
-MODULE = Path(__file__).resolve().parent.parent
 DOMAIN = "credit"
 KINDS = {
     "credit-obligor": [
@@ -71,16 +74,54 @@ RULES = {
 }
 
 
-def _rows(kind):
-    for f in sorted((MODULE / "data" / "testdata" / DOMAIN / kind).glob("*.jsonl*")):
-        op = gzip.open if f.suffix == ".gz" else open
-        with op(f, "rt", encoding="utf-8") as fh:
-            for line in fh:
-                if line.strip():
-                    yield f, json.loads(line)
+def _package():
+    """The package (.dmod) this file was read from (the framework imports a module's commands straight out of it: ``<x>.dmod!/cli/...``), else None."""
+    head, bang, _ = str(__file__).partition(".dmod!")
+    return Path(head + ".dmod") if bang else None
+
+
+@contextlib.contextmanager
+def _home():
+    """The module's folder: where this file is installed; for a package, its data files and packs unpacked into a scratch folder (TMPDIR), removed after."""
+    pkg = _package()
+    if pkg is None:
+        yield Path(__file__).resolve().parent.parent
+        return
+    with tempfile.TemporaryDirectory(prefix=f"{DOMAIN}-module-") as tmp, zipfile.ZipFile(pkg) as z:
+        names = [n for n in z.namelist() if n.startswith(("data/testdata/", "packs/")) and not n.endswith("/")]
+        z.extractall(tmp, names)                  # extractall keeps every name inside tmp
+        yield Path(tmp)
+
+
+def _files(home, kind):
+    return sorted((home / "data" / "testdata" / DOMAIN / kind).glob("*.jsonl*"))
+
+
+def _all_files(home, kinds, CliError):
+    """{kind: its data files}; refuses (exit 1) when the kinds asked for have no data file at all, naming where it looked."""
+    out = {k: _files(home, k) for k in kinds}
+    if not any(out.values()):
+        raise CliError(f"no data files of {', '.join(kinds)} under {home / 'data' / 'testdata' / DOMAIN} (module read from {_package() or home})", 1)
+    return out
+
+
+def _read(f):
+    op = gzip.open if f.suffix == ".gz" else open
+    with op(f, "rt", encoding="utf-8") as fh:
+        for line in fh:
+            if line.strip():
+                yield json.loads(line)
+
+
+def _rows(home, kind):
+    """(file, row) of every data row of the kind, file by file."""
+    for f in _files(home, kind):
+        for r in _read(f):
+            yield f, r
 
 
 def _rule_message(rule, r):
+    """What a row breaks of one of the module's rules (differ, order, present; ``when`` limits it to some values), else None."""
     w = rule.get("when")
     if w and r.get(w[0]) not in w[1]:
         return None
@@ -92,6 +133,33 @@ def _rule_message(rule, r):
     if rule["type"] == "present" and r.get(rule["a"]) is None:
         return rule.get("text") or f"{rule['a']} must be present"
     return None
+
+
+def _pack_of(home, kind, CliError):
+    """The module's pack folder that declares the kind: lake build lays the table out as that pack declares (promoted columns, key, domain)."""
+    import yaml
+    for y in sorted((home / "packs").glob("*/pack.yaml")):
+        if kind in ((yaml.safe_load(y.read_text(encoding="utf-8")) or {}).get("kinds") or []):
+            return y.parent
+    raise CliError(f"no pack of the module declares the kind {kind} (looked in {home / 'packs'})", 1)
+
+
+def _row_id(pack, kind):
+    """The field that identifies one record of the kind, as lake build takes it (one field): the pack's table id (``lake: tables:
+    <domain>.<kind>: id:``, the same as a named lake's file), else the kind's key when that is one field, else None (lake build decides)."""
+    import yaml
+    m = yaml.safe_load((pack / "pack.yaml").read_text(encoding="utf-8")) or {}
+    tables = (m.get("lake") or {}).get("tables") or {}
+    entry = tables.get(f"{DOMAIN}.{kind}") or tables.get(kind) or {}
+    key = KINDS[kind][1]
+    return entry.get("id") or (key if "+" not in key else None)
+
+
+def _settings_args():
+    """``--settings`` as this drishti.py run was given it (with its profiles): the child lake build reads the same settings files."""
+    javacmd = sys.modules.get("javacmd")          # drishti.py's own record of the settings files it was started with
+    named = javacmd.settings()[0] if javacmd is not None and hasattr(javacmd, "settings") else ""
+    return ["--settings", named] if named else []
 
 
 def register(groups, srv, ctx):
@@ -112,53 +180,59 @@ def register(groups, srv, ctx):
                 for k, v in (res.get("record") or res).items():
                     print(f"{k}: {v}")
             return 0
-        kinds = [a.only] if getattr(a, "only", None) else list(KINDS)
-        if c == "verify":
-            bad = 0
-            for k in kinds:
-                n, key, seen = 0, KINDS[k][1].split("+"), set()
-                for f, r in _rows(k):
-                    n += 1
-                    ident = (tuple(r.get(x) for x in key), r.get("business_date"))
-                    if None in ident[0] or ident in seen:
-                        bad += 1
-                        print(f"{k}: row {n}: missing or repeated key {key}")
-                    seen.add(ident)
-                    if not r.get("business_date") or not r.get("source"):
-                        bad += 1
-                        print(f"{k}: row {n}: business_date or source missing")
-                    for rule in RULES.get(k, []):
-                        m = _rule_message(rule, r)
-                        if m:
-                            bad += 1
-                            print(f"{k}: row {n}: {m}")
-                print(f"{k}: {n} rows checked")
-            return 1 if bad else 0
-        if c == "tally":
-            if a.kind not in KINDS:
-                raise CliError(f"unknown kind {a.kind}", 2)
-            tot = {}
-            for f, r in _rows(a.kind):
-                key = str(r.get(a.by))
-                n, s = tot.get(key, (0, 0.0))
-                tot[key] = (n + 1, s + (float(r.get(a.sum) or 0) if a.sum else 0.0))
-            for key, (n, s) in sorted(tot.items(), key=lambda kv: -kv[1][0]):
-                print(f"{key:28} {n:7d}" + (f" {s:18,.2f}" if a.sum else ""))
-            return 0
-        if c == "build":
-            drishti = Path(ctx["root"]) / "tools" / "drishti.py"
-            for k in kinds:
-                files = sorted((MODULE / "data" / "testdata" / DOMAIN / k).glob("*.jsonl*"))
-                for f in files:
-                    date = re.search(r"(\d{4}-\d{2}-\d{2})", f.name).group(1)
-                    cmd_l = [sys.executable, str(drishti), "lake", "build", "--from", str(f), "--lake", a.lake, "--new-table", "--domain", DOMAIN,
-                             "--kind", k, "--table", k, "--key", KINDS[k][1].split("+")[0], "--as-of", date, "--mode", "overwrite-dates", "-q"]
-                    print(" ".join(cmd_l) if a.dry_run else f"{k} {date}")
-                    if not a.dry_run:
-                        rc = subprocess.run(cmd_l).returncode
-                        if rc not in (0, 2):
-                            raise CliError(f"lake build of {k} {date} failed ({rc})", rc)
-            return 0
+        with _home() as home:
+            if c == "tally":
+                tot = {}
+                for f, r in _rows(home, a.kind):
+                    key = str(r.get(a.by))
+                    n, s = tot.get(key, (0, 0.0))
+                    tot[key] = (n + 1, s + (float(r.get(a.sum) or 0) if a.sum else 0.0))
+                for key, (n, s) in sorted(tot.items(), key=lambda kv: -kv[1][0]):
+                    print(f"{key:28} {n:7d}" + (f" {s:18,.2f}" if a.sum else ""))
+                return 0
+            kinds = [a.only] if getattr(a, "only", None) else list(KINDS)
+            files = _all_files(home, kinds, CliError)
+            if c == "verify":
+                bad = 0
+                for k in kinds:
+                    n, key, seen = 0, KINDS[k][1].split("+"), set()
+                    for f in files[k]:
+                        for r in _read(f):
+                            n += 1
+                            ident = tuple(r.get(x) for x in key)                        # a key is unique within its business date
+                            if None in ident or (ident, r.get("business_date")) in seen:
+                                bad += 1
+                                print(f"{k}: row {n}: missing or repeated key {key}")
+                            seen.add((ident, r.get("business_date")))
+                            if not r.get("business_date") or not r.get("source"):
+                                bad += 1
+                                print(f"{k}: row {n}: business_date or source missing")
+                            for rule in RULES.get(k, []):
+                                m = _rule_message(rule, r)
+                                if m:
+                                    bad += 1
+                                    print(f"{k}: row {n}: {m}")
+                    print(f"{k}: {n} rows checked" + ("" if files[k] else " (no data file)"))
+                return 1 if bad else 0
+            if c == "build":
+                # the one loader, as every load runs it: the pack's layout (promoted columns, key), the settings files this run was given, its exit code
+                drishti = Path(ctx["root"]) / "tools" / "drishti.py"
+                for k in kinds:
+                    if not files[k]:
+                        print(f"{k}: no data file, nothing to load")
+                    pack = _pack_of(home, k, CliError) if files[k] else None
+                    rid = _row_id(pack, k) if pack else None       # the whole record id: never one part of a compound key
+                    for f in files[k]:
+                        date = re.search(r"(\d{4}-\d{2}-\d{2})", f.name).group(1)
+                        cmd_l = [sys.executable, str(drishti), *_settings_args(), "lake", "build", "--from", str(f), "--lake", a.lake,
+                                 "--pack", str(pack), "--domain", DOMAIN, "--kind", k, *(["--key", rid] if rid else []),
+                                 "--as-of", date, "--mode", "overwrite-dates", "-q"]
+                        print(" ".join(cmd_l) if a.dry_run else f"{k} {date}")
+                        if not a.dry_run:
+                            rc = subprocess.run(cmd_l).returncode
+                            if rc != 0:
+                                raise CliError(f"lake build of {k} {date} failed with exit code {rc} (lake build: 1 a failure, 2 rows rejected, 3 the table locked)", rc)
+                return 0
         return 2
 
     p = groups.add_parser("credit_portfolio", help="Credit portfolio: its kinds and words, one record, load the module's test data into a lake, verify it",

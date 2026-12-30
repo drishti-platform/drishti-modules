@@ -39,7 +39,7 @@ doc:
       CURRENCY: USD
       PRICE_UNIT: $/MWh
       COMMODITY_REF: null
-      business_date: "2026-12-06"
+      business_date: "2026-12-04"
   example: EHUB EHUB-ERCOT-HB-NORTH
   see-also: [power-price, power-load, gas-price]
   keywords: [energy_markets, energy-hub]

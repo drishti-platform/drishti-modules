@@ -10,7 +10,7 @@
 # The public_finance module's manifest (docs/GUIDE.md): content (packs, lenses, homes, BI, console parts) and a thin Java entry; no server logic.
 format: 1
 id: public_finance
-version: 0.1.0
+version: 0.1.1
 title: Public finance
 about: "Government budgets, spending, debt and procurement awards from open-government sources, as published"
 domain: public_finance
@@ -24,7 +24,7 @@ kernel: '>=1.0 <2.0'
 rachana: '>=1.0'
 contracts: '>=1.0'
 plugin-api: '>=2.0'
-elements: '>=4.0 <5'
+elements: '>=5.0 <6'
 landing: home:public_finance   # the Home that opens first for `module public_finance` and in the module switcher
 requires:
   optional:

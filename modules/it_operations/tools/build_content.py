@@ -736,7 +736,7 @@ SPEC = {"id": "it_operations", "files": {
  'rachana': '>=1.0',
  'contracts': '>=1.0',
  'plugin-api': '>=2.0',
- 'elements': '>=4.0 <5',
+ 'elements': '>=5.0 <6',
  'landing': 'home:it_operations',
  'requires': {'optional': {'geography': '>=0.1 <1'}},
  'provides': {'kinds': {'it_operations': ['service',
@@ -1753,6 +1753,10 @@ SPEC = {"id": "it_operations", "files": {
                            {'name': 'api-commands', 'via': 'server', 'get': '/api/v1/it_operations/surface', 'expect': [{'field': 'words'}, {'field': 'functions'}]},
                            {'name': 'functions-listed', 'via': 'server', 'get': '/api/v1/functions', 'expect': [{'field': 'functions'}]}]}}, 80),
 }}
+
+
+#: its command line is its own (about, show and report commands over the server; build derives tables): modgen.py cli leaves it as it is
+CLI_OWN = True
 
 if __name__ == "__main__":
     run(SPEC, MODULE)

@@ -10,7 +10,7 @@
 -->
 # sa_cva_py: tutorial (SAMPLE)
 
-> Version 0.2.0. About 30 minutes. You load the module's sample data, read a day's SA-CVA capital, open the **SA-CVA Playground**, change its book and
+> Version 0.2.1. About 30 minutes. You load the module's sample data, read a day's SA-CVA capital, open the **SA-CVA Playground**, change its book and
 > its parameters and watch the capital move, read the explanation step by step, and get the same figures from the command line. Each step shows what
 > you do in the console, the command that does the same, and the file behind it. The data is synthetic; the method is OSFI CAR 2027 Chapter 8.
 

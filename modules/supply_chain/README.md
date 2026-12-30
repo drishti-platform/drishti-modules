@@ -2,7 +2,7 @@
 module: supply_chain
 title: Supply chain
 domain: supply_chain
-version: 0.1.0
+version: 0.1.1
 summary: "Orders, shipments, stock, suppliers, items and network nodes, with on-time-in-full worked out as plain aggregation of supplied dates and quantities"
 ---
 <!--
@@ -88,3 +88,10 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 `landing: home:supply_chain   # OTIF and the network map`. `module supply_chain` and the UI switcher open it, respecting activation and entitlements.
 
 The framework reads `landing:` and checks it (conformance C17). The conformance harness also stages it without the hard dependency on `geography` (it loads one module at a time), which is why C11, C13 and C14 are run on that copy.
+
+## Changes
+
+| Version | What changed |
+|---|---|
+| 0.1.1 | The command line works when the module is installed as a package (`build` and `verify` read its data out of the `.dmod` and stop with an error when no data file is found), `build` passes the `--settings` it was given on to the loader, lays each table out as the pack declares (promoted columns) and stops on the loader's first non-zero exit code. |
+| 0.1.0 | First version. |

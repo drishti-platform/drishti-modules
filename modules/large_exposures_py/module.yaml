@@ -9,7 +9,7 @@
 
 format: 1
 id: large_exposures_py
-version: "0.1.0"
+version: "0.1.1"
 title: Large exposures
 about: "Large exposures under OSFI Guideline B-2: each counterparty and group of connected counterparties after credit risk mitigation against Tier 1, the 10 % threshold, the 25 % limit (tighter between systemically important banks), exemptions, the largest 20 and an OSFI930-shaped export"
 domain: large_exposures_py
@@ -23,7 +23,7 @@ kernel: ">=1.2 <2.0"
 rachana: ">=1.0"
 contracts: ">=1.0"
 plugin-api: ">=2.0"
-elements: ">=4.0 <5"
+elements: ">=5.0 <6"
 landing: "home:large_exposures_py"
 requires:
   optional:

@@ -9,7 +9,7 @@
 
 format: 1
 id: payments
-version: "0.1.0"
+version: "0.1.1"
 title: Payments
 about: "Payment flows, cut-offs, exceptions, settlement positions and fraud flags as supplied"
 domain: payments
@@ -23,7 +23,7 @@ kernel: ">=1.0 <2.0"
 rachana: ">=1.0"
 contracts: ">=1.0"
 plugin-api: ">=2.0"
-elements: ">=4.0 <5"
+elements: ">=5.0 <6"
 landing: "home:payments"
 requires:
   optional:

@@ -23,7 +23,7 @@ import modgen  # noqa: E402
 
 S = {'id': 'public_health',
  'domain': 'phealth',
- 'version': '0.1.0',
+ 'version': '0.1.1',
  'code': 'PHLT',
  'category': 'Health',
  'title': 'Public health',

@@ -9,7 +9,7 @@
 
 pack: hospital_operations
 domain: hospital
-version: "0.1.0"
+version: "0.1.1"
 code: HOPS
 title: Hospital operations
 description: "Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables"

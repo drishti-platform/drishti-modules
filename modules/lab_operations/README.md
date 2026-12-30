@@ -2,7 +2,7 @@
 module: lab_operations
 title: Lab operations
 domain: lab
-version: 0.1.0
+version: 0.1.1
 summary: Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional
 ---
 <!--
@@ -99,3 +99,10 @@ Administrators install `lab_operations-<version>.dmod` from a catalogue release;
 ## Landing page
 
 `module.yaml` declares `landing: home:lab_operations`. `module lab_operations` (command line or the console's command box) and the UI module switcher open it, respecting per-user activation and entitlements. The framework reads `landing:` and checks it (conformance C17).
+
+## Changes
+
+| Version | What changed |
+|---|---|
+| 0.1.1 | The Home opens from the module menu and the landing links: its watch-list area is named `watch`, no longer the status row the page draws itself, which made the Home refuse to open. The command line works when the module is installed as a package (`build` and `verify` read its data out of the `.dmod` and stop with an error when no data file is found), `build` passes the `--settings` it was given on to the loader, lays each table out as the pack declares (promoted columns) and stops on the loader's first non-zero exit code. |
+| 0.1.0 | First version. |

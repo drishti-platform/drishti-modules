@@ -9,7 +9,7 @@
 
 pack: insurance
 domain: insurance
-version: "0.1.0"
+version: "0.1.1"
 code: INSR
 title: Insurance
 description: "Policies, exposures, claims, loss triangles as aggregations of supplied claims, and reinsurance treaties"

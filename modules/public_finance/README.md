@@ -2,7 +2,7 @@
 module: public_finance
 title: Public finance
 domain: public_finance
-version: 0.1.0
+version: 0.1.1
 summary: "Government budgets, spending, debt and procurement awards from open-government sources, as published"
 ---
 <!--
@@ -90,3 +90,10 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 `landing: home:public_finance   # budget, spending, debt, awards map`. `module public_finance` and the UI switcher open it, respecting activation and entitlements.
 
 The framework reads `landing:` and checks it (conformance C17).
+
+## Changes
+
+| Version | What changed |
+|---|---|
+| 0.1.1 | The command line works when the module is installed as a package (`build` and `verify` read its data out of the `.dmod` and stop with an error when no data file is found), `build` passes the `--settings` it was given on to the loader, lays each table out as the pack declares (promoted columns) and stops on the loader's first non-zero exit code. |
+| 0.1.0 | First version. |

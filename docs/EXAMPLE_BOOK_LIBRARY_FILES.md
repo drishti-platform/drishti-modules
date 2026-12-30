@@ -276,7 +276,7 @@ def register(groups, srv, ctx):
     lk = sub.add_parser("lookup", help="one record, as you", parents=[srv])
     lk.add_argument("kind", choices=list(KINDS))
     lk.add_argument("id")
-    lk.add_argument("--json", action="store_true")
+    # --json comes with the server parent (srv): adding it again is an argparse conflict that stops drishti.py from building its command tree
     b = sub.add_parser("build", help="load the module's JSONL test data into Delta tables of a lake (drishti.py lake build)")
     b.add_argument("--lake", required=True, help="the named lake ([lake.<name>] of your .ini) or a lake folder")
     b.add_argument("--only", choices=list(KINDS))
@@ -830,12 +830,12 @@ layout: wall
 layouts:
   wall:
     columns: [5, 4, 3]
-    areas: [status status attention, days days health, log visit visit]
+    areas: [watch watch attention, days days health, log visit visit]
     large:
       columns: [5, 4, 3, 4]
-      areas: [status status attention visit, days days health visit, log log log log]
+      areas: [watch watch attention visit, days days health visit, log log log log]
     panels:
-      status: [health, watchlist]
+      watch: [watchlist]
       attention: [exceptions, needs]
       days: [table-days]
       health: [health]
@@ -971,7 +971,7 @@ kernel: ">=1.0 <2.0"
 rachana: ">=1.0"
 contracts: ">=1.0"
 plugin-api: ">=2.0"
-elements: ">=4.0 <5"
+elements: ">=5.0 <6"
 landing: "home:book_library"
 provides:
   kinds:

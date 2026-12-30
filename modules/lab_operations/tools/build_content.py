@@ -23,7 +23,7 @@ import modgen  # noqa: E402
 
 S = {'id': 'lab_operations',
  'domain': 'lab',
- 'version': '0.1.0',
+ 'version': '0.1.1',
  'code': 'LABO',
  'category': 'Health',
  'title': 'Lab operations',

@@ -18,12 +18,12 @@ layout: wall
 layouts:
   wall:
     columns: [5, 4, 3]
-    areas: [status status attention, days days health, log visit visit]
+    areas: [watch watch attention, days days health, log visit visit]
     large:
       columns: [5, 4, 3, 4]
-      areas: [status status attention visit, days days health visit, log log log log]
+      areas: [watch watch attention visit, days days health visit, log log log log]
     panels:
-      status: [watchlist]
+      watch: [watchlist]
       attention: [exceptions, needs]
       days: [table-days]
       health: [health]

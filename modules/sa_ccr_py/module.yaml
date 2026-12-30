@@ -9,7 +9,7 @@
 
 format: 1
 id: sa_ccr_py
-version: "0.1.0"
+version: "0.1.1"
 title: SA-CCR
 about: "SA-CCR exposure at default per netting set under OSFI CAR Chapter 7 (replacement cost, PFE multiplier, add-ons by asset class, collateral and margin) from supplied trades; also the supervisory factor of the exposure what-if and pre-deal proxy"
 domain: sa_ccr_py
@@ -23,7 +23,7 @@ kernel: ">=1.2 <2.0"
 rachana: ">=1.0"
 contracts: ">=1.0"
 plugin-api: ">=2.0"
-elements: ">=4.0 <5"
+elements: ">=5.0 <6"
 landing: "home:sa_ccr_py"
 provides:
   kinds:

@@ -102,6 +102,7 @@ SOURCE_SYSTEM text R The performance system that supplied it
 }
 
 S = {
+    "version": "0.1.1", "changes": [("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
     "id": "asset_management", "domain": "assets", "code": "AMG", "title": "Asset management", "menu": "assets", "icon": "pie-chart",     "about": "Funds, benchmarks, holdings, exposure breakdowns, look-through, NAV and performance as supplied",
     "intro": "Funds and benchmarks, their holdings and constituents, exposure breakdowns by sector, country and asset class, look-through from funds that hold funds, NAV and performance. "
              "**The module does not price, calculate performance or compute NAV.** Market values, NAVs and returns are as fund accounting, the index provider and the performance system supplied them.",

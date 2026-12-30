@@ -9,7 +9,7 @@
 
 pack: energy_markets
 domain: energy
-version: "0.1.0"
+version: "0.1.1"
 code: ENRG
 title: Energy markets
 description: "Power and gas prices, load, generation mix, storage and outages, as published by market operators and agencies"

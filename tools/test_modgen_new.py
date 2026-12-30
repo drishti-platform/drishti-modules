@@ -10,6 +10,7 @@
 (the repository's tools, catalogue and pom, and the template module only), so the real modules are never touched."""
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import sys
@@ -30,7 +31,7 @@ def home(tmp_path_factory):
     shutil.copytree(REPO / "tools", h / "tools", ignore=ignore)
     (h / "modules").mkdir()
     shutil.copytree(REPO / "modules" / "sa_cva_py", h / "modules" / "sa_cva_py", ignore=ignore)
-    for f in ("catalogue.yaml", "pom.xml", "pytest.ini", "sdk.pin", "LICENSE"):
+    for f in ("catalogue.yaml", "pom.xml", "pytest.ini", "sdk.pin", "LICENSE", "conftest.py"):
         if (REPO / f).is_file():
             shutil.copy2(REPO / f, h / f)
     subprocess.run(["git", "init", "-q"], cwd=h, check=True)           # the layout rules list the module files with git
@@ -38,8 +39,19 @@ def home(tmp_path_factory):
     return h
 
 
+def engines_home() -> dict[str, str]:
+    """The root conftest finds the engine SDK beside the repository; the temporary checkout is elsewhere, so it is named (the same search)."""
+    if os.environ.get("DRISHTI_ENGINES_HOME"):
+        return {"DRISHTI_ENGINES_HOME": os.environ["DRISHTI_ENGINES_HOME"]}
+    for h in (REPO.parent / "drishti-engines", REPO.parent / "drishti-platform-engines"):
+        if (h / "python" / "worker" / "src" / "drishti_engine_python" / "columns.py").is_file():
+            return {"DRISHTI_ENGINES_HOME": str(h)}
+    return {}
+
+
 def run(home, *args):
-    return subprocess.run([PY, "-B", "-m", "pytest", "-q", "-p", "no:cacheprovider", *args], cwd=home, capture_output=True, text=True, check=False)
+    return subprocess.run([PY, "-B", "-m", "pytest", "-q", "-p", "no:cacheprovider", *args], cwd=home, capture_output=True, text=True, check=False,
+                          env={**os.environ, **engines_home()})
 
 
 def test_the_new_module_has_its_own_names_and_nothing_of_the_sample_but_the_provenance_line(home):
