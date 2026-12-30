@@ -152,6 +152,11 @@ A role whose rule shows some counterparties sees their rows only. A record of an
 role that may not open `large-exposures` is refused. The module's server test (`tests/test_large_exposures_py_server.py`) proves each cell of
 the access grid for large exposures (`large-exposures.*` in Banking's `tests/access/access_grid.tsv`).
 
+## Role
+
+The pack ships one role, `le-analyst`: the module's four record kinds, and the right to write a note on a counterparty's connection
+once `edit.enabled` is set. The note waits for another person's approval; the role cannot approve. Give it beside a person's other roles.
+
 ## COMMANDS
 
 <!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
