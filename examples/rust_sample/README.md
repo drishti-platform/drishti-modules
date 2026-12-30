@@ -4,7 +4,7 @@
 -->
 # rust_sample
 
-A small browser kernel written in Rust, to copy from. The guide chapter is [A browser kernel in Rust](A_BROWSER_KERNEL_IN_RUST.md).
+A small browser kernel written in Rust, to copy from. The guide is the [Rust Module Developer Guide](../../docs/RUST_MODULE_DEVELOPER_GUIDE.md).
 
 | Function | Takes | Answers |
 |---|---|---|
@@ -17,3 +17,5 @@ vectors/         cases as JSONL: inputs and expected values
 ```
 
 Test it from `rust/`: `cargo test --offline --locked --workspace`.
+
+`rust/vendor/drishti-wasm-abi` is a copy of drishti-math's ABI crate at af90ea1, to be replaced when the crate is published.
