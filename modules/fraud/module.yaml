@@ -69,3 +69,11 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: fraud-event, query: search FRDEV}
+    - {kind: fraud-alert, query: search FRDAL}
+    - {kind: fraud-rule-hit, query: search FRDRH}
+    - {kind: fraud-queue, query: search FRDQU}
+    - {kind: fraud-chargeback, query: search FRDCB}
+    - {kind: fraud-loss, query: search FRDLS}

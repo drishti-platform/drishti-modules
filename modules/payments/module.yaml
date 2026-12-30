@@ -69,3 +69,11 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: payment-cutoff, query: search PAYCT}
+    - {kind: payment, query: search PAYPM}
+    - {kind: payment-exception, query: search PAYEX}
+    - {kind: payment-fraud-flag, query: search PAYFR}
+    - {kind: payment-flow, query: search PAYFL}
+    - {kind: payment-settlement, query: search PAYST}

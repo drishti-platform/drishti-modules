@@ -11,7 +11,12 @@ format: 2
 module: sa_cva_py
 title: SA-CVA sample
 routes:
-  - {id: play, path: /play, page: sa_cva_py_playground.html, function: CVAPLAY, title: SA-CVA Playground}
+  - id: play
+    path: /play
+    page: sa_cva_py_playground.html
+    function: CVAPLAY
+    title: SA-CVA Playground
+    playground: [SACVA, CVA]
   - {id: cvasn, path: "/sa_cva_py/cva-sensitivities/{id}", sutra: sa_cva_py/cva-sensitivities, function: CVASN, title: CVA sensitivities}
   - {id: cvaex, path: "/sa_cva_py/cva-exposures/{id}", sutra: sa_cva_py/cva-exposures, function: CVAEX, title: CVA exposures}
   - {id: sacva, path: "/sa_cva_py/sacva-capital/{id}", sutra: sa_cva_py/sacva-capital, function: SACVA, title: SA-CVA capital}

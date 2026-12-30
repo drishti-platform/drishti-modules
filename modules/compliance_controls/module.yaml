@@ -68,3 +68,11 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: cc-obligation, query: search CMPOB}
+    - {kind: cc-control, query: search CMPCT}
+    - {kind: cc-test, query: search CMPTS}
+    - {kind: cc-finding, query: search CMPFN}
+    - {kind: cc-attestation, query: search CMPAT}
+    - {kind: cc-evidence, query: search CMPEV}

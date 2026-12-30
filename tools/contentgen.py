@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 import modgen
+import modlib
 from modgen import HEADER
 
 
@@ -59,10 +60,15 @@ class Bare:
 
 
 def write(module: Path, spec: dict) -> int:
+    import yaml
     for rel, entry in spec["files"].items():
         path = module / rel
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(render(entry), encoding="utf-8", newline="\n")
+        text = render(entry)
+        if rel == "module.yaml":                       # the kinds' acceptance proofs follow from the module's pack
+            packs = [yaml.safe_load(render(e)) for r, e in spec["files"].items() if r.startswith("packs/") and r.endswith("/pack.yaml")]
+            text = text.rstrip("\n") + "\n" + "".join(modlib.proofs_block(p) for p in packs)
+        path.write_text(text, encoding="utf-8", newline="\n")
     return len(spec["files"])
 
 

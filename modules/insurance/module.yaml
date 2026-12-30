@@ -67,3 +67,11 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: policy, query: search INPL}
+    - {kind: exposure, query: search INEX}
+    - {kind: claim, query: search INCL}
+    - {kind: claim-movement, query: search INCM}
+    - {kind: treaty, query: search INTR}
+    - {kind: loss-triangle, query: search INLT}

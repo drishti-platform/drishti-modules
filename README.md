@@ -91,6 +91,8 @@ drishti-modules/
 
 - `python tools/conformance.py --home <Drishti home with the SDK> [<id> ...]`: validate, pack and conformance (C1 to C18) of each module in a
   staged copy, in dependency order (a module is checked with the packages it `requires:` beside it).
+- `python tools/conformance.py --home <home> --doors --settings <kit.ini> --modules-home <kit modules folder> [<id> ...]`: also installs each module that passed
+  into the kit's running stack (`--console`, `--server`), restarts it and opens every door (`drishti.py doors`); needs `DRISHTI_TOKEN_SECRET`. Never a live stack.
 - `python modules/<id>/tools/build_content.py --check`: read-only; fails and lists the files that differ from the generator's output.
 - Rule for ids in poms: the `artifactId` of every pom that packs a module is the module id; a Java module's aggregator `<id>-module` packs nothing.
 

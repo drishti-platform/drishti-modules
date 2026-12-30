@@ -11,7 +11,12 @@ format: 2
 module: sa_ccr_py
 title: SA-CCR
 routes:
-  - {id: capital, path: /capital, page: sa_ccr_py_saccr.html, function: CCRPLAY, title: SA-CCR}
+  - id: capital
+    path: /capital
+    page: sa_ccr_py_saccr.html
+    function: CCRPLAY
+    title: SA-CCR
+    playground: [SACCR, CCR]
   - {id: ccrns, path: "/sa_ccr_py/saccr-netting-sets/{id}", sutra: sa_ccr_py/saccr-netting-sets, function: CCRNS, title: SA-CCR netting sets}
   - {id: ccrtr, path: "/sa_ccr_py/saccr-trades/{id}", sutra: sa_ccr_py/saccr-trades, function: CCRTR, title: SA-CCR trades}
   - {id: saccr, path: "/sa_ccr_py/saccr-ead/{id}", sutra: sa_ccr_py/saccr-ead, function: SACCR, title: SA-CCR exposure at default}

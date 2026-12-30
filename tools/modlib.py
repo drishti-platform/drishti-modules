@@ -66,6 +66,46 @@ def pom_ids() -> list[str]:
     return [i for i in module_ids() if not pom_free(MODULES / i)]
 
 
+def _indexed(kind: str, settings: dict) -> bool | None:
+    """The server's search rule (SearchScope.indexed) over one connector's declared settings: ``layout.<kind>.search`` decides when there,
+    a ``type-ahead`` indexes, a layout that names another kind leaves this one out; None when the layout decides nothing."""
+    layout = {k: v or {} for k, v in ((settings or {}).get("layout") or {}).items()}
+    mine = layout.get(kind, {})
+    if mine.get("search") is not None:
+        return str(mine["search"]).strip().lower() == "true"
+    if mine.get("type-ahead"):
+        return True
+    return False if any("search" in v or v.get("type-ahead") for v in layout.values()) else None
+
+
+def proofs(pack: dict) -> list[dict]:
+    """The acceptance proof of each kind of a pack (``acceptance.proofs`` of module.yaml, asked by ``drishti.py doctor --acceptance``):
+    ``computed`` when no connector carries the kind, a ``search <WORD>`` when its store indexes it, else its DATA count."""
+    words: dict[str, str] = {}
+    for word, d in (pack.get("mnemonics") or {}).items():
+        words.setdefault(d["kind"], word)
+    out = []
+    for kind in pack.get("kinds") or []:
+        carriers = [c for c in (pack.get("connectors") or {}).values() if kind in (c.get("kinds") or [])]
+        if not carriers:
+            out.append({"kind": kind, "computed": "computed when asked: no connector of the pack carries it"})
+        elif kind in words and any(_indexed(kind, c.get("settings")) is not False for c in carriers):
+            out.append({"kind": kind, "query": f"search {words[kind]}"})
+        else:
+            out.append({"kind": kind, "data": True})
+    return out
+
+
+def proofs_block(pack: dict) -> str:
+    """The ``acceptance:`` section the generators end a module.yaml with."""
+    import json
+    rows = []
+    for p in proofs(pack):
+        rest = "data: true" if "data" in p else (f"query: {p['query']}" if "query" in p else f"computed: {json.dumps(p['computed'])}")
+        rows.append(f"    - {{kind: {p['kind']}, {rest}}}\n")
+    return "acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)\n  proofs:\n" + "".join(rows)
+
+
 def root_pom(pin: str, ids: list[str]) -> str:
     mods = "\n".join(f"    <module>modules/{i}</module>" for i in ids)
     return XML_HEADER + f"""<!-- The parent and aggregator of every module of this repository (docs/MODULE_STANDARD.md, section 7). Its parent is the framework's

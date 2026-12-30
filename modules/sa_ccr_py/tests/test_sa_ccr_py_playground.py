@@ -128,7 +128,7 @@ TEMPLATE = PAGE_DIR / "pages" / "sa_ccr_py_saccr.html"
 
 def test_the_page_is_a_declared_route_reached_by_its_word_and_menu():
     route = next(r for r in PLUGIN["routes"] if r["id"] == "capital")
-    assert route == {"id": "capital", "path": "/capital", "page": "sa_ccr_py_saccr.html", "function": "CCRPLAY", "title": "SA-CCR"}
+    assert route == {"id": "capital", "path": "/capital", "page": "sa_ccr_py_saccr.html", "function": "CCRPLAY", "title": "SA-CCR", "playground": ["SACCR", "CCR"]}
     assert TEMPLATE.is_file() and any(m.get("route") == "capital" for m in PLUGIN["menus"])
     assert len({r["id"] for r in PLUGIN["routes"]}) == len(PLUGIN["routes"])
 

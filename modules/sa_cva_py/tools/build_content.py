@@ -99,7 +99,7 @@ S = {
     "kinds": K,
     # the SA-CVA Playground: a composed page (console/pages) whose numbers the engines' Playground outputs compute; the console reaches the engines
     # through the module's API proxy (prefix engines: /m/sa_cva_py/api/<engine>/output is the engine host's /api/v1/engines/<engine>/output)
-    "pages": [{"id": "play", "path": "/play", "page": "sa_cva_py_playground.html", "word": "CVAPLAY", "title": "SA-CVA Playground", "icon": "calculator",
+    "pages": [{"id": "play", "path": "/play", "page": "sa_cva_py_playground.html", "word": "CVAPLAY", "title": "SA-CVA Playground", "icon": "calculator", "playground": ["SACVA", "CVA"],
                "desc": "Edit a small book of CVA sensitivities and hedges (1 to 50 rows) and see the SA-CVA capital recomputed on the server: bucket by bucket, "
                        "the cap, the hedge term, each class's waterfall, every parameter with its OSFI paragraph, and the explanation step by step."}],
     "api": {"prefix": "engines", "proxy": ["POST /sa-cva-sacva/output", "POST /sa-cva-bacva/output",

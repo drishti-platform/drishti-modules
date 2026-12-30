@@ -102,3 +102,10 @@ docs:
   - workforce
 resources:
   memory-mb: 32
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: org-unit, query: search WFOU}
+    - {kind: headcount, query: search WFHC}
+    - {kind: movement, query: search WFMV}
+    - {kind: absence, query: search WFAB}
+    - {kind: pay-band, query: search WFPB}

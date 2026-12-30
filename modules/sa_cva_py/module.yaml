@@ -63,3 +63,9 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: cva-sensitivities, query: search CVASN}
+    - {kind: cva-exposures, query: search CVAEX}
+    - {kind: sacva-capital, query: search SACVA}
+    - {kind: bacva-capital, query: search BACVA}

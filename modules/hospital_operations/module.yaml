@@ -68,3 +68,12 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: facility, query: search HOFA}
+    - {kind: ward, query: search HOWD}
+    - {kind: bed-census, query: search HOBC}
+    - {kind: admission, query: search HOAD}
+    - {kind: waiting-time, query: search HOWT}
+    - {kind: theatre-session, query: search HOTS}
+    - {kind: staffing, query: search HOSF}

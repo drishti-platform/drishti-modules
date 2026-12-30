@@ -88,3 +88,12 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 1024                                  # the worker's own limit (was the sidecar's limits.memory-mb)
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: price-profile, query: search PPROF}
+    - {kind: price-volatility, query: search PVOL}
+    - {kind: hub-correlation, query: search HCORR}
+    - {kind: price-duration, query: search PDUR}
+    - {kind: mix-share, query: search MIXSH}
+    - {kind: load-price-fit, query: search LPFIT}
+    - {kind: storage-band, query: search SBAND}

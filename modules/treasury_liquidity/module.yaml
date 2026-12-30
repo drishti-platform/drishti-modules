@@ -77,3 +77,12 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: liquidity-account, query: search TLQAC}
+    - {kind: cash-position, query: search TLQCP}
+    - {kind: cash-flow, query: search TLQCF}
+    - {kind: funding-instrument, query: search TLQFN}
+    - {kind: liquidity-ladder, query: search TLQLD}
+    - {kind: hqla-holding, query: search TLQHQ}
+    - {kind: regulatory-ratio, query: search TLQRT}

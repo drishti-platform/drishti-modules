@@ -8,9 +8,12 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 """Self-test of conformance.py: the server version it gives a module's own engine project is the one of the home's server jar."""
+import argparse
+import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -40,6 +43,34 @@ class ServerVersionTest(unittest.TestCase):
             (module / "engines" / "other").mkdir(parents=True)
             (module / project / "pom.xml").write_text("")
             self.assertEqual((module / project).resolve(), C.packing_project(module).resolve())
+
+
+class DoorsTest(unittest.TestCase):
+    def run_doors(self, codes: dict) -> tuple:
+        tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        (tmp / "lib").mkdir()
+        (tmp / "lib" / "drishti-server-1.0-exec.jar").write_bytes(b"")
+        (tmp / "m-1.0.dmod").write_bytes(b"")
+        a = argparse.Namespace(settings="kit.ini", modules_home=str(tmp / "modules"), console="http://c", server="http://s")
+        ran = []
+
+        def fake(command, **kw):
+            step = next(s for s in ("install", "stop", "start", "doors") if s in command)
+            ran.append(step)
+            if step == "doors" and not codes.get("doors"):
+                Path(command[-1]).write_text("[]")
+            return subprocess.CompletedProcess(command, codes.get(step, 0), "[RED] admin m home x refused\n" if codes.get(step) else "", "")
+        with mock.patch.object(C.subprocess, "run", fake):
+            return C.doors(a, tmp, "m", [tmp / "m-1.0.dmod"], tmp, {"JAVA_HOME": "/j"}), ran
+
+    def test_installs_restarts_and_opens_and_a_stop_with_nothing_running_is_no_failure(self):
+        (ok, why), ran = self.run_doors({"stop": 1})
+        self.assertEqual((True, "", ["install", "stop", "start", "doors"]), (ok, why, ran))
+
+    def test_a_red_door_fails_the_module_and_is_named(self):
+        (ok, why), _ = self.run_doors({"doors": 1})
+        self.assertFalse(ok)
+        self.assertIn("[RED] admin m home x refused", why)
 
 
 if __name__ == "__main__":

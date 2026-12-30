@@ -89,3 +89,15 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: service, query: search SVC}
+    - {kind: machine, query: search HOST}
+    - {kind: metric-sample, query: search MET}
+    - {kind: incident, query: search INC}
+    - {kind: change, query: search CHG}
+    - {kind: slo, query: search SLO}
+    - {kind: slo-result, query: search SLOR}
+    - {kind: cloud-cost, query: search COST}
+    - {kind: capacity-observation, query: search CAPO}
+    - {kind: capacity-plan, query: search CAPP}
