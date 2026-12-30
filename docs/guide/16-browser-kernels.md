@@ -19,21 +19,14 @@ Guide › 16 Browser kernels in Rust (WebAssembly) · [‹ previous](15-performa
 
 # Browser kernels in Rust (WebAssembly)
 
-## Write a kernel
+A module's compute runs on the server, in Java or Python engines ([chapter 4](04-python-engines.md), [chapter 7](07-java-modules.md)); its pages display
+what the server answers. A module has no Rust build step, no `module.yaml` key for a kernel and no kernel check.
 
-_To be written._
-
-## The ABI
-
-_To be written._
-
-## Check a kernel
-
-_To be written._
-
-## Packaging and page calls (only if built by the freeze)
-
-_To be written._
+<!--
+TODO (browser kernels): write this part only when the Rust sample and the kernel it builds on are merged. Sections, matching the contents page:
+"Write a kernel", "The ABI" (ABI 1), "Check a kernel" (byte-equal vectors against the reference), "Packaging and page calls" (only if built).
+Then replace the paragraph above.
+-->
 
 ---
 Guide › 16 Browser kernels in Rust (WebAssembly) · [‹ previous](15-performance.md) · [contents](README.md) · [next ›](17-ide-setup.md)
