@@ -108,7 +108,7 @@ def test_header_and_front_matter(page):
     for key in ("title:", "audience:", "summary:"):
         assert key in fm, f"{page.name}: front matter lacks {key}"
     if page.name != "README.md":
-        assert len(re.findall(r"^# ", text, re.M)) == 1, f"{page.name}: exactly one H1"
+        assert len(re.findall(r"^# ", strip_code(text), re.M)) == 1, f"{page.name}: exactly one H1"
 
 
 @pytest.mark.parametrize("page", pages(), ids=lambda p: p.name)
