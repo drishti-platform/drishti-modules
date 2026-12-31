@@ -6,11 +6,11 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""SAMPLE. Writes the module's synthetic test data, seeded (default seed 12): for each of three business dates, 60 netting sets of 40 counterparties and
+"""SAMPLE. Writes the module's synthetic test data, seeded (default seed 12): for each sample date (at a release cut the last 10 business days, tools/sample_dates.py), 60 netting sets of 40 counterparties and
 about a thousand CVA sensitivity rows (about a hundred of them hedges), then the two capital kinds computed from them by the module's own maths.
 The same seed gives the same bytes. The figures are invented; nothing here is a bank's position.
 
-    python modules/sa_cva_py/tools/generate_data.py [--seed 12] [--days 2026-12-04,2026-12-05,2026-12-06]
+    python modules/sa_cva_py/tools/generate_data.py [--seed 12] [--cut 2027-01-05] [--days 2026-12-04,2026-12-05,2026-12-06]
 """
 from __future__ import annotations
 
@@ -26,6 +26,8 @@ MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE / "python"))
 from sa_cva import engines, maths  # noqa: E402
 from sa_cva.params import Rules  # noqa: E402
+sys.path.insert(0, str(MODULE.parents[1] / "tools"))
+import sample_dates  # noqa: E402
 
 SECTORS = {"SOV": "1A", "LOCAL": "1B", "FIN": "2", "BASIC": "3", "CONSUMER": "4", "TECH": "5", "HEALTH": "6", "OTHER": "7"}
 CCY = ["USD", "EUR", "GBP", "CAD", "JPY", "BRL"]
@@ -87,14 +89,16 @@ def day_rows(rnd: random.Random, day: str, cps: list[dict], seed: int) -> tuple[
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--seed", type=int, default=12)
+    ap.add_argument("--cut", help="the release date: the last 10 business days ending at it (also DRISHTI_CUT_DATE)")
     ap.add_argument("--days", default="2026-12-04,2026-12-05,2026-12-06")
     a = ap.parse_args(argv)
     rules = Rules.load()
     dest = MODULE / "data" / "testdata" / "sa_cva_py"
     shutil.rmtree(dest, ignore_errors=True)
     total = 0
-    for d in a.days.split(","):
-        rnd = random.Random(f"{a.seed}-{d}")
+    cut = sample_dates.cut_date(a.cut)
+    for d, label in sample_dates.plan(cut, a.days.split(",")):
+        rnd = random.Random(f"{a.seed}-{label}")
         exposures, sens = day_rows(rnd, d, counterparties(random.Random(a.seed)), a.seed)
         sa = engines.sacva_rows(maths.sa_cva(engines.sens_of(sens, d), rules), d, rules)
         ba = engines.bacva_rows(maths.ba_cva(engines.exposures_of(exposures, d), rules), d, rules)

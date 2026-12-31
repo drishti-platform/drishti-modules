@@ -170,7 +170,7 @@ A parameter file that is incomplete, cites no paragraph, or holds an unknown ent
 {"CAPITAL_ID":"T1-BANK","business_date":"2026-09-30","TIER1":9850000000.0,"INSTITUTION_TYPE":"DSIB","ENTITY_NAME":"Drishti Bank","REPORTING_CCY":"CAD"}
 ```
 
-The shipped sample (`data/testdata/large_exposures_py/<kind>/<kind>.<date>.jsonl.gz`) is written by `tools/generate_data.py`: two quarter ends,
+The shipped sample (`data/testdata/large_exposures_py/<kind>/<kind>.<date>.jsonl.gz`) is written by `tools/generate_data.py`: two quarter ends (at a release also the last 10 business days),
 2026-06-30 and 2026-09-30, each with 300 counterparties (about 45 groups of connected counterparties and the rest alone) and about 2,400
 exposures of every type. On 2026-09-30 five entities are at or above 10 % of Tier 1, one group is over its limit, one province is exempt and
 one G-SIB counts against the tighter 20 % limit. The figures and names are invented. `large-exposures` in the sample is computed by the module's

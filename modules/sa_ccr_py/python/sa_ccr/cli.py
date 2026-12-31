@@ -142,7 +142,7 @@ def main(argv=None, out=None) -> int:
         if a.cmd == "proxy":
             return proxy(a.asset_class, a.notional, a.delta, a.life_years, out)
         if a.netting_set and not a.day:
-            a.day = "2026-12-18" if Path(a.data) == DATA else ""
+            a.day = max((f.name.split(".")[1] for f in DATA.glob("saccr-trades/*.jsonl.gz")), default="") if Path(a.data) == DATA else ""
         wi = {n: getattr(a, n.replace("-", "_")) for n in play.WHAT_IF_PARAMS if getattr(a, n.replace("-", "_")) is not None}
         return playground(Path(a.data), a.day, a.netting_set, wi, out)
     except (ParamsError, maths.MathsError, play.PlaygroundError, engines.ComputeError) as e:

@@ -38,6 +38,8 @@ from pathlib import Path
 import pytest
 
 MODULE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(MODULE.parents[1] / "tools"))
+import sample_dates  # noqa: E402
 sys.path.insert(0, str(MODULE / "python"))
 from large_exposures import engines, maths, report  # noqa: E402
 from large_exposures.params import Rules  # noqa: E402
@@ -47,7 +49,7 @@ HOME = Path(os.environ.get("DRISHTI_HOME", "/nonexistent"))
 JARS = sorted((HOME / "lib").glob("drishti-server-*-exec.jar")) if HOME.is_dir() else []
 PY = os.environ.get("DRISHTI_PYTHON", "")
 JAVA = Path(os.environ.get("DRISHTI_JAVA", "/usr/lib/jvm/java-25-openjdk-amd64/bin/java"))
-DAY = "2026-09-30"
+DAY = sample_dates.latest_quarter_end(MODULE)
 GOLDEN = 0.2703333333333333            # tests/large_exposures_py.acceptance.yaml: the Alder group's share of Tier 1 in the demo book
 MINE, OTHER = "CP-206", "CP-209"       # the counterparty the rule shows (alone, no provider, no parent) and one it hides whole
 RULE = f"COUNTERPARTY_ID = '{MINE}'"
@@ -270,7 +272,7 @@ def test_the_access_grids_large_exposures_cells(server, people, cell):
         if role == "none" and status == 200 and way != "json-api":
             assert row["EXPOSURE_ID"] not in text, f"{cell}: {said[-1]}"
         if role == "limited" and way in ("page", "ask-ai"):   # the hidden record is answered as one that does not exist
-            gone = "LEE-20260930-99999"
+            gone = f"LEE-{DAY.replace('-', '')}-99999"
             s_gone, t_gone = _ask(server, method, path.replace(row["EXPOSURE_ID"], gone), user, roles, body, **params)
             assert (status, text.replace(row["EXPOSURE_ID"], "?")) == (s_gone, t_gone.replace(gone, "?")), f"{cell}: {said[-1]} / {s_gone} {t_gone[:300]}"
     assert any(told), f"{cell}: the administrator's answer tells the figure by none of the requests, so the check proves nothing: {said}"

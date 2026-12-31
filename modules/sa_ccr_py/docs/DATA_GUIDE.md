@@ -173,6 +173,6 @@ A parameter file that is incomplete, cites no paragraph, or holds an unknown ent
 {"TRADE_ID":"TRD-20261218-00001","business_date":"2026-12-18","NETTING_SET_ID":"NS-0001","COUNTERPARTY_ID":"CP-001","ASSET_CLASS":"IR","HEDGING_SET":"USD","TRANSACTION_TYPE":"LINEAR","DIRECTION":"LONG","NOTIONAL":25000000.0,"START_YEARS":0.0,"END_YEARS":7.5,"MATURITY_YEARS":7.5,"MTM":-180000.0,"REPORTING_CCY":"CAD"}
 ```
 
-The shipped sample (`data/testdata/sa_ccr_py/<kind>/<kind>.<date>.jsonl.gz`) is written by `tools/generate_data.py`: three business days,
+The shipped sample (`data/testdata/sa_ccr_py/<kind>/<kind>.<date>.jsonl.gz`) is written by `tools/generate_data.py`: at a release its last 10 business days,
 300 netting sets of 120 counterparties and about 3,000 trades a day (the same book, a day older and re-marked each day), every asset class and transaction type, about 40 percent of the sets
 margined. The figures are invented. `saccr-ead` in the sample is computed by the module's own engine from the two input kinds.

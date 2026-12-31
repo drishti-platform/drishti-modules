@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 target/
 modules/*/engines/*.jar
+cut-pending.json
+*.cut-new

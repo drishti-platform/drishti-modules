@@ -19,7 +19,7 @@ the command line. Every number below is what the module computes with `python/sa
 
 ## Step 1. Load the sample data
 
-The module ships three business days of seeded test data (2026-12-04 to 2026-12-06): 40 netting sets, their CVA sensitivities and hedges, and their
+The module ships seeded test data (the last three dates are 2026-12-04 to 2026-12-06; a release holds its last 10 business days): 40 netting sets, their CVA sensitivities and hedges, and their
 exposures. One command loads them into the module's lake and computes the capital of each day:
 
 ```bash

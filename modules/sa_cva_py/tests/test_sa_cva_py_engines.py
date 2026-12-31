@@ -20,6 +20,8 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 MODULE = HERE.parent
+sys.path.insert(0, str(MODULE.parents[1] / "tools"))
+import sample_dates  # noqa: E402
 sys.path.insert(0, str(MODULE / "python"))
 from sa_cva import engines, maths  # noqa: E402
 from sa_cva.params import Rules  # noqa: E402
@@ -96,8 +98,8 @@ def test_the_sample_data_is_what_the_generator_writes_and_the_engines_agree(tmp_
     generate_data = load_tool("sa_cva_py_generate_data", MODULE / "tools" / "generate_data.py")
     data = MODULE / "data" / "testdata" / "sa_cva_py"
     for kind in ("cva-sensitivities", "cva-exposures", "sacva-capital", "bacva-capital"):
-        assert sorted(p.name for p in (data / kind).glob("*.jsonl.gz")) == [f"{kind}.2026-12-0{d}.jsonl.gz" for d in (4, 5, 6)]
-    day = "2026-12-04"
+        assert sorted(p.name for p in (data / kind).glob("*.jsonl.gz")) == [f"{kind}.{d}.jsonl.gz" for d in sample_dates.written(MODULE)]
+    day = sample_dates.written(MODULE)[-3]
     rows = lambda kind: [json.loads(x) for x in gzip.open(data / kind / f"{kind}.{day}.jsonl.gz", "rt")]  # noqa: E731
     sa = engines.sacva_rows(maths.sa_cva(engines.sens_of(rows("cva-sensitivities"), day), RULES), day, RULES)
     assert sa == rows("sacva-capital")

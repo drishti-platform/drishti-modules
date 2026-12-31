@@ -60,7 +60,7 @@ On an application, also put `sa_ccr_py` in the distribution's `modules:` list.
 
 ## Step 2. Load the sample data
 
-The module ships three business days of seeded data, 2026-12-16 to 2026-12-18. Each day has 300 netting sets of 120 counterparties and
+The module ships seeded data; its last three dates are 2026-12-16 to 2026-12-18 (a release holds its last 10 business days). Each day has 300 netting sets of 120 counterparties and
 about 3,000 trades.
 
 **Command line.**

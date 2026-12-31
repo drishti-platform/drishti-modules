@@ -459,7 +459,7 @@ with the glossary in `docs/knowledge/glossary.yaml`).
 - A netting set of more than 50 trades opens in the Playground only through its record and Explain; `saccr-book` refuses it in words.
 - Each input table must hold every column of its kind; an optional column may be empty on a row, but a missing column is answered as not
   found (the data guide).
-- The data shipped with the module is synthetic: about 300 netting sets and 3,000 trades a day over three days, and the bank's own figures
+- The data shipped with the module is synthetic: about 300 netting sets and 3,000 trades a day, and the bank's own figures
   for twelve of the netting sets on the last day.
 - The supplied figures are set beside the module's for the same netting set id only; another system's ids are not mapped to the module's.
 - A supplied id must begin `SACCR-` and a letter; an id with a digit after `SACCR-` is taken for one of the module's computed rows.

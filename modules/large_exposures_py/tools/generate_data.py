@@ -7,7 +7,7 @@
 #
 # See the LICENSE file in the root of this repository for the full terms.
 """Writes the module's synthetic test data, seeded (default seed 13): 300 counterparties (about 45 groups of connected counterparties, the rest
-alone) with about 2,400 exposures of every type, Tier 1 capital, for two quarter ends, and the ``large-exposures`` kind computed from them by the
+alone) with about 2,400 exposures of every type, Tier 1 capital, for two quarter ends (at a release cut: the last 10 business days and the two latest quarter ends, tools/sample_dates.py), and the ``large-exposures`` kind computed from them by the
 module's own engine code. The same seed gives the same bytes. The names and figures are invented; nothing here is a bank's position.
 
 On 2026-09-30: Maple Group (12 members) is 27.4 % of Tier 1 after mitigation, over its 25 % limit; Northbank AG, a G-SIB, is 18.9 % against
@@ -15,7 +15,7 @@ its tighter 20 % limit; the Province of Ontario is exempt (B-2 ¶14(f)) at 16.2 
 10.3 %. Harbour Logistics is large before mitigation only. A derivative's EAD is the SA-CCR sample's for its netting set (2026-12-18) when that
 module's data is beside this one, so the figures are the same whether or not the SA-CCR module is installed.
 
-    python modules/large_exposures_py/tools/generate_data.py [--seed 13]
+    python modules/large_exposures_py/tools/generate_data.py [--seed 13] [--cut 2027-01-05]
 """
 from __future__ import annotations
 
@@ -33,10 +33,12 @@ from large_exposures import engines, maths, report  # noqa: E402
 from large_exposures.params import Rules  # noqa: E402
 from large_exposures.records import counterparty_of, exposure_of  # noqa: E402
 from large_exposures.schema import OUTPUTS  # noqa: E402
+sys.path.insert(0, str(MODULE.parents[1] / "tools"))
+import sample_dates  # noqa: E402
 
 DOMAIN = "large_exposures_py"
 DAYS = {"2026-06-30": (9_620_000_000.0, 0.93), "2026-09-30": (9_850_000_000.0, 1.0)}
-SACCR = MODULE.parent / "sa_ccr_py" / "data" / "testdata" / "sa_ccr_py" / "saccr-ead" / "saccr-ead.2026-12-18.jsonl.gz"
+SACCR = MODULE.parent / "sa_ccr_py" / "data" / "testdata" / "sa_ccr_py" / "saccr-ead"          # its newest date's figures are read
 SOURCE = "large_exposures_py synthetic sample (seed {seed})"
 CCF = ["COMMITMENT", "COMMITMENT", "COMMITMENT_UCC", "TRADE_LC", "TRANSACTION_CONTINGENT", "DIRECT_CREDIT_SUBSTITUTE", "NIF_RUF", "FORWARD_PURCHASE"]
 WORDS = ["Aspen", "Birch", "Cedar", "Dogwood", "Elm", "Fir", "Ginkgo", "Hazel", "Iris", "Juniper", "Kestrel", "Larch", "Magnolia", "Nettle", "Oak",
@@ -64,10 +66,11 @@ def lei(rnd: random.Random, stem: str) -> str:
 
 
 def saccr_sets() -> dict[str, list[tuple[str, float]]]:
-    """The SA-CCR sample's netting sets by counterparty, with their EAD of 2026-12-18 (empty when that module's data is not beside this one)."""
+    """The SA-CCR sample's netting sets by counterparty, with their EAD of its newest date (empty when that module's data is not beside this one)."""
     out: dict[str, list] = {}
-    if SACCR.is_file():
-        with gzip.open(SACCR, "rt", encoding="utf-8") as f:
+    files = sorted(SACCR.glob("saccr-ead.*.jsonl.gz"))
+    if files:
+        with gzip.open(files[-1], "rt", encoding="utf-8") as f:
             for line in f:
                 r = json.loads(line)
                 if r.get("LEVEL") == "NETTING_SET":
@@ -133,7 +136,7 @@ TARGETS = {"CP-001": 1_210_500_000.0, "CP-002": 644_200_000.0, "CP-003": 402_800
 MAPLE_REST = 441_400_000.0                                   # CP-004 to CP-012 together
 
 
-def exposures(rnd: random.Random, cps: list[dict], day: str, scale: float, sets: dict) -> list[dict]:
+def exposures(rnd: random.Random, cps: list[dict], day: str, tier1: float, scale: float, sets: dict) -> list[dict]:
     rules = Rules.load()
     ids = {c["COUNTERPARTY_ID"]: c for c in cps}
     targets = dict(TARGETS)
@@ -184,8 +187,8 @@ def exposures(rnd: random.Random, cps: list[dict], day: str, scale: float, sets:
                 raise SystemExit(f"{cid}: the designed rows already exceed its target by {-bal:,.0f}")
             row(cid, "ON_BALANCE", AMOUNT=round(bal, 2))
             continue
-        base = rnd.lognormvariate(-6.2, 0.9) * DAYS[day][0] * scale
-        base = min(base, 0.022 * DAYS[day][0])
+        base = rnd.lognormvariate(-6.2, 0.9) * tier1 * scale
+        base = min(base, 0.022 * tier1)
         for _ in range(rnd.randint(4, 11)):
             etype = rnd.choices(["ON_BALANCE", "OFF_BALANCE", "SFT", "TRADING", "STRUCTURE"], [50, 25, 10, 10, 3])[0]
             amount = round(base * rnd.uniform(0.05, 0.4), 2)
@@ -212,7 +215,15 @@ def exposures(rnd: random.Random, cps: list[dict], day: str, scale: float, sets:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--seed", type=int, default=13)
+    ap.add_argument("--cut", help="the release date: the last 10 business days ending at it and the two latest quarter ends (also DRISHTI_CUT_DATE)")
     a = ap.parse_args(argv)
+    cut = sample_dates.cut_date(a.cut)
+    days = {d: d for d in DAYS}                                        # date to label (tools/sample_dates.py)
+    if cut:
+        older, newer = DAYS
+        quarters = sample_dates.quarter_ends(cut)
+        days = {d: newer for d in sample_dates.business_days(cut)}     # every day of the window holds the current book
+        days.update({quarters[0]: older, quarters[1]: newer})
     out = MODULE / "data" / "testdata" / DOMAIN
     shutil.rmtree(out, ignore_errors=True)
     src = SOURCE.format(seed=a.seed)
@@ -220,11 +231,12 @@ def main(argv=None) -> int:
     cps = counterparties(rnd)
     sets = saccr_sets()
     rules = Rules.load()
-    for day, (tier1, scale) in DAYS.items():
+    for day, label in sorted(days.items()):
+        tier1, scale = DAYS[label]
         stamp = {"business_date": day, "source": src}
         cp_rows = [{**{k: v for k, v in c.items() if v is not None}, **stamp} for c in cps]
         x_rows = [{**{k: v for k, v in x.items() if v is not None}, **stamp, "REPORTING_CCY": "CAD"}
-                  for x in exposures(random.Random(f"{a.seed}-{day}"), cps, day, scale, sets)]
+                  for x in exposures(random.Random(f"{a.seed}-{label}"), cps, day, tier1, scale, sets)]
         cap = [{"CAPITAL_ID": "T1-BANK", "TIER1": tier1, "INSTITUTION_TYPE": "DSIB", "ENTITY_NAME": "Drishti Bank", "REPORTING_CCY": "CAD", **stamp}]
         for kind, rows in (("le-counterparties", cp_rows), ("le-exposures", x_rows), ("le-capital", cap)):
             write_jsonl(out / kind / f"{kind}.{day}.jsonl.gz", rows)

@@ -24,6 +24,8 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 MODULE = HERE.parent
+sys.path.insert(0, str(MODULE.parents[1] / "tools"))
+import sample_dates  # noqa: E402
 sys.path.insert(0, str(MODULE / "python"))
 from large_exposures import cli, engines, maths, playground, report  # noqa: E402
 from large_exposures.params import Rules  # noqa: E402
@@ -42,9 +44,10 @@ def load_tool(name: str, path: Path):
 refresh_engines = load_tool("large_exposures_py_refresh_engines", MODULE / "tools" / "refresh_engines.py")
 PACK = MODULE / "packs" / "large_exposures_py"
 DATA = MODULE / "data" / "testdata" / "large_exposures_py"
-SACCR = MODULE.parent / "sa_ccr_py" / "data" / "testdata" / "sa_ccr_py" / "saccr-ead" / "saccr-ead.2026-12-18.jsonl.gz"
+SACCR = sorted((MODULE.parent / "sa_ccr_py" / "data" / "testdata" / "sa_ccr_py" / "saccr-ead").glob("*.jsonl.gz"))[-1]
 RULES = Rules.load()
-DAYS = ("2026-06-30", "2026-09-30")
+DAYS = tuple(sample_dates.written(MODULE))
+QUARTER = sample_dates.latest_quarter_end(MODULE)
 INPUTS = ("le-counterparties", "le-exposures", "le-capital")
 
 
@@ -52,7 +55,7 @@ def contract(kind):
     return yaml.safe_load((PACK / "contracts" / f"{kind}.contract.yaml").read_text(encoding="utf-8"))
 
 
-def rows(kind, day="2026-09-30"):
+def rows(kind, day=QUARTER):
     return [json.loads(x) for x in gzip.open(DATA / kind / f"{kind}.{day}.jsonl.gz", "rt")]
 
 
@@ -81,7 +84,7 @@ def Inputs(tmp_path, tables):
 def lake(tmp_path, saccr=False):
     tables = {k: [r for d in DAYS for r in rows(k, d)] for k in INPUTS}
     if saccr:
-        tables["saccr-ead"] = [{**json.loads(x), "business_date": "2026-09-30"} for x in gzip.open(SACCR, "rt")]   # the SA-CCR sample, dated the quarter end
+        tables["saccr-ead"] = [{**json.loads(x), "business_date": QUARTER} for x in gzip.open(SACCR, "rt")]   # the SA-CCR sample, dated the quarter end
     return Inputs(tmp_path, tables)
 
 
@@ -142,7 +145,7 @@ def test_the_sa_ccr_input_gives_the_same_figures_and_says_so(tmp_path):
     withs = engines.LargeExposures().compute(Req("large-exposures"), lake(tmp2, saccr=True)).tables["large-exposures"].to_pylist()
     assert [r["NET"] for r in plain] == pytest.approx([r["NET"] for r in withs])
     ex = engines.LargeExposures().compute(Req("le-explain", entity="GRP-CP-001"), lake(tmp2, saccr=True)).tables["le-explain"].to_pylist()
-    assert "sa-ccr engine's EAD (2026-09-30)" in next(r for r in ex if r["LABEL"] == "Gross exposure")["NOTE"]
+    assert f"sa-ccr engine's EAD ({QUARTER})" in next(r for r in ex if r["LABEL"] == "Gross exposure")["NOTE"]
     ex = engines.LargeExposures().compute(Req("le-explain", entity="GRP-CP-001"), lake(tmp_path)).tables["le-explain"].to_pylist()
     assert "the SA-CCR module is not installed" in next(r for r in ex if r["LABEL"] == "Gross exposure")["NOTE"]
 
@@ -207,17 +210,17 @@ def test_the_sample_data_is_what_the_generator_writes(tmp_path):
     generate_data = load_tool("large_exposures_py_generate_data", MODULE / "tools" / "generate_data.py")
     for kind in INPUTS + ("large-exposures",):
         assert sorted(p.name for p in (DATA / kind).glob("*.jsonl.gz")) == [f"{kind}.{d}.jsonl.gz" for d in DAYS]
-    cap, cps, xs = engines.book_of(rows("le-counterparties"), rows("le-exposures"), rows("le-capital"), "2026-09-30")
+    cap, cps, xs = engines.book_of(rows("le-counterparties"), rows("le-exposures"), rows("le-capital"), QUARTER)
     run = maths.run(cap, cps, xs, RULES)
     src = rows("large-exposures")[0]["source"]
-    assert report.kind_rows(run, "2026-09-30", RULES, src, OUTPUTS["large-exposures"]) == rows("large-exposures")
+    assert report.kind_rows(run, QUARTER, RULES, src, OUTPUTS["large-exposures"]) == rows("large-exposures")
     assert 200 <= len(cps) <= 500 and 2000 <= len(xs) <= 10_000 and len([g for g in run.entities if g.kind == "GROUP"]) >= 30
     assert generate_data.SOURCE.format(seed=13) == rows("le-exposures")[0]["source"]
     assert {x.etype for x in xs} == set(RULES.exposure_types())
 
 
 def test_the_command_line_reads_the_same_figures(tmp_path, capsys):
-    assert cli.main(["run", "--date", "2026-09-30", "--data", str(DATA)]) == 0
+    assert cli.main(["run", "--date", QUARTER, "--data", str(DATA)]) == 0
     out = capsys.readouterr().out
     assert "Maple Group Holdings Inc." in out and "27.40 %  OVER LIMIT" in out
     assert cli.main(["explain", "GRP-CP-001", "--data", str(DATA)]) == 0 and "[B-2 ¶7.2.2" in capsys.readouterr().out
