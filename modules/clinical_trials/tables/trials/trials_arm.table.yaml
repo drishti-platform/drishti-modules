@@ -15,6 +15,7 @@ description: The arm kind (sensitive columns left out).
 tags: [clinical_trials]
 from:
   kind: arm
+rows: open
 columns:
   ARM_ID:
     path: $.ARM_ID

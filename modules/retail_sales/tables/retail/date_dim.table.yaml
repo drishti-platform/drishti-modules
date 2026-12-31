@@ -22,6 +22,7 @@ from:
   kind: retail-calendar
 keys:
 - CAL_DATE
+rows: open
 columns:
   CAL_DATE:
     path: $.CAL_DATE

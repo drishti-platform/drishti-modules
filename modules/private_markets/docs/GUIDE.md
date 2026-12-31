@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/pmarkets
 **Command line:**
 
 ```
-python tools/drishti.py module add private_markets-0.1.1.dmod --reason "add private_markets"
+python tools/drishti.py module add private_markets-0.1.2.dmod --reason "add private_markets"
 python tools/drishti.py module list
 ```
 

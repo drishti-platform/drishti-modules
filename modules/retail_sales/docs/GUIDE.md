@@ -28,7 +28,7 @@ Python for the data tools is the install's own interpreter with the Drishti Lake
 **UI:** Admin, Modules, Available, `retail_sales`, Install (`geography` is installed with it). **CLI:**
 
 ```
-python tools/drishti.py module add retail_sales-0.1.0.dmod --reason "add retail_sales"
+python tools/drishti.py module add retail_sales-0.1.1.dmod --reason "add retail_sales"
 python tools/drishti.py module list
 ```
 
@@ -129,7 +129,7 @@ GET /api/v1/retail_sales/surface     {words, cli, functions, api}
 Everything else is the framework's generic API: `GET /api/v1/search?q=RSAL where STORE_ID == 'RSTO-0002'`,
 `GET /api/v1/entities/store/RSTO-0002/raw`, `GET /api/v1/bi/models`.
 
-**GenUI and MCP.** No tools in 0.1.0 (planned).
+**GenUI and MCP.** No tools in 0.1.1 (planned).
 
 <!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 

@@ -29,7 +29,7 @@ AUTHORITY text R Who publishes it (invented in the sample)
 JURISDICTION code R Country or bloc of the authority
 PUBLISHED_ON date R Date of this version
 VERSION text R The authority's version label
-""", dated="dated snapshot", enums={"LIST_TYPE": ["SANCTIONS", "PEP", "ADVERSE_MEDIA", "INTERNAL"]}, see=["watchlist-entry"], bi=["LIST_TYPE", "AUTHORITY", "JURISDICTION"], retention=40),
+""", dated="dated snapshot", enums={"LIST_TYPE": ["SANCTIONS", "PEP", "ADVERSE_MEDIA", "INTERNAL"]}, see=["watchlist-entry"], bi=["LIST_TYPE", "AUTHORITY", "JURISDICTION"], retention=40, rows_open=True),
     "watchlist-entry": K("WLENT", "List entry", "One listed person, entity, vessel or aircraft with its programme and status.", "ENTRY_ID", "WLE", """
 ENTRY_ID id R Entry id: WLE- and a number
 LIST_ID id R The list it belongs to
@@ -101,7 +101,7 @@ EXTRA = {
 }
 
 S = {
-    "version": "0.1.1", "changes": [("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
+    "version": "0.1.2", "changes": [("0.1.2", 'Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). Its table of published watch lists declares `rows: open`, so a person a row rule limits on the kind still sees it; entries, aliases and identifiers stay closed to them.'), ("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
     "id": "watchlists", "domain": "watchlists", "code": "WLS", "title": "Watch lists", "menu": "watchlists", "icon": "list-check", "fincrime": True, "personal": False,
     "about": "Sanctions, politically-exposed-person and internal watch lists as data, joined to parties by supplied identifier; keyed matching only, no fuzzy matching",
     "intro": "Sanctions, PEP and internal watch lists as data: the lists, their entries, identifiers and aliases, and a 'listed?' answer for parties. "

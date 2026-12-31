@@ -24,7 +24,7 @@ SRC_NE = "public data: Natural Earth (public domain) and GeoNames (CC BY 4.0), p
 SRC_GN = "public data: GeoNames (CC BY 4.0), pulled by tools/refresh_geonames.py"
 
 S = {
-    "id": "geography", "domain": "geography", "version": "0.1.1", "code": "GEO", "category": "Geography",
+    "id": "geography", "domain": "geography", "version": "0.1.2", "code": "GEO", "category": "Geography",
     "title": "Geography", "word": "GEO", "menu": "geography", "icon": "globe",
     "about": "Countries, admin-1 regions, cities, postal areas and time zones: the join keys of every map",
     "home_about": "The reference data by table: freshness, loads and what needs you",
@@ -136,10 +136,10 @@ S = {
     },
     "bi": {"tables": [
         {"name": "geography_countries", "title": "Geography: countries", "description": "Countries with region, population and area.", "kind": "country",
-         "columns": [("NAME", "string", None), ("COUNTRY_ISO2", "string", None), ("COUNTRY_ISO3", "string", None), ("REGION", "string", None), ("SUBREGION", "string", None),
+         "rows": "open", "columns": [("NAME", "string", None), ("COUNTRY_ISO2", "string", None), ("COUNTRY_ISO3", "string", None), ("REGION", "string", None), ("SUBREGION", "string", None),
                      ("CAPITAL", "string", None), ("CURRENCY_CODE", "string", None), ("POPULATION", "decimal", "amount0"), ("AREA_KM2", "decimal", "amount0")]},
         {"name": "geography_cities", "title": "Geography: cities", "description": "Cities with country, region and population.", "kind": "city",
-         "columns": [("NAME", "string", None), ("COUNTRY_ISO2", "string", None), ("ADMIN1_ISO", "string", None), ("FEATURE_CODE", "string", None),
+         "rows": "open", "columns": [("NAME", "string", None), ("COUNTRY_ISO2", "string", None), ("ADMIN1_ISO", "string", None), ("FEATURE_CODE", "string", None),
                      ("TIME_ZONE", "string", None), ("POPULATION", "decimal", "amount0")]}],
         "models": [
             {"name": "geography-countries", "title": "Places by country", "description": "Countries by region: count, population and area, as published.",

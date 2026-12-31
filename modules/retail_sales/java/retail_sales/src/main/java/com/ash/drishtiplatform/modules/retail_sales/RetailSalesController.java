@@ -31,7 +31,7 @@ public class RetailSalesController {
     public Map<String, Object> about() {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("id", RetailSalesModule.ID);
-        m.put("version", "0.1.0");
+        m.put("version", "0.1.1");
         m.put("landing", "home:retail_sales");
         m.put("kinds", KINDS);
         m.put("status", "built: kinds, contracts, BI model, lens, home, commands; planned: see the README");

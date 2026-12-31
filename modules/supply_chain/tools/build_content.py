@@ -390,7 +390,7 @@ home:
     'module.yaml': '''# The supply_chain module's manifest (docs/GUIDE.md): content (packs, lenses, homes, BI, console parts) and a thin Java entry; no server logic.
 format: 1
 id: supply_chain
-version: 0.1.1
+version: 0.1.2
 title: Supply chain
 about: "Orders, shipments, stock, suppliers, items and network nodes, with on-time-in-full worked out as plain aggregation of supplied dates and quantities"
 domain: supply_chain
@@ -979,7 +979,7 @@ fields:
     'packs/supply_chain/pack.yaml': '''# Supply chain pack of the supply_chain module: Orders, shipments, stock, suppliers, items and network nodes, with on-time-in-full worked out as plain aggregation of supplied dates and quantities.
 pack: supply_chain
 domain: supply_chain
-version: 0.1.1
+version: 0.1.2
 code: SCH
 title: Supply chain
 description: "Orders, shipments, stock, suppliers, items and network nodes, with on-time-in-full worked out as plain aggregation of supplied dates and quantities"

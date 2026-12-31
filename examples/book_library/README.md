@@ -19,7 +19,7 @@ summary: "Books and loans of a small lending library: what is on the shelf, what
 
 Books and loans of a lending library, as the library's own system supplies them. A teaching module: it shows how a Drishti module is made, packed, checked and deployed. **Drishti adds up and compares; it does not decide anything.** A late fee is as supplied, never calculated here.
 
-> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**.
+> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**. The domain panels and the maps or charts of the lens are **planned**.
 
 ## What it is
 

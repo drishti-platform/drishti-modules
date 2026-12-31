@@ -9,7 +9,7 @@
 
 format: 1
 id: treasury_liquidity
-version: "0.1.1"
+version: "0.1.2"
 title: Treasury and liquidity
 about: "Cash positions, flows, funding, the liquidity ladder, HQLA and LCR/NSFR inputs as supplied"
 domain: treasury

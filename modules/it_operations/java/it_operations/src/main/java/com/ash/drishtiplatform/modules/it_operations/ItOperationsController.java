@@ -31,7 +31,7 @@ public class ItOperationsController {
     public Map<String, Object> about() {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("id", ItOperationsModule.ID);
-        m.put("version", "0.1.0");
+        m.put("version", "0.1.1");
         m.put("landing", "home:it_operations");
         m.put("kinds", KINDS);
         m.put("status", "built: kinds, contracts, BI model, lens, home, commands; planned: see the README");

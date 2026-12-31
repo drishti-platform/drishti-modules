@@ -15,6 +15,7 @@ description: Daily price profile by hub.
 tags: [energy_analytics_py]
 from:
   kind: price-profile
+rows: open
 columns:
   HUB_ID:
     path: $.HUB_ID

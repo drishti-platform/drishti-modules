@@ -9,7 +9,7 @@
 
 pack: public_health
 domain: phealth
-version: "0.1.1"
+version: "0.1.2"
 code: PHLT
 title: Public health
 description: "Public indicators (WHO and CDC style open data), disease surveillance counts and vaccination coverage, joined to geography"

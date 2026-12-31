@@ -15,6 +15,7 @@ description: "Book: A title the library holds, with its author, genre and number
 tags: [book_library]
 from:
   kind: book
+rows: open
 columns:
   GENRE:
     path: $.GENRE

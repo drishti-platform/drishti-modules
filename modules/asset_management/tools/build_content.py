@@ -28,7 +28,7 @@ NAME text R Index name (invented in the sample)
 PROVIDER text R The index provider
 ASSET_CLASS code R EQUITY, FIXED_INCOME or MONEY_MARKET
 CURRENCY code R ISO 4217 currency
-""", dated="dated snapshot", enums={"ASSET_CLASS": ["EQUITY", "FIXED_INCOME", "MONEY_MARKET"]}, see=["am-benchmark-constituent", "am-fund"], bi=["ASSET_CLASS", "CURRENCY"], retention=40),
+""", dated="dated snapshot", enums={"ASSET_CLASS": ["EQUITY", "FIXED_INCOME", "MONEY_MARKET"]}, see=["am-benchmark-constituent", "am-fund"], bi=["ASSET_CLASS", "CURRENCY"], retention=40, rows_open=True),
     "am-fund": K("AMGFD", "Fund", "A fund or mandate with its strategy, base currency, domicile, benchmark and manager.", "FUND_ID", "AFD", """
 FUND_ID id R Fund id: AFD- and a number
 NAME text R Fund name (invented in the sample)
@@ -61,7 +61,7 @@ BENCHMARK_ID id R The benchmark
 AS_OF_DATE date R The business date
 SECURITY_ID text R The security's identifier
 WEIGHT_PCT amount R Weight in percent as supplied
-""", links={"BENCHMARK_ID": "am-benchmark"}, ranges={"WEIGHT_PCT": (0, 100)}, name="SECURITY_ID", see=["am-benchmark"], bi=["BENCHMARK_ID", "WEIGHT_PCT"]),
+""", links={"BENCHMARK_ID": "am-benchmark"}, ranges={"WEIGHT_PCT": (0, 100)}, name="SECURITY_ID", see=["am-benchmark"], bi=["BENCHMARK_ID", "WEIGHT_PCT"], rows_open=True),
     "am-exposure": K("AMGEX", "Exposure breakdown", "A fund's weight by sector, country, asset class or currency, as the reporting system supplied it.", "EXPOSURE_ID", "AEX", """
 EXPOSURE_ID id R Exposure id: AEX- and a number
 FUND_ID id R The fund
@@ -102,7 +102,7 @@ SOURCE_SYSTEM text R The performance system that supplied it
 }
 
 S = {
-    "version": "0.1.1", "changes": [("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
+    "version": "0.1.2", "changes": [("0.1.2", 'Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). Its public reference tables declare `rows: open`, so a person a row rule limits on the kind still sees them.'), ("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
     "id": "asset_management", "domain": "assets", "code": "AMG", "title": "Asset management", "menu": "assets", "icon": "pie-chart",     "about": "Funds, benchmarks, holdings, exposure breakdowns, look-through, NAV and performance as supplied",
     "intro": "Funds and benchmarks, their holdings and constituents, exposure breakdowns by sector, country and asset class, look-through from funds that hold funds, NAV and performance. "
              "**The module does not price, calculate performance or compute NAV.** Market values, NAVs and returns are as fund accounting, the index provider and the performance system supplied them.",

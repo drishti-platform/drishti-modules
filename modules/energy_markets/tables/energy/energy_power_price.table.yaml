@@ -15,6 +15,7 @@ description: Hourly power prices by hub.
 tags: [energy_markets]
 from:
   kind: power-price
+rows: open
 columns:
   HUB_ID:
     path: $.HUB_ID

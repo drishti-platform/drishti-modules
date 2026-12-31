@@ -722,9 +722,9 @@ SPEC = {"id": "it_operations", "files": {
            'placeholder': "SVC SVC-PAYMENTS, INC where STATE == 'open', SLOR where SLO_ID == 'SLO-PAYMENTS-AVAIL' …  then <GO>"},
  'home': {'home': 'it_operations', 'sections': {'stats': 'off', 'grammar': 'off', 'pipeline': 'off', 'capabilities': 'off', 'views': 'off'}},
  'quality': {'stale-days': 2}}, 109),
-    'module.yaml': Dump("# The it_operations module's manifest (docs/architecture/KERNEL_AND_MODULES.md section 3.3 of the framework). Version 0.1.0 is the first build; see README.md for what is built and what is planned.\n", {'format': 1,
+    'module.yaml': Dump("# The it_operations module's manifest (docs/architecture/KERNEL_AND_MODULES.md section 3.3 of the framework). Version 0.1.1 is the first build; see README.md for what is built and what is planned.\n", {'format': 1,
  'id': 'it_operations',
- 'version': '0.1.0',
+ 'version': '0.1.1',
  'title': 'IT operations',
  'about': "Services, hosts, metrics, incidents, changes, service levels, cloud cost and the capacity of an install, with a Drishti cluster's own metrics as the first "
           'source. It shows what monitoring, ticketing and billing systems supply; it monitors and forecasts nothing itself.',
@@ -1273,7 +1273,7 @@ SPEC = {"id": "it_operations", "files": {
  'review': ["Built from the module's DATA_GUIDE; check each field against the first real export before release."]}, 112, ((('key',), ('validation', 1, 'key')),)),
     'packs/it_operations/pack.yaml': Dump("# IT operations pack of the it_operations module (docs/DATA_GUIDE.md): kinds, mnemonics, the delta connector over the module's lake, and the lake tables it recommends.\n", {'pack': 'it_operations',
  'domain': 'ops',
- 'version': '0.1.0',
+ 'version': '0.1.1',
  'code': 'OPS',
  'title': 'IT operations',
  'description': "Services, hosts, metrics, incidents, changes, service levels, cloud cost and the capacity of an install, with a Drishti cluster's own metrics as the "

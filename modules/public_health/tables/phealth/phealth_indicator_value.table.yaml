@@ -15,6 +15,7 @@ description: The indicator-value kind (sensitive columns left out).
 tags: [public_health]
 from:
   kind: indicator-value
+rows: open
 columns:
   VALUE_ID:
     path: $.VALUE_ID

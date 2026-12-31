@@ -335,7 +335,7 @@ def bi(S: dict) -> dict[str, str]:
         cols = {c: {"path": f"$.{c}", "type": ty, **({"format": fm} if fm else {})} for c, ty, fm in t["columns"]}
         out[f"{t['name']}.table.yaml"] = HEADER + dump({"rachana": 3, "table": f"bi.{t['name']}", "version": "1.0.0", "title": t["title"],
                                                          "description": t["description"], "tags": [S["id"]],
-                                                         "from": {"kind": t["kind"]}, "columns": cols,
+                                                         "from": {"kind": t["kind"]}, **({"rows": t["rows"]} if t.get("rows") else {}), "columns": cols,
                                                          "refresh": {"on-load": True}, "materialize": "on-load"})
     for m in S["bi"]["models"]:
         out[f"{m['name']}.model.yaml"] = HEADER + dump({"rachana": 3, "model": m["name"], "version": "1.0.0", "title": m["title"],

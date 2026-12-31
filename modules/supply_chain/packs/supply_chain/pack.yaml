@@ -10,7 +10,7 @@
 # Supply chain pack of the supply_chain module: Orders, shipments, stock, suppliers, items and network nodes, with on-time-in-full worked out as plain aggregation of supplied dates and quantities.
 pack: supply_chain
 domain: supply_chain
-version: 0.1.1
+version: 0.1.2
 code: SCH
 title: Supply chain
 description: "Orders, shipments, stock, suppliers, items and network nodes, with on-time-in-full worked out as plain aggregation of supplied dates and quantities"

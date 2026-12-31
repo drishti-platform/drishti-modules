@@ -9,7 +9,7 @@
 
 format: 1
 id: fcu
-version: "0.1.1"
+version: "0.1.2"
 title: Financial crime unit
 about: "Investigations, subjects, evidence, link analysis, decisions and regulator reporting of a financial crime unit"
 domain: fcu

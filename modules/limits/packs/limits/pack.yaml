@@ -9,7 +9,7 @@
 
 pack: limits
 domain: limits
-version: "0.1.1"
+version: "0.1.2"
 code: LMT
 title: Limits
 description: "A limit on any measure at any scope: utilisation, headroom and breaches, with four-eyes limit requests"

@@ -28,7 +28,7 @@ The data tools use the install's own Python with the Drishti Lake wheel on its p
 **UI:** Admin, Modules, Available, `it_operations`, Install. **CLI:**
 
 ```
-python tools/drishti.py module add it_operations-0.1.0.dmod --reason "add it_operations"
+python tools/drishti.py module add it_operations-0.1.1.dmod --reason "add it_operations"
 python tools/drishti.py module list
 ```
 
@@ -144,7 +144,7 @@ GET /api/v1/it_operations/surface     {words, cli, functions, api}
 
 Generic framework calls: `GET /api/v1/search?q=INC where STATE == 'open'`, `GET /api/v1/entities/service/SVC-PAYMENTS/raw`, `GET /api/v1/bi/models`.
 
-**GenUI and MCP.** No tools in 0.1.0 (planned).
+**GenUI and MCP.** No tools in 0.1.1 (planned).
 
 <!-- commands:begin (generated from functions.yaml by tools/functions_doc.py; do not edit by hand) -->
 

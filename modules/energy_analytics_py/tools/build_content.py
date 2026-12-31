@@ -92,7 +92,7 @@ for kd, v in K.items():
 CLI_OWN = True
 
 S = {
-    "id": "energy_analytics_py", "domain": "energy_analytics_py", "version": "0.2.1", "kernel": ">=1.1 <2.0", "code": "ENAN", "category": "Energy",
+    "id": "energy_analytics_py", "domain": "energy_analytics_py", "version": "0.2.2", "kernel": ">=1.1 <2.0", "code": "ENAN", "category": "Energy",
     "title": "Energy analytics", "menu": "energy_analytics_py", "icon": "graph-up",
     "about": "Statistics on the energy_markets tables: price profile, volatility, hub correlation, price duration, mix share, load-price fit, storage band; a module written entirely in Python",
         "home_about": "The statistics computed from the energy_markets tables: freshness by table, loads and what needs you",
@@ -119,20 +119,20 @@ S = {
     "kinds": K,
     "bi": {"tables": [
         {"name": "energy_price_profile", "title": "Energy analytics: price profile", "description": "Daily price profile by hub.", "kind": "price-profile",
-         "columns": [("HUB_ID", "string", None), ("DELIVERY_DATE", "date", None), ("PRICE_TYPE", "string", None), ("AVG_PRICE", "decimal", "price2"), ("PEAK_PRICE", "decimal", "price2"),
+         "rows": "open", "columns": [("HUB_ID", "string", None), ("DELIVERY_DATE", "date", None), ("PRICE_TYPE", "string", None), ("AVG_PRICE", "decimal", "price2"), ("PEAK_PRICE", "decimal", "price2"),
                      ("OFFPEAK_PRICE", "decimal", "price2"), ("HOURS_ABOVE", "integer", None)]},
         {"name": "energy_price_volatility", "title": "Energy analytics: price volatility", "description": "Rolling volatility by hub.", "kind": "price-volatility",
-         "columns": [("HUB_ID", "string", None), ("PRICE_TYPE", "string", None), ("OBSERVATIONS", "integer", None), ("VOLATILITY", "decimal", "price2")]},
+         "rows": "open", "columns": [("HUB_ID", "string", None), ("PRICE_TYPE", "string", None), ("OBSERVATIONS", "integer", None), ("VOLATILITY", "decimal", "price2")]},
         {"name": "energy_hub_correlation", "title": "Energy analytics: hub correlation", "description": "Pairwise correlation of daily prices.", "kind": "hub-correlation",
-         "columns": [("HUB_A", "string", None), ("HUB_B", "string", None), ("PRICE_TYPE", "string", None), ("OBSERVATIONS", "integer", None), ("CORRELATION", "decimal", "price2")]},
+         "rows": "open", "columns": [("HUB_A", "string", None), ("HUB_B", "string", None), ("PRICE_TYPE", "string", None), ("OBSERVATIONS", "integer", None), ("CORRELATION", "decimal", "price2")]},
         {"name": "energy_price_duration", "title": "Energy analytics: price duration", "description": "Price duration curve by hub and month.", "kind": "price-duration",
-         "columns": [("HUB_ID", "string", None), ("MONTH", "string", None), ("PERCENTILE", "integer", None), ("EXCEEDED_PCT", "decimal", "amount0"), ("PRICE", "decimal", "price2")]},
+         "rows": "open", "columns": [("HUB_ID", "string", None), ("MONTH", "string", None), ("PERCENTILE", "integer", None), ("EXCEEDED_PCT", "decimal", "amount0"), ("PRICE", "decimal", "price2")]},
         {"name": "energy_mix_share", "title": "Energy analytics: mix share", "description": "Generation share by area, day and fuel.", "kind": "mix-share",
-         "columns": [("AREA_ID", "string", None), ("DELIVERY_DATE", "date", None), ("FUEL", "string", None), ("SHARE_PCT", "decimal", "price2"), ("AREA_LOW_CARBON_SHARE_PCT", "decimal", "price2")]},
+         "rows": "open", "columns": [("AREA_ID", "string", None), ("DELIVERY_DATE", "date", None), ("FUEL", "string", None), ("SHARE_PCT", "decimal", "price2"), ("AREA_LOW_CARBON_SHARE_PCT", "decimal", "price2")]},
         {"name": "energy_load_price_fit", "title": "Energy analytics: load price fit", "description": "Load against price by hub and month.", "kind": "load-price-fit",
-         "columns": [("HUB_ID", "string", None), ("MONTH", "string", None), ("SLOPE", "decimal", "price2"), ("R_SQUARED", "decimal", "price2"), ("OBSERVATIONS", "integer", None)]},
+         "rows": "open", "columns": [("HUB_ID", "string", None), ("MONTH", "string", None), ("SLOPE", "decimal", "price2"), ("R_SQUARED", "decimal", "price2"), ("OBSERVATIONS", "integer", None)]},
         {"name": "energy_storage_band", "title": "Energy analytics: storage band", "description": "Gas storage against its band by region.", "kind": "storage-band",
-         "columns": [("REGION", "string", None), ("REPORT_DATE", "date", None), ("WORKING_GAS_BCF", "decimal", "amount0"), ("BAND_AVG_BCF", "decimal", "amount0"), ("VS_BAND_AVG_BCF", "decimal", "amount0"),
+         "rows": "open", "columns": [("REGION", "string", None), ("REPORT_DATE", "date", None), ("WORKING_GAS_BCF", "decimal", "amount0"), ("BAND_AVG_BCF", "decimal", "amount0"), ("VS_BAND_AVG_BCF", "decimal", "amount0"),
                      ("POSITION", "string", None)]}],
         "models": [
             {"name": "price-statistics", "title": "Price statistics", "description": "Daily price profile and rolling volatility by hub.",

@@ -15,6 +15,7 @@ description: "Catastrophe event: A named catastrophe event with its peril, date 
 tags: [cat_exposure]
 from:
   kind: cat-event
+rows: open
 columns:
   PERIL:
     path: $.PERIL

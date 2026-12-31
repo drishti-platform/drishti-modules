@@ -9,7 +9,7 @@
 
 pack: treasury_liquidity
 domain: treasury
-version: "0.1.1"
+version: "0.1.2"
 code: TLQ
 title: Treasury and liquidity
 description: "Cash positions, flows, funding, the liquidity ladder, HQLA and LCR/NSFR inputs as supplied"

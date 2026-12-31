@@ -9,7 +9,7 @@
 
 pack: sa_ccr_py
 domain: sa_ccr_py
-version: "0.1.1"
+version: "0.1.2"
 code: SACR
 title: SA-CCR
 description: "SA-CCR exposure at default per netting set under OSFI CAR Chapter 7 (replacement cost, PFE multiplier, add-ons by asset class, collateral and margin) from supplied trades; also the supervisory factor of the exposure what-if and pre-deal proxy"

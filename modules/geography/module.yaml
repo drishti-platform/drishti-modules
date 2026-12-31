@@ -9,7 +9,7 @@
 
 format: 1
 id: geography
-version: "0.1.1"
+version: "0.1.2"
 title: Geography
 about: "Countries, admin-1 regions, cities, postal areas and time zones: the join keys of every map"
 domain: geography

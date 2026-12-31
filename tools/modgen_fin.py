@@ -62,7 +62,7 @@ def F(txt: str) -> list[dict]:
 
 def K(mn: str, label: str, desc: str, key, prefix: str, fields: str, *, grain: str | None = None, enums=None, links=None, ranges=None, name=None,
       dated: str = "business_date", freq: str = "daily", due: str = "loaded daily", audit: bool = False, see=None, rules=None, retention: int = 400,
-      review=None, bi: list[str] | None = None, why: str = "", patterns=None) -> dict:
+      review=None, bi: list[str] | None = None, why: str = "", patterns=None, rows_open: bool = False) -> dict:
     """One kind: the DATA_GUIDE fields plus everything modgen reads (strip, form and promote are derived from the fields)."""
     fl = F(fields)
     key = [key] if isinstance(key, str) else list(key)
@@ -79,7 +79,7 @@ def K(mn: str, label: str, desc: str, key, prefix: str, fields: str, *, grain: s
             "grain": grain or f"One row per {label.lower()} per business date, keyed by {', '.join(key)}.", "source": FIN_SOURCE, "dated_by": "business_date",
             "frequency": freq, "due": due, "example_id": None, "example_text": None, "strip": strip, "promote": promote, "form": form, "badge": None,
             "see_also": see or [], "patterns": {idf: f"^{prefix}-", **(patterns or {})}, "enums": enums or {}, "links": links or {}, "ranges": ranges or {}, "examples": {},
-            "review": review or [], "retention": retention, "fields": fl, "audit": audit, "rules": rules or [], "bi": bi, "why": why, "dated": dated,
+            "review": review or [], "retention": retention, "fields": fl, "audit": audit, "rules": rules or [], "bi": bi, "rows_open": rows_open, "why": why, "dated": dated,
             "sensitive": {f["name"]: f["mask"] for f in fl if f["mask"]}}
 
 
@@ -383,7 +383,8 @@ def defaults(S: dict) -> dict:
             if Kd.get("bi"):
                 ft = {f["name"]: f["type"].split("(")[0] for f in Kd["fields"]}
                 tabs.append({"name": f"{dom}_{k.replace('-', '_')}", "title": f"{S['title']}: {Kd['label']}", "description": f"{Kd['label']}: {Kd['description']}", "kind": k,
-                             "columns": [(c, BI_TYPES[ft[c]], "amount0" if ft[c] == "amount" else None) for c in Kd["bi"]]})
+                             "columns": [(c, BI_TYPES[ft[c]], "amount0" if ft[c] == "amount" else None) for c in Kd["bi"]],
+                             **({"rows": "open"} if Kd["rows_open"] else {})})
         S["bi"] = {"tables": tabs, "models": S["models"]}
     return S
 

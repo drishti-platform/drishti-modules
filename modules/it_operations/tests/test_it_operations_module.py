@@ -52,7 +52,7 @@ def test_every_yaml_parses():
 
 def test_manifest_matches_files():
     m = load("module.yaml")
-    assert m["id"] == "it_operations" and m["version"] == "0.1.0"
+    assert m["id"] == "it_operations" and m["version"] == "0.1.1"
     assert m["landing"] == "home:it_operations"
     assert set(m["provides"]["kinds"]["it_operations"]) == set(KINDS)
     words = set(m["functions"])

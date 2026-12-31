@@ -2,7 +2,7 @@
 module: sa_cva_py
 title: SA-CVA sample
 domain: sa_cva_py
-version: 0.2.1
+version: 0.2.2
 summary: "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 8, written entirely in Python and the template for new ones"
 ---
 <!--
@@ -22,7 +22,7 @@ summary: "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 
 conformance checks on the first run. The data is synthetic and the module is not advice; a bank's own sensitivities, exposure model and OSFI approval are what a
 real figure needs. The module id is `sa_cva_py` (the `-py` suffix marks a pure-Python module); the Python package is `sa_cva`.
 
-> **Status: SAMPLE, version `0.2.1`.** Built: the maths (standard library only), the parameter table with an OSFI paragraph on every value, two engines, four kinds with
+> **Status: SAMPLE, version `0.2.2`.** Built: the maths (standard library only), the parameter table with an OSFI paragraph on every value, two engines, four kinds with
 > contracts and Sutras, the SA-CVA Playground, the seeded sample data, the command line and the engine kit run. The module has no Java: on a server its two engines are named in
 > `module.yaml` (`engines.python`) and hosted from the package, and they read `cva-sensitivities` and `cva-exposures` from the module's lake.
 > The engines read their inputs through the worker SDK's `inputs.columns(..)`; a hot date is read in place when the caller sees every row and field.
@@ -53,7 +53,7 @@ the worker (the tests, the command line) the module falls back to plain stand-in
 **No Java, no pom, no Maven step.** `module.yaml` names each engine with its class (`engines: {python: [{id: sa-cva-sacva, entry: "sa_cva.engines:SaCva"}, {id: sa-cva-bacva, entry: "sa_cva.engines:BaCva"}]}`);
 the package `sa_cva` carries the parameter file and the Playground's demo book. `python modules/sa_cva_py/tools/refresh_engines.py` writes each engine's descriptor
 (`engines/descriptors/<id>.engine.yaml`) and settings (`engines/<id>.yaml`) from the package and the contracts (`--check` fails when it is stale).
-`java -jar lib/drishti-server-*-exec.jar module pack modules/sa_cva_py --out dist` packs it, and `module kit dist/sa_cva_py-0.2.1.dmod --cases modules/sa_cva_py/tests/kit`
+`java -jar lib/drishti-server-*-exec.jar module pack modules/sa_cva_py --out dist` packs it, and `module kit dist/sa_cva_py-0.2.2.dmod --cases modules/sa_cva_py/tests/kit`
 runs the engine kit on the package over a real worker. The module needs a server whose kernel API is 1.2 or later (`kernel: ">=1.2 <2.0"`). Install on a server: the `.dmod` alone (`java -jar lib/drishti-server-*-exec.jar module install <folder of the .dmod> --into <modules folder>`, then a
 restart; on an application, also its id in the distribution's `modules:`). The package carries the Python package and each engine's descriptor and settings (`engines/<id>.yaml`), so
 nothing goes to `lib/engines` and no site file is needed; a site that wants other settings puts its own `config/engines/sa-cva-sacva.yaml` or
@@ -100,5 +100,6 @@ a public guideline, each cited by paragraph in `python/sa_cva/sacva-parameters.y
 
 | Version | What changed |
 |---|---|
+| 0.2.2 | Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The playground declares the measures it explains. A release holds the sample data for its last 10 business days. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). The tutorial carries its Help details: track, minutes, level and what it needs. |
 | 0.2.1 | The Home opens from the module menu and the landing links: its watch-list area is named `watch`, no longer the status row the page draws itself, which made the Home refuse to open. The module loads beside other modules again: `BACVA` no longer links `COUNTERPARTY_ID` to the exposures (a field another module also links); and the command line works when the module is installed as a package (`build` and `verify` read its data out of the `.dmod` and stop with an error when no data file is found), `build` passes the `--settings` it was given on to the loader, lays each table out as the pack declares (promoted columns) and stops on the loader's first non-zero exit code. |
 | 0.2.0 | Engines named in `module.yaml` and written in Python only: no Java, no pom. |

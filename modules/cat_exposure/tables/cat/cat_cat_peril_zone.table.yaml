@@ -15,6 +15,7 @@ description: "Peril zone: A zone of one peril with the hazard class the hazard-d
 tags: [cat_exposure]
 from:
   kind: cat-peril-zone
+rows: open
 columns:
   PERIL:
     path: $.PERIL

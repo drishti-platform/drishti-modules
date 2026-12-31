@@ -2,7 +2,7 @@
 module: workforce
 title: Workforce
 domain: workforce
-version: 0.1.1
+version: 0.1.2
 summary: "Headcount, organisation, joiners and leavers, absence and pay bands as aggregations of supplied counts; synthetic data only, no personal details"
 ---
 <!--
@@ -96,5 +96,6 @@ The framework reads `landing:` and checks it (conformance C17).
 
 | Version | What changed |
 |---|---|
+| 0.1.2 | Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). The tutorial carries its Help details: track, minutes, level and what it needs. |
 | 0.1.1 | The command line works when the module is installed as a package (`build` and `verify` read its data out of the `.dmod` and stop with an error when no data file is found), `build` passes the `--settings` it was given on to the loader, lays each table out as the pack declares (promoted columns) and stops on the loader's first non-zero exit code. |
 | 0.1.0 | First version. |

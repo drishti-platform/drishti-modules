@@ -15,6 +15,7 @@ description: "Debt outstanding of a jurisdiction by instrument at a date."
 endorsement: draft
 tags: [public_finance, debt]
 from: { kind: debt }
+rows: open
 columns:
   DEBT_ID: { path: "$.DEBT_ID", type: string }
   JURISDICTION_ID: { path: "$.JURISDICTION_ID", type: string }

@@ -32,7 +32,7 @@ GENRE code R FICTION, SCIENCE, HISTORY, CHILDREN or REFERENCE
 PUBLISHED_YEAR integer R Year of first publication
 COPIES integer R Copies the library holds
 """, dated="dated snapshot", freq="daily", enums={"GENRE": ["FICTION", "SCIENCE", "HISTORY", "CHILDREN", "REFERENCE"]}, ranges={"COPIES": (0, None)},
-                  name="TITLE", see=["loan"], bi=["GENRE", "AUTHOR", "PUBLISHED_YEAR", "COPIES"], retention=40),
+                  name="TITLE", see=["loan"], bi=["GENRE", "AUTHOR", "PUBLISHED_YEAR", "COPIES"], retention=40, rows_open=True),
     "loan": K("LIBLN", "Loan", "One loan of a book to a borrower, with its due date and, once returned, its return date and late fee.", "LOAN_ID", "LN", """
 LOAN_ID id R Loan id: LN- and a number
 BOOK_ID id R The book lent

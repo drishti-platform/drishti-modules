@@ -15,6 +15,7 @@ description: "Generation share by area, day and fuel."
 tags: [energy_analytics_py]
 from:
   kind: mix-share
+rows: open
 columns:
   AREA_ID:
     path: $.AREA_ID

@@ -103,6 +103,7 @@ description: "Emissions of one country, sector, gas and year as published by an 
 endorsement: draft
 tags: [climate, emission-country]
 from: { kind: emission-country }
+rows: open
 columns:
   EC_ID: { path: "$.EC_ID", type: string }
   COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
@@ -147,6 +148,7 @@ description: "A hazard rating of a country or region for one peril, scenario and
 endorsement: draft
 tags: [climate, hazard-zone]
 from: { kind: hazard-zone }
+rows: open
 columns:
   HZ_ID: { path: "$.HZ_ID", type: string }
   COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
@@ -364,7 +366,7 @@ home:
     'module.yaml': '''# The climate_and_emissions module's manifest (docs/GUIDE.md): content (packs, lenses, homes, BI, console parts) and a thin Java entry; no server logic.
 format: 1
 id: climate_and_emissions
-version: 0.1.1
+version: 0.1.2
 title: Climate and emissions
 about: "Emissions by country, sector and facility, hazard indicators by place, and the corporate and financed emissions a customer supplies (shown as supplied; nothing is modelled)"
 domain: climate
@@ -896,7 +898,7 @@ fields:
     'packs/climate_and_emissions/pack.yaml': '''# Climate and emissions pack of the climate_and_emissions module: Emissions by country, sector and facility, hazard indicators by place, and the corporate and financed emissions a customer supplies (shown as supplied; nothing is modelled).
 pack: climate_and_emissions
 domain: climate
-version: 0.1.1
+version: 0.1.2
 code: CLM
 title: Climate and emissions
 description: "Emissions by country, sector and facility, hazard indicators by place, and the corporate and financed emissions a customer supplies (shown as supplied; nothing is modelled)"

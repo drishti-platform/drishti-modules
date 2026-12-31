@@ -15,6 +15,7 @@ description: "Payment cut-off: The daily cut-off time of a rail and currency at 
 tags: [payments]
 from:
   kind: payment-cutoff
+rows: open
 columns:
   RAIL:
     path: $.RAIL
