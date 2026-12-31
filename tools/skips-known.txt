@@ -1,0 +1,6 @@
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved.
+# Drishti platform. Proprietary: see LICENSE.
+# Known skips. Columns, tab-separated: test file (path suffix) | a part of the skip reason | owner and why it may stay.
+# `python3 <index>/quick.py skips <pytest -rs log or JUnit file> --repo .` exits 1 for a skip that is not listed here, and for a skip whose reason says a file, pack or
+# checkout is missing (a batch or release run fails for those, it does not skip). An entry is removed when its test runs; nothing is added to pass a run.
+tools/test_sample_dates.py	no release cut	lead: runs at the cut, with the cut date (tools/cut_samples.py); skipped on any other day
