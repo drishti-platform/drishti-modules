@@ -42,7 +42,7 @@ DELISTED_ON date O Date delisted
 STATUS code R ACTIVE or DELISTED
 """, dated="dated snapshot", links={"LIST_ID": "watchlist"}, enums={"ENTRY_TYPE": ["INDIVIDUAL", "ENTITY", "VESSEL", "AIRCRAFT"], "STATUS": ["ACTIVE", "DELISTED"]}, name="PRIMARY_NAME",
                        rules=[{"type": "order", "a": "LISTED_ON", "b": "DELISTED_ON", "text": "an entry is delisted after it is listed"}], see=["watchlist-identifier", "party-listing"],
-                       bi=["ENTRY_TYPE", "STATUS", "PROGRAMME", "COUNTRY_ISO2"], retention=40, rows_open=True),
+                       bi=["ENTRY_TYPE", "STATUS", "PROGRAMME", "COUNTRY_ISO2"], retention=40),
     "watchlist-identifier": K("WLIDN", "List identifier", "An identifier of an entry (passport, national id, LEI, IMO ...) with its normalised key: the only basis on which parties are matched.", "IDENTIFIER_ID", "WLI", """
 IDENTIFIER_ID id R Identifier id: WLI- and a number
 ENTRY_ID id R The entry
@@ -50,13 +50,13 @@ ID_TYPE code R PASSPORT, NATIONAL_ID, LEI, IMO, TAX_ID or REGISTRATION_NO
 ID_VALUE text R The identifier as listed
 ID_KEY text R The normalised key: upper case, letters and digits only
 ISSUING_COUNTRY code O Country that issued it
-""", dated="dated snapshot", links={"ENTRY_ID": "watchlist-entry"}, enums={"ID_TYPE": gen.ID_TYPES}, name="ID_VALUE", see=["watchlist-entry"], bi=["ID_TYPE", "ISSUING_COUNTRY"], retention=40, rows_open=True),
+""", dated="dated snapshot", links={"ENTRY_ID": "watchlist-entry"}, enums={"ID_TYPE": gen.ID_TYPES}, name="ID_VALUE", see=["watchlist-entry"], bi=["ID_TYPE", "ISSUING_COUNTRY"], retention=40),
     "watchlist-alias": K("WLALS", "List alias", "A name an entry is also known by, for display only: the module never matches on a name.", "ALIAS_ID", "WLA", """
 ALIAS_ID id R Alias id: WLA- and a number
 ENTRY_ID id R The entry
 ALIAS_NAME text R The alias (invented in the sample)
 QUALITY code R STRONG or WEAK, as the list says
-""", dated="dated snapshot", links={"ENTRY_ID": "watchlist-entry"}, enums={"QUALITY": ["STRONG", "WEAK"]}, name="ALIAS_NAME", see=["watchlist-entry"], bi=["QUALITY"], retention=40, rows_open=True),
+""", dated="dated snapshot", links={"ENTRY_ID": "watchlist-entry"}, enums={"QUALITY": ["STRONG", "WEAK"]}, name="ALIAS_NAME", see=["watchlist-entry"], bi=["QUALITY"], retention=40),
     "party-listing": K("WLMAT", "Party listing", "The 'listed?' answer for a party: an exact match of the party's identifier to a list identifier, with the review state supplied by the screening team.", "MATCH_ID", "WLM", """
 MATCH_ID id R Match id: WLM- and a number
 PARTY_ID text R The party's id in reference_data or the customer system (supplied)
@@ -101,7 +101,7 @@ EXTRA = {
 }
 
 S = {
-    "version": "0.1.2", "changes": [("0.1.2", 'Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). Its public reference tables declare `rows: open`, so a person a row rule limits on the kind still sees them.'), ("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
+    "version": "0.1.2", "changes": [("0.1.2", 'Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). Its table of published watch lists declares `rows: open`, so a person a row rule limits on the kind still sees it; entries, aliases and identifiers stay closed to them.'), ("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
     "id": "watchlists", "domain": "watchlists", "code": "WLS", "title": "Watch lists", "menu": "watchlists", "icon": "list-check", "fincrime": True, "personal": False,
     "about": "Sanctions, politically-exposed-person and internal watch lists as data, joined to parties by supplied identifier; keyed matching only, no fuzzy matching",
     "intro": "Sanctions, PEP and internal watch lists as data: the lists, their entries, identifiers and aliases, and a 'listed?' answer for parties. "

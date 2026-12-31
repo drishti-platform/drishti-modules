@@ -15,7 +15,6 @@ description: "List alias: A name an entry is also known by, for display only: th
 tags: [watchlists]
 from:
   kind: watchlist-alias
-rows: open
 columns:
   QUALITY:
     path: $.QUALITY

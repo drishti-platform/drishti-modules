@@ -15,7 +15,6 @@ description: "List entry: One listed person, entity, vessel or aircraft with its
 tags: [watchlists]
 from:
   kind: watchlist-entry
-rows: open
 columns:
   ENTRY_TYPE:
     path: $.ENTRY_TYPE
