@@ -8,6 +8,15 @@
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
+<!-- help
+kind: tutorial
+track: bi
+minutes: 20
+level: beginner
+needs:
+  modules: [energy_markets]
+  data: [energy-hub, power-price, power-load]
+-->
 # energy_markets: tutorial
 
 Hands on, about twenty minutes: install the module, load its synthetic fourteen-day sample into a lake, look at a hub, a price, the

@@ -8,6 +8,15 @@
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
+<!-- help
+kind: tutorial
+track: operate
+minutes: 20
+level: beginner
+needs:
+  modules: [it_operations]
+  data: [service, incident, slo]
+-->
 # it_operations: tutorial
 
 A hands-on walk from a loaded sample to a service review. About 20 minutes. Every step shows the screen, the command line and the YAML behind it. Commands marked "needs a running server" read through the server's API; `verify` and `build` run on the files alone.

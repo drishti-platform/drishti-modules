@@ -8,6 +8,15 @@
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
+<!-- help
+kind: tutorial
+track: bi
+minutes: 15
+level: beginner
+needs:
+  modules: [climate_and_emissions]
+  data: [emission-country, emission-asset, hazard-zone]
+-->
 # climate_and_emissions: tutorial
 
 Hands on, about fifteen minutes: install the module, check and load its synthetic test data into a lake, open a record, and join your own kind to it.

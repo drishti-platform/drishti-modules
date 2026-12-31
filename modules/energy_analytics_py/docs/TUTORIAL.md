@@ -8,6 +8,15 @@
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
+<!-- help
+kind: tutorial
+track: bi
+minutes: 20
+level: intermediate
+needs:
+  modules: [energy_markets, energy_analytics_py]
+  data: [power-price, power-load, gas-storage]
+-->
 # energy_analytics_py: tutorial
 
 About 20 minutes with the module's own sample. Every step shows the screen, the command line and the YAML behind it. The figures are statistics of supplied data; nothing is priced or forecast.

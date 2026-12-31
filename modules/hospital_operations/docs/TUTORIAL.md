@@ -8,6 +8,15 @@
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
+<!-- help
+kind: tutorial
+track: bi
+minutes: 15
+level: beginner
+needs:
+  modules: [hospital_operations]
+  data: [facility, ward, bed-census]
+-->
 # hospital_operations: tutorial
 
 A hands-on walk from an empty site to a first answer, with the synthetic sample. About 15 minutes. Every step shows the UI, the command line and the YAML or Rachana behind it.
