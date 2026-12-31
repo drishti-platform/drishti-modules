@@ -49,7 +49,7 @@ modules/<id>/
 ```
 
 A module that has a part the kernel defines (`engines/`, `feeds/`, `reports/`, `blotters/`, `mappings/`, `elements/`, `settings/`, `tokens/`,
-`i18n/`, `NOTICES/`, `dataload.yaml`) may carry it, with the kernel's meaning. These are forbidden: `calc/`, `genui/`, `guides/`,
+`i18n/`, `examples/`, `NOTICES/`, `dataload.yaml`) may carry it, with the kernel's meaning. These are forbidden: `calc/`, `genui/`, `guides/`,
 `connectors/`, `content.yaml`, `dmod/`, a committed `lib/`, and any tracked `*.jar`, `__pycache__` or `target/`. A module that provides no
 kinds may leave out `packs/`, `data/testdata/`, `lakes/` and `tables/`.
 
