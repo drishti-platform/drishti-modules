@@ -35,6 +35,14 @@ class ServerVersionTest(unittest.TestCase):
         self.assertEqual([], C.server_version(self.home("drishti-server-exec.jar")))
         self.assertEqual([], C.server_version(self.home("drishti-server-1.0-exec.jar", "drishti-server-1.1-exec.jar")))
 
+    def test_the_server_jar_is_the_versioned_one_beside_the_plain_alias(self):
+        home = self.home("drishti-server-exec.jar", "drishti-server-2.9.11.i14-exec.jar")
+        self.assertEqual("drishti-server-2.9.11.i14-exec.jar", C.server_jar(home).name)
+        self.assertEqual("drishti-server-exec.jar", C.server_jar(self.home("drishti-server-exec.jar")).name)
+        for jars in ((), ("drishti-server-1.0-exec.jar", "drishti-server-1.1-exec.jar")):
+            with self.assertRaises(SystemExit):
+                C.server_jar(self.home(*jars))
+
     def test_the_package_goes_where_the_module_s_own_project_packs(self):
         """The required packages are offered beside the checked one: in the engine project's target/dmod for a module with its own engines."""
         for project in ("java/m", "engines/m", "."):

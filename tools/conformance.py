@@ -18,7 +18,7 @@ requirements are not installed, as in the framework's check. Exit code 0 only wh
 
 ``--doors`` also opens every door of each module that passed (``drishti.py doors``: landing, Home, View as, lens, menus, words, playgrounds) on the kit's one
 running server: the module and what it requires are installed into that server's modules folder, the stack is restarted, and any red door fails the module.
-It needs ``--settings`` (the kit stack's .ini), ``--modules-home`` (its modules folder) and DRISHTI_TOKEN_SECRET. A lane or kit stack, never a live one."""
+It needs ``--settings`` (the kit stack's .ini), ``--modules-home`` (its modules folder) and DRISHTI_TOKEN_SECRET. A kit stack, never a live one."""
 from __future__ import annotations
 
 import argparse
@@ -73,7 +73,9 @@ def packing_project(module: Path) -> Path:
 
 
 def server_jar(home: Path) -> Path:
-    jars = sorted((home / "lib").glob("drishti-server*-exec.jar"))
+    """The home's server jar: the versioned one; the plain ``drishti-server-exec.jar`` alias, which a build writes beside it, only when it is the only jar."""
+    lib = home / "lib"
+    jars = sorted(lib.glob("drishti-server-*-exec.jar")) or sorted(lib.glob("drishti-server-exec.jar"))
     if len(jars) != 1:
         raise SystemExit(f"{home / 'lib'} must hold one drishti-server exec jar (found {len(jars)})")
     return jars[0]
