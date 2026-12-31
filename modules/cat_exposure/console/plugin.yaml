@@ -21,62 +21,53 @@ menus:
   - menu: cat
     label: Insured location
     route: catlc
-    params:
-      id: CLC-00001
+    open: first
     icon: geo-alt
     desc: "An insured location with its coordinates, occupancy, construction and total insured value as the policy system supplied them."
   - menu: cat
     label: Peril zone
     route: catzn
-    params:
-      id: CZN-0001
+    open: first
     icon: geo-alt
     desc: A zone of one peril with the hazard class the hazard-data provider supplied and a reference to its boundary.
   - menu: cat
     label: Location zone
     route: catlz
-    params:
-      id: CLZ-00001
+    open: first
     icon: geo-alt
     desc: "The assignment of a location to the zone of a peril, with who geocoded it and how precisely."
   - menu: cat
     label: Zone accumulation
     route: catac
-    params:
-      id: CAC-0001-20261123
+    open: latest
     icon: geo-alt
     desc: "The sum of the supplied insured values in a zone against its capacity, as the accumulation system supplied it."
   - menu: cat
     label: Model loss
     route: catml
-    params:
-      id: CML-00001
+    open: first
     icon: geo-alt
     desc: "A loss at a return period as a catastrophe model produced it elsewhere and supplied it; shown, never modelled here."
   - menu: cat
     label: Catastrophe event
     route: catev
-    params:
-      id: CEV-0001
+    open: first
     icon: geo-alt
     desc: "A named catastrophe event with its peril, date and region, for filtering locations and losses."
 home:
   cards:
     - title: Insured location
       route: catlc
-      params:
-        id: CLC-00001
-      cmd: CATLC CLC-00001
+      open: first
+      cmd: CATLC
     - title: Peril zone
       route: catzn
-      params:
-        id: CZN-0001
-      cmd: CATZN CZN-0001
+      open: first
+      cmd: CATZN
     - title: Location zone
       route: catlz
-      params:
-        id: CLZ-00001
-      cmd: CATLZ CLZ-00001
+      open: first
+      cmd: CATLZ
 api:
   prefix: views
   proxy:

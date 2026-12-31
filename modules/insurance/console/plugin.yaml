@@ -21,62 +21,53 @@ menus:
   - menu: insurance
     label: A policy as issued
     route: inpl
-    params:
-      id: INS-P-P1000000
+    open: first
     icon: shield-check
     desc: A policy as issued.
   - menu: insurance
     label: A covered risk or location on a policy
     route: inex
-    params:
-      id: INS-X-P1000000-01
+    open: first
     icon: shield-check
     desc: A covered risk or location on a policy.
   - menu: insurance
     label: A claim as reported
     route: incl
-    params:
-      id: INS-C-C2000000
+    open: first
     icon: shield-check
     desc: A claim as reported.
   - menu: insurance
     label: A payment or reserve movement on a claim
     route: incm
-    params:
-      id: INS-M-C2000000-01
+    open: first
     icon: shield-check
     desc: A payment or reserve movement on a claim.
   - menu: insurance
     label: A reinsurance treaty
     route: intr
-    params:
-      id: INS-T-T01
+    open: first
     icon: shield-check
     desc: A reinsurance treaty.
   - menu: insurance
     label: "A development triangle cell (derived: aggregation of supplied claim movements)"
     route: inlt
-    params:
-      id: INS-L-HEALTH-2023Q1-0-INCURRED
+    open: first
     icon: shield-check
     desc: "A development triangle cell (derived: aggregation of supplied claim movements)."
 home:
   cards:
     - title: A policy as issued
       route: inpl
-      params:
-        id: INS-P-P1000000
-      cmd: INPL INS-P-P1000000
+      open: first
+      cmd: INPL
     - title: A covered risk or location on a policy
       route: inex
-      params:
-        id: INS-X-P1000000-01
-      cmd: INEX INS-X-P1000000-01
+      open: first
+      cmd: INEX
     - title: A claim as reported
       route: incl
-      params:
-        id: INS-C-C2000000
-      cmd: INCL INS-C-C2000000
+      open: first
+      cmd: INCL
 api:
   prefix: views
   proxy:

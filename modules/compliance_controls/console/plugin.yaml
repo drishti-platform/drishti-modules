@@ -21,62 +21,53 @@ menus:
   - menu: compliance
     label: Obligation
     route: cmpob
-    params:
-      id: OBG-0001
+    open: first
     icon: clipboard-check
     desc: "A regulatory or policy obligation with its source, jurisdiction, owner and category."
   - menu: compliance
     label: Control
     route: cmpct
-    params:
-      id: CTL-0001
+    open: first
     icon: clipboard-check
     desc: "A control that meets an obligation, with its type, frequency, owner, automation and the risk level as assessed."
   - menu: compliance
     label: Control test
     route: cmpts
-    params:
-      id: TST-00020
+    open: first
     icon: clipboard-check
     desc: "A test of a control with its result, sample and exceptions; the reviewer is a different person from the tester."
   - menu: compliance
     label: Finding
     route: cmpfn
-    params:
-      id: FND-00005
+    open: first
     icon: clipboard-check
     desc: "A weakness found in a control test, with severity, owner, due date and remediation status."
   - menu: compliance
     label: Attestation
     route: cmpat
-    params:
-      id: ATT-00010
+    open: first
     icon: clipboard-check
     desc: "An owner's statement that a control worked for a period, and whether it was accepted."
   - menu: compliance
     label: Control evidence
     route: cmpev
-    params:
-      id: EVD-00012
+    open: first
     icon: clipboard-check
     desc: "A reference to the evidence of a test: its type, storage reference and hash (the item itself is not in the lake)."
 home:
   cards:
     - title: Obligation
       route: cmpob
-      params:
-        id: OBG-0001
-      cmd: CMPOB OBG-0001
+      open: first
+      cmd: CMPOB
     - title: Control
       route: cmpct
-      params:
-        id: CTL-0001
-      cmd: CMPCT CTL-0001
+      open: first
+      cmd: CMPCT
     - title: Control test
       route: cmpts
-      params:
-        id: TST-00020
-      cmd: CMPTS TST-00020
+      open: first
+      cmd: CMPTS
 api:
   prefix: views
   proxy:

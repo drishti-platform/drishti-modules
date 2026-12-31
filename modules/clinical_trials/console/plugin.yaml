@@ -19,48 +19,41 @@ menus:
   - menu: clinical_trials
     label: The registered study
     route: ctst
-    params:
-      id: TRL-S-NCT10000000
+    open: first
     icon: clipboard2-pulse
     desc: The registered study.
   - menu: clinical_trials
     label: A study location
     route: ctsi
-    params:
-      id: TRL-L-NCT10000000-01
+    open: first
     icon: clipboard2-pulse
     desc: A study location.
   - menu: clinical_trials
     label: An arm of a study with its interventions
     route: ctar
-    params:
-      id: TRL-A-NCT10000000-01
+    open: first
     icon: clipboard2-pulse
     desc: An arm of a study with its interventions.
   - menu: clinical_trials
     label: Enrolment count per site and date (sponsor supplied)
     route: cten
-    params:
-      id: TRL-E-NCT10000000-01-2026-12-01
+    open: latest
     icon: clipboard2-pulse
     desc: Enrolment count per site and date (sponsor supplied).
 home:
   cards:
     - title: The registered study
       route: ctst
-      params:
-        id: TRL-S-NCT10000000
-      cmd: CTST TRL-S-NCT10000000
+      open: first
+      cmd: CTST
     - title: A study location
       route: ctsi
-      params:
-        id: TRL-L-NCT10000000-01
-      cmd: CTSI TRL-L-NCT10000000-01
+      open: first
+      cmd: CTSI
     - title: An arm of a study with its interventions
       route: ctar
-      params:
-        id: TRL-A-NCT10000000-01
-      cmd: CTAR TRL-A-NCT10000000-01
+      open: first
+      cmd: CTAR
 api:
   prefix: views
   proxy: ["GET /study/{id}", "GET /site/{id}", "GET /arm/{id}", "GET /enrolment/{id}"]

@@ -22,69 +22,59 @@ menus:
   - menu: fcu
     label: Investigation
     route: fcuin
-    params:
-      id: FIV-00016
+    open: first
     icon: briefcase
     desc: "A financial-crime investigation with its type, lead, priority and outcome; it may start from an AML case or a fraud alert."
   - menu: fcu
     label: Subject
     route: fcusb
-    params:
-      id: FSB-000050
+    open: first
     icon: briefcase
     desc: "A person, entity, account or device involved in an investigation, with its role."
   - menu: fcu
     label: Entity link
     route: fculk
-    params:
-      id: FLK-000047
+    open: first
     icon: briefcase
     desc: "A supplied link between two subjects (owns, pays, shares a device ...), the edge of the link graph."
   - menu: fcu
     label: Evidence item
     route: fcuev
-    params:
-      id: FEX-000040
+    open: first
     icon: briefcase
     desc: "An item of evidence with its hash, custodian and storage reference (the item itself is not in the lake)."
   - menu: fcu
     label: Investigation task
     route: fcutk
-    params:
-      id: FTK-000034
+    open: first
     icon: briefcase
     desc: A work item of an investigation with its assignee and due date.
   - menu: fcu
     label: Investigation decision
     route: fcudc
-    params:
-      id: FDC-000036
+    open: first
     icon: briefcase
     desc: A decision on an investigation made by one person and checked by another (four eyes).
   - menu: fcu
     label: Regulator report
     route: fcurg
-    params:
-      id: FRG-000013
+    open: first
     icon: briefcase
     desc: "A report to a regulator or authority with its due date, filing state and the reference returned."
 home:
   cards:
     - title: Investigation
       route: fcuin
-      params:
-        id: FIV-00016
-      cmd: FCUIN FIV-00016
+      open: first
+      cmd: FCUIN
     - title: Subject
       route: fcusb
-      params:
-        id: FSB-000050
-      cmd: FCUSB FSB-000050
+      open: first
+      cmd: FCUSB
     - title: Entity link
       route: fculk
-      params:
-        id: FLK-000047
-      cmd: FCULK FLK-000047
+      open: first
+      cmd: FCULK
 api:
   prefix: views
   proxy:

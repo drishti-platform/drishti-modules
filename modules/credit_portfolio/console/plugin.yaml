@@ -21,62 +21,53 @@ menus:
   - menu: credit
     label: Credit obligor
     route: crpob
-    params:
-      id: COB-00001
+    open: first
     icon: bank
     desc: "A borrower with its segment, sector, country and the internal and external ratings the rating systems supplied."
   - menu: credit
     label: Credit facility
     route: crpfc
-    params:
-      id: CFC-00001
+    open: first
     icon: bank
     desc: "A loan, revolver, mortgage, card or other facility with its commitment, term and status."
   - menu: credit
     label: Credit balance
     route: crpbl
-    params:
-      id: CBL-00001-20261123
+    open: latest
     icon: bank
     desc: "A facility's outstanding balance, arrears and the delinquency bucket and stage as supplied for a business date."
   - menu: credit
     label: Rating event
     route: crprt
-    params:
-      id: CRE-00001
+    open: first
     icon: bank
     desc: "A change of an obligor's rating, with the old and new grade as supplied."
   - menu: credit
     label: Credit provision
     route: crppv
-    params:
-      id: CPR-00001-20261123
+    open: latest
     icon: bank
     desc: "The expected credit loss of a facility with its inputs (exposure, probability of default, loss given default) exactly as the provisioning engine supplied them."
   - menu: credit
     label: Credit collateral
     route: crpcl
-    params:
-      id: CCL-00001
+    open: first
     icon: bank
     desc: "A piece of collateral or a guarantee securing a facility, with the value as appraised and supplied."
 home:
   cards:
     - title: Credit obligor
       route: crpob
-      params:
-        id: COB-00001
-      cmd: CRPOB COB-00001
+      open: first
+      cmd: CRPOB
     - title: Credit facility
       route: crpfc
-      params:
-        id: CFC-00001
-      cmd: CRPFC CFC-00001
+      open: first
+      cmd: CRPFC
     - title: Credit balance
       route: crpbl
-      params:
-        id: CBL-00001-20261123
-      cmd: CRPBL CBL-00001-20261123
+      open: latest
+      cmd: CRPBL
 api:
   prefix: views
   proxy:

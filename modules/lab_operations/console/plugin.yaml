@@ -20,55 +20,47 @@ menus:
   - menu: lab_operations
     label: A lab instrument
     route: lbin
-    params:
-      id: LAB-I-I01
+    open: first
     icon: eyedropper
     desc: A lab instrument.
   - menu: lab_operations
     label: An assay or test definition
     route: lbas
-    params:
-      id: LAB-A-GLU
+    open: first
     icon: eyedropper
     desc: An assay or test definition.
   - menu: lab_operations
     label: A received sample (pseudonymous)
     route: lbsm
-    params:
-      id: LAB-S-0000001
+    open: first
     icon: eyedropper
     desc: A received sample (pseudonymous).
   - menu: lab_operations
     label: An assay run on an instrument
     route: lbrn
-    params:
-      id: LAB-R-0000001
+    open: first
     icon: eyedropper
     desc: An assay run on an instrument.
   - menu: lab_operations
     label: A quality-control measurement on a run
     route: lbqc
-    params:
-      id: LAB-Q-0000001
+    open: first
     icon: eyedropper
     desc: A quality-control measurement on a run.
 home:
   cards:
     - title: A lab instrument
       route: lbin
-      params:
-        id: LAB-I-I01
-      cmd: LBIN LAB-I-I01
+      open: first
+      cmd: LBIN
     - title: An assay or test definition
       route: lbas
-      params:
-        id: LAB-A-GLU
-      cmd: LBAS LAB-A-GLU
+      open: first
+      cmd: LBAS
     - title: A received sample (pseudonymous)
       route: lbsm
-      params:
-        id: LAB-S-0000001
-      cmd: LBSM LAB-S-0000001
+      open: first
+      cmd: LBSM
 api:
   prefix: views
   proxy:

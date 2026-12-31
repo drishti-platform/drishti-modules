@@ -51,31 +51,27 @@ menus:
 - menu: retail_sales
   label: Store
   route: rsto
-  params:
-    id: RSTO-0002
+  open: first
   icon: shop
   desc: 'A store or an online channel: where sales happen.'
 - menu: retail_sales
   label: Product
   route: rprd
-  params:
-    id: RPRD-100001
+  open: first
   icon: box-seam
   desc: A stock-keeping unit with its three-level category.
 - menu: retail_sales
   label: Promotion
   route: rprm
-  params:
-    id: RPRM-0001
+  open: first
   icon: tag
   desc: A promotion and what it applies to.
 home:
   cards:
   - title: Retail home
     route: rsto
-    params:
-      id: RSTO-0002
-    cmd: RSTO RSTO-0002
+    open: first
+    cmd: RSTO
 api:
   proxy:
   - GET /about

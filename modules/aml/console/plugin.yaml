@@ -22,69 +22,59 @@ menus:
   - menu: aml
     label: AML customer
     route: amlcu
-    params:
-      id: ACU-000001
+    open: first
     icon: shield-check
     desc: "A customer under monitoring with the risk rating the bank's own process supplied."
   - menu: aml
     label: AML account
     route: amlac
-    params:
-      id: AAC-0000001
+    open: first
     icon: shield-check
     desc: "An account of a customer, with its type, currency and status."
   - menu: aml
     label: AML transaction
     route: amltx
-    params:
-      id: ATX-20261123-00001
+    open: latest
     icon: shield-check
     desc: "One monetary transaction of an account, as the core system booked it."
   - menu: aml
     label: AML alert
     route: amlal
-    params:
-      id: AAL-000004
+    open: first
     icon: shield-check
     desc: "An alert raised by the monitoring engine, with its score as the engine supplied it and its state in the review."
   - menu: aml
     label: AML case
     route: amlcs
-    params:
-      id: ACS-000002
+    open: first
     icon: shield-check
     desc: "An investigation of a customer, grouping alerts, with its owner, priority and outcome."
   - menu: aml
     label: Case decision
     route: amldc
-    params:
-      id: ADC-000003
+    open: first
     icon: shield-check
     desc: A decision on a case made by one person and checked by another (four eyes).
   - menu: aml
     label: Suspicious activity report
     route: amlrp
-    params:
-      id: ARP-000001
+    open: first
     icon: shield-check
     desc: A suspicious activity or transaction report (SAR or STR) prepared for a regulator and its filing state.
 home:
   cards:
     - title: AML customer
       route: amlcu
-      params:
-        id: ACU-000001
-      cmd: AMLCU ACU-000001
+      open: first
+      cmd: AMLCU
     - title: AML account
       route: amlac
-      params:
-        id: AAC-0000001
-      cmd: AMLAC AAC-0000001
+      open: first
+      cmd: AMLAC
     - title: AML transaction
       route: amltx
-      params:
-        id: ATX-20261123-00001
-      cmd: AMLTX ATX-20261123-00001
+      open: latest
+      cmd: AMLTX
 api:
   prefix: views
   proxy:

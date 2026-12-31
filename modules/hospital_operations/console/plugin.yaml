@@ -22,69 +22,59 @@ menus:
   - menu: hospital_operations
     label: A hospital or site
     route: hofa
-    params:
-      id: HOS-F-H01
+    open: first
     icon: hospital
     desc: A hospital or site.
   - menu: hospital_operations
     label: A ward or unit
     route: howd
-    params:
-      id: HOS-W-H01-W01
+    open: first
     icon: hospital
     desc: A ward or unit.
   - menu: hospital_operations
     label: Occupancy per ward per day (midnight and peak)
     route: hobc
-    params:
-      id: HOS-C-H01-W01-2026-12-01
+    open: latest
     icon: hospital
     desc: Occupancy per ward per day (midnight and peak).
   - menu: hospital_operations
     label: One admission (pseudonymous)
     route: hoad
-    params:
-      id: HOS-A-0000001
+    open: first
     icon: hospital
     desc: One admission (pseudonymous).
   - menu: hospital_operations
     label: Waiting list position summary per specialty
     route: howt
-    params:
-      id: HOS-T-H01-MEDICINE-ELECTIVE-2026-12-01
+    open: latest
     icon: hospital
     desc: Waiting list position summary per specialty.
   - menu: hospital_operations
     label: A scheduled theatre session
     route: hots
-    params:
-      id: HOS-S-H01-T1-2026-12-01-AM
+    open: latest
     icon: hospital
     desc: A scheduled theatre session.
   - menu: hospital_operations
     label: Staff on duty per ward and shift
     route: hosf
-    params:
-      id: HOS-R-H01-W01-2026-12-01-DAY-NURSE
+    open: latest
     icon: hospital
     desc: Staff on duty per ward and shift.
 home:
   cards:
     - title: A hospital or site
       route: hofa
-      params:
-        id: HOS-F-H01
-      cmd: HOFA HOS-F-H01
+      open: first
+      cmd: HOFA
     - title: A ward or unit
       route: howd
-      params:
-        id: HOS-W-H01-W01
-      cmd: HOWD HOS-W-H01-W01
+      open: first
+      cmd: HOWD
     - title: Occupancy per ward per day (midnight and peak)
       route: hobc
-      params:
-        id: HOS-C-H01-W01-2026-12-01
-      cmd: HOBC HOS-C-H01-W01-2026-12-01
+      open: latest
+      cmd: HOBC
 api:
   prefix: views
   proxy:

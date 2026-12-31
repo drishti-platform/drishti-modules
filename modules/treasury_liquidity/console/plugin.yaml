@@ -22,69 +22,59 @@ menus:
   - menu: treasury
     label: Treasury account
     route: tlqac
-    params:
-      id: TAC-0001
+    open: first
     icon: cash-stack
     desc: "A cash, nostro, collateral or central-bank account the treasury watches, with its bank, entity and currency."
   - menu: treasury
     label: Cash position
     route: tlqcp
-    params:
-      id: TCP-0001-20261123
+    open: latest
     icon: cash-stack
     desc: "An account's opening and closing balance for a value date, and the projected balance the treasury system supplied."
   - menu: treasury
     label: Cash flow
     route: tlqcf
-    params:
-      id: TCF-20261123-00001
+    open: latest
     icon: cash-stack
     desc: "A cash movement on an account for a value date, with its category and settlement status."
   - menu: treasury
     label: Funding instrument
     route: tlqfn
-    params:
-      id: TFN-0001
+    open: first
     icon: cash-stack
     desc: "A deposit, repo, commercial paper, bond or central-bank facility with its notional, maturity and rate as supplied."
   - menu: treasury
     label: Liquidity ladder bucket
     route: tlqld
-    params:
-      id: TLD-20261123-OVERNIGHT
+    open: latest
     icon: cash-stack
     desc: "One time bucket of the liquidity ladder: inflows, outflows and gaps in US dollars, as the treasury system supplied them."
   - menu: treasury
     label: HQLA holding
     route: tlqhq
-    params:
-      id: THQ-0001
+    open: first
     icon: cash-stack
     desc: "A holding in the buffer of high-quality liquid assets, with its level, market value, haircut and encumbrance as supplied."
   - menu: treasury
     label: Regulatory ratio
     route: tlqrt
-    params:
-      id: TRT-LCR-20261123
+    open: latest
     icon: cash-stack
     desc: A liquidity ratio (LCR or NSFR) with its numerator and denominator inputs and the ratio as the regulatory-reporting system supplied it.
 home:
   cards:
     - title: Treasury account
       route: tlqac
-      params:
-        id: TAC-0001
-      cmd: TLQAC TAC-0001
+      open: first
+      cmd: TLQAC
     - title: Cash position
       route: tlqcp
-      params:
-        id: TCP-0001-20261123
-      cmd: TLQCP TCP-0001-20261123
+      open: latest
+      cmd: TLQCP
     - title: Cash flow
       route: tlqcf
-      params:
-        id: TCF-20261123-00001
-      cmd: TLQCF TCF-20261123-00001
+      open: latest
+      cmd: TLQCF
 api:
   prefix: views
   proxy:

@@ -66,38 +66,33 @@ menus:
 - menu: it_operations
   label: Service
   route: svc
-  params:
-    id: SVC-PAYMENTS
+  open: first
   icon: diagram-3
   desc: A business or technical service with its owner, tier and dependencies.
 - menu: it_operations
   label: Incident
   route: inc
-  params:
-    id: INC-10001
+  open: first
   icon: exclamation-triangle
   desc: An operational incident; one row per version.
 - menu: it_operations
   label: Change
   route: chg
-  params:
-    id: CHG-2001
+  open: first
   icon: arrow-repeat
   desc: A planned or emergency change; one row per version.
 - menu: it_operations
   label: Service level objective
   route: slo
-  params:
-    id: SLO-PAYMENTS-AVAIL
+  open: first
   icon: speedometer2
   desc: 'A target for a service: for example availability of 99.9 percent over 28 days.'
 home:
   cards:
   - title: Operations home
     route: svc
-    params:
-      id: SVC-PAYMENTS
-    cmd: SVC SVC-PAYMENTS
+    open: first
+    cmd: SVC
 api:
   proxy:
   - GET /about

@@ -21,62 +21,53 @@ menus:
   - menu: geography
     label: Country
     route: geoc
-    params:
-      id: CA
+    open: first
     icon: globe
     desc: "A country with its ISO 3166-1 codes, region, capital, currency, label point and bounding box."
   - menu: geography
     label: Admin-1 region
     route: geoa
-    params:
-      id: US-NY
+    open: first
     icon: globe
     desc: "A first-level region of a country (state, province, territory) with its ISO 3166-2 code, label point and bounding box."
   - menu: geography
     label: City
     route: geot
-    params:
-      id: GEO-T-6167865
+    open: first
     icon: globe
     desc: "A city from GeoNames with its country, admin-1 region, position, population and time zone."
   - menu: geography
     label: Postal area
     route: geop
-    params:
-      id: GEO-P-CA-M5V
+    open: first
     icon: globe
     desc: "A postal code of a country with its place, region and representative point (GeoNames)."
   - menu: geography
     label: Time zone
     route: geoz
-    params:
-      id: America/Toronto
+    open: first
     icon: globe
     desc: "An IANA time zone with the countries that use it, its standard and daylight offsets and the tz database release."
   - menu: geography
     label: Boundary
     route: geob
-    params:
-      id: GEO-B-C-CA
+    open: first
     icon: globe
     desc: "A simplified outline of a country or admin-1 region, as a GeoJSON object, for the Elements maps."
 home:
   cards:
     - title: Country
       route: geoc
-      params:
-        id: CA
-      cmd: GEOC CA
+      open: first
+      cmd: GEOC
     - title: Admin-1 region
       route: geoa
-      params:
-        id: US-NY
-      cmd: GEOA US-NY
+      open: first
+      cmd: GEOA
     - title: City
       route: geot
-      params:
-        id: GEO-T-6167865
-      cmd: GEOT GEO-T-6167865
+      open: first
+      cmd: GEOT
 api:
   prefix: views
   proxy:

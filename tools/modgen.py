@@ -263,6 +263,11 @@ def needs(S: dict) -> str:
     return HEADER + "# What the module reads: kinds and contract ranges, never where they live (the site binds them).\n" + note + dump({"needs": n})
 
 
+def opens(example_id: str) -> str:
+    """How a menu entry or card picks its record (conformance C19): the newest where the ids carry a date, else the first."""
+    return "latest" if re.search(r"20\d{6}|20\d\d-\d\d-\d\d", example_id) else "first"
+
+
 def plugin(S: dict) -> str:
     """The console part: a Sutra route, menu entry and (first three) Home card per kind, and the module's composed pages (``S["pages"]``: id, path, page
     (a file of console/pages), word, title, desc, and ``playground``: the measures ``PLAY <MEASURE>`` opens it for), each with its route, menu entry and a Home card in front; the API proxy is the generic views of
@@ -274,10 +279,10 @@ def plugin(S: dict) -> str:
                 "title": K["label"]} for k, K in S["kinds"].items()]
     doc = {"format": 2, "module": S["id"], "title": S["title"], "routes": routes,
            "menus": [{"menu": S["menu"], "label": P["title"], "route": P["id"], "icon": P.get("icon", S["icon"]), "desc": P["desc"]} for P in pages]
-           + [{"menu": S["menu"], "label": K["label"], "route": K["mnemonic"].lower(), "params": {"id": K["example_id"]}, "icon": S["icon"],
+           + [{"menu": S["menu"], "label": K["label"], "route": K["mnemonic"].lower(), "open": opens(K["example_id"]), "icon": S["icon"],
                "desc": K["description"]} for K in S["kinds"].values()],
            "home": {"cards": [{"title": P["title"], "route": P["id"], "cmd": P["word"]} for P in pages]
-                    + [{"title": K["label"], "route": K["mnemonic"].lower(), "params": {"id": K["example_id"]}, "cmd": f"{K['mnemonic']} {K['example_id']}"}
+                    + [{"title": K["label"], "route": K["mnemonic"].lower(), "open": opens(K["example_id"]), "cmd": K["mnemonic"]}
                        for K in list(S["kinds"].values())[:3]]},
            "api": S.get("api") or {"prefix": "views", "proxy": [f"GET /{k}/{{id}}" for k in S["kinds"]]}}
     return HEADER + dump(doc)

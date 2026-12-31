@@ -21,62 +21,53 @@ menus:
   - menu: payments
     label: Payment cut-off
     route: payct
-    params:
-      id: PCT-WIRE-USD
+    open: first
     icon: arrow-left-right
     desc: The daily cut-off time of a rail and currency at its settlement system.
   - menu: payments
     label: Payment
     route: paypm
-    params:
-      id: PMT-20261123-00001
+    open: latest
     icon: arrow-left-right
     desc: "One payment with its rail, direction, amount, parties, status and cut-off; the fraud score is as the fraud engine supplied it."
   - menu: payments
     label: Payment exception
     route: payex
-    params:
-      id: PEX-000001
+    open: first
     icon: arrow-left-right
     desc: "A payment that needs attention: missed cut-off, repair, hold, funds, duplicate or format error, with its owner and age."
   - menu: payments
     label: Payment fraud flag
     route: payfr
-    params:
-      id: PFF-000001
+    open: first
     icon: arrow-left-right
     desc: "A flag the fraud engine put on a payment with its score, reason and disposition, all as supplied."
   - menu: payments
     label: Payment flow
     route: payfl
-    params:
-      id: PFL-ACH-USD-20261123
+    open: latest
     icon: arrow-left-right
     desc: "A day's payments of a rail and currency: count, value, rejects, returns and the straight-through rate as supplied."
   - menu: payments
     label: Payment settlement
     route: payst
-    params:
-      id: PST-ACH-USD-20261123
+    open: latest
     icon: arrow-left-right
     desc: "A settlement system's gross and net position for a day, in US dollars as supplied."
 home:
   cards:
     - title: Payment cut-off
       route: payct
-      params:
-        id: PCT-WIRE-USD
-      cmd: PAYCT PCT-WIRE-USD
+      open: first
+      cmd: PAYCT
     - title: Payment
       route: paypm
-      params:
-        id: PMT-20261123-00001
-      cmd: PAYPM PMT-20261123-00001
+      open: latest
+      cmd: PAYPM
     - title: Payment exception
       route: payex
-      params:
-        id: PEX-000001
-      cmd: PAYEX PEX-000001
+      open: first
+      cmd: PAYEX
 api:
   prefix: views
   proxy:

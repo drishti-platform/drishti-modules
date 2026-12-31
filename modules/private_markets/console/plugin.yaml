@@ -22,69 +22,59 @@ menus:
   - menu: pmarkets
     label: Private fund
     route: pmkfd
-    params:
-      id: PFD-0001
+    open: first
     icon: building
     desc: "A private markets fund with its strategy, vintage, general partner and size."
   - menu: pmarkets
     label: Commitment
     route: pmkcm
-    params:
-      id: PCM-00001
+    open: first
     icon: building
     desc: "An investor's commitment to a fund, with the unfunded amount as the administrator reported it."
   - menu: pmarkets
     label: Capital call
     route: pmkcc
-    params:
-      id: PCC-00009
+    open: first
     icon: building
     desc: "A notice that calls part of a commitment, with its due date, purpose and funding status."
   - menu: pmarkets
     label: Distribution
     route: pmkds
-    params:
-      id: PDS-00004
+    open: first
     icon: building
     desc: "A distribution paid to an investor from a commitment, with its type."
   - menu: pmarkets
     label: Reported NAV
     route: pmknv
-    params:
-      id: PNV-00009-20261124
+    open: latest
     icon: building
     desc: "The net asset value of a commitment as the general partner reported it for a quarter-end, with how old it is when received."
   - menu: pmarkets
     label: Portfolio company
     route: pmkpc
-    params:
-      id: PPC-00001
+    open: first
     icon: building
     desc: "A company a fund invested in, with the cost and the fair value the general partner reported."
   - menu: pmarkets
     label: Fund performance
     route: pmkpf
-    params:
-      id: PMP-0001
+    open: first
     icon: building
     desc: "A fund's multiples and net IRR as the general partner or administrator reported them for a quarter-end."
 home:
   cards:
     - title: Private fund
       route: pmkfd
-      params:
-        id: PFD-0001
-      cmd: PMKFD PFD-0001
+      open: first
+      cmd: PMKFD
     - title: Commitment
       route: pmkcm
-      params:
-        id: PCM-00001
-      cmd: PMKCM PCM-00001
+      open: first
+      cmd: PMKCM
     - title: Capital call
       route: pmkcc
-      params:
-        id: PCC-00009
-      cmd: PMKCC PCC-00009
+      open: first
+      cmd: PMKCC
 api:
   prefix: views
   proxy:

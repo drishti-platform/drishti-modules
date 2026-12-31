@@ -26,29 +26,25 @@ menus:
   - menu: sa_cva_py
     label: CVA sensitivities
     route: cvasn
-    params:
-      id: SNS-20261204-00001
+    open: latest
     icon: calculator
     desc: "The supplied sensitivities of the CVA and of its eligible hedges to the SA-CVA risk factors, one row per factor, netting set and source."
   - menu: sa_cva_py
     label: CVA exposures
     route: cvaex
-    params:
-      id: EXP-20261204-NS-001
+    open: latest
     icon: calculator
     desc: "The exposure at default, effective maturity, sector and credit quality of each netting set, as the BA-CVA reads them."
   - menu: sa_cva_py
     label: SA-CVA capital
     route: sacva
-    params:
-      id: SACVA-20261204-TOTAL
+    open: latest
     icon: calculator
     desc: "The SA-CVA capital of one business date under OSFI CAR 2027 Chapter 8: the total, each risk class, each bucket (K_b, S_b) and each factor (weighted sensitivities)."
   - menu: sa_cva_py
     label: BA-CVA capital
     route: bacva
-    params:
-      id: BACVA-20261204-TOTAL
+    open: latest
     icon: calculator
     desc: "The reduced BA-CVA capital of one business date under OSFI CAR 2027 Chapter 8: each counterparty's stand-alone CVA and the total."
 home:
@@ -56,19 +52,16 @@ home:
     - {title: SA-CVA Playground, route: play, cmd: CVAPLAY}
     - title: CVA sensitivities
       route: cvasn
-      params:
-        id: SNS-20261204-00001
-      cmd: CVASN SNS-20261204-00001
+      open: latest
+      cmd: CVASN
     - title: CVA exposures
       route: cvaex
-      params:
-        id: EXP-20261204-NS-001
-      cmd: CVAEX EXP-20261204-NS-001
+      open: latest
+      cmd: CVAEX
     - title: SA-CVA capital
       route: sacva
-      params:
-        id: SACVA-20261204-TOTAL
-      cmd: SACVA SACVA-20261204-TOTAL
+      open: latest
+      cmd: SACVA
 api:
   prefix: engines
   proxy:
