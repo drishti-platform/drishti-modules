@@ -53,6 +53,41 @@ class ServerVersionTest(unittest.TestCase):
             self.assertEqual((module / project).resolve(), C.packing_project(module).resolve())
 
 
+class GuideLinksTest(unittest.TestCase):
+    """A page Help shows of a module links only to files of the module's package (or to /help/<slug>): a link out of the module is red."""
+
+    def module(self, readme: str, content: str = "") -> Path:
+        m = Path(self.enterContext(tempfile.TemporaryDirectory())) / "modules" / "m"
+        (m / "docs").mkdir(parents=True)
+        (m / "guides").mkdir()
+        (m / "module.yaml").write_text("docs:\n  readme: docs/README.md\n  help: docs/help.yaml\n", encoding="utf-8")
+        (m / "docs" / "help.yaml").write_text("sections:\n- id: m\n  pages:\n  - file: ../guides/G.md\n", encoding="utf-8")
+        (m / "docs" / "README.md").write_text(readme, encoding="utf-8")
+        (m / "docs" / "a.png").write_bytes(b"")
+        if content:
+            (m / "content.yaml").write_text(content, encoding="utf-8")
+        return m
+
+    def test_links_inside_the_package_and_help_addresses_pass(self):
+        m = self.module("[g](../guides/G.md#x) ![p](a.png) [h](/help/var#y) [w](https://example.com) [s](#top)\n")
+        (m / "guides" / "G.md").write_text('<img src="../docs/a.png">\n', encoding="utf-8")
+        self.assertEqual([], C.guide_links(m))
+
+    def test_a_link_out_of_the_module_or_to_no_file_is_named(self):
+        m = self.module("[out](../../../docs/X.md) ![pic](../../../docs/img/a.png) [gone](nothing.md)\n")
+        (m / "guides" / "G.md").write_text("", encoding="utf-8")
+        bad = C.guide_links(m)
+        self.assertEqual(3, len(bad), bad)
+        self.assertEqual(2, len([b for b in bad if "leaves the module" in b]))
+        self.assertIn("nothing.md names no file of the package", bad[2])
+
+    def test_a_copied_page_is_read_where_the_package_puts_it(self):
+        m = self.module("[g](../guides/G.md)\n", "copy:\n- from: ../other/G.md\n  to: guides/G.md\n")
+        (m.parent / "other").mkdir()
+        (m.parent / "other" / "G.md").write_text("[r](../docs/README.md) [sib](S.md)\n", encoding="utf-8")
+        self.assertEqual(["guides/G.md: S.md names no file of the package"], C.guide_links(m))
+
+
 class DoorsTest(unittest.TestCase):
     def run_doors(self, codes: dict) -> tuple:
         tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))

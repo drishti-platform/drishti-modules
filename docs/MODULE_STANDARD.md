@@ -106,6 +106,10 @@ The generators write them from the pack (`tools/modlib.py`); `tools/test_accepta
 that is a playground declares `playground: <MEASURE>` (or a list), opened by `PLAY <MEASURE>`. `tools/conformance.py --doors` opens every door of each module on a
 running kit stack.
 
+Every link of a page Help shows (the manifest's `docs.readme`, `docs.guides`, `docs.tutorials` and the pages of `docs.help`) names a file of the
+module's own package, a picture in `docs/img/` for instance, or a Help address `/help/<slug>`: Help serves the guides from the package, so a link to a
+repository file outside the module is a dead link there. `tools/conformance.py` refuses a module with such a link before it builds it.
+
 ## 5. Java modules
 
 - One Maven project per module: `java/<id>/`. Nothing else sits in `java/`; no jar is committed.

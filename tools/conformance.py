@@ -7,7 +7,8 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""Builds and conformance-checks modules (validate, pack, C1 to C18) in a staged copy of the repository, in dependency order.
+"""Builds and conformance-checks modules (validate, pack, C1 to C18) in a staged copy of the repository, in dependency order. First, every link of
+a page Help shows of the module stays in its package (guide_links): a link to a repository file outside the module is a dead link in Help.
 
     python tools/conformance.py --home <Drishti home> [--m2 <maven repository>] [module ...]     # no module: all of them
 
@@ -38,6 +39,48 @@ REPO = Path(__file__).resolve().parent.parent
 def requires(module: Path) -> list[str]:
     doc = yaml.safe_load((module / "module.yaml").read_text(encoding="utf-8")) or {}
     return [k for k in (doc.get("requires") or {}) if k != "optional"]
+
+
+LINK = re.compile(r"(?<!\!)\[[^\]\n]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)|!\[[^\]\n]*\]\(([^)\s]+)\)|<img\b[^>]*\bsrc=\"([^\"]+)\"")
+
+
+def help_pages(module: Path) -> list[Path]:
+    """The pages Help shows of a module, as places in its package: help.yaml's pages, the manifest's guides, tutorials and readme."""
+    docs = (yaml.safe_load((module / "module.yaml").read_text(encoding="utf-8")) or {}).get("docs") or {}
+    pages = {(module / docs["readme"]).resolve()} if docs.get("readme") else set()
+    if docs.get("help") and (module / docs["help"]).is_file():
+        help_file = module / docs["help"]
+        for section in (yaml.safe_load(help_file.read_text(encoding="utf-8")) or {}).get("sections") or []:
+            pages.update((help_file.parent / p["file"]).resolve() for p in section.get("pages") or [] if p.get("file"))
+    for key in ("guides", "tutorials"):
+        pages.update((module / g).resolve() for g in docs.get(key) or [])
+    return sorted(p for p in pages if p.suffix == ".md")
+
+
+def guide_links(module: Path) -> list[str]:
+    """Every link of a page Help shows that leaves the module's package (a dead link in Help): a guide links only to files of its own package
+    (content.yaml's copies included, read where the package puts them) or to a Help address (/help/<slug>)."""
+    root = module.resolve()
+    spec = yaml.safe_load((module / "content.yaml").read_text(encoding="utf-8")) or {} if (module / "content.yaml").is_file() else {}
+    copied = {(module / c["to"]).resolve(): (module / c["from"]).resolve() for c in spec.get("copy") or []}
+    bad = []
+    for page in help_pages(module):
+        source = copied.get(page, page)
+        shown = page.relative_to(root)
+        if not source.is_file():
+            bad.append(f"{shown}: the page the module names is not there")
+            continue
+        text = re.sub(r"(?s)```.*?```", "", source.read_text(encoding="utf-8"))
+        for m in LINK.finditer(text):
+            t = m.group(1) or m.group(2) or m.group(3)
+            if re.match(r"[a-z][a-z0-9+.-]*:", t) or t.startswith(("#", "/help/")):
+                continue
+            dest = (page.parent / t.partition("#")[0]).resolve()
+            if not dest.is_relative_to(root):
+                bad.append(f"{shown}: {t} leaves the module")
+            elif not (dest.is_file() or dest in copied):
+                bad.append(f"{shown}: {t} names no file of the package")
+    return bad
 
 
 def order(ids: list[str], all_ids: set[str]) -> list[str]:
@@ -155,6 +198,11 @@ def main(argv: list[str] | None = None) -> int:
     checked: list[str] = []                                              # the modules whose doors were opened
     for m in chain:
         folder = stage / "modules" / m
+        links = guide_links(REPO / "modules" / m)
+        if links:
+            print(f"{m}: FAILED (a Help page links out of the module)\n" + "\n".join(links))
+            failed.append(m)
+            continue
         build = packing_project(folder)
         for r in requires(REPO / "modules" / m):
             if r in packages:
