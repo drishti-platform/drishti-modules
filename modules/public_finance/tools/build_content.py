@@ -78,6 +78,7 @@ description: "A budget amount by function, year and type, as published."
 endorsement: draft
 tags: [public_finance, budget-line]
 from: { kind: budget-line }
+rows: open
 columns:
   BL_ID: { path: "$.BL_ID", type: string }
   JURISDICTION_ID: { path: "$.JURISDICTION_ID", type: string }
@@ -99,6 +100,7 @@ description: "Debt outstanding of a jurisdiction by instrument at a date."
 endorsement: draft
 tags: [public_finance, debt]
 from: { kind: debt }
+rows: open
 columns:
   DEBT_ID: { path: "$.DEBT_ID", type: string }
   JURISDICTION_ID: { path: "$.JURISDICTION_ID", type: string }
@@ -117,6 +119,7 @@ description: "A government whose finances are shown."
 endorsement: draft
 tags: [public_finance, jurisdiction]
 from: { kind: jurisdiction }
+rows: open
 columns:
   JURISDICTION_ID: { path: "$.JURISDICTION_ID", type: string }
   NAME: { path: "$.NAME", type: string }
@@ -136,6 +139,7 @@ description: "Spending of an agency in a month, as published."
 endorsement: draft
 tags: [public_finance, spending]
 from: { kind: spending }
+rows: open
 columns:
   SPEND_ID: { path: "$.SPEND_ID", type: string }
   JURISDICTION_ID: { path: "$.JURISDICTION_ID", type: string }

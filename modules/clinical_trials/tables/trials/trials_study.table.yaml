@@ -15,6 +15,7 @@ description: The study kind (sensitive columns left out).
 tags: [clinical_trials]
 from:
   kind: study
+rows: open
 columns:
   STUDY_ID:
     path: $.STUDY_ID

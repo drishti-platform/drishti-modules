@@ -30,7 +30,7 @@ CUTOFF_TIME text R Local time HH:MM after which a payment misses the day
 TIME_ZONE text R IANA time zone of the cut-off
 SETTLEMENT_SYSTEM text R The settlement system or scheme (invented in the sample)
 BUSINESS_DAYS_ONLY flag R Whether the rail runs only on business days
-""", dated="dated snapshot", enums={"RAIL": RAILS}, name="SETTLEMENT_SYSTEM", see=["payment", "payment-settlement"], bi=["RAIL", "CURRENCY", "CUTOFF_TIME"], retention=40),
+""", dated="dated snapshot", enums={"RAIL": RAILS}, name="SETTLEMENT_SYSTEM", see=["payment", "payment-settlement"], bi=["RAIL", "CURRENCY", "CUTOFF_TIME"], retention=40, rows_open=True),
     "payment": K("PAYPM", "Payment", "One payment with its rail, direction, amount, parties, status and cut-off; the fraud score is as the fraud engine supplied it.", "PAYMENT_ID", "PMT", """
 PAYMENT_ID id R Payment id: PMT-, the date and a number
 RAIL code R WIRE, ACH, SEPA, CHEQUE, INSTANT or CARD
@@ -98,7 +98,7 @@ STATUS code R PENDING or SETTLED
 }
 
 S = {
-    "version": "0.1.2", "changes": [("0.1.2", 'Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`).'), ("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
+    "version": "0.1.2", "changes": [("0.1.2", 'Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). Its public reference tables declare `rows: open`, so a person a row rule limits on the kind still sees them.'), ("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
     "id": "payments", "domain": "payments", "code": "PAY", "title": "Payments", "menu": "payments", "icon": "arrow-left-right", "personal": True,
     "about": "Payment flows, cut-offs, exceptions, settlement positions and fraud flags as supplied",
     "intro": "Payments as the operations systems supply them: individual payments with their status and cut-off, the exceptions that need repair, the fraud flags with their scores, daily flows by rail and currency, and the settlement positions. "

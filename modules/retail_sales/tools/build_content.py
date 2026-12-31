@@ -152,7 +152,7 @@ SPEC = {"id": "retail_sales", "files": {
  'tags': ['retail', 'retail_sales'],
  'from': {'kind': 'retail-calendar'},
  'keys': ['CAL_DATE'],
- 'columns': {'CAL_DATE': {'path': '$.CAL_DATE', 'type': 'date'},
+ 'rows': 'open', 'columns': {'CAL_DATE': {'path': '$.CAL_DATE', 'type': 'date'},
              'DAY_OF_WEEK': {'path': '$.DAY_OF_WEEK', 'type': 'integer'},
              'ISO_WEEK': {'path': '$.ISO_WEEK', 'type': 'integer'},
              'MONTH': {'path': '$.MONTH', 'type': 'integer'},

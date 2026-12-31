@@ -15,6 +15,7 @@ description: The surveillance-count kind (sensitive columns left out).
 tags: [public_health]
 from:
   kind: surveillance-count
+rows: open
 columns:
   COUNT_ID:
     path: $.COUNT_ID

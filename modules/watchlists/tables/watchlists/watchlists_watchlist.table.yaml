@@ -15,6 +15,7 @@ description: "Watch list: A published list (sanctions, politically exposed perso
 tags: [watchlists]
 from:
   kind: watchlist
+rows: open
 columns:
   LIST_TYPE:
     path: $.LIST_TYPE

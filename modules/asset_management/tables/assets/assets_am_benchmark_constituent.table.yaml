@@ -15,6 +15,7 @@ description: "Benchmark constituent: A member of a benchmark with its weight as 
 tags: [asset_management]
 from:
   kind: am-benchmark-constituent
+rows: open
 columns:
   BENCHMARK_ID:
     path: $.BENCHMARK_ID

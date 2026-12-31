@@ -136,10 +136,10 @@ S = {
     },
     "bi": {"tables": [
         {"name": "geography_countries", "title": "Geography: countries", "description": "Countries with region, population and area.", "kind": "country",
-         "columns": [("NAME", "string", None), ("COUNTRY_ISO2", "string", None), ("COUNTRY_ISO3", "string", None), ("REGION", "string", None), ("SUBREGION", "string", None),
+         "rows": "open", "columns": [("NAME", "string", None), ("COUNTRY_ISO2", "string", None), ("COUNTRY_ISO3", "string", None), ("REGION", "string", None), ("SUBREGION", "string", None),
                      ("CAPITAL", "string", None), ("CURRENCY_CODE", "string", None), ("POPULATION", "decimal", "amount0"), ("AREA_KM2", "decimal", "amount0")]},
         {"name": "geography_cities", "title": "Geography: cities", "description": "Cities with country, region and population.", "kind": "city",
-         "columns": [("NAME", "string", None), ("COUNTRY_ISO2", "string", None), ("ADMIN1_ISO", "string", None), ("FEATURE_CODE", "string", None),
+         "rows": "open", "columns": [("NAME", "string", None), ("COUNTRY_ISO2", "string", None), ("ADMIN1_ISO", "string", None), ("FEATURE_CODE", "string", None),
                      ("TIME_ZONE", "string", None), ("POPULATION", "decimal", "amount0")]}],
         "models": [
             {"name": "geography-countries", "title": "Places by country", "description": "Countries by region: count, population and area, as published.",

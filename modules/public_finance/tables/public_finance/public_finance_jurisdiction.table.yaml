@@ -15,6 +15,7 @@ description: "A government whose finances are shown."
 endorsement: draft
 tags: [public_finance, jurisdiction]
 from: { kind: jurisdiction }
+rows: open
 columns:
   JURISDICTION_ID: { path: "$.JURISDICTION_ID", type: string }
   NAME: { path: "$.NAME", type: string }

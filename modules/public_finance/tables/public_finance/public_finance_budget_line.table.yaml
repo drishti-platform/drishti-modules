@@ -15,6 +15,7 @@ description: "A budget amount by function, year and type, as published."
 endorsement: draft
 tags: [public_finance, budget-line]
 from: { kind: budget-line }
+rows: open
 columns:
   BL_ID: { path: "$.BL_ID", type: string }
   JURISDICTION_ID: { path: "$.JURISDICTION_ID", type: string }

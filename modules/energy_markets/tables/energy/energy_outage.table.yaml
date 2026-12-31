@@ -15,6 +15,7 @@ description: "Outages by area, fuel and type."
 tags: [energy_markets]
 from:
   kind: outage
+rows: open
 columns:
   AREA_ID:
     path: $.AREA_ID

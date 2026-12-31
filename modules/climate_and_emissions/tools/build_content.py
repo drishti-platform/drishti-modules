@@ -103,6 +103,7 @@ description: "Emissions of one country, sector, gas and year as published by an 
 endorsement: draft
 tags: [climate, emission-country]
 from: { kind: emission-country }
+rows: open
 columns:
   EC_ID: { path: "$.EC_ID", type: string }
   COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }
@@ -147,6 +148,7 @@ description: "A hazard rating of a country or region for one peril, scenario and
 endorsement: draft
 tags: [climate, hazard-zone]
 from: { kind: hazard-zone }
+rows: open
 columns:
   HZ_ID: { path: "$.HZ_ID", type: string }
   COUNTRY_ISO2: { path: "$.COUNTRY_ISO2", type: string }

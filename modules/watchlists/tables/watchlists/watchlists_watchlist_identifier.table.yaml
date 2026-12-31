@@ -15,6 +15,7 @@ description: "List identifier: An identifier of an entry (passport, national id,
 tags: [watchlists]
 from:
   kind: watchlist-identifier
+rows: open
 columns:
   ID_TYPE:
     path: $.ID_TYPE

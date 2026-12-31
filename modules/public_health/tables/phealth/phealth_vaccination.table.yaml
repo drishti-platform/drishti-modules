@@ -15,6 +15,7 @@ description: The vaccination kind (sensitive columns left out).
 tags: [public_health]
 from:
   kind: vaccination
+rows: open
 columns:
   VACC_ID:
     path: $.VACC_ID

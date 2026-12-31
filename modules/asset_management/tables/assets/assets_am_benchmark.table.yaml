@@ -15,6 +15,7 @@ description: "Benchmark: A reference index a fund is measured against, with its 
 tags: [asset_management]
 from:
   kind: am-benchmark
+rows: open
 columns:
   ASSET_CLASS:
     path: $.ASSET_CLASS

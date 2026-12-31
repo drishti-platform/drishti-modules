@@ -15,6 +15,7 @@ description: "Cities with country, region and population."
 tags: [geography]
 from:
   kind: city
+rows: open
 columns:
   NAME:
     path: $.NAME

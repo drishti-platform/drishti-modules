@@ -47,7 +47,7 @@ ADMIN1_ISO code R ISO 3166-2 region
 HAZARD_CLASS code R Hazard class 1 (low) to 5 (high) as the provider supplied it; never modelled here
 HAZARD_SOURCE text R The hazard-data provider
 BOUNDARY_REF geometry-ref R A reference to the zone's boundary in the geography module (not inline geometry)
-""", dated="dated snapshot", enums={"PERIL": PERIL, "HAZARD_CLASS": ["1", "2", "3", "4", "5"]}, name="ZONE_NAME", see=["cat-location-zone", "cat-accumulation"], bi=["PERIL", "HAZARD_CLASS", "ADMIN1_ISO", "HAZARD_SOURCE"], retention=40),
+""", dated="dated snapshot", enums={"PERIL": PERIL, "HAZARD_CLASS": ["1", "2", "3", "4", "5"]}, name="ZONE_NAME", see=["cat-location-zone", "cat-accumulation"], bi=["PERIL", "HAZARD_CLASS", "ADMIN1_ISO", "HAZARD_SOURCE"], retention=40, rows_open=True),
     "cat-location-zone": K("CATLZ", "Location zone", "The assignment of a location to the zone of a peril, with who geocoded it and how precisely.", "ASSIGNMENT_ID", "CLZ", """
 ASSIGNMENT_ID id R Assignment id: CLZ- and a number
 LOCATION_ID id R The location
@@ -84,11 +84,11 @@ PERIL code R The peril
 EVENT_DATE date R Date of the event
 ADMIN1_ISO code R The main region affected
 STATUS code R ACTIVE or CLOSED
-""", enums={"PERIL": PERIL, "STATUS": ["ACTIVE", "CLOSED"]}, see=["cat-location", "cat-peril-zone"], bi=["PERIL", "STATUS", "ADMIN1_ISO"]),
+""", enums={"PERIL": PERIL, "STATUS": ["ACTIVE", "CLOSED"]}, see=["cat-location", "cat-peril-zone"], bi=["PERIL", "STATUS", "ADMIN1_ISO"], rows_open=True),
 }
 
 S = {
-    "version": "0.1.2", "changes": [("0.1.2", 'Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`).'), ("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
+    "version": "0.1.2", "changes": [("0.1.2", 'Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). Its public reference tables declare `rows: open`, so a person a row rule limits on the kind still sees them.'), ("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
     "id": "cat_exposure", "domain": "cat", "code": "CAT", "title": "Catastrophe exposure", "menu": "cat", "icon": "geo-alt",     "about": "Insured locations by peril zone on maps, accumulation against capacity, and model losses shown as supplied",
     "intro": "Insured locations placed in the peril zones a hazard-data provider supplies, the accumulation of insured values by zone against capacity, the events, and the losses a catastrophe model produced elsewhere. "
              "**The module does not model catastrophes.** Hazard classes, zone assignments and model losses are as the providers and the model supplied them; the module shows, explains and routes.",

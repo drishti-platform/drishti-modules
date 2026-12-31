@@ -15,6 +15,7 @@ description: Price duration curve by hub and month.
 tags: [energy_analytics_py]
 from:
   kind: price-duration
+rows: open
 columns:
   HUB_ID:
     path: $.HUB_ID
