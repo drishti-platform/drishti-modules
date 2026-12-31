@@ -8,6 +8,15 @@
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
+<!-- help
+kind: tutorial
+track: risk-engines
+minutes: 30
+level: intermediate
+needs:
+  modules: [large_exposures_py]
+  data: [le-counterparties, le-exposures, le-capital]
+-->
 # Large exposures: the tutorial
 
 > This tutorial takes about 30 minutes. In it you:

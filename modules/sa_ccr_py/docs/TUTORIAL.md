@@ -8,6 +8,15 @@
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
+<!-- help
+kind: tutorial
+track: risk-engines
+minutes: 30
+level: intermediate
+needs:
+  modules: [sa_ccr_py]
+  data: [saccr-netting-sets, saccr-trades]
+-->
 # SA-CCR: the tutorial
 
 > About 30 minutes. In this tutorial you:

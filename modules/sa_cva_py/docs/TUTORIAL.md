@@ -8,6 +8,15 @@
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
+<!-- help
+kind: tutorial
+track: risk-engines
+minutes: 30
+level: intermediate
+needs:
+  modules: [sa_cva_py]
+  data: [cva-sensitivities, cva-exposures]
+-->
 # sa_cva_py: tutorial (SAMPLE)
 
 > Version 0.2.1. About 30 minutes. You load the module's sample data, read a day's SA-CVA capital, open the **SA-CVA Playground**, change its book and

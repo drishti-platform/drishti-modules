@@ -8,6 +8,15 @@
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
+<!-- help
+kind: tutorial
+track: bi
+minutes: 20
+level: beginner
+needs:
+  modules: [geography, retail_sales]
+  data: [store, product, sales-line]
+-->
 # retail_sales: tutorial
 
 A hands-on walk from an empty lake to a like-for-like number. About 20 minutes with the committed sample. Every step shows the screen, the command line and the YAML behind it. Commands marked "needs a running server" read through the server's API; `verify` and `build` run on the files alone.

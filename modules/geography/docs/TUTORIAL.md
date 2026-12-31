@@ -8,6 +8,15 @@
 
   See the LICENSE file in the root of this repository for the full terms.
 -->
+<!-- help
+kind: tutorial
+track: data
+minutes: 15
+level: beginner
+needs:
+  modules: [geography]
+  data: [country, admin1, city]
+-->
 # geography: tutorial
 
 Hands on, about fifteen minutes: install the module, load its public reference data into a lake, open a country and a city, and join a
