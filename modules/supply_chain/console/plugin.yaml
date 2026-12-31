@@ -44,6 +44,6 @@ routes:
   title: Stock position
 home:
   cards:
-  - {title: "Supply chain", route: scsu, cmd: "SCSU"}
+  - {title: "Supply chain", route: scsu, open: first, cmd: "SCSU"}
 api:                         # the endpoints its pages may call at /m/supply_chain/api/..., forwarded to /api/v1/supply_chain/... as the person; this module has no server part, so none
   proxy: []

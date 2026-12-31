@@ -176,7 +176,7 @@ routes:
   title: Pay band
 home:
   cards:
-  - {title: "Workforce", route: wfou, cmd: "WFOU"}
+  - {title: "Workforce", route: wfou, open: first, cmd: "WFOU"}
 api:                         # the endpoints its pages may call at /m/workforce/api/..., forwarded to /api/v1/workforce/... as the person; this module has no server part, so none
   proxy: []
 ''',

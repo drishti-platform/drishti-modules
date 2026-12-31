@@ -181,7 +181,7 @@ routes:
   title: Award
 home:
   cards:
-  - {title: "Public finance", route: pfju, cmd: "PFJU"}
+  - {title: "Public finance", route: pfju, open: first, cmd: "PFJU"}
 api:                         # the endpoints its pages may call at /m/public_finance/api/..., forwarded to /api/v1/public_finance/... as the person; this module has no server part, so none
   proxy: []
 ''',

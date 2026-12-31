@@ -39,6 +39,6 @@ routes:
   title: Financed emissions
 home:
   cards:
-  - {title: "Climate and emissions", route: clec, cmd: "CLEC"}
+  - {title: "Climate and emissions", route: clec, open: first, cmd: "CLEC"}
 api:                         # the endpoints its pages may call at /m/climate_and_emissions/api/..., forwarded to /api/v1/climate_and_emissions/... as the person; this module has no server part, so none
   proxy: []
