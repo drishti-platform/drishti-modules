@@ -37,7 +37,7 @@ menus:
     icon: shield
     desc: "The reporting bank's Tier 1 capital at each date (CAR Chapter 2) and whether it is a D-SIB or a G-SIB: the base every large exposure is measured against."
   - menu: large_exposures_py
-    label: Large exposures
+    label: Large exposures against Tier 1
     route: lex
     open: latest
     icon: shield
