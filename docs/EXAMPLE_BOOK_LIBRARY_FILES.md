@@ -42,7 +42,7 @@ summary: "Books and loans of a small lending library: what is on the shelf, what
 
 Books and loans of a lending library, as the library's own system supplies them. A teaching module: it shows how a Drishti module is made, packed, checked and deployed. **Drishti adds up and compares; it does not decide anything.** A late fee is as supplied, never calculated here.
 
-> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**.
+> **Built** means the file exists in this folder, parses and the data loads; **planned** means designed and not built. The committed data is **synthetic**. The domain panels and the maps or charts of the lens are **planned**.
 
 ## What it is
 
@@ -1504,6 +1504,7 @@ description: "Book: A title the library holds, with its author, genre and number
 tags: [book_library]
 from:
   kind: book
+rows: open
 columns:
   GENRE:
     path: $.GENRE
@@ -1615,7 +1616,7 @@ GENRE code R FICTION, SCIENCE, HISTORY, CHILDREN or REFERENCE
 PUBLISHED_YEAR integer R Year of first publication
 COPIES integer R Copies the library holds
 """, dated="dated snapshot", freq="daily", enums={"GENRE": ["FICTION", "SCIENCE", "HISTORY", "CHILDREN", "REFERENCE"]}, ranges={"COPIES": (0, None)},
-                  name="TITLE", see=["loan"], bi=["GENRE", "AUTHOR", "PUBLISHED_YEAR", "COPIES"], retention=40),
+                  name="TITLE", see=["loan"], bi=["GENRE", "AUTHOR", "PUBLISHED_YEAR", "COPIES"], retention=40, rows_open=True),
     "loan": K("LIBLN", "Loan", "One loan of a book to a borrower, with its due date and, once returned, its return date and late fee.", "LOAN_ID", "LN", """
 LOAN_ID id R Loan id: LN- and a number
 BOOK_ID id R The book lent
