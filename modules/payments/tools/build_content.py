@@ -98,7 +98,7 @@ STATUS code R PENDING or SETTLED
 }
 
 S = {
-    "version": "0.1.1", "changes": [("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
+    "version": "0.1.2", "changes": [("0.1.2", 'Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`).'), ("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
     "id": "payments", "domain": "payments", "code": "PAY", "title": "Payments", "menu": "payments", "icon": "arrow-left-right", "personal": True,
     "about": "Payment flows, cut-offs, exceptions, settlement positions and fraud flags as supplied",
     "intro": "Payments as the operations systems supply them: individual payments with their status and cut-off, the exceptions that need repair, the fraud flags with their scores, daily flows by rail and currency, and the settlement positions. "

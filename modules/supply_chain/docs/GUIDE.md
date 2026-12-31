@@ -26,7 +26,7 @@ root = ${site.dir}/lakes/supply
 **UI:** Admin, Modules, Available, `supply_chain`, Install. **CLI:**
 
 ```
-python tools/drishti.py module add supply_chain-0.1.1.dmod --reason "add supply_chain"
+python tools/drishti.py module add supply_chain-0.1.2.dmod --reason "add supply_chain"
 python tools/drishti.py module list
 ```
 

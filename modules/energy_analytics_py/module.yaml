@@ -9,7 +9,7 @@
 
 format: 1
 id: energy_analytics_py
-version: "0.2.1"
+version: "0.2.2"
 title: Energy analytics
 about: "Statistics on the energy_markets tables: price profile, volatility, hub correlation, price duration, mix share, load-price fit, storage band; a module written entirely in Python"
 domain: energy_analytics_py

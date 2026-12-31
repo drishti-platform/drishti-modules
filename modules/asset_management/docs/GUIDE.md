@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/assets
 **Command line:**
 
 ```
-python tools/drishti.py module add asset_management-0.1.1.dmod --reason "add asset_management"
+python tools/drishti.py module add asset_management-0.1.2.dmod --reason "add asset_management"
 python tools/drishti.py module list
 ```
 

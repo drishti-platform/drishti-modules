@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/lab
 **From the command line:**
 
 ```
-python tools/drishti.py module add lab_operations-0.1.1.dmod --reason "add lab_operations"
+python tools/drishti.py module add lab_operations-0.1.2.dmod --reason "add lab_operations"
 python tools/drishti.py module list
 ```
 

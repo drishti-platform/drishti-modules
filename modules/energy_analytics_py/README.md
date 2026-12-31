@@ -2,7 +2,7 @@
 module: energy_analytics_py
 title: Energy analytics
 domain: energy
-version: 0.2.1
+version: 0.2.2
 summary: Statistics on the energy_markets tables (profile, volatility, correlation, duration, mix, load fit, storage band), written entirely in Python
 ---
 <!--
@@ -116,4 +116,5 @@ so its figures describe invented prices. Real inputs carry the terms of their so
 
 | Version | What changed |
 |---|---|
+| 0.2.2 | Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). The tutorial carries its Help details: track, minutes, level and what it needs. |
 | 0.2.1 | The Home opens from the module menu and the landing links: its watch-list area is named `watch`, no longer the status row the page draws itself, which made the Home refuse to open. The engines and their outputs are unchanged (engine version 0.2.0). |

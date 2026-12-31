@@ -27,7 +27,7 @@ root = ${site.dir}/lakes/workforce
 **UI:** Admin, Modules, Available, `workforce`, Install. **CLI:**
 
 ```
-python tools/drishti.py module add workforce-0.1.1.dmod --reason "add workforce"
+python tools/drishti.py module add workforce-0.1.2.dmod --reason "add workforce"
 python tools/drishti.py module list
 ```
 

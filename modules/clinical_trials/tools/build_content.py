@@ -23,7 +23,7 @@ import modgen  # noqa: E402
 
 S = {'id': 'clinical_trials',
  'domain': 'trials',
- 'version': '0.1.1',
+ 'version': '0.1.2',
  'code': 'CTRL',
  'category': 'Health',
  'title': 'Clinical trials',

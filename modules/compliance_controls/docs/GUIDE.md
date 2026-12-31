@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/compliance
 **Command line:**
 
 ```
-python tools/drishti.py module add compliance_controls-0.1.1.dmod --reason "add compliance_controls"
+python tools/drishti.py module add compliance_controls-0.1.2.dmod --reason "add compliance_controls"
 python tools/drishti.py module list
 ```
 

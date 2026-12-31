@@ -10,7 +10,7 @@
 # The workforce module's manifest (docs/GUIDE.md): content (packs, lenses, homes, BI, console parts) and a thin Java entry; no server logic.
 format: 1
 id: workforce
-version: 0.1.1
+version: 0.1.2
 title: Workforce
 about: "Headcount, organisation, joiners and leavers, absence and pay bands as aggregations of supplied counts; synthetic data only, no personal details"
 domain: workforce

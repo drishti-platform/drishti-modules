@@ -29,11 +29,11 @@ The data is synthetic. Replace `<lake folder>` with your own folder.
 **From the command line:**
 
 ```
-python tools/drishti.py module add workforce-0.1.1.dmod --reason "add workforce"
+python tools/drishti.py module add workforce-0.1.2.dmod --reason "add workforce"
 python tools/drishti.py module list
 ```
 
-You should see `workforce 0.1.1` listed as installed.
+You should see `workforce 0.1.2` listed as installed.
 
 **YAML:** the module declares what it provides and what it only prefers (`module.yaml`):
 

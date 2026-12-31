@@ -33,7 +33,7 @@ def series(mn, label, desc, grain, idf, key, idp, ex_id, ex_text, strip, promote
 
 
 S = {
-    "id": "energy_markets", "domain": "energy", "version": "0.1.1", "code": "ENRG", "category": "Energy",
+    "id": "energy_markets", "domain": "energy", "version": "0.1.2", "code": "ENRG", "category": "Energy",
     "title": "Energy markets", "word": "ENERGY", "menu": "energy", "icon": "lightning-charge",
     "about": "Power and gas prices, load, generation mix, storage and outages, as published by market operators and agencies",
     "home_about": "Prices by hub, load against the operator's forecast, generation mix, storage and outages: freshness by table and what needs you",

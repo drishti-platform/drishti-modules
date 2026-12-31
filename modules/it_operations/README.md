@@ -2,7 +2,7 @@
 module: it_operations
 title: it_operations
 domain: ops
-version: 0.1.0
+version: 0.1.1
 summary: Services, hosts, incidents, changes, service levels, cloud cost and capacity, with a Drishti cluster's own metrics as the first source
 ---
 <!--

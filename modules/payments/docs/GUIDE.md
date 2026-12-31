@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/payments
 **Command line:**
 
 ```
-python tools/drishti.py module add payments-0.1.1.dmod --reason "add payments"
+python tools/drishti.py module add payments-0.1.2.dmod --reason "add payments"
 python tools/drishti.py module list
 ```
 

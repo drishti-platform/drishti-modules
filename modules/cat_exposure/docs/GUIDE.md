@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/cat
 **Command line:**
 
 ```
-python tools/drishti.py module add cat_exposure-0.1.1.dmod --reason "add cat_exposure"
+python tools/drishti.py module add cat_exposure-0.1.2.dmod --reason "add cat_exposure"
 python tools/drishti.py module list
 ```
 

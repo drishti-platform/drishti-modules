@@ -77,7 +77,7 @@ K = {
 }
 
 S = {
-    "id": "sa_cva_py", "domain": "sa_cva_py", "version": "0.2.1", "kernel": ">=1.2 <2.0", "code": "SACV", "category": "Risk",
+    "id": "sa_cva_py", "domain": "sa_cva_py", "version": "0.2.2", "kernel": ">=1.2 <2.0", "code": "SACV", "category": "Risk",
     "title": "SA-CVA sample", "menu": "sa_cva_py", "icon": "calculator",
     "about": "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 8, a module written entirely in Python and the template for new ones",
     "home_about": "SAMPLE module: the CVA sensitivities and exposures loaded, and the capital computed from them, with freshness and what needs you",

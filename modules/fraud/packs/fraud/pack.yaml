@@ -9,7 +9,7 @@
 
 pack: fraud
 domain: fraud
-version: "0.1.1"
+version: "0.1.2"
 code: FRD
 title: Fraud
 description: "Fraud events, alerts, rule hits, investigator queues, chargebacks and losses for card, account, application and payment fraud; scores as supplied"

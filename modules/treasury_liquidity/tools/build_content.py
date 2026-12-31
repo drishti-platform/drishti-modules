@@ -103,7 +103,7 @@ STATUS code R ABOVE_MINIMUM or BELOW_MINIMUM as supplied
 ALLK = list(K_)
 
 S = {
-    "version": "0.1.1", "changes": [("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
+    "version": "0.1.2", "changes": [("0.1.2", 'Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`).'), ("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
     "id": "treasury_liquidity", "domain": "treasury", "code": "TLQ", "title": "Treasury and liquidity", "menu": "treasury", "icon": "cash-stack",     "about": "Cash positions, flows, funding, the liquidity ladder, HQLA and LCR/NSFR inputs as supplied",
     "intro": "Cash positions and flows by account, funding instruments, the liquidity ladder, the buffer of high-quality liquid assets and the LCR and NSFR inputs of a treasury. "
              "**The module does not model liquidity.** Balances, gaps, haircuts and ratios are as the treasury and regulatory-reporting systems supplied them; the module shows, explains and routes.",

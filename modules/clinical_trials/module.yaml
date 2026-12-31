@@ -9,7 +9,7 @@
 
 format: 1
 id: clinical_trials
-version: "0.1.1"
+version: "0.1.2"
 title: Clinical trials
 about: "Trial registry (ClinicalTrials.gov public data), sites, arms, and a sponsor's own enrolment as supplied"
 domain: trials

@@ -9,7 +9,7 @@
 
 pack: credit_portfolio
 domain: credit
-version: "0.1.1"
+version: "0.1.2"
 code: CRP
 title: Credit portfolio
 description: "Loans, ratings, collateral, delinquency and provision inputs as supplied: obligors, facilities, balances, rating events, expected credit loss"

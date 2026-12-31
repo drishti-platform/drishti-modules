@@ -9,7 +9,7 @@
 
 format: 1
 id: cat_exposure
-version: "0.1.1"
+version: "0.1.2"
 title: Catastrophe exposure
 about: "Insured locations by peril zone on maps, accumulation against capacity, and model losses shown as supplied"
 domain: cat

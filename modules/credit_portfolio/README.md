@@ -2,7 +2,7 @@
 module: credit_portfolio
 title: Credit portfolio
 domain: credit
-version: 0.1.1
+version: 0.1.2
 summary: "Loans, ratings, collateral, delinquency and provision inputs as supplied: obligors, facilities, balances, rating events, expected credit loss"
 ---
 <!--
@@ -113,5 +113,6 @@ Installed by administrators from a catalogue release; activated per user. See [d
 
 | Version | What changed |
 |---|---|
+| 0.1.2 | Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). |
 | 0.1.1 | The Home opens from the module menu and the landing links: its watch-list area is named `watch`, no longer the status row the page draws itself, which made the Home refuse to open. The command line works when the module is installed as a package (`build` and `verify` read its data out of the `.dmod` and stop with an error when no data file is found), `build` passes the `--settings` it was given on to the loader, lays each table out as the pack declares (promoted columns) and stops on the loader's first non-zero exit code. |
 | 0.1.0 | First version. |

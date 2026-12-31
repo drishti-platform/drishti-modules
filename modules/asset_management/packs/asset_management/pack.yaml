@@ -9,7 +9,7 @@
 
 pack: asset_management
 domain: assets
-version: "0.1.1"
+version: "0.1.2"
 code: AMG
 title: Asset management
 description: "Funds, benchmarks, holdings, exposure breakdowns, look-through, NAV and performance as supplied"

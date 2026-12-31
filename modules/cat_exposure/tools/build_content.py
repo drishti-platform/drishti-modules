@@ -88,7 +88,7 @@ STATUS code R ACTIVE or CLOSED
 }
 
 S = {
-    "version": "0.1.1", "changes": [("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
+    "version": "0.1.2", "changes": [("0.1.2", 'Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`).'), ("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
     "id": "cat_exposure", "domain": "cat", "code": "CAT", "title": "Catastrophe exposure", "menu": "cat", "icon": "geo-alt",     "about": "Insured locations by peril zone on maps, accumulation against capacity, and model losses shown as supplied",
     "intro": "Insured locations placed in the peril zones a hazard-data provider supplies, the accumulation of insured values by zone against capacity, the events, and the losses a catastrophe model produced elsewhere. "
              "**The module does not model catastrophes.** Hazard classes, zone assignments and model losses are as the providers and the model supplied them; the module shows, explains and routes.",

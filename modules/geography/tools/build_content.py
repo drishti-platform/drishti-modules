@@ -24,7 +24,7 @@ SRC_NE = "public data: Natural Earth (public domain) and GeoNames (CC BY 4.0), p
 SRC_GN = "public data: GeoNames (CC BY 4.0), pulled by tools/refresh_geonames.py"
 
 S = {
-    "id": "geography", "domain": "geography", "version": "0.1.1", "code": "GEO", "category": "Geography",
+    "id": "geography", "domain": "geography", "version": "0.1.2", "code": "GEO", "category": "Geography",
     "title": "Geography", "word": "GEO", "menu": "geography", "icon": "globe",
     "about": "Countries, admin-1 regions, cities, postal areas and time zones: the join keys of every map",
     "home_about": "The reference data by table: freshness, loads and what needs you",

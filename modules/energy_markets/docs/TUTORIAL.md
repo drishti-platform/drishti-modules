@@ -30,7 +30,7 @@ and the module shows what operators publish: nothing is forecast or priced here.
 **From the command line:**
 
 ```
-python tools/drishti.py module add energy_markets-0.1.1.dmod --reason "add energy_markets"
+python tools/drishti.py module add energy_markets-0.1.2.dmod --reason "add energy_markets"
 python tools/drishti.py module list
 ```
 
