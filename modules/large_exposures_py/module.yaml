@@ -75,3 +75,9 @@ actions:                                             # the change a screen or a 
     audit: le-connection-note
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: le-counterparties, query: search LECP}
+    - {kind: le-exposures, query: search LEEX}
+    - {kind: le-capital, query: search LET1}
+    - {kind: large-exposures, query: search LEX}

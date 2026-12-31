@@ -68,3 +68,10 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: watchlist, query: search WLLST}
+    - {kind: watchlist-entry, query: search WLENT}
+    - {kind: watchlist-identifier, query: search WLIDN}
+    - {kind: watchlist-alias, query: search WLALS}
+    - {kind: party-listing, query: search WLMAT}

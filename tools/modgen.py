@@ -265,10 +265,11 @@ def needs(S: dict) -> str:
 
 def plugin(S: dict) -> str:
     """The console part: a Sutra route, menu entry and (first three) Home card per kind, and the module's composed pages (``S["pages"]``: id, path, page
-    (a file of console/pages), word, title, desc), each with its route, menu entry and a Home card in front; the API proxy is the generic views of
+    (a file of console/pages), word, title, desc, and ``playground``: the measures ``PLAY <MEASURE>`` opens it for), each with its route, menu entry and a Home card in front; the API proxy is the generic views of
     the kinds unless ``S["api"]`` names another prefix and its entries (docs/KERNEL_AND_MODULES.md, section 9)."""
     pages = S.get("pages", [])
-    routes = [{"id": P["id"], "path": P["path"], "page": P["page"], "function": P["word"], "title": P["title"]} for P in pages]
+    routes = [{"id": P["id"], "path": P["path"], "page": P["page"], "function": P["word"], "title": P["title"],
+               **({"playground": P["playground"]} if P.get("playground") else {})} for P in pages]
     routes += [{"id": K["mnemonic"].lower(), "path": f"/{S['id']}/{k}/{{id}}", "sutra": f"{S['id']}/{k}", "function": K["mnemonic"],
                 "title": K["label"]} for k, K in S["kinds"].items()]
     doc = {"format": 2, "module": S["id"], "title": S["title"], "routes": routes,
@@ -392,7 +393,8 @@ def module_yaml(S: dict) -> str:
            "docs": {"readme": "README.md", "help": "docs/help.yaml", "guides": ["docs/GUIDE.md", "docs/DATA_GUIDE.md"], "tutorials": ["docs/TUTORIAL.md"],
                     "knowledge": f"docs/knowledge/{S['id']}.md", "glossary": "docs/knowledge/glossary.yaml"},
            "resources": {"memory-mb": 64}}
-    return HEADER + dump(doc)
+    import yaml
+    return HEADER + dump(doc).rstrip("\n") + "\n" + modlib.proofs_block(yaml.safe_load(pack(S)))
 
 
 def checked(module: Path) -> int:

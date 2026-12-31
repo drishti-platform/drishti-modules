@@ -57,3 +57,11 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: country, query: search GEOC}
+    - {kind: admin1, query: search GEOA}
+    - {kind: city, query: search GEOT}
+    - {kind: postal-area, query: search GEOP}
+    - {kind: time-zone, query: search GEOZ}
+    - {kind: boundary, query: search GEOB}

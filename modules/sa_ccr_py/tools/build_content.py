@@ -193,7 +193,7 @@ S = {
                                                  'unit': '% of effective notional'}}}},
     # the SA-CCR page: tabs Capital, Playground, Explain, Files; its numbers are the engine's outputs (saccr-ead from the lake, saccr-playground,
     # saccr-explain); the console reaches the engine through the module's API proxy (prefix engines)
-    "pages": [{"id": "capital", "path": "/capital", "page": "sa_ccr_py_saccr.html", "word": "CCRPLAY", "title": "SA-CCR", "icon": "shield",
+    "pages": [{"id": "capital", "path": "/capital", "page": "sa_ccr_py_saccr.html", "word": "CCRPLAY", "title": "SA-CCR", "icon": "shield", "playground": ["SACCR", "CCR"],
                "desc": "The SA-CCR exposure at default: the total with RC and PFE, the add-ons by asset class, the largest netting sets; one netting set step "
                        "by step with each formula and its OSFI paragraph; a playground of 1 to 50 trades recomputed on the server; and the files."}],
     "api": {"prefix": "engines", "proxy": ["POST /sa-ccr/output", "GET /sa-ccr/outputs/{output}"]},

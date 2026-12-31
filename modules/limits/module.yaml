@@ -66,3 +66,10 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: limit-scope, query: search LMTSC}
+    - {kind: limit-definition, query: search LMTDF}
+    - {kind: limit-utilisation, query: search LMTUT}
+    - {kind: limit-breach, query: search LMTBR}
+    - {kind: limit-request, query: search LMTRQ}

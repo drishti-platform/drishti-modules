@@ -65,3 +65,9 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: study, query: search CTST}
+    - {kind: site, query: search CTSI}
+    - {kind: arm, query: search CTAR}
+    - {kind: enrolment, query: search CTEN}

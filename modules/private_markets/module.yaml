@@ -77,3 +77,12 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: pm-fund, query: search PMKFD}
+    - {kind: pm-commitment, query: search PMKCM}
+    - {kind: pm-capital-call, query: search PMKCC}
+    - {kind: pm-distribution, query: search PMKDS}
+    - {kind: pm-nav-report, query: search PMKNV}
+    - {kind: pm-portfolio-company, query: search PMKPC}
+    - {kind: pm-performance, query: search PMKPF}

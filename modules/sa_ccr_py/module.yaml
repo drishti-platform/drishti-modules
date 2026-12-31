@@ -62,3 +62,9 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: saccr-netting-sets, query: search CCRNS}
+    - {kind: saccr-trades, query: search CCRTR}
+    - {kind: saccr-ead, query: search SACCR}
+    - {kind: sa-ccr, query: search CCRSUP}

@@ -102,3 +102,10 @@ docs:
   - public_finance
 resources:
   memory-mb: 32
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: jurisdiction, query: search PFJU}
+    - {kind: budget-line, query: search PFBL}
+    - {kind: spending, query: search PFSP}
+    - {kind: debt, query: search PFDB}
+    - {kind: award, query: search PFAW}

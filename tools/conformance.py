@@ -14,7 +14,11 @@
 Run it through the machine's heavy-job gate; it never writes the repository (the copy is in a temporary folder, ``--keep`` leaves it).
 A module with a hard ``requires:`` is checked with the required package beside it: the packages of the modules it requires are put in its ``target/dmod`` folder
 (the framework offers the packages beside the checked one), so the module loads in the runtime of C11, C13 and C14 together with what it needs. Optional
-requirements are not installed, as in the framework's check. Exit code 0 only when every module passed."""
+requirements are not installed, as in the framework's check. Exit code 0 only when every module passed.
+
+``--doors`` also opens every door of each module that passed (``drishti.py doors``: landing, Home, View as, lens, menus, words, playgrounds) on the kit's one
+running server: the module and what it requires are installed into that server's modules folder, the stack is restarted, and any red door fails the module.
+It needs ``--settings`` (the kit stack's .ini), ``--modules-home`` (its modules folder) and DRISHTI_TOKEN_SECRET. A lane or kit stack, never a live one."""
 from __future__ import annotations
 
 import argparse
@@ -90,6 +94,27 @@ def server_checks(home: Path, folder: Path, out: Path, required: list[Path], env
     return text + done.stdout + done.stderr + ("" if done.returncode == 0 else "\nrefused: the checks failed")
 
 
+def doors(a, home: Path, module: str, packages: list[Path], stage: Path, env: dict) -> tuple[bool, str]:
+    """Installs the module's packages into the kit server's modules folder, restarts the stack and opens every door; (passed, what was red)."""
+    staged = stage / "doors" / module
+    staged.mkdir(parents=True, exist_ok=True)
+    for p in packages:
+        shutil.copy2(p, staged / p.name)
+    cli = [sys.executable, str(home / "tools" / "drishti.py"), "--settings", str(Path(a.settings).resolve())]
+    table = stage / f"doors-{module}.json"
+    steps = [("install", [str(Path(env["JAVA_HOME"]) / "bin" / "java"), "-jar", str(server_jar(home)), "module", "install", str(staged), "--into", a.modules_home]),
+             ("stop", [*cli, "stop", "all"]),
+             ("start", [*cli, "start", "all", "--background"]),
+             ("doors", [*cli, "doors", "--console", a.console, "--server", a.server, "--json", str(table)])]
+    for name, command in steps:
+        done = subprocess.run(command, env=env, capture_output=True, text=True, check=False)
+        if done.returncode != 0 and name != "stop":                  # nothing to stop before the first module
+            lines = (done.stdout + done.stderr).splitlines()
+            red = [line for line in lines if line.startswith("[RED]")]
+            return False, f"{name} exit {done.returncode}\n" + "\n".join(red or lines[-20:])
+    return (True, "") if table.is_file() else (False, "the doors check wrote no table")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("modules", nargs="*")
@@ -97,7 +122,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--m2", help="the Maven repository folder (maven.repo.local)")
     ap.add_argument("--java-home", default=os.environ.get("JAVA_HOME", "/usr/lib/jvm/java-25-openjdk-amd64"))
     ap.add_argument("--keep", action="store_true", help="keep the staged copy and print where it is")
+    ap.add_argument("--doors", action="store_true", help="also open every door of each module on the kit's running server")
+    ap.add_argument("--settings", help="--doors: the kit stack's settings file")
+    ap.add_argument("--modules-home", help="--doors: the kit server's modules folder (drishti.modules.home of --settings)")
+    ap.add_argument("--console", default="http://127.0.0.1:17480", help="--doors: the kit console")
+    ap.add_argument("--server", default="http://127.0.0.1:18480", help="--doors: the kit server")
     a = ap.parse_args(argv)
+    if a.doors and not (a.settings and a.modules_home and os.environ.get("DRISHTI_TOKEN_SECRET")):
+        print("--doors needs --settings, --modules-home and DRISHTI_TOKEN_SECRET (without it only the administrator's doors are opened)", file=sys.stderr)
+        return 2
     home = Path(a.home).resolve()
     all_ids = {p.name for p in (REPO / "modules").iterdir() if (p / "module.yaml").is_file()}
     wanted = a.modules or sorted(all_ids)
@@ -117,6 +150,7 @@ def main(argv: list[str] | None = None) -> int:
         shutil.copytree(REPO / "modules" / m, stage / "modules" / m, ignore=ignore)
     packages: dict[str, Path] = {}
     failed: list[str] = []
+    checked: list[str] = []                                              # the modules whose doors were opened
     for m in chain:
         folder = stage / "modules" / m
         build = packing_project(folder)
@@ -141,6 +175,17 @@ def main(argv: list[str] | None = None) -> int:
         mine = sorted((build / "target" / "dmod").glob(f"{m}-*.dmod"))
         if mine:
             packages[m] = mine[-1]
+        if a.doors and ok:
+            need = [packages[r] for r in order([m], all_ids) if r in packages]        # the module and everything it requires
+            opened, why = doors(a, home, m, need, stage, env)
+            print(f"{m}: doors {'passed' if opened else 'FAILED'}" + ("" if opened else f": {why}"))
+            checked.append(m)
+            if not opened:
+                failed.append(m)
+    if a.doors:
+        skipped = [m for m in chain if m not in checked]
+        print(f"doors opened for {len(checked)} of {len(chain)} modules: {', '.join(checked)}" + (f"; NOT opened: {', '.join(skipped)}" if skipped else ""))
+        failed += [m for m in skipped if m not in failed]
     print(f"{len(chain) - len(failed)} of {len(chain)} modules passed" + (f"; failed: {', '.join(failed)}" if failed else ""))
     if a.keep:
         print(f"staged copy: {stage}")

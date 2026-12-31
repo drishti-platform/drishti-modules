@@ -69,3 +69,11 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: cat-location, query: search CATLC}
+    - {kind: cat-peril-zone, query: search CATZN}
+    - {kind: cat-location-zone, query: search CATLZ}
+    - {kind: cat-accumulation, query: search CATAC}
+    - {kind: cat-model-loss, query: search CATML}
+    - {kind: cat-event, query: search CATEV}

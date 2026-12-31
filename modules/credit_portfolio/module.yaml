@@ -75,3 +75,11 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: credit-obligor, query: search CRPOB}
+    - {kind: credit-facility, query: search CRPFC}
+    - {kind: credit-balance, query: search CRPBL}
+    - {kind: credit-rating-event, query: search CRPRT}
+    - {kind: credit-provision, query: search CRPPV}
+    - {kind: credit-collateral, query: search CRPCL}

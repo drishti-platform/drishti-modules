@@ -64,3 +64,9 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: indicator, query: search PHIN}
+    - {kind: indicator-value, query: search PHIV}
+    - {kind: surveillance-count, query: search PHSC}
+    - {kind: vaccination, query: search PHVC}

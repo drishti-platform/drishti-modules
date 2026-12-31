@@ -80,3 +80,13 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: am-benchmark, query: search AMGBM}
+    - {kind: am-fund, query: search AMGFD}
+    - {kind: am-holding, query: search AMGHD}
+    - {kind: am-benchmark-constituent, query: search AMGBC}
+    - {kind: am-exposure, query: search AMGEX}
+    - {kind: am-lookthrough, query: search AMGLT}
+    - {kind: am-nav, query: search AMGNV}
+    - {kind: am-performance, query: search AMGPF}

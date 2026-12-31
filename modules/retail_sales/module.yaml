@@ -82,3 +82,12 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: store, query: search RSTO}
+    - {kind: product, query: search RPRD}
+    - {kind: customer, query: search RCUS}
+    - {kind: sales-line, query: search RSAL}
+    - {kind: promotion, query: search RPRM}
+    - {kind: stock-position, query: search RSTK}
+    - {kind: retail-calendar, query: search RCAL}

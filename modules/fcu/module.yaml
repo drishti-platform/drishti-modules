@@ -78,3 +78,12 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: fcu-investigation, query: search FCUIN}
+    - {kind: fcu-subject, query: search FCUSB}
+    - {kind: fcu-entity-link, query: search FCULK}
+    - {kind: fcu-evidence, query: search FCUEV}
+    - {kind: fcu-task, query: search FCUTK}
+    - {kind: fcu-decision, query: search FCUDC}
+    - {kind: fcu-regulator-report, query: search FCURG}

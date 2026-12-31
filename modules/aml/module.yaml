@@ -70,3 +70,12 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: aml-customer, query: search AMLCU}
+    - {kind: aml-account, query: search AMLAC}
+    - {kind: aml-transaction, query: search AMLTX}
+    - {kind: aml-alert, query: search AMLAL}
+    - {kind: aml-case, query: search AMLCS}
+    - {kind: aml-case-decision, query: search AMLDC}
+    - {kind: aml-report, query: search AMLRP}

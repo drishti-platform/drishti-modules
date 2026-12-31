@@ -62,3 +62,12 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: energy-hub, query: search EHUB}
+    - {kind: power-price, query: search PWR}
+    - {kind: power-load, query: search PLOAD}
+    - {kind: generation-mix, query: search PGEN}
+    - {kind: gas-price, query: search GASP}
+    - {kind: gas-storage, query: search GSTO}
+    - {kind: outage, query: search OUTG}

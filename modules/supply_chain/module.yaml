@@ -109,3 +109,11 @@ docs:
   - supply_chain
 resources:
   memory-mb: 32
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: supplier, query: search SCSU}
+    - {kind: item, query: search SCIT}
+    - {kind: node, query: search SCND}
+    - {kind: order-line, query: search SCOL}
+    - {kind: shipment, query: search SCSH}
+    - {kind: stock, query: search SCST}
