@@ -205,3 +205,9 @@ console:
     - [LEEX LEE-20260930-00001, An exposure to a Maple group counterparty]
     - [LET1 T1-BANK, Tier 1 capital at the quarter end]
     - [LEX LEX-20260930-TOTAL, The large exposures of the quarter end]
+# The module's own role (README.md, Access rules): its record kinds only, masked fields masked, no administrator. It may ask for a
+# connection note; editing also needs edit.enabled, off as shipped, and the note waits for an approver who is never the writer.
+roles:
+  le-analyst:
+    kinds: [le-counterparties, le-exposures, le-capital, large-exposures]
+    edit: true

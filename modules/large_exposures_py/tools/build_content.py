@@ -157,7 +157,8 @@ S = {
                     "expect": [{"field": "tables.0.rows.0.22", "label": "Alder group % of Tier 1", "equals": 0.2703333333333333}]}],
     "bi": {"tables": [
         {"name": "large_exposures", "title": "Large exposures", "description": "Each group and counterparty against Tier 1 under OSFI B-2, with its members.", "kind": "large-exposures",
-         "columns": [("LEVEL", "string", None), ("ENTITY_NAME", "string", None), ("NAME", "string", None), ("LINK_REASON", "string", None),
+         "columns": [("ROW_ID", "string", None), ("ENTITY_ID", "string", None), ("COUNTERPARTY_ID", "string", None),
+                     ("LEVEL", "string", None), ("ENTITY_NAME", "string", None), ("NAME", "string", None), ("LINK_REASON", "string", None),
                      ("GROSS", "decimal", "amount0"), ("NET", "decimal", "amount0"), ("EXEMPT_TOTAL", "decimal", "amount0"),
                      ("SHARE_OF_TIER1", "decimal", "pct2"), ("LIMIT", "decimal", "pct0"), ("BREACH", "boolean", None)]}],
         "models": [

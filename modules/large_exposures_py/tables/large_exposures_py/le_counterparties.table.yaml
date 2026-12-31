@@ -1,0 +1,27 @@
+# Project Drishti · Any data. Any domain. One grammar.
+#
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>.
+# All rights reserved.
+#
+# PROPRIETARY AND CONFIDENTIAL.
+#
+# See the LICENSE file in the root of this repository for the full terms.
+rachana: 3
+table: bi.le_counterparties
+version: "1.0.0"
+title: Large exposure counterparties
+description: "Each counterparty with its parent, shares and the bank's connection note (the golden application le-connection-note reads it)."
+tags: [large_exposures_py]
+from:
+  kind: le-counterparties
+keys: [COUNTERPARTY_ID]
+columns:
+  COUNTERPARTY_ID: {path: $.COUNTERPARTY_ID, type: string, role: key, key: true}
+  NAME: {path: $.NAME, type: string}
+  PARENT_ID: {path: $.PARENT_ID, type: string}
+  VOTING_SHARE: {path: $.VOTING_SHARE, type: decimal, format: pct0}
+  REVENUE_SHARE: {path: $.REVENUE_SHARE, type: decimal, format: pct0}
+  CONNECTION_NOTE: {path: $.CONNECTION_NOTE, type: string}
+refresh:
+  on-load: true
+materialize: on-load

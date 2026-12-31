@@ -1,0 +1,21 @@
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved.
+# Proprietary and confidential: see the LICENSE file at the root of this repository.
+# Golden application: large exposures against Tier 1, the members of a group, and a note on a counterparty's connection that waits for
+# one approver (action le-counterparty.note-connection). The exposure figures are the engine's; the application only shows them.
+rachana: 1.10
+app: le-connection-note
+version: 1
+title: Large exposures and connections
+doc: {summary: "See each group against its limit, open its members and send a note on a connection for approval."}
+start: groups
+pages:
+  groups: {sutra: le-connection-note-groups@1, title: Groups}
+  group: {sutra: le-connection-note-group@1, title: Members}
+  note: {sutra: le-connection-note-note@1, title: Connection note}
+nav:
+- label: Large exposures
+  entries:
+  - {page: groups}
+events:
+  note-sent: {id: text}
+actions: [le-counterparty.note-connection]

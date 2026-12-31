@@ -1,0 +1,28 @@
+# Copyright (c) 2026 Ashutosh Sinha <ajsinha@gmail.com>. All rights reserved.
+# Proprietary and confidential: see the LICENSE file at the root of this repository.
+rachana: 1.10
+sutra: le-connection-note-group
+version: 1
+app: le-connection-note
+title: {id: args.name}
+args:
+  name: {type: text, required: true}
+data:
+  members: {table: bi.large_exposures, key: ROW_ID, where: '@.LEVEL == ''MEMBER'' && @.ENTITY_NAME == args.name'}
+panels:
+- id: members
+  kind: table
+  title: Members and why each is in the group
+  rows: $.members
+  columns:
+  - label: Counterparty
+    bind: '@.NAME'
+    link:
+      page: note
+      args: {id: '@.COUNTERPARTY_ID'}
+  - {label: Why in the group, bind: '@.LINK_REASON'}
+  - {label: After mitigation, bind: '@.NET', fmt: amount0}
+  actions:
+  - label: Back to groups
+    do:
+    - {go: groups}
