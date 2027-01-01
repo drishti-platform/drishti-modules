@@ -18,8 +18,10 @@ A module with a hard ``requires:`` is checked with the required package beside i
 requirements are not installed, as in the framework's check. Exit code 0 only when every module passed.
 
 ``--doors`` also opens every door of each module that passed (``drishti.py doors``: landing, Home, View as, lens, menus, words, playgrounds) on the kit's one
-running server: the module and what it requires are installed into that server's modules folder, the stack is restarted, and any red door fails the module.
-It needs ``--settings`` (the kit stack's .ini), ``--modules-home`` (its modules folder) and DRISHTI_TOKEN_SECRET. A kit stack, never a live one."""
+running server: the modules folder is put back as it was given (so one module's packs never meet another's), the module and what it requires are installed into
+it, each one's test data is loaded into its lake (``drishti.py <module> build``), the stack is restarted, and any red door fails the module. It needs
+``--settings`` (the kit stack's .ini), ``--modules-home`` (its modules folder), ``--data-dir`` (its data folder) and DRISHTI_TOKEN_SECRET. A kit stack, never
+a live one: its modules and data folders are written."""
 from __future__ import annotations
 
 import argparse
@@ -139,20 +141,51 @@ def server_checks(home: Path, folder: Path, out: Path, required: list[Path], env
     return text + done.stdout + done.stderr + ("" if done.returncode == 0 else "\nrefused: the checks failed")
 
 
-def doors(a, home: Path, module: str, packages: list[Path], stage: Path, env: dict) -> tuple[bool, str]:
-    """Installs the module's packages into the kit server's modules folder, restarts the stack and opens every door; (passed, what was red)."""
+def load_command(cli: list[str], module: str, data_dir: Path) -> list[str] | None:
+    """The command that loads a module's committed test data into its own lake, or None (no ``build`` command, or no lake of its own). The lake is given as
+    its folder, <data folder>/delta/<lake>, where the server reads a module's lake: ``lake build`` knows no module's lake by its name."""
+    folder = REPO / "modules" / module
+    source = "".join(f.read_text(encoding="utf-8") for f in sorted((folder / "cli").glob("*.py")))
+    lakes = sorted((folder / "lakes").glob("*.yaml"))
+    if 'add_parser("build"' not in source or not lakes:
+        return None
+    name = yaml.safe_load(lakes[0].read_text(encoding="utf-8"))["lake"]
+    data = ["--data", str(folder / "data" / "testdata")] if 'add_argument("--data"' in source else []    # such a loader reads no data out of a package
+    return [*cli, module, "build", "--lake", str(data_dir / "delta" / name), *data]
+
+
+def restore(folder: Path, kept: Path) -> None:
+    """The kit's modules folder as it was before the first module: what was installed since is removed, what was changed is put back."""
+    for f in folder.iterdir():
+        if not (kept / f.name).exists():
+            shutil.rmtree(f) if f.is_dir() else f.unlink()
+    shutil.copytree(kept, folder, dirs_exist_ok=True)
+
+
+def doors(a, home: Path, module: str, packages: list[Path], stage: Path, env: dict, needed: list[str] = ()) -> tuple[bool, str]:
+    """Installs the module's packages into the kit server's modules folder, loads their test data, restarts the stack and opens every door;
+    (passed, what was red)."""
     staged = stage / "doors" / module
     staged.mkdir(parents=True, exist_ok=True)
     for p in packages:
         shutil.copy2(p, staged / p.name)
     cli = [sys.executable, str(home / "tools" / "drishti.py"), "--settings", str(Path(a.settings).resolve())]
     table = stage / f"doors-{module}.json"
-    steps = [("install", [str(Path(env["JAVA_HOME"]) / "bin" / "java"), "-jar", str(server_jar(home)), "module", "install", str(staged), "--into", a.modules_home]),
-             ("stop", [*cli, "stop", "all"]),
+    loads = [(f"load {m}", load_command(cli, m, Path(a.data_dir).resolve())) for m in needed]
+    steps = [("stop", [*cli, "stop", "all"]),
+             ("restore", None),
+             ("install", [str(Path(env["JAVA_HOME"]) / "bin" / "java"), "-jar", str(server_jar(home)), "module", "install", str(staged), "--into", a.modules_home]),
+             *[(name, command) for name, command in loads if command],
              ("start", [*cli, "start", "all", "--background"]),
              ("doors", [*cli, "doors", "--console", a.console, "--server", a.server, "--json", str(table)])]
     for name, command in steps:
-        done = subprocess.run(command, env=env, capture_output=True, text=True, check=False)
+        if name == "restore":
+            if (stage / "modules-as-given").is_dir():
+                restore(Path(a.modules_home), stage / "modules-as-given")
+            continue
+        # a module with a loader of its own writes Delta with delta-rs: the Java loader would need the Lake product's class path, which a kit does not have
+        at = {**env, "LAKE_ENGINE": env.get("LAKE_ENGINE") or "python"} if name.startswith("load ") else env
+        done = subprocess.run(command, env=at, capture_output=True, text=True, check=False)
         if done.returncode != 0 and name != "stop":                  # nothing to stop before the first module
             lines = (done.stdout + done.stderr).splitlines()
             red = [line for line in lines if line.startswith("[RED]")]
@@ -170,11 +203,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--doors", action="store_true", help="also open every door of each module on the kit's running server")
     ap.add_argument("--settings", help="--doors: the kit stack's settings file")
     ap.add_argument("--modules-home", help="--doors: the kit server's modules folder (drishti.modules.home of --settings)")
+    ap.add_argument("--data-dir", help="--doors: the kit stack's data folder (drishti.data.dir of --settings); the modules' test data is loaded under it")
     ap.add_argument("--console", default="http://127.0.0.1:17480", help="--doors: the kit console")
     ap.add_argument("--server", default="http://127.0.0.1:18480", help="--doors: the kit server")
     a = ap.parse_args(argv)
-    if a.doors and not (a.settings and a.modules_home and os.environ.get("DRISHTI_TOKEN_SECRET")):
-        print("--doors needs --settings, --modules-home and DRISHTI_TOKEN_SECRET (without it only the administrator's doors are opened)", file=sys.stderr)
+    if a.doors and not (a.settings and a.modules_home and a.data_dir and os.environ.get("DRISHTI_TOKEN_SECRET")):
+        print("--doors needs --settings, --modules-home, --data-dir and DRISHTI_TOKEN_SECRET (without it only the administrator's doors are opened)", file=sys.stderr)
         return 2
     home = Path(a.home).resolve()
     all_ids = {p.name for p in (REPO / "modules").iterdir() if (p / "module.yaml").is_file()}
@@ -190,6 +224,8 @@ def main(argv: list[str] | None = None) -> int:
     stage = Path(tempfile.mkdtemp(prefix="drishti-conformance-"))
     (stage / "modules").mkdir()
     shutil.copy2(REPO / "pom.xml", stage / "pom.xml")
+    if a.doors:
+        shutil.copytree(a.modules_home, stage / "modules-as-given")
     ignore = shutil.ignore_patterns("__pycache__", "target")
     for m in chain:
         shutil.copytree(REPO / "modules" / m, stage / "modules" / m, ignore=ignore)
@@ -227,7 +263,7 @@ def main(argv: list[str] | None = None) -> int:
             packages[m] = mine[-1]
         if a.doors and ok:
             need = [packages[r] for r in order([m], all_ids) if r in packages]        # the module and everything it requires
-            opened, why = doors(a, home, m, need, stage, env)
+            opened, why = doors(a, home, m, need, stage, env, [r for r in order([m], all_ids) if r in packages])
             print(f"{m}: doors {'passed' if opened else 'FAILED'}" + ("" if opened else f": {why}"))
             checked.append(m)
             if not opened:
