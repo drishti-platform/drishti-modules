@@ -332,6 +332,7 @@ S = {'id': 'lab_operations',
                                  ('Samples in runs', 'sum(run.SAMPLE_COUNT)', 'amount0', 'Samples in the runs.'),
                                  ('QC results', 'count(qc_result)', None, 'How many QC measurements.')]}]},
  'optional': {'clinical_trials': '>=0.1 <1'},
+ 'pack_fields': ['RUN_ID'],   # another module uses the name for its own kind: this pack's links only
  'optional_kinds': {}}
 
 # Declared beside the pack by this module only: GenUI/MCP tool suggestions and the

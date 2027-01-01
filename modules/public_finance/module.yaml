@@ -33,7 +33,7 @@ requires:
 provides:
   kinds:
     public_finance:
-    - jurisdiction
+    - pf-jurisdiction
     - budget-line
     - spending
     - debt
@@ -104,7 +104,7 @@ resources:
   memory-mb: 32
 acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
   proofs:
-    - {kind: jurisdiction, query: search PFJU}
+    - {kind: pf-jurisdiction, query: search PFJU}
     - {kind: budget-line, query: search PFBL}
     - {kind: spending, query: search PFSP}
     - {kind: debt, query: search PFDB}

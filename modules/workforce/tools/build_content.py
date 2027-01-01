@@ -819,10 +819,10 @@ graph:
       label: Parent Unit Id
     COUNTRY_ISO2:
       kind: country
-      label: Country Iso2
+      label: Country iso2
     ADMIN1_ISO:
       kind: admin1
-      label: Admin1 Iso
+      label: Admin1 iso
     ORG_UNIT_ID:
       kind: org-unit
       label: Org Unit Id

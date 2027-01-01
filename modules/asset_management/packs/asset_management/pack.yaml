@@ -65,6 +65,7 @@ graph:
     FUND_ID:
       kind: am-fund
       label: Fund id
+      scope: pack
     UNDERLYING_FUND_ID:
       kind: am-fund
       label: Underlying fund id

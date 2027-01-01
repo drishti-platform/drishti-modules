@@ -453,6 +453,7 @@ S = {'id': 'hospital_operations',
                                   'pc2',
                                   'Minutes used over planned.')]}]},
  'optional': {'geography': '>=0.1 <1'},
+ 'pack_fields': ['FACILITY_ID'],   # another module uses the name for its own kind: this pack's links only
  'optional_kinds': {'geography': ['country', 'admin1']}}
 
 # Declared beside the pack by this module only: GenUI/MCP tool suggestions and the

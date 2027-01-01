@@ -12,7 +12,7 @@
 
 format: 1
 functions:
-  - {word: PFJU, about: Jurisdiction, opens: "kind:jurisdiction"}
+  - {word: PFJU, about: Jurisdiction, opens: "kind:pf-jurisdiction"}
   - {word: PFBL, about: "Budget line", opens: "kind:budget-line"}
   - {word: PFSP, about: Spending, opens: "kind:spending"}
   - {word: PFDB, about: Debt, opens: "kind:debt"}

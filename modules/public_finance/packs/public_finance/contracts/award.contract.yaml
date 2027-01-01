@@ -52,7 +52,7 @@ fields:
   presence: required
   description: "Jurisdiction."
   example: "PF-J-CA-FED"
-  link: "jurisdiction"
+  link: "pf-jurisdiction"
 - name: AWARD_DATE
   type: date
   presence: required

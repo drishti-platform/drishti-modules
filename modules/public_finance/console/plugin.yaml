@@ -13,8 +13,8 @@ module: public_finance
 title: Public finance
 routes:
 - id: pfju
-  path: /public_finance/jurisdiction/{id}
-  sutra: public_finance/jurisdiction
+  path: /public_finance/pf-jurisdiction/{id}
+  sutra: public_finance/pf-jurisdiction
   function: PFJU
   title: Jurisdiction
 - id: pfbl

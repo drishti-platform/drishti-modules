@@ -113,7 +113,8 @@ S = {
     "lens_title": "Drishti Treasury", "lens_about": "Cash, funding, the liquidity ladder, the HQLA buffer and the LCR and NSFR as the treasury systems supply them. Nothing is modelled here",
     "home_about": "Cash by currency, the ladder by bucket, ratios against their minimum, failed flows: freshness by table and what needs you",
     "placeholder": "TLQAC <account id>, TLQCP <position id>, TLQRT <ratio id>  then <GO>",
-    "optional": {"reference_data": ">=1.0 <2", "market_data": ">=1.0 <2", "geography": ">=0.1 <1"}, "optional_kinds": {"reference_data": ["party"], "geography": ["country"]},
+    "optional": {"reference_data": ">=1.0 <2", "market_data": ">=1.0 <2", "geography": ">=0.1 <1"}, "pack_fields": ["ACCOUNT_ID"],   # another module uses the name for its own kind: this pack's links only
+    "optional_kinds": {"reference_data": ["party"], "geography": ["country"]},
     "dep_optional": "`reference_data` (counterparties of flows), `market_data` (the FX rates a site may reconcile the supplied USD amounts against), `geography` (country joins); without them those joins are off and say which data was not found.",
     "customer_source": "The treasury management, cash-management and regulatory-reporting systems (exports as JSONL)",
     "sources_text": "No public source. A site loads its account list, the day's balances and flows, the funding book, the ladder, the HQLA register and the ratios from the regulatory-reporting system, one JSONL file per table and business date.",

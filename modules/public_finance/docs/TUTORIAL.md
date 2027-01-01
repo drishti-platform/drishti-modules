@@ -15,7 +15,7 @@ minutes: 15
 level: beginner
 needs:
   modules: [public_finance]
-  data: [jurisdiction, budget-line, debt]
+  data: [pf-jurisdiction, budget-line, debt]
 -->
 # public_finance: tutorial
 
@@ -47,7 +47,7 @@ requires:
 provides:
   kinds:
     public_finance:
-    - jurisdiction
+    - pf-jurisdiction
     - budget-line
     - spending
     - debt
@@ -68,14 +68,14 @@ python tools/drishti.py public_finance build --lake <lake folder>
 Printed:
 
 ```
-jurisdiction: 10 rows checked
+pf-jurisdiction: 10 rows checked
 budget-line: 660 rows checked
 spending: 360 rows checked
 debt: 100 rows checked
 award: 3754 rows checked
 ```
 
-`verify` prints one line per kind (jurisdiction, budget-line, spending, debt, award) and returns 0 when every key is present and unique. `build` writes Delta tables
+`verify` prints one line per kind (pf-jurisdiction, budget-line, spending, debt, award) and returns 0 when every key is present and unique. `build` writes Delta tables
 `public_finance.<kind>`, partitioned by `business_date`.
 
 **YAML:** bind the lake in your `.ini`:
@@ -93,7 +93,7 @@ root = <lake folder>
 
 ```
 python tools/drishti.py public_finance kinds
-python tools/drishti.py public_finance lookup jurisdiction <id>
+python tools/drishti.py public_finance lookup pf-jurisdiction <id>
 ```
 
 Printed:
@@ -106,12 +106,12 @@ PFDB     debt           key DEBT_ID        Debt
 PFAW     award          key AWARD_KEY      Award
 ```
 
-The `jurisdiction` record page (example `PFJU <id>`) shows: Name, Level, Country Iso2, Admin1 Iso, Currency, Fiscal Year Start Mmdd.
+The `pf-jurisdiction` record page (example `PFJU <id>`) shows: Name, Level, Country Iso2, Admin1 Iso, Currency, Fiscal Year Start Mmdd.
 
 **YAML:** the contract (`packs/*/contracts/<kind>.contract.yaml`) names the command word, the key and the fields (first fields shown):
 
 ```yaml
-kind: jurisdiction
+kind: pf-jurisdiction
 mnemonic: PFJU
 key: [JURISDICTION_ID]
 id-pattern: [^PF-J-]
@@ -140,7 +140,7 @@ id-pattern: [^PF-BL-]
 dated-by: business_date
 fields:
   - {name: BL_ID, type: id, presence: required}
-  - {name: JURISDICTION_ID, type: id, presence: required, link: jurisdiction}
+  - {name: JURISDICTION_ID, type: id, presence: required, link: pf-jurisdiction}
   - {name: FISCAL_YEAR, type: integer, presence: required}
   - {name: FUNCTION_CODE, type: code, presence: required}
 ```

@@ -145,6 +145,7 @@ S = {
     "home_about": "Alerts and cases by status and region, decisions waiting for a second pair of eyes, report filing: freshness by table and what needs you",
     "placeholder": "AMLAL <alert id>, AMLCS <case id>, AMLCU <customer id>  then <GO>",
     "optional": {"reference_data": ">=1.0 <2", "watchlists": ">=0.1 <1", "geography": ">=0.1 <1"},
+    "pack_fields": ["ACCOUNT_ID", "CUSTOMER_ID"],   # another module uses the name for its own kind: this pack's links only
     "optional_kinds": {"reference_data": ["party"], "watchlists": ["watchlist-entry"], "geography": ["country"]},
     "dep_optional": "`reference_data` (a customer's party), `watchlists` (the entry an alert matched), `geography` (country joins); without them those joins are off and say which data was not found.",
     "customer_source": "The bank's monitoring engine, core banking and case system (exports as JSONL)",

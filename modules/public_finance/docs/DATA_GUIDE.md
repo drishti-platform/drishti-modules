@@ -12,11 +12,11 @@
 
 > **Built** (contracts, synthetic test data and its generator, lake form). The tables below are the shipped contracts (`packs/public_finance/contracts/`). General rules (JSONL then Delta then connector, `business_date` partition, as-of history, contract field attributes) are in `docs/DATA_CONVENTIONS.md` of the drishti-modules repository.
 
-**Domain folder:** `public_finance`. **Lake tables:** `public_finance.jurisdiction`, `budget-line`, `spending`, `debt`, `award`. jurisdiction is a dated
+**Domain folder:** `public_finance`. **Lake tables:** `public_finance.jurisdiction` (the kind `pf-jurisdiction`), `budget-line`, `spending`, `debt`, `award`. pf-jurisdiction is a dated
 reference snapshot; budget-line is loaded per fiscal-year release; spending and award are series per business day (new and amended records);
 debt is a daily series. Presence: R required, O optional. Common columns: `business_date`, `source`, `loaded_at`. All amounts carry their currency; none are converted.
 
-## jurisdiction (key JURISDICTION_ID)
+## pf-jurisdiction (key JURISDICTION_ID)
 
 | Column | Type | Presence | Meaning |
 |---|---|---|---|
@@ -89,7 +89,7 @@ debt is a daily series. Presence: R required, O optional. Common columns: `busin
 ## Keys, history and contracts
 
 - **Keys** as in the headings. Amended records are new rows on their date; as-of picks the latest per key on or before the date asked.
-- **Contracts** (planned, class `fundamental` for jurisdiction and budget-line, `transactional` for spending and award; cadence annual, monthly or daily):
+- **Contracts** (planned, class `fundamental` for pf-jurisdiction and budget-line, `transactional` for spending and award; cadence annual, monthly or daily):
   patterns and enums as above; currency codes ISO 4217; `FISCAL_YEAR` four digits; relationship checks, reported not dropped: `JURISDICTION_ID`,
   `COUNTRY_ISO2`, `ADMIN1_ISO` exist. Function and product code lists differ by source: each is kept with a `CODE_SYSTEM` noted in the contract, never mapped by guess.
 
@@ -129,7 +129,7 @@ Example line (`award`):
 
 | Kind | Committed sample | Rows |
 |---|---|---|
-| jurisdiction | synthetic | 10 |
+| pf-jurisdiction | synthetic | 10 |
 | budget-line | synthetic | 660 |
 | spending | synthetic | 360 |
 | debt | synthetic | 100 |

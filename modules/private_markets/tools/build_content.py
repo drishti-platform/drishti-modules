@@ -104,7 +104,8 @@ S = {
     "lens_title": "Drishti Private markets", "lens_about": "Private funds, commitments, calls, distributions and reported NAVs as the general partners and administrators report them. Nothing is valued here",
     "home_about": "Calls due or overdue, unfunded commitments, reported NAVs by age: freshness by table and what needs you",
     "placeholder": "PMKFD <fund id>, PMKCM <commitment id>, PMKCC <call id>  then <GO>",
-    "optional": {"geography": ">=0.1 <1", "reference_data": ">=1.0 <2", "market_data": ">=1.0 <2"}, "optional_kinds": {"geography": ["country"]},
+    "optional": {"geography": ">=0.1 <1", "reference_data": ">=1.0 <2", "market_data": ">=1.0 <2"}, "pack_fields": ["FUND_ID"],   # another module uses the name for its own kind: this pack's links only
+    "optional_kinds": {"geography": ["country"]},
     "dep_optional": "`geography` (country joins), `reference_data` (general partners and investors as parties), `market_data` (FX); without them those joins are off and say which data was not found.",
     "customer_source": "The administrator's and general partners' reports, the investor's commitment ledger (exports as JSONL)",
     "sources_text": "No public source. A site loads its commitment ledger, capital-call and distribution notices, general partners' quarterly NAV and performance reports and portfolio-company schedules, one JSONL file per table and business date.",

@@ -73,6 +73,7 @@ graph:
     CUSTOMER_ID:
       kind: customer
       label: Customer
+      scope: pack
     PROMO_ID:
       kind: promotion
       label: Promotion
@@ -81,10 +82,10 @@ graph:
       label: Home store
     COUNTRY_ISO2:
       kind: country
-      label: Country
+      label: Country iso2
     ADMIN1_ISO:
       kind: admin1
-      label: Region
+      label: Admin1 iso
     CITY_ID:
       kind: city
       label: City

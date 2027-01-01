@@ -57,6 +57,7 @@ graph:
     ACCOUNT_ID:
       kind: liquidity-account
       label: Account id
+      scope: pack
   badges: {}
 connectors:
   treasury_liquidity_store:

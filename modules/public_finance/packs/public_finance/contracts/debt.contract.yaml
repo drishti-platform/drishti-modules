@@ -42,7 +42,7 @@ fields:
   presence: required
   description: "Jurisdiction."
   example: "PF-J-US-FED"
-  link: "jurisdiction"
+  link: "pf-jurisdiction"
 - name: INSTRUMENT
   type: code
   presence: required

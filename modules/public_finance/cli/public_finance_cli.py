@@ -30,7 +30,7 @@ from pathlib import Path
 
 DOMAIN = "public_finance"
 KINDS = {
-    "jurisdiction": [
+    "pf-jurisdiction": [
         "PFJU",
         "JURISDICTION_ID",
         "Jurisdiction"
