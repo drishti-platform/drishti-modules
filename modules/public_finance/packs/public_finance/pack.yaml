@@ -15,7 +15,7 @@ code: PFN
 title: Public finance
 description: "Government budgets, spending, debt and procurement awards from open-government sources, as published"
 kinds:
-- jurisdiction
+- pf-jurisdiction
 - budget-line
 - spending
 - debt
@@ -23,7 +23,7 @@ kinds:
 sutras: sutras
 mnemonics:
   PFJU:
-    kind: jurisdiction
+    kind: pf-jurisdiction
     label: Jurisdiction
   PFBL:
     kind: budget-line
@@ -39,7 +39,7 @@ mnemonics:
     label: Award
 graph:
   id-patterns:
-    - {pattern: ^PF-J-, kind: jurisdiction}
+    - {pattern: ^PF-J-, kind: pf-jurisdiction}
     - {pattern: ^PF-BL-, kind: budget-line}
     - {pattern: ^PF-SP-, kind: spending}
     - {pattern: ^PF-DB-, kind: debt}
@@ -52,7 +52,7 @@ graph:
       kind: admin1
       label: Admin1 iso
     JURISDICTION_ID:
-      kind: jurisdiction
+      kind: pf-jurisdiction
       label: Jurisdiction Id
     PLACE_COUNTRY_ISO2:
       kind: country
@@ -64,18 +64,24 @@ connectors:
   public_finance_store:
     plugin: delta
     enabled: ${DRISHTI_LAKE_ENABLED:true}
-    kinds: [jurisdiction, budget-line, spending, debt, award]
+    kinds: [pf-jurisdiction, budget-line, spending, debt, award]
     settings:
       layout:
-        jurisdiction: { search: true }
+        pf-jurisdiction: { search: true }
         budget-line: { search: true }
         spending: { search: true }
         debt: { search: true }
         award: { search: true }
       lake: public_finance
       lake-tables: public_finance.jurisdiction,public_finance.budget-line,public_finance.spending,public_finance.debt,public_finance.award
-      mode.jurisdiction: effective
+      mode.pf-jurisdiction: effective
       mode.budget-line: effective
       mode.spending: effective
       mode.debt: effective
       mode.award: effective
+lake:
+  tables:
+    public_finance.jurisdiction:
+      kind: pf-jurisdiction
+      id: JURISDICTION_ID
+      promote: [NAME, LEVEL, COUNTRY_ISO2, ADMIN1_ISO, CURRENCY]

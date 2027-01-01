@@ -9,7 +9,7 @@
 
 # The kinds the module reads (its own, then those of the modules it joins to); the site binds each to its own connectors (config/bindings.yaml).
 needs:
-- kind: jurisdiction
+- kind: pf-jurisdiction
   contract: '>=1.0 <2'
   required: false
 - kind: budget-line

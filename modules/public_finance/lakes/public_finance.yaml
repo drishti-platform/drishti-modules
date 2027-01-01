@@ -15,9 +15,10 @@ root: ${lake.data.dir:${drishti.data.dir}}/delta/public_finance
 defaults: {load-mode: replace}
 tables:
   public_finance.jurisdiction:
+    kind: pf-jurisdiction
     uri: "${lake.root}/public_finance/jurisdiction"
     format: delta
-    contract: jurisdiction@1
+    contract: pf-jurisdiction@1
     id: JURISDICTION_ID
     promote: [NAME, LEVEL, COUNTRY_ISO2, ADMIN1_ISO, CURRENCY]
     retention: 260

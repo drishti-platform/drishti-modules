@@ -21,13 +21,13 @@ code: PFN
 title: Public finance
 summary: Government budgets, spending, debt and procurement awards from open-government sources, as published
 kinds:
-- jurisdiction
+- pf-jurisdiction
 - budget-line
 - spending
 - debt
 - award
 commands:
-  PFJU: jurisdiction
+  PFJU: pf-jurisdiction
   PFBL: budget-line
   PFSP: spending
   PFDB: debt
@@ -65,7 +65,7 @@ Government budgets, spending, debt and procurement awards from open-government s
 
 Every kind the pack owns, read from its manifest, its samples and its Sutras: how its ids look, its fields (type, an example, what it means), its nested lists and the fields that link to other kinds. A path `A[].B` is field `B` of every element of list `A`.
 
-### `jurisdiction`
+### `pf-jurisdiction`
 
 **Jurisdiction** · mnemonic `PFJU`.
 
@@ -78,14 +78,14 @@ Fields, from 10 sample documents:
 | `COUNTRY_ISO2` | string | `US` | Country Iso2; link to `country` |
 | `CURRENCY` | string | `USD` | Currency |
 | `FISCAL_YEAR_START_MMDD` | string | `1001` | Fiscal Year Start Mmdd |
-| `JURISDICTION_ID` | string | `PF-J-US-FED` | link to `jurisdiction` |
+| `JURISDICTION_ID` | string | `PF-J-US-FED` | link to `pf-jurisdiction` |
 | `LEVEL` | string | `national` | Level |
 | `NAME` | string | `Example federal government (US)` | Name |
 | `business_date` | date | `2026-12-01` | — |
 | `source` | string | `synthetic` | — |
 | `ADMIN1_ISO` | string | `US-NY` | Admin1 Iso; link to `admin1` (in 80%) |
 
-Links: `ADMIN1_ISO` → `admin1`, `COUNTRY_ISO2` → `country`, `JURISDICTION_ID` → `jurisdiction`.
+Links: `ADMIN1_ISO` → `admin1`, `COUNTRY_ISO2` → `country`, `JURISDICTION_ID` → `pf-jurisdiction`.
 
 ### `budget-line`
 
@@ -103,13 +103,13 @@ Fields, from 25 sample documents:
 | `FISCAL_YEAR` | integer | `2023` | Fiscal Year |
 | `FUNCTION_CODE` | string | `010` | Function Code |
 | `FUNCTION_NAME` | string | `General government` | Function Name |
-| `JURISDICTION_ID` | string | `PF-J-US-FED` | Jurisdiction Id; link to `jurisdiction` |
+| `JURISDICTION_ID` | string | `PF-J-US-FED` | Jurisdiction Id; link to `pf-jurisdiction` |
 | `LINE_TYPE` | string | `appropriation` | Line Type |
 | `VERSION` | string | `actual` | Version |
 | `business_date` | date | `2026-12-01` | — |
 | `source` | string | `synthetic` | — |
 
-Links: `JURISDICTION_ID` → `jurisdiction`.
+Links: `JURISDICTION_ID` → `pf-jurisdiction`.
 
 ### `spending`
 
@@ -124,7 +124,7 @@ Fields, from 25 sample documents:
 | `AGENCY_CODE` | string | `AGY-01` | Agency Code |
 | `AGENCY_NAME` | string | `Synthetic Agency 1` | Agency Name |
 | `CURRENCY` | string | `USD` | — |
-| `JURISDICTION_ID` | string | `PF-J-US-FED` | Jurisdiction Id; link to `jurisdiction` |
+| `JURISDICTION_ID` | string | `PF-J-US-FED` | Jurisdiction Id; link to `pf-jurisdiction` |
 | `OBLIGATED_AMOUNT` | number | `1442163771.0` | Obligated Amount |
 | `OUTLAYED_AMOUNT` | number | `1189093426.0` | — |
 | `PERIOD` | date | `2025-01-01` | Period |
@@ -132,7 +132,7 @@ Fields, from 25 sample documents:
 | `business_date` | date | `2026-12-01` | — |
 | `source` | string | `synthetic` | — |
 
-Links: `JURISDICTION_ID` → `jurisdiction`.
+Links: `JURISDICTION_ID` → `pf-jurisdiction`.
 
 ### `debt`
 
@@ -148,12 +148,12 @@ Fields, from 25 sample documents:
 | `DEBT_ID` | string | `PF-DB-US-FED-bills-2026-12-01` | — |
 | `HOLDER_CLASS` | string | `total` | Holder Class |
 | `INSTRUMENT` | string | `bills` | Instrument |
-| `JURISDICTION_ID` | string | `PF-J-US-FED` | Jurisdiction Id; link to `jurisdiction` |
+| `JURISDICTION_ID` | string | `PF-J-US-FED` | Jurisdiction Id; link to `pf-jurisdiction` |
 | `OUTSTANDING_AMOUNT` | number | `4367124244278.0` | Outstanding Amount |
 | `business_date` | date | `2026-12-01` | — |
 | `source` | string | `synthetic` | — |
 
-Links: `JURISDICTION_ID` → `jurisdiction`.
+Links: `JURISDICTION_ID` → `pf-jurisdiction`.
 
 ### `award`
 
@@ -175,7 +175,7 @@ Fields, from 25 sample documents:
 | `AWARD_KEY` | string | `PF-AW-SYN-000000-0` | — |
 | `AWARD_YEAR` | integer | `2025` | Award Year |
 | `CURRENCY` | string | `CAD` | — |
-| `JURISDICTION_ID` | string | `PF-J-CA-FED` | Jurisdiction Id; link to `jurisdiction` |
+| `JURISDICTION_ID` | string | `PF-J-CA-FED` | Jurisdiction Id; link to `pf-jurisdiction` |
 | `MODIFICATION_NO` | integer | `0` | Modification No |
 | `PLACE_ADMIN1_ISO` | string | `CA-QC` | link to `admin1` |
 | `PLACE_COUNTRY_ISO2` | string | `CA` | link to `country` |
@@ -183,13 +183,13 @@ Fields, from 25 sample documents:
 | `business_date` | date | `2026-12-01` | — |
 | `source` | string | `synthetic` | — |
 
-Links: `JURISDICTION_ID` → `jurisdiction`, `PLACE_ADMIN1_ISO` → `admin1`, `PLACE_COUNTRY_ISO2` → `country`.
+Links: `JURISDICTION_ID` → `pf-jurisdiction`, `PLACE_ADMIN1_ISO` → `admin1`, `PLACE_COUNTRY_ISO2` → `country`.
 
 ## Screens and commands
 
 | Command | Kind | Opens |
 |---|---|---|
-| `PFJU` | `jurisdiction` | Jurisdiction |
+| `PFJU` | `pf-jurisdiction` | Jurisdiction |
 | `PFBL` | `budget-line` | Budget line |
 | `PFSP` | `spending` | Spending |
 | `PFDB` | `debt` | Debt |
@@ -203,7 +203,7 @@ Screens (Sutras):
 | `award` | `award` | A procurement or grant award, one row per original and per modification. |
 | `budget-line` | `budget-line` | A budget amount by function, year and type, as published. |
 | `debt` | `debt` | Debt outstanding of a jurisdiction by instrument at a date. |
-| `jurisdiction` | `jurisdiction` | A government whose finances are shown. |
+| `pf-jurisdiction` | `pf-jurisdiction` | A government whose finances are shown. |
 | `spending` | `spending` | Spending of an agency in a month, as published. |
 
 ## Data sources and licences
@@ -227,7 +227,7 @@ The connectors it brings (written once to `config/connectors/<name>.yaml`, then 
 
 | Connector | Plugin | Kinds | Enabled |
 |---|---|---|---|
-| `public_finance_store` | `delta` | `jurisdiction`, `budget-line`, `spending`, `debt`, `award` | `${DRISHTI_LAKE_ENABLED:true}` |
+| `public_finance_store` | `delta` | `pf-jurisdiction`, `budget-line`, `spending`, `debt`, `award` | `${DRISHTI_LAKE_ENABLED:true}` |
 
 Settings (environment variables) its connectors read: `DRISHTI_LAKE_ENABLED`.
 
@@ -241,7 +241,7 @@ Every kind of the pack has a data contract: a YAML file beside the pack (`config
 
 | Command | Kind | Class | Key | Grain | Contract | Example |
 |---|---|---|---|---|---|---|
-| `PFJU` | `jurisdiction` | fundamental | `JURISDICTION_ID` | One row per jurisdiction per business date, keyed by JURISDICTION_ID. | [PFJU: Jurisdiction](../../../../docs/contracts/packs/public_finance.md#pfju-jurisdiction-jurisdiction) (`contracts/jurisdiction.contract.yaml`) | [example](../../../../docs/contracts/packs/world-economy.md#example-world-economy-jurisdiction) |
+| `PFJU` | `pf-jurisdiction` | fundamental | `JURISDICTION_ID` | One row per jurisdiction per business date, keyed by JURISDICTION_ID. | [PFJU: Jurisdiction](../../../../docs/contracts/packs/public_finance.md#pfju-jurisdiction-jurisdiction) (`contracts/pf-jurisdiction.contract.yaml`) | [example](../../../../docs/contracts/packs/world-economy.md#example-world-economy-jurisdiction) |
 | `PFBL` | `budget-line` | fundamental | `BL_ID` | One row per budget-line per business date, keyed by BL_ID. | [PFBL: Budget line](../../../../docs/contracts/packs/public_finance.md#pfbl-budget-line-budget-line) (`contracts/budget-line.contract.yaml`) | — (no test data) |
 | `PFSP` | `spending` | transactional | `SPEND_ID` | One row per spending per business date, keyed by SPEND_ID. | [PFSP: Spending](../../../../docs/contracts/packs/public_finance.md#pfsp-spending-spending) (`contracts/spending.contract.yaml`) | — (no test data) |
 | `PFDB` | `debt` | transactional | `DEBT_ID` | One row per debt per business date, keyed by DEBT_ID. | [PFDB: Debt](../../../../docs/contracts/packs/public_finance.md#pfdb-debt-debt) (`contracts/debt.contract.yaml`) | — (no test data) |
@@ -255,7 +255,7 @@ Where each kind's data comes from, how it reaches the lake and how to check it. 
 
 | Command | Kind | Origin | How it reaches Drishti |
 |---|---|---|---|
-| `PFJU` | `jurisdiction` | not described in tools/packgen/common/data_retrieval.yaml | `data/testdata/world-economy/jurisdiction/` → `lake demo` → connector `civic-store` |
+| `PFJU` | `pf-jurisdiction` | not described in tools/packgen/common/data_retrieval.yaml | `data/testdata/world-economy/jurisdiction/` → `lake demo` → connector `civic-store` |
 | `PFBL` | `budget-line` | not described in tools/packgen/common/data_retrieval.yaml | `data/testdata/public_finance/budget-line/` → connector `None` |
 | `PFSP` | `spending` | not described in tools/packgen/common/data_retrieval.yaml | `data/testdata/public_finance/spending/` → connector `None` |
 | `PFDB` | `debt` | not described in tools/packgen/common/data_retrieval.yaml | `data/testdata/public_finance/debt/` → connector `None` |

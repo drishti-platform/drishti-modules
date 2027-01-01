@@ -68,7 +68,7 @@ def main():
     for st in ("CA-ON", "CA-QC", "CA-BC", "CA-AB"):
         js.append({"JURISDICTION_ID": f"PF-J-{st}", "NAME": f"Example province {st}", "LEVEL": "state-province", "COUNTRY_ISO2": "CA", "ADMIN1_ISO": st,
                    "CURRENCY": "CAD", "FISCAL_YEAR_START_MMDD": "0401"})
-    write_kind(a.out, "public_finance", "jurisdiction", day, js)
+    write_kind(a.out, "public_finance", "pf-jurisdiction", day, js)
     bl, sp, db, aw = [], [], [], []
     for j in js:
         jid, cur = j["JURISDICTION_ID"], j["CURRENCY"]

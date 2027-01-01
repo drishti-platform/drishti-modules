@@ -118,7 +118,7 @@ title: "Public finance: Jurisdiction"
 description: "A government whose finances are shown."
 endorsement: draft
 tags: [public_finance, jurisdiction]
-from: { kind: jurisdiction }
+from: { kind: pf-jurisdiction }
 rows: open
 columns:
   JURISDICTION_ID: { path: "$.JURISDICTION_ID", type: string }
@@ -159,8 +159,8 @@ module: public_finance
 title: Public finance
 routes:
 - id: pfju
-  path: /public_finance/jurisdiction/{id}
-  sutra: public_finance/jurisdiction
+  path: /public_finance/pf-jurisdiction/{id}
+  sutra: public_finance/pf-jurisdiction
   function: PFJU
   title: Jurisdiction
 - id: pfbl
@@ -189,7 +189,7 @@ home:
 api:                         # the endpoints its pages may call at /m/public_finance/api/..., forwarded to /api/v1/public_finance/... as the person; this module has no server part, so none
   proxy: []
 ''',
-    'data/needs.yaml': Dump('# The kinds the module reads (its own, then those of the modules it joins to); the site binds each to its own connectors (config/bindings.yaml).\n', {'needs': [{'kind': 'jurisdiction', 'contract': '>=1.0 <2', 'required': False},
+    'data/needs.yaml': Dump('# The kinds the module reads (its own, then those of the modules it joins to); the site binds each to its own connectors (config/bindings.yaml).\n', {'needs': [{'kind': 'pf-jurisdiction', 'contract': '>=1.0 <2', 'required': False},
            {'kind': 'budget-line', 'contract': '>=1.0 <2', 'required': False},
            {'kind': 'spending', 'contract': '>=1.0 <2', 'required': False},
            {'kind': 'debt', 'contract': '>=1.0 <2', 'required': False},
@@ -299,9 +299,10 @@ root: ${lake.data.dir:${drishti.data.dir}}/delta/public_finance
 defaults: {load-mode: replace}
 tables:
   public_finance.jurisdiction:
+    kind: pf-jurisdiction
     uri: "${lake.root}/public_finance/jurisdiction"
     format: delta
-    contract: jurisdiction@1
+    contract: pf-jurisdiction@1
     id: JURISDICTION_ID
     promote: [NAME, LEVEL, COUNTRY_ISO2, ADMIN1_ISO, CURRENCY]
     retention: 260
@@ -376,7 +377,7 @@ requires:
 provides:
   kinds:
     public_finance:
-    - jurisdiction
+    - pf-jurisdiction
     - budget-line
     - spending
     - debt
@@ -501,7 +502,7 @@ fields:
   presence: required
   description: "Jurisdiction."
   example: "PF-J-CA-FED"
-  link: "jurisdiction"
+  link: "pf-jurisdiction"
 - name: AWARD_DATE
   type: date
   presence: required
@@ -603,7 +604,7 @@ fields:
   presence: required
   description: "Jurisdiction."
   example: "PF-J-US-FED"
-  link: "jurisdiction"
+  link: "pf-jurisdiction"
 - name: FISCAL_YEAR
   type: integer
   presence: required
@@ -675,7 +676,7 @@ fields:
   presence: required
   description: "Jurisdiction."
   example: "PF-J-US-FED"
-  link: "jurisdiction"
+  link: "pf-jurisdiction"
 - name: INSTRUMENT
   type: code
   presence: required
@@ -697,8 +698,8 @@ fields:
   description: "Currency."
   example: "USD"
 ''',
-    'packs/public_finance/contracts/jurisdiction.contract.yaml': '''# Data contract of the jurisdiction kind (command PFJU).
-kind: jurisdiction
+    'packs/public_finance/contracts/pf-jurisdiction.contract.yaml': '''# Data contract of the jurisdiction kind (command PFJU).
+kind: pf-jurisdiction
 mnemonic: PFJU
 pack: public_finance
 version: '1.0'
@@ -719,7 +720,7 @@ cadence:
 binding-hint:
   lake-table: public_finance.jurisdiction
   test-data:
-  - data/testdata/public_finance/jurisdiction
+  - data/testdata/public_finance/pf-jurisdiction
 fields:
 - name: JURISDICTION_ID
   type: id
@@ -795,7 +796,7 @@ fields:
   presence: required
   description: "Jurisdiction."
   example: "PF-J-US-FED"
-  link: "jurisdiction"
+  link: "pf-jurisdiction"
 - name: AGENCY_CODE
   type: code
   presence: required
@@ -839,7 +840,7 @@ code: PFN
 title: Public finance
 description: "Government budgets, spending, debt and procurement awards from open-government sources, as published"
 kinds:
-- jurisdiction
+- pf-jurisdiction
 - budget-line
 - spending
 - debt
@@ -847,7 +848,7 @@ kinds:
 sutras: sutras
 mnemonics:
   PFJU:
-    kind: jurisdiction
+    kind: pf-jurisdiction
     label: Jurisdiction
   PFBL:
     kind: budget-line
@@ -863,7 +864,7 @@ mnemonics:
     label: Award
 graph:
   id-patterns:
-    - {pattern: ^PF-J-, kind: jurisdiction}
+    - {pattern: ^PF-J-, kind: pf-jurisdiction}
     - {pattern: ^PF-BL-, kind: budget-line}
     - {pattern: ^PF-SP-, kind: spending}
     - {pattern: ^PF-DB-, kind: debt}
@@ -876,7 +877,7 @@ graph:
       kind: admin1
       label: Admin1 iso
     JURISDICTION_ID:
-      kind: jurisdiction
+      kind: pf-jurisdiction
       label: Jurisdiction Id
     PLACE_COUNTRY_ISO2:
       kind: country
@@ -888,21 +889,27 @@ connectors:
   public_finance_store:
     plugin: delta
     enabled: ${DRISHTI_LAKE_ENABLED:true}
-    kinds: [jurisdiction, budget-line, spending, debt, award]
+    kinds: [pf-jurisdiction, budget-line, spending, debt, award]
     settings:
       layout:
-        jurisdiction: { search: true }
+        pf-jurisdiction: { search: true }
         budget-line: { search: true }
         spending: { search: true }
         debt: { search: true }
         award: { search: true }
       lake: public_finance
       lake-tables: public_finance.jurisdiction,public_finance.budget-line,public_finance.spending,public_finance.debt,public_finance.award
-      mode.jurisdiction: effective
+      mode.pf-jurisdiction: effective
       mode.budget-line: effective
       mode.spending: effective
       mode.debt: effective
       mode.award: effective
+lake:
+  tables:
+    public_finance.jurisdiction:
+      kind: pf-jurisdiction
+      id: JURISDICTION_ID
+      promote: [NAME, LEVEL, COUNTRY_ISO2, ADMIN1_ISO, CURRENCY]
 ''',
     'packs/public_finance/sutras/award.v1.sutra.yaml': '''# Built from the Drishti UI kit only: no screen code of its own.
 rachana: 1.3
@@ -1014,9 +1021,9 @@ panels:
   - { use: source-footer@1 }
 keys: { F9: raw }
 ''',
-    'packs/public_finance/sutras/jurisdiction.v1.sutra.yaml': '''# Built from the Drishti UI kit only: no screen code of its own.
+    'packs/public_finance/sutras/pf-jurisdiction.v1.sutra.yaml': '''# Built from the Drishti UI kit only: no screen code of its own.
 rachana: 1.3
-sutra: jurisdiction
+sutra: pf-jurisdiction
 version: 1
 libraries: [core@1]
 description: "A government whose finances are shown."
@@ -1038,7 +1045,7 @@ doc:
   see-also: []
   keywords: ["jurisdiction", "public_finance"]
   since: "0.1.0"
-match: { kind: jurisdiction, priority: 10 }
+match: { kind: pf-jurisdiction, priority: 10 }
 title: { pill: "Public finance · Jurisdiction", id: $.JURISDICTION_ID, with: $.NAME }
 strip:
   - { label: "Name", bind: $.NAME }
@@ -1105,7 +1112,7 @@ CLI = {
         14
     ],
     "kinds": {
-        "jurisdiction": {
+        "pf-jurisdiction": {
             "mnemonic": "PFJU",
             "key": [
                 "JURISDICTION_ID"

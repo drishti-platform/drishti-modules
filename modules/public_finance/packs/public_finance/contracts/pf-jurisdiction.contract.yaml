@@ -8,7 +8,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 
 # Data contract of the jurisdiction kind (command PFJU).
-kind: jurisdiction
+kind: pf-jurisdiction
 mnemonic: PFJU
 pack: public_finance
 version: '1.0'
@@ -29,7 +29,7 @@ cadence:
 binding-hint:
   lake-table: public_finance.jurisdiction
   test-data:
-  - data/testdata/public_finance/jurisdiction
+  - data/testdata/public_finance/pf-jurisdiction
 fields:
 - name: JURISDICTION_ID
   type: id

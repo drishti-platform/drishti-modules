@@ -94,7 +94,7 @@ Type the word in the console's command box, then `<GO>`; with an id it opens tha
 
 | Word | Kind | Opens |
 |---|---|---|
-| `PFJU` | `jurisdiction` | Jurisdiction: A government whose finances are shown. |
+| `PFJU` | `pf-jurisdiction` | Jurisdiction: A government whose finances are shown. |
 | `PFBL` | `budget-line` | Budget line: A budget amount by function, year and type, as published. |
 | `PFSP` | `spending` | Spending: Spending of an agency in a month, as published. |
 | `PFDB` | `debt` | Debt: Debt outstanding of a jurisdiction by instrument at a date. |
@@ -107,7 +107,7 @@ Examples: `PFJU`, `PFBL where FISCAL_YEAR = ...`.
 
 ```
 python tools/drishti.py public_finance kinds
-python tools/drishti.py public_finance lookup jurisdiction <id>
+python tools/drishti.py public_finance lookup pf-jurisdiction <id>
 python tools/drishti.py public_finance verify
 python tools/drishti.py public_finance build --lake <name or folder>
 ```
@@ -116,7 +116,7 @@ python tools/drishti.py public_finance build --lake <name or folder>
 
 ### Rachana, pivot and calc functions
 
-- Rachana: no function of its own. The kinds join to others by their link columns, for example `join jurisdiction to public_finance.budget-line on JURISDICTION_ID` where a link exists.
+- Rachana: no function of its own. The kinds join to others by their link columns, for example `join pf-jurisdiction to public_finance.budget-line on JURISDICTION_ID` where a link exists.
 - Pivot: the BI model `public_finance` (`tables/public_finance/`) gives sums and counts such as `Jurisdiction · Jurisdictions`, `Budget line · Budget amount`, `Spending · Obligated`, `Debt · Outstanding`, `Award · Awarded`; pivot any column of its tables.
 - Calc: none; the module only sums, counts and compares supplied figures.
 

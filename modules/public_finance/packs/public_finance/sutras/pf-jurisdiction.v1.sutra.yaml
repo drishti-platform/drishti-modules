@@ -9,7 +9,7 @@
 
 # Built from the Drishti UI kit only: no screen code of its own.
 rachana: 1.3
-sutra: jurisdiction
+sutra: pf-jurisdiction
 version: 1
 libraries: [core@1]
 description: "A government whose finances are shown."
@@ -31,7 +31,7 @@ doc:
   see-also: []
   keywords: ["jurisdiction", "public_finance"]
   since: "0.1.0"
-match: { kind: jurisdiction, priority: 10 }
+match: { kind: pf-jurisdiction, priority: 10 }
 title: { pill: "Public finance · Jurisdiction", id: $.JURISDICTION_ID, with: $.NAME }
 strip:
   - { label: "Name", bind: $.NAME }

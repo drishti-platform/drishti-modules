@@ -12,21 +12,26 @@ The server merges the packs it loads one name at a time (its pack loader): a kin
 columns or pivot of a kind, a role, a connector and a route are each claimed under one name ("field COUNTERPARTY_ID"; a field with
 ``scope: pack`` under the pack's own, "field COUNTERPARTY_ID@<pack>"). Two packs that do not
 extend each other and declare one name differently refuse the later pack, so a module that loads alone can fail beside another. This test
-applies the same rule to the packs of every module in modules/ (the catalogue's built and code-written modules) and names each clash.
+applies the same rule to the packs of every module in modules/ (the catalogue's built and code-written modules) and names each clash. With a
+framework checkout (``DRISHTI_HOME``, else the folder ``drishti`` beside this repository) the framework's own packs are read too: they are installed
+beside these modules, so a kind of theirs is taken.
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
+import pytest
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent
 MODULES = REPO / "modules"
+FRAMEWORK = Path(os.environ.get("DRISHTI_HOME") or REPO.parent / "drishti") / "modules"
 
-def _packs() -> list[tuple[str, str, dict]]:
+def _packs(modules: Path = MODULES) -> list[tuple[str, str, dict]]:
     """(module, pack name, manifest) of every pack of every module."""
     out = []
-    for y in sorted(MODULES.glob("*/packs/*/pack.yaml")):
+    for y in sorted(modules.glob("*/packs/*/pack.yaml")):
         m = yaml.safe_load(y.read_text(encoding="utf-8")) or {}
         out.append((y.parents[2].name, str(m.get("pack") or y.parent.name), m))
     return out
@@ -107,6 +112,16 @@ def test_every_module_can_be_switched_on_with_every_other():
     assert not found, ("packs of different modules claim one name differently; the server refuses the later pack when both modules are on. "
                        "Declare it identically (one target, one label), give a field two domains use for their own kinds ``scope: pack``, "
                        "or drop it:\n  " + "\n  ".join(f"{n}: {w}" for n, _, _, w in found))
+
+
+@pytest.mark.skipif(not FRAMEWORK.is_dir(), reason="needs a framework checkout (DRISHTI_HOME)")
+def test_every_module_can_be_switched_on_with_the_framework_packs():
+    ours = {m for m, _, _ in _packs()}
+    theirs = [(m, p, manifest) for m, p, manifest in _packs(FRAMEWORK) if m not in ours]
+    assert theirs, f"no packs found under {FRAMEWORK}"
+    found = [c for c in clashes(theirs + _packs()) if c[2] in ours]
+    assert not found, ("a module's pack claims a name the framework's packs hold (the server refuses the later pack):\n  "
+                       + "\n  ".join(f"{n}: {w}" for n, _, _, w in found))
 
 
 def test_the_rule_finds_the_clash_that_refused_a_module():
