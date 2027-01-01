@@ -45,6 +45,7 @@ graph:
     RUN_ID:
       kind: run
       label: Run id
+      scope: pack
   badges:
     instrument: $.NAME
     assay: $.ASSAY_CODE

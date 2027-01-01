@@ -98,7 +98,7 @@ graph:
       label: Service level objective
     COUNTRY_ISO2:
       kind: country
-      label: Country
+      label: Country iso2
 connectors:
   it_operations_store:
     plugin: delta

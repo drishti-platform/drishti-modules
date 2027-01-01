@@ -100,7 +100,8 @@ S = {
     "lens_title": "Drishti Credit", "lens_about": "The credit book, ratings, delinquency, collateral and provisions as the credit systems supply them. Nothing is rated or modelled here",
     "home_about": "Balances by delinquency bucket and stage, rating downgrades, provisions: freshness by table and what needs you",
     "placeholder": "CRPOB <obligor id>, CRPFC <facility id>, CRPPV <provision id>  then <GO>",
-    "optional": {"reference_data": ">=1.0 <2", "geography": ">=0.1 <1", "market_data": ">=1.0 <2"}, "optional_kinds": {"reference_data": ["party"], "geography": ["country"]},
+    "optional": {"reference_data": ">=1.0 <2", "geography": ">=0.1 <1", "market_data": ">=1.0 <2"}, "pack_fields": ["FACILITY_ID"],   # another module uses the name for its own kind: this pack's links only
+    "optional_kinds": {"reference_data": ["party"], "geography": ["country"]},
     "dep_optional": "`reference_data` (an obligor's party), `geography` (country joins), `market_data` (reconciling the supplied USD amounts with FX); without them those joins are off and say which data was not found.",
     "customer_source": "The loan, rating, collateral and provisioning systems (exports as JSONL)",
     "sources_text": "No public source. A site loads its obligor and facility master, daily balances, rating events, the collateral register and the provisioning engine's output, one JSONL file per table and business date.",

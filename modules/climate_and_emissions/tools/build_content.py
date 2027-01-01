@@ -935,10 +935,10 @@ graph:
   fields:
     COUNTRY_ISO2:
       kind: country
-      label: Country Iso2
+      label: Country iso2
     ADMIN1_ISO:
       kind: admin1
-      label: Admin1 Iso
+      label: Admin1 iso
     PARTY_ID:
       kind: party
       label: Party Id

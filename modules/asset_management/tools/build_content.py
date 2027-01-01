@@ -111,7 +111,8 @@ S = {
     "lens_title": "Drishti Funds", "lens_about": "Funds, holdings, exposures, NAV and performance as fund accounting and the performance system supply them. Nothing is priced or computed here",
     "home_about": "Funds by strategy, the latest NAV and returns against benchmark, holdings freshness: freshness by table and what needs you",
     "placeholder": "AMGFD <fund id>, AMGHD <holding id>, AMGPF <performance id>  then <GO>",
-    "optional": {"listed_companies": ">=1.0 <2", "market_data": ">=1.0 <2", "geography": ">=0.1 <1", "reference_data": ">=1.0 <2"}, "optional_kinds": {"geography": ["country"]},
+    "optional": {"listed_companies": ">=1.0 <2", "market_data": ">=1.0 <2", "geography": ">=0.1 <1", "reference_data": ">=1.0 <2"}, "pack_fields": ["FUND_ID"],   # another module uses the name for its own kind: this pack's links only
+    "optional_kinds": {"geography": ["country"]},
     "dep_optional": "`listed_companies` (public fund holdings and issuers), `market_data` (FX), `geography` (country joins), `reference_data` (issuer parties); without them those joins are off and say which data was not found.",
     "customer_source": "Fund accounting, the performance system, the index provider's files and the portfolio system (exports as JSONL)",
     "sources_text": "No public source is built in. A site loads fund accounting's holdings and NAV, the index provider's constituents and the performance system's returns, one JSONL file per table and business date. Public fund holdings (for example regulatory filings) can come through `listed_companies` once that module exists.",

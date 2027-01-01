@@ -55,6 +55,7 @@ graph:
     FACILITY_ID:
       kind: credit-facility
       label: Facility id
+      scope: pack
   badges: {}
 connectors:
   credit_portfolio_store:

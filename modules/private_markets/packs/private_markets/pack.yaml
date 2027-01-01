@@ -57,6 +57,7 @@ graph:
     FUND_ID:
       kind: pm-fund
       label: Fund id
+      scope: pack
     COMMITMENT_ID:
       kind: pm-commitment
       label: Commitment id

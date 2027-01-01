@@ -1306,7 +1306,7 @@ SPEC = {"id": "it_operations", "files": {
                       'HOST_ID': {'kind': 'machine', 'label': 'Host'},
                       'CHANGE_ID': {'kind': 'change', 'label': 'Change'},
                       'SLO_ID': {'kind': 'slo', 'label': 'Service level objective'},
-                      'COUNTRY_ISO2': {'kind': 'country', 'label': 'Country'}}},
+                      'COUNTRY_ISO2': {'kind': 'country', 'label': 'Country iso2'}}},
  'connectors': {'it_operations_store': {'plugin': 'delta',
                                         'enabled': '${DRISHTI_LAKE_ENABLED:true}',
                                         'kinds': ['service',

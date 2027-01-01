@@ -23,22 +23,6 @@ import yaml
 REPO = Path(__file__).resolve().parent.parent
 MODULES = REPO / "modules"
 
-#: clashes that were there when this guard came, each between any two of the modules named; this list only shrinks (an entry that no longer
-#: clashes fails the test too). The same target with different labels: one label to agree on. Different target kinds: a field name two
-#: domains both use; give the field ``scope: pack``.
-KNOWN = {
-    "field COUNTRY_ISO2": ({"climate_and_emissions", "geography", "it_operations", "public_finance", "retail_sales", "supply_chain", "workforce"},
-                           "one target (country), labels differ"),
-    "field ADMIN1_ISO": ({"climate_and_emissions", "geography", "public_finance", "retail_sales", "supply_chain", "workforce"},
-                         "one target (admin1), labels differ"),
-    "field CITY_ID": ({"retail_sales", "supply_chain"}, "one target (city), labels differ"),
-    "field FACILITY_ID": ({"credit_portfolio", "hospital_operations"}, "two domains' facilities"),
-    "field FUND_ID": ({"asset_management", "private_markets"}, "two domains' funds"),
-    "field CUSTOMER_ID": ({"aml", "retail_sales"}, "two domains' customers"),
-    "field ACCOUNT_ID": ({"aml", "treasury_liquidity"}, "two domains' accounts"),
-}
-
-
 def _packs() -> list[tuple[str, str, dict]]:
     """(module, pack name, manifest) of every pack of every module."""
     out = []
@@ -116,22 +100,13 @@ def clashes(packs: list[tuple[str, str, dict]]) -> list[tuple[str, str, str, str
     return out
 
 
-def _known(name: str, a: str, b: str) -> bool:
-    return name in KNOWN and {a, b} <= KNOWN[name][0]
-
-
 def test_every_module_can_be_switched_on_with_every_other():
     packs = _packs()
     assert len({m for m, _, _ in packs}) >= 26, "the modules folder looks empty"
-    found = [c for c in clashes(packs) if not _known(*c[:3])]
+    found = clashes(packs)
     assert not found, ("packs of different modules claim one name differently; the server refuses the later pack when both modules are on. "
-                       "Declare it identically, or drop it:\n  " + "\n  ".join(f"{n}: {w}" for n, _, _, w in found))
-
-
-def test_the_known_clashes_only_shrink():
-    left = {n for n, a, b, _ in clashes(_packs()) if _known(n, a, b)}
-    gone = sorted(set(KNOWN) - left)
-    assert not gone, f"no longer clashing, remove from KNOWN: {gone}"
+                       "Declare it identically (one target, one label), give a field two domains use for their own kinds ``scope: pack``, "
+                       "or drop it:\n  " + "\n  ".join(f"{n}: {w}" for n, _, _, w in found))
 
 
 def test_the_rule_finds_the_clash_that_refused_a_module():

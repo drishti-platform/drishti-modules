@@ -50,9 +50,11 @@ graph:
     CUSTOMER_ID:
       kind: aml-customer
       label: Customer id
+      scope: pack
     ACCOUNT_ID:
       kind: aml-account
       label: Account id
+      scope: pack
     CASE_ID:
       kind: aml-case
       label: Case id

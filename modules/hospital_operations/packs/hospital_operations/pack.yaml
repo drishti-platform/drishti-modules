@@ -50,6 +50,7 @@ graph:
     FACILITY_ID:
       kind: facility
       label: Facility id
+      scope: pack
     WARD_ID:
       kind: ward
       label: Ward id
