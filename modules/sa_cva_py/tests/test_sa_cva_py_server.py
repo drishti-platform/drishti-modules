@@ -36,6 +36,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
+import yaml
 
 MODULE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODULE.parents[1] / "tools"))
@@ -92,10 +93,14 @@ def _serve(work: Path, *extra: str):
     mods.mkdir()
     shutil.copy(dmod, mods / dmod.name)
     lake = data / "delta" / "sa_cva_py"
+    # the columns the module's lake file promotes, kept as real columns as a real load keeps them: the hot day is made of them, and an input
+    # is read in place only from columns the hot day holds (a table of documents alone is copied for the worker)
+    tables = (yaml.safe_load((MODULE / "lakes" / "sa_cva_py.yaml").read_text(encoding="utf-8")) or {})["tables"]
     for kind, key in (("cva-sensitivities", "SENS_ID"), ("cva-exposures", "EXPOSURE_ID")):
         f = MODULE / "data" / "testdata" / "sa_cva_py" / kind / f"{kind}.{DAY}.jsonl.gz"
+        promote = ",".join(tables[f"sa_cva_py.{kind}"]["promote"])
         load = subprocess.run([PY, str(HOME / "tools" / "drishti.py"), "lake", "build", "--from", str(f), "--lake", str(lake), "--new-table", "--domain", "sa_cva_py",
-                               "--kind", kind, "--table", kind, "--key", key, "--as-of", DAY, "--mode", "overwrite-dates", "-q"],
+                               "--kind", kind, "--table", kind, "--key", key, "--as-of", DAY, "--mode", "overwrite-dates", "--promote", promote, "-q"],
                               env={**os.environ, "TMPDIR": str(work / "tmp")}, capture_output=True, text=True, timeout=600)
         assert load.returncode in (0, 2), load.stdout + load.stderr
     (work / "placement.yaml").write_text("modules:\n  sa_cva_py:\n    parts:\n" + "".join(f"      {p}: {{ nodes: [local], allow-all: true }}\n" for p in ("api", "compute")))
