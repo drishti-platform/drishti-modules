@@ -9,6 +9,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 """Self-test of conformance.py: the server version it gives a module's own engine project is the one of the home's server jar."""
 import argparse
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -51,6 +52,49 @@ class ServerVersionTest(unittest.TestCase):
             (module / "engines" / "other").mkdir(parents=True)
             (module / project / "pom.xml").write_text("")
             self.assertEqual((module / project).resolve(), C.packing_project(module).resolve())
+
+
+class DoorsDataTest(unittest.TestCase):
+    """Before a module's doors are opened the kit's modules folder holds only it and what it requires, and their test data is loaded."""
+
+    def run_doors(self, needed: list[str]) -> tuple[Path, list[list[str]], bool]:
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        home, modules, stage = root / "home", root / "modules", root / "stage"
+        (home / "lib").mkdir(parents=True)
+        (home / "lib" / "drishti-server-1.0-exec.jar").write_bytes(b"")
+        modules.mkdir()
+        (modules / "stock.dmod").write_bytes(b"s")
+        shutil.copytree(modules, stage / "modules-as-given")
+        (modules / "earlier-module.dmod").write_bytes(b"e")
+        a = argparse.Namespace(settings=str(root / "dev.ini"), modules_home=str(modules), data_dir=str(root / "data"), console="c", server="s")
+        ran: list[list[str]] = []
+
+        def run(command, **_kwargs):
+            ran.append([str(x) for x in command])
+            if "doors" in command:
+                (stage / f"doors-{needed[-1]}.json").write_text("{}")
+            return subprocess.CompletedProcess(command, 0, "", "")
+
+        with mock.patch.object(C.subprocess, "run", run):
+            passed, why = C.doors(a, home, needed[-1], [], stage, {"JAVA_HOME": "/jdk"}, needed)
+        self.assertEqual("", why)
+        return modules, ran, passed
+
+    def test_each_module_and_what_it_requires_is_loaded_before_the_start_into_a_folder_without_the_earlier_ones(self):
+        modules, ran, passed = self.run_doors(["geography", "climate_and_emissions"])
+        self.assertTrue(passed)
+        self.assertEqual(["stock.dmod"], sorted(f.name for f in modules.iterdir()))
+        words = [" ".join(c) for c in ran]
+        start = next(i for i, w in enumerate(words) if w.endswith("start all --background"))
+        for m in ("geography", "climate_and_emissions"):
+            at = next(i for i, w in enumerate(words) if f" {m} build --lake " in w)
+            self.assertLess(at, start, words)
+
+    def test_the_loader_is_given_the_lake_s_folder_and_a_module_without_one_is_not_loaded(self):
+        data = Path("/data")
+        self.assertEqual(["x", "geography", "build", "--lake", str(data / "delta" / "geography")], C.load_command(["x"], "geography", data))
+        self.assertEqual(["x", "it_operations", "build", "--lake", str(data / "delta" / "ops")], C.load_command(["x"], "it_operations", data))
+        self.assertIsNone(C.load_command(["x"], "energy_analytics_py", data))
 
 
 class GuideLinksTest(unittest.TestCase):
@@ -108,7 +152,7 @@ class DoorsTest(unittest.TestCase):
 
     def test_installs_restarts_and_opens_and_a_stop_with_nothing_running_is_no_failure(self):
         (ok, why), ran = self.run_doors({"stop": 1})
-        self.assertEqual((True, "", ["install", "stop", "start", "doors"]), (ok, why, ran))
+        self.assertEqual((True, "", ["stop", "install", "start", "doors"]), (ok, why, ran))
 
     def test_a_red_door_fails_the_module_and_is_named(self):
         (ok, why), _ = self.run_doors({"doors": 1})

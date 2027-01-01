@@ -13,22 +13,35 @@ nothing is read from a file. The two exceptions work on the module's own test da
 ``verify`` checks it against the pack's contracts (the Drishti Lake wheel must be importable; nothing is installed here). Data generation is the
 module's tool ``tools/generate_data.py`` (see docs/DATA_GUIDE.md).
 """
+import contextlib
 import glob
 import gzip
 import json
 import os
 import subprocess
 import sys
+import tempfile
 import urllib.parse
+import zipfile
 from pathlib import Path
 
 MODULE = Path(__file__).resolve().parent.parent
 DOMAIN = "retail"
-DATA = MODULE / "data" / "testdata"
-CONTRACTS = MODULE / "packs" / "retail_sales" / "contracts"
 # kind -> (id column, latest-by column or None)
 KINDS = {"store": ("STORE_ID", None), "product": ("SKU", None), "customer": ("CUSTOMER_ID", None), "promotion": ("PROMO_ID", None),
          "retail-calendar": ("CAL_DATE", None), "sales-line": ("ROW_ID", None), "stock-position": ("ROW_ID", None)}
+
+@contextlib.contextmanager
+def _home():
+    """The module's folder; installed as a package (``<x>.dmod!/cli/...``), its test data and packs unpacked into a folder removed after."""
+    head, packed, _ = str(__file__).partition(".dmod!")
+    if not packed:
+        yield MODULE
+        return
+    with tempfile.TemporaryDirectory(prefix="retail_sales-module-") as tmp, zipfile.ZipFile(head + ".dmod") as z:
+        z.extractall(tmp, [n for n in z.namelist() if n.startswith(("data/testdata/", "packs/")) and not n.endswith("/")])
+        yield Path(tmp)
+
 
 # command name -> (help, mnemonic or None, default condition, arguments of the form (flag, help, field, kind))
 COMMANDS = {
@@ -75,11 +88,11 @@ def register(groups, srv, ctx: dict) -> None:
                 if line.strip():
                     yield json.loads(line)
 
-    def build(a, extra=None) -> int:
+    def load(a, data: Path) -> int:
         """Loads the JSONL test data into Delta tables, one table per kind, with the Lake Python loader (``python -m drishti_lake load``)."""
         for kind in a.only or list(KINDS):
             key, latest = KINDS[kind]
-            cmd = [sys.executable, "-m", "drishti_lake", "load", "--quiet", "--set", f"source.files={Path(a.data) / DOMAIN / kind / '*.jsonl.gz'}",
+            cmd = [sys.executable, "-m", "drishti_lake", "load", "--quiet", "--set", f"source.files={data / DOMAIN / kind / '*.jsonl.gz'}",
                    "--set", f"source.id={key}", "--set", "target.format=delta", "--set", f"target.path={Path(a.lake) / DOMAIN / kind}",
                    "--set", f"target.domain={DOMAIN}", "--set", f"target.table={kind}", "--set", "target.mode=replace-date"]
             if latest:
@@ -92,20 +105,23 @@ def register(groups, srv, ctx: dict) -> None:
                 raise CliError(f"loading {kind} failed ({rc})", rc)
         return 0
 
+    def build(a, extra=None) -> int:
+        with _home() as home:
+            return load(a, Path(a.data) if a.data else home / "data" / "testdata")
+
     p = sub.add_parser("build", help="load the module's JSONL test data into Delta tables of a lake")
     p.add_argument("--lake", required=True, help="the lake's root folder (the [lake.retail] root of the app's .ini)")
-    p.add_argument("--data", default=str(DATA), help="folder holding retail/<kind>/<kind>.<date>.jsonl.gz (default: the module's data/testdata)")
+    p.add_argument("--data", help="folder holding retail/<kind>/<kind>.<date>.jsonl.gz (default: the module's data/testdata)")
     p.add_argument("--only", action="append", choices=list(KINDS), help="a kind to load (repeat for several; default all)")
     p.add_argument("--dry-run", action="store_true", help="print the load commands, run nothing")
     p.set_defaults(func=build)
 
-    def verify(a, extra=None) -> int:
+    def check(data: Path, contract_folder: Path) -> int:
         """Checks every row of the test data with the Lake contract checker, then the module's own relationship checks; exit 1 on any problem."""
         from drishti_lake import contracts
-        data = Path(a.data)
         bad, review, ids = 0, 0, {}
         for kind in KINDS:
-            c = contracts.load(str(CONTRACTS / f"{kind}.contract.yaml"))
+            c = contracts.load(str(contract_folder / f"{kind}.contract.yaml"))
             con = contracts.reader.Contract(c) if hasattr(contracts.reader, "Contract") else c
             n = 0
             seen = set()
@@ -141,8 +157,12 @@ def register(groups, srv, ctx: dict) -> None:
         print(f"{bad} problem(s); {review} review point(s) (net not equal to gross less discount)")
         return 1 if bad else 0
 
+    def verify(a, extra=None) -> int:
+        with _home() as home:
+            return check(Path(a.data) if a.data else home / "data" / "testdata", home / "packs" / "retail_sales" / "contracts")
+
     p = sub.add_parser("verify", help="check the module's test data against the pack's contracts and its own relationship rules")
-    p.add_argument("--data", default=str(DATA), help="folder holding retail/<kind>/<kind>.<date>.jsonl.gz (default: the module's data/testdata)")
+    p.add_argument("--data", help="folder holding retail/<kind>/<kind>.<date>.jsonl.gz (default: the module's data/testdata)")
     p.set_defaults(func=verify)
 
     def make(name, help_text, word, base_cond, args):

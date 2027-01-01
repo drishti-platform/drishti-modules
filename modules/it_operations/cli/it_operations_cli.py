@@ -13,6 +13,7 @@ nothing is read from a file. The two exceptions work on the module's own test da
 ``verify`` checks it against the pack's contracts (the Drishti Lake wheel must be importable; nothing is installed here). Data generation is the
 module's tool ``tools/generate_data.py`` (see docs/DATA_GUIDE.md).
 """
+import contextlib
 import glob
 import gzip
 import json
@@ -22,12 +23,11 @@ import subprocess
 import sys
 import tempfile
 import urllib.parse
+import zipfile
 from pathlib import Path
 
 MODULE = Path(__file__).resolve().parent.parent
 DOMAIN = "ops"
-DATA = MODULE / "data" / "testdata"
-CONTRACTS = MODULE / "packs" / "it_operations" / "contracts"
 # kind -> (id column, latest-by column or None)
 KINDS = {"service": ("SERVICE_ID", None), "machine": ("HOST_ID", None), "slo": ("SLO_ID", None), "metric-sample": ("ROW_ID", None), "incident": ("INCIDENT_ID", "VERSION"),
          "change": ("CHANGE_ID", "VERSION"), "slo-result": ("ROW_ID", None), "cloud-cost": ("ROW_ID", None), "capacity-observation": ("ROW_ID", None),
@@ -56,6 +56,18 @@ def _derive_daily(data: Path, out: Path) -> None:
                 p95 = vs[min(len(vs) - 1, int(0.95 * len(vs)))]
                 g.write(json.dumps({"ROW_ID": f"MTD-{host[5:]}-{metric}-{day.replace('-', '')}", "HOST_ID": host, "METRIC": metric, "UNIT": unit, "MIN": min(vs), "MAX": max(vs),
                                     "AVG": round(sum(vs) / len(vs), 3), "P95": p95, "business_date": day, "source": "derived"}, separators=(",", ":")) + "\n")
+
+
+@contextlib.contextmanager
+def _home():
+    """The module's folder; installed as a package (``<x>.dmod!/cli/...``), its test data and packs unpacked into a folder removed after."""
+    head, packed, _ = str(__file__).partition(".dmod!")
+    if not packed:
+        yield MODULE
+        return
+    with tempfile.TemporaryDirectory(prefix="it_operations-module-") as tmp, zipfile.ZipFile(head + ".dmod") as z:
+        z.extractall(tmp, [n for n in z.namelist() if n.startswith(("data/testdata/", "packs/")) and not n.endswith("/")])
+        yield Path(tmp)
 
 
 # command name -> (help, mnemonic or None, default condition, arguments of the form (flag, help, field, kind))
@@ -106,15 +118,15 @@ def register(groups, srv, ctx: dict) -> None:
                 if line.strip():
                     yield json.loads(line)
 
-    def build(a, extra=None) -> int:
+    def load(a, data: Path) -> int:
         """Loads the JSONL test data into Delta tables, one table per kind, with the Lake Python loader (``python -m drishti_lake load``)."""
         kinds = a.only or list(KINDS)
         with tempfile.TemporaryDirectory(prefix="it_operations-derived-") as tmp:
             if "metric-daily" in kinds and not a.dry_run:
-                _derive_daily(Path(a.data), Path(tmp))        # metric-daily is derived, never committed: written to a folder removed on exit
+                _derive_daily(data, Path(tmp))        # metric-daily is derived, never committed: written to a folder removed on exit
             for kind in kinds:
                 key, latest = KINDS[kind]
-                folder = Path(tmp) if kind in DERIVED else Path(a.data)
+                folder = Path(tmp) if kind in DERIVED else data
                 cmd = [sys.executable, "-m", "drishti_lake", "load", "--quiet", "--set", f"source.files={folder / DOMAIN / kind / '*.jsonl.gz'}",
                        "--set", f"source.id={key}", "--set", "target.format=delta", "--set", f"target.path={Path(a.lake) / DOMAIN / kind}",
                        "--set", f"target.domain={DOMAIN}", "--set", f"target.table={kind}", "--set", "target.mode=replace-date"]
@@ -128,21 +140,24 @@ def register(groups, srv, ctx: dict) -> None:
                     raise CliError(f"loading {kind} failed ({rc})", rc)
         return 0
 
+    def build(a, extra=None) -> int:
+        with _home() as home:
+            return load(a, Path(a.data) if a.data else home / "data" / "testdata")
+
     p = sub.add_parser("build", help="load the module's JSONL test data into Delta tables of a lake")
     p.add_argument("--lake", required=True, help="the lake's root folder (the [lake.ops] root of the app's .ini)")
-    p.add_argument("--data", default=str(DATA), help="folder holding ops/<kind>/<kind>.<date>.jsonl.gz (default: the module's data/testdata)")
+    p.add_argument("--data", help="folder holding ops/<kind>/<kind>.<date>.jsonl.gz (default: the module's data/testdata)")
     p.add_argument("--only", action="append", choices=list(KINDS), help="a kind to load (repeat for several; default all)")
     p.add_argument("--dry-run", action="store_true", help="print the load commands, run nothing")
     p.set_defaults(func=build)
 
-    def verify(a, extra=None) -> int:
+    def check(data: Path, contract_folder: Path) -> int:
         """Checks every row of the test data with the Lake contract checker, then the module's own relationship checks; exit 1 on any problem."""
         from drishti_lake import contracts
-        data = Path(a.data)
         bad, ids = 0, {"service": set(), "machine": set(), "slo": set()}
         key_of = {"service": "SERVICE_ID", "machine": "HOST_ID", "slo": "SLO_ID"}
         for kind in VERIFIED:
-            c = contracts.load(str(CONTRACTS / f"{kind}.contract.yaml"))
+            c = contracts.load(str(contract_folder / f"{kind}.contract.yaml"))
             con = contracts.reader.Contract(c) if hasattr(contracts.reader, "Contract") else c
             n, seen = 0, set()
             for path in sorted(glob.glob(str(data / DOMAIN / kind / "*.jsonl.gz"))):
@@ -183,8 +198,12 @@ def register(groups, srv, ctx: dict) -> None:
         print(f"{bad} problem(s)")
         return 1 if bad else 0
 
+    def verify(a, extra=None) -> int:
+        with _home() as home:
+            return check(Path(a.data) if a.data else home / "data" / "testdata", home / "packs" / "it_operations" / "contracts")
+
     p = sub.add_parser("verify", help="check the module's test data against the pack's contracts and its own relationship rules")
-    p.add_argument("--data", default=str(DATA), help="folder holding ops/<kind>/<kind>.<date>.jsonl.gz (default: the module's data/testdata)")
+    p.add_argument("--data", help="folder holding ops/<kind>/<kind>.<date>.jsonl.gz (default: the module's data/testdata)")
     p.set_defaults(func=verify)
 
     def make(name, help_text, word, base_cond, args):

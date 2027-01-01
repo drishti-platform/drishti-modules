@@ -52,7 +52,7 @@ def test_every_yaml_parses():
 
 def test_manifest_matches_files():
     m = load("module.yaml")
-    assert m["id"] == "it_operations" and m["version"] == "0.1.1"
+    assert m["id"] == "it_operations" and m["version"] == "0.1.2"
     assert m["landing"] == "home:it_operations"
     assert set(m["provides"]["kinds"]["it_operations"]) == set(KINDS)
     words = set(m["functions"])
@@ -110,3 +110,36 @@ def test_own_metrics_rows_from_the_public_api_answers():
         c = contracts.reader.Contract(contracts.load(os.path.join(MOD, f"packs/it_operations/contracts/{kind}.contract.yaml")))
         for r in rs:
             assert contracts.record(c, r) == [], (kind, r)
+
+
+def test_build_and_verify_installed_as_a_package_read_the_package_s_own_data(tmp_path, monkeypatch):
+    """A module is installed as one .dmod file: its commands run out of it, so ``build`` and ``verify`` unpack the data they read."""
+    import argparse
+    import zipfile
+    package = tmp_path / "it_operations-1.dmod"
+    with zipfile.ZipFile(package, "w") as z:
+        for folder in ("cli", "data/testdata", "packs"):
+            for base, _dirs, files in os.walk(os.path.join(MOD, folder)):
+                for f in files:
+                    if not f.endswith(".pyc"):
+                        z.write(os.path.join(base, f), os.path.relpath(os.path.join(base, f), MOD))
+    name = f"{package}!/cli/it_operations_cli.py"
+    with zipfile.ZipFile(package) as z:
+        code = compile(z.read("cli/it_operations_cli.py"), name, "exec")
+    ns = {"__name__": "packaged_cli", "__file__": name}
+    exec(code, ns)
+    top = argparse.ArgumentParser()
+    ns["register"](top.add_subparsers(), argparse.ArgumentParser(add_help=False), {"Api": None, "CliError": RuntimeError, "say_json": print})
+    loaded = []
+
+    def run(cmd, **_kwargs):
+        files = next(c for c in cmd if c.startswith("source.files=")).split("=", 1)[1]
+        loaded.append(bool(glob.glob(files)))
+        return subprocess.CompletedProcess(cmd, 0)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    a = top.parse_args(["it_operations", "build", "--lake", str(tmp_path / "lake")])
+    assert a.func(a, []) == 0
+    assert loaded and all(loaded), loaded
+    a = top.parse_args(["it_operations", "verify"])
+    assert a.func(a, []) == 0
