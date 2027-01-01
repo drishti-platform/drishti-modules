@@ -8,7 +8,7 @@
 # See the LICENSE file in the root of this repository for the full terms.
 """The modules 0.2.0 as on develop (ab25457), before the engines read through the SDK's columns (0.1.0 where that is a module's first), run
 unchanged on the new server: each is taken from ``DRISHTI_BASELINE_REF`` of this repository, packed with the server's own command and put through the engine kit
-with its own cases of that time. Marked ``server``: needs ``DRISHTI_HOME`` and ``DRISHTI_PYTHON``."""
+with its own cases of that time: each engine it had cases for, alone (a package of then may carry engines with no case, which today's kit refuses). Marked ``server``: needs ``DRISHTI_HOME`` and ``DRISHTI_PYTHON``."""
 from __future__ import annotations
 
 import io
@@ -44,4 +44,7 @@ def test_the_package_of_before_passes_its_own_kit_cases(tmp_path, module):
     folder = tmp_path / "modules" / module
     _run("pack", str(folder), "--out", str(tmp_path / "dist"), cwd=tmp_path)
     dmod = next((tmp_path / "dist").glob(f"{module}-*.dmod"))
-    _run("kit", str(dmod), "--cases", str(folder / "tests" / "kit"), cwd=tmp_path)
+    cased = sorted(d.name for d in (folder / "tests" / "kit").iterdir() if d.is_dir())       # the engines it had cases for: those cases still pass
+    assert cased, f"{module} at {REF} has no kit case"
+    for engine in cased:                                           # energy 0.2.0 shipped seven engines and cases for one; today's kit asks a case of each
+        _run("kit", str(dmod), "--cases", str(folder / "tests" / "kit"), "--id", engine, "--out", str(tmp_path / "kit" / engine), cwd=tmp_path)
