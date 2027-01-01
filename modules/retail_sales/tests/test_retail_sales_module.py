@@ -52,7 +52,7 @@ def test_every_yaml_parses():
 
 def test_manifest_matches_files():
     m = load("module.yaml")
-    assert m["id"] == "retail_sales" and m["version"] == "0.1.1"
+    assert m["id"] == "retail_sales" and m["version"] == "0.1.2"
     assert m["landing"] == "home:retail_sales"
     assert set(m["provides"]["kinds"]["retail_sales"]) == set(KINDS)
     words = set(m["functions"])
@@ -93,3 +93,36 @@ def test_generator_is_deterministic(tmp_path):
         q = p.replace(str(tmp_path / "a"), str(tmp_path / "b"))
         assert gzip.open(p).read() == gzip.open(q).read()
         assert gzip.open(p).read() == gzip.open(p.replace(str(tmp_path / "a"), os.path.join(MOD, "data/testdata"))).read()
+
+
+def test_build_and_verify_installed_as_a_package_read_the_package_s_own_data(tmp_path, monkeypatch):
+    """A module is installed as one .dmod file: its commands run out of it, so ``build`` and ``verify`` unpack the data they read."""
+    import argparse
+    import zipfile
+    package = tmp_path / "retail_sales-1.dmod"
+    with zipfile.ZipFile(package, "w") as z:
+        for folder in ("cli", "data/testdata", "packs"):
+            for base, _dirs, files in os.walk(os.path.join(MOD, folder)):
+                for f in files:
+                    if not f.endswith(".pyc"):
+                        z.write(os.path.join(base, f), os.path.relpath(os.path.join(base, f), MOD))
+    name = f"{package}!/cli/retail_sales_cli.py"
+    with zipfile.ZipFile(package) as z:
+        code = compile(z.read("cli/retail_sales_cli.py"), name, "exec")
+    ns = {"__name__": "packaged_cli", "__file__": name}
+    exec(code, ns)
+    top = argparse.ArgumentParser()
+    ns["register"](top.add_subparsers(), argparse.ArgumentParser(add_help=False), {"Api": None, "CliError": RuntimeError, "say_json": print})
+    loaded = []
+
+    def run(cmd, **_kwargs):
+        files = next(c for c in cmd if c.startswith("source.files=")).split("=", 1)[1]
+        loaded.append(bool(glob.glob(files)))
+        return subprocess.CompletedProcess(cmd, 0)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    a = top.parse_args(["retail_sales", "build", "--lake", str(tmp_path / "lake")])
+    assert a.func(a, []) == 0
+    assert loaded and all(loaded), loaded
+    a = top.parse_args(["retail_sales", "verify"])
+    assert a.func(a, []) == 0

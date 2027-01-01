@@ -150,8 +150,7 @@ def load_command(cli: list[str], module: str, data_dir: Path) -> list[str] | Non
     if 'add_parser("build"' not in source or not lakes:
         return None
     name = yaml.safe_load(lakes[0].read_text(encoding="utf-8"))["lake"]
-    data = ["--data", str(folder / "data" / "testdata")] if 'add_argument("--data"' in source else []    # such a loader reads no data out of a package
-    return [*cli, module, "build", "--lake", str(data_dir / "delta" / name), *data]
+    return [*cli, module, "build", "--lake", str(data_dir / "delta" / name)]
 
 
 def restore(folder: Path, kept: Path) -> None:

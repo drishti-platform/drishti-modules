@@ -93,8 +93,7 @@ class DoorsDataTest(unittest.TestCase):
     def test_the_loader_is_given_the_lake_s_folder_and_a_module_without_one_is_not_loaded(self):
         data = Path("/data")
         self.assertEqual(["x", "geography", "build", "--lake", str(data / "delta" / "geography")], C.load_command(["x"], "geography", data))
-        self.assertEqual(["x", "it_operations", "build", "--lake", str(data / "delta" / "ops"), "--data", str(C.REPO / "modules" / "it_operations" / "data" / "testdata")],
-                         C.load_command(["x"], "it_operations", data))
+        self.assertEqual(["x", "it_operations", "build", "--lake", str(data / "delta" / "ops")], C.load_command(["x"], "it_operations", data))
         self.assertIsNone(C.load_command(["x"], "energy_analytics_py", data))
 
 

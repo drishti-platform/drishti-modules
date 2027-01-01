@@ -2,7 +2,7 @@
 module: retail_sales
 title: retail_sales
 domain: retail
-version: 0.1.1
+version: 0.1.2
 summary: Sales, baskets, stores, products, promotions and stock, with like-for-like; synthetic data and a full BI model
 ---
 <!--
