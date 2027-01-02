@@ -44,18 +44,11 @@ def _dated_kinds() -> dict[tuple[str, str], list[date]]:
     return out
 
 
-#: kinds known to be dated only on a weekend: none; no kind is added
-KNOWN_WEEKEND_ONLY: set[tuple[str, str]] = set()
-
-
 def test_every_dated_kind_has_a_weekday_date():
     kinds = _dated_kinds()
     assert kinds, "no dated test data found under modules/*/data/testdata"
-    weekend_only = {(mod, kind) for (mod, kind), days in kinds.items() if all(d.weekday() >= 5 for d in days)}
-    new = sorted(f"{mod}: {kind} ({', '.join(d.isoformat() for d in kinds[(mod, kind)])})" for mod, kind in weekend_only - KNOWN_WEEKEND_ONLY)
-    assert not new, "kinds dated only on a weekend (the server rolls a date back to a business day, so they are never found):\n" + "\n".join(new)
-    fixed = sorted(f"{mod}: {kind}" for mod, kind in KNOWN_WEEKEND_ONLY - weekend_only)
-    assert not fixed, "now dated on a weekday (or gone): remove from KNOWN_WEEKEND_ONLY:\n" + "\n".join(fixed)
+    weekend_only = sorted(f"{mod}: {kind} ({', '.join(d.isoformat() for d in days)})" for (mod, kind), days in kinds.items() if all(d.weekday() >= 5 for d in days))
+    assert not weekend_only, "kinds dated only on a weekend (the server rolls a date back to a business day, so they are never found):\n" + "\n".join(weekend_only)
 
 
 # ------------------------------------------------------------------------------------------------ the record id lake build is given
