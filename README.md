@@ -10,6 +10,8 @@
 -->
 # drishti-modules
 
+> Part of **Drishti 2027.1**, limited availability (internal and partner sites): [release page](https://github.com/drishti-platform/drishti-platform/releases) · [known limitations](https://github.com/drishti-platform/drishti/blob/main/docs/KNOWN_LIMITATIONS.md). Every module of this catalogue is a **sample**: sample or public data, no support promise.
+
 **Start here: [Module Developer Guide](docs/MODULE_DEVELOPER_GUIDE.md)** (create, check and deploy a module; [one-page quickstart](docs/QUICKSTART.md); worked example in [examples/book_library](examples/book_library/)).
 
 By language: [Python](docs/PYTHON_MODULE_DEVELOPER_GUIDE.md) · [Java](docs/JAVA_MODULE_DEVELOPER_GUIDE.md) · [Rust](docs/RUST_MODULE_DEVELOPER_GUIDE.md) (planned: the intended design only).
