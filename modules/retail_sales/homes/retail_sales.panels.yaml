@@ -19,6 +19,7 @@ panels:
       source:
         table: retail.store_dim
         limit: 50
+      rows: $src
       empty: No stores are loaded
       columns:
       - label: Store
@@ -39,6 +40,7 @@ panels:
       source:
         table: retail.promo_dim
         limit: 50
+      rows: $src
       empty: No promotions are loaded
       columns:
       - label: Promotion
@@ -62,6 +64,7 @@ panels:
         table: retail.stock_fact
         limit: 50
         where: '@.IS_OUT_OF_STOCK == true'
+      rows: $src
       empty: No product is out of stock
       columns:
       - label: Store
