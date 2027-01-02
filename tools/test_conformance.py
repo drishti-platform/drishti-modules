@@ -94,7 +94,9 @@ class DoorsDataTest(unittest.TestCase):
         data = Path("/data")
         self.assertEqual(["x", "geography", "build", "--lake", str(data / "delta" / "geography")], C.load_command(["x"], "geography", data))
         self.assertEqual(["x", "it_operations", "build", "--lake", str(data / "delta" / "ops")], C.load_command(["x"], "it_operations", data))
-        self.assertIsNone(C.load_command(["x"], "energy_analytics_py", data))
+        self.assertEqual(["x", "energy_analytics_py", "build", "--lake", str(data / "delta" / "energy_analytics_py")],
+                         C.load_command(["x"], "energy_analytics_py", data))
+        self.assertIsNone(C.load_command(["x"], "no_such_module", data))
 
 
 class GuideLinksTest(unittest.TestCase):

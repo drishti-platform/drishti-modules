@@ -134,6 +134,7 @@ Listing from the command line (the framework's generic reader): `python tools/dr
 python tools/drishti.py energy_analytics_py kinds
 python tools/drishti.py energy_analytics_py explain price-volatility
 python tools/drishti.py energy_analytics_py check
+python tools/drishti.py energy_analytics_py build --lake <lake folder>   # loads the seven outputs of the module's test data
 ```
 
 **Python entry points** (the package `energy_analytics`, in `python/`; each engine class is named in `engines.python` of `module.yaml`):
