@@ -9,7 +9,7 @@
 
 format: 1
 id: aml
-version: "0.1.2"
+version: "0.1.3"
 title: Anti-money laundering
 about: "Transaction monitoring data, alerts, cases, customer risk ratings and the SAR/STR workflow; scores and alerts are shown as supplied"
 domain: aml

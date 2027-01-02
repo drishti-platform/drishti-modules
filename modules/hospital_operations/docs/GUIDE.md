@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/hospital
 **From the command line:**
 
 ```
-python tools/drishti.py module add hospital_operations-0.1.2.dmod --reason "add hospital_operations"
+python tools/drishti.py module add hospital_operations-0.1.3.dmod --reason "add hospital_operations"
 python tools/drishti.py module list
 ```
 

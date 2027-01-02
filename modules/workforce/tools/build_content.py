@@ -321,7 +321,7 @@ home:
     'module.yaml': '''# The workforce module's manifest (docs/GUIDE.md): content (packs, lenses, homes, BI, console parts) and a thin Java entry; no server logic.
 format: 1
 id: workforce
-version: 0.1.2
+version: 0.1.3
 title: Workforce
 about: "Headcount, organisation, joiners and leavers, absence and pay bands as aggregations of supplied counts; synthetic data only, no personal details"
 domain: workforce
@@ -779,7 +779,7 @@ fields:
     'packs/workforce/pack.yaml': '''# Workforce pack of the workforce module: Headcount, organisation, joiners and leavers, absence and pay bands as aggregations of supplied counts; synthetic data only, no personal details.
 pack: workforce
 domain: workforce
-version: 0.1.2
+version: 0.1.3
 code: WRK
 title: Workforce
 description: "Headcount, organisation, joiners and leavers, absence and pay bands as aggregations of supplied counts; synthetic data only, no personal details"

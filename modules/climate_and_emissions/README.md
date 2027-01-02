@@ -2,7 +2,7 @@
 module: climate_and_emissions
 title: Climate and emissions
 domain: climate
-version: 0.1.2
+version: 0.1.3
 summary: "Emissions by country, sector and facility, hazard indicators by place, and the corporate and financed emissions a customer supplies (shown as supplied; nothing is modelled)"
 ---
 <!--
@@ -97,6 +97,7 @@ The framework reads `landing:` and checks it (conformance C17). The conformance 
 
 | Version | What changed |
 |---|---|
+| 0.1.3 | Every catalogue module can be switched on with every other: shared link fields are declared identically, and a field two domains use for their own kinds links from its own pack only. |
 | 0.1.2 | Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). The tutorial carries its Help details: track, minutes, level and what it needs. Its public reference tables declare `rows: open`, so a person a row rule limits on the kind still sees them. |
 | 0.1.1 | The command line works when the module is installed as a package (`build` and `verify` read its data out of the `.dmod` and stop with an error when no data file is found), `build` passes the `--settings` it was given on to the loader, lays each table out as the pack declares (promoted columns) and stops on the loader's first non-zero exit code. |
 | 0.1.0 | First version. |

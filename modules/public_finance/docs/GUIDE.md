@@ -26,7 +26,7 @@ root = ${site.dir}/lakes/pubfin
 **UI:** Admin, Modules, Available, `public_finance`, Install. **CLI:**
 
 ```
-python tools/drishti.py module add public_finance-0.1.2.dmod --reason "add public_finance"
+python tools/drishti.py module add public_finance-0.1.3.dmod --reason "add public_finance"
 python tools/drishti.py module list
 ```
 

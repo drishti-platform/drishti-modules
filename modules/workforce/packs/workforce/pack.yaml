@@ -10,7 +10,7 @@
 # Workforce pack of the workforce module: Headcount, organisation, joiners and leavers, absence and pay bands as aggregations of supplied counts; synthetic data only, no personal details.
 pack: workforce
 domain: workforce
-version: 0.1.2
+version: 0.1.3
 code: WRK
 title: Workforce
 description: "Headcount, organisation, joiners and leavers, absence and pay bands as aggregations of supplied counts; synthetic data only, no personal details"

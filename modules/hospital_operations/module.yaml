@@ -9,7 +9,7 @@
 
 format: 1
 id: hospital_operations
-version: "0.1.2"
+version: "0.1.3"
 title: Hospital operations
 about: "Admissions, beds, waiting times, theatres and staffing for hospitals; synthetic data, live tables"
 domain: hospital

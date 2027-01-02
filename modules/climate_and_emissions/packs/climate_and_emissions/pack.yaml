@@ -10,7 +10,7 @@
 # Climate and emissions pack of the climate_and_emissions module: Emissions by country, sector and facility, hazard indicators by place, and the corporate and financed emissions a customer supplies (shown as supplied; nothing is modelled).
 pack: climate_and_emissions
 domain: climate
-version: 0.1.2
+version: 0.1.3
 code: CLM
 title: Climate and emissions
 description: "Emissions by country, sector and facility, hazard indicators by place, and the corporate and financed emissions a customer supplies (shown as supplied; nothing is modelled)"

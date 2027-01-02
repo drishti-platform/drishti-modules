@@ -10,7 +10,7 @@
 # Public finance pack of the public_finance module: Government budgets, spending, debt and procurement awards from open-government sources, as published.
 pack: public_finance
 domain: public_finance
-version: 0.1.2
+version: 0.1.3
 code: PFN
 title: Public finance
 description: "Government budgets, spending, debt and procurement awards from open-government sources, as published"

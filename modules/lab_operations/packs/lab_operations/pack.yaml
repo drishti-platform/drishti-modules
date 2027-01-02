@@ -9,7 +9,7 @@
 
 pack: lab_operations
 domain: lab
-version: "0.1.2"
+version: "0.1.3"
 code: LABO
 title: Lab operations
 description: "Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional"

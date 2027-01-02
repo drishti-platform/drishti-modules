@@ -42,7 +42,7 @@ root = ${site.dir}/lakes/energy
 
 ```
 python tools/drishti.py module add energy_markets-0.1.1.dmod --reason "add energy_markets"
-python tools/drishti.py module add energy_analytics_py-0.2.2.dmod --reason "add energy_analytics_py"
+python tools/drishti.py module add energy_analytics_py-0.3.0.dmod --reason "add energy_analytics_py"
 python tools/drishti.py module list
 ```
 

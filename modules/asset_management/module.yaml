@@ -9,7 +9,7 @@
 
 format: 1
 id: asset_management
-version: "0.1.2"
+version: "0.1.3"
 title: Asset management
 about: "Funds, benchmarks, holdings, exposure breakdowns, look-through, NAV and performance as supplied"
 domain: assets

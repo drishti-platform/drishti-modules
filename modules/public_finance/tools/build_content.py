@@ -354,7 +354,7 @@ home:
     'module.yaml': '''# The public_finance module's manifest (docs/GUIDE.md): content (packs, lenses, homes, BI, console parts) and a thin Java entry; no server logic.
 format: 1
 id: public_finance
-version: 0.1.2
+version: 0.1.3
 title: Public finance
 about: "Government budgets, spending, debt and procurement awards from open-government sources, as published"
 domain: public_finance
@@ -835,7 +835,7 @@ fields:
     'packs/public_finance/pack.yaml': '''# Public finance pack of the public_finance module: Government budgets, spending, debt and procurement awards from open-government sources, as published.
 pack: public_finance
 domain: public_finance
-version: 0.1.2
+version: 0.1.3
 code: PFN
 title: Public finance
 description: "Government budgets, spending, debt and procurement awards from open-government sources, as published"

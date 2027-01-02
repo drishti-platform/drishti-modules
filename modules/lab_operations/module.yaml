@@ -9,7 +9,7 @@
 
 format: 1
 id: lab_operations
-version: "0.1.2"
+version: "0.1.3"
 title: Lab operations
 about: "Samples, assays, instruments, runs and quality control for a laboratory; links to genomics are optional"
 domain: lab
