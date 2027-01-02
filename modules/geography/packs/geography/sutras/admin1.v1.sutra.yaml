@@ -41,7 +41,7 @@ doc:
       BOUNDARY_ID: GEO-B-A-AU-WA
       VALID_FROM: null
       VALID_TO: null
-      business_date: "2026-12-06"
+      business_date: "2026-12-04"
   example: GEOA US-NY
   see-also: [country, city]
   keywords: [geography, admin1]

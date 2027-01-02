@@ -2,7 +2,7 @@
 module: geography
 title: geography
 domain: geography
-version: 0.1.2
+version: 0.1.3
 summary: "Countries, admin-1 regions, cities, postal areas and time zones: the join keys of every map"
 ---
 <!--
@@ -102,6 +102,7 @@ UI module switcher open it, respecting per-user activation and entitlements. The
 
 | Version | What changed |
 |---|---|
+| 0.1.3 | The test data is dated Friday 2026-12-04: dated on a Sunday, no record of it opened as of the business day. |
 | 0.1.2 | Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). The tutorial carries its Help details: track, minutes, level and what it needs. Its public reference tables declare `rows: open`, so a person a row rule limits on the kind still sees them. |
 | 0.1.1 | The Home opens from the module menu and the landing links: its watch-list area is named `watch`, no longer the status row the page draws itself, which made the Home refuse to open. The command line works when the module is installed as a package (`build` and `verify` read its data out of the `.dmod` and stop with an error when no data file is found), `build` passes the `--settings` it was given on to the loader, lays each table out as the pack declares (promoted columns) and stops on the loader's first non-zero exit code. |
 | 0.1.0 | First version. |

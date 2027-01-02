@@ -49,7 +49,7 @@ doc:
         east: 1.52109
         north: 42.50779
       BOUNDARY_ID: null
-      business_date: "2026-12-06"
+      business_date: "2026-12-04"
   example: GEOC CA
   see-also: [admin1, city, boundary]
   keywords: [geography, country]

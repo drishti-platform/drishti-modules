@@ -32,7 +32,7 @@ doc:
       DST_OFFSET_MIN: null
       DST_RULE: null
       TZDB_VERSION: 2026f
-      business_date: "2026-12-06"
+      business_date: "2026-12-04"
   example: GEOZ America/Toronto
   see-also: [country, city]
   keywords: [geography, time-zone]

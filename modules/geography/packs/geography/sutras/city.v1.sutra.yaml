@@ -38,7 +38,7 @@ doc:
       FEATURE_CODE: PPLC
       TIME_ZONE: Europe/Andorra
       ELEVATION_M: null
-      business_date: "2026-12-06"
+      business_date: "2026-12-04"
   example: GEOT GEO-T-6167865
   see-also: [country, admin1, time-zone]
   keywords: [geography, city]
