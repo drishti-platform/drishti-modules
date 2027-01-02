@@ -21,7 +21,7 @@ drishti:
       asks:
         refresh: { outputs: [ large-exposures ], as: system }
       outputs:
-        large-exposures: { store: { lake: "${lake.root}/large_exposures_py", table: large-exposures, mode: by-snapshot } }
+        large-exposures: { store: { lake: "${lake.large_exposures_py.root:${lake.data.dir:${drishti.data.dir}}/delta/large_exposures_py}/large_exposures_py", table: large-exposures, mode: by-snapshot } }
       triggers:
         - { on: data-version, ask: refresh }
       access:

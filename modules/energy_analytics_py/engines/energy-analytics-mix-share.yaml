@@ -18,7 +18,7 @@ drishti:
       asks:
         refresh: { outputs: [ mix-share ], as: system }
       outputs:
-        mix-share: { store: { lake: "${lake.root}/energy_analytics_py", table: mix-share, mode: by-snapshot } }
+        mix-share: { store: { lake: "${lake.energy_analytics_py.root:${lake.data.dir:${drishti.data.dir}}/delta/energy_analytics_py}/energy_analytics_py", table: mix-share, mode: by-snapshot } }
       triggers:
         - { on: data-version, ask: refresh }
       access:

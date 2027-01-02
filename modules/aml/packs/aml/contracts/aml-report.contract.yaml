@@ -39,7 +39,7 @@ fields:
     enum: [SAR, STR]
   - {name: JURISDICTION, type: text, presence: required, description: Country whose regulator receives it, example: AE}
   - {name: REGULATOR, type: text, presence: required, description: Name of the receiving unit, example: Synthetic financial intelligence unit}
-  - {name: FILED_ON, type: date, presence: optional, description: Date it was filed, example: "2026-12-06"}
+  - {name: FILED_ON, type: date, presence: optional, description: Date it was filed, example: "2026-12-02"}
   - name: STATUS
     type: text
     presence: required

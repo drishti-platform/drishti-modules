@@ -17,7 +17,7 @@ drishti:
       asks:
         refresh: { outputs: [ price-volatility ], as: system }
       outputs:
-        price-volatility: { store: { lake: "${lake.root}/energy_analytics_py", table: price-volatility, mode: by-snapshot } }
+        price-volatility: { store: { lake: "${lake.energy_analytics_py.root:${lake.data.dir:${drishti.data.dir}}/delta/energy_analytics_py}/energy_analytics_py", table: price-volatility, mode: by-snapshot } }
       triggers:
         - { on: data-version, ask: refresh }
       access:

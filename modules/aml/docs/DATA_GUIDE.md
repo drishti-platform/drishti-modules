@@ -181,6 +181,6 @@ The generator writes `<test-data folder>/aml/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz
 | aml-alert | 132 | 14 (2026-11-23 to 2026-12-06) |
 | aml-case | 24 | 10 (2026-11-27 to 2026-12-06) |
 | aml-case-decision | 52 | 10 (2026-11-27 to 2026-12-06) |
-| aml-report | 1 | 1 (2026-12-06 to 2026-12-06) |
+| aml-report | 3 | 3 (2026-12-02 to 2026-12-04) |
 
 Every table stays under 10,000 rows. The data is **synthetic**: fictitious names, invented figures from a fixed seed, no real person or institution. Tests never need a key or a network.
