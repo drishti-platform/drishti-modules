@@ -28,7 +28,7 @@ The data tools use the install's own Python with the Drishti Lake wheel on its p
 **UI:** Admin, Modules, Available, `it_operations`, Install. **CLI:**
 
 ```
-python tools/drishti.py module add it_operations-0.1.2.dmod --reason "add it_operations"
+python tools/drishti.py module add it_operations-0.1.3.dmod --reason "add it_operations"
 python tools/drishti.py module list
 ```
 

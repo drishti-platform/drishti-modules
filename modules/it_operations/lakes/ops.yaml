@@ -10,7 +10,7 @@
 # The ops lake of the it_operations module: tables only. The location is the site's: a [lake.ops] section of the app's .ini (lake.root); nothing is fixed here.
 lake: ops
 format: delta
-root: ${lake.root}
+root: ${lake.data.dir:${drishti.data.dir}}/delta/ops
 defaults:
   load-mode: append
 tables:

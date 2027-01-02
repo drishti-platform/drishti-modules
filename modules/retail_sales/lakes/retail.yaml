@@ -10,7 +10,7 @@
 # The retail lake of the retail_sales module: tables only. The location is the site's: a [lake.retail] section of the app's .ini (lake.root); nothing is fixed here.
 lake: retail
 format: delta
-root: ${lake.root}
+root: ${lake.data.dir:${drishti.data.dir}}/delta/retail
 defaults:
   load-mode: append
 tables:

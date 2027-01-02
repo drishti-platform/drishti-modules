@@ -10,7 +10,7 @@
 # Retail sales pack of the retail_sales module (docs/DATA_GUIDE.md): kinds, mnemonics, the delta connector over the module's lake, and the lake tables it recommends.
 pack: retail_sales
 domain: retail
-version: 0.1.2
+version: 0.1.3
 code: RET
 title: Retail sales
 description: Sales lines and baskets, stores, products, customers, promotions, stock positions and the retail calendar, with like-for-like growth.

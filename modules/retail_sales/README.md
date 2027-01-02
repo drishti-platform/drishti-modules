@@ -2,7 +2,7 @@
 module: retail_sales
 title: retail_sales
 domain: retail
-version: 0.1.2
+version: 0.1.3
 summary: Sales, baskets, stores, products, promotions and stock, with like-for-like; synthetic data and a full BI model
 ---
 <!--
@@ -111,3 +111,7 @@ command box) and the UI module switcher open it. Both respect per-user activatio
 is not entitled to it, is told so and nothing opens.
 
 The framework reads `landing:` and checks it (conformance C17).
+
+| Version | What changed |
+|---|---|
+| 0.1.3 | The retail lake has a default location under the data folder, so the module starts on a bare install. |

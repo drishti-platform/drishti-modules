@@ -10,7 +10,7 @@
 # The retail_sales module's manifest (docs/architecture/KERNEL_AND_MODULES.md section 3.3 of the framework). Version 0.1.1 is the first build; see README.md for what is built and what is planned.
 format: 1
 id: retail_sales
-version: 0.1.2
+version: 0.1.3
 title: Retail sales
 about: Sales lines and baskets, stores, products, customers, promotions, stock positions and the retail calendar, with like-for-like growth. All
   data is synthetic; figures are aggregations of the supplied sales, never forecasts or prices.
