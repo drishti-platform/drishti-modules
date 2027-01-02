@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/fcu
 **Command line:**
 
 ```
-python tools/drishti.py module add fcu-0.1.2.dmod --reason "add fcu"
+python tools/drishti.py module add fcu-0.1.3.dmod --reason "add fcu"
 python tools/drishti.py module list
 ```
 

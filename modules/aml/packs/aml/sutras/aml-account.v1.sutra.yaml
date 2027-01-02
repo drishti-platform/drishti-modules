@@ -34,7 +34,7 @@ doc:
       STATUS: ACTIVE
       BRANCH_COUNTRY: FR
       ACCOUNT_NUMBER: "3508167977"
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: AMLAC AAC-0000001
   see-also: [aml-customer, aml-transaction]
   keywords: [aml, aml-account]

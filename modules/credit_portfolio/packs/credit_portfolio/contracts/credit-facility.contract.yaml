@@ -43,8 +43,8 @@ fields:
     example: GBP
     enum: [USD, EUR, GBP, CAD]
   - {name: COMMITMENT, type: amount, presence: required, description: Committed amount in the facility currency, example: 23010000.0}
-  - {name: ORIGINATION_DATE, type: date, presence: required, description: Date originated, example: "2021-09-03"}
-  - {name: MATURITY_DATE, type: date, presence: required, description: Contractual maturity, example: "2031-09-01"}
+  - {name: ORIGINATION_DATE, type: date, presence: required, description: Date originated, example: "2021-09-01"}
+  - {name: MATURITY_DATE, type: date, presence: required, description: Contractual maturity, example: "2031-08-30"}
   - name: STATUS
     type: text
     presence: required

@@ -30,13 +30,13 @@ doc:
       INVESTIGATION_ID: FIV-00016
       EVIDENCE_TYPE: SCREENSHOT
       DESCRIPTION: Synthetic item 40
-      COLLECTED_AT: "2026-11-23T18:46:00Z"
+      COLLECTED_AT: "2026-11-21T18:46:00Z"
       COLLECTED_BY: FCU-INV-03
       CUSTODIAN: FCU-INV-06
       SHA256: b5c5e6fe2501ab841c4d5433ee3c56f1687654629dba6bfef160c30a03f1f99f
       STORAGE_REF: "vault://synthetic/FIV-00016/40"
       STATUS: SEALED
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: FCUEV FEX-000040
   see-also: [fcu-investigation]
   keywords: [fcu, fcu-evidence]

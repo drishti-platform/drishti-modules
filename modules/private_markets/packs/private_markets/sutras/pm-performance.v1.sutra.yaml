@@ -34,7 +34,7 @@ doc:
       RVPI: 0.34
       NET_IRR_PCT: 14.2
       SOURCE: gp-report
-      business_date: "2026-12-04"
+      business_date: "2026-12-02"
   example: PMKPF PMP-0001
   see-also: [pm-fund, pm-nav-report]
   keywords: [private_markets, pm-performance]

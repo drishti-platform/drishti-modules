@@ -30,24 +30,24 @@ binding-hint:
 audit: every-view
 fields:
   - {name: REPORT_ID, type: id, presence: required, description: "Report id: ARP- and a number", example: ARP-000001, pattern: ^ARP-}
-  - {name: CASE_ID, type: id, presence: required, description: Case the report comes from (link to aml-case), example: ACS-000015, link: aml-case}
+  - {name: CASE_ID, type: id, presence: required, description: Case the report comes from (link to aml-case), example: ACS-000007, link: aml-case}
   - name: REPORT_TYPE
     type: text
     presence: required
     description: "SAR or STR (one of SAR, STR)"
     example: STR
     enum: [SAR, STR]
-  - {name: JURISDICTION, type: text, presence: required, description: Country whose regulator receives it, example: AE}
+  - {name: JURISDICTION, type: text, presence: required, description: Country whose regulator receives it, example: BR}
   - {name: REGULATOR, type: text, presence: required, description: Name of the receiving unit, example: Synthetic financial intelligence unit}
-  - {name: FILED_ON, type: date, presence: optional, description: Date it was filed, example: "2026-12-02"}
+  - {name: FILED_ON, type: date, presence: optional, description: Date it was filed}
   - name: STATUS
     type: text
     presence: required
     description: "DRAFT, PENDING_APPROVAL, FILED or ACKNOWLEDGED (one of DRAFT, PENDING_APPROVAL, FILED, ACKNOWLEDGED)"
-    example: FILED
+    example: DRAFT
     enum: [DRAFT, PENDING_APPROVAL, FILED, ACKNOWLEDGED]
-  - {name: PREPARER_ID, type: text, presence: required, description: Who prepared it, example: INV-04}
-  - {name: APPROVER_ID, type: text, presence: optional, description: Who approved it (a different person), example: SUP-01}
+  - {name: PREPARER_ID, type: text, presence: required, description: Who prepared it, example: INV-07}
+  - {name: APPROVER_ID, type: text, presence: optional, description: Who approved it (a different person)}
   - {name: REGULATOR_REF, type: text, presence: optional, description: The reference the regulator returned}
   - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
   - {name: source, type: text, presence: required, description: Where the row came from}

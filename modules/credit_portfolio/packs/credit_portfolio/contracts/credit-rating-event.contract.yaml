@@ -30,7 +30,7 @@ binding-hint:
 fields:
   - {name: RATING_EVENT_ID, type: id, presence: required, description: "Event id: CRE- and a number", example: CRE-00001, pattern: ^CRE-}
   - {name: OBLIGOR_ID, type: id, presence: required, description: The obligor (link to credit-obligor), example: COB-00018, link: credit-obligor}
-  - {name: EVENT_DATE, type: date, presence: required, description: Date of the change, example: "2026-11-24"}
+  - {name: EVENT_DATE, type: date, presence: required, description: Date of the change, example: "2026-11-22"}
   - name: OLD_RATING
     type: text
     presence: required

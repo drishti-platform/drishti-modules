@@ -178,7 +178,7 @@ py -3.13 tools\drishti.py dataload status
 | Where | What you see |
 |---|---|
 | Admin → Data loads → Inbox | the file under *Last cycles*, its rows and rejects; a failure with its reason and **Retry** |
-| `MIXSH MXS-ERCOT-20261206-wind` | One mix-share record; the page reads MIX_ID, AREA_ID, HUB_IDS, DELIVERY_DATE, FUEL, GENERATION_MWH, HOURS, IS_LOW_CARBON and more. |
+| `MIXSH MXS-ERCOT-20261204-wind` | One mix-share record; the page reads MIX_ID, AREA_ID, HUB_IDS, DELIVERY_DATE, FUEL, GENERATION_MWH, HOURS, IS_LOW_CARBON and more. |
 
 ## 6. The daily routine
 

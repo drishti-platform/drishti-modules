@@ -30,7 +30,7 @@ doc:
       ENTRY_ID: WLE-00001
       ALIAS_NAME: Quillon Redfern
       QUALITY: STRONG
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: WLALS WLA-000001
   see-also: [watchlist-entry]
   keywords: [watchlists, watchlist-alias]

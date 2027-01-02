@@ -35,7 +35,7 @@ doc:
       AUTOMATION: AUTOMATED
       RISK_LEVEL: LOW
       STATUS: ACTIVE
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: CMPCT CTL-0001
   see-also: [cc-test, cc-finding, cc-attestation]
   keywords: [compliance_controls, cc-control]

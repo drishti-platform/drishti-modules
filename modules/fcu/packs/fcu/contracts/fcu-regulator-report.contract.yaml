@@ -39,8 +39,8 @@ fields:
     example: SANCTIONS_BREACH
     enum: [SAR, STR, FRAUD_NOTICE, SANCTIONS_BREACH]
   - {name: JURISDICTION, type: text, presence: required, description: Country whose authority receives it, example: US}
-  - {name: DUE_DATE, type: date, presence: required, description: Date the filing is due, example: "2026-12-25"}
-  - {name: FILED_ON, type: date, presence: optional, description: Date filed, example: "2026-11-25"}
+  - {name: DUE_DATE, type: date, presence: required, description: Date the filing is due, example: "2026-12-23"}
+  - {name: FILED_ON, type: date, presence: optional, description: Date filed, example: "2026-11-23"}
   - name: STATUS
     type: text
     presence: required

@@ -32,7 +32,7 @@ doc:
       ID_VALUE: XK-640509
       ID_KEY: XK640509
       ISSUING_COUNTRY: US
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: WLIDN WLI-000001
   see-also: [watchlist-entry]
   keywords: [watchlists, watchlist-identifier]

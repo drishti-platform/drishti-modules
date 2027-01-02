@@ -30,7 +30,7 @@ binding-hint:
 audit: every-view
 fields:
   - {name: LOSS_ID, type: id, presence: required, description: "Loss id: FLS- and a number", example: FLS-000005, pattern: ^FLS-}
-  - {name: EVENT_ID, type: id, presence: required, description: The event (link to fraud-event), example: FEV-20261123-00051, link: fraud-event}
+  - {name: EVENT_ID, type: id, presence: required, description: The event (link to fraud-event), example: FEV-20261121-00051, link: fraud-event}
   - name: LOSS_TYPE
     type: text
     presence: required
@@ -38,7 +38,7 @@ fields:
     example: GROSS
     enum: [GROSS, RECOVERY, WRITE_OFF]
   - {name: AMOUNT_USD, type: amount, presence: required, unit: USD, description: Amount in US dollars as booked, example: 12.7}
-  - {name: BOOKED_ON, type: date, presence: required, description: Booking date, example: "2026-11-23"}
+  - {name: BOOKED_ON, type: date, presence: required, description: Booking date, example: "2026-11-21"}
   - name: CATEGORY
     type: text
     presence: required

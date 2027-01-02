@@ -30,7 +30,7 @@ binding-hint:
 audit: every-view
 masking: "personal fields are masked by default; the site's roles and row rules decide who sees them"
 fields:
-  - {name: EVENT_ID, type: id, presence: required, description: "Event id: FEV-, the date and a number", example: FEV-20261123-00001, pattern: ^FEV-}
+  - {name: EVENT_ID, type: id, presence: required, description: "Event id: FEV-, the date and a number", example: FEV-20261121-00001, pattern: ^FEV-}
   - name: EVENT_TYPE
     type: text
     presence: required
@@ -63,7 +63,7 @@ fields:
     sensitivity: personal
     description: "Last four digits of the card, for card events (personal, masked by default (last4))"
     example: "5258"
-  - {name: OCCURRED_AT, type: timestamp, presence: required, description: When the event happened (UTC), example: "2026-11-23T20:40:09Z"}
+  - {name: OCCURRED_AT, type: timestamp, presence: required, description: When the event happened (UTC), example: "2026-11-21T20:40:09Z"}
   - {name: AMOUNT, type: amount, presence: required, description: Amount in the event currency, example: 161.86}
   - {name: CURRENCY, type: text, presence: required, description: ISO 4217 currency, example: JPY}
   - {name: AMOUNT_USD, type: amount, presence: required, unit: USD, description: Amount in US dollars as supplied, example: 1.08}

@@ -27,12 +27,13 @@ doc:
     in-words: "One payment-fraud-flag record; the page reads FLAG_ID, PAYMENT_ID, FLAG_SOURCE, SCORE, REASON, DISPOSITION, FRAUD_ALERT_REF and more."
     sample-row:
       FLAG_ID: PFF-000001
-      PAYMENT_ID: PMT-20261123-00015
-      FLAG_SOURCE: fraud-engine-a
-      SCORE: 86.4
-      REASON: VELOCITY
+      PAYMENT_ID: PMT-20261121-00001
+      FLAG_SOURCE: fraud-engine-b
+      SCORE: 89.3
+      REASON: UNUSUAL_COUNTRY
       DISPOSITION: RELEASED
-      business_date: "2026-11-23"
+      FRAUD_ALERT_REF: FAL-000434
+      business_date: "2026-11-21"
   example: PAYFR PFF-000001
   see-also: [payment]
   keywords: [payments, payment-fraud-flag]

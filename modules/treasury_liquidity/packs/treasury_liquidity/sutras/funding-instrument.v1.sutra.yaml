@@ -31,11 +31,11 @@ doc:
       COUNTERPARTY_NAME: Synthetic Central Bank
       CURRENCY: GBP
       NOTIONAL: 309910000.0
-      START_DATE: "2026-11-01"
-      MATURITY_DATE: "2028-10-31"
+      START_DATE: "2026-10-30"
+      MATURITY_DATE: "2028-10-29"
       RATE_PCT: 3.503
       SECURED: false
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: TLQFN TFN-0001
   see-also: [liquidity-ladder]
   keywords: [treasury_liquidity, funding-instrument]

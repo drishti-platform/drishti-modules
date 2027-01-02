@@ -9,7 +9,7 @@
 
 format: 1
 id: fraud
-version: "0.1.2"
+version: "0.1.3"
 title: Fraud
 about: "Fraud events, alerts, rule hits, investigator queues, chargebacks and losses for card, account, application and payment fraud; scores as supplied"
 domain: fraud

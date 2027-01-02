@@ -34,7 +34,7 @@ doc:
       COUNTRY_ISO2: US
       LISTED_ON: "2022-01-24"
       STATUS: ACTIVE
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: WLENT WLE-00001
   see-also: [watchlist-identifier, party-listing]
   keywords: [watchlists, watchlist-entry]

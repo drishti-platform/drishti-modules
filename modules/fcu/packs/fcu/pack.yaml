@@ -9,7 +9,7 @@
 
 pack: fcu
 domain: fcu
-version: "0.1.2"
+version: "0.1.3"
 code: FCU
 title: Financial crime unit
 description: "Investigations, subjects, evidence, link analysis, decisions and regulator reporting of a financial crime unit"

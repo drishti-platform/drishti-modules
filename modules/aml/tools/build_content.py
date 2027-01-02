@@ -132,7 +132,7 @@ REGULATOR_REF text O The reference the regulator returned
 }
 
 S = {
-    "version": "0.1.4", "changes": [("0.1.4", 'Every catalogue module can be switched on with every other: shared link fields are declared identically, and a field two domains use for their own kinds links from its own pack only.'), ("0.1.2", 'Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`).'), ("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
+    "version": "0.1.5", "changes": [("0.1.5", 'The sample data ends on Friday 2026-12-04, a business day, so its latest records open as of that day.'), ("0.1.4", 'The report sample is dated on business days, so it opens as of the business day.'), ("0.1.3", 'Every catalogue module can be switched on with every other: shared link fields are declared identically, and a field two domains use for their own kinds links from its own pack only.'), ("0.1.2", 'Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`).'), ("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
     "id": "aml", "domain": "aml", "code": "AML", "title": "Anti-money laundering", "menu": "aml", "icon": "shield-check", "fincrime": True, "personal": True,
     "about": "Transaction monitoring data, alerts, cases, customer risk ratings and the SAR/STR workflow; scores and alerts are shown as supplied",
     "intro": "Transaction monitoring data, alerts, cases, customer risk ratings and the suspicious-activity reporting workflow of an anti-money-laundering function. "
@@ -398,7 +398,7 @@ presets:
      "parts": [
          ('ui', """nothing to do; the sample is data the module ships."""),
          ('cli', """```
-python modules/aml/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/aml/tools/generate_data.py --out <test-data folder> --end 2026-12-04 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows."""),

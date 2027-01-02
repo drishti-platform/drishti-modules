@@ -28,7 +28,7 @@ binding-hint:
   partition: [business_date]
   test-data: [data/testdata/energy/outage]
 fields:
-  - {name: OUTAGE_ID, type: id, presence: required, description: OUT- + source id (^OUT-), example: OUT-PJM-20261206-000, pattern: ^OUT-}
+  - {name: OUTAGE_ID, type: id, presence: required, description: OUT- + source id (^OUT-), example: OUT-PJM-20261204-004, pattern: ^OUT-}
   - {name: AREA_ID, type: text, presence: required, description: ""}
   - {name: UNIT_ID, type: text, presence: optional, description: plant or unit}
   - {name: UNIT_NAME, type: text, presence: optional, description: plant or unit}

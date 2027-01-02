@@ -9,7 +9,7 @@
 
 pack: aml
 domain: aml
-version: "0.1.4"
+version: "0.1.5"
 code: AML
 title: Anti-money laundering
 description: "Transaction monitoring data, alerts, cases, customer risk ratings and the SAR/STR workflow; scores and alerts are shown as supplied"
@@ -181,8 +181,8 @@ console:
   examples:
     - [AMLCU ACU-000001, AML customer ACU-000001]
     - [AMLAC AAC-0000001, AML account AAC-0000001]
-    - [AMLTX ATX-20261123-00001, AML transaction ATX-20261123-00001 (CARD)]
-    - [AMLAL AAL-000004, AML alert AAL-000004 (HIGH_RISK_JURISDICTION)]
-    - [AMLCS ACS-000002, AML case ACS-000002 (INV-04)]
-    - [AMLDC ADC-000003, Case decision ADC-000003 (REQUEST_INFO)]
+    - [AMLTX ATX-20261121-00001, AML transaction ATX-20261121-00001 (CARD)]
+    - [AMLAL AAL-000002, AML alert AAL-000002 (RAPID_MOVEMENT)]
+    - [AMLCS ACS-000006, AML case ACS-000006 (INV-04)]
+    - [AMLDC ADC-000012, Case decision ADC-000012 (REQUEST_INFO)]
     - [AMLRP ARP-000001, Suspicious activity report ARP-000001 (Synthetic financial intelligence unit)]

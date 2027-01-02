@@ -176,7 +176,7 @@ py -3.13 tools\drishti.py dataload status
 | Where | What you see |
 |---|---|
 | Admin → Data loads → Inbox | the file under *Last cycles*, its rows and rejects; a failure with its reason and **Retry** |
-| `HCORR HCR-ERCOT-HB-NORTH-PJM-WEST-20261206` | One hub-correlation record; the page reads CORR_ID, HUB_A, HUB_B, PRICE_TYPE, WINDOW_DAYS, WINDOW_FROM, WINDOW_TO, OBSERVATIONS and more. |
+| `HCORR HCR-ERCOT-HB-NORTH-PJM-WEST-20261204` | One hub-correlation record; the page reads CORR_ID, HUB_A, HUB_B, PRICE_TYPE, WINDOW_DAYS, WINDOW_FROM, WINDOW_TO, OBSERVATIONS and more. |
 
 ## 6. The daily routine
 

@@ -28,12 +28,12 @@ doc:
     sample-row:
       RATING_EVENT_ID: CRE-00001
       OBLIGOR_ID: COB-00018
-      EVENT_DATE: "2026-11-24"
+      EVENT_DATE: "2026-11-22"
       OLD_RATING: R01
       NEW_RATING: R03
       DIRECTION: DOWNGRADE
       SOURCE_TYPE: INTERNAL
-      business_date: "2026-11-24"
+      business_date: "2026-11-22"
   example: CRPRT CRE-00001
   see-also: [credit-obligor]
   keywords: [credit_portfolio, credit-rating-event]

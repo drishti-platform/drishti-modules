@@ -33,7 +33,7 @@ doc:
       LINK_TYPE: RELATED_TO
       STRENGTH: 0.23
       BASIS: supplied by the analyst
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: FCULK FLK-000047
   see-also: [fcu-subject]
   keywords: [fcu, fcu-entity-link]

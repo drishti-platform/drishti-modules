@@ -135,7 +135,7 @@ def settings() -> str:
             f"# config/engines/{ENGINE_ID}.yaml sits above it). The output is stored as the kind {e.kind} of the module.\n"
             f"drishti:\n  engines:\n    {ENGINE_ID}:\n      enabled: true\n      inputs:\n        " + "\n        ".join(f"{k}: {{ kinds: [ {k} ] }}" for k in e.reads)
             + f"\n      asks:\n        refresh: {{ outputs: [ {e.kind} ], as: system }}\n"
-            f"      outputs:\n        {e.kind}: {{ store: {{ lake: \"${{lake.root}}/{MODULE.name}\", table: {e.kind}, mode: by-snapshot }} }}\n"
+            f"      outputs:\n        {e.kind}: {{ store: {{ lake: \"${{lake.{MODULE.name}.root:${{lake.data.dir:${{drishti.data.dir}}}}/delta/{MODULE.name}}}/{MODULE.name}\", table: {e.kind}, mode: by-snapshot }} }}\n"
             f"      triggers:\n        - {{ on: data-version, ask: refresh }}\n      access:\n        visibility: row-rules\n")
 
 

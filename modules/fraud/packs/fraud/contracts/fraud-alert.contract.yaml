@@ -30,14 +30,14 @@ binding-hint:
 audit: every-view
 fields:
   - {name: ALERT_ID, type: id, presence: required, description: "Alert id: FAL- and a number", example: FAL-000001, pattern: ^FAL-}
-  - {name: EVENT_ID, type: id, presence: required, description: The event it is about (link to fraud-event), example: FEV-20261123-00001, link: fraud-event}
+  - {name: EVENT_ID, type: id, presence: required, description: The event it is about (link to fraud-event), example: FEV-20261121-00001, link: fraud-event}
   - name: REGION
     type: text
     presence: required
     description: "Region (the row-rule field) (one of NA, EMEA, APAC, LATAM)"
     example: APAC
     enum: [NA, EMEA, APAC, LATAM]
-  - {name: RAISED_AT, type: timestamp, presence: required, description: When raised (UTC), example: "2026-11-23T02:44:17Z"}
+  - {name: RAISED_AT, type: timestamp, presence: required, description: When raised (UTC), example: "2026-11-21T02:44:17Z"}
   - {name: SCORE, type: amount, presence: required, description: Score as supplied, example: 97.6}
   - name: SEVERITY
     type: text

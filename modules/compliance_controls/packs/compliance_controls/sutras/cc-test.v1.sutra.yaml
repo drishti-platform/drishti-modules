@@ -28,13 +28,13 @@ doc:
     sample-row:
       TEST_ID: TST-00020
       CONTROL_ID: CTL-0012
-      TEST_DATE: "2026-11-23"
+      TEST_DATE: "2026-11-21"
       TESTER_ID: CMP-TST-03
       RESULT: PASS
       SAMPLE_SIZE: 10
       EXCEPTIONS_FOUND: 0
       REVIEWER_ID: CMP-REV-01
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: CMPTS TST-00020
   see-also: [cc-control, cc-finding, cc-evidence]
   keywords: [compliance_controls, cc-test]

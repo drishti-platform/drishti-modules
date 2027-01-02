@@ -2,7 +2,7 @@
 module: aml
 title: Anti-money laundering
 domain: aml
-version: 0.1.4
+version: 0.1.5
 summary: Transaction monitoring data, alerts, cases, customer risk ratings and the SAR/STR workflow; scores and alerts are shown as supplied
 ---
 <!--
@@ -41,7 +41,7 @@ A set of AML data kinds with a lens, a Home and BI models: customers and account
 | Contracts and Sutras | one contract and one record page per kind (`packs/aml/contracts/`, `sutras/`); personal fields carry `mask:`; audited kinds carry `audit: every-view` | built |
 | Mnemonics | `AMLCU`, `AMLAC`, `AMLTX`, `AMLAL`, `AMLCS`, `AMLDC`, `AMLRP` | built |
 | Lake | the named lake form `lakes/aml.yaml`; the delta connector `aml_store` | built |
-| Test data | synthetic JSONL.gz (`data/testdata/aml/<kind>/<kind>.<date>.jsonl.gz`), 1,627 rows, seeded generator `tools/generate_data.py` | built |
+| Test data | synthetic JSONL.gz (`data/testdata/aml/<kind>/<kind>.<date>.jsonl.gz`), 1,568 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/aml.yaml`; Home `aml` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `tables/aml/`; models "Alert review", "Case board", "Transaction mix", "Decision and report flow" | built |
 | Pivot presets | `AMLSCN` alerts by scenario and severity, `AMLBRD` cases by status and region, `AMLFLW` transaction value by type and channel | built (pivot source names confirmed at install) |
@@ -93,7 +93,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 | Synthetic generator (`tools/generate_data.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
 | The bank's monitoring engine, core banking and case system (exports as JSONL) | the real data of a site | the site's own |
 
-No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): aml-customer 120; aml-account 236; aml-transaction 1,062; aml-alert 132; aml-case 24; aml-case-decision 52; aml-report 1. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
+No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): aml-customer 120; aml-account 236; aml-transaction 988; aml-alert 136; aml-case 24; aml-case-decision 58; aml-report 6. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
 
 ## Install and build
 
@@ -115,7 +115,8 @@ Installed by administrators from a catalogue release; activated per user. See [d
 
 | Version | What changed |
 |---|---|
-| 0.1.4 | The suspicious activity report sample is dated on business days: dated only on a Sunday, it did not open as of the business day. |
+| 0.1.5 | The sample data ends on Friday 2026-12-04, a business day, so its latest records open as of that day. |
+| 0.1.4 | The report sample is dated on business days, so it opens as of the business day. |
 | 0.1.3 | Every catalogue module can be switched on with every other: shared link fields are declared identically, and a field two domains use for their own kinds links from its own pack only. |
 | 0.1.2 | Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). |
 | 0.1.1 | The Home opens from the module menu and the landing links: its watch-list area is named `watch`, no longer the status row the page draws itself, which made the Home refuse to open. The command line works when the module is installed as a package (`build` and `verify` read its data out of the `.dmod` and stop with an error when no data file is found), `build` passes the `--settings` it was given on to the loader, lays each table out as the pack declares (promoted columns) and stops on the loader's first non-zero exit code. |

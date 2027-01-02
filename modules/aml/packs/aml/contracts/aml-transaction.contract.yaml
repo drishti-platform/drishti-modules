@@ -30,9 +30,9 @@ binding-hint:
 audit: every-view
 masking: "personal fields are masked by default; the site's roles and row rules decide who sees them"
 fields:
-  - {name: TXN_ID, type: id, presence: required, description: "Transaction id: ATX-, the date and a number", example: ATX-20261123-00001, pattern: ^ATX-}
+  - {name: TXN_ID, type: id, presence: required, description: "Transaction id: ATX-, the date and a number", example: ATX-20261121-00001, pattern: ^ATX-}
   - {name: ACCOUNT_ID, type: id, presence: required, description: Account (link to aml-account), example: AAC-0000079, link: aml-account}
-  - {name: TXN_TS, type: timestamp, presence: required, description: When the transaction was booked (UTC), example: "2026-11-23T17:35:00Z"}
+  - {name: TXN_TS, type: timestamp, presence: required, description: When the transaction was booked (UTC), example: "2026-11-21T17:35:00Z"}
   - name: TXN_TYPE
     type: text
     presence: required

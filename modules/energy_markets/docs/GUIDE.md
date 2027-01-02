@@ -30,7 +30,7 @@ root = ${site.dir}/lakes/energy
 **Command line:**
 
 ```
-python tools/drishti.py module add energy_markets-0.1.2.dmod --reason "add energy_markets"
+python tools/drishti.py module add energy_markets-0.1.3.dmod --reason "add energy_markets"
 python tools/drishti.py module list
 ```
 
@@ -55,7 +55,7 @@ python tools/drishti.py energy_markets build --lake energy --only power-price --
 `build` runs the framework's `lake build` once per kind and date. To regenerate the sample (build-time, from a checkout of this repository):
 
 ```
-python tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python tools/generate_data.py --out <test-data folder> --end 2026-12-04 --days 14 --seed 20261206
 ```
 
 Real feeds (EIA key `EIA_API_KEY`, ENTSO-E token `ENTSOE_TOKEN`, kept in the site's `secrets.env`) have **one script per source, written and not yet run against the live sources**:
@@ -96,15 +96,15 @@ then `build`, and check the module's data binding in Admin. A negative `PRICE` i
 | Word | Opens | Example |
 |---|---|---|
 | `EHUB <id>` | a hub, zone or area | `EHUB EHUB-ERCOT-HB-NORTH` |
-| `PWR <id>` | one hourly power price | `PWR PWR-ERCOT-HB-NORTH-20261206-07-DA` |
-| `PLOAD <id>` | one hour of load and forecast | `PLOAD LOAD-ERCOT-20261206-07` |
-| `PGEN <id>` | one hour of generation of a fuel | `PGEN GEN-DE-LU-20261206-07-wind` |
+| `PWR <id>` | one hourly power price | `PWR PWR-ERCOT-HB-NORTH-20261204-07-DA` |
+| `PLOAD <id>` | one hour of load and forecast | `PLOAD LOAD-ERCOT-20261204-07` |
+| `PGEN <id>` | one hour of generation of a fuel | `PGEN GEN-DE-LU-20261204-07-wind` |
 | `GASP <id>` | a gas hub's daily price | `GASP GAS-EIA-HENRY-HUB-20261204` |
 | `GSTO <id>` | weekly storage of a region | `GSTO GST-Lower48-20261203` |
-| `OUTG <id>` | an outage | `OUTG OUT-PJM-20261206-000` |
+| `OUTG <id>` | an outage | `OUTG OUT-PJM-20261204-004` |
 | `ENPRICE`, `ENMIX`, `ENOUT` | pivot presets | `ENMIX BY AREA_ID, FUEL` |
 
-Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd PWR --filter "HUB_ID=EHUB-ERCOT-HB-NORTH,DELIVERY_DATE=2026-12-06"`,
+Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd PWR --filter "HUB_ID=EHUB-ERCOT-HB-NORTH,DELIVERY_DATE=2026-12-04"`,
 `cmd PGEN --filter "AREA_ID=CAISO"`, `cmd GSTO --filter "REGION=Lower48"`, `cmd OUTG --filter "AREA_ID=PJM,STATE=ACTIVE"`.
 
 **CLI group `energy_markets`** (`cli:` in `module.yaml`):

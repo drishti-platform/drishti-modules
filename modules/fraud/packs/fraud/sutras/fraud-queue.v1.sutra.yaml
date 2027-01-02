@@ -32,7 +32,7 @@ doc:
       SKILL: senior
       SLA_MINUTES: 30
       ANALYST_COUNT: 12
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: FRDQU FQU-001
   see-also: [fraud-alert]
   keywords: [fraud, fraud-queue]

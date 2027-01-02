@@ -177,8 +177,8 @@ py -3.13 tools\drishti.py dataload status
 | Where | What you see |
 |---|---|
 | Admin → Data loads → Inbox | the file under *Last cycles*, its rows and rejects; a failure with its reason and **Retry** |
-| `OUTG OUT-PJM-20261206-000` (the command line at the top of every page) | the record's page for the loaded date |
-| `OUTG OUT-PJM-20261206-000` | One outage record; the page reads OUTAGE_ID, AREA_ID, UNIT_ID, UNIT_NAME, FUEL, CAPACITY_MW, OUTAGE_MW, OUTAGE_TYPE and more. |
+| `OUTG OUT-PJM-20261204-004` (the command line at the top of every page) | the record's page for the loaded date |
+| `OUTG OUT-PJM-20261204-004` | One outage record; the page reads OUTAGE_ID, AREA_ID, UNIT_ID, UNIT_NAME, FUEL, CAPACITY_MW, OUTAGE_MW, OUTAGE_TYPE and more. |
 
 ## 6. The daily routine
 

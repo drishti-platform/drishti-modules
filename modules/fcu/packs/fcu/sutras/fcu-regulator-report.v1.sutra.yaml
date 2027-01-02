@@ -31,12 +31,12 @@ doc:
       REGULATOR: Synthetic financial intelligence unit
       REPORT_TYPE: SANCTIONS_BREACH
       JURISDICTION: US
-      DUE_DATE: "2026-12-25"
-      FILED_ON: "2026-11-25"
+      DUE_DATE: "2026-12-23"
+      FILED_ON: "2026-11-23"
       STATUS: FILED
       PREPARER_ID: FCU-INV-01
       APPROVER_ID: FCU-SUP-02
-      business_date: "2026-11-25"
+      business_date: "2026-11-23"
   example: FCURG FRG-000013
   see-also: [fcu-investigation]
   keywords: [fcu, fcu-regulator-report]

@@ -32,7 +32,7 @@ CUTOFFS = [("WIRE", "USD", "17:00", "America/New_York", "synthetic-wire-rtgs"), 
 EXC = ["MISSED_CUTOFF", "REPAIR_NEEDED", "SANCTIONS_HOLD", "INSUFFICIENT_FUNDS", "DUPLICATE", "FORMAT_ERROR"]
 
 
-def generate(out: Path, end: str = "2026-12-06", days: int = 14, seed: int = 20261206) -> dict:
+def generate(out: Path, end: str = "2026-12-04", days: int = 14, seed: int = 20261206) -> dict:
     g = Gen(DOMAIN, out, seed, end, days)
     r = g.rng
     cut = [{"CUTOFF_ID": f"PCT-{rail}-{ccy}", "RAIL": rail, "CURRENCY": ccy, "CUTOFF_TIME": t, "TIME_ZONE": tz, "SETTLEMENT_SYSTEM": sysm, "BUSINESS_DAYS_ONLY": rail != "INSTANT"} for rail, ccy, t, tz, sysm in CUTOFFS]
@@ -88,7 +88,7 @@ def generate(out: Path, end: str = "2026-12-06", days: int = 14, seed: int = 202
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default=os.environ.get("DRISHTI_PAYMENTS_OUT", str(MODULE / "data" / "testdata")))
-    ap.add_argument("--end", default="2026-12-06")
+    ap.add_argument("--end", default="2026-12-04")
     ap.add_argument("--days", type=int, default=14)
     ap.add_argument("--seed", type=int, default=20261206)
     a = ap.parse_args()

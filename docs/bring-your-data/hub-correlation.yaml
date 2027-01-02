@@ -20,5 +20,5 @@ kind: hub-correlation
 for: The pairwise correlation of the hubs' daily average prices over a window, as long-form matrix rows. The module's GUIDE (modules/energy_analytics_py/docs/GUIDE.md)
   tells how the module builds its own sample; load your own with the ways below.
 screens:
-- where: '`HCORR HCR-ERCOT-HB-NORTH-PJM-WEST-20261206`'
+- where: '`HCORR HCR-ERCOT-HB-NORTH-PJM-WEST-20261204`'
   see: One hub-correlation record; the page reads CORR_ID, HUB_A, HUB_B, PRICE_TYPE, WINDOW_DAYS, WINDOW_FROM, WINDOW_TO, OBSERVATIONS and more.

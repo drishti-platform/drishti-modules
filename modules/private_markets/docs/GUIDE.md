@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/pmarkets
 **Command line:**
 
 ```
-python tools/drishti.py module add private_markets-0.1.4.dmod --reason "add private_markets"
+python tools/drishti.py module add private_markets-0.1.5.dmod --reason "add private_markets"
 python tools/drishti.py module list
 ```
 
@@ -40,7 +40,7 @@ Administrators entitle roles (Admin, Modules, private_markets, Roles); each enti
 
 ## 4. Load the data
 
-The module ships synthetic data (pm-fund 16; pm-commitment 32; pm-capital-call 37; pm-distribution 10; pm-nav-report 16; pm-portfolio-company 80; pm-performance 8). Load it into the lake as Delta:
+The module ships synthetic data (pm-fund 16; pm-commitment 32; pm-capital-call 37; pm-distribution 10; pm-nav-report 16; pm-portfolio-company 80; pm-performance 24). Load it into the lake as Delta:
 
 ```
 python tools/drishti.py private_markets verify
@@ -108,7 +108,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 | `PMKCM <id>` | commitment | `PMKCM PCM-00001` |
 | `PMKCC <id>` | capital call | `PMKCC PCC-00009` |
 | `PMKDS <id>` | distribution | `PMKDS PDS-00004` |
-| `PMKNV <id>` | reported nav | `PMKNV PNV-00009-20261124` |
+| `PMKNV <id>` | reported nav | `PMKNV PNV-00009-20261122` |
 | `PMKPC <id>` | portfolio company | `PMKPC PPC-00001` |
 | `PMKPF <id>` | fund performance | `PMKPF PMP-0001` |
 | `PMKCCP` | pivot preset: calls by purpose and status | `PMKCCP BY PURPOSE` |

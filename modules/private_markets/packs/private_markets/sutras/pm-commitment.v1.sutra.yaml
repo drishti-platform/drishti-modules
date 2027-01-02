@@ -33,7 +33,7 @@ doc:
       COMMITMENT_DATE: "2019-09-15"
       UNFUNDED_USD: 37879426.99
       STATUS: ACTIVE
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: PMKCM PCM-00001
   see-also: [pm-capital-call, pm-distribution, pm-nav-report]
   keywords: [private_markets, pm-commitment]

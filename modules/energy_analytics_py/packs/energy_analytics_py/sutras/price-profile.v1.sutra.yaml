@@ -27,21 +27,21 @@ doc:
     in-words: "One price-profile record; the page reads PROFILE_ID, HUB_ID, DELIVERY_DATE, PRICE_TYPE, HOURS, AVG_PRICE, PEAK_PRICE, OFFPEAK_PRICE and more."
     sample-row:
       HUB_ID: EHUB-AESO-POOL
-      DELIVERY_DATE: "2026-12-04"
+      DELIVERY_DATE: "2026-12-02"
       PRICE_TYPE: DAY_AHEAD
       HOURS: 24
-      AVG_PRICE: 58.846667
-      PEAK_PRICE: 61.41625
-      OFFPEAK_PRICE: 53.7075
-      MIN_PRICE: 52.64
-      MAX_PRICE: 64.71
+      AVG_PRICE: 54.7375
+      PEAK_PRICE: 56.851875
+      OFFPEAK_PRICE: 50.50875
+      MIN_PRICE: 47.64
+      MAX_PRICE: 59.86
       HOURS_ABOVE: 0
       PRICE_UNIT: $/MWh
-      PROFILE_ID: PPF-AESO-POOL-20261204-DAY_AHEAD
+      PROFILE_ID: PPF-AESO-POOL-20261202-DAY_AHEAD
       THRESHOLD: 100.0
       METHOD: "polars group-by of the day's hourly prices per hub and price type: AVG_PRICE the mean of all hours; PEAK_PRICE the mean of hours ending 7 to 22 on Monday to Friday (no holiday calendar); OFFPEAK_PRICE the mean of the other hours; MIN_PRICE, MAX_PRICE; HOURS_ABOVE counts hours with price above THRESHOLD (100, in the hub's own price unit)"
-      INPUTS: energy.power-price all price types 2026-12-04 (336 rows); energy.energy-hub 2026-12-04 (9 rows)
-      business_date: "2026-12-04"
+      INPUTS: energy.power-price all price types 2026-12-02 (336 rows); energy.energy-hub 2026-12-04 (9 rows)
+      business_date: "2026-12-02"
   example: PPROF PPF-ERCOT-HB-NORTH-20261204-DAY_AHEAD
   see-also: [price-volatility, price-duration]
   keywords: [energy_analytics_py, price-profile]

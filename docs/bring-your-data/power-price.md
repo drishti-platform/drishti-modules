@@ -176,7 +176,7 @@ py -3.13 tools\drishti.py dataload status
 | Where | What you see |
 |---|---|
 | Admin → Data loads → Inbox | the file under *Last cycles*, its rows and rejects; a failure with its reason and **Retry** |
-| `PWR PWR-ERCOT-HB-NORTH-20261206-07-DA` | One power-price record; the page reads PRICE_ID, HUB_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, PRICE_TYPE, PRICE, ENERGY_COMPONENT and more. |
+| `PWR PWR-ERCOT-HB-NORTH-20261204-07-DA` | One power-price record; the page reads PRICE_ID, HUB_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, PRICE_TYPE, PRICE, ENERGY_COMPONENT and more. |
 
 ## 6. The daily routine
 

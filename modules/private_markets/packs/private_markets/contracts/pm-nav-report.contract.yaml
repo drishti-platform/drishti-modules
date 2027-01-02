@@ -28,10 +28,10 @@ binding-hint:
   partition: [business_date]
   test-data: [data/testdata/pmarkets/pm-nav-report]
 fields:
-  - {name: NAV_REPORT_ID, type: id, presence: required, description: "Report id: PNV-, the commitment number and the receipt date", example: PNV-00009-20261124, pattern: ^PNV-}
+  - {name: NAV_REPORT_ID, type: id, presence: required, description: "Report id: PNV-, the commitment number and the receipt date", example: PNV-00009-20261122, pattern: ^PNV-}
   - {name: COMMITMENT_ID, type: id, presence: required, description: The commitment (link to pm-commitment), example: PCM-00009, link: pm-commitment}
   - {name: REPORT_DATE, type: date, presence: required, description: The quarter-end the NAV is for, example: "2026-09-30"}
-  - {name: RECEIVED_ON, type: date, presence: required, description: Date the report arrived, example: "2026-11-24"}
+  - {name: RECEIVED_ON, type: date, presence: required, description: Date the report arrived, example: "2026-11-22"}
   - {name: REPORTED_NAV_USD, type: amount, presence: required, unit: USD, description: NAV as reported by the general partner; never valued here, example: 305469167.56}
   - name: REPORT_STATUS
     type: text
@@ -39,7 +39,7 @@ fields:
     description: "PRELIMINARY or FINAL (one of PRELIMINARY, FINAL)"
     example: PRELIMINARY
     enum: [PRELIMINARY, FINAL]
-  - {name: STALE_DAYS, type: integer, presence: required, description: Days between the quarter-end and receipt, example: 55}
+  - {name: STALE_DAYS, type: integer, presence: required, description: Days between the quarter-end and receipt, example: 53}
   - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
   - {name: source, type: text, presence: required, description: Where the row came from}
   - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}

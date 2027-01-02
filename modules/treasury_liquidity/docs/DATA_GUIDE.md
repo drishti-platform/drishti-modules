@@ -145,19 +145,19 @@ No public source. A site loads its account list, the day's balances and flows, t
 The generator writes `<test-data folder>/treasury/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/treasury/<kind>/`. `python tools/drishti.py treasury_liquidity build --lake <folder>` loads the Delta tables `treasury.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `treasury_liquidity_store` serves them. Tested with the demo connector off. Example line (`liquidity-account`, from the shipped data):
 
 ```json
-{"ACCOUNT_ID":"TAC-0001","NAME":"USD collateral 01","LEGAL_ENTITY":"Synthetic Bank Group Ltd","CURRENCY":"USD","ACCOUNT_TYPE":"CENTRAL_BANK","BANK_NAME":"Synthetic Central Bank","COUNTRY_ISO2":"US","STATUS":"ACTIVE","business_date":"2026-11-23","source":"synthetic"}
+{"ACCOUNT_ID":"TAC-0001","NAME":"USD collateral 01","LEGAL_ENTITY":"Synthetic Bank Group Ltd","CURRENCY":"USD","ACCOUNT_TYPE":"CENTRAL_BANK","BANK_NAME":"Synthetic Central Bank","COUNTRY_ISO2":"US","STATUS":"ACTIVE","business_date":"2026-11-21","source":"synthetic"}
 ```
 
 ## Sample data volumes
 
 | Table | Rows | Dates |
 |---|---|---|
-| liquidity-account | 20 | 2 (2026-11-23 to 2026-12-06) |
+| liquidity-account | 20 | 2 (2026-11-21 to 2026-12-04) |
 | cash-position | 100 | 10 (2026-11-23 to 2026-12-04) |
 | cash-flow | 187 | 10 (2026-11-23 to 2026-12-04) |
-| funding-instrument | 28 | 2 (2026-11-23 to 2026-12-06) |
+| funding-instrument | 28 | 2 (2026-11-21 to 2026-12-04) |
 | liquidity-ladder | 70 | 10 (2026-11-23 to 2026-12-04) |
-| hqla-holding | 24 | 2 (2026-11-23 to 2026-12-06) |
+| hqla-holding | 24 | 2 (2026-11-21 to 2026-12-04) |
 | regulatory-ratio | 20 | 10 (2026-11-23 to 2026-12-04) |
 
 Every table stays under 10,000 rows. The data is **synthetic**: fictitious names, invented figures from a fixed seed, no real person or institution. Tests never need a key or a network.

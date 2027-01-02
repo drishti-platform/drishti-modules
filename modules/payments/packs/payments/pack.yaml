@@ -9,7 +9,7 @@
 
 pack: payments
 domain: payments
-version: "0.1.2"
+version: "0.1.3"
 code: PAY
 title: Payments
 description: "Payment flows, cut-offs, exceptions, settlement positions and fraud flags as supplied"
@@ -156,8 +156,8 @@ form:
 console:
   examples:
     - [PAYCT PCT-WIRE-USD, Payment cut-off PCT-WIRE-USD (synthetic-wire-rtgs)]
-    - [PAYPM PMT-20261123-00001, Payment PMT-20261123-00001 (WIRE)]
+    - [PAYPM PMT-20261121-00001, Payment PMT-20261121-00001 (SEPA)]
     - [PAYEX PEX-000001, Payment exception PEX-000001 (MISSED_CUTOFF)]
-    - [PAYFR PFF-000001, Payment fraud flag PFF-000001 (VELOCITY)]
-    - [PAYFL PFL-ACH-USD-20261123, Payment flow PFL-ACH-USD-20261123 (ACH)]
-    - [PAYST PST-ACH-USD-20261123, Payment settlement PST-ACH-USD-20261123 (synthetic-ach)]
+    - [PAYFR PFF-000001, Payment fraud flag PFF-000001 (UNUSUAL_COUNTRY)]
+    - [PAYFL PFL-ACH-USD-20261121, Payment flow PFL-ACH-USD-20261121 (ACH)]
+    - [PAYST PST-ACH-USD-20261121, Payment settlement PST-ACH-USD-20261121 (synthetic-ach)]

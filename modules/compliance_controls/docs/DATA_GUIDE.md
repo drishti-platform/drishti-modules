@@ -134,18 +134,18 @@ No public source. A site loads its obligation register, control library, test re
 The generator writes `<test-data folder>/compliance/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/compliance/<kind>/`. `python tools/drishti.py compliance_controls build --lake <folder>` loads the Delta tables `compliance.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `compliance_controls_store` serves them. Tested with the demo connector off. Example line (`cc-obligation`, from the shipped data):
 
 ```json
-{"OBLIGATION_ID":"OBG-0001","TITLE":"Synthetic obligation 01: regulatory reporting","SOURCE_REGULATION":"Synthetic Act 2, section 49","JURISDICTION":"GB","CATEGORY":"PRIVACY","OWNER_ID":"CMP-OWN-06","EFFECTIVE_DATE":"2025-06-01","STATUS":"IN_FORCE","business_date":"2026-11-23","source":"synthetic"}
+{"OBLIGATION_ID":"OBG-0001","TITLE":"Synthetic obligation 01: regulatory reporting","SOURCE_REGULATION":"Synthetic Act 2, section 49","JURISDICTION":"GB","CATEGORY":"PRIVACY","OWNER_ID":"CMP-OWN-06","EFFECTIVE_DATE":"2025-06-01","STATUS":"IN_FORCE","business_date":"2026-11-21","source":"synthetic"}
 ```
 
 ## Sample data volumes
 
 | Table | Rows | Dates |
 |---|---|---|
-| cc-obligation | 30 | 2 (2026-11-23 to 2026-12-06) |
-| cc-control | 60 | 2 (2026-11-23 to 2026-12-06) |
-| cc-test | 53 | 14 (2026-11-23 to 2026-12-06) |
-| cc-finding | 14 | 10 (2026-11-26 to 2026-12-05) |
-| cc-attestation | 22 | 11 (2026-11-24 to 2026-12-06) |
-| cc-evidence | 38 | 14 (2026-11-23 to 2026-12-06) |
+| cc-obligation | 30 | 2 (2026-11-21 to 2026-12-04) |
+| cc-control | 60 | 2 (2026-11-21 to 2026-12-04) |
+| cc-test | 53 | 14 (2026-11-21 to 2026-12-04) |
+| cc-finding | 14 | 10 (2026-11-24 to 2026-12-03) |
+| cc-attestation | 22 | 11 (2026-11-22 to 2026-12-04) |
+| cc-evidence | 38 | 14 (2026-11-21 to 2026-12-04) |
 
 Every table stays under 10,000 rows. The data is **synthetic**: fictitious names, invented figures from a fixed seed, no real person or institution. Tests never need a key or a network.

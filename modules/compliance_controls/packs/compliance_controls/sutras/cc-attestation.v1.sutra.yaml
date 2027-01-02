@@ -30,11 +30,11 @@ doc:
       CONTROL_ID: CTL-0012
       ATTESTER_ID: CMP-OWN-06
       PERIOD: 2026-Q4
-      ATTESTED_ON: "2026-11-24"
+      ATTESTED_ON: "2026-11-22"
       STATEMENT: EFFECTIVE
       STATUS: SUBMITTED
       ACCEPTED_BY: CMP-REV-02
-      business_date: "2026-11-24"
+      business_date: "2026-11-22"
   example: CMPAT ATT-00010
   see-also: [cc-control]
   keywords: [compliance_controls, cc-attestation]

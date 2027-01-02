@@ -33,7 +33,7 @@ fields:
   - {name: ALERT_ID, type: id, presence: required, description: The alert (link to fraud-alert), example: FAL-000001, link: fraud-alert}
   - {name: RULE_ID, type: text, presence: required, description: "The rule's id in the rule engine", example: R-MER-05}
   - {name: RULE_NAME, type: text, presence: required, description: "The rule's name", example: Merchant on the high-risk list}
-  - {name: HIT_AT, type: timestamp, presence: required, description: When it fired (UTC), example: "2026-11-23T20:40:09Z"}
+  - {name: HIT_AT, type: timestamp, presence: required, description: When it fired (UTC), example: "2026-11-21T20:40:09Z"}
   - {name: WEIGHT, type: amount, presence: required, description: Weight as supplied by the rule engine, example: 0.1}
   - name: ACTION
     type: text

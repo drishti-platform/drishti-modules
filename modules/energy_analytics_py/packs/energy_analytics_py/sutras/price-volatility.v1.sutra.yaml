@@ -28,20 +28,20 @@ doc:
   data:
     in-words: "One price-volatility record; the page reads VOL_ID, HUB_ID, PRICE_TYPE, WINDOW_DAYS, WINDOW_FROM, WINDOW_TO, OBSERVATIONS, DAILY_VOLATILITY and more."
     sample-row:
-      VOL_ID: PVL-AESO-POOL-20261204-DAY_AHEAD
+      VOL_ID: PVL-AESO-POOL-20261202-DAY_AHEAD
       HUB_ID: EHUB-AESO-POOL
       PRICE_TYPE: DAY_AHEAD
       WINDOW_DAYS: 30
-      WINDOW_FROM: "2026-11-23"
-      WINDOW_TO: "2026-12-04"
+      WINDOW_FROM: "2026-11-21"
+      WINDOW_TO: "2026-12-02"
       OBSERVATIONS: 11
-      DAILY_VOLATILITY: 0.083749
-      VOLATILITY: 1.600013
+      DAILY_VOLATILITY: 0.08453
+      VOLATILITY: 1.614943
       ANNUALISATION_DAYS: 365
-      MEAN_LOG_CHANGE: 0.009656
+      MEAN_LOG_CHANGE: 0.007737
       METHOD: "daily average of the hourly DAY_AHEAD prices (polars); on a calendar of days (pandas) the log change ln(P[t]/P[t-1]) between consecutive calendar days, only where both averages are above zero; VOLATILITY is the sample standard deviation (ddof 1) of the changes in the last 30 days, times sqrt(365) (numpy); no row below 5 changes"
-      INPUTS: energy.power-price DAY_AHEAD 2026-11-23..2026-12-04 (2016 rows)
-      business_date: "2026-12-04"
+      INPUTS: energy.power-price DAY_AHEAD 2026-11-21..2026-12-02 (2016 rows)
+      business_date: "2026-12-02"
   example: PVOL PVL-ERCOT-HB-NORTH-20261204-DAY_AHEAD
   see-also: [price-profile, hub-correlation]
   keywords: [energy_analytics_py, price-volatility]

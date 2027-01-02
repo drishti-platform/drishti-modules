@@ -30,7 +30,7 @@ binding-hint:
 fields:
   - {name: TEST_ID, type: id, presence: required, description: "Test id: TST- and a number", example: TST-00020, pattern: ^TST-}
   - {name: CONTROL_ID, type: id, presence: required, description: The control tested (link to cc-control), example: CTL-0012, link: cc-control}
-  - {name: TEST_DATE, type: date, presence: required, description: Date tested, example: "2026-11-23"}
+  - {name: TEST_DATE, type: date, presence: required, description: Date tested, example: "2026-11-21"}
   - {name: TESTER_ID, type: text, presence: required, description: Who tested, example: CMP-TST-03}
   - name: RESULT
     type: text

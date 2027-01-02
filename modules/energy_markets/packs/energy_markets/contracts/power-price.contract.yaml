@@ -28,7 +28,7 @@ binding-hint:
   partition: [business_date]
   test-data: [data/testdata/energy/power-price]
 fields:
-  - {name: PRICE_ID, type: id, presence: required, description: PWR- + hub code + date + hour + type (^PWR-), example: PWR-ERCOT-HB-NORTH-20261206-07-DA, pattern: ^PWR-}
+  - {name: PRICE_ID, type: id, presence: required, description: PWR- + hub code + date + hour + type (^PWR-), example: PWR-ERCOT-HB-NORTH-20261204-07-DA, pattern: ^PWR-}
   - {name: HUB_ID, type: id, presence: required, description: link to energy-hub, link: energy-hub}
   - {name: DELIVERY_DATE, type: date, presence: required, description: local market date}
   - {name: HOUR_ENDING, type: integer, presence: required, description: 1 to 25}

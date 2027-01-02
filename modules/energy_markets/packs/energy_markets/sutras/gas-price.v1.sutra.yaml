@@ -29,7 +29,7 @@ doc:
       GASP_ID: GAS-EIA-HENRY-HUB-20261123
       HUB_ID: EHUB-EIA-HENRY-HUB
       DELIVERY_DATE: "2026-11-23"
-      PRICE: 3.3
+      PRICE: 3.156
       PRICE_TYPE: SPOT
       business_date: "2026-11-23"
   example: GASP GAS-EIA-HENRY-HUB-20261204

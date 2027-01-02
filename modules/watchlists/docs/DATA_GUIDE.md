@@ -109,17 +109,17 @@ The authorities publish the real lists (for example the OFAC, UN, EU and OSFI li
 The generator writes `<test-data folder>/watchlists/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/watchlists/<kind>/`. `python tools/drishti.py watchlists build --lake <folder>` loads the Delta tables `watchlists.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `watchlists_store` serves them. Tested with the demo connector off. Example line (`watchlist`, from the shipped data):
 
 ```json
-{"LIST_ID":"WLS-SANC-A","NAME":"Synthetic sanctions list A","LIST_TYPE":"SANCTIONS","AUTHORITY":"Synthetic Authority A","JURISDICTION":"US","PUBLISHED_ON":"2026-09-03","VERSION":"6.8","business_date":"2026-11-23","source":"synthetic"}
+{"LIST_ID":"WLS-SANC-A","NAME":"Synthetic sanctions list A","LIST_TYPE":"SANCTIONS","AUTHORITY":"Synthetic Authority A","JURISDICTION":"US","PUBLISHED_ON":"2026-09-03","VERSION":"6.8","business_date":"2026-11-21","source":"synthetic"}
 ```
 
 ## Sample data volumes
 
 | Table | Rows | Dates |
 |---|---|---|
-| watchlist | 10 | 2 (2026-11-23 to 2026-12-06) |
-| watchlist-entry | 120 | 2 (2026-11-23 to 2026-12-06) |
-| watchlist-identifier | 178 | 2 (2026-11-23 to 2026-12-06) |
-| watchlist-alias | 124 | 2 (2026-11-23 to 2026-12-06) |
-| party-listing | 58 | 14 (2026-11-23 to 2026-12-06) |
+| watchlist | 10 | 2 (2026-11-21 to 2026-12-04) |
+| watchlist-entry | 120 | 2 (2026-11-21 to 2026-12-04) |
+| watchlist-identifier | 178 | 2 (2026-11-21 to 2026-12-04) |
+| watchlist-alias | 124 | 2 (2026-11-21 to 2026-12-04) |
+| party-listing | 58 | 14 (2026-11-21 to 2026-12-04) |
 
 Every table stays under 10,000 rows. The data is **synthetic**: fictitious names, invented figures from a fixed seed, no real person or institution. Tests never need a key or a network.

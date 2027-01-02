@@ -137,18 +137,18 @@ No public source. A site loads the payment hub's payments, its cut-off table, th
 The generator writes `<test-data folder>/payments/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/payments/<kind>/`. `python tools/drishti.py payments build --lake <folder>` loads the Delta tables `payments.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `payments_store` serves them. Tested with the demo connector off. Example line (`payment-cutoff`, from the shipped data):
 
 ```json
-{"CUTOFF_ID":"PCT-WIRE-USD","RAIL":"WIRE","CURRENCY":"USD","CUTOFF_TIME":"17:00","TIME_ZONE":"America/New_York","SETTLEMENT_SYSTEM":"synthetic-wire-rtgs","BUSINESS_DAYS_ONLY":true,"business_date":"2026-11-23","source":"synthetic"}
+{"CUTOFF_ID":"PCT-WIRE-USD","RAIL":"WIRE","CURRENCY":"USD","CUTOFF_TIME":"17:00","TIME_ZONE":"America/New_York","SETTLEMENT_SYSTEM":"synthetic-wire-rtgs","BUSINESS_DAYS_ONLY":true,"business_date":"2026-11-21","source":"synthetic"}
 ```
 
 ## Sample data volumes
 
 | Table | Rows | Dates |
 |---|---|---|
-| payment-cutoff | 16 | 2 (2026-11-23 to 2026-12-06) |
-| payment | 774 | 14 (2026-11-23 to 2026-12-06) |
-| payment-exception | 332 | 14 (2026-11-23 to 2026-12-06) |
-| payment-fraud-flag | 108 | 12 (2026-11-23 to 2026-12-06) |
-| payment-flow | 110 | 14 (2026-11-23 to 2026-12-06) |
-| payment-settlement | 110 | 14 (2026-11-23 to 2026-12-06) |
+| payment-cutoff | 16 | 2 (2026-11-21 to 2026-12-04) |
+| payment | 812 | 14 (2026-11-21 to 2026-12-04) |
+| payment-exception | 328 | 14 (2026-11-21 to 2026-12-04) |
+| payment-fraud-flag | 121 | 14 (2026-11-21 to 2026-12-04) |
+| payment-flow | 105 | 14 (2026-11-21 to 2026-12-04) |
+| payment-settlement | 105 | 14 (2026-11-21 to 2026-12-04) |
 
 Every table stays under 10,000 rows. The data is **synthetic**: fictitious names, invented figures from a fixed seed, no real person or institution. Tests never need a key or a network.

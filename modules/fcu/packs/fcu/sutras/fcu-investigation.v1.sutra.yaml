@@ -32,10 +32,10 @@ doc:
       STATUS: ACTIVE
       PRIORITY: MEDIUM
       REGION: NA
-      OPENED_ON: "2026-11-23"
+      OPENED_ON: "2026-11-21"
       LEAD_ID: FCU-INV-06
       SOURCE_REF: ACS-000022
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: FCUIN FIV-00016
   see-also: [fcu-subject, fcu-evidence, fcu-decision]
   keywords: [fcu, fcu-investigation]

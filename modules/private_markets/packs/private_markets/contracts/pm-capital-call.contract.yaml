@@ -30,8 +30,8 @@ binding-hint:
 fields:
   - {name: CALL_ID, type: id, presence: required, description: "Call id: PCC- and a number", example: PCC-00009, pattern: ^PCC-}
   - {name: COMMITMENT_ID, type: id, presence: required, description: The commitment (link to pm-commitment), example: PCM-00003, link: pm-commitment}
-  - {name: NOTICE_DATE, type: date, presence: required, description: Date of the notice, example: "2026-11-23"}
-  - {name: DUE_DATE, type: date, presence: required, description: Date the money is due, example: "2026-12-03"}
+  - {name: NOTICE_DATE, type: date, presence: required, description: Date of the notice, example: "2026-11-21"}
+  - {name: DUE_DATE, type: date, presence: required, description: Date the money is due, example: "2026-12-01"}
   - {name: CALL_AMOUNT_USD, type: amount, presence: required, unit: USD, description: Amount called, example: 360630.09}
   - name: PURPOSE
     type: text

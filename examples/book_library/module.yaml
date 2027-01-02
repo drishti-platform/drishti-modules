@@ -53,3 +53,7 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: book, query: search LIBBK}
+    - {kind: loan, query: search LIBLN}

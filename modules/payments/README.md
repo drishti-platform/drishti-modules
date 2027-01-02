@@ -2,7 +2,7 @@
 module: payments
 title: Payments
 domain: payments
-version: 0.1.2
+version: 0.1.3
 summary: Payment flows, cut-offs, exceptions, settlement positions and fraud flags as supplied
 ---
 <!--
@@ -39,7 +39,7 @@ A set of six kinds with a lens, a Home and BI models. A payment is the centre: i
 | Contracts and Sutras | one contract and one record page per kind (`packs/payments/contracts/`, `sutras/`); personal fields carry `mask:`; audited kinds carry `audit: every-view` | built |
 | Mnemonics | `PAYCT`, `PAYPM`, `PAYEX`, `PAYFR`, `PAYFL`, `PAYST` | built |
 | Lake | the named lake form `lakes/payments.yaml`; the delta connector `payments_store` | built |
-| Test data | synthetic JSONL.gz (`data/testdata/payments/<kind>/<kind>.<date>.jsonl.gz`), 1,450 rows, seeded generator `tools/generate_data.py` | built |
+| Test data | synthetic JSONL.gz (`data/testdata/payments/<kind>/<kind>.<date>.jsonl.gz`), 1,487 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/payments.yaml`; Home `payments` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `tables/payments/`; models "Payment activity", "Exception queue", "Flow and settlement" | built |
 | Pivot presets | `PAYPMP` payments by rail and status, `PAYEXP` exceptions by type and status, `PAYSTP` settlement by system | built (pivot source names confirmed at install) |
@@ -91,7 +91,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 | Synthetic generator (`tools/generate_data.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
 | The payment hub, the rails' gateways, the operations repair queue and the fraud engine (exports as JSONL) | the real data of a site | the site's own |
 
-No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): payment-cutoff 16; payment 774; payment-exception 332; payment-fraud-flag 108; payment-flow 110; payment-settlement 110. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
+No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): payment-cutoff 16; payment 812; payment-exception 328; payment-fraud-flag 121; payment-flow 105; payment-settlement 105. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
 
 ## Install and build
 
@@ -113,6 +113,7 @@ Installed by administrators from a catalogue release; activated per user. See [d
 
 | Version | What changed |
 |---|---|
+| 0.1.3 | The sample data ends on Friday 2026-12-04, a business day, so its latest records open as of that day. |
 | 0.1.2 | Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). Its public reference tables declare `rows: open`, so a person a row rule limits on the kind still sees them. |
 | 0.1.1 | The Home opens from the module menu and the landing links: its watch-list area is named `watch`, no longer the status row the page draws itself, which made the Home refuse to open. The command line works when the module is installed as a package (`build` and `verify` read its data out of the `.dmod` and stop with an error when no data file is found), `build` passes the `--settings` it was given on to the loader, lays each table out as the pack declares (promoted columns) and stops on the loader's first non-zero exit code. |
 | 0.1.0 | First version. |

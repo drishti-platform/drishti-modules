@@ -20,6 +20,6 @@ kind: price-volatility
 for: Per hub, the annualised volatility of the daily log changes of the daily average price over a rolling window. The module's GUIDE (modules/energy_analytics_py/docs/GUIDE.md)
   tells how the module builds its own sample; load your own with the ways below.
 screens:
-- where: '`PVOL PVL-ERCOT-HB-NORTH-20261206-DAY_AHEAD`'
+- where: '`PVOL PVL-ERCOT-HB-NORTH-20261204-DAY_AHEAD`'
   see: One price-volatility record; the page reads VOL_ID, HUB_ID, PRICE_TYPE, WINDOW_DAYS, WINDOW_FROM, WINDOW_TO, OBSERVATIONS, DAILY_VOLATILITY
     and more.

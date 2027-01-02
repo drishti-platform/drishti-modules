@@ -20,5 +20,5 @@ kind: power-price
 for: An hourly power price at a hub, day-ahead or real-time, in the hub's price unit. The module's GUIDE (modules/energy_markets/docs/GUIDE.md)
   tells how the module builds its own sample; load your own with the ways below.
 screens:
-- where: '`PWR PWR-ERCOT-HB-NORTH-20261206-07-DA`'
+- where: '`PWR PWR-ERCOT-HB-NORTH-20261204-07-DA`'
   see: One power-price record; the page reads PRICE_ID, HUB_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, PRICE_TYPE, PRICE, ENERGY_COMPONENT and more.

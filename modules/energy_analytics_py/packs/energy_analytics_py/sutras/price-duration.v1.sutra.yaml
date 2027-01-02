@@ -32,11 +32,11 @@ doc:
       PRICE_TYPE: DAY_AHEAD
       PERCENTILE: 0
       EXCEEDED_PCT: 100.0
-      PRICE: 44.26
-      HOURS: 96
+      PRICE: 47.64
+      HOURS: 48
       METHOD: "the hourly DAY_AHEAD prices of the month up to the day (polars); PRICE is numpy.percentile (linear interpolation) at PERCENTILE 0 to 100 in steps of 5; EXCEEDED_PCT = 100 - PERCENTILE, the share of hours with a price at or above that level"
-      INPUTS: energy.power-price DAY_AHEAD 2026-12-01..2026-12-04 (672 rows)
-      business_date: "2026-12-04"
+      INPUTS: energy.power-price DAY_AHEAD 2026-12-01..2026-12-02 (336 rows)
+      business_date: "2026-12-02"
   example: PDUR PDC-ERCOT-HB-NORTH-202612-050
   see-also: [price-profile, load-price-fit]
   keywords: [energy_analytics_py, price-duration]

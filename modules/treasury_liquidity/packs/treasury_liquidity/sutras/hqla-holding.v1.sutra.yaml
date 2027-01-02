@@ -33,7 +33,7 @@ doc:
       MARKET_VALUE_USD: 893170000.0
       HAIRCUT_PCT: 50.0
       ENCUMBERED: false
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: TLQHQ THQ-0001
   see-also: [regulatory-ratio]
   keywords: [treasury_liquidity, hqla-holding]

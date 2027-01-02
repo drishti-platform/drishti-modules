@@ -39,9 +39,9 @@ fields:
     example: ESCALATE
     enum: [ESCALATE, FILE_REGULATOR_REPORT, CLOSE]
   - {name: MAKER_ID, type: text, presence: required, description: Who made the decision, example: FCU-INV-03}
-  - {name: MADE_AT, type: timestamp, presence: required, description: When (UTC), example: "2026-11-24T20:19:00Z"}
+  - {name: MADE_AT, type: timestamp, presence: required, description: When (UTC), example: "2026-11-22T20:19:00Z"}
   - {name: CHECKER_ID, type: text, presence: optional, description: The second person who checked it, example: FCU-SUP-02}
-  - {name: CHECKED_AT, type: timestamp, presence: optional, description: When it was checked (UTC), example: "2026-11-24T21:17:00Z"}
+  - {name: CHECKED_AT, type: timestamp, presence: optional, description: When it was checked (UTC), example: "2026-11-22T21:17:00Z"}
   - name: DECISION_STATUS
     type: text
     presence: required

@@ -26,11 +26,11 @@ doc:
   data:
     in-words: "One storage-band record; the page reads BAND_ID, REGION, REPORT_DATE, ISO_WEEK, WORKING_GAS_BCF, BAND_YEARS, BAND_MIN_BCF, BAND_MAX_BCF and more."
     sample-row:
-      BAND_ID: SBD-East-20261203
+      BAND_ID: SBD-East-20261126
       REGION: East
-      REPORT_DATE: "2026-12-03"
-      ISO_WEEK: 49
-      WORKING_GAS_BCF: 280.0
+      REPORT_DATE: "2026-11-26"
+      ISO_WEEK: 48
+      WORKING_GAS_BCF: 305.0
       BAND_YEARS: 0
       BAND_MIN_BCF: null
       BAND_MAX_BCF: null
@@ -38,13 +38,13 @@ doc:
       VS_BAND_AVG_BCF: null
       VS_BAND_AVG_PCT: null
       POSITION: NO_BAND
-      AGENCY_MIN_BCF: 242.0
-      AGENCY_MAX_BCF: 320.0
-      AGENCY_AVG_BCF: 285.0
+      AGENCY_MIN_BCF: 259.0
+      AGENCY_MAX_BCF: 341.0
+      AGENCY_AVG_BCF: 304.0
       AGENCY_POSITION: WITHIN
       METHOD: "the latest weekly report of each region within 7 days up to the day (polars); pandas puts every report on its ISO week of the year; BAND_MIN, BAND_MAX and BAND_AVG are the minimum, maximum and mean of WORKING_GAS_BCF in the same ISO week of up to 5 earlier years held in the lake (BAND_YEARS says how many were there; NO_BAND when none); POSITION is ABOVE, WITHIN or BELOW that band; the AGENCY_ columns are the agency's own five-year figures as published, with AGENCY_POSITION against them"
-      INPUTS: energy.gas-storage history up to the day 2026-06-11..2026-12-03 (156 rows)
-      business_date: "2026-12-04"
+      INPUTS: energy.gas-storage history up to the day 2026-06-11..2026-11-26 (150 rows)
+      business_date: "2026-12-02"
   example: SBAND SBD-Lower48-20261203
   see-also: [price-profile]
   keywords: [energy_analytics_py, storage-band]

@@ -18,7 +18,7 @@ doc:
   params: {}
   emits: []
   expects: []
-  examples: [/v/payment/PMT-20261123-00001, PAYPM PMT-20261123-00001]
+  examples: [/v/payment/PMT-20261121-00001, PAYPM PMT-20261121-00001]
   category: Payments
   tags: [payments, payment, record]
   use-when: "You have one payment (its id, or a link from another screen) and want to read it in full."
@@ -26,24 +26,24 @@ doc:
   data:
     in-words: "One payment record; the page reads PAYMENT_ID, RAIL, DIRECTION, STATUS, AMOUNT, CURRENCY, AMOUNT_USD, ORIGINATOR_NAME and more."
     sample-row:
-      PAYMENT_ID: PMT-20261123-00001
-      RAIL: WIRE
-      DIRECTION: IN
-      STATUS: VALIDATED
-      AMOUNT: 843623.37
+      PAYMENT_ID: PMT-20261121-00001
+      RAIL: SEPA
+      DIRECTION: OUT
+      STATUS: SENT
+      AMOUNT: 30450.39
       CURRENCY: EUR
-      AMOUNT_USD: 919549.47
-      ORIGINATOR_NAME: Lindqvist Ventures Ltd
-      BENEFICIARY_NAME: Alder Estates Ltd
-      ORIGIN_COUNTRY: FR
-      DEST_COUNTRY: US
-      CHANNEL: BRANCH
-      INITIATED_AT: "2026-11-23T14:41:00Z"
-      CUTOFF_ID: PCT-WIRE-EUR
-      FRAUD_SCORE: 54.4
+      AMOUNT_USD: 33190.93
+      ORIGINATOR_NAME: Harlow Holdings Ltd
+      BENEFICIARY_NAME: Juniper Bellweather
+      ORIGIN_COUNTRY: IN
+      DEST_COUNTRY: IN
+      CHANNEL: HOST_TO_HOST
+      INITIATED_AT: "2026-11-21T16:34:00Z"
+      CUTOFF_ID: PCT-SEPA-EUR
+      FRAUD_SCORE: 89.3
       FRAUD_FLAG: false
-      business_date: "2026-11-23"
-  example: PAYPM PMT-20261123-00001
+      business_date: "2026-11-21"
+  example: PAYPM PMT-20261121-00001
   see-also: [payment-exception, payment-fraud-flag, payment-cutoff]
   keywords: [payments, payment]
   since: "0.1.0"

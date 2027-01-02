@@ -32,7 +32,7 @@ fields:
   - {name: CONTROL_ID, type: id, presence: required, description: The control (link to cc-control), example: CTL-0012, link: cc-control}
   - {name: ATTESTER_ID, type: text, presence: required, description: The owner who attests, example: CMP-OWN-06}
   - {name: PERIOD, type: text, presence: required, description: "The period attested, for example 2026-Q4", example: 2026-Q4}
-  - {name: ATTESTED_ON, type: date, presence: required, description: Date attested, example: "2026-11-24"}
+  - {name: ATTESTED_ON, type: date, presence: required, description: Date attested, example: "2026-11-22"}
   - name: STATEMENT
     type: text
     presence: required

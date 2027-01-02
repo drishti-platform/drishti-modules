@@ -28,7 +28,7 @@ binding-hint:
   partition: [business_date]
   test-data: [data/testdata/energy/generation-mix]
 fields:
-  - {name: GEN_ID, type: id, presence: required, description: GEN- + area + date + hour + fuel, example: GEN-DE-LU-20261206-07-wind, pattern: ^GEN-}
+  - {name: GEN_ID, type: id, presence: required, description: GEN- + area + date + hour + fuel, example: GEN-DE-LU-20261204-07-wind, pattern: ^GEN-}
   - {name: AREA_ID, type: text, presence: required, description: "the area, the delivery date, the hour ending (1 to 25) and the interval start in UTC"}
   - {name: DELIVERY_DATE, type: date, presence: required, description: "the area, the delivery date, the hour ending (1 to 25) and the interval start in UTC"}
   - {name: HOUR_ENDING, type: integer, presence: required, description: "the area, the delivery date, the hour ending (1 to 25) and the interval start in UTC"}

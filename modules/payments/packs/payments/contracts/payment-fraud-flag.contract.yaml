@@ -30,14 +30,14 @@ binding-hint:
 audit: every-view
 fields:
   - {name: FLAG_ID, type: id, presence: required, description: "Flag id: PFF- and a number", example: PFF-000001, pattern: ^PFF-}
-  - {name: PAYMENT_ID, type: id, presence: required, description: The payment (link to payment), example: PMT-20261123-00015, link: payment}
-  - {name: FLAG_SOURCE, type: text, presence: required, description: The fraud engine that flagged it, example: fraud-engine-a}
-  - {name: SCORE, type: amount, presence: required, description: Score as supplied; never computed here, example: 86.4}
+  - {name: PAYMENT_ID, type: id, presence: required, description: The payment (link to payment), example: PMT-20261121-00001, link: payment}
+  - {name: FLAG_SOURCE, type: text, presence: required, description: The fraud engine that flagged it, example: fraud-engine-b}
+  - {name: SCORE, type: amount, presence: required, description: Score as supplied; never computed here, example: 89.3}
   - name: REASON
     type: text
     presence: required
     description: "NEW_BENEFICIARY, UNUSUAL_AMOUNT, UNUSUAL_COUNTRY or VELOCITY (one of NEW_BENEFICIARY, UNUSUAL_AMOUNT, UNUSUAL_COUNTRY, VELOCITY)"
-    example: VELOCITY
+    example: UNUSUAL_COUNTRY
     enum: [NEW_BENEFICIARY, UNUSUAL_AMOUNT, UNUSUAL_COUNTRY, VELOCITY]
   - name: DISPOSITION
     type: text
@@ -45,7 +45,7 @@ fields:
     description: "RELEASED, HELD, REJECTED or UNDER_REVIEW (one of RELEASED, HELD, REJECTED, UNDER_REVIEW)"
     example: RELEASED
     enum: [RELEASED, HELD, REJECTED, UNDER_REVIEW]
-  - {name: FRAUD_ALERT_REF, type: id, presence: optional, description: The alert in the fraud module (a supplied key)}
+  - {name: FRAUD_ALERT_REF, type: id, presence: optional, description: The alert in the fraud module (a supplied key), example: FAL-000434}
   - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
   - {name: source, type: text, presence: required, description: Where the row came from}
   - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}

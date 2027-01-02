@@ -38,7 +38,7 @@ doc:
       PEP_FLAG: false
       PARTY_REF: PARTY-SYN-00001
       DATE_OF_BIRTH: "1981-11-11"
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: AMLCU ACU-000001
   see-also: [aml-account, aml-alert]
   keywords: [aml, aml-customer]

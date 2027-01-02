@@ -20,5 +20,5 @@ kind: power-load
 for: Hourly demand in an operator area with the operator's own day-ahead forecast beside it. The module's GUIDE (modules/energy_markets/docs/GUIDE.md)
   tells how the module builds its own sample; load your own with the ways below.
 screens:
-- where: '`PLOAD LOAD-ERCOT-20261206-07`'
+- where: '`PLOAD LOAD-ERCOT-20261204-07`'
   see: One power-load record; the page reads LOAD_ID, AREA_ID, HUB_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, LOAD_MW, FORECAST_MW and more.

@@ -18,7 +18,7 @@ doc:
   params: {}
   emits: []
   expects: []
-  examples: [/v/power-load/LOAD-ERCOT-20261206-07, PLOAD LOAD-ERCOT-20261206-07]
+  examples: [/v/power-load/LOAD-ERCOT-20261204-07, PLOAD LOAD-ERCOT-20261204-07]
   category: Energy
   tags: [energy_markets, power-load, record]
   use-when: "You have one power load (its id, or a link from another screen) and want to read it in full."
@@ -26,17 +26,17 @@ doc:
   data:
     in-words: "One power-load record; the page reads LOAD_ID, AREA_ID, HUB_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, LOAD_MW, FORECAST_MW and more."
     sample-row:
-      LOAD_ID: LOAD-ERCOT-20261123-01
+      LOAD_ID: LOAD-ERCOT-20261121-01
       AREA_ID: ERCOT
       HUB_ID: EHUB-ERCOT-HB-NORTH
-      DELIVERY_DATE: "2026-11-23"
+      DELIVERY_DATE: "2026-11-21"
       HOUR_ENDING: 1
-      TS_UTC: "2026-11-23T06:00:00Z"
-      LOAD_MW: 34788.6
-      FORECAST_MW: 34039.7
-      FORECAST_AS_OF: "2026-11-22T17:00:00Z"
-      business_date: "2026-11-23"
-  example: PLOAD LOAD-ERCOT-20261206-07
+      TS_UTC: "2026-11-21T06:00:00Z"
+      LOAD_MW: 31309.7
+      FORECAST_MW: 30635.7
+      FORECAST_AS_OF: "2026-11-20T17:00:00Z"
+      business_date: "2026-11-21"
+  example: PLOAD LOAD-ERCOT-20261204-07
   see-also: [power-price, generation-mix]
   keywords: [energy_markets, power-load]
   since: "0.1.0"
