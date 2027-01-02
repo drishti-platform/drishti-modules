@@ -15,7 +15,7 @@ format: 1
 catalogue-release: none
 modules:
   # First four: documents written in this repository
-  - {id: geography,        family: cross-domain,  state: built, version: 0.1.2, use: add-on, data: public,           requires: [],                      about: "Countries, admin-1 regions, cities, postal areas, time zones: the join keys of every map"}
+  - {id: geography,        family: cross-domain,  state: built, version: 0.1.3, use: add-on, data: public,           requires: [],                      about: "Countries, admin-1 regions, cities, postal areas, time zones: the join keys of every map"}
   - {id: energy_markets,   family: energy,        state: built, version: 0.1.2, use: shell,  data: public,           requires: [],                      optional: [geography, market_data], about: "Power and gas prices, load, generation mix, storage, outages"}
   - {id: energy_analytics_py, family: energy,       state: code-written, version: 0.3.0, use: add-on, data: derived, requires: [energy_markets], language: python, about: "Statistics on the energy_markets tables: price profile, volatility, hub correlation, price duration, mix share, load-price fit, storage band; the first module written entirely in Python"}
   - {id: sa_cva_py, family: finance, state: code-written, version: 0.2.3, use: add-on, data: synthetic, requires: [], language: python, about: "SAMPLE: SA-CVA and reduced BA-CVA capital under OSFI CAR 2027 Chapter 8 from supplied sensitivities and exposures; the template for new Python modules"}

@@ -48,8 +48,6 @@ def _dated_kinds() -> dict[tuple[str, str], list[date]]:
 #: generator and removed from here; no kind is added
 KNOWN_WEEKEND_ONLY = {
     ("aml", "aml/aml-report/aml-report"),
-    ("geography", "geography/admin1/admin1"), ("geography", "geography/boundary/boundary"), ("geography", "geography/city/city"),
-    ("geography", "geography/country/country"), ("geography", "geography/postal-area/postal-area"), ("geography", "geography/time-zone/time-zone"),
     ("private_markets", "pmarkets/pm-performance/pm-performance"),
 }
 

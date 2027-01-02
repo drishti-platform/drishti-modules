@@ -154,7 +154,7 @@ Settings of the scripts: `--cache` or `DRISHTI_GEO_CACHE` (downloads), `--out` o
 Example line (`country`, from the shipped file):
 
 ```json
-{"COUNTRY_ID":"GEO-C-CA","COUNTRY_ISO2":"CA","COUNTRY_ISO3":"CAN","ISO_NUMERIC":"124","NAME":"Canada","CAPITAL":"Ottawa","CURRENCY_CODE":"CAD","PHONE_CODE":"1","TZ_PRIMARY":"America/St_Johns","AREA_KM2":9984670.0,"POPULATION":41651653,"VALID_FROM":null,"VALID_TO":null,"CAPITAL_CITY_ID":"GEO-T-6094817","OFFICIAL_NAME":"Canada","REGION":"Americas","SUBREGION":"Northern America","CENTROID_LAT":60.324287,"CENTROID_LON":-101.9107,"BBOX":{"west":-140.99778,"south":41.675105,"east":-52.648099,"north":83.23324},"BOUNDARY_ID":"GEO-B-C-CA","business_date":"2026-12-06","source":"natural-earth+geonames"}
+{"COUNTRY_ID":"GEO-C-CA","COUNTRY_ISO2":"CA","COUNTRY_ISO3":"CAN","ISO_NUMERIC":"124","NAME":"Canada","CAPITAL":"Ottawa","CURRENCY_CODE":"CAD","PHONE_CODE":"1","TZ_PRIMARY":"America/St_Johns","AREA_KM2":9984670.0,"POPULATION":41651653,"VALID_FROM":null,"VALID_TO":null,"CAPITAL_CITY_ID":"GEO-T-6094817","OFFICIAL_NAME":"Canada","REGION":"Americas","SUBREGION":"Northern America","CENTROID_LAT":60.324287,"CENTROID_LON":-101.9107,"BBOX":{"west":-140.99778,"south":41.675105,"east":-52.648099,"north":83.23324},"BOUNDARY_ID":"GEO-B-C-CA","business_date":"2026-12-04","source":"natural-earth+geonames"}
 ```
 
 ## Sample data and public versus internal

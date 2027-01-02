@@ -9,7 +9,7 @@
 
 pack: geography
 domain: geography
-version: "0.1.2"
+version: "0.1.3"
 code: GEO
 title: Geography
 description: "Countries, admin-1 regions, cities, postal areas and time zones: the join keys of every map"

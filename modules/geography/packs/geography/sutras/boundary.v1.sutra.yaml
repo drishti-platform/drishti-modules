@@ -31,7 +31,7 @@ doc:
       REF_ID: GEO-C-AE
       DETAIL: 110m
       POINT_COUNT: 22
-      business_date: "2026-12-06"
+      business_date: "2026-12-04"
   example: GEOB GEO-B-C-CA
   see-also: [country, admin1]
   keywords: [geography, boundary]

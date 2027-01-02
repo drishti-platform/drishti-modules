@@ -34,7 +34,7 @@ doc:
       LAT: 54.766
       LON: -111.7174
       ACCURACY: 6
-      business_date: "2026-12-06"
+      business_date: "2026-12-04"
   example: GEOP GEO-P-CA-M5V
   see-also: [country, admin1]
   keywords: [geography, postal-area]
