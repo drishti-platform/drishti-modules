@@ -18,7 +18,7 @@ drishti:
       asks:
         refresh: { outputs: [ saccr-ead ], as: system }
       outputs:
-        saccr-ead: { store: { lake: "${lake.root}/sa_ccr_py", table: saccr-ead, mode: by-snapshot } }
+        saccr-ead: { store: { lake: "${lake.sa_ccr_py.root:${lake.data.dir:${drishti.data.dir}}/delta/sa_ccr_py}/sa_ccr_py", table: saccr-ead, mode: by-snapshot } }
       triggers:
         - { on: data-version, ask: refresh }
       access:

@@ -19,7 +19,7 @@ drishti:
       asks:
         refresh: { outputs: [ load-price-fit ], as: system }
       outputs:
-        load-price-fit: { store: { lake: "${lake.root}/energy_analytics_py", table: load-price-fit, mode: by-snapshot } }
+        load-price-fit: { store: { lake: "${lake.energy_analytics_py.root:${lake.data.dir:${drishti.data.dir}}/delta/energy_analytics_py}/energy_analytics_py", table: load-price-fit, mode: by-snapshot } }
       triggers:
         - { on: data-version, ask: refresh }
       access:

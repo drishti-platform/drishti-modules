@@ -17,7 +17,7 @@ drishti:
       asks:
         refresh: { outputs: [ sacva-capital ], as: system }
       outputs:
-        sacva-capital: { store: { lake: "${lake.root}/sa_cva_py", table: sacva-capital, mode: by-snapshot } }
+        sacva-capital: { store: { lake: "${lake.sa_cva_py.root:${lake.data.dir:${drishti.data.dir}}/delta/sa_cva_py}/sa_cva_py", table: sacva-capital, mode: by-snapshot } }
       triggers:
         - { on: data-version, ask: refresh }
       access:

@@ -17,7 +17,7 @@ drishti:
       asks:
         refresh: { outputs: [ hub-correlation ], as: system }
       outputs:
-        hub-correlation: { store: { lake: "${lake.root}/energy_analytics_py", table: hub-correlation, mode: by-snapshot } }
+        hub-correlation: { store: { lake: "${lake.energy_analytics_py.root:${lake.data.dir:${drishti.data.dir}}/delta/energy_analytics_py}/energy_analytics_py", table: hub-correlation, mode: by-snapshot } }
       triggers:
         - { on: data-version, ask: refresh }
       access:
