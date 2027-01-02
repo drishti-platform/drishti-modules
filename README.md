@@ -21,11 +21,11 @@ or the Drishti Shell alone, can use.
 Every module has a version of its own (`version:` in its `module.yaml`) and carries data, a function catalogue and its own README; [catalogue.yaml](catalogue.yaml) names each module's family,
 state (`built` or `code-written`), dependencies and what it covers. Modules that already live in the framework or in an application are listed there too, with where they are.
 
-## In Drishti s15
+## In Drishti s16
 
-For framework 2.9.11.i15, built on Drishti API 1.3.0. Each changed module has a new patch version ([catalogue.yaml](catalogue.yaml)). A menu entry or card opens the first or latest record
-of its kind; conformance proves that every declared door opens (C19) and refuses a module whose Help links leave its package; public and reference tables
-declare `rows: open`, so people limited by a row rule still read them.
+For framework 2.9.11.i16, built on Drishti API 1.4.0. Each changed module has a new version ([catalogue.yaml](catalogue.yaml)). A module's scheduled work runs
+as a job of the server's one scheduler, visible on the Admin Jobs page; conformance proves that every declared door opens (C19); public and reference
+tables declare `rows: open`, so people limited by a row rule still read them.
 
 ## Module standard
 
