@@ -2,7 +2,7 @@
 module: energy_analytics_py
 title: Energy analytics
 domain: energy
-version: 0.3.1
+version: 0.3.2
 summary: Statistics on the energy_markets tables (profile, volatility, correlation, duration, mix, load fit, storage band), written entirely in Python
 ---
 <!--

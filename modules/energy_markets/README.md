@@ -2,7 +2,7 @@
 module: energy_markets
 title: energy_markets
 domain: energy
-version: 0.1.2
+version: 0.1.3
 summary: Power and gas prices, load, generation mix, storage and outages, as operators and agencies publish them
 ---
 <!--

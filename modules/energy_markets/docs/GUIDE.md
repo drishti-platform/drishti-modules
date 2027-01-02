@@ -30,7 +30,7 @@ root = ${site.dir}/lakes/energy
 **Command line:**
 
 ```
-python tools/drishti.py module add energy_markets-0.1.2.dmod --reason "add energy_markets"
+python tools/drishti.py module add energy_markets-0.1.3.dmod --reason "add energy_markets"
 python tools/drishti.py module list
 ```
 
