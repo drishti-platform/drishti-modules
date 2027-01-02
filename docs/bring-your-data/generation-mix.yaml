@@ -20,5 +20,5 @@ kind: generation-mix
 for: Hourly net generation of an area by normalised fuel, with the source's own fuel label kept. The module's GUIDE (modules/energy_markets/docs/GUIDE.md)
   tells how the module builds its own sample; load your own with the ways below.
 screens:
-- where: '`PGEN GEN-DE-LU-20261206-07-wind`'
+- where: '`PGEN GEN-DE-LU-20261204-07-wind`'
   see: One generation-mix record; the page reads GEN_ID, AREA_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, FUEL, SOURCE_FUEL, GENERATION_MW and more.

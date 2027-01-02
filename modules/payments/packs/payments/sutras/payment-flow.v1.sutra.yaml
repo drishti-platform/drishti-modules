@@ -18,7 +18,7 @@ doc:
   params: {}
   emits: []
   expects: []
-  examples: [/v/payment-flow/PFL-ACH-USD-20261123, PAYFL PFL-ACH-USD-20261123]
+  examples: [/v/payment-flow/PFL-ACH-USD-20261121, PAYFL PFL-ACH-USD-20261121]
   category: Payments
   tags: [payments, payment-flow, record]
   use-when: "You have one payment flow (its id, or a link from another screen) and want to read it in full."
@@ -26,17 +26,17 @@ doc:
   data:
     in-words: "One payment-flow record; the page reads FLOW_ID, FLOW_DATE, RAIL, CURRENCY, PAYMENT_COUNT, VALUE_USD, REJECT_COUNT, RETURN_COUNT and more."
     sample-row:
-      FLOW_ID: PFL-ACH-USD-20261123
-      FLOW_DATE: "2026-11-23"
+      FLOW_ID: PFL-ACH-USD-20261121
+      FLOW_DATE: "2026-11-21"
       RAIL: ACH
       CURRENCY: USD
-      PAYMENT_COUNT: 8
-      VALUE_USD: 558983.44
-      REJECT_COUNT: 2
-      RETURN_COUNT: 1
-      STP_RATE_PCT: 60.66
-      business_date: "2026-11-23"
-  example: PAYFL PFL-ACH-USD-20261123
+      PAYMENT_COUNT: 1
+      VALUE_USD: 314172.16
+      REJECT_COUNT: 0
+      RETURN_COUNT: 0
+      STP_RATE_PCT: 98.96
+      business_date: "2026-11-21"
+  example: PAYFL PFL-ACH-USD-20261121
   see-also: [payment]
   keywords: [payments, payment-flow]
   since: "0.1.0"

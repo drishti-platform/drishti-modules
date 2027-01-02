@@ -173,7 +173,7 @@ py -3.13 tools\drishti.py dataload status
 | Where | What you see |
 |---|---|
 | Admin → Data loads → Inbox | the file under *Last cycles*, its rows and rejects; a failure with its reason and **Retry** |
-| `PGEN GEN-DE-LU-20261206-07-wind` | One generation-mix record; the page reads GEN_ID, AREA_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, FUEL, SOURCE_FUEL, GENERATION_MW and more. |
+| `PGEN GEN-DE-LU-20261204-07-wind` | One generation-mix record; the page reads GEN_ID, AREA_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, FUEL, SOURCE_FUEL, GENERATION_MW and more. |
 
 ## 6. The daily routine
 

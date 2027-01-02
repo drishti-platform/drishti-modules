@@ -18,7 +18,7 @@ doc:
   params: {}
   emits: []
   expects: []
-  examples: [/v/aml-transaction/ATX-20261123-00001, AMLTX ATX-20261123-00001]
+  examples: [/v/aml-transaction/ATX-20261121-00001, AMLTX ATX-20261121-00001]
   category: Anti-money laundering
   tags: [aml, aml-transaction, record]
   use-when: "You have one aml transaction (its id, or a link from another screen) and want to read it in full."
@@ -26,17 +26,17 @@ doc:
   data:
     in-words: "One aml-transaction record; the page reads TXN_ID, ACCOUNT_ID, TXN_TS, TXN_TYPE, DIRECTION, AMOUNT, CURRENCY, AMOUNT_USD and more."
     sample-row:
-      TXN_ID: ATX-20261123-00001
+      TXN_ID: ATX-20261121-00001
       ACCOUNT_ID: AAC-0000079
-      TXN_TS: "2026-11-23T17:35:00Z"
+      TXN_TS: "2026-11-21T17:35:00Z"
       TXN_TYPE: CARD
       DIRECTION: OUT
       AMOUNT: 63.32
       CURRENCY: SGD
       AMOUNT_USD: 47.49
       CHANNEL: CARD
-      business_date: "2026-11-23"
-  example: AMLTX ATX-20261123-00001
+      business_date: "2026-11-21"
+  example: AMLTX ATX-20261121-00001
   see-also: [aml-account, aml-alert]
   keywords: [aml, aml-transaction]
   since: "0.1.0"

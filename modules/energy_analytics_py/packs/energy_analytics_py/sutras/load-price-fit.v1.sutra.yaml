@@ -31,15 +31,15 @@ doc:
       AREA_ID: AESO
       MONTH: "2026-12"
       PRICE_TYPE: DAY_AHEAD
-      OBSERVATIONS: 96
-      SLOPE: 0.003583
-      INTERCEPT: 26.873859
-      R_SQUARED: 0.603025
+      OBSERVATIONS: 48
+      SLOPE: 0.002981
+      INTERCEPT: 30.077468
+      R_SQUARED: 0.855811
       P_VALUE: 0.0
-      SLOPE_STDERR: 0.0003
+      SLOPE_STDERR: 0.00018
       METHOD: "polars join of the hourly DAY_AHEAD price of a hub to the actual LOAD_MW of the hub's area (the energy-hub AREA_ID) on delivery date and hour ending, for the month up to the day; scipy.stats.linregress of price on load: SLOPE is the price change per MW, R_SQUARED the squared correlation, P_VALUE of the slope; hours without a load are left out; no row below 24 hours. A fit is a description, not a cause"
-      INPUTS: energy.power-price DAY_AHEAD 2026-12-01..2026-12-04 (672 rows); energy.power-load 2026-12-01..2026-12-04 (672 rows); energy.energy-hub (area of each hub); 672 joined hours
-      business_date: "2026-12-04"
+      INPUTS: energy.power-price DAY_AHEAD 2026-12-01..2026-12-02 (336 rows); energy.power-load 2026-12-01..2026-12-02 (336 rows); energy.energy-hub (area of each hub); 336 joined hours
+      business_date: "2026-12-02"
   example: LPFIT LPF-ERCOT-HB-NORTH-202612-DAY_AHEAD
   see-also: [price-duration, mix-share]
   keywords: [energy_analytics_py, load-price-fit]

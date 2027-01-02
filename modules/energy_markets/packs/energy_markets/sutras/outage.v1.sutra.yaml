@@ -18,7 +18,7 @@ doc:
   params: {}
   emits: []
   expects: []
-  examples: [/v/outage/OUT-PJM-20261206-000, OUTG OUT-PJM-20261206-000]
+  examples: [/v/outage/OUT-PJM-20261204-004, OUTG OUT-PJM-20261204-004]
   category: Energy
   tags: [energy_markets, outage, record]
   use-when: "You have one outage (its id, or a link from another screen) and want to read it in full."
@@ -26,7 +26,7 @@ doc:
   data:
     in-words: "One outage record; the page reads OUTAGE_ID, AREA_ID, UNIT_ID, UNIT_NAME, FUEL, CAPACITY_MW, OUTAGE_MW, OUTAGE_TYPE and more."
     sample-row:
-      OUTAGE_ID: OUT-IESO-20261123-000
+      OUTAGE_ID: OUT-IESO-20261121-000
       AREA_ID: IESO
       UNIT_ID: U9
       UNIT_NAME: Synthetic Wind unit 31
@@ -35,11 +35,11 @@ doc:
       OUTAGE_MW: 300.0
       OUTAGE_TYPE: UNKNOWN
       STATE: ACTIVE
-      START_TS_UTC: "2026-11-23T22:00:00Z"
+      START_TS_UTC: "2026-11-21T22:00:00Z"
       END_TS_UTC: null
       VERSION: 2
-      business_date: "2026-11-23"
-  example: OUTG OUT-PJM-20261206-000
+      business_date: "2026-11-21"
+  example: OUTG OUT-PJM-20261204-004
   see-also: [generation-mix]
   keywords: [energy_markets, outage]
   since: "0.1.0"

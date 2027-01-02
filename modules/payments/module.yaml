@@ -9,7 +9,7 @@
 
 format: 1
 id: payments
-version: "0.1.2"
+version: "0.1.3"
 title: Payments
 about: "Payment flows, cut-offs, exceptions, settlement positions and fraud flags as supplied"
 domain: payments

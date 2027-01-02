@@ -82,7 +82,7 @@ or learn, and each row says how it was computed (`METHOD`) and from what (`INPUT
 |---|---|
 | Command-bar words | `PPROF`, `PVOL`, `HCORR`, `PDUR`, `MIXSH`, `LPFIT`, `SBAND` |
 | Pivot words | `EAMIX`, `EACORR` |
-| CLI group | `python tools/drishti.py energy_analytics_py <command>`: `kinds`, `explain`, `check` |
+| CLI group | `python tools/drishti.py energy_analytics_py <command>`: `kinds`, `explain`, `check`, `build` |
 | API | `GET /m/energy_analytics_py/api/<kind>/{id}` |
 | Engines | `PriceProfile`, `PriceVolatility`, `HubCorrelation`, `PriceDuration`, `MixShare`, `LoadPriceFit`, `StorageBand` |
 
@@ -116,6 +116,7 @@ so its figures describe invented prices. Real inputs carry the terms of their so
 
 | Version | What changed |
 |---|---|
+| 0.3.2 | The shipped sample is computed from the energy_markets sample that ends on Friday 2026-12-04. |
 | 0.3.1 | The sample is dated on the business days 2, 3 and 4 December 2026: records dated on a weekend did not open as of the business day. |
 | 0.3.0 | A build command loads the seven outputs from the module's own test data, as the other modules do. |
 | 0.2.2 | Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). The tutorial carries its Help details: track, minutes, level and what it needs. Its public reference tables declare `rows: open`, so a person a row rule limits on the kind still sees them. |

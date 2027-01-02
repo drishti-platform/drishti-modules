@@ -27,13 +27,14 @@ doc:
     in-words: "One payment-exception record; the page reads EXCEPTION_ID, PAYMENT_ID, EXCEPTION_TYPE, RAISED_AT, STATUS, OWNER_ID, AGE_HOURS, RESOLUTION and more."
     sample-row:
       EXCEPTION_ID: PEX-000001
-      PAYMENT_ID: PMT-20261123-00002
+      PAYMENT_ID: PMT-20261121-00001
       EXCEPTION_TYPE: MISSED_CUTOFF
-      RAISED_AT: "2026-11-23T23:53:00Z"
-      STATUS: OPEN
-      OWNER_ID: PAY-OPS-04
-      AGE_HOURS: 24
-      business_date: "2026-11-23"
+      RAISED_AT: "2026-11-21T17:34:00Z"
+      STATUS: RESOLVED
+      OWNER_ID: PAY-OPS-03
+      AGE_HOURS: 94
+      RESOLUTION: Repaired and resent (synthetic)
+      business_date: "2026-11-21"
   example: PAYEX PEX-000001
   see-also: [payment]
   keywords: [payments, payment-exception]

@@ -29,37 +29,36 @@ binding-hint:
   test-data: [data/testdata/aml/aml-case]
 audit: every-view
 fields:
-  - {name: CASE_ID, type: id, presence: required, description: "Case id: ACS- and a number", example: ACS-000002, pattern: ^ACS-}
-  - {name: CUSTOMER_ID, type: id, presence: required, description: Customer under investigation (link to aml-customer), example: ACU-000025, link: aml-customer}
+  - {name: CASE_ID, type: id, presence: required, description: "Case id: ACS- and a number", example: ACS-000006, pattern: ^ACS-}
+  - {name: CUSTOMER_ID, type: id, presence: required, description: Customer under investigation (link to aml-customer), example: ACU-000028, link: aml-customer}
   - name: REGION
     type: text
     presence: required
     description: "Region of the customer (the row-rule field) (one of NA, EMEA, APAC, LATAM)"
-    example: LATAM
+    example: EMEA
     enum: [NA, EMEA, APAC, LATAM]
-  - {name: OPENED_AT, type: timestamp, presence: required, description: When the case was opened (UTC), example: "2026-11-27T16:56:00Z"}
+  - {name: OPENED_AT, type: timestamp, presence: required, description: When the case was opened (UTC), example: "2026-11-24T21:27:00Z"}
   - {name: OWNER_ID, type: text, presence: required, description: The investigator who owns the case, example: INV-04}
   - name: STATUS
     type: text
     presence: required
     description: "OPEN, UNDER_REVIEW, ESCALATED, PENDING_REPORT or CLOSED (one of OPEN, UNDER_REVIEW, ESCALATED, PENDING_REPORT, CLOSED)"
-    example: CLOSED
+    example: UNDER_REVIEW
     enum: [OPEN, UNDER_REVIEW, ESCALATED, PENDING_REPORT, CLOSED]
   - name: PRIORITY
     type: text
     presence: required
     description: "LOW, MEDIUM, HIGH or URGENT (one of LOW, MEDIUM, HIGH, URGENT)"
-    example: MEDIUM
+    example: HIGH
     enum: [LOW, MEDIUM, HIGH, URGENT]
   - {name: ALERT_COUNT, type: integer, presence: required, description: Alerts linked to the case, example: 3}
-  - {name: TOTAL_AMOUNT_USD, type: amount, presence: required, unit: USD, description: "Sum of the linked alerts' amounts", example: 120715.32}
+  - {name: TOTAL_AMOUNT_USD, type: amount, presence: required, unit: USD, description: "Sum of the linked alerts' amounts", example: 329298.1}
   - {name: DUE_DATE, type: date, presence: required, description: Date the review is due, example: "2026-12-28"}
-  - {name: CLOSED_AT, type: timestamp, presence: optional, description: When the case was closed, example: "2026-12-06T20:40:00Z"}
+  - {name: CLOSED_AT, type: timestamp, presence: optional, description: When the case was closed}
   - name: OUTCOME
     type: text
     presence: optional
     description: "NO_ACTION, REPORT_FILED or EXIT_RELATIONSHIP once closed (one of NO_ACTION, REPORT_FILED, EXIT_RELATIONSHIP)"
-    example: NO_ACTION
     enum: [NO_ACTION, REPORT_FILED, EXIT_RELATIONSHIP]
   - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
   - {name: source, type: text, presence: required, description: Where the row came from}

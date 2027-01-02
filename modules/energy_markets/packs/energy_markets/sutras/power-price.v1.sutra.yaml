@@ -18,7 +18,7 @@ doc:
   params: {}
   emits: []
   expects: []
-  examples: [/v/power-price/PWR-ERCOT-HB-NORTH-20261206-07-DA, PWR PWR-ERCOT-HB-NORTH-20261206-07-DA]
+  examples: [/v/power-price/PWR-ERCOT-HB-NORTH-20261204-07-DA, PWR PWR-ERCOT-HB-NORTH-20261204-07-DA]
   category: Energy
   tags: [energy_markets, power-price, record]
   use-when: "You have one power price (its id, or a link from another screen) and want to read it in full."
@@ -26,16 +26,16 @@ doc:
   data:
     in-words: "One power-price record; the page reads PRICE_ID, HUB_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, PRICE_TYPE, PRICE, ENERGY_COMPONENT and more."
     sample-row:
-      PRICE_ID: PWR-ERCOT-HB-NORTH-20261123-01-DA
+      PRICE_ID: PWR-ERCOT-HB-NORTH-20261121-01-DA
       HUB_ID: EHUB-ERCOT-HB-NORTH
-      DELIVERY_DATE: "2026-11-23"
+      DELIVERY_DATE: "2026-11-21"
       HOUR_ENDING: 1
-      TS_UTC: "2026-11-23T06:00:00Z"
+      TS_UTC: "2026-11-21T06:00:00Z"
       PRICE_TYPE: DAY_AHEAD
-      PRICE: 38.88
+      PRICE: 36.93
       IS_REVISED: false
-      business_date: "2026-11-23"
-  example: PWR PWR-ERCOT-HB-NORTH-20261206-07-DA
+      business_date: "2026-11-21"
+  example: PWR PWR-ERCOT-HB-NORTH-20261204-07-DA
   see-also: [energy-hub, power-load]
   keywords: [energy_markets, power-price]
   since: "0.1.0"

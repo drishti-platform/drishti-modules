@@ -18,7 +18,7 @@ doc:
   params: {}
   emits: []
   expects: []
-  examples: [/v/aml-case-decision/ADC-000003, AMLDC ADC-000003]
+  examples: [/v/aml-case-decision/ADC-000012, AMLDC ADC-000012]
   category: Anti-money laundering
   tags: [aml, aml-case-decision, record]
   use-when: "You have one case decision (its id, or a link from another screen) and want to read it in full."
@@ -26,17 +26,17 @@ doc:
   data:
     in-words: "One aml-case-decision record; the page reads DECISION_ID, CASE_ID, DECISION_TYPE, MAKER_ID, MADE_AT, CHECKER_ID, CHECKED_AT, DECISION_STATUS and more."
     sample-row:
-      DECISION_ID: ADC-000003
-      CASE_ID: ACS-000002
+      DECISION_ID: ADC-000012
+      CASE_ID: ACS-000006
       DECISION_TYPE: REQUEST_INFO
       MAKER_ID: INV-04
-      MADE_AT: "2026-11-27T07:52:00Z"
-      CHECKER_ID: SUP-01
-      CHECKED_AT: "2026-11-27T22:33:00Z"
+      MADE_AT: "2026-11-24T16:04:00Z"
+      CHECKER_ID: SUP-02
+      CHECKED_AT: "2026-11-24T22:51:00Z"
       DECISION_STATUS: APPROVED
-      RATIONALE: Synthetic rationale ADC-000003
-      business_date: "2026-11-27"
-  example: AMLDC ADC-000003
+      RATIONALE: Synthetic rationale ADC-000012
+      business_date: "2026-11-24"
+  example: AMLDC ADC-000012
   see-also: [aml-case, aml-report]
   keywords: [aml, aml-case-decision]
   since: "0.1.0"

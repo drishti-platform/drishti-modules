@@ -471,15 +471,15 @@ No public source. A site loads its lending system's books and loans, one JSONL f
 The generator writes `<test-data folder>/library/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/library/<kind>/`. `python tools/drishti.py book_library build --lake <folder>` loads the Delta tables `library.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `book_library_store` serves them. Tested with the demo connector off. Example line (`book`, from the shipped data):
 
 ```json
-{"BOOK_ID":"BK-00001","TITLE":"The Thistle Letters","AUTHOR":"Ivory Underhill","GENRE":"SCIENCE","PUBLISHED_YEAR":1994,"COPIES":4,"business_date":"2026-11-30","source":"synthetic"}
+{"BOOK_ID":"BK-00001","TITLE":"The Thistle Letters","AUTHOR":"Ivory Underhill","GENRE":"SCIENCE","PUBLISHED_YEAR":1994,"COPIES":4,"business_date":"2026-11-28","source":"synthetic"}
 ```
 
 ## Sample data volumes
 
 | Table | Rows | Dates |
 |---|---|---|
-| book | 80 | 2 (2026-11-30 to 2026-12-06) |
-| loan | 79 | 7 (2026-11-30 to 2026-12-06) |
+| book | 80 | 2 (2026-11-28 to 2026-12-04) |
+| loan | 79 | 7 (2026-11-28 to 2026-12-04) |
 
 Every table stays under 10,000 rows. The data is **synthetic**: fictitious names, invented figures from a fixed seed, no real person or institution. Tests never need a key or a network.
 ````
@@ -1001,6 +1001,10 @@ docs:
   glossary: docs/knowledge/glossary.yaml
 resources:
   memory-mb: 64
+acceptance:                                          # one proof per kind it provides (drishti.py doctor --acceptance)
+  proofs:
+    - {kind: book, query: search LIBBK}
+    - {kind: loan, query: search LIBLN}
 ```
 
 ## `packs/book_library/config/about.yaml`
@@ -1020,9 +1024,9 @@ intro:
   refresh: tools/generate_data.py
   sources:
     - {name: Synthetic generator (tools/generate_data.py), licence: Proprietary (part of Drishti); fictitious figures and names, internal-only: false, used-for: every committed test file}
-sections:
-  What it is: "Books and loans of a small lending library: what is on the shelf, what is out, what is late"
-  Data sources and licences: "The committed test data is synthetic: fictitious names and invented figures from a seeded generator, so tests need no key or network. A site supplies its own data through its own sources; nothing real is committed."
+  sections:
+    What it is: "Books and loans of a small lending library: what is on the shelf, what is out, what is late"
+    Data sources and licences: "The committed test data is synthetic: fictitious names and invented figures from a seeded generator, so tests need no key or network. A site supplies its own data through its own sources; nothing real is committed."
 ```
 
 ## `packs/book_library/contracts/book.contract.yaml`
@@ -1137,8 +1141,8 @@ fields:
     description: "NORTH, SOUTH or EAST (one of NORTH, SOUTH, EAST)"
     example: SOUTH
     enum: [NORTH, SOUTH, EAST]
-  - {name: LOANED_ON, type: date, presence: required, description: Day the book left the library, example: "2026-11-30"}
-  - {name: DUE_ON, type: date, presence: required, description: Day it is due back, example: "2026-12-14"}
+  - {name: LOANED_ON, type: date, presence: required, description: Day the book left the library, example: "2026-11-28"}
+  - {name: DUE_ON, type: date, presence: required, description: Day it is due back, example: "2026-12-12"}
   - {name: RETURNED_ON, type: date, presence: optional, description: Day it came back; absent while the loan is open}
   - {name: LATE_FEE, type: amount, presence: optional, unit: USD, description: "Fee charged for a late return, as supplied"}
   - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
@@ -1243,8 +1247,8 @@ form:
     - {path: DUE_ON, label: Due on, type: date, group: Detail}
 console:
   examples:
-    - "['LIBBK BK-00001', 'Book BK-00001 (The Thistle Letters)']"
-    - "['LIBLN LN-000001', 'Loan LN-000001 (SOUTH)']"
+    - [LIBBK BK-00001, Book BK-00001 (The Thistle Letters)]
+    - [LIBLN LN-000001, Loan LN-000001 (SOUTH)]
 ```
 
 ## `packs/book_library/sutras/book.v1.sutra.yaml`
@@ -1284,7 +1288,7 @@ doc:
       GENRE: SCIENCE
       PUBLISHED_YEAR: 1994
       COPIES: 4
-      business_date: "2026-11-30"
+      business_date: "2026-11-28"
   example: LIBBK BK-00001
   see-also: [loan]
   keywords: [book_library, book]
@@ -1354,9 +1358,9 @@ doc:
       BOOK_ID: BK-00003
       BORROWER_NAME: Garland Hartwell
       BRANCH: SOUTH
-      LOANED_ON: "2026-11-30"
-      DUE_ON: "2026-12-14"
-      business_date: "2026-11-30"
+      LOANED_ON: "2026-11-28"
+      DUE_ON: "2026-12-12"
+      business_date: "2026-11-28"
   example: LIBLN LN-000001
   see-also: [book]
   keywords: [book_library, loan]
@@ -1751,7 +1755,7 @@ WORDS = ["Lantern", "Harbour", "Orchard", "Compass", "Meadow", "Cinder", "Atlas"
 NOUNS = ["Almanac", "Letters", "Garden", "Voyage", "Tides", "Ember", "Archive", "Season", "Bridge", "Fable"]
 
 
-def generate(out: Path, end: str = "2026-12-06", days: int = 7, seed: int = 20261206) -> dict:
+def generate(out: Path, end: str = "2026-12-04", days: int = 7, seed: int = 20261206) -> dict:
     g = Gen(DOMAIN, out, seed, end, days)
     r = g.rng
     books = []
@@ -1781,7 +1785,7 @@ def generate(out: Path, end: str = "2026-12-06", days: int = 7, seed: int = 2026
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default=os.environ.get("DRISHTI_BOOK_LIBRARY_OUT", str(MODULE / "data" / "testdata")))
-    ap.add_argument("--end", default="2026-12-06")
+    ap.add_argument("--end", default="2026-12-04")
     ap.add_argument("--days", type=int, default=7)
     ap.add_argument("--seed", type=int, default=20261206)
     a = ap.parse_args()

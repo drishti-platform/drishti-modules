@@ -18,7 +18,7 @@ doc:
   params: {}
   emits: []
   expects: []
-  examples: [/v/payment-settlement/PST-ACH-USD-20261123, PAYST PST-ACH-USD-20261123]
+  examples: [/v/payment-settlement/PST-ACH-USD-20261121, PAYST PST-ACH-USD-20261121]
   category: Payments
   tags: [payments, payment-settlement, record]
   use-when: "You have one payment settlement (its id, or a link from another screen) and want to read it in full."
@@ -26,17 +26,17 @@ doc:
   data:
     in-words: "One payment-settlement record; the page reads SETTLEMENT_ID, SETTLEMENT_DATE, CUTOFF_ID, SYSTEM, CURRENCY, GROSS_IN_USD, GROSS_OUT_USD, NET_USD and more."
     sample-row:
-      SETTLEMENT_ID: PST-ACH-USD-20261123
-      SETTLEMENT_DATE: "2026-11-23"
+      SETTLEMENT_ID: PST-ACH-USD-20261121
+      SETTLEMENT_DATE: "2026-11-21"
       CUTOFF_ID: PCT-ACH-USD
       SYSTEM: synthetic-ach
       CURRENCY: USD
-      GROSS_IN_USD: 5344.31
-      GROSS_OUT_USD: 553639.13
-      NET_USD: -548294.82
+      GROSS_IN_USD: 0.0
+      GROSS_OUT_USD: 314172.16
+      NET_USD: -314172.16
       STATUS: SETTLED
-      business_date: "2026-11-23"
-  example: PAYST PST-ACH-USD-20261123
+      business_date: "2026-11-21"
+  example: PAYST PST-ACH-USD-20261121
   see-also: [payment-cutoff, payment-flow]
   keywords: [payments, payment-settlement]
   since: "0.1.0"

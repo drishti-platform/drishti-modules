@@ -20,5 +20,5 @@ kind: mix-share
 for: Per operator area and day, each fuel's share of the generation and the area's low-carbon share. The module's GUIDE (modules/energy_analytics_py/docs/GUIDE.md)
   tells how the module builds its own sample; load your own with the ways below.
 screens:
-- where: '`MIXSH MXS-ERCOT-20261206-wind`'
+- where: '`MIXSH MXS-ERCOT-20261204-wind`'
   see: One mix-share record; the page reads MIX_ID, AREA_ID, HUB_IDS, DELIVERY_DATE, FUEL, GENERATION_MWH, HOURS, IS_LOW_CARBON and more.

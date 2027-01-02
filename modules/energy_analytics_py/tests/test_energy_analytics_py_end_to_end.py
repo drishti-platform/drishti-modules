@@ -6,9 +6,9 @@
 # PROPRIETARY AND CONFIDENTIAL.
 #
 # See the LICENSE file in the root of this repository for the full terms.
-"""The seven kinds computed from the energy_markets sample as frames (what the kernel hands the engines) equal, row for row, what the sidecar worker
-wrote for the same day and what the module ships as its sample: the golden of the move onto the pool (KERNEL_AND_MODULES.md section 4.6.4, step 8).
-The shipped JSONL under data/testdata/energy_analytics_py is that golden: the sidecar run's output, kept as it was."""
+"""The seven kinds computed from the energy_markets sample as frames (what the kernel hands the engines) equal, row for row,
+what the module ships as its sample for the same day: the golden of the move onto the pool (KERNEL_AND_MODULES.md section 4.6.4, step 8).
+The shipped JSONL under data/testdata/energy_analytics_py is that golden: what tools/generate_data.py computes from the energy_markets sample."""
 import gzip
 import json
 from datetime import date
@@ -45,7 +45,7 @@ def test_every_kind_is_computed(results):
 
 
 def figures(rows: list[dict]) -> list[dict]:
-    """The rows without ``source`` (the module and version that wrote them): the golden was written by 0.1.0 and is kept as it was."""
+    """The rows without ``source`` (the module and version that wrote them): which is compared on its own."""
     return [{k: v for k, v in row.items() if k != "source"} for row in rows]
 
 
@@ -53,7 +53,7 @@ def test_the_golden_the_sidecar_run_shipped_equals_the_frames_run(results):
     for r in results:
         got = [{k: clean(v) for k, v in row.items()} for row in r.rows]
         assert figures(got) == figures(shipped(r.kind)), r.kind
-        assert {x["source"] for x in shipped(r.kind)} == {"energy_analytics_py 0.1.0"} and {x["source"] for x in got} == {SOURCE}
+        assert {x["source"] for x in shipped(r.kind)} == {SOURCE} == {x["source"] for x in got}
 
 
 def test_each_engine_returns_the_rows_of_its_kind(results):

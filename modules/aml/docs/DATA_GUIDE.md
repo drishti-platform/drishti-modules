@@ -168,19 +168,19 @@ No public source. A site loads the output of its monitoring engine (alerts with 
 The generator writes `<test-data folder>/aml/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/aml/<kind>/`. `python tools/drishti.py aml build --lake <folder>` loads the Delta tables `aml.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `aml_store` serves them. Tested with the demo connector off. Example line (`aml-customer`, from the shipped data):
 
 ```json
-{"CUSTOMER_ID":"ACU-000001","NAME":"Ullswater Kingsmere","CUSTOMER_TYPE":"PERSON","COUNTRY_ISO2":"FR","REGION":"EMEA","SEGMENT":"SME","ONBOARDED_ON":"2020-07-24","RISK_RATING":"LOW","RATING_DATE":"2026-08-21","PEP_FLAG":false,"PARTY_REF":"PARTY-SYN-00001","DATE_OF_BIRTH":"1981-11-11","business_date":"2026-11-23","source":"synthetic"}
+{"CUSTOMER_ID":"ACU-000001","NAME":"Ullswater Kingsmere","CUSTOMER_TYPE":"PERSON","COUNTRY_ISO2":"FR","REGION":"EMEA","SEGMENT":"SME","ONBOARDED_ON":"2020-07-24","RISK_RATING":"LOW","RATING_DATE":"2026-08-21","PEP_FLAG":false,"PARTY_REF":"PARTY-SYN-00001","DATE_OF_BIRTH":"1981-11-11","business_date":"2026-11-21","source":"synthetic"}
 ```
 
 ## Sample data volumes
 
 | Table | Rows | Dates |
 |---|---|---|
-| aml-customer | 120 | 2 (2026-11-23 to 2026-12-06) |
-| aml-account | 236 | 2 (2026-11-23 to 2026-12-06) |
-| aml-transaction | 1,062 | 14 (2026-11-23 to 2026-12-06) |
-| aml-alert | 132 | 14 (2026-11-23 to 2026-12-06) |
-| aml-case | 24 | 10 (2026-11-27 to 2026-12-06) |
-| aml-case-decision | 52 | 10 (2026-11-27 to 2026-12-06) |
-| aml-report | 3 | 3 (2026-12-02 to 2026-12-04) |
+| aml-customer | 120 | 2 (2026-11-21 to 2026-12-04) |
+| aml-account | 236 | 2 (2026-11-21 to 2026-12-04) |
+| aml-transaction | 988 | 14 (2026-11-21 to 2026-12-04) |
+| aml-alert | 136 | 14 (2026-11-21 to 2026-12-04) |
+| aml-case | 24 | 11 (2026-11-24 to 2026-12-04) |
+| aml-case-decision | 58 | 11 (2026-11-24 to 2026-12-04) |
+| aml-report | 6 | 3 (2026-12-02 to 2026-12-04) |
 
 Every table stays under 10,000 rows. The data is **synthetic**: fictitious names, invented figures from a fixed seed, no real person or institution. Tests never need a key or a network.

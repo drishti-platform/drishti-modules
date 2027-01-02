@@ -76,7 +76,7 @@ def ts_utc(day: date, he: int, tz: str) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default=os.environ.get("DRISHTI_ENERGY_OUT"))
-    ap.add_argument("--end", default="2026-12-06"); ap.add_argument("--days", type=int, default=14); ap.add_argument("--seed", type=int, default=20261206)
+    ap.add_argument("--end", default="2026-12-04"); ap.add_argument("--days", type=int, default=14); ap.add_argument("--seed", type=int, default=20261206)
     a = ap.parse_args()
     root = Path(a.out) if a.out else MODULE / "data" / "testdata"
     rnd = random.Random(a.seed)

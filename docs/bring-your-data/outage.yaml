@@ -20,5 +20,5 @@ kind: outage
 for: A plant or unit outage with its capacity, unavailable capacity, type and window; one row per version. The module's GUIDE (modules/energy_markets/docs/GUIDE.md)
   tells how the module builds its own sample; load your own with the ways below.
 screens:
-- where: '`OUTG OUT-PJM-20261206-000`'
+- where: '`OUTG OUT-PJM-20261204-004`'
   see: One outage record; the page reads OUTAGE_ID, AREA_ID, UNIT_ID, UNIT_NAME, FUEL, CAPACITY_MW, OUTAGE_MW, OUTAGE_TYPE and more.

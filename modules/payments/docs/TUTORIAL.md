@@ -275,7 +275,7 @@ presets:
 **From the command line:**
 
 ```
-python modules/payments/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/payments/tools/generate_data.py --out <test-data folder> --end 2026-12-04 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows.

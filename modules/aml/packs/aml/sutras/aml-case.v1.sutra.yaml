@@ -18,7 +18,7 @@ doc:
   params: {}
   emits: []
   expects: []
-  examples: [/v/aml-case/ACS-000002, AMLCS ACS-000002]
+  examples: [/v/aml-case/ACS-000006, AMLCS ACS-000006]
   category: Anti-money laundering
   tags: [aml, aml-case, record]
   use-when: "You have one aml case (its id, or a link from another screen) and want to read it in full."
@@ -26,20 +26,18 @@ doc:
   data:
     in-words: "One aml-case record; the page reads CASE_ID, CUSTOMER_ID, REGION, OPENED_AT, OWNER_ID, STATUS, PRIORITY, ALERT_COUNT and more."
     sample-row:
-      CASE_ID: ACS-000002
-      CUSTOMER_ID: ACU-000025
-      REGION: LATAM
-      OPENED_AT: "2026-11-27T16:56:00Z"
+      CASE_ID: ACS-000006
+      CUSTOMER_ID: ACU-000028
+      REGION: EMEA
+      OPENED_AT: "2026-11-24T21:27:00Z"
       OWNER_ID: INV-04
-      STATUS: CLOSED
-      PRIORITY: MEDIUM
+      STATUS: UNDER_REVIEW
+      PRIORITY: HIGH
       ALERT_COUNT: 3
-      TOTAL_AMOUNT_USD: 120715.32
+      TOTAL_AMOUNT_USD: 329298.1
       DUE_DATE: "2026-12-28"
-      CLOSED_AT: "2026-12-06T20:40:00Z"
-      OUTCOME: NO_ACTION
-      business_date: "2026-11-27"
-  example: AMLCS ACS-000002
+      business_date: "2026-11-24"
+  example: AMLCS ACS-000006
   see-also: [aml-alert, aml-case-decision, aml-report]
   keywords: [aml, aml-case]
   since: "0.1.0"

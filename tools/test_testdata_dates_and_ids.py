@@ -10,7 +10,7 @@
 """Every module's committed test data is findable and keeps one id per record.
 
 * Dates: the server rolls any date asked for back to a business day (on or before), so records dated after the last business day do not
-  open as of it. The newest date of every ``data/testdata/**/<kind>.YYYY-MM-DD.jsonl.gz`` kind of every module is a business day.
+  open as of it. The newest date of every ``data/testdata/**/<kind>.YYYY-MM-DD.jsonl.gz`` kind of every module and example is a business day.
 * Ids: ``<module> build`` hands lake build the whole record id (the pack's ``lake: tables: <domain>.<kind>: id:``), never the first part
   of a compound key; with that id every record of energy_markets is its own row.
 """
@@ -38,22 +38,12 @@ DATED = re.compile(r"^(?P<kind>.+)\.(?P<day>\d{4}-\d{2}-\d{2})\.jsonl\.gz$")
 
 def _dated_kinds() -> dict[tuple[str, str], list[date]]:
     out: dict[tuple[str, str], list[date]] = defaultdict(list)
-    for f in sorted(REPO.glob("modules/*/data/testdata/**/*.jsonl.gz")):
+    for f in sorted([*REPO.glob("modules/*/data/testdata/**/*.jsonl.gz"), *REPO.glob("examples/*/data/testdata/**/*.jsonl.gz")]):
         m = DATED.match(f.name)
         if m:
-            module = f.relative_to(REPO / "modules").parts[0]
-            out[(module, str(f.parent.relative_to(REPO / "modules" / module / "data" / "testdata")) + "/" + m["kind"])].append(date.fromisoformat(m["day"]))
+            root, module = f.relative_to(REPO).parts[:2]
+            out[(module, str(f.parent.relative_to(REPO / root / module / "data" / "testdata")) + "/" + m["kind"])].append(date.fromisoformat(m["day"]))
     return out
-
-
-#: kinds whose newest sample date is not yet a business day; no kind is added, and a kind leaves the list when its data is redated
-PENDING: set[tuple[str, str]] = {
-    ("aml", f"aml/{k}/{k}") for k in ("aml-account", "aml-alert", "aml-case", "aml-case-decision", "aml-customer", "aml-transaction")
-} | {
-    ("energy_markets", f"energy/{k}/{k}") for k in ("generation-mix", "outage", "power-load", "power-price")
-} | {
-    ("payments", f"payments/{k}/{k}") for k in ("payment", "payment-cutoff", "payment-exception", "payment-flow", "payment-fraud-flag", "payment-settlement")
-}
 
 
 def _business_day(d: date) -> bool:
@@ -69,11 +59,8 @@ def _newest_not_business_day(kinds: dict[tuple[str, str], list[date]]) -> set[tu
 def test_every_dated_kind_has_its_newest_date_on_a_business_day():
     kinds = _dated_kinds()
     assert kinds, "no dated test data found under modules/*/data/testdata"
-    late = _newest_not_business_day(kinds)
-    new = sorted(f"{mod}: {kind} (newest {max(kinds[(mod, kind)]).isoformat()})" for mod, kind in late - PENDING)
-    assert not new, "kinds whose newest date is not a business day (latest records do not open as of the business day):\n" + "\n".join(new)
-    fixed = sorted(f"{mod}: {kind}" for mod, kind in PENDING - late)
-    assert not fixed, "now on a business day (or gone): remove from PENDING:\n" + "\n".join(fixed)
+    late = sorted(f"{mod}: {kind} (newest {max(kinds[(mod, kind)]).isoformat()})" for mod, kind in _newest_not_business_day(kinds))
+    assert not late, "kinds whose newest date is not a business day (latest records do not open as of the business day):\n" + "\n".join(late)
 
 
 @pytest.mark.parametrize("newest", ["2026-12-05", "2026-12-06", "2026-12-25"], ids=["saturday", "sunday", "holiday"])

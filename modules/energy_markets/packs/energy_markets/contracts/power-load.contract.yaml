@@ -28,7 +28,7 @@ binding-hint:
   partition: [business_date]
   test-data: [data/testdata/energy/power-load]
 fields:
-  - {name: LOAD_ID, type: id, presence: required, description: LOAD- + area + date + hour, example: LOAD-ERCOT-20261206-07, pattern: ^LOAD-}
+  - {name: LOAD_ID, type: id, presence: required, description: LOAD- + area + date + hour, example: LOAD-ERCOT-20261204-07, pattern: ^LOAD-}
   - {name: AREA_ID, type: text, presence: required, description: "operator area; the area's hub row if any", example: ERCOT}
   - {name: HUB_ID, type: id, presence: optional, description: "operator area; the area's hub row if any", link: energy-hub}
   - {name: DELIVERY_DATE, type: date, presence: required, description: as above}

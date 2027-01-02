@@ -83,15 +83,15 @@ outages). `build` writes Delta tables `energy.<kind>` partitioned by `business_d
 
 ## Step 3. Open a hub and a price
 
-**In the UI:** `EHUB EHUB-ERCOT-HB-NORTH` shows the hub (market, area, time zone, price unit). `PWR PWR-ERCOT-HB-NORTH-20261206-07-DA` shows one
+**In the UI:** `EHUB EHUB-ERCOT-HB-NORTH` shows the hub (market, area, time zone, price unit). `PWR PWR-ERCOT-HB-NORTH-20261204-07-DA` shows one
 day-ahead hourly price. A negative price is valid and shown as published.
 
-The `energy-hub` record page (example `EHUB EHUB-ERCOT-HB-NORTH`) shows: Hub, Kind, Market, Area, Time zone, Price unit. The `power-price` record page (example `PWR PWR-ERCOT-HB-NORTH-20261206-07-DA`) shows: Hub, Date, Hour ending, Type, Price.
+The `energy-hub` record page (example `EHUB EHUB-ERCOT-HB-NORTH`) shows: Hub, Kind, Market, Area, Time zone, Price unit. The `power-price` record page (example `PWR PWR-ERCOT-HB-NORTH-20261204-07-DA`) shows: Hub, Date, Hour ending, Type, Price.
 
 **From the command line:**
 
 ```
-python tools/drishti.py cmd PWR --filter "HUB_ID=EHUB-ERCOT-HB-NORTH,DELIVERY_DATE=2026-12-06"
+python tools/drishti.py cmd PWR --filter "HUB_ID=EHUB-ERCOT-HB-NORTH,DELIVERY_DATE=2026-12-04"
 python tools/drishti.py energy_markets lookup energy-hub EHUB-ERCOT-HB-NORTH
 ```
 
@@ -123,10 +123,10 @@ fields:
 
 ## Step 4. Load against the operator's forecast
 
-**In the UI:** `PLOAD LOAD-ERCOT-20261206-07` shows `LOAD_MW` beside the operator's own `FORECAST_MW` and the time that forecast was published. The
+**In the UI:** `PLOAD LOAD-ERCOT-20261204-07` shows `LOAD_MW` beside the operator's own `FORECAST_MW` and the time that forecast was published. The
 forecast is data the operator supplied; the module computes none.
 
-The `power-load` record page (example `PLOAD LOAD-ERCOT-20261206-07`) shows: Area, Date, Hour ending, Load, MW, Forecast, MW.
+The `power-load` record page (example `PLOAD LOAD-ERCOT-20261204-07`) shows: Area, Date, Hour ending, Load, MW, Forecast, MW.
 
 **YAML:** the contract (`packs/*/contracts/<kind>.contract.yaml`) names the command word, the key and the fields (first fields shown):
 
@@ -151,10 +151,10 @@ python tools/drishti.py energy_markets kinds
 
 ## Step 5. Generation mix and outages
 
-**In the UI:** `PGEN GEN-DE-LU-20261206-07-wind` shows one fuel in one hour (the source's own label is kept in `SOURCE_FUEL`; storage discharge is
-positive, charge negative). `OUTG OUT-PJM-20261206-000` shows an outage with its type (`PLANNED`, `FORCED`, `UNKNOWN`) and window.
+**In the UI:** `PGEN GEN-DE-LU-20261204-07-wind` shows one fuel in one hour (the source's own label is kept in `SOURCE_FUEL`; storage discharge is
+positive, charge negative). `OUTG OUT-PJM-20261204-004` shows an outage with its type (`PLANNED`, `FORCED`, `UNKNOWN`) and window.
 
-The `generation-mix` record page (example `PGEN GEN-DE-LU-20261206-07-wind`) shows: Area, Date, Hour ending, Fuel, Generation, MW. The `outage` record page (example `OUTG OUT-PJM-20261206-000`) shows: Area, Unit, Fuel, Outage, MW, Type, State.
+The `generation-mix` record page (example `PGEN GEN-DE-LU-20261204-07-wind`) shows: Area, Date, Hour ending, Fuel, Generation, MW. The `outage` record page (example `OUTG OUT-PJM-20261204-004`) shows: Area, Unit, Fuel, Outage, MW, Type, State.
 
 **YAML:** the contracts (`packs/*/contracts/<kind>.contract.yaml`) name the command word, the key and the fields (first fields shown):
 
@@ -257,7 +257,7 @@ presets:
 **From the command line:**
 
 ```
-python modules/energy_markets/tools/generate_data.py --out <test-data folder> --end 2026-12-06 --days 14 --seed 20261206
+python modules/energy_markets/tools/generate_data.py --out <test-data folder> --end 2026-12-04 --days 14 --seed 20261206
 ```
 
 The same seed gives the same rows. Real-source scripts (EIA, ENTSO-E, AESO, IESO) are written and not yet run against the live sources; their keys go in the site's

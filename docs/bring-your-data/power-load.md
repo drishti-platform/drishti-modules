@@ -175,7 +175,7 @@ py -3.13 tools\drishti.py dataload status
 |---|---|
 | Admin → Data loads → Inbox | the file under *Last cycles*, its rows and rejects; a failure with its reason and **Retry** |
 | `PLOAD ERCOT` (the command line at the top of every page) | the record's page for the loaded date |
-| `PLOAD LOAD-ERCOT-20261206-07` | One power-load record; the page reads LOAD_ID, AREA_ID, HUB_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, LOAD_MW, FORECAST_MW and more. |
+| `PLOAD LOAD-ERCOT-20261204-07` | One power-load record; the page reads LOAD_ID, AREA_ID, HUB_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, LOAD_MW, FORECAST_MW and more. |
 
 ## 6. The daily routine
 

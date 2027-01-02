@@ -18,7 +18,7 @@ doc:
   params: {}
   emits: []
   expects: []
-  examples: [/v/aml-alert/AAL-000004, AMLAL AAL-000004]
+  examples: [/v/aml-alert/AAL-000002, AMLAL AAL-000002]
   category: Anti-money laundering
   tags: [aml, aml-alert, record]
   use-when: "You have one aml alert (its id, or a link from another screen) and want to read it in full."
@@ -26,21 +26,21 @@ doc:
   data:
     in-words: "One aml-alert record; the page reads ALERT_ID, CUSTOMER_ID, ACCOUNT_ID, REGION, SCENARIO, SCORE, SEVERITY, RAISED_AT and more."
     sample-row:
-      ALERT_ID: AAL-000004
-      CUSTOMER_ID: ACU-000011
-      ACCOUNT_ID: AAC-0000017
-      REGION: LATAM
-      SCENARIO: HIGH_RISK_JURISDICTION
-      SCORE: 95.2
-      SEVERITY: CRITICAL
-      RAISED_AT: "2026-11-23T15:27:00Z"
+      ALERT_ID: AAL-000002
+      CUSTOMER_ID: ACU-000046
+      ACCOUNT_ID: AAC-0000090
+      REGION: EMEA
+      SCENARIO: RAPID_MOVEMENT
+      SCORE: 73.6
+      SEVERITY: HIGH
+      RAISED_AT: "2026-11-21T20:59:00Z"
       STATUS: LINKED_TO_CASE
-      TXN_COUNT: 39
-      TOTAL_AMOUNT_USD: 168624.59
+      TXN_COUNT: 9
+      TOTAL_AMOUNT_USD: 34418.45
       ENGINE: monitor-b
       CASE_ID: ACS-000001
-      business_date: "2026-11-23"
-  example: AMLAL AAL-000004
+      business_date: "2026-11-21"
+  example: AMLAL AAL-000002
   see-also: [aml-case, aml-transaction]
   keywords: [aml, aml-alert]
   since: "0.1.0"

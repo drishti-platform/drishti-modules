@@ -30,8 +30,8 @@ binding-hint:
 audit: every-view
 masking: "personal fields are masked by default; the site's roles and row rules decide who sees them"
 fields:
-  - {name: DECISION_ID, type: id, presence: required, description: "Decision id: ADC- and a number", example: ADC-000003, pattern: ^ADC-}
-  - {name: CASE_ID, type: id, presence: required, description: Case the decision is about (link to aml-case), example: ACS-000002, link: aml-case}
+  - {name: DECISION_ID, type: id, presence: required, description: "Decision id: ADC- and a number", example: ADC-000012, pattern: ^ADC-}
+  - {name: CASE_ID, type: id, presence: required, description: Case the decision is about (link to aml-case), example: ACS-000006, link: aml-case}
   - name: DECISION_TYPE
     type: text
     presence: required
@@ -39,9 +39,9 @@ fields:
     example: REQUEST_INFO
     enum: [REQUEST_INFO, ESCALATE, FILE_REPORT, CLOSE_NO_ACTION]
   - {name: MAKER_ID, type: text, presence: required, description: The person who made (proposed) the decision, example: INV-04}
-  - {name: MADE_AT, type: timestamp, presence: required, description: When it was made (UTC), example: "2026-11-27T07:52:00Z"}
-  - {name: CHECKER_ID, type: text, presence: optional, description: The second person who checked it, example: SUP-01}
-  - {name: CHECKED_AT, type: timestamp, presence: optional, description: When it was checked (UTC), example: "2026-11-27T22:33:00Z"}
+  - {name: MADE_AT, type: timestamp, presence: required, description: When it was made (UTC), example: "2026-11-24T16:04:00Z"}
+  - {name: CHECKER_ID, type: text, presence: optional, description: The second person who checked it, example: SUP-02}
+  - {name: CHECKED_AT, type: timestamp, presence: optional, description: When it was checked (UTC), example: "2026-11-24T22:51:00Z"}
   - name: DECISION_STATUS
     type: text
     presence: required
@@ -54,7 +54,7 @@ fields:
     mask: redact
     sensitivity: personal
     description: "Free-text reason (fictitious in the sample) (personal, masked by default (redact))"
-    example: Synthetic rationale ADC-000003
+    example: Synthetic rationale ADC-000012
   - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
   - {name: source, type: text, presence: required, description: Where the row came from}
   - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}

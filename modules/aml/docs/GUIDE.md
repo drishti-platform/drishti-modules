@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/aml
 **Command line:**
 
 ```
-python tools/drishti.py module add aml-0.1.4.dmod --reason "add aml"
+python tools/drishti.py module add aml-0.1.5.dmod --reason "add aml"
 python tools/drishti.py module list
 ```
 
@@ -40,7 +40,7 @@ Administrators entitle roles (Admin, Modules, aml, Roles); each entitled user sw
 
 ## 4. Load the data
 
-The module ships synthetic data (aml-customer 120; aml-account 236; aml-transaction 1,062; aml-alert 132; aml-case 24; aml-case-decision 52; aml-report 1). Load it into the lake as Delta:
+The module ships synthetic data (aml-customer 120; aml-account 236; aml-transaction 988; aml-alert 136; aml-case 24; aml-case-decision 58; aml-report 6). Load it into the lake as Delta:
 
 ```
 python tools/drishti.py aml verify
@@ -116,16 +116,16 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 |---|---|---|
 | `AMLCU <id>` | aml customer | `AMLCU ACU-000001` |
 | `AMLAC <id>` | aml account | `AMLAC AAC-0000001` |
-| `AMLTX <id>` | aml transaction | `AMLTX ATX-20261123-00001` |
-| `AMLAL <id>` | aml alert | `AMLAL AAL-000004` |
-| `AMLCS <id>` | aml case | `AMLCS ACS-000002` |
-| `AMLDC <id>` | case decision | `AMLDC ADC-000003` |
+| `AMLTX <id>` | aml transaction | `AMLTX ATX-20261121-00001` |
+| `AMLAL <id>` | aml alert | `AMLAL AAL-000002` |
+| `AMLCS <id>` | aml case | `AMLCS ACS-000006` |
+| `AMLDC <id>` | case decision | `AMLDC ADC-000012` |
 | `AMLRP <id>` | suspicious activity report | `AMLRP ARP-000001` |
 | `AMLSCN` | pivot preset: alerts by scenario and severity | `AMLSCN BY SCENARIO` |
 | `AMLBRD` | pivot preset: cases by status and region | `AMLBRD BY STATUS` |
 | `AMLFLW` | pivot preset: transaction value by type and channel | `AMLFLW BY TXN_TYPE` |
 
-Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd AMLCU --filter "CUSTOMER_ID=ACU-000001"`; `python tools/drishti.py cmd AMLAC --filter "ACCOUNT_ID=AAC-0000001"`; `python tools/drishti.py cmd AMLTX --filter "TXN_ID=ATX-20261123-00001"`.
+Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd AMLCU --filter "CUSTOMER_ID=ACU-000001"`; `python tools/drishti.py cmd AMLAC --filter "ACCOUNT_ID=AAC-0000001"`; `python tools/drishti.py cmd AMLTX --filter "TXN_ID=ATX-20261121-00001"`.
 
 **CLI group `aml`** (`cli:` in `functions.yaml`):
 

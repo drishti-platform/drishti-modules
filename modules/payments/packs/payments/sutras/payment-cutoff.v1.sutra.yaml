@@ -33,7 +33,7 @@ doc:
       TIME_ZONE: America/New_York
       SETTLEMENT_SYSTEM: synthetic-wire-rtgs
       BUSINESS_DAYS_ONLY: true
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: PAYCT PCT-WIRE-USD
   see-also: [payment, payment-settlement]
   keywords: [payments, payment-cutoff]

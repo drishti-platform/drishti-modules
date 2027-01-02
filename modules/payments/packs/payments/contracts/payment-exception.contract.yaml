@@ -30,23 +30,23 @@ binding-hint:
 audit: every-view
 fields:
   - {name: EXCEPTION_ID, type: id, presence: required, description: "Exception id: PEX- and a number", example: PEX-000001, pattern: ^PEX-}
-  - {name: PAYMENT_ID, type: id, presence: required, description: The payment (link to payment), example: PMT-20261123-00002, link: payment}
+  - {name: PAYMENT_ID, type: id, presence: required, description: The payment (link to payment), example: PMT-20261121-00001, link: payment}
   - name: EXCEPTION_TYPE
     type: text
     presence: required
     description: "MISSED_CUTOFF, REPAIR_NEEDED, SANCTIONS_HOLD, INSUFFICIENT_FUNDS, DUPLICATE or FORMAT_ERROR (one of MISSED_CUTOFF, REPAIR_NEEDED, SANCTIONS_HOLD, INSUFFICIENT_FUNDS, DUPLICATE, FORMAT_ERROR)"
     example: MISSED_CUTOFF
     enum: [MISSED_CUTOFF, REPAIR_NEEDED, SANCTIONS_HOLD, INSUFFICIENT_FUNDS, DUPLICATE, FORMAT_ERROR]
-  - {name: RAISED_AT, type: timestamp, presence: required, description: When it was raised (UTC), example: "2026-11-23T23:53:00Z"}
+  - {name: RAISED_AT, type: timestamp, presence: required, description: When it was raised (UTC), example: "2026-11-21T17:34:00Z"}
   - name: STATUS
     type: text
     presence: required
     description: "OPEN, IN_REPAIR, RESOLVED or WRITTEN_OFF (one of OPEN, IN_REPAIR, RESOLVED, WRITTEN_OFF)"
-    example: OPEN
+    example: RESOLVED
     enum: [OPEN, IN_REPAIR, RESOLVED, WRITTEN_OFF]
-  - {name: OWNER_ID, type: text, presence: required, description: Who works it, example: PAY-OPS-04}
-  - {name: AGE_HOURS, type: integer, presence: required, description: "Hours since it was raised, as the operations system supplied it", example: 24}
-  - {name: RESOLUTION, type: text, presence: optional, description: How it was resolved}
+  - {name: OWNER_ID, type: text, presence: required, description: Who works it, example: PAY-OPS-03}
+  - {name: AGE_HOURS, type: integer, presence: required, description: "Hours since it was raised, as the operations system supplied it", example: 94}
+  - {name: RESOLUTION, type: text, presence: optional, description: How it was resolved, example: Repaired and resent (synthetic)}
   - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
   - {name: source, type: text, presence: required, description: Where the row came from}
   - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}

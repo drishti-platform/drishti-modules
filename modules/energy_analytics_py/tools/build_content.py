@@ -92,7 +92,7 @@ for kd, v in K.items():
 CLI_OWN = True
 
 S = {
-    "id": "energy_analytics_py", "domain": "energy_analytics_py", "version": "0.3.1", "kernel": ">=1.1 <2.0", "code": "ENAN", "category": "Energy",
+    "id": "energy_analytics_py", "domain": "energy_analytics_py", "version": "0.3.2", "kernel": ">=1.1 <2.0", "code": "ENAN", "category": "Energy",
     "title": "Energy analytics", "menu": "energy_analytics_py", "icon": "graph-up",
     "about": "Statistics on the energy_markets tables: price profile, volatility, hub correlation, price duration, mix share, load-price fit, storage band; a module written entirely in Python",
         "home_about": "The statistics computed from the energy_markets tables: freshness by table, loads and what needs you",

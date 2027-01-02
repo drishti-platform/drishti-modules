@@ -27,15 +27,13 @@ doc:
     in-words: "One aml-report record; the page reads REPORT_ID, CASE_ID, REPORT_TYPE, JURISDICTION, REGULATOR, FILED_ON, STATUS, PREPARER_ID and more."
     sample-row:
       REPORT_ID: ARP-000001
-      CASE_ID: ACS-000015
+      CASE_ID: ACS-000007
       REPORT_TYPE: STR
-      JURISDICTION: AE
+      JURISDICTION: BR
       REGULATOR: Synthetic financial intelligence unit
-      FILED_ON: "2026-12-02"
-      STATUS: FILED
-      PREPARER_ID: INV-04
-      APPROVER_ID: SUP-01
-      business_date: "2026-12-04"
+      STATUS: DRAFT
+      PREPARER_ID: INV-07
+      business_date: "2026-12-02"
   example: AMLRP ARP-000001
   see-also: [aml-case]
   keywords: [aml, aml-report]

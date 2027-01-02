@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/payments
 **Command line:**
 
 ```
-python tools/drishti.py module add payments-0.1.2.dmod --reason "add payments"
+python tools/drishti.py module add payments-0.1.3.dmod --reason "add payments"
 python tools/drishti.py module list
 ```
 
@@ -40,7 +40,7 @@ Administrators entitle roles (Admin, Modules, payments, Roles); each entitled us
 
 ## 4. Load the data
 
-The module ships synthetic data (payment-cutoff 16; payment 774; payment-exception 332; payment-fraud-flag 108; payment-flow 110; payment-settlement 110). Load it into the lake as Delta:
+The module ships synthetic data (payment-cutoff 16; payment 812; payment-exception 328; payment-fraud-flag 121; payment-flow 105; payment-settlement 105). Load it into the lake as Delta:
 
 ```
 python tools/drishti.py payments verify
@@ -108,16 +108,16 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 | Word | Opens | Example |
 |---|---|---|
 | `PAYCT <id>` | payment cut-off | `PAYCT PCT-WIRE-USD` |
-| `PAYPM <id>` | payment | `PAYPM PMT-20261123-00001` |
+| `PAYPM <id>` | payment | `PAYPM PMT-20261121-00001` |
 | `PAYEX <id>` | payment exception | `PAYEX PEX-000001` |
 | `PAYFR <id>` | payment fraud flag | `PAYFR PFF-000001` |
-| `PAYFL <id>` | payment flow | `PAYFL PFL-ACH-USD-20261123` |
-| `PAYST <id>` | payment settlement | `PAYST PST-ACH-USD-20261123` |
+| `PAYFL <id>` | payment flow | `PAYFL PFL-ACH-USD-20261121` |
+| `PAYST <id>` | payment settlement | `PAYST PST-ACH-USD-20261121` |
 | `PAYPMP` | pivot preset: payments by rail and status | `PAYPMP BY RAIL` |
 | `PAYEXP` | pivot preset: exceptions by type and status | `PAYEXP BY EXCEPTION_TYPE` |
 | `PAYSTP` | pivot preset: settlement by system | `PAYSTP BY SYSTEM` |
 
-Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd PAYCT --filter "CUTOFF_ID=PCT-WIRE-USD"`; `python tools/drishti.py cmd PAYPM --filter "PAYMENT_ID=PMT-20261123-00001"`; `python tools/drishti.py cmd PAYEX --filter "EXCEPTION_ID=PEX-000001"`.
+Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd PAYCT --filter "CUTOFF_ID=PCT-WIRE-USD"`; `python tools/drishti.py cmd PAYPM --filter "PAYMENT_ID=PMT-20261121-00001"`; `python tools/drishti.py cmd PAYEX --filter "EXCEPTION_ID=PEX-000001"`.
 
 **CLI group `payments`** (`cli:` in `functions.yaml`):
 

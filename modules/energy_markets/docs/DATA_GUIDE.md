@@ -143,7 +143,7 @@ tables `energy.<kind>` (the framework's `lake build` per kind and date); the pac
 with the demo connector off. Example line (`power-price`, from the shipped data):
 
 ```json
-{"PRICE_ID":"PWR-ERCOT-HB-NORTH-20261206-07-DA","HUB_ID":"EHUB-ERCOT-HB-NORTH","DELIVERY_DATE":"2026-12-06","HOUR_ENDING":7,"TS_UTC":"2026-12-06T12:00:00Z","PRICE_TYPE":"DAY_AHEAD","PRICE":37.46,"IS_REVISED":false,"business_date":"2026-12-06","source":"synthetic"}
+{"PRICE_ID":"PWR-ERCOT-HB-NORTH-20261204-07-DA","HUB_ID":"EHUB-ERCOT-HB-NORTH","DELIVERY_DATE":"2026-12-04","HOUR_ENDING":7,"TS_UTC":"2026-12-04T12:00:00Z","PRICE_TYPE":"DAY_AHEAD","PRICE":43.41,"IS_REVISED":false,"business_date":"2026-12-04","source":"synthetic"}
 ```
 
 ## Sample data, public versus internal

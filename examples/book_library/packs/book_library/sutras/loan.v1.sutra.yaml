@@ -30,9 +30,9 @@ doc:
       BOOK_ID: BK-00003
       BORROWER_NAME: Garland Hartwell
       BRANCH: SOUTH
-      LOANED_ON: "2026-11-30"
-      DUE_ON: "2026-12-14"
-      business_date: "2026-11-30"
+      LOANED_ON: "2026-11-28"
+      DUE_ON: "2026-12-12"
+      business_date: "2026-11-28"
   example: LIBLN LN-000001
   see-also: [book]
   keywords: [book_library, loan]

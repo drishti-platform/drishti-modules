@@ -76,5 +76,5 @@ form:
     - {path: DUE_ON, label: Due on, type: date, group: Detail}
 console:
   examples:
-    - "['LIBBK BK-00001', 'Book BK-00001 (The Thistle Letters)']"
-    - "['LIBLN LN-000001', 'Loan LN-000001 (SOUTH)']"
+    - [LIBBK BK-00001, Book BK-00001 (The Thistle Letters)]
+    - [LIBLN LN-000001, Loan LN-000001 (SOUTH)]

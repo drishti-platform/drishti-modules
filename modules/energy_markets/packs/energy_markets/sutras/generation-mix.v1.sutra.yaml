@@ -18,7 +18,7 @@ doc:
   params: {}
   emits: []
   expects: []
-  examples: [/v/generation-mix/GEN-DE-LU-20261206-07-wind, PGEN GEN-DE-LU-20261206-07-wind]
+  examples: [/v/generation-mix/GEN-DE-LU-20261204-07-wind, PGEN GEN-DE-LU-20261204-07-wind]
   category: Energy
   tags: [energy_markets, generation-mix, record]
   use-when: "You have one generation mix (its id, or a link from another screen) and want to read it in full."
@@ -26,16 +26,16 @@ doc:
   data:
     in-words: "One generation-mix record; the page reads GEN_ID, AREA_ID, DELIVERY_DATE, HOUR_ENDING, TS_UTC, FUEL, SOURCE_FUEL, GENERATION_MW and more."
     sample-row:
-      GEN_ID: GEN-ERCOT-20261123-01-gas
+      GEN_ID: GEN-ERCOT-20261121-01-gas
       AREA_ID: ERCOT
-      DELIVERY_DATE: "2026-11-23"
+      DELIVERY_DATE: "2026-11-21"
       HOUR_ENDING: 1
-      TS_UTC: "2026-11-23T06:00:00Z"
+      TS_UTC: "2026-11-21T06:00:00Z"
       FUEL: gas
       SOURCE_FUEL: Natural Gas
-      GENERATION_MW: 14675.0
-      business_date: "2026-11-23"
-  example: PGEN GEN-DE-LU-20261206-07-wind
+      GENERATION_MW: 13207.5
+      business_date: "2026-11-21"
+  example: PGEN GEN-DE-LU-20261204-07-wind
   see-also: [power-load, outage]
   keywords: [energy_markets, generation-mix]
   since: "0.1.0"
