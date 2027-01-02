@@ -27,16 +27,16 @@ doc:
     in-words: "One fraud-alert record; the page reads ALERT_ID, EVENT_ID, REGION, RAISED_AT, SCORE, SEVERITY, STATUS, QUEUE_ID and more."
     sample-row:
       ALERT_ID: FAL-000001
-      EVENT_ID: FEV-20261123-00001
+      EVENT_ID: FEV-20261121-00001
       REGION: APAC
-      RAISED_AT: "2026-11-23T02:44:17Z"
+      RAISED_AT: "2026-11-21T02:44:17Z"
       SCORE: 97.6
       SEVERITY: LOW
       STATUS: IN_REVIEW
       QUEUE_ID: FQU-002
       RULE_HITS: 1
       ANALYST_ID: FRA-06
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: FRDAL FAL-000001
   see-also: [fraud-event, fraud-rule-hit, fraud-queue]
   keywords: [fraud, fraud-alert]

@@ -32,7 +32,7 @@ fields:
   - {name: INVESTIGATION_ID, type: id, presence: required, description: The investigation (link to fcu-investigation), example: FIV-00016, link: fcu-investigation}
   - {name: TITLE, type: text, presence: required, description: What is to be done, example: Interview subject}
   - {name: ASSIGNEE_ID, type: text, presence: required, description: Who does it, example: FCU-INV-02}
-  - {name: DUE_DATE, type: date, presence: required, description: Due date, example: "2026-12-01"}
+  - {name: DUE_DATE, type: date, presence: required, description: Due date, example: "2026-11-29"}
   - name: STATUS
     type: text
     presence: required

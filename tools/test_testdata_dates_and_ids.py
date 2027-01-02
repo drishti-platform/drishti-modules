@@ -9,8 +9,8 @@
 # See the LICENSE file in the root of this repository for the full terms.
 """Every module's committed test data is findable and keeps one id per record.
 
-* Dates: the server rolls any date asked for back to a business day (on or before), so a kind whose files are all dated on a weekend is
-  never found. Every ``data/testdata/**/<kind>.YYYY-MM-DD.jsonl.gz`` kind of every module has at least one weekday date.
+* Dates: the server rolls any date asked for back to a business day (on or before), so records dated after the last business day do not
+  open as of it. The newest date of every ``data/testdata/**/<kind>.YYYY-MM-DD.jsonl.gz`` kind of every module is a business day.
 * Ids: ``<module> build`` hands lake build the whole record id (the pack's ``lake: tables: <domain>.<kind>: id:``), never the first part
   of a compound key; with that id every record of energy_markets is its own row.
 """
@@ -30,6 +30,8 @@ from pathlib import Path
 import pytest
 import yaml
 
+from sample_dates import HOLIDAYS, quarter_ends
+
 REPO = Path(__file__).resolve().parent.parent
 DATED = re.compile(r"^(?P<kind>.+)\.(?P<day>\d{4}-\d{2}-\d{2})\.jsonl\.gz$")
 
@@ -44,18 +46,41 @@ def _dated_kinds() -> dict[tuple[str, str], list[date]]:
     return out
 
 
-#: kinds known to be dated only on a weekend: none; no kind is added
-KNOWN_WEEKEND_ONLY: set[tuple[str, str]] = set()
+#: kinds whose newest sample date is not yet a business day; no kind is added, and a kind leaves the list when its data is redated
+PENDING: set[tuple[str, str]] = {
+    ("aml", f"aml/{k}/{k}") for k in ("aml-account", "aml-alert", "aml-case", "aml-case-decision", "aml-customer", "aml-transaction")
+} | {
+    ("energy_markets", f"energy/{k}/{k}") for k in ("generation-mix", "outage", "power-load", "power-price")
+} | {
+    ("payments", f"payments/{k}/{k}") for k in ("payment", "payment-cutoff", "payment-exception", "payment-flow", "payment-fraud-flag", "payment-settlement")
+}
 
 
-def test_every_dated_kind_has_a_weekday_date():
+def _business_day(d: date) -> bool:
+    """A weekday that is no holiday of the site calendar (tools/sample_dates.py); a quarter end is a reporting date and stands."""
+    return d.weekday() < 5 and (d not in HOLIDAYS or d.isoformat() in quarter_ends(d.isoformat(), 1))
+
+
+def _newest_not_business_day(kinds: dict[tuple[str, str], list[date]]) -> set[tuple[str, str]]:
+    """The kinds whose newest date is not a business day."""
+    return {key for key, days in kinds.items() if not _business_day(max(days))}
+
+
+def test_every_dated_kind_has_its_newest_date_on_a_business_day():
     kinds = _dated_kinds()
     assert kinds, "no dated test data found under modules/*/data/testdata"
-    weekend_only = {(mod, kind) for (mod, kind), days in kinds.items() if all(d.weekday() >= 5 for d in days)}
-    new = sorted(f"{mod}: {kind} ({', '.join(d.isoformat() for d in kinds[(mod, kind)])})" for mod, kind in weekend_only - KNOWN_WEEKEND_ONLY)
-    assert not new, "kinds dated only on a weekend (the server rolls a date back to a business day, so they are never found):\n" + "\n".join(new)
-    fixed = sorted(f"{mod}: {kind}" for mod, kind in KNOWN_WEEKEND_ONLY - weekend_only)
-    assert not fixed, "now dated on a weekday (or gone): remove from KNOWN_WEEKEND_ONLY:\n" + "\n".join(fixed)
+    late = _newest_not_business_day(kinds)
+    new = sorted(f"{mod}: {kind} (newest {max(kinds[(mod, kind)]).isoformat()})" for mod, kind in late - PENDING)
+    assert not new, "kinds whose newest date is not a business day (latest records do not open as of the business day):\n" + "\n".join(new)
+    fixed = sorted(f"{mod}: {kind}" for mod, kind in PENDING - late)
+    assert not fixed, "now on a business day (or gone): remove from PENDING:\n" + "\n".join(fixed)
+
+
+@pytest.mark.parametrize("newest", ["2026-12-05", "2026-12-06", "2026-12-25"], ids=["saturday", "sunday", "holiday"])
+def test_a_newest_date_off_the_business_calendar_is_found(newest):
+    """Seeded fault: an earlier business day does not excuse the newest date."""
+    kinds = {("m", "d/late"): [date(2026, 12, 4), date.fromisoformat(newest)], ("m", "d/good"): [date(2026, 11, 28), date(2026, 12, 4)]}
+    assert _newest_not_business_day(kinds) == {("m", "d/late")}
 
 
 # ------------------------------------------------------------------------------------------------ the record id lake build is given

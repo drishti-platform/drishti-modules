@@ -37,7 +37,7 @@ doc:
       OWNER_ID: LIM-OWN-03
       EFFECTIVE_FROM: "2026-05-01"
       STATUS: ACTIVE
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: LMTDF LDF-00001
   see-also: [limit-utilisation, limit-breach]
   keywords: [limits, limit-definition]

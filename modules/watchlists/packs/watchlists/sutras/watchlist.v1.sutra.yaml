@@ -33,7 +33,7 @@ doc:
       JURISDICTION: US
       PUBLISHED_ON: "2026-09-03"
       VERSION: "6.8"
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: WLLST WLS-SANC-A
   see-also: [watchlist-entry]
   keywords: [watchlists, watchlist]

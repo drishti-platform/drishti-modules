@@ -32,10 +32,10 @@ doc:
       ID_TYPE: REGISTRATION_NO
       ID_VALUE: cd 980789
       MATCH_BASIS: IDENTIFIER_EXACT
-      MATCHED_ON: "2026-11-23"
+      MATCHED_ON: "2026-11-21"
       REVIEW_STATUS: CONFIRMED_LISTED
       REVIEWER_ID: WLR-02
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: WLMAT WLM-000001
   see-also: [watchlist-entry, watchlist-identifier]
   keywords: [watchlists, party-listing]

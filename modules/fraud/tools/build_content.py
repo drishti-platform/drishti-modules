@@ -101,7 +101,7 @@ CATEGORY code R The fraud type of the event
 ROLES_KINDS = list(K_)
 
 S = {
-    "version": "0.1.2", "changes": [("0.1.2", 'Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`).'), ("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
+    "version": "0.1.3", "changes": [("0.1.3", 'The sample data ends on Friday 2026-12-04, a business day, so its latest records open as of that day.'), ("0.1.2", 'Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`).'), ("0.1.1", mf.HOME_AND_CLI_FIX), ("0.1.0", "First version.")],
     "id": "fraud", "domain": "fraud", "code": "FRD", "title": "Fraud", "menu": "fraud", "icon": "exclamation-diamond", "fincrime": True, "personal": True,
     "about": "Fraud events, alerts, rule hits, investigator queues, chargebacks and losses for card, account, application and payment fraud; scores as supplied",
     "intro": "Card, account-takeover, application, payment-scam and cheque fraud: the events a fraud engine scored, the alerts and rule hits it raised, the investigator queues, chargebacks and booked losses. "

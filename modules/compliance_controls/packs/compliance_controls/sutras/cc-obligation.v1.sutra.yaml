@@ -34,7 +34,7 @@ doc:
       OWNER_ID: CMP-OWN-06
       EFFECTIVE_DATE: "2025-06-01"
       STATUS: IN_FORCE
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: CMPOB OBG-0001
   see-also: [cc-control]
   keywords: [compliance_controls, cc-obligation]

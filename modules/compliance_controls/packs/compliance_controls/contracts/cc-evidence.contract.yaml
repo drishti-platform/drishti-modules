@@ -39,7 +39,7 @@ fields:
     enum: [REPORT, SCREENSHOT, LOG_EXTRACT, SIGNED_FORM]
   - {name: STORAGE_REF, type: text, presence: required, description: "Where the item is kept (a reference, never the content)", example: "vault://synthetic/TST-00020/12"}
   - {name: SHA256, type: text, presence: required, description: "SHA-256 of the item, so tampering shows", example: ebbfb53547b778a125159d0de39c0be05b019fa447e6d358bf1aae65926aa553, pattern: "^[0-9a-f]{64}$"}
-  - {name: COLLECTED_ON, type: date, presence: required, description: Date collected, example: "2026-11-23"}
+  - {name: COLLECTED_ON, type: date, presence: required, description: Date collected, example: "2026-11-21"}
   - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
   - {name: source, type: text, presence: required, description: Where the row came from}
   - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}

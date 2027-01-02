@@ -45,7 +45,7 @@ fields:
     description: "Always IDENTIFIER_EXACT: the module matches on a normalised identifier only (one of IDENTIFIER_EXACT)"
     example: IDENTIFIER_EXACT
     enum: [IDENTIFIER_EXACT]
-  - {name: MATCHED_ON, type: date, presence: required, description: Date the match was found, example: "2026-11-23"}
+  - {name: MATCHED_ON, type: date, presence: required, description: Date the match was found, example: "2026-11-21"}
   - name: REVIEW_STATUS
     type: text
     presence: required

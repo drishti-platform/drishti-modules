@@ -18,7 +18,7 @@ doc:
   params: {}
   emits: []
   expects: []
-  examples: [/v/pm-nav-report/PNV-00009-20261124, PMKNV PNV-00009-20261124]
+  examples: [/v/pm-nav-report/PNV-00009-20261122, PMKNV PNV-00009-20261122]
   category: Private markets
   tags: [private_markets, pm-nav-report, record]
   use-when: "You have one reported nav (its id, or a link from another screen) and want to read it in full."
@@ -26,15 +26,15 @@ doc:
   data:
     in-words: "One pm-nav-report record; the page reads NAV_REPORT_ID, COMMITMENT_ID, REPORT_DATE, RECEIVED_ON, REPORTED_NAV_USD, REPORT_STATUS, STALE_DAYS and more."
     sample-row:
-      NAV_REPORT_ID: PNV-00009-20261124
+      NAV_REPORT_ID: PNV-00009-20261122
       COMMITMENT_ID: PCM-00009
       REPORT_DATE: "2026-09-30"
-      RECEIVED_ON: "2026-11-24"
+      RECEIVED_ON: "2026-11-22"
       REPORTED_NAV_USD: 305469167.56
       REPORT_STATUS: PRELIMINARY
-      STALE_DAYS: 55
-      business_date: "2026-11-24"
-  example: PMKNV PNV-00009-20261124
+      STALE_DAYS: 53
+      business_date: "2026-11-22"
+  example: PMKNV PNV-00009-20261122
   see-also: [pm-commitment, pm-performance]
   keywords: [private_markets, pm-nav-report]
   since: "0.1.0"

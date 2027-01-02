@@ -30,7 +30,7 @@ binding-hint:
 fields:
   - {name: DISTRIBUTION_ID, type: id, presence: required, description: "Distribution id: PDS- and a number", example: PDS-00004, pattern: ^PDS-}
   - {name: COMMITMENT_ID, type: id, presence: required, description: The commitment (link to pm-commitment), example: PCM-00006, link: pm-commitment}
-  - {name: PAYMENT_DATE, type: date, presence: required, description: Date paid, example: "2026-11-25"}
+  - {name: PAYMENT_DATE, type: date, presence: required, description: Date paid, example: "2026-11-23"}
   - {name: AMOUNT_USD, type: amount, presence: required, unit: USD, description: Amount paid, example: 797585.55}
   - name: DISTRIBUTION_TYPE
     type: text

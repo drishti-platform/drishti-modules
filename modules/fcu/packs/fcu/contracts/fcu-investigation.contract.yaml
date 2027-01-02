@@ -55,7 +55,7 @@ fields:
     description: "Region of the matter (the row-rule field) (one of NA, EMEA, APAC, LATAM)"
     example: NA
     enum: [NA, EMEA, APAC, LATAM]
-  - {name: OPENED_ON, type: date, presence: required, description: Date opened, example: "2026-11-23"}
+  - {name: OPENED_ON, type: date, presence: required, description: Date opened, example: "2026-11-21"}
   - {name: LEAD_ID, type: text, presence: required, description: The lead investigator, example: FCU-INV-06}
   - {name: SOURCE_REF, type: text, presence: optional, description: The AML case or fraud alert the matter came from (a supplied id), example: ACS-000022}
   - {name: ESTIMATED_LOSS_USD, type: amount, presence: optional, unit: USD, description: Estimated loss in US dollars as the investigator supplied it; never modelled here}

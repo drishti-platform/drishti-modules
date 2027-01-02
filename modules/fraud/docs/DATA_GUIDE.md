@@ -136,18 +136,18 @@ No public source. A site loads the fraud engine's events and alerts, the rule en
 The generator writes `<test-data folder>/fraud/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/fraud/<kind>/`. `python tools/drishti.py fraud build --lake <folder>` loads the Delta tables `fraud.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `fraud_store` serves them. Tested with the demo connector off. Example line (`fraud-event`, from the shipped data):
 
 ```json
-{"EVENT_ID":"FEV-20261123-00001","EVENT_TYPE":"CARD_NOT_PRESENT","CHANNEL":"ONLINE","REGION":"APAC","CUSTOMER_REF":"H-be558ffca9b7","CARD_LAST4":"5258","OCCURRED_AT":"2026-11-23T20:40:09Z","AMOUNT":161.86,"CURRENCY":"JPY","AMOUNT_USD":1.08,"MERCHANT_NAME":"Yarrow Ventures","COUNTRY_ISO2":"JP","DISPOSITION":"UNDER_REVIEW","SCORE":97.6,"ENGINE":"fraud-engine-b","business_date":"2026-11-23","source":"synthetic"}
+{"EVENT_ID":"FEV-20261121-00001","EVENT_TYPE":"CARD_NOT_PRESENT","CHANNEL":"ONLINE","REGION":"APAC","CUSTOMER_REF":"H-be558ffca9b7","CARD_LAST4":"5258","OCCURRED_AT":"2026-11-21T20:40:09Z","AMOUNT":161.86,"CURRENCY":"JPY","AMOUNT_USD":1.08,"MERCHANT_NAME":"Yarrow Ventures","COUNTRY_ISO2":"JP","DISPOSITION":"UNDER_REVIEW","SCORE":97.6,"ENGINE":"fraud-engine-b","business_date":"2026-11-21","source":"synthetic"}
 ```
 
 ## Sample data volumes
 
 | Table | Rows | Dates |
 |---|---|---|
-| fraud-event | 1,003 | 14 (2026-11-23 to 2026-12-06) |
-| fraud-alert | 471 | 14 (2026-11-23 to 2026-12-06) |
-| fraud-rule-hit | 956 | 14 (2026-11-23 to 2026-12-06) |
-| fraud-queue | 12 | 2 (2026-11-23 to 2026-12-06) |
-| fraud-chargeback | 31 | 12 (2026-11-25 to 2026-12-06) |
-| fraud-loss | 104 | 14 (2026-11-23 to 2026-12-06) |
+| fraud-event | 1,003 | 14 (2026-11-21 to 2026-12-04) |
+| fraud-alert | 471 | 14 (2026-11-21 to 2026-12-04) |
+| fraud-rule-hit | 956 | 14 (2026-11-21 to 2026-12-04) |
+| fraud-queue | 12 | 2 (2026-11-21 to 2026-12-04) |
+| fraud-chargeback | 31 | 12 (2026-11-23 to 2026-12-04) |
+| fraud-loss | 104 | 14 (2026-11-21 to 2026-12-04) |
 
 Every table stays under 10,000 rows. The data is **synthetic**: fictitious names, invented figures from a fixed seed, no real person or institution. Tests never need a key or a network.

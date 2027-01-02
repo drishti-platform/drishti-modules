@@ -32,8 +32,8 @@ doc:
       EVIDENCE_TYPE: REPORT
       STORAGE_REF: "vault://synthetic/TST-00020/12"
       SHA256: ebbfb53547b778a125159d0de39c0be05b019fa447e6d358bf1aae65926aa553
-      COLLECTED_ON: "2026-11-23"
-      business_date: "2026-11-23"
+      COLLECTED_ON: "2026-11-21"
+      business_date: "2026-11-21"
   example: CMPEV EVD-00012
   see-also: [cc-test]
   keywords: [compliance_controls, cc-evidence]

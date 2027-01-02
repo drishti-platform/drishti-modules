@@ -45,7 +45,7 @@ fields:
     sensitivity: personal
     description: "What the item is (invented in the sample) (personal, masked by default (redact))"
     example: Synthetic item 40
-  - {name: COLLECTED_AT, type: timestamp, presence: required, description: When it was collected (UTC), example: "2026-11-23T18:46:00Z"}
+  - {name: COLLECTED_AT, type: timestamp, presence: required, description: When it was collected (UTC), example: "2026-11-21T18:46:00Z"}
   - {name: COLLECTED_BY, type: text, presence: required, description: Who collected it, example: FCU-INV-03}
   - {name: CUSTODIAN, type: text, presence: required, description: Who holds it now, example: FCU-INV-06}
   - {name: SHA256, type: text, presence: required, description: "SHA-256 of the item, so tampering shows", example: b5c5e6fe2501ab841c4d5433ee3c56f1687654629dba6bfef160c30a03f1f99f, pattern: "^[0-9a-f]{64}$"}

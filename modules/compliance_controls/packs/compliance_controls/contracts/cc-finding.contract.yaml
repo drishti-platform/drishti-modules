@@ -31,7 +31,7 @@ fields:
   - {name: FINDING_ID, type: id, presence: required, description: "Finding id: FND- and a number", example: FND-00005, pattern: ^FND-}
   - {name: CONTROL_ID, type: id, presence: required, description: The control (link to cc-control), example: CTL-0008, link: cc-control}
   - {name: TEST_ID, type: id, presence: required, description: The test that found it (link to cc-test), example: TST-00014, link: cc-test}
-  - {name: RAISED_ON, type: date, presence: required, description: Date raised, example: "2026-11-26"}
+  - {name: RAISED_ON, type: date, presence: required, description: Date raised, example: "2026-11-24"}
   - name: SEVERITY
     type: text
     presence: required
@@ -45,7 +45,7 @@ fields:
     example: RISK_ACCEPTED
     enum: [OPEN, REMEDIATING, CLOSED, RISK_ACCEPTED]
   - {name: OWNER_ID, type: text, presence: required, description: Who remediates it, example: CMP-OWN-03}
-  - {name: DUE_DATE, type: date, presence: required, description: Date remediation is due, example: "2026-12-26"}
+  - {name: DUE_DATE, type: date, presence: required, description: Date remediation is due, example: "2026-12-24"}
   - {name: CLOSED_ON, type: date, presence: optional, description: Date closed}
   - {name: DESCRIPTION, type: text, presence: required, description: What was found (invented in the sample), example: Synthetic finding 00005}
   - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}

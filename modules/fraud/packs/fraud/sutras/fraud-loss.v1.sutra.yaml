@@ -27,12 +27,12 @@ doc:
     in-words: "One fraud-loss record; the page reads LOSS_ID, EVENT_ID, LOSS_TYPE, AMOUNT_USD, BOOKED_ON, CATEGORY and more."
     sample-row:
       LOSS_ID: FLS-000005
-      EVENT_ID: FEV-20261123-00051
+      EVENT_ID: FEV-20261121-00051
       LOSS_TYPE: GROSS
       AMOUNT_USD: 12.7
-      BOOKED_ON: "2026-11-23"
+      BOOKED_ON: "2026-11-21"
       CATEGORY: CARD_NOT_PRESENT
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: FRDLS FLS-000005
   see-also: [fraud-event, fraud-chargeback]
   keywords: [fraud, fraud-loss]

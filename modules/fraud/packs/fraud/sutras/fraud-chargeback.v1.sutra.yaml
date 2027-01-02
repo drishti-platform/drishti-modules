@@ -27,13 +27,13 @@ doc:
     in-words: "One fraud-chargeback record; the page reads CHARGEBACK_ID, EVENT_ID, REASON_CODE, RECEIVED_ON, AMOUNT_USD, STATUS, DEADLINE_DATE and more."
     sample-row:
       CHARGEBACK_ID: FCB-000005
-      EVENT_ID: FEV-20261123-00051
+      EVENT_ID: FEV-20261121-00051
       REASON_CODE: FRAUD-10.5
-      RECEIVED_ON: "2026-11-25"
+      RECEIVED_ON: "2026-11-23"
       AMOUNT_USD: 12.7
       STATUS: WON
-      DEADLINE_DATE: "2026-12-25"
-      business_date: "2026-11-25"
+      DEADLINE_DATE: "2026-12-23"
+      business_date: "2026-11-23"
   example: FRDCB FCB-000005
   see-also: [fraud-event, fraud-loss]
   keywords: [fraud, fraud-chargeback]

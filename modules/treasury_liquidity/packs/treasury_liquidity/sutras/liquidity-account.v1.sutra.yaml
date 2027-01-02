@@ -34,7 +34,7 @@ doc:
       BANK_NAME: Synthetic Central Bank
       COUNTRY_ISO2: US
       STATUS: ACTIVE
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: TLQAC TAC-0001
   see-also: [cash-position, cash-flow]
   keywords: [treasury_liquidity, liquidity-account]

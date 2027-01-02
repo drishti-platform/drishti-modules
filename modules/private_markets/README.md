@@ -2,7 +2,7 @@
 module: private_markets
 title: Private markets
 domain: pmarkets
-version: 0.1.4
+version: 0.1.5
 summary: Funds, commitments, capital calls, distributions and reported NAV and fair values of private markets investments, as supplied
 ---
 <!--
@@ -39,7 +39,7 @@ A set of seven kinds with a lens, a Home and BI models. A reader moves from a fu
 | Contracts and Sutras | one contract and one record page per kind (`packs/private_markets/contracts/`, `sutras/`); personal fields carry `mask:` | built |
 | Mnemonics | `PMKFD`, `PMKCM`, `PMKCC`, `PMKDS`, `PMKNV`, `PMKPC`, `PMKPF` | built |
 | Lake | the named lake form `lakes/pmarkets.yaml`; the delta connector `private_markets_store` | built |
-| Test data | synthetic JSONL.gz (`data/testdata/pmarkets/<kind>/<kind>.<date>.jsonl.gz`), 199 rows, seeded generator `tools/generate_data.py` | built |
+| Test data | synthetic JSONL.gz (`data/testdata/pmarkets/<kind>/<kind>.<date>.jsonl.gz`), 215 rows, seeded generator `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/private_markets.yaml`; Home `private_markets` (`homes/`): freshness by table, loads, what needs you | built (platform panels; the domain panels are **planned**) |
 | BI | tables in `tables/pmarkets/`; models "Commitment review", "Calls and distributions", "Reported value" | built |
 | Pivot presets | `PMKCCP` calls by purpose and status, `PMKPCP` companies by sector and status, `PMKNVP` reported navs by status | built (pivot source names confirmed at install) |
@@ -91,7 +91,7 @@ Examples for each are in [docs/GUIDE.md](docs/GUIDE.md), the COMMANDS section.
 | Synthetic generator (`tools/generate_data.py`) | every committed test row: fictitious names, invented figures, fixed seed | proprietary, part of Drishti |
 | The administrator's and general partners' reports, the investor's commitment ledger (exports as JSONL) | the real data of a site | the site's own |
 
-No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): pm-fund 16; pm-commitment 32; pm-capital-call 37; pm-distribution 10; pm-nav-report 16; pm-portfolio-company 80; pm-performance 8. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
+No customer data and no public data is committed. Committed volumes (all under 10,000 rows per table): pm-fund 16; pm-commitment 32; pm-capital-call 37; pm-distribution 10; pm-nav-report 16; pm-portfolio-company 80; pm-performance 24. Details: [docs/DATA_GUIDE.md](docs/DATA_GUIDE.md).
 
 ## Install and build
 
@@ -113,7 +113,8 @@ Installed by administrators from a catalogue release; activated per user. See [d
 
 | Version | What changed |
 |---|---|
-| 0.1.4 | The fund performance sample is dated on business days: dated only on a Sunday, it did not open as of the business day. |
+| 0.1.5 | The sample data ends on Friday 2026-12-04, a business day, so its latest records open as of that day. |
+| 0.1.4 | The fund performance sample is dated on business days, so it opens as of the business day. |
 | 0.1.3 | Every catalogue module can be switched on with every other: shared link fields are declared identically, and a field two domains use for their own kinds links from its own pack only. |
 | 0.1.2 | Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). |
 | 0.1.1 | The Home opens from the module menu and the landing links: its watch-list area is named `watch`, no longer the status row the page draws itself, which made the Home refuse to open. The command line works when the module is installed as a package (`build` and `verify` read its data out of the `.dmod` and stop with an error when no data file is found), `build` passes the `--settings` it was given on to the loader, lays each table out as the pack declares (promoted columns) and stops on the loader's first non-zero exit code. |

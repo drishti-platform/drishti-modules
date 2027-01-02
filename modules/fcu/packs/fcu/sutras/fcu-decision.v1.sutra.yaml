@@ -30,12 +30,12 @@ doc:
       INVESTIGATION_ID: FIV-00016
       DECISION_TYPE: ESCALATE
       MAKER_ID: FCU-INV-03
-      MADE_AT: "2026-11-24T20:19:00Z"
+      MADE_AT: "2026-11-22T20:19:00Z"
       CHECKER_ID: FCU-SUP-02
-      CHECKED_AT: "2026-11-24T21:17:00Z"
+      CHECKED_AT: "2026-11-22T21:17:00Z"
       DECISION_STATUS: APPROVED
       RATIONALE: Synthetic rationale 36
-      business_date: "2026-11-24"
+      business_date: "2026-11-22"
   example: FCUDC FDC-000036
   see-also: [fcu-investigation, fcu-regulator-report]
   keywords: [fcu, fcu-decision]

@@ -31,10 +31,10 @@ doc:
       FACILITY_TYPE: REVOLVER
       CURRENCY: GBP
       COMMITMENT: 23010000.0
-      ORIGINATION_DATE: "2021-09-03"
-      MATURITY_DATE: "2031-09-01"
+      ORIGINATION_DATE: "2021-09-01"
+      MATURITY_DATE: "2031-08-30"
       STATUS: ACTIVE
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: CRPFC CFC-00001
   see-also: [credit-balance, credit-provision, credit-collateral]
   keywords: [credit_portfolio, credit-facility]

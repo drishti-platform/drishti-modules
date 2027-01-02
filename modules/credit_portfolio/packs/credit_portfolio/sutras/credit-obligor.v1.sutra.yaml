@@ -34,7 +34,7 @@ doc:
       INTERNAL_RATING: R04
       RATING_DATE: "2026-04-01"
       EXTERNAL_RATING: BB
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: CRPOB COB-00001
   see-also: [credit-facility, credit-rating-event]
   keywords: [credit_portfolio, credit-obligor]

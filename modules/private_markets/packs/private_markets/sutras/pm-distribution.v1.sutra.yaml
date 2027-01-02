@@ -28,10 +28,10 @@ doc:
     sample-row:
       DISTRIBUTION_ID: PDS-00004
       COMMITMENT_ID: PCM-00006
-      PAYMENT_DATE: "2026-11-25"
+      PAYMENT_DATE: "2026-11-23"
       AMOUNT_USD: 797585.55
       DISTRIBUTION_TYPE: INCOME
-      business_date: "2026-11-25"
+      business_date: "2026-11-23"
   example: PMKDS PDS-00004
   see-also: [pm-commitment]
   keywords: [private_markets, pm-distribution]

@@ -30,9 +30,9 @@ doc:
       INVESTIGATION_ID: FIV-00016
       TITLE: Interview subject
       ASSIGNEE_ID: FCU-INV-02
-      DUE_DATE: "2026-12-01"
+      DUE_DATE: "2026-11-29"
       STATUS: DONE
-      business_date: "2026-11-24"
+      business_date: "2026-11-22"
   example: FCUTK FTK-000034
   see-also: [fcu-investigation]
   keywords: [fcu, fcu-task]

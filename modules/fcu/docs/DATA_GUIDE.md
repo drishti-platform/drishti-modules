@@ -157,19 +157,19 @@ No public source. A site loads its case-management export (investigations, subje
 The generator writes `<test-data folder>/fcu/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/fcu/<kind>/`. `python tools/drishti.py fcu build --lake <folder>` loads the Delta tables `fcu.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `fcu_store` serves them. Tested with the demo connector off. Example line (`fcu-investigation`, from the shipped data):
 
 ```json
-{"INVESTIGATION_ID":"FIV-00016","TITLE":"Synthetic matter 016","INVESTIGATION_TYPE":"INSIDER","STATUS":"ACTIVE","PRIORITY":"MEDIUM","REGION":"NA","OPENED_ON":"2026-11-23","LEAD_ID":"FCU-INV-06","SOURCE_REF":"ACS-000022","business_date":"2026-11-23","source":"synthetic"}
+{"INVESTIGATION_ID":"FIV-00016","TITLE":"Synthetic matter 016","INVESTIGATION_TYPE":"INSIDER","STATUS":"ACTIVE","PRIORITY":"MEDIUM","REGION":"NA","OPENED_ON":"2026-11-21","LEAD_ID":"FCU-INV-06","SOURCE_REF":"ACS-000022","business_date":"2026-11-21","source":"synthetic"}
 ```
 
 ## Sample data volumes
 
 | Table | Rows | Dates |
 |---|---|---|
-| fcu-investigation | 18 | 12 (2026-11-23 to 2026-12-06) |
-| fcu-subject | 62 | 12 (2026-11-23 to 2026-12-06) |
-| fcu-entity-link | 57 | 12 (2026-11-23 to 2026-12-06) |
-| fcu-evidence | 47 | 13 (2026-11-23 to 2026-12-06) |
-| fcu-task | 38 | 13 (2026-11-24 to 2026-12-06) |
-| fcu-decision | 42 | 13 (2026-11-24 to 2026-12-06) |
-| fcu-regulator-report | 15 | 10 (2026-11-25 to 2026-12-06) |
+| fcu-investigation | 18 | 12 (2026-11-21 to 2026-12-04) |
+| fcu-subject | 62 | 12 (2026-11-21 to 2026-12-04) |
+| fcu-entity-link | 57 | 12 (2026-11-21 to 2026-12-04) |
+| fcu-evidence | 47 | 13 (2026-11-21 to 2026-12-04) |
+| fcu-task | 38 | 13 (2026-11-22 to 2026-12-04) |
+| fcu-decision | 42 | 13 (2026-11-22 to 2026-12-04) |
+| fcu-regulator-report | 15 | 10 (2026-11-23 to 2026-12-04) |
 
 Every table stays under 10,000 rows. The data is **synthetic**: fictitious names, invented figures from a fixed seed, no real person or institution. Tests never need a key or a network.

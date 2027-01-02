@@ -29,13 +29,13 @@ doc:
       FINDING_ID: FND-00005
       CONTROL_ID: CTL-0008
       TEST_ID: TST-00014
-      RAISED_ON: "2026-11-26"
+      RAISED_ON: "2026-11-24"
       SEVERITY: LOW
       STATUS: RISK_ACCEPTED
       OWNER_ID: CMP-OWN-03
-      DUE_DATE: "2026-12-26"
+      DUE_DATE: "2026-12-24"
       DESCRIPTION: Synthetic finding 00005
-      business_date: "2026-11-26"
+      business_date: "2026-11-24"
   example: CMPFN FND-00005
   see-also: [cc-test, cc-control]
   keywords: [compliance_controls, cc-finding]

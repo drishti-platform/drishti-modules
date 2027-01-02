@@ -29,7 +29,7 @@ doc:
       SCOPE_ID: LSC-FIRM-ALL
       SCOPE_TYPE: FIRM
       NAME: Firm
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: LMTSC LSC-FIRM-ALL
   see-also: [limit-definition]
   keywords: [limits, limit-scope]

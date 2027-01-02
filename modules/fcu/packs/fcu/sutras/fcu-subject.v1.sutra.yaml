@@ -34,7 +34,7 @@ doc:
       IDENTIFIER_TYPE: NATIONAL_ID
       IDENTIFIER_VALUE: 15c13c2d328676
       PARTY_REF: PARTY-SYN-00024
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: FCUSB FSB-000050
   see-also: [fcu-investigation, fcu-entity-link]
   keywords: [fcu, fcu-subject]

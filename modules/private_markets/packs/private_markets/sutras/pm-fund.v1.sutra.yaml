@@ -34,7 +34,7 @@ doc:
       GP_NAME: Synthetic GP 3
       FUND_SIZE_USD: 1792910000.0
       STATUS: HARVESTING
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: PMKFD PFD-0001
   see-also: [pm-commitment, pm-portfolio-company, pm-performance]
   keywords: [private_markets, pm-fund]

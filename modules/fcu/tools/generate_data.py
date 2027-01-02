@@ -36,7 +36,7 @@ def ts(d, r):
     return f"{d.isoformat()}T{r.randint(7, 20):02d}:{r.randint(0, 59):02d}:00Z"
 
 
-def generate(out: Path, end: str = "2026-12-06", days: int = 14, seed: int = 20261206) -> dict:
+def generate(out: Path, end: str = "2026-12-04", days: int = 14, seed: int = 20261206) -> dict:
     g = Gen(DOMAIN, out, seed, end, days)
     r = g.rng
     leads = [f"FCU-INV-{i:02d}" for i in range(1, 7)]
@@ -105,7 +105,7 @@ def generate(out: Path, end: str = "2026-12-06", days: int = 14, seed: int = 202
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default=os.environ.get("DRISHTI_FCU_OUT", str(MODULE / "data" / "testdata")))
-    ap.add_argument("--end", default="2026-12-06")
+    ap.add_argument("--end", default="2026-12-04")
     ap.add_argument("--days", type=int, default=14)
     ap.add_argument("--seed", type=int, default=20261206)
     a = ap.parse_args()

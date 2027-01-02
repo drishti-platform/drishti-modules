@@ -43,8 +43,8 @@ fields:
     example: GBP
     enum: [USD, EUR, GBP, CAD, CHF, JPY]
   - {name: NOTIONAL, type: amount, presence: required, description: Notional in the currency, example: 309910000.0}
-  - {name: START_DATE, type: date, presence: required, description: Start date, example: "2026-11-01"}
-  - {name: MATURITY_DATE, type: date, presence: required, description: Maturity date, example: "2028-10-31"}
+  - {name: START_DATE, type: date, presence: required, description: Start date, example: "2026-10-30"}
+  - {name: MATURITY_DATE, type: date, presence: required, description: Maturity date, example: "2028-10-29"}
   - {name: RATE_PCT, type: amount, presence: required, description: Rate in percent as contracted; supplied, example: 3.503}
   - {name: SECURED, type: boolean, presence: required, description: Whether it is secured, example: false}
   - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}

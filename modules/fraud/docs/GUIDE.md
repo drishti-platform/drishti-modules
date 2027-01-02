@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/fraud
 **Command line:**
 
 ```
-python tools/drishti.py module add fraud-0.1.2.dmod --reason "add fraud"
+python tools/drishti.py module add fraud-0.1.3.dmod --reason "add fraud"
 python tools/drishti.py module list
 ```
 
@@ -110,7 +110,7 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 
 | Word | Opens | Example |
 |---|---|---|
-| `FRDEV <id>` | fraud event | `FRDEV FEV-20261123-00001` |
+| `FRDEV <id>` | fraud event | `FRDEV FEV-20261121-00001` |
 | `FRDAL <id>` | fraud alert | `FRDAL FAL-000001` |
 | `FRDRH <id>` | rule hit | `FRDRH FRH-000001` |
 | `FRDQU <id>` | investigator queue | `FRDQU FQU-001` |
@@ -120,13 +120,13 @@ A row rule limits **which rows** a role sees; the person's attributes (`$user.<a
 | `FRDQST` | pivot preset: alerts by queue and status | `FRDQST BY QUEUE_ID` |
 | `FRDLOS` | pivot preset: losses by category and type | `FRDLOS BY CATEGORY` |
 
-Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd FRDEV --filter "EVENT_ID=FEV-20261123-00001"`; `python tools/drishti.py cmd FRDAL --filter "ALERT_ID=FAL-000001"`; `python tools/drishti.py cmd FRDRH --filter "HIT_ID=FRH-000001"`.
+Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd FRDEV --filter "EVENT_ID=FEV-20261121-00001"`; `python tools/drishti.py cmd FRDAL --filter "ALERT_ID=FAL-000001"`; `python tools/drishti.py cmd FRDRH --filter "HIT_ID=FRH-000001"`.
 
 **CLI group `fraud`** (`cli:` in `functions.yaml`):
 
 ```
 python tools/drishti.py fraud kinds
-python tools/drishti.py fraud lookup fraud-event FEV-20261123-00001 --json
+python tools/drishti.py fraud lookup fraud-event FEV-20261121-00001 --json
 python tools/drishti.py fraud build --lake <folder>
 python tools/drishti.py fraud verify --only fraud-event
 python tools/drishti.py fraud tally fraud-event --by EVENT_TYPE --sum AMOUNT_USD

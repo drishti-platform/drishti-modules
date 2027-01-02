@@ -139,19 +139,19 @@ No public source. A site loads its commitment ledger, capital-call and distribut
 The generator writes `<test-data folder>/pmarkets/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/pmarkets/<kind>/`. `python tools/drishti.py private_markets build --lake <folder>` loads the Delta tables `pmarkets.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `private_markets_store` serves them. Tested with the demo connector off. Example line (`pm-fund`, from the shipped data):
 
 ```json
-{"FUND_ID":"PFD-0001","NAME":"Thornbury Capital I (invented)","STRATEGY":"BUYOUT","VINTAGE_YEAR":2019,"CURRENCY":"USD","GP_NAME":"Synthetic GP 3","FUND_SIZE_USD":1792910000.0,"STATUS":"HARVESTING","business_date":"2026-11-23","source":"synthetic"}
+{"FUND_ID":"PFD-0001","NAME":"Thornbury Capital I (invented)","STRATEGY":"BUYOUT","VINTAGE_YEAR":2019,"CURRENCY":"USD","GP_NAME":"Synthetic GP 3","FUND_SIZE_USD":1792910000.0,"STATUS":"HARVESTING","business_date":"2026-11-21","source":"synthetic"}
 ```
 
 ## Sample data volumes
 
 | Table | Rows | Dates |
 |---|---|---|
-| pm-fund | 16 | 2 (2026-11-23 to 2026-12-06) |
-| pm-commitment | 32 | 2 (2026-11-23 to 2026-12-06) |
-| pm-capital-call | 37 | 13 (2026-11-23 to 2026-12-06) |
-| pm-distribution | 10 | 7 (2026-11-25 to 2026-12-06) |
-| pm-nav-report | 16 | 10 (2026-11-24 to 2026-12-06) |
-| pm-portfolio-company | 80 | 2 (2026-11-23 to 2026-12-06) |
+| pm-fund | 16 | 2 (2026-11-21 to 2026-12-04) |
+| pm-commitment | 32 | 2 (2026-11-21 to 2026-12-04) |
+| pm-capital-call | 37 | 13 (2026-11-21 to 2026-12-04) |
+| pm-distribution | 10 | 7 (2026-11-23 to 2026-12-04) |
+| pm-nav-report | 16 | 10 (2026-11-22 to 2026-12-04) |
+| pm-portfolio-company | 80 | 2 (2026-11-21 to 2026-12-04) |
 | pm-performance | 24 | 3 (2026-12-02 to 2026-12-04) |
 
 Every table stays under 10,000 rows. The data is **synthetic**: fictitious names, invented figures from a fixed seed, no real person or institution. Tests never need a key or a network.

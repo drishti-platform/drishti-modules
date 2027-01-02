@@ -126,18 +126,18 @@ No public source. A site loads its obligor and facility master, daily balances, 
 The generator writes `<test-data folder>/credit/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz`; the module ships its sample in `${module.dir}/data/testdata/credit/<kind>/`. `python tools/drishti.py credit_portfolio build --lake <folder>` loads the Delta tables `credit.<kind>` (the framework's `lake build` per kind and date); the pack's delta connector `credit_portfolio_store` serves them. Tested with the demo connector off. Example line (`credit-obligor`, from the shipped data):
 
 ```json
-{"OBLIGOR_ID":"COB-00001","NAME":"Cedar Partners Ltd","SEGMENT":"SME","SECTOR":"HEALTHCARE","COUNTRY_ISO2":"SG","INTERNAL_RATING":"R04","RATING_DATE":"2026-04-01","EXTERNAL_RATING":"BB","business_date":"2026-11-23","source":"synthetic"}
+{"OBLIGOR_ID":"COB-00001","NAME":"Cedar Partners Ltd","SEGMENT":"SME","SECTOR":"HEALTHCARE","COUNTRY_ISO2":"SG","INTERNAL_RATING":"R04","RATING_DATE":"2026-04-01","EXTERNAL_RATING":"BB","business_date":"2026-11-21","source":"synthetic"}
 ```
 
 ## Sample data volumes
 
 | Table | Rows | Dates |
 |---|---|---|
-| credit-obligor | 80 | 2 (2026-11-23 to 2026-12-06) |
-| credit-facility | 140 | 2 (2026-11-23 to 2026-12-06) |
+| credit-obligor | 80 | 2 (2026-11-21 to 2026-12-04) |
+| credit-facility | 140 | 2 (2026-11-21 to 2026-12-04) |
 | credit-balance | 700 | 10 (2026-11-23 to 2026-12-04) |
-| credit-rating-event | 16 | 11 (2026-11-24 to 2026-12-06) |
+| credit-rating-event | 16 | 11 (2026-11-22 to 2026-12-04) |
 | credit-provision | 140 | 2 (2026-11-23 to 2026-12-04) |
-| credit-collateral | 146 | 2 (2026-11-23 to 2026-12-06) |
+| credit-collateral | 146 | 2 (2026-11-21 to 2026-12-04) |
 
 Every table stays under 10,000 rows. The data is **synthetic**: fictitious names, invented figures from a fixed seed, no real person or institution. Tests never need a key or a network.

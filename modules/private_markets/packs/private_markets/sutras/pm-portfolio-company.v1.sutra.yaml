@@ -35,7 +35,7 @@ doc:
       INVESTED_USD: 45770000.0
       FAIR_VALUE_USD: 126407501.32
       STATUS: HELD
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: PMKPC PPC-00001
   see-also: [pm-fund]
   keywords: [private_markets, pm-portfolio-company]

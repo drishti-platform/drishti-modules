@@ -30,9 +30,9 @@ binding-hint:
 audit: every-view
 fields:
   - {name: CHARGEBACK_ID, type: id, presence: required, description: "Chargeback id: FCB- and a number", example: FCB-000005, pattern: ^FCB-}
-  - {name: EVENT_ID, type: id, presence: required, description: The disputed event (link to fraud-event), example: FEV-20261123-00051, link: fraud-event}
+  - {name: EVENT_ID, type: id, presence: required, description: The disputed event (link to fraud-event), example: FEV-20261121-00051, link: fraud-event}
   - {name: REASON_CODE, type: text, presence: required, description: "The scheme's reason code", example: FRAUD-10.5}
-  - {name: RECEIVED_ON, type: date, presence: required, description: Date received, example: "2026-11-25"}
+  - {name: RECEIVED_ON, type: date, presence: required, description: Date received, example: "2026-11-23"}
   - {name: AMOUNT_USD, type: amount, presence: required, unit: USD, description: Disputed amount in US dollars as supplied, example: 12.7}
   - name: STATUS
     type: text
@@ -40,7 +40,7 @@ fields:
     description: "RECEIVED, REPRESENTED, WON or LOST (one of RECEIVED, REPRESENTED, WON, LOST)"
     example: WON
     enum: [RECEIVED, REPRESENTED, WON, LOST]
-  - {name: DEADLINE_DATE, type: date, presence: required, description: Date the response is due, example: "2026-12-25"}
+  - {name: DEADLINE_DATE, type: date, presence: required, description: Date the response is due, example: "2026-12-23"}
   - {name: business_date, type: date, presence: required, description: The business date the row belongs to (the partition column)}
   - {name: source, type: text, presence: required, description: Where the row came from}
   - {name: loaded_at, type: timestamp, presence: optional, description: When the loader wrote the row (set by the loader)}

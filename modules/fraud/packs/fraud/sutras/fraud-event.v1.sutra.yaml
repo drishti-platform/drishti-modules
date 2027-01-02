@@ -18,7 +18,7 @@ doc:
   params: {}
   emits: []
   expects: []
-  examples: [/v/fraud-event/FEV-20261123-00001, FRDEV FEV-20261123-00001]
+  examples: [/v/fraud-event/FEV-20261121-00001, FRDEV FEV-20261121-00001]
   category: Fraud
   tags: [fraud, fraud-event, record]
   use-when: "You have one fraud event (its id, or a link from another screen) and want to read it in full."
@@ -26,13 +26,13 @@ doc:
   data:
     in-words: "One fraud-event record; the page reads EVENT_ID, EVENT_TYPE, CHANNEL, REGION, CUSTOMER_REF, CARD_LAST4, OCCURRED_AT, AMOUNT and more."
     sample-row:
-      EVENT_ID: FEV-20261123-00001
+      EVENT_ID: FEV-20261121-00001
       EVENT_TYPE: CARD_NOT_PRESENT
       CHANNEL: ONLINE
       REGION: APAC
       CUSTOMER_REF: H-be558ffca9b7
       CARD_LAST4: "5258"
-      OCCURRED_AT: "2026-11-23T20:40:09Z"
+      OCCURRED_AT: "2026-11-21T20:40:09Z"
       AMOUNT: 161.86
       CURRENCY: JPY
       AMOUNT_USD: 1.08
@@ -41,8 +41,8 @@ doc:
       DISPOSITION: UNDER_REVIEW
       SCORE: 97.6
       ENGINE: fraud-engine-b
-      business_date: "2026-11-23"
-  example: FRDEV FEV-20261123-00001
+      business_date: "2026-11-21"
+  example: FRDEV FEV-20261121-00001
   see-also: [fraud-alert, fraud-loss]
   keywords: [fraud, fraud-event]
   since: "0.1.0"

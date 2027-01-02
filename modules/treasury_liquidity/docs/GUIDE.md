@@ -28,7 +28,7 @@ root = ${site.dir}/lakes/treasury
 **Command line:**
 
 ```
-python tools/drishti.py module add treasury_liquidity-0.1.3.dmod --reason "add treasury_liquidity"
+python tools/drishti.py module add treasury_liquidity-0.1.4.dmod --reason "add treasury_liquidity"
 python tools/drishti.py module list
 ```
 

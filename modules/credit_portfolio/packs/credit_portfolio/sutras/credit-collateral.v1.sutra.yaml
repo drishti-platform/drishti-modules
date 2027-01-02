@@ -31,7 +31,7 @@ doc:
       COLLATERAL_TYPE: GUARANTEE
       VALUE_USD: 7650180.87
       VALUATION_DATE: "2026-11-23"
-      business_date: "2026-11-23"
+      business_date: "2026-11-21"
   example: CRPCL CCL-00001
   see-also: [credit-facility]
   keywords: [credit_portfolio, credit-collateral]
