@@ -185,7 +185,7 @@ Drishti Lake Python loader; the pack's delta connector `energy_analytics_py_stor
 (`price-volatility`):
 
 ```json
-{"VOL_ID":"PVL-AESO-POOL-20261206-DAY_AHEAD","HUB_ID":"EHUB-AESO-POOL","PRICE_TYPE":"DAY_AHEAD","WINDOW_DAYS":30,"WINDOW_FROM":"2026-11-23","WINDOW_TO":"2026-12-06","OBSERVATIONS":13,"DAILY_VOLATILITY":0.083405,"VOLATILITY":1.593443,"ANNUALISATION_DAYS":365,"MEAN_LOG_CHANGE":-0.000709,"METHOD":"daily average of the hourly DAY_AHEAD prices (polars); ...","INPUTS":"energy.power-price DAY_AHEAD 2026-11-23..2026-12-06 (2352 rows)","business_date":"2026-12-06","source":"energy_analytics_py 0.2.0"}
+{"VOL_ID":"PVL-AESO-POOL-20261204-DAY_AHEAD","HUB_ID":"EHUB-AESO-POOL","PRICE_TYPE":"DAY_AHEAD","WINDOW_DAYS":30,"WINDOW_FROM":"2026-11-23","WINDOW_TO":"2026-12-04","OBSERVATIONS":11,"DAILY_VOLATILITY":0.083749,"VOLATILITY":1.600013,"ANNUALISATION_DAYS":365,"MEAN_LOG_CHANGE":0.009656,"METHOD":"daily average of the hourly DAY_AHEAD prices (polars); ...","INPUTS":"energy.power-price DAY_AHEAD 2026-11-23..2026-12-04 (2016 rows)","business_date":"2026-12-04","source":"energy_analytics_py 0.1.0"}
 ```
 
 The sample data is synthetic (energy_markets' generator), so the statistics describe invented figures; the volatility of a synthetic series is high

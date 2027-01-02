@@ -19,8 +19,8 @@ doc:
   emits: []
   expects: []
   examples:
-    - /v/price-volatility/PVL-ERCOT-HB-NORTH-20261206-DAY_AHEAD
-    - PVOL PVL-ERCOT-HB-NORTH-20261206-DAY_AHEAD
+    - /v/price-volatility/PVL-ERCOT-HB-NORTH-20261204-DAY_AHEAD
+    - PVOL PVL-ERCOT-HB-NORTH-20261204-DAY_AHEAD
   category: Energy
   tags: [energy_analytics_py, price-volatility, record]
   use-when: "You have one price volatility (its id, or a link from another screen) and want to read it in full."
@@ -42,7 +42,7 @@ doc:
       METHOD: "daily average of the hourly DAY_AHEAD prices (polars); on a calendar of days (pandas) the log change ln(P[t]/P[t-1]) between consecutive calendar days, only where both averages are above zero; VOLATILITY is the sample standard deviation (ddof 1) of the changes in the last 30 days, times sqrt(365) (numpy); no row below 5 changes"
       INPUTS: energy.power-price DAY_AHEAD 2026-11-23..2026-12-04 (2016 rows)
       business_date: "2026-12-04"
-  example: PVOL PVL-ERCOT-HB-NORTH-20261206-DAY_AHEAD
+  example: PVOL PVL-ERCOT-HB-NORTH-20261204-DAY_AHEAD
   see-also: [price-profile, hub-correlation]
   keywords: [energy_analytics_py, price-volatility]
   since: "0.1.0"

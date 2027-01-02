@@ -28,7 +28,7 @@ binding-hint:
   partition: [business_date]
   test-data: [data/testdata/energy_analytics_py/mix-share]
 fields:
-  - {name: MIX_ID, type: id, presence: required, description: MXS- + area + date + fuel (^MXS-), example: MXS-ERCOT-20261206-wind, pattern: ^MXS-}
+  - {name: MIX_ID, type: id, presence: required, description: MXS- + area + date + fuel (^MXS-), example: MXS-ERCOT-20261204-wind, pattern: ^MXS-}
   - {name: AREA_ID, type: text, presence: required, description: the operator area of generation-mix (also the AREA_ID of its hubs)}
   - {name: HUB_IDS, type: text, presence: optional, description: "the energy-hub ids of the area, comma separated; empty when the area has no hub row"}
   - {name: DELIVERY_DATE, type: date, presence: required, description: ""}

@@ -19,7 +19,7 @@ needs:
 -->
 # sa_cva_py: tutorial (SAMPLE)
 
-> Version 0.2.3. About 30 minutes. You load the module's sample data, read a day's SA-CVA capital, open the **SA-CVA Playground**, change its book and
+> Version 0.2.4. About 30 minutes. You load the module's sample data, read a day's SA-CVA capital, open the **SA-CVA Playground**, change its book and
 > its parameters and watch the capital move, read the explanation step by step, and get the same figures from the command line. Each step shows what
 > you do in the console, the command that does the same, and the file behind it. The data is synthetic; the method is OSFI CAR 2027 Chapter 8.
 
@@ -28,7 +28,7 @@ the command line. Every number below is what the module computes with `python/sa
 
 ## Step 1. Load the sample data
 
-The module ships seeded test data (the last three dates are 2026-12-04 to 2026-12-06; a release holds its last 10 business days): 40 netting sets, their CVA sensitivities and hedges, and their
+The module ships seeded test data (the last three dates are 2026-12-02 to 2026-12-04; a release holds its last 10 business days): 40 netting sets, their CVA sensitivities and hedges, and their
 exposures. One command loads them into the module's lake and computes the capital of each day:
 
 ```bash
@@ -38,7 +38,7 @@ python3 tools/drishti.py sa_cva_py build --lake <data folder>/delta/sa_cva_py
 The folder is the module's lake `sa_cva_py`, which has no `root:` of its own: the server reads it at `<data folder>/delta/sa_cva_py` unless a
 `[lake.sa_cva_py]` section of your settings names another `root=`. Load into that same folder, or the engines answer *not found*.
 
-The last lines name the capital written for each day (`sacva-capital 2026-12-04` to `bacva-capital 2026-12-06`). The module's lake and its tables are
+The last lines name the capital written for each day (`sacva-capital 2026-12-02` to `bacva-capital 2026-12-04`). The module's lake and its tables are
 declared in `lakes/sa_cva_py.yaml`:
 
 ```yaml

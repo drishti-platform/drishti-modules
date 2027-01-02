@@ -113,7 +113,7 @@ drishti:
 
 ## Step 4. Read a figure and its explanation
 
-**In the UI:** type `PVOL PVL-ERCOT-HB-NORTH-20261206-DAY_AHEAD` and `<GO>`: the record page shows `VOLATILITY`, `OBSERVATIONS` (13 daily changes), the window (`2026-11-23` to `2026-12-06`), and `METHOD` and `INPUTS` in words.
+**In the UI:** type `PVOL PVL-ERCOT-HB-NORTH-20261204-DAY_AHEAD` and `<GO>`: the record page shows `VOLATILITY`, `OBSERVATIONS` (11 daily changes), the window (`2026-11-23` to `2026-12-04`), and `METHOD` and `INPUTS` in words.
 
 **From the command line:**
 
@@ -129,7 +129,7 @@ price-volatility (PVOL)
   method   daily average of the hourly DAY_AHEAD prices (polars); on a calendar of days (pandas) the log change ln(P[t]/P[t-1]) between consecutive calendar days, only where both averages are above zero; VOLATILITY is the sample standard deviation (ddof 1) of the changes in the last 30 days, times sqrt(365) (numpy); no row below 5 changes
 ```
 
-`zcat modules/energy_analytics_py/data/testdata/energy_analytics_py/price-volatility/price-volatility.2026-12-06.jsonl.gz | head -1` prints one shipped row.
+`zcat modules/energy_analytics_py/data/testdata/energy_analytics_py/price-volatility/price-volatility.2026-12-04.jsonl.gz | head -1` prints one shipped row.
 
 **YAML:** the contract `packs/energy_analytics_py/contracts/price-volatility.contract.yaml` names the command word and the key:
 
@@ -143,7 +143,7 @@ dated-by: business_date
 
 ## Step 5. The price profile
 
-**In the UI:** `PPROF PPF-ERCOT-HB-NORTH-20261204-DAY_AHEAD` (a Friday): average, on-peak (hours ending 7 to 22), off-peak, minimum, maximum and the hours above the threshold (100 by default). Sunday 6 December has no on-peak price: the field is empty, not zero.
+**In the UI:** `PPROF PPF-ERCOT-HB-NORTH-20261204-DAY_AHEAD` (a Friday): average, on-peak (hours ending 7 to 22), off-peak, minimum, maximum and the hours above the threshold (100 by default). A weekend day has no on-peak price: the field is empty, not zero.
 
 **From the command line:** `python -m energy_analytics explain price-profile` prints the method and the constants. A request parameter `threshold` set to 40 counts more hours.
 
@@ -178,7 +178,7 @@ presets:
 
 ## Step 7. Mix share and the load-price fit
 
-**In the UI:** `MIXSH MXS-ERCOT-20261206-wind` is the share of wind in ERCOT's generation that day; every row of an area carries the area's low-carbon share. `LPFIT LPF-AESO-POOL-202612-DAY_AHEAD` gives the slope, the intercept and R squared of price on load for December to date (144 hours). A high R squared says price and load moved together; it does not say why.
+**In the UI:** `MIXSH MXS-ERCOT-20261204-wind` is the share of wind in ERCOT's generation that day; every row of an area carries the area's low-carbon share. `LPFIT LPF-AESO-POOL-202612-DAY_AHEAD` gives the slope, the intercept and R squared of price on load for December to date (96 hours). A high R squared says price and load moved together; it does not say why.
 
 **From the command line:** `python -m energy_analytics explain load-price-fit` states the minimum (24 joined hours) below which no row is written.
 

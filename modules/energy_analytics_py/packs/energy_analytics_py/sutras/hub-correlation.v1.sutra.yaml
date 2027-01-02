@@ -18,7 +18,7 @@ doc:
   params: {}
   emits: []
   expects: []
-  examples: [/v/hub-correlation/HCR-ERCOT-HB-NORTH-PJM-WEST-20261206, HCORR HCR-ERCOT-HB-NORTH-PJM-WEST-20261206]
+  examples: [/v/hub-correlation/HCR-ERCOT-HB-NORTH-PJM-WEST-20261204, HCORR HCR-ERCOT-HB-NORTH-PJM-WEST-20261204]
   category: Energy
   tags: [energy_analytics_py, hub-correlation, record]
   use-when: "You have one hub correlation (its id, or a link from another screen) and want to read it in full."
@@ -38,7 +38,7 @@ doc:
       METHOD: "daily average of the hourly DAY_AHEAD prices per hub (polars); the days side by side, one column per hub (pandas); CORRELATION is the Pearson coefficient of the daily averages (levels, not changes) over the days both hubs have in the last 30 days; OBSERVATIONS counts those days (numpy); no value below 5 common days"
       INPUTS: energy.power-price DAY_AHEAD 2026-11-23..2026-12-04 (2016 rows)
       business_date: "2026-12-04"
-  example: HCORR HCR-ERCOT-HB-NORTH-PJM-WEST-20261206
+  example: HCORR HCR-ERCOT-HB-NORTH-PJM-WEST-20261204
   see-also: [price-volatility, price-profile]
   keywords: [energy_analytics_py, hub-correlation]
   since: "0.1.0"

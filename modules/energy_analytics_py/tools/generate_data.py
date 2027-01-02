@@ -1,7 +1,7 @@
 """Makes the module's shipped sample (build-time): reads the energy_markets sample as frames, computes every kind for each day through the same
 path the engines use, and writes the JSONL to data/testdata/energy_analytics_py/<kind>/<kind>.<YYYY-MM-DD>.jsonl.gz. No lake and no loader are used.
 
-    python tools/generate_data.py [--days 2026-12-04,2026-12-05,2026-12-06]
+    python tools/generate_data.py [--days 2026-12-02,2026-12-03,2026-12-04]
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def write_jsonl(path: Path, rows: list[dict]) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--days", default="2026-12-04,2026-12-05,2026-12-06")
+    ap.add_argument("--days", default="2026-12-02,2026-12-03,2026-12-04")
     a = ap.parse_args()
     frames = load_frames(MODULE.parent / "energy_markets" / "data" / "testdata" / "energy")
     dest = MODULE / "data" / "testdata" / "energy_analytics_py"

@@ -10,7 +10,7 @@
 -->
 # sa_cva_py: guide (SAMPLE)
 
-> **SAMPLE, version 0.2.3.** Synthetic data; the maths follows OSFI CAR 2027 Chapter 8. Sections say **built** or **waiting**.
+> **SAMPLE, version 0.2.4.** Synthetic data; the maths follows OSFI CAR 2027 Chapter 8. Sections say **built** or **waiting**.
 
 ## 1. Look at the figures without a server (built)
 

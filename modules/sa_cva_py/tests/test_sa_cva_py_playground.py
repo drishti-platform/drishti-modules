@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 MODULE = HERE.parent
 sys.path.insert(0, str(MODULE.parents[1] / "tools"))
 import sample_dates  # noqa: E402
-SAMPLE_DAY = sample_dates.written(MODULE)[-3]
+SAMPLE_DAY = sample_dates.written(MODULE)[-1]
 sys.path.insert(0, str(MODULE / "python"))
 from sa_cva import cli, engines, explain, maths, playground  # noqa: E402
 from sa_cva.params import ParamsError, Rules  # noqa: E402

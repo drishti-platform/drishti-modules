@@ -28,7 +28,7 @@ binding-hint:
   partition: [business_date]
   test-data: [data/testdata/energy_analytics_py/price-volatility]
 fields:
-  - {name: VOL_ID, type: id, presence: required, description: PVL- + hub code + date + price type (^PVL-), example: PVL-ERCOT-HB-NORTH-20261206-DAY_AHEAD, pattern: ^PVL-}
+  - {name: VOL_ID, type: id, presence: required, description: PVL- + hub code + date + price type (^PVL-), example: PVL-ERCOT-HB-NORTH-20261204-DAY_AHEAD, pattern: ^PVL-}
   - {name: HUB_ID, type: id, presence: required, description: link to energy-hub, link: energy-hub}
   - name: PRICE_TYPE
     type: text

@@ -10,7 +10,7 @@
 about a thousand CVA sensitivity rows (about a hundred of them hedges), then the two capital kinds computed from them by the module's own maths.
 The same seed gives the same bytes. The figures are invented; nothing here is a bank's position.
 
-    python modules/sa_cva_py/tools/generate_data.py [--seed 12] [--cut 2027-01-05] [--days 2026-12-04,2026-12-05,2026-12-06]
+    python modules/sa_cva_py/tools/generate_data.py [--seed 12] [--cut 2027-01-05] [--days 2026-12-02,2026-12-03,2026-12-04]
 """
 from __future__ import annotations
 
@@ -90,7 +90,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--seed", type=int, default=12)
     ap.add_argument("--cut", help="the release date: the last 10 business days ending at it (also DRISHTI_CUT_DATE)")
-    ap.add_argument("--days", default="2026-12-04,2026-12-05,2026-12-06")
+    ap.add_argument("--days", default="2026-12-02,2026-12-03,2026-12-04")
     a = ap.parse_args(argv)
     rules = Rules.load()
     dest = MODULE / "data" / "testdata" / "sa_cva_py"

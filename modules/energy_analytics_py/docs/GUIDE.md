@@ -42,7 +42,7 @@ root = ${site.dir}/lakes/energy
 
 ```
 python tools/drishti.py module add energy_markets-0.1.1.dmod --reason "add energy_markets"
-python tools/drishti.py module add energy_analytics_py-0.3.0.dmod --reason "add energy_analytics_py"
+python tools/drishti.py module add energy_analytics_py-0.3.1.dmod --reason "add energy_analytics_py"
 python tools/drishti.py module list
 ```
 
@@ -117,16 +117,16 @@ The worker's memory is `resources.memory-mb` of `module.yaml`; each engine's own
 | Word | Opens | Example |
 |---|---|---|
 | `PPROF <id>` | a hub's price profile for a day | `PPROF PPF-ERCOT-HB-NORTH-20261204-DAY_AHEAD` |
-| `PVOL <id>` | a hub's rolling volatility | `PVOL PVL-ERCOT-HB-NORTH-20261206-DAY_AHEAD` |
-| `HCORR <id>` | one cell of the correlation matrix | `HCORR HCR-ERCOT-HB-NORTH-PJM-WEST-20261206` |
+| `PVOL <id>` | a hub's rolling volatility | `PVOL PVL-ERCOT-HB-NORTH-20261204-DAY_AHEAD` |
+| `HCORR <id>` | one cell of the correlation matrix | `HCORR HCR-ERCOT-HB-NORTH-PJM-WEST-20261204` |
 | `PDUR <id>` | one percentile of a duration curve | `PDUR PDC-ERCOT-HB-NORTH-202612-050` |
-| `MIXSH <id>` | one fuel's share of an area's day | `MIXSH MXS-ERCOT-20261206-wind` |
+| `MIXSH <id>` | one fuel's share of an area's day | `MIXSH MXS-ERCOT-20261204-wind` |
 | `LPFIT <id>` | a hub's load-price fit | `LPFIT LPF-ERCOT-HB-NORTH-202612-DAY_AHEAD` |
 | `SBAND <id>` | a region's storage against its band | `SBAND SBD-Lower48-20261203` |
 | `EAMIX`, `EACORR` | pivot presets | `EACORR` |
 
 Listing from the command line (the framework's generic reader): `python tools/drishti.py cmd HCORR --filter "HUB_A=EHUB-ERCOT-HB-NORTH"`,
-`cmd MIXSH --filter "AREA_ID=CAISO,DELIVERY_DATE=2026-12-06"`, `cmd SBAND --filter "POSITION=NO_BAND"`.
+`cmd MIXSH --filter "AREA_ID=CAISO,DELIVERY_DATE=2026-12-04"`, `cmd SBAND --filter "POSITION=NO_BAND"`.
 
 **CLI group `energy_analytics_py`** (`cli:` in `module.yaml`):
 

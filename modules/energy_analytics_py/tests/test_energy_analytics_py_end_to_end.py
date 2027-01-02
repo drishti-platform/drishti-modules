@@ -24,12 +24,12 @@ from energy_analytics.version import SOURCE
 
 MODULE = Path(__file__).resolve().parent.parent
 SAMPLE = MODULE.parent / "energy_markets" / "data" / "testdata" / "energy"
-DAY = date(2026, 12, 6)
+DAY = date(2026, 12, 4)
 EXPECTED = {"price-profile": 14, "price-volatility": 7, "hub-correlation": 49, "price-duration": 147, "mix-share": 24, "load-price-fit": 7, "storage-band": 6}
 
 
 def shipped(kind: str) -> list[dict]:
-    with gzip.open(MODULE / "data" / "testdata" / "energy_analytics_py" / kind / f"{kind}.2026-12-06.jsonl.gz", "rt", encoding="utf-8") as f:
+    with gzip.open(MODULE / "data" / "testdata" / "energy_analytics_py" / kind / f"{kind}.2026-12-04.jsonl.gz", "rt", encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
 
 

@@ -28,7 +28,7 @@ binding-hint:
   partition: [business_date]
   test-data: [data/testdata/energy_analytics_py/hub-correlation]
 fields:
-  - {name: CORR_ID, type: id, presence: required, description: HCR- + hub codes + date (^HCR-), example: HCR-ERCOT-HB-NORTH-PJM-WEST-20261206, pattern: ^HCR-}
+  - {name: CORR_ID, type: id, presence: required, description: HCR- + hub codes + date (^HCR-), example: HCR-ERCOT-HB-NORTH-PJM-WEST-20261204, pattern: ^HCR-}
   - {name: HUB_A, type: id, presence: required, description: the two hubs (links to energy-hub); the diagonal (a hub with itself) is 1, link: energy-hub}
   - {name: HUB_B, type: id, presence: required, description: the two hubs (links to energy-hub); the diagonal (a hub with itself) is 1, link: energy-hub}
   - name: PRICE_TYPE

@@ -2,7 +2,7 @@
 module: energy_analytics_py
 title: Energy analytics
 domain: energy
-version: 0.3.0
+version: 0.3.1
 summary: Statistics on the energy_markets tables (profile, volatility, correlation, duration, mix, load fit, storage band), written entirely in Python
 ---
 <!--
@@ -57,7 +57,7 @@ or learn, and each row says how it was computed (`METHOD`) and from what (`INPUT
 | Contracts and Sutras | one contract and one record page per kind | built |
 | Mnemonics | `PPROF`, `PVOL`, `HCORR`, `PDUR`, `MIXSH`, `LPFIT`, `SBAND` | built |
 | Lake | the named lake form `lakes/energy_analytics_py.yaml`; the delta connector `energy_analytics_py_store` | built |
-| Sample | the module's own output for 4, 5 and 6 December 2026 (`data/testdata/energy_analytics_py/`), made by `tools/generate_data.py` | built |
+| Sample | the module's own output for 2, 3 and 4 December 2026 (`data/testdata/energy_analytics_py/`), made by `tools/generate_data.py` | built |
 | Lens and Home | lens `lenses/energy_analytics_py.yaml`; Home `energy_analytics_py` | built (platform panels) |
 | BI | seven tables and four models in `tables/energy_analytics_py/`: "Price statistics", "Hub correlation matrix", "Mix and fit", "Storage position" | built |
 | Pivot presets | `EAMIX` mix share by area and fuel, `EACORR` hub correlation matrix | built (pivot source names confirmed at install) |
@@ -116,6 +116,7 @@ so its figures describe invented prices. Real inputs carry the terms of their so
 
 | Version | What changed |
 |---|---|
+| 0.3.1 | The sample is dated on the business days 2, 3 and 4 December 2026: records dated on a weekend did not open as of the business day. |
 | 0.3.0 | A build command loads the seven outputs from the module's own test data, as the other modules do. |
 | 0.2.2 | Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). The tutorial carries its Help details: track, minutes, level and what it needs. Its public reference tables declare `rows: open`, so a person a row rule limits on the kind still sees them. |
 | 0.2.1 | The Home opens from the module menu and the landing links: its watch-list area is named `watch`, no longer the status row the page draws itself, which made the Home refuse to open. The engines and their outputs are unchanged (engine version 0.2.0). |
