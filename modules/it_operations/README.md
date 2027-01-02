@@ -2,7 +2,7 @@
 module: it_operations
 title: it_operations
 domain: ops
-version: 0.1.3
+version: 0.1.4
 summary: Services, hosts, incidents, changes, service levels, cloud cost and capacity, with a Drishti cluster's own metrics as the first source
 ---
 <!--
@@ -121,3 +121,4 @@ The framework reads `landing:` and checks it (conformance C17).
 | Version | What changed |
 |---|---|
 | 0.1.3 | The ops lake has a default location under the data folder, so the module starts on a bare install. |
+| 0.1.4 | The module starts again (a note in the ops lake file was refused) and its Home opens. |

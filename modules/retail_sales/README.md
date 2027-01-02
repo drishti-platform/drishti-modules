@@ -2,7 +2,7 @@
 module: retail_sales
 title: retail_sales
 domain: retail
-version: 0.1.3
+version: 0.1.4
 summary: Sales, baskets, stores, products, promotions and stock, with like-for-like; synthetic data and a full BI model
 ---
 <!--
@@ -115,3 +115,4 @@ The framework reads `landing:` and checks it (conformance C17).
 | Version | What changed |
 |---|---|
 | 0.1.3 | The retail lake has a default location under the data folder, so the module starts on a bare install. |
+| 0.1.4 | The Retail Home opens: its table panels name their rows, and the about file has no unknown key. |

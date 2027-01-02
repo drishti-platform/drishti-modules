@@ -21,6 +21,7 @@ panels:
         table: ops.incident_fact
         limit: 50
         where: '@.STATE == ''open'''
+      rows: $src
       empty: No incident is open
       columns:
       - label: Incident
@@ -43,6 +44,7 @@ panels:
       source:
         table: ops.change_fact
         limit: 50
+      rows: $src
       empty: No change is planned
       columns:
       - label: Change
@@ -65,6 +67,7 @@ panels:
       source:
         table: ops.service_dim
         limit: 50
+      rows: $src
       empty: No services are loaded
       columns:
       - label: Service
@@ -86,6 +89,7 @@ panels:
         table: ops.slo_result_fact
         limit: 50
         where: '@.BELOW_TARGET == true'
+      rows: $src
       empty: Every SLO is meeting its target
       columns:
       - label: SLO
