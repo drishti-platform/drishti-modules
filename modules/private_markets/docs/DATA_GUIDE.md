@@ -152,6 +152,6 @@ The generator writes `<test-data folder>/pmarkets/<kind>/<kind>.<YYYY-MM-DD>.jso
 | pm-distribution | 10 | 7 (2026-11-25 to 2026-12-06) |
 | pm-nav-report | 16 | 10 (2026-11-24 to 2026-12-06) |
 | pm-portfolio-company | 80 | 2 (2026-11-23 to 2026-12-06) |
-| pm-performance | 8 | 1 (2026-12-06 to 2026-12-06) |
+| pm-performance | 24 | 3 (2026-12-02 to 2026-12-04) |
 
 Every table stays under 10,000 rows. The data is **synthetic**: fictitious names, invented figures from a fixed seed, no real person or institution. Tests never need a key or a network.

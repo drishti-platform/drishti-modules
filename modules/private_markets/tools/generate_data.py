@@ -73,9 +73,12 @@ def generate(out: Path, end: str = "2026-12-06", days: int = 14, seed: int = 202
         nv.setdefault(d, []).append({"NAV_REPORT_ID": f"PNV-{c['COMMITMENT_ID'][4:]}-{d:%Y%m%d}", "COMMITMENT_ID": c["COMMITMENT_ID"], "REPORT_DATE": "2026-09-30", "RECEIVED_ON": d.isoformat(),
                                      "REPORTED_NAV_USD": round(c["COMMITTED_USD"] * r.uniform(0.3, 1.5), 2), "REPORT_STATUS": g.pick(["PRELIMINARY", "FINAL"], [30, 70]), "STALE_DAYS": (d - __import__("datetime").date(2026, 9, 30)).days})
     pf = {}
+    weekdays = [d for d in g.days if d.weekday() < 5][-3:]     # dated only on a weekend, a snapshot is never found as of the business day
     for i, f in enumerate(funds, 1):
-        pf.setdefault(last, []).append({"PERFORMANCE_ID": f"PMP-{i:04d}", "FUND_ID": f["FUND_ID"], "AS_OF_DATE": "2026-09-30", "TVPI": round(r.uniform(0.8, 2.4), 2), "DPI": round(r.uniform(0.0, 1.4), 2),
-                                        "RVPI": round(r.uniform(0.2, 1.6), 2), "NET_IRR_PCT": round(r.uniform(-4, 24), 1), "SOURCE": "gp-report"})
+        row = {"PERFORMANCE_ID": f"PMP-{i:04d}", "FUND_ID": f["FUND_ID"], "AS_OF_DATE": "2026-09-30", "TVPI": round(r.uniform(0.8, 2.4), 2), "DPI": round(r.uniform(0.0, 1.4), 2),
+                                        "RVPI": round(r.uniform(0.2, 1.6), 2), "NET_IRR_PCT": round(r.uniform(-4, 24), 1), "SOURCE": "gp-report"}
+        for d in weekdays:
+            pf.setdefault(d, []).append(row)
     for kind, bag in (("pm-capital-call", cc), ("pm-distribution", ds), ("pm-nav-report", nv), ("pm-performance", pf)):
         for d, rows in sorted(bag.items()):
             g.write(kind, d, rows)

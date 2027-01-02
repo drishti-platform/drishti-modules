@@ -2,7 +2,7 @@
 module: aml
 title: Anti-money laundering
 domain: aml
-version: 0.1.3
+version: 0.1.4
 summary: Transaction monitoring data, alerts, cases, customer risk ratings and the SAR/STR workflow; scores and alerts are shown as supplied
 ---
 <!--
@@ -115,6 +115,7 @@ Installed by administrators from a catalogue release; activated per user. See [d
 
 | Version | What changed |
 |---|---|
+| 0.1.4 | The suspicious activity report sample is dated on business days: dated only on a Sunday, it did not open as of the business day. |
 | 0.1.3 | Every catalogue module can be switched on with every other: shared link fields are declared identically, and a field two domains use for their own kinds links from its own pack only. |
 | 0.1.2 | Menu entries and cards open the latest or first record of their kind instead of a fixed sample record. The module declares an acceptance proof for every kind it provides (`drishti.py doctor --acceptance`). |
 | 0.1.1 | The Home opens from the module menu and the landing links: its watch-list area is named `watch`, no longer the status row the page draws itself, which made the Home refuse to open. The command line works when the module is installed as a package (`build` and `verify` read its data out of the `.dmod` and stop with an error when no data file is found), `build` passes the `--settings` it was given on to the loader, lays each table out as the pack declares (promoted columns) and stops on the loader's first non-zero exit code. |

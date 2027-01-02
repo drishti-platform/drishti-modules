@@ -140,6 +140,10 @@ def generate(out: Path, end: str = "2026-12-06", days: int = 14, seed: int = 202
                                           "RAISED_AT": ts(ad, r), "STATUS": g.pick(["OPEN", "IN_REVIEW", "CLOSED_NO_ACTION"], [30, 25, 45]), "TXN_COUNT": r.randint(1, 25),
                                           "TOTAL_AMOUNT_USD": g.amt(500, 90000), "ENGINE": g.pick(["monitor-a", "monitor-b"]),
                                           "LIST_ENTRY_REF": f"WLE-{r.randint(1, 60):05d}" if r.random() < 0.08 else None})
+    # the reports are a snapshot on the last three business days: a kind dated only on a weekend is never found as of the business day
+    weekdays = [d for d in g.days if d.weekday() < 5][-3:]
+    filed = [dict(x, FILED_ON=min(x["FILED_ON"], weekdays[0].isoformat()) if x["FILED_ON"] else None) for _, rows in sorted(reports.items()) for x in rows]
+    reports = {d: filed for d in weekdays}
     for kind, bag in (("aml-alert", alerts), ("aml-case", cases), ("aml-case-decision", decisions), ("aml-report", reports)):
         for d, rows in sorted(bag.items()):
             g.write(kind, d, rows)

@@ -44,12 +44,8 @@ def _dated_kinds() -> dict[tuple[str, str], list[date]]:
     return out
 
 
-#: kinds known to be dated only on a weekend (2026-12-06, a Sunday) when this guard was written: each is fixed in its own module's
-#: generator and removed from here; no kind is added
-KNOWN_WEEKEND_ONLY = {
-    ("aml", "aml/aml-report/aml-report"),
-    ("private_markets", "pmarkets/pm-performance/pm-performance"),
-}
+#: kinds known to be dated only on a weekend: none; no kind is added
+KNOWN_WEEKEND_ONLY: set[tuple[str, str]] = set()
 
 
 def test_every_dated_kind_has_a_weekday_date():
